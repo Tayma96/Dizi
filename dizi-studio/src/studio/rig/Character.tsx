@@ -460,14 +460,14 @@ const SacYuz: React.FC<{ look: Look; dx: number; frame: number; k: number }> = (
     {[[104, 196, -1], [116, 140, -1], [140, 104, -1], [176, 88, -1], [214, 86, 1], [252, 100, 1], [284, 134, 1], [298, 190, 1], [90, 250, -1], [310, 250, 1]].map(([x0, y0, sd], i) => {
       const L = (130 + (i % 4) * 34) * k;
       const ph = frame * 0.055 + i * 1.3;
-      const x1 = x0 + dx + sd * (24 + 18 * Math.sin(ph)) * k, y1 = y0 - L * 0.45;
-      const x2 = x0 + dx + sd * (40 + 30 * Math.sin(ph + 1.1)) * k, y2 = y0 - L * 0.8;
-      const x3 = x0 + dx + sd * (52 + 26 * Math.sin(ph + 2.0)) * k, y3 = y0 - L;
+      const x1 = x0 + dx + sd * (34 + 30 * Math.sin(ph)) * k, y1 = y0 - L * 0.4;
+      const x2 = x0 + dx + sd * (20 + 46 * Math.sin(ph + 1.4)) * k, y2 = y0 - L * 0.78;
+      const x3 = x0 + dx + sd * (60 + 40 * Math.sin(ph + 2.3)) * k, y3 = y0 - L * 1.05;
       const d = `M ${x0 + dx} ${y0} C ${x1} ${y1} ${x2} ${y2} ${x3} ${y3}`;
       return (
         <g key={i}>
-          <path d={d} stroke={OUT} strokeWidth={17 - (i % 3) * 3} />
-          <path d={d} stroke={i % 2 ? look.hair.shade : look.hair.color} strokeWidth={11 - (i % 3) * 3} />
+          <path d={d} stroke={OUT} strokeWidth={12 - (i % 3) * 2} />
+          <path d={d} stroke={i % 2 ? look.hair.shade : look.hair.color} strokeWidth={7.5 - (i % 3) * 1.5} />
         </g>
       );
     })}

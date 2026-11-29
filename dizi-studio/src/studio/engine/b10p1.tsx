@@ -191,12 +191,12 @@ export const Serpantin: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => (
       const op = tg > t1 ? 1 - (tg - t1) / 0.6 : 1;
       return (
         <g key={i} opacity={op}>
-          <path d={d} stroke={O} strokeWidth={74} fill="none" strokeLinejoin="round" />
-          <path d={d} stroke="#f6f4ee" strokeWidth={64} fill="none" strokeLinejoin="round" />
-          <path d={d} stroke="#d8d6ce" strokeWidth={4} strokeDasharray="6 54" fill="none" />
+          <path d={d} stroke={O} strokeWidth={46} fill="none" strokeLinejoin="round" />
+          <path d={d} stroke="#f6f4ee" strokeWidth={38} fill="none" strokeLinejoin="round" />
+          <path d={d} stroke="#cfcac0" strokeWidth={38} strokeDasharray="3 46" fill="none" />
           <g transform={`translate(${son[0]} ${son[1]}) rotate(${tg * 900})`}>
-            <circle r={62} fill="#f6f4ee" stroke={O} strokeWidth={6} />
-            <circle r={22} fill="#c8b89a" stroke={O} strokeWidth={4} />
+            <circle r={46} fill="#f6f4ee" stroke={O} strokeWidth={5} />
+            <circle r={16} fill="#c8b89a" stroke={O} strokeWidth={4} />
           </g>
         </g>
       );
@@ -259,7 +259,7 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
   const tDus = p.ayakkabiDus ?? 999, tNot = p.notKalk ?? 999;
   const ten = gri > 0.5 ? "#dde3e7" : "#f0c8a8";
   const tenK = gri > 0.5 ? "#a8b4be" : "#d8ac8a";
-  const yZ = 1500;                 // zemin hattı (dünya tuvali)
+  const yZ = 1480;                 // zemin hattı (dünya tuvali)
   const kalk = 120 * hav;          // ~10 cm
   const sal = Math.sin(tg * 1.3) * 6 * hav;
   const ayak = (x0: number, sag: boolean) => {
@@ -267,8 +267,9 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
     const uc = 40 * hav; // parmak uçları aşağı
     return (
       <g>
-        <path d={`M ${x0 - 46} -400 L ${x0 - 40} ${ay - 90} L ${x0 + 40} ${ay - 90} L ${x0 + 46} -400 Z`} fill={ten} stroke={O} strokeWidth={6} />
-        <path d={`M ${x0 + 24} -380 L ${x0 + 22} ${ay - 110}`} stroke={tenK} strokeWidth={14} opacity={0.6} />
+        <path d={`M ${x0 - 58} 200 C ${x0 - 66} 560 ${x0 - 40} 900 ${x0 - 40} ${ay - 90} L ${x0 + 40} ${ay - 90} C ${x0 + 44} 900 ${x0 + 70} 560 ${x0 + 60} 200 Z`} fill={ten} stroke={O} strokeWidth={6} />
+        <path d={`M ${x0 + 34} 260 C ${x0 + 44} 600 ${x0 + 28} 900 ${x0 + 24} ${ay - 110}`} stroke={tenK} strokeWidth={14} fill="none" opacity={0.6} />
+        <path d={`M ${x0 - 40} 300 C ${x0 - 48} 600 ${x0 - 30} 900 ${x0 - 26} ${ay - 140}`} stroke="#ffffff" strokeWidth={8} fill="none" opacity={0.35} />
         {gri > 0.4 ? <path d={`M ${x0 - 18} ${ay - 420} q 10 60 -4 120 q -12 50 6 110 M ${x0 + 8} ${ay - 260} l 14 30`} stroke="#6a7cab" strokeWidth={4} fill="none" opacity={0.7 * gri} /> : null}
         <path d={`M ${x0 - 44} ${ay - 100} Q ${x0 - 52} ${ay + 10 + uc * 0.3} ${x0 - 10} ${ay + 34 + uc} Q ${x0 + 40} ${ay + 50 + uc} ${x0 + 70} ${ay + 34 + uc * 1.4} Q ${x0 + 70} ${ay - 10} ${x0 + 44} ${ay - 100} Z`} fill={ten} stroke={O} strokeWidth={6} />
         {[0, 1, 2, 3, 4].map((j) => <ellipse key={j} cx={x0 - 14 + j * 20} cy={ay + 40 + uc * (1 + j * 0.1) - Math.abs(j - 1) * 3} rx={11 - j} ry={9} fill={ten} stroke={O} strokeWidth={3} />)}
@@ -278,16 +279,17 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
   };
   // düşen ayakkabı (sağ ayaktaydı)
   const uA = Math.min(1, Math.max(0, (tg - tDus) / 0.42));
-  const ayk = tg < tDus ? { x: 650, y: yZ - 50 - kalk, r: 0 } : { x: 650 + 60 * uA, y: (yZ - 50 - kalk) + (kalk + 30) * uA * uA - (uA > 0.98 ? 0 : 0), r: 28 * uA };
+  const ayk = tg < tDus ? { x: 800 - 70, y: yZ - 50 - kalk, r: 0 } : { x: 800 - 70 + 60 * uA, y: (yZ - 50 - kalk) + (kalk + 30) * uA * uA - (uA > 0.98 ? 0 : 0), r: 28 * uA };
   return (
     <g>
       <defs>
-        <linearGradient id="ayZ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a505a" /><stop offset="1" stopColor="#8a909a" /></linearGradient>
+        <linearGradient id="ayZ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6a7280" /><stop offset="1" stopColor="#aab2bc" /></linearGradient>
         <linearGradient id="ayA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c1f26" /><stop offset="1" stopColor="#2c3038" /></linearGradient>
         <filter id="ayB"><feGaussianBlur stdDeviation="7" /></filter>
       </defs>
       {/* arka plan: tezgâhın kasiyer yüzü (raflı alt dolap), karanlık */}
       <rect x={-600} y={-400} width={2280} height={yZ + 400} fill="url(#ayA)" />
+      <rect x={-600} y={-400} width={2280} height={yZ + 400} fill="#6a7ab0" opacity={0.25} />
       <g filter="url(#ayB)" opacity={0.85}>
         {[200, 620, 1040].map((y) => <rect key={y} x={-600} y={y} width={2280} height={16} fill="#3a3e46" />)}
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={-500 + i * 290} y={260 + (i % 2) * 420} width={170} height={260} fill={["#5a3a3a", "#3a4a5a", "#4a4a3a", "#3a3a4a"][i % 4]} />)}
@@ -295,7 +297,7 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
       <rect x={-600} y={yZ} width={2280} height={2400} fill="url(#ayZ)" />
       {[0, 1, 2].map((i) => <path key={i} d={`M -600 ${yZ + 120 + i * 180} H 1680`} stroke="#5a606a" strokeWidth={4} opacity={0.6} />)}
       {/* Mert'in spor ayakkabıları (solda; gölgeli) */}
-      <g transform="translate(-150 0)">
+      <g transform="translate(120 0)">
         <ellipse cx={130} cy={yZ + 18} rx={190} ry={22} fill="#000" opacity={0.45} />
         {[40, 240].map((x) => (
           <g key={x}>
@@ -306,16 +308,19 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
         ))}
       </g>
       {/* Elif'in yere düşmüş notları; soğuk esintiyle kalkar */}
-      {[[560, 0], [760, 1], [900, 2]].map(([x, i]) => {
+      {[[690, 0], [880, 1], [1000, 2]].map(([x, i]) => {
         const u = tg > tNot ? Math.min(1, (tg - tNot) / 1.4) : 0;
         const yy = yZ + 40 - 120 * Math.sin(u * Math.PI) * (1 + i * 0.3) + 10 * i;
         const xx = x + 160 * u * (i % 2 ? 1 : -0.6);
         return <g key={i} transform={`translate(${xx} ${yy}) rotate(${(i - 1) * 14 + 200 * u * (i % 2 ? 1 : -1)}) scale(${1.1} ${0.32 + 0.5 * u})`}><NotDesen ton={i % 2} /></g>;
       })}
       {/* kırmızı etek ucu (üstte, solmuş) */}
-      <path d="M 360 -400 L 860 -400 L 880 -250 L 340 -250 Z" fill={gri > 0.5 ? "#6e5a62" : "#c4162a"} stroke={O} strokeWidth={6} />
-      {ayak(470, false)}
-      {ayak(720, true)}
+      {/* soğuk ışık havuzu (ayakların altında gölge yok) */}
+      <ellipse cx={700} cy={yZ + 30} rx={420} ry={70} fill="#9ab8ff" opacity={0.25} filter="url(#ayB)" />
+      <path d="M 470 -400 L 930 -400 L 950 240 Q 700 280 450 240 Z" fill={gri > 0.5 ? "#6e5a62" : "#c4162a"} stroke={O} strokeWidth={6} />
+      <path d="M 455 236 Q 700 276 945 236" stroke="#3a2a30" strokeWidth={10} fill="none" opacity={0.5} />
+      {ayak(600, false)}
+      {ayak(800, true)}
       {/* ayakkabı */}
       <g transform={`translate(${ayk.x} ${ayk.y}) rotate(${ayk.r})`} opacity={tg > tDus + 0.42 ? 1 : 1}>
         {tg < tDus + 0.42 ? (
@@ -326,7 +331,8 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
         <path d="M -80 22 H 116" stroke="#c8c8c4" strokeWidth={8} />
       </g>
       {/* ışık: soğuk mavi üstten, havalanınca ayakların altında GÖLGE YOK (Mert'inki var) */}
-      <rect x={-600} y={-400} width={2280} height={2720} fill="#5a78c8" opacity={0.16 + 0.1 * (1 - flor)} style={{ mixBlendMode: "multiply" }} />
+      <rect x={-600} y={-400} width={2280} height={2720} fill="#7a90d0" opacity={0.12} style={{ mixBlendMode: "multiply" }} />
+      {flor < -1 ? null : null}
     </g>
   );
 };

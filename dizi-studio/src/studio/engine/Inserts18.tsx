@@ -466,8 +466,10 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     // B10: hayalete soğuk kenar ışığı (arka ışık)
     const rim = p.kadinRim ? kf1(p.kadinRim, tg, 0) : 0;
     const kSt: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rim > 0.01 ? `drop-shadow(0 0 ${(5 * rim).toFixed(1)}px rgba(150,200,255,${(0.95 * rim).toFixed(2)})) drop-shadow(0 0 ${(16 * rim).toFixed(1)}px rgba(110,160,255,${(0.5 * rim).toFixed(2)}))` : undefined };
+    const odak = p.odak ? kf1(p.odak, tg, 0) : 0;
     sahne = (
       <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.2).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
         <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={p.kanatTit ? kf1(p.kanatTit, tg, 0) : 0} /></SVG>
         {p.orumcek ? <SVG blend="multiply"><OrumcekGolge k={kf(p.orumcek, tg, [0, 1, 0, 1])} tg={tg} /></SVG> : null}
         {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
@@ -511,6 +513,12 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]);
           return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>;
         })() : null}
+      </div>
+        {odak > 0.01 && kadin ? (
+          // B10: sığ alan derinliği: Elif keskin (tezgâh kenarının üstü), çevre bulanık ve koyu
+          <div style={{ ...kSt, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${p.odakKirp ?? 1500}px, -600px ${p.odakKirp ?? 1500}px)` }}>{kadin.govde}{kadin.on}</div>
+        ) : null}
+        {odak > 0.01 && p.pul ? <SVG><Pullar p={p} tg={tg} /></SVG> : null}
         {kf1(p.toz, tg, 0) > 0.01 ? <SVG>{new Array(14).fill(0).map((_, i) => { const u = kf1(p.toz, tg, 0); const [kx, ky] = YAN_KAPI; return <circle key={i} cx={kx - 120 + (i * 37) % 240 + 60 * u * Math.sin(i)} cy={ky + 260 - (i * 53) % 520 - 80 * u} r={14 + (i % 5) * 7} fill="#e8d8b8" opacity={0.35 * (1 - u)} />; })}</SVG> : null}
       </>
     );

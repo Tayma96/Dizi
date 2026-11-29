@@ -1,4 +1,18 @@
 {
+ "efekt/0_isirma": {
+  "file": "ses/efekt/0_isirma.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: monster jaws biting deep into flesh, wet crunch, horror"
+ },
+ "efekt/10_kopma": {
+  "file": "ses/efekt/10_kopma.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: gruesome flesh tearing and neck bone snapping, wet, horror film"
+ },
  "efekt/adim_kosu_1": {
   "file": "ses/efekt/adim_kosu_1.mp3",
   "category": "efekt",
@@ -89,6 +103,13 @@
   "duration": 0.42,
   "loop": false,
   "desc": "B4: Spor ayakkabı fayans gıcırtısı (el_ayakkabi_gicirti); tepe normalize, kırpılmış. ElevenLabs SFX (kullanıcı hesabı)."
+ },
+ "efekt/b10_hayalet_ciglik": {
+  "file": "ses/efekt/b10_hayalet_ciglik.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: high-pitched piercing ghostly female shriek, distorted, horror"
  },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
@@ -636,6 +657,13 @@
   "loop": false,
   "desc": "ElevenLabs SFX: A white sneaker being slowly pushed and squeezed through the narrow gap under a closed metal door, rubber squeaking against the floor, then a soft pop as it springs back to shape"
  },
+ "efekt/b9_fisilti": {
+  "file": "ses/efekt/b9_fisilti.mp3",
+  "category": "efekt",
+  "duration": 2.6,
+  "loop": false,
+  "desc": "B9 P4: kulağa nefesli fısıltı (sözcüksüz; ffmpeg pembe gürültü, bant geçiren + hece zarfı; kendi sentezimiz)"
+ },
  "efekt/b9_floresan": {
   "file": "ses/efekt/b9_floresan.mp3",
   "category": "efekt",
@@ -649,6 +677,13 @@
   "duration": 2.0,
   "loop": false,
   "desc": "ElevenLabs SFX: rt TV breaking news sting, urgent synth hits and a whoosh, news channel jingle"
+ },
+ "efekt/b9_kagit_kay": {
+  "file": "ses/efekt/b9_kagit_kay.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "B9 P3: kapı altından kayan banknot hışırtısı (ffmpeg beyaz gürültü, kısa zarf; kendi sentezimiz)"
  },
  "efekt/b9_kapi_arkasi": {
   "file": "ses/efekt/b9_kapi_arkasi.mp3",
@@ -2486,19 +2521,5 @@
   "duration": 58.0,
   "loop": true,
   "desc": "Sağanak + uzak gök gürültüsü (BigSoundBank #0740) — gerçek kayıt, CC0"
- },
- "efekt/b9_fisilti": {
-  "file": "ses/efekt/b9_fisilti.mp3",
-  "category": "efekt",
-  "duration": 2.6,
-  "loop": false,
-  "desc": "B9 P4: kulağa nefesli fısıltı (sözcüksüz; ffmpeg pembe gürültü, bant geçiren + hece zarfı; kendi sentezimiz)"
- },
- "efekt/b9_kagit_kay": {
-  "file": "ses/efekt/b9_kagit_kay.mp3",
-  "category": "efekt",
-  "duration": 0.5,
-  "loop": false,
-  "desc": "B9 P3: kapı altından kayan banknot hışırtısı (ffmpeg beyaz gürültü, kısa zarf; kendi sentezimiz)"
  }
 }

@@ -403,3 +403,14 @@ Bağlam: Sarıyer aslanı (22 Kasım 2026, Uskumruköy; termal kameralardan kayb
 
 Notlar: B10 doğaçlama izni (senarist yardımcısı + görüntü yönetmeni). Güvercin sesleri kullanıcının kendi ürettiği videolardan: `public/voice/724-10-p1/guv_6.wav` (5,6 sn: "Bu gonu..." anlaşılmaz), `guv_11.wav` (10,7 sn: "Diyorum ki, bugün buradan çıkmak istiyorsan bana kulak ver."; "bana" 7,14'te başlar → kesme orada), `guv_3.wav` (2,6 sn: "Orospu çocuğu", bozuk telaffuz). Güvercin boyu 45 cm. Elif = hayalet (para avcısı kılığı düşer).
 - **Kullanıcı eki (29 Kasım):** güvercinin çıkış repliği (guv_3, "orospu çocuğu") altyazıda belli edilmez → "Hırrbö gugu gurrl!". Kuş çıktıktan sonra Ece söylenerek: "Ne söylediğini kendi bile anlamıyor... Göt!" (A_13).
+
+## Bölüm 10, Parça 2 (kullanıcının metni AYNEN, 29 Kasım 2026)
+> 2. Parça, hayaletin ani hareketiyle tekrar odak toplanır ve hayalet sahnesi aşırı korkutucu olmalı, çok fazla mizah yüzünden ciddiyet kaçtı. O kadar korkunç olsun ki uykuları kaçsın istiyorum.
+>
+> Ardından ecenin eli deponun kapısının koluna gider, hayalet tiz bir ses çıkarır, mert'i ensesinden ısırmıştı mert zombi gibi olmuştu göz bebeği eceye kitlenir mertin. Mert tam hamle yapıp eceye atılacakken ece depo kapısını açar. Depodaki canavar mertin kafasını ısırıp koparır, ısırma anını güzel çek ama koparma anını gölgesini göster, gölgesinden anlasın herkes, kopardıktan sonra ecenin yüzüne kan sıçtasın, ece şoktan donup kalsın. Mertin başsız ceseti yere serilsin, canavar üstüne basıp elifin yanına gelip elifi boğazından yakalasın, elif cebinden organ olan altın bri kalp çıkarıp "tamam al tamamm.." diye bağırsın. Canavar kalbi alırken dikkati dağılsın ve hayalet canavarın elinden kurtulup tavana doğru havanıp tabanın içinden geçip kaçsın.
+>
+> Canavar,  yine o kibar spiker ses tonuyla "anlaşmamızın karşılığı olarak ödemen" deyip bir çanta dolusu para bıraksın ecenin önüne ve depoya geri dönüp kapıyı kapatsın.
+> Ece şok içinde mertin cesetini görünce bir anda öğürerek kussun .
+> Böyle vahşet sahneleri insta ve tiktokta ceza yiyebilir o yüzden gölgede yaşanacak.
+
+Notlar: ton TAM KORKU (mizah yok). Vahşet (ısırma sonrası koparma, kan) gölgede/siluette; kan yalnız Ece'nin yüzüne sıçrama. "tabanın içinden" = tavanın içinden (Elif tavandan geçerek kaçar). Elif'in kalbi: altın, organ biçiminde.

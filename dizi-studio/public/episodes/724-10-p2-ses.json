@@ -1,0 +1,59 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-10-p2-ses",
+ "episodeNo": 10,
+ "title": "Bölüm 10 · Parça 2 (replik çekimleri)",
+ "scenes": [
+  {
+   "id": "B",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "panik",
+     "text": "Tamam, al! Tamaam..!",
+     "tags": "[strangled scream, choking]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "panik",
+     "text": "Tamam, al! Tamaam..!",
+     "tags": "[strangled scream, choking]"
+    },
+    {
+     "type": "line",
+     "who": "yaratik724b",
+     "emotion": "sakin",
+     "text": "Anlaşmamızın karşılığı olarak ödemen.",
+     "tags": "[polite]"
+    },
+    {
+     "type": "line",
+     "who": "yaratik724b",
+     "emotion": "sakin",
+     "text": "Anlaşmamızın karşılığı olarak ödemen.",
+     "tags": "[polite]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğh... Öğğhh...",
+     "tags": "[retching, gagging]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğh... Öğğhh...",
+     "tags": "[retching, gagging]"
+    }
+   ]
+  }
+ ]
+}
