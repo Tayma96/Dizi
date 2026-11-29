@@ -11,12 +11,12 @@ const yazi: React.CSSProperties = { position: "absolute", fontFamily: "sans-seri
 export const GuvercinSayfa: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / 30;
-  const P: { poz: GuvercinPoz; ad: string; kose?: number; kizar?: number; kapak?: number; bak?: [number, number] }[] = [
+  const P: { poz: GuvercinPoz; ad: string; kose?: number; kizar?: number; kapak?: number; kas?: number; bak?: [number, number] }[] = [
     { poz: "karin", ad: "karın tutma (meme duruşu)" },
     { poz: "yan", ad: "kollar yanda", kose: 0.6 },
     { poz: "isaret", ad: "işaret", bak: [0.6, 0] },
     { poz: "salla", ad: "el sallama", kose: 1 },
-    { poz: "agiz", ad: "utanma (kızarır)", kizar: 1, kapak: 0.45, bak: [0, 0.6], kose: -1 },
+    { poz: "agiz", ad: "utanma (kızarır)", kizar: 1, kapak: 0.4, kas: 0.8, bak: [0, 0.6], kose: -1 },
   ];
   const V: Viseme[] = ["X", "M", "A", "E", "I", "O", "U", "F", "L"];
   const ece = castById("ece_sivil");
@@ -29,7 +29,7 @@ export const GuvercinSayfa: React.FC = () => {
       <svg width={3600} height={1100} viewBox="0 0 3600 1100" style={{ position: "absolute", left: 0, top: 0 }}>
         {P.map((p, i) => (
           <g key={i} transform={`translate(${720 + i * 640} 1060)`}>
-            <Guvercin t={t + i * 0.7} poz={p.poz} kose={p.kose} kizar={p.kizar} kapak={p.kapak} bak={p.bak} uid={`s${i}`} />
+            <Guvercin t={t + i * 0.7} poz={p.poz} kose={p.kose} kizar={p.kizar} kapak={p.kapak} kas={p.kas} bak={p.bak} uid={`s${i}`} />
           </g>
         ))}
       </svg>
