@@ -402,3 +402,4 @@ Bağlam: Sarıyer aslanı (22 Kasım 2026, Uskumruköy; termal kameralardan kayb
 > Doğaçlama serbest, görüntü yönetmeni derinlikleri, detsyları, kamera açılarını herşeyi profesyonel gibi detaylıca işleyip yapsın, kusursuz bir video bekliyorum.
 
 Notlar: B10 doğaçlama izni (senarist yardımcısı + görüntü yönetmeni). Güvercin sesleri kullanıcının kendi ürettiği videolardan: `public/voice/724-10-p1/guv_6.wav` (5,6 sn: "Bu gonu..." anlaşılmaz), `guv_11.wav` (10,7 sn: "Diyorum ki, bugün buradan çıkmak istiyorsan bana kulak ver."; "bana" 7,14'te başlar → kesme orada), `guv_3.wav` (2,6 sn: "Orospu çocuğu", bozuk telaffuz). Güvercin boyu 45 cm. Elif = hayalet (para avcısı kılığı düşer).
+- **Kullanıcı eki (29 Kasım):** güvercinin çıkış repliği (guv_3, "orospu çocuğu") altyazıda belli edilmez → "Hırrbö gugu gurrl!". Kuş çıktıktan sonra Ece söylenerek: "Ne söylediğini kendi bile anlamıyor... Göt!" (A_13).

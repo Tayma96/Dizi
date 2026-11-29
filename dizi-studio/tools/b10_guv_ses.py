@@ -19,7 +19,7 @@ KLIP = {
     # id: (kaynak, kesme sn veya None, altyazı)
     "guv_6": ("guv_6.wav", None, "Bu gonu burdağın gımak isdiyo musun?"),
     "guv_11": ("guv_11.wav", 7.35, "Deyorum gi... bugün borodan çıkmak isdiyosan ba—"),
-    "guv_3": ("guv_3.wav", None, "Orospo çocoğu!"),
+    "guv_3": ("guv_3.wav", None, "Hırrbö gugu gurrl!"),
 }
 
 

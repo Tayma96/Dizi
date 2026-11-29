@@ -98,6 +98,20 @@
      "emotion": "ofkeli",
      "text": "Lan... siktir git!",
      "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "alayci",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[muttering, out of breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "alayci",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[muttering, out of breath]"
     }
    ]
   }
