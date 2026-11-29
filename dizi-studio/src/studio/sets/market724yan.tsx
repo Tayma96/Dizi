@@ -72,7 +72,17 @@ const pl = (pts: P2[]) => `M ${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed
 const qZ = (Z: number, X1: number, X2: number, Y1: number, Y2: number) => plW([[X1, Y1, Z], [X2, Y1, Z], [X2, Y2, Z], [X1, Y2, Z]]);
 const qX = (X: number, Z1: number, Z2: number, Y1: number, Y2: number) => plW([[X, Y1, Z1], [X, Y1, Z2], [X, Y2, Z2], [X, Y2, Z1]]);
 const qY = (Y: number, X1: number, X2: number, Z1: number, Z2: number) => plW([[X1, Y, Z1], [X2, Y, Z1], [X2, Y, Z2], [X1, Y, Z2]]);
-const line = (a: [number, number, number], b: [number, number, number]) => { const p = yanP(...a), q = yanP(...b); return `M ${p[0].toFixed(1)} ${p[1].toFixed(1)} L ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+const line = (a: [number, number, number], b: [number, number, number]) => {
+  const NZ = 0.15;
+  let A = kamU(...a), B = kamU(...b);
+  if (A[2] < NZ && B[2] < NZ) return "M 0 0";
+  if (A[2] < NZ || B[2] < NZ) { const u = (NZ - A[2]) / (B[2] - A[2]); const C: [number, number, number] = [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, NZ]; if (A[2] < NZ) A = C; else B = C; }
+  const pr = ([r, u, d]: [number, number, number]): P2 => { const sx = (F * r) / d, sy = (F * u) / d; return [VX + sx * RC - sy * RS, VY - (sx * RS + sy * RC)]; };
+  const p = pr(A), q = pr(B);
+  return `M ${p[0].toFixed(1)} ${p[1].toFixed(1)} L ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+};
+/** B10: oda doğu duvarı (giriş kapısı burada) ve güney (vitrin) duvarı */
+const DOGU = 5.4, GUNEY = -4.6;
 /** düzlemde yazı: Z sabit duvar/panel üstüne yaklaşık afin dönüşüm */
 const zMatris = (Z: number, X: number, Y: number, olcek: number) => {
   const o = yanP(X, Y, Z), ex = yanP(X + 0.01, Y, Z), ey = yanP(X, Y - 0.01, Z);
@@ -159,7 +169,77 @@ const TvMini: React.FC<{ mod: number; tt: number; frame: number }> = ({ mod, tt,
 };
 export const yanTvRenk = (mod: number) => (mod < 0.5 ? "#5a7ad8" : mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#c050ff");
 
-export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0 }) => {
+/** B10: doğu duvarında giriş: iki sürgülü cam kanat (acik 0..1), dışarıda gece sokağı + sodyum lamba, üstte LED saat */
+const GirisKapi: React.FC<{ acik: number; fl: number; saat: string }> = ({ acik, fl, saat }) => {
+  const Z1 = -2.7, Z2 = -1.1, H = 2.2, X = DOGU - 0.005, m = (Z1 + Z2) / 2, w = (Z2 - Z1) / 2;
+  const sl = w * 0.96 * Math.min(1, Math.max(0, acik));
+  const xM = (Zc: number, Y: number, ol: number) => {
+    const o = yanP(X - 0.01, Y, Zc), ex = yanP(X - 0.01, Y, Zc + 0.01), ey = yanP(X - 0.01, Y - 0.01, Zc);
+    return `matrix(${((ex[0] - o[0]) * 100 * ol).toFixed(4)} ${((ex[1] - o[1]) * 100 * ol).toFixed(4)} ${((ey[0] - o[0]) * 100 * ol).toFixed(4)} ${((ey[1] - o[1]) * 100 * ol).toFixed(4)} ${o[0].toFixed(1)} ${o[1].toFixed(1)})`;
+  };
+  return (
+    <g>
+      {/* dışarısı */}
+      <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, H, Z2], [X, H, Z1]])} fill="#0e1424" />
+      <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, 0.55, Z2], [X, 0.55, Z1]])} fill="#2a2a30" />
+      <path d={plW([[X, 1.2, m - 0.25], [X, 1.2, m + 0.25], [X, 2.1, m + 0.4], [X, 2.1, m - 0.4]])} fill="#ff9a40" opacity={0.28} />
+      <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, 0.06, Z2], [X, 0.06, Z1]])} fill="#ffb060" opacity={0.35} />
+      {/* sürgülü kanatlar */}
+      {[[Z1 - sl, m - sl], [m + sl, Z2 + sl]].map(([a, b], i) => (
+        <g key={i}>
+          <path d={plW([[X - 0.02, 0, a], [X - 0.02, 0, b], [X - 0.02, H, b], [X - 0.02, H, a]])} fill="#a8c4d8" opacity={0.22} stroke="#8a9298" strokeWidth={6} />
+          <path d={plW([[X - 0.025, 1.0, a + 0.04], [X - 0.025, 1.0, b - 0.04], [X - 0.025, 1.08, b - 0.04], [X - 0.025, 1.08, a + 0.04]])} fill="#eef4f6" opacity={0.8} />
+        </g>
+      ))}
+      <text transform={xM(m + 0.4 + sl, 1.22, 0.0022)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={60} fill="#e8eef2" opacity={0.85}>GİRİŞ</text>
+      {/* kasa ve üst bant */}
+      <path d={plW([[X - 0.03, H, Z1 - 0.1], [X - 0.03, H, Z2 + 0.1], [X - 0.03, H + 0.12, Z2 + 0.1], [X - 0.03, H + 0.12, Z1 - 0.1]])} fill="#9aa2a8" />
+      <path d={plW([[X - 0.03, 0, Z1 - 0.1], [X - 0.03, 0, Z1], [X - 0.03, H, Z1], [X - 0.03, H, Z1 - 0.1]])} fill="#9aa2a8" />
+      <path d={plW([[X - 0.03, 0, Z2], [X - 0.03, 0, Z2 + 0.1], [X - 0.03, H, Z2 + 0.1], [X - 0.03, H, Z2]])} fill="#9aa2a8" />
+      {/* hoş geldiniz paspası */}
+      <path d={plW([[X - 0.05, 0.004, Z1 + 0.15], [X - 0.05, 0.004, Z2 - 0.15], [X - 0.95, 0.004, Z2 - 0.15], [X - 0.95, 0.004, Z1 + 0.15]])} fill="#3a3e44" />
+      {/* asılı LED saat */}
+      <path d={plW([[X - 0.15, H + 0.3, m - 0.38], [X - 0.15, H + 0.3, m + 0.38], [X - 0.15, H + 0.62, m + 0.38], [X - 0.15, H + 0.62, m - 0.38]])} fill="#141416" stroke="#050506" strokeWidth={4} />
+      <text transform={xM(m, H + 0.37, 0.0026)} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={100} fill="#ff2a2a">{saat}</text>
+      <path d={line([X - 0.15, H + 0.62, m], [X - 0.15, 3, m])} stroke="#4a4e54" strokeWidth={3} />
+      {fl < -1 ? null : null}
+    </g>
+  );
+};
+/** B10: müşteri alanındaki reyonlar (ön plan katmanı; karakterlerin ÖNÜNDE çizilir). Raflar X boyunca. */
+export const Market724YanReyon: React.FC<{ raflar?: number[][] }> = ({ raflar = [[-3.6, -1.4, -2.0], [-3.6, -1.4, -3.4]] }) => {
+  const H = 1.6, D = 0.5;
+  return (
+    <g>
+      {raflar.map(([x1, x2, z], k) => {
+        const z1 = z - D / 2, z2 = z + D / 2;
+        const yuz = (zz: number, tag: string) => (
+          <g key={tag}>
+            <path d={plW([[x1, 0, zz], [x2, 0, zz], [x2, H, zz], [x1, H, zz]])} fill="#3a3e44" stroke="#22262a" strokeWidth={4} />
+            {[0.15, 0.5, 0.85, 1.2].map((y, r) => (
+              <g key={r}>
+                {new Array(8).fill(0).map((_, i) => {
+                  const a = x1 + 0.05 + ((x2 - x1 - 0.1) * i) / 8, b = a + (x2 - x1 - 0.1) / 8 - 0.03;
+                  return <path key={i} d={plW([[a, y + 0.02, zz], [b, y + 0.02, zz], [b, y + 0.28, zz], [a, y + 0.28, zz]])} fill={PAKET[(i * 3 + r * 5 + k) % PAKET.length]} opacity={0.92} />;
+                })}
+                <path d={plW([[x1, y, zz], [x2, y, zz], [x2, y + 0.025, zz], [x1, y + 0.025, zz]])} fill="#c8ccd0" />
+              </g>
+            ))}
+          </g>
+        );
+        return (
+          <g key={k}>
+            {yuz(z2, "a")}
+            <path d={plW([[x2, 0, z1], [x2, 0, z2], [x2, H, z2], [x2, H, z1]])} fill="#2a2e34" stroke="#22262a" strokeWidth={4} />
+            <path d={plW([[x1, H, z1], [x2, H, z1], [x2, H, z2], [x1, H, z2]])} fill="#5a5e66" />
+            {yuz(z1, "b")}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0 }) => {
   const [ex, ez] = kenar(acik);
   const a = kanatAci(acik);
   const ic = Math.min(1, acik * 6); // depo ışığı (aralıkta bile parlak)
@@ -208,11 +288,11 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
       {/* zemin ve tavan zemini (tuvalin tamamı) */}
       <rect x={-600} y={-400} width={2280} height={2720} fill="#d9dcdc" />
       {/* tavan */}
-      <path d={plW([[-4, 3, WZ], [2.9, 3, WZ], [2.9, 3, -2.4], [-4, 3, -2.4]])} fill="url(#yanTavan)" />
-      {[-2, -1, 0, 1, 2].map((X) => <path key={`tx${X}`} d={line([X, 3, WZ], [X, 3, -2.4])} stroke="#b8bec2" strokeWidth={2} />)}
-      {[1.2, 0.2, -0.8, -1.8].map((Z) => <path key={`tz${Z}`} d={line([-4, 3, Z], [2.9, 3, Z])} stroke="#b8bec2" strokeWidth={2} />)}
+      <path d={plW([[-4, 3, WZ], [DOGU, 3, WZ], [DOGU, 3, GUNEY], [-4, 3, GUNEY]])} fill="url(#yanTavan)" />
+      {[-3, -2, -1, 0, 1, 2, 3, 4].map((X) => <path key={`tx${X}`} d={line([X, 3, WZ], [X, 3, GUNEY])} stroke="#b8bec2" strokeWidth={2} />)}
+      {[1.2, 0.2, -0.8, -1.8, -2.8, -3.8].map((Z) => <path key={`tz${Z}`} d={line([-4, 3, Z], [DOGU, 3, Z])} stroke="#b8bec2" strokeWidth={2} />)}
       {/* floresanlar (anahtar ışık, üstten) */}
-      {[[-0.6, 0.3], [-0.6, -1.5], [1.5, 0.3]].map(([X, Z], i) => (
+      {[[-0.6, 0.3], [-0.6, -1.5], [1.5, 0.3], [-1.6, -3.4], [3.0, -1.5], [3.0, -3.4]].map(([X, Z], i) => (
         <g key={`fl${i}`}>
           <path d={qY(2.99, X - 0.16, X + 0.16, Z, Z + 1.1)} fill="#f4f6f6" stroke="#9aa2a6" strokeWidth={3} />
           <path d={qY(2.98, X - 0.09, X + 0.09, Z + 0.05, Z + 1.05)} fill="#ffffff" opacity={fl} />
@@ -220,13 +300,21 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
         </g>
       ))}
       {/* arka duvar */}
-      <path d={plW([[-4, 0, WZ], [2.9, 0, WZ], [2.9, 3, WZ], [-4, 3, WZ]])} fill="url(#yanDuvar)" />
-      <path d={line([-4, 3, WZ], [2.9, 3, WZ])} stroke="#b8bec2" strokeWidth={4} />
+      <path d={plW([[-4, 0, WZ], [DOGU, 0, WZ], [DOGU, 3, WZ], [-4, 3, WZ]])} fill="url(#yanDuvar)" />
+      <path d={line([-4, 3, WZ], [DOGU, 3, WZ])} stroke="#b8bec2" strokeWidth={4} />
       {/* sağ duvar (doğu; köşe kadraj dışında kalır) */}
-      <path d={plW([[2.9, 0, WZ], [2.9, 0, -2.4], [2.9, 3, -2.4], [2.9, 3, WZ]])} fill="#c4c9cc" />
+      <path d={plW([[DOGU, 0, WZ], [DOGU, 0, GUNEY], [DOGU, 3, GUNEY], [DOGU, 3, WZ]])} fill="#c4c9cc" />
+      {/* B10: batı duvarı ve güney vitrin duvarı (ters açılar için) */}
+      <path d={plW([[-4, 0, WZ], [-4, 0, GUNEY], [-4, 3, GUNEY], [-4, 3, WZ]])} fill="#c8cdd0" />
+      <path d={plW([[-4, 0, GUNEY], [DOGU, 0, GUNEY], [DOGU, 3, GUNEY], [-4, 3, GUNEY]])} fill="#c4c9cc" />
+      <path d={plW([[-3.6, 0.45, GUNEY + 0.01], [3.4, 0.45, GUNEY + 0.01], [3.4, 2.6, GUNEY + 0.01], [-3.6, 2.6, GUNEY + 0.01]])} fill="#101624" />
+      {[-2.2, -0.8, 0.6, 2.0].map((X) => <path key={`vc${X}`} d={plW([[X - 0.03, 0.45, GUNEY + 0.02], [X + 0.03, 0.45, GUNEY + 0.02], [X + 0.03, 2.6, GUNEY + 0.02], [X - 0.03, 2.6, GUNEY + 0.02]])} fill="#9aa2a8" />)}
+      <path d={plW([[-1.0, 0.45, GUNEY + 0.015], [1.6, 0.45, GUNEY + 0.015], [1.6, 2.6, GUNEY + 0.015], [-1.0, 2.6, GUNEY + 0.015]])} fill="#e88a3a" opacity={0.12} />
+      {/* B10: GİRİŞ (doğu duvarı, sürgülü cam kapı; dışarıda sodyum sokak ışığı) */}
+      <GirisKapi acik={girisAcik} fl={fl} saat={saat} />
       {/* süpürgelik */}
       <path d={qZ(WZ - 0.005, -4, DX1 - 0.07, 0, 0.1)} fill="#9aa2a8" />
-      <path d={qZ(WZ - 0.005, DX2 + 0.07, 2.9, 0, 0.1)} fill="#9aa2a8" />
+      <path d={qZ(WZ - 0.005, DX2 + 0.07, DOGU, 0, 0.1)} fill="#9aa2a8" />
       {/* sol: vitrin köşesi (gece) */}
       <path d={qZ(WZ - 0.01, -4, -3.0, 0.3, 2.5)} fill="#141a26" />
       <path d={qZ(WZ - 0.012, -3.05, -2.97, 0, 2.6)} fill="#9aa2a8" />
@@ -353,9 +441,9 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
       })() : null}
       {levhaDy >= 1.6 ? levhaCiz() : null}
       {/* zemin + karolar */}
-      <path d={plW([[-4, 0, WZ], [2.9, 0, WZ], [2.9, 0, -2.4], [-4, 0, -2.4]])} fill="url(#yanZemin)" />
-      {[-3, -2.4, -1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8, 2.4].map((X) => <path key={`zx${X}`} d={line([X, 0, WZ], [X, 0, -2.4])} stroke="#b0b5b2" strokeWidth={2.5} />)}
-      {[1.3, 0.7, 0.1, -0.5, -1.1, -1.7, -2.3].map((Z) => <path key={`zz${Z}`} d={line([-4, 0, Z], [2.9, 0, Z])} stroke="#b0b5b2" strokeWidth={2.5} />)}
+      <path d={plW([[-4, 0, WZ], [DOGU, 0, WZ], [DOGU, 0, GUNEY], [-4, 0, GUNEY]])} fill="url(#yanZemin)" />
+      {[-3.6, -3, -2.4, -1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8].map((X) => <path key={`zx${X}`} d={line([X, 0, WZ], [X, 0, GUNEY])} stroke="#b0b5b2" strokeWidth={2.5} />)}
+      {[1.3, 0.7, 0.1, -0.5, -1.1, -1.7, -2.3, -2.9, -3.5, -4.1].map((Z) => <path key={`zz${Z}`} d={line([-4, 0, Z], [DOGU, 0, Z])} stroke="#b0b5b2" strokeWidth={2.5} />)}
       {/* zeminde floresan yansıması */}
       {[[-0.6, 0.3], [-0.6, -1.5], [1.5, 0.3]].map(([X, Z], i) => <path key={`zy${i}`} d={qY(0.001, X - 0.12, X + 0.12, Z, Z + 1.1)} fill="#ffffff" opacity={0.22 * fl} filter="url(#yanBl)" />)}
       {/* kapıdan zemine düşen sıcak ışık (aralıkta ince kama, açıkta geniş) */}
