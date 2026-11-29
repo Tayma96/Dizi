@@ -19,7 +19,7 @@ import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Market724BG, Market724FG } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
-import { Market724YanBG, Market724YanTezgah, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
+import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanIsaret, yanKamAyarla, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
@@ -363,7 +363,22 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   const lambaTit = aralik(p.lambaCizir, tg) && random(`b8lt${Math.floor(f / 2)}`) > 0.6 ? 0.55 : 1;
   const lamba = kf1(p.lamba, tg, 0) * lambaTit;
   const kapi = kf1(p.kapi, tg, 0);
-  const K = (p.kar?.[view] ?? {}) as Prm;
+  // B10: yan dünyasının kamerası (çekim başına kurulum) + karakterler dünya koordinatıyla (yerW [[t, X, Z, boy, havalanma_m]])
+  if (view === "yan") {
+    const yk = p.yanKam ? kf(p.yanKam, tg, [1.9, 1.45, -3.4, 1.0, 1.45, 1.0, 1600, 0]) : null;
+    yanKamAyarla(yk ? { x: yk[0], y: yk[1], z: yk[2], hx: yk[3], hy: yk[4], hz: yk[5], f: yk[6], roll: yk[7], vy: yk[8] ?? 960 } : undefined);
+  }
+  const K0 = (p.kar?.[view] ?? {}) as Prm;
+  const K: Prm = {};
+  for (const [ad, q0] of Object.entries(K0)) {
+    const q = q0 as Prm;
+    if (q?.yerW && view === "yan") {
+      const [X, Z, boy, hav] = kf(q.yerW, tg, [0, 0, 1.62, 0]);
+      const [x, y, sz] = yanIsaret(X, Z, boy);
+      const pxm = sz * 0.765 / (boy * 0.93);
+      K[ad] = { ...q, yer: [[0, x, y - hav * pxm, sz]] };
+    } else K[ad] = q;
+  }
   // B8 P2: nah işareti (a: adım, yer: sağ elin dayanağı ve ölçeği); Ece'nin rig kolları ellere bağlanır
   const nahA = kf1(p.nahA, tg, -1);
   const nahYer = kf(p.nahYer?.[view], tg, [540, 1200, 1]);
@@ -470,7 +485,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = (
       <>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.2).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
-        <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={p.kanatTit ? kf1(p.kanatTit, tg, 0) : 0} /></SVG>
+        <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={p.kanatTit ? kf1(p.kanatTit, tg, 0) : 0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} /></SVG>
         {p.orumcek ? <SVG blend="multiply"><OrumcekGolge k={kf(p.orumcek, tg, [0, 1, 0, 1])} tg={tg} /></SVG> : null}
         {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
         {kadin && aralik(p.kadinArka, tg) ? <div style={kSt}>{kadin.govde}</div> : null}
@@ -486,6 +501,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {ece && p.eceArkada ? ece.govde : null}
         {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
         <SVG><Market724YanTezgah sars={sars} frame={f} /></SVG>
+        {p.reyon ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
         {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
         {sabri ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${ustY + 4}px, -600px ${ustY + 4}px)` }}>{sabri.on}</div> : null}
         {ece && p.eceArkada ? (() => {
