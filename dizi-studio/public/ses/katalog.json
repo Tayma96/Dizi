@@ -139,12 +139,278 @@
   "loop": false,
   "desc": "B4: Spor ayakkabı fayans gıcırtısı (el_ayakkabi_gicirti); tepe normalize, kırpılmış. ElevenLabs SFX (kullanıcı hesabı)."
  },
+ "efekt/b10_hayalet_bogulma": {
+  "file": "ses/efekt/b10_hayalet_bogulma.mp3",
+  "category": "efekt",
+  "duration": 1.78,
+  "loop": false,
+  "desc": "B10 P2 (korku): Elif'in çığlığı boğazı sıkılınca hırıltıya döner (b10_hayalet_ciglik türevi: -3 yt, kapanan filtre, hızlanan titreşim)."
+ },
  "efekt/b10_hayalet_ciglik": {
   "file": "ses/efekt/b10_hayalet_ciglik.mp3",
   "category": "efekt",
   "duration": 3.0,
   "loop": false,
   "desc": "ElevenLabs SFX: high-pitched piercing ghostly female shriek, distorted, horror"
+ },
+ "efekt/b10_hayalet_ciglik_tiz": {
+  "file": "ses/efekt/b10_hayalet_ciglik_tiz.mp3",
+  "category": "efekt",
+  "duration": 2.1,
+  "loop": false,
+  "desc": "B10 P2 (korku): b10_hayalet_ciglik + 5 yarım ton tiz katman (1,5 kHz üstü) + depo yankısı."
+ },
+ "efekt/b10_isirma_agir": {
+  "file": "ses/efekt/b10_isirma_agir.mp3",
+  "category": "efekt",
+  "duration": 1.48,
+  "loop": false,
+  "desc": "B10 P2 (korku): b10_isirma + çene kapanış gövdesi (60→35 Hz)."
+ },
+ "efekt/b10_kopma_bogk": {
+  "file": "ses/efekt/b10_kopma_bogk.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "B10 P2 (korku): b10_kopma (ElevenLabs) 0,55-1,35 sn, 900 Hz alçak geçiren + 55 Hz gövde: boğuk-kısa (gölge çekimi)."
+ },
+ "efekt/b10_kusma_dolgun": {
+  "file": "ses/efekt/b10_kusma_dolgun.mp3",
+  "category": "efekt",
+  "duration": 1.35,
+  "loop": false,
+  "desc": "B10 P2 (korku): b10_kusma -2 yt, 3,5 kHz üstü kısıldı, 300 Hz altı gövde: ince/hışırtılı ham dosyadan daha dolgun."
+ },
+ "efekt/b10_zombi_hirilti_bogaz": {
+  "file": "ses/efekt/b10_zombi_hirilti_bogaz.mp3",
+  "category": "efekt",
+  "duration": 2.95,
+  "loop": false,
+  "desc": "B10 P2 (korku): b10_zombi_hirilti -3 yt, 2,5 kHz alçak geçiren: daha boğazdan, çene oynamadan."
+ },
+ "efekt/b10p2_agir_adim": {
+  "file": "ses/efekt/b10p2_agir_adim.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "B10 P2 (korku): canavarın ağır adımı: alçak gövde + eklem gıcırtısı."
+ },
+ "efekt/b10p2_agiz_yarik": {
+  "file": "ses/efekt/b10p2_agiz_yarik.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "B10 P2 (korku): dikey yarık ağız açılır: ıslak gerilme/salya iplikleri + alçak inilti."
+ },
+ "efekt/b10p2_boyun_cit": {
+  "file": "ses/efekt/b10p2_boyun_cit.mp3",
+  "category": "efekt",
+  "duration": 0.55,
+  "loop": false,
+  "desc": "B10 P2 (korku): boyun kemiği çıtırtısı (9 kemik tıkı + 2 derin pop), kuru."
+ },
+ "efekt/b10p2_cene_dus": {
+  "file": "ses/efekt/b10p2_cene_dus.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "B10 P2 (korku): Mert'in çenesi ip kopmuş gibi göğsüne düşer: tendon pop + tok kemik."
+ },
+ "efekt/b10p2_ceset_gum": {
+  "file": "ses/efekt/b10p2_ceset_gum.mp3",
+  "category": "efekt",
+  "duration": 1.3,
+  "loop": false,
+  "desc": "B10 P2 (korku): başsız ceset yere düşer: boğuk 'güm' + kol çarpması (alçak geçiren, şok altında duyulur)."
+ },
+ "efekt/b10p2_cinlama": {
+  "file": "ses/efekt/b10p2_cinlama.mp3",
+  "category": "efekt",
+  "duration": 8.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): kulak çınlaması (tinnitus) 7 + 6,23 kHz, 8 sn yavaş söner; başta boğuk basınç."
+ },
+ "efekt/b10p2_damar": {
+  "file": "ses/efekt/b10p2_damar.mp3",
+  "category": "efekt",
+  "duration": 1.8,
+  "loop": false,
+  "desc": "B10 P2 (korku): kararmış damarlar yayılır: buz çatlağı gibi ince çıtırtı + alçak ıslak hışırtı."
+ },
+ "efekt/b10p2_damla": {
+  "file": "ses/efekt/b10p2_damla.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): tek kan damlası 'tıp' (yere), küçük oda yankısı."
+ },
+ "efekt/b10p2_diz": {
+  "file": "ses/efekt/b10p2_diz.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): Ece diz çöker: iki diz fayansa, tok."
+ },
+ "efekt/b10p2_eklem_cit_1": {
+  "file": "ses/efekt/b10p2_eklem_cit_1.mp3",
+  "category": "efekt",
+  "duration": 0.25,
+  "loop": false,
+  "desc": "B10 P2 (korku): tek eklem çıtlaması 1 (parmak/kol)."
+ },
+ "efekt/b10p2_eklem_cit_2": {
+  "file": "ses/efekt/b10p2_eklem_cit_2.mp3",
+  "category": "efekt",
+  "duration": 0.25,
+  "loop": false,
+  "desc": "B10 P2 (korku): tek eklem çıtlaması 2 (parmak/kol)."
+ },
+ "efekt/b10p2_eklem_cit_3": {
+  "file": "ses/efekt/b10p2_eklem_cit_3.mp3",
+  "category": "efekt",
+  "duration": 0.25,
+  "loop": false,
+  "desc": "B10 P2 (korku): tek eklem çıtlaması 3 (parmak/kol)."
+ },
+ "efekt/b10p2_gerilme": {
+  "file": "ses/efekt/b10p2_gerilme.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): gölgede çekiş: gerilen doku/tendon gıcırtısı (kopmadan hemen önce)."
+ },
+ "efekt/b10p2_goz_kayma": {
+  "file": "ses/efekt/b10p2_goz_kayma.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): göz bebekleri ayrı ayrı kayar: iki küçük ıslak kayma."
+ },
+ "efekt/b10p2_goz_kilit": {
+  "file": "ses/efekt/b10p2_goz_kilit.mp3",
+  "category": "efekt",
+  "duration": 0.9,
+  "loop": false,
+  "desc": "B10 P2 (korku): iki göz aynı anda kilitlenir: kuru çift tık + sub 'tum'."
+ },
+ "efekt/b10p2_goz_kumesi": {
+  "file": "ses/efekt/b10p2_goz_kumesi.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): göz kümesi açılır/döner: onlarca ıslak göz kapağı tıkı + alçak nefes."
+ },
+ "efekt/b10p2_kalp_tum": {
+  "file": "ses/efekt/b10p2_kalp_tum.mp3",
+  "category": "efekt",
+  "duration": 2.4,
+  "loop": false,
+  "desc": "B10 P2 (korku): altın kalp atışı: derin 'tum-tum' + metalik çan halkası (196 Hz, inharmonik)."
+ },
+ "efekt/b10p2_kol_uzanma": {
+  "file": "ses/efekt/b10p2_kol_uzanma.mp3",
+  "category": "efekt",
+  "duration": 1.4,
+  "loop": false,
+  "desc": "B10 P2 (korku): fazladan eklemli kol eklem eklem tıklayarak uzanır (6 tık, alçak)."
+ },
+ "efekt/b10p2_lamba_gicirti": {
+  "file": "ses/efekt/b10p2_lamba_gicirti.mp3",
+  "category": "efekt",
+  "duration": 20.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): sallanan tavan lambasının zincir/askı gıcırtısı; 0,8 sn'de bir, 20 sn'de söner (pan: sarkaçla L-R)."
+ },
+ "efekt/b10p2_mandal_tik": {
+  "file": "ses/efekt/b10p2_mandal_tik.mp3",
+  "category": "efekt",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): depo kapısı yumuşakça oturur, mandal 'tık'."
+ },
+ "efekt/b10p2_metre_acilma": {
+  "file": "ses/efekt/b10p2_metre_acilma.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "B10 P2 (korku): canavar katlanır metre gibi açılır: hızlanan 8 kemik/eklem 'klak' + kilitlenme + alçak inilti."
+ },
+ "efekt/b10p2_parmak_citlama": {
+  "file": "ses/efekt/b10p2_parmak_citlama.mp3",
+  "category": "efekt",
+  "duration": 1.45,
+  "loop": false,
+  "desc": "B10 P2 (korku): parmaklar eklem eklem çıtlar (5 çıt, düzensiz)."
+ },
+ "efekt/b10p2_role_ac": {
+  "file": "ses/efekt/b10p2_role_ac.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "B10 P2 (korku): floresan röle 'tık-tık' + pırpırla yanan vızıltı (ışık geri gelir)."
+ },
+ "efekt/b10p2_role_kapa": {
+  "file": "ses/efekt/b10p2_role_kapa.mp3",
+  "category": "efekt",
+  "duration": 0.4,
+  "loop": false,
+  "desc": "B10 P2 (korku): floresan röle 'tık' + vızıltı kesilir (ışık söner)."
+ },
+ "efekt/b10p2_saat_catlak": {
+  "file": "ses/efekt/b10p2_saat_catlak.mp3",
+  "category": "efekt",
+  "duration": 4.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): Mert'in çatlak kol saati: 3 tık + takılan saniye (tık-tık-tık)."
+ },
+ "efekt/b10p2_takilma_1": {
+  "file": "ses/efekt/b10p2_takilma_1.mp3",
+  "category": "efekt",
+  "duration": 0.42,
+  "loop": false,
+  "desc": "B10 P2 (korku): stop-motion takılma darbesi 1: tok vuruş + kare tıkı + floresan pırpırı."
+ },
+ "efekt/b10p2_takilma_2": {
+  "file": "ses/efekt/b10p2_takilma_2.mp3",
+  "category": "efekt",
+  "duration": 0.42,
+  "loop": false,
+  "desc": "B10 P2 (korku): stop-motion takılma darbesi 2: tok vuruş + kare tıkı + floresan pırpırı."
+ },
+ "efekt/b10p2_takilma_3": {
+  "file": "ses/efekt/b10p2_takilma_3.mp3",
+  "category": "efekt",
+  "duration": 0.42,
+  "loop": false,
+  "desc": "B10 P2 (korku): stop-motion takılma darbesi 3: tok vuruş + kare tıkı + floresan pırpırı."
+ },
+ "efekt/b10p2_tavan_dalga": {
+  "file": "ses/efekt/b10p2_tavan_dalga.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): tavan su yüzeyi gibi dalgalanır: alçak sulu çalkantı."
+ },
+ "efekt/b10p2_tirmalama_gelen": {
+  "file": "ses/efekt/b10p2_tirmalama_gelen.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): tırmalama geri gelir, yaklaşır ve 2,65 sn'de tam tepede KESİLİR (sonrası sessiz)."
+ },
+ "efekt/b10p2_tirmalama_uzak": {
+  "file": "ses/efekt/b10p2_tirmalama_uzak.mp3",
+  "category": "efekt",
+  "duration": 3.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): tavanın üstünde tırmalama, uzaklaşır (3,6 sn; parlaklık ve seviye düşer)."
+ },
+ "efekt/b10p2_toz": {
+  "file": "ses/efekt/b10p2_toz.mp3",
+  "category": "efekt",
+  "duration": 1.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): tavandan toz/sıva taneleri dökülür."
  },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
@@ -2091,6 +2357,55 @@
   "duration": 46.0,
   "loop": true,
   "desc": "Aksiyon/kovalamaca: 120 bpm davul + ostinato. Kaçış, yüzleşme, zaman baskısı."
+ },
+ "muzik/b10p2_drone_alt": {
+  "file": "ses/muzik/b10p2_drone_alt.mp3",
+  "category": "muzik",
+  "duration": 18.0,
+  "loop": true,
+  "desc": "B10 P2 (korku): alçak drone yatağı (Re1/Mi♭1 vuruşlu küme + filtreli testere), döngü."
+ },
+ "muzik/b10p2_drone_metal": {
+  "file": "ses/muzik/b10p2_drone_metal.mp3",
+  "category": "muzik",
+  "duration": 18.0,
+  "loop": true,
+  "desc": "B10 P2 (korku): yaylı metal (sul ponticello) yüksek drone, inharmonik 311 Hz, döngü."
+ },
+ "muzik/b10p2_motif_bozuk": {
+  "file": "ses/muzik/b10p2_motif_bozuk.mp3",
+  "category": "muzik",
+  "duration": 10.5,
+  "loop": false,
+  "desc": "B10 P2 (korku): jenerik_tema motifinin ilk 5 notası, alt oktav, akordu kayan/bant titremeli çan (bozuk leitmotif)."
+ },
+ "muzik/b10p2_riser_ters": {
+  "file": "ses/muzik/b10p2_riser_ters.mp3",
+  "category": "muzik",
+  "duration": 1.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): ters şişme (1,6 sn), sonunda ölü kesilir (kapı açılışına)."
+ },
+ "muzik/b10p2_sting_ani": {
+  "file": "ses/muzik/b10p2_sting_ani.mp3",
+  "category": "muzik",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): jump scare vuruşu: tiz disonant küme + sub düşüş."
+ },
+ "muzik/b10p2_sting_isirma": {
+  "file": "ses/muzik/b10p2_sting_isirma.mp3",
+  "category": "muzik",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "B10 P2 (korku): ısırma anı alçak darbe."
+ },
+ "muzik/b10p2_sub_kabaran": {
+  "file": "ses/muzik/b10p2_sub_kabaran.mp3",
+  "category": "muzik",
+  "duration": 2.6,
+  "loop": false,
+  "desc": "B10 P2 (korku): Ece cesedi görür: 2,6 sn kabaran sub."
  },
  "muzik/b5_donusum": {
   "file": "ses/muzik/b5_donusum.mp3",
