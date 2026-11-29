@@ -6,12 +6,47 @@
   "loop": false,
   "desc": "ElevenLabs SFX: monster jaws biting deep into flesh, wet crunch, horror"
  },
+ "efekt/0_kusma": {
+  "file": "ses/efekt/0_kusma.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: woman vomiting liquid splashing on tile floor"
+ },
+ "efekt/10_hayalet_kacis": {
+  "file": "ses/efekt/10_hayalet_kacis.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: ghost rising fast through ceiling, ethereal whoosh with distant wail"
+ },
+ "efekt/10_kan_sicrama": {
+  "file": "ses/efekt/10_kan_sicrama.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: wet blood splatter hitting a face"
+ },
  "efekt/10_kopma": {
   "file": "ses/efekt/10_kopma.mp3",
   "category": "efekt",
   "duration": 2.0,
   "loop": false,
   "desc": "ElevenLabs SFX: gruesome flesh tearing and neck bone snapping, wet, horror film"
+ },
+ "efekt/10_para_canta": {
+  "file": "ses/efekt/10_para_canta.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: heavy duffel bag full of cash dropped on tile floor"
+ },
+ "efekt/10_zombi_hirilti": {
+  "file": "ses/efekt/10_zombi_hirilti.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: male zombie low guttural growl with raspy breath"
  },
  "efekt/adim_kosu_1": {
   "file": "ses/efekt/adim_kosu_1.mp3",
