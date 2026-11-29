@@ -283,9 +283,28 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
 
 /* ------------------------------------------------------------------ bir karakter (rig + IK kollar + eşyalar) */
 export type KarCiz = { govde: React.ReactNode; on: React.ReactNode };
+const hexRgb = (h: string): number[] => { const x = h.replace("#", ""); const v = x.length === 3 ? x.split("").map((c) => c + c).join("") : x; return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+/** iki rengi karıştır (B10 hayalet dönüşümü) */
+export const renkKar = (a: string, b: string, k: number): string => {
+  if (k <= 0.001) return a;
+  const A = hexRgb(a), B = hexRgb(b), u = Math.min(1, k);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, "0")).join("");
+};
 export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, fps: number, t0f: number): KarCiz | null => {
   if (!q) return null;
-  const look = castById(id);
+  let look = castById(id);
+  // 7/24 B10: hayalete dönüşüm [t, göz, saç, ten, dudak, kolye, yüzen saç, elbise] (opt-in)
+  const hy = q.hayalet ? kfDuz(q.hayalet, tg, [0, 0, 0, 0, 0, 0, 0]) : null;
+  if (hy && hy.some((v) => v > 0.001)) {
+    const [hg, hs, ht, hd, hk, , he] = hy;
+    look = {
+      ...look, iris: renkKar(look.iris, "#0a080c", Math.min(1, hg * 2)), skin: renkKar(look.skin, "#dfe5e8", ht), skinShade: renkKar(look.skinShade, "#aab6c0", ht), blush: ht > 0.4 ? false : look.blush,
+      hair: { ...look.hair, color: renkKar(look.hair.color, "#f3f4f2", hs), shade: renkKar(look.hair.shade, "#c9ced4", hs) },
+      outfit: { ...look.outfit, top: renkKar(look.outfit.top, "#6e5a62", he ?? 0), topShade: renkKar(look.outfit.topShade, "#4e4048", he ?? 0), bottom: look.outfit.type === "dress" ? renkKar(look.outfit.bottom, "#dfe5e8", ht) : look.outfit.bottom },
+      makyaj: look.makyaj ? { ...look.makyaj, ruj: look.makyaj.ruj ? renkKar(look.makyaj.ruj, "#80848a", hd) : look.makyaj.ruj, far: look.makyaj.far ? renkKar(look.makyaj.far, "#3a3848", ht) : look.makyaj.far } : look.makyaj,
+      kolye: look.kolye ? renkKar(look.kolye, "#8a8a5a", Math.min(1, hk * 1.4)) : look.kolye,
+    };
+  }
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
@@ -335,6 +354,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined,
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
+        hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
       }} />
     </div>
   );
