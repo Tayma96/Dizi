@@ -29,28 +29,28 @@ O = "ses/ortam/"
 # (zaman, dosya, dB, seçenekler, not)  seçenekler: bus, pan(sayı | "salla" | (p0,p1)), fi, fo, off, dur, lp, ramp(dB0,dB1), gate
 OLAYLAR = [
     # --- ORTAM (market gecesi + floresan) ---
-    (0.00, O + "b8_market_gece.mp3", -6, dict(bus="ortam", dur=2.42, fo=0.005, gate=True), "Market gece ortamı; takılmalarda 70 ms boşluk"),
-    (2.42, O + "b8_market_gece.mp3", -34, dict(bus="ortam", off=2.42, dur=0.38, fi=0.005, fo=0.005), "Işık sönük: neredeyse sessiz"),
-    (2.80, O + "b8_market_gece.mp3", -6, dict(bus="ortam", off=2.80, dur=12.25, fi=0.005, fo=0.005), "Ortam döner; 15,05'te ÖLÜ KESİLİR"),
-    (18.00, O + "b8_market_gece.mp3", -9, dict(bus="ortam", off=18.0, dur=31.6, fi=2.5, fo=0.005), "Dünya yavaşça geri gelir (-3 dB alçak)"),
-    (49.60, O + "b8_market_gece.mp3", -9, dict(bus="ortam", off=49.6, dur=3.9, ramp=(-9, -16), fo=0.3), "Tırmalama dönerken ortam çekilir"),
-    (0.00, E + "b10_vizilti.mp3", -16, dict(bus="ortam", dur=2.42, fo=0.005, gate=True), "Floresan vızıltısı"),
-    (2.85, E + "b10_vizilti.mp3", -16, dict(bus="ortam", off=2.85, dur=12.2, fi=0.03, fo=0.005), "Floresan (röle açılınca)"),
-    (15.05, E + "b10_vizilti.mp3", -28, dict(bus="ortam", off=15.05, dur=2.95, fi=0.005, fo=0.01), "SESSİZLİKTE tek kalan: uzak vızıltı"),
-    (18.00, E + "b10_vizilti.mp3", -16, dict(bus="ortam", off=18.0, dur=4.3, fi=0.3, fo=0.005), "Floresan"),
-    (22.30, E + "b10_vizilti.mp3", -15, dict(bus="ortam", off=22.3, dur=20.3, pan="salla", fi=0.005, fo=0.005), "Sallanan lambayla vızıltı da L-R sallanır"),
-    (42.60, E + "b10_vizilti.mp3", -16, dict(bus="ortam", off=42.6, dur=10.9, ramp=(-16, -19), fi=0.005), "Floresan durulur"),
+    (0.00, O + "b8_market_gece.mp3", -10, dict(bus="ortam", dur=2.42, fo=0.005, gate=True), "Market gece ortamı; takılmalarda 70 ms boşluk"),
+    (2.42, O + "b8_market_gece.mp3", -38, dict(bus="ortam", off=2.42, dur=0.38, fi=0.005, fo=0.005), "Işık sönük: neredeyse sessiz"),
+    (2.80, O + "b8_market_gece.mp3", -10, dict(bus="ortam", off=2.80, dur=12.25, fi=0.005, fo=0.005), "Ortam döner; 15,05'te ÖLÜ KESİLİR"),
+    (18.00, O + "b8_market_gece.mp3", -13, dict(bus="ortam", off=18.0, dur=31.6, fi=2.5, fo=0.005), "Dünya yavaşça geri gelir (öncekinden -3 dB alçak)"),
+    (49.60, O + "b8_market_gece.mp3", -13, dict(bus="ortam", off=49.6, dur=3.9, ramp=(-13, -19), fo=0.3), "Tırmalama dönerken ortam çekilir"),
+    (0.00, E + "b10_vizilti.mp3", -18, dict(bus="ortam", dur=2.42, fo=0.005, gate=True), "Floresan vızıltısı"),
+    (2.85, E + "b10_vizilti.mp3", -18, dict(bus="ortam", off=2.85, dur=12.2, fi=0.03, fo=0.005), "Floresan (röle açılınca)"),
+    (15.05, E + "b10_vizilti.mp3", -30, dict(bus="ortam", off=15.05, dur=2.95, fi=0.005, fo=0.01), "SESSİZLİKTE tek kalan: uzak vızıltı"),
+    (18.00, E + "b10_vizilti.mp3", -18, dict(bus="ortam", off=18.0, dur=4.3, fi=0.3, fo=0.005), "Floresan"),
+    (22.30, E + "b10_vizilti.mp3", -17, dict(bus="ortam", off=22.3, dur=20.3, pan="salla", fi=0.005, fo=0.005), "Sallanan lambayla vızıltı da L-R sallanır"),
+    (42.60, E + "b10_vizilti.mp3", -18, dict(bus="ortam", off=42.6, dur=10.9, ramp=(-18, -22), fi=0.005), "Floresan durulur"),
     # --- 1) Açılış: baş dönüşü, stop-motion yaklaşma, karartma, jump scare ---
     (0.00, E + "b10p2_boyun_cit.mp3", -3, dict(pan=0.3), "Elif'in başı kamçı gibi döner: boyun çıtırtısı"),
     (0.02, E + "b8y3_donus.mp3", -12, dict(pan=0.3, dur=0.6, fo=0.1), "Baş dönüşü hava/saç savrulması"),
 ] + [
-    (t, E + f"b10p2_takilma_{i % 3 + 1}.mp3", -9 + i, dict(pan=round(0.25 - 0.05 * i, 2)), f"Stop-motion takılma {i + 1} (+floresan pırpırı)")
+    (t, E + f"b10p2_takilma_{i % 3 + 1}.mp3", -12 + i, dict(pan=round(0.25 - 0.05 * i, 2)), f"Stop-motion takılma {i + 1} (+floresan pırpırı)")
     for i, t in enumerate(TAKILMA)
 ] + [
     (0.00, M + "b10p2_drone_metal.mp3", -22, dict(bus="muzik", dur=2.42, fo=0.005, gate=True), "İnce metal drone, takılmalarla kesik kesik"),
     (2.40, E + "b10p2_role_kapa.mp3", -6, {}, "Röle 'tık': ışık SÖNER, her şey susar"),
     (2.80, E + "b10p2_role_ac.mp3", -6, {}, "Röle 'tık-tık', ışık pırpırla yanar"),
-    (2.80, M + "b10p2_sting_ani.mp3", -4, dict(bus="muzik"), "JUMP SCARE: Elif tavan köşesinde"),
+    (2.80, M + "b10p2_sting_ani.mp3", 0, dict(bus="muzik"), "JUMP SCARE: Elif tavan köşesinde"),
     # --- 2) Isırık ifşası ---
     (3.00, M + "b10p2_drone_alt.mp3", -16, dict(bus="muzik", dur=9.6, fi=2.0, ramp=(-16, -10), fo=0.005), "Alçak drone kabarır; 12,6'da ölü kesilir"),
     (5.00, M + "b10p2_drone_metal.mp3", -22, dict(bus="muzik", off=2.0, dur=7.6, fi=2.5, ramp=(-22, -15), fo=0.005), "Metal drone katmanı"),
@@ -79,7 +79,7 @@ OLAYLAR = [
     (14.00, E + "b10p2_gerilme.mp3", -8, dict(pan=0.25), "GÖLGE: çekiş, doku gerilir"),
     (14.60, E + "b10_kopma_bogk.mp3", -2, dict(pan=0.25), "KOPMA: boğuk-kısa"),
     (15.00, E + "b10_kan_sicrama.mp3", -3, dict(pan=-0.1, dur=0.3, fo=0.05), "Kan Ece'nin yüzüne: SON SES, sonra kesme"),
-    (15.05, E + "b10p2_cinlama.mp3", -28, dict(dur=6.5, fo=1.5), "Kulak çınlaması (tinnitus), yavaş söner"),
+    (15.05, E + "b10p2_cinlama.mp3", -25, dict(dur=6.5, fo=1.5), "Kulak çınlaması (tinnitus), yavaş söner"),
     (16.30, E + "b10p2_damla.mp3", -10, dict(pan=-0.1), "Tek damla"),
     (17.55, E + "b10p2_ceset_gum.mp3", -2, dict(pan=-0.05), "Ceset 'güm', Ece'nin ayak dibine (görülmez)"),
     # --- 4) Ceset eli, çatlak saat ---
@@ -124,7 +124,7 @@ OLAYLAR = [
     (40.90, E + "b10p2_agir_adim.mp3", -12, dict(pan=0.35), "Adım"),
     (41.20, E + "kapi_gicirti.mp3", -14, dict(pan=0.35, lp=3000), "Kapı yavaşça kapanır"),
     (42.20, E + "b10p2_mandal_tik.mp3", -6, dict(pan=0.35), "Yumuşak mandal 'tık'"),
-    (42.60, M + "b10p2_sub_kabaran.mp3", -6, dict(bus="muzik", off=1.0, dur=1.3, fo=0.05), "Ece döner, cesedi görür: sub kabarır, öğürmede kesilir"),
+    (42.60, M + "b10p2_sub_kabaran.mp3", -9, dict(bus="muzik", off=1.0, dur=1.3, fo=0.05), "Ece döner, cesedi görür: sub kabarır, öğürmede kesilir"),
     (43.90, V + "B_05.mp3", 0, dict(bus="diyalog", pan=-0.1), "E1 Ece öğürür (3 öğürme)"),
     (44.45, E + "b10p2_diz.mp3", -8, dict(pan=-0.1), "Diz çöker"),
     (45.75, E + "b10_kusma_dolgun.mp3", -6, dict(pan=-0.2), "Kusma (kadraj dışı)"),
@@ -202,6 +202,11 @@ def render():
         mono = x.mean(1)
         st = np.stack([mono * np.cos(a), mono * np.sin(a)], 1) * np.sqrt(2) if "pan" in o else x
         bus[o.get("bus", "efekt")][i0: i0 + m] += st * amp[:, None]
+    # müzik diyalog altında ~-7 dB kısılır (motorun otomatik ducking'i ile aynı); 0,15 sn atak, 0,4 sn bırakma
+    act = (np.abs(bus["diyalog"]).max(1) > 10 ** (-40 / 20)).astype(float)
+    act = np.convolve(act, np.ones(int(0.25 * SR)), "same") > 0
+    duck = sg.lfilter([1 - np.exp(-1 / (0.15 * SR))], [1, -np.exp(-1 / (0.15 * SR))], act.astype(float))
+    bus["muzik"] *= (10 ** (-7 * np.clip(duck, 0, 1) / 20))[:, None]
     return bus
 
 
@@ -217,8 +222,8 @@ def yaz(x, rel, gain):
     wav = os.path.join(PUB, rel[:-4] + ".wav")
     y = x * gain
     sf.write(wav, y.astype(np.float32), SR)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "alimiter=limit=0.79:level=false:attack=1:release=60",
-                    "-ar", str(SR), "-c:a", "libmp3lame", "-b:a", "256k", os.path.join(PUB, rel)], check=True, stdin=subprocess.DEVNULL)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "alimiter=limit=0.66:level=false:attack=1:release=60",
+                    "-ar", str(SR), "-c:a", "libmp3lame", "-b:a", "320k", os.path.join(PUB, rel)], check=True, stdin=subprocess.DEVNULL)
     os.remove(wav)
     return lufs(os.path.join(PUB, rel))
 
@@ -252,6 +257,12 @@ if __name__ == "__main__":
     os.remove(tmp)
     g = 10 ** ((-14.0 - i) / 20)
     print("ham I", i, "kazanç dB", round(20 * np.log10(g), 2))
+    for _ in range(3):  # sınırlayıcı sonrası -14 LUFS'a yakınsat
+        i2, _tp = yaz(tam, "ses/efekt/b10p2_tam_ref.mp3", g)
+        if abs(i2 + 14) < 0.2:
+            break
+        g *= 10 ** ((-14.0 - i2) / 20)
+    print("son kazanç dB", round(20 * np.log10(g), 2))
     res = {
         "efekt/b10p2_tam_ref": yaz(tam, "ses/efekt/b10p2_tam_ref.mp3", g),
         "efekt/b10p2_kok": yaz(kok, "ses/efekt/b10p2_kok.mp3", g),

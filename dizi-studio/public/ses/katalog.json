@@ -307,6 +307,13 @@
   "loop": false,
   "desc": "B10 P2 (korku): altın kalp atışı: derin 'tum-tum' + metalik çan halkası (196 Hz, inharmonik)."
  },
+ "efekt/b10p2_kok": {
+  "file": "ses/efekt/b10p2_kok.mp3",
+  "category": "efekt",
+  "duration": 53.5,
+  "loop": false,
+  "desc": "B10 P2: ortam + efekt + müzik (diyalogsuz), tam_ref ile aynı kazanç; motorda tek katman olarak kullanılabilir."
+ },
  "efekt/b10p2_kol_uzanma": {
   "file": "ses/efekt/b10p2_kol_uzanma.mp3",
   "category": "efekt",
@@ -383,6 +390,13 @@
   "duration": 0.42,
   "loop": false,
   "desc": "B10 P2 (korku): stop-motion takılma darbesi 3: tok vuruş + kare tıkı + floresan pırpırı."
+ },
+ "efekt/b10p2_tam_ref": {
+  "file": "ses/efekt/b10p2_tam_ref.mp3",
+  "category": "efekt",
+  "duration": 53.5,
+  "loop": false,
+  "desc": "B10 P2: BÜTÜN ses (diyalog dahil) referans ön-miks, -14 LUFS, 48 kHz, 53,5 sn."
  },
  "efekt/b10p2_tavan_dalga": {
   "file": "ses/efekt/b10p2_tavan_dalga.mp3",
@@ -2378,6 +2392,13 @@
   "duration": 10.5,
   "loop": false,
   "desc": "B10 P2 (korku): jenerik_tema motifinin ilk 5 notası, alt oktav, akordu kayan/bant titremeli çan (bozuk leitmotif)."
+ },
+ "muzik/b10p2_muzik": {
+  "file": "ses/muzik/b10p2_muzik.mp3",
+  "category": "muzik",
+  "duration": 53.5,
+  "loop": false,
+  "desc": "B10 P2: yalnız müzik/drone (sessizlikler dahil), tam_ref ile aynı kazanç."
  },
  "muzik/b10p2_riser_ters": {
   "file": "ses/muzik/b10p2_riser_ters.mp3",
