@@ -10,25 +10,46 @@
 import React from "react";
 import { random } from "remotion";
 
-const CAM = { x: 1.9, y: 1.45, z: -3.4 };
-const HEDEF = { x: 1.0, z: 1.0 };
-const F = 1600, VX = 540, VY = 900;
-const TH = Math.atan2(HEDEF.x - CAM.x, HEDEF.z - CAM.z);
-const SN = Math.sin(TH), CS = Math.cos(TH);
+/** B10: kamera artık parametrik (yanKamAyarla): konum + hedef (pitch hedef yüksekliğinden) + odak + ufuk; varsayılan B8/B9 yan açısı */
+const VARS = { x: 1.9, y: 1.45, z: -3.4, hx: 1.0, hy: 1.45, hz: 1.0, f: 1600, vx: 540, vy: 900, roll: 0 };
+let CAM = { x: VARS.x, y: VARS.y, z: VARS.z };
+let F = VARS.f, VX = VARS.vx, VY = VARS.vy;
+let SN = 0, CS = 1, PS = 0, PC = 1, RS = 0, RC = 1;
+const kur = (k: typeof VARS) => {
+  CAM = { x: k.x, y: k.y, z: k.z };
+  F = k.f; VX = k.vx; VY = k.vy;
+  const th = Math.atan2(k.hx - k.x, k.hz - k.z);
+  SN = Math.sin(th); CS = Math.cos(th);
+  const ph = Math.atan2(k.hy - k.y, Math.hypot(k.hx - k.x, k.hz - k.z));
+  PS = Math.sin(ph); PC = Math.cos(ph);
+  RS = Math.sin((k.roll * Math.PI) / 180); RC = Math.cos((k.roll * Math.PI) / 180);
+};
+kur(VARS);
+/** B10: yan dünyasının kamerasını değiştir (her karede görünüm çiziminden ÖNCE çağrılır). Boş → varsayılan B8/B9 açısı. */
+export const yanKamAyarla = (k?: Partial<typeof VARS>) => kur({ ...VARS, ...(k ?? {}) });
 type P2 = [number, number];
+/** kamera uzayı: [sağ, yukarı, ileri] */
+const kamU = (X: number, Y: number, Z: number): [number, number, number] => {
+  const dx = X - CAM.x, dy = Y - CAM.y, dz = Z - CAM.z;
+  const fw = dx * SN + dz * CS;              // yatay ileri
+  const r = dx * CS - dz * SN;
+  return [r, dy * PC - fw * PS, fw * PC + dy * PS];
+};
 /** dünya (m) → ekran (px, 1080×1920 dünya tuvali) */
 export const yanP = (X: number, Y: number, Z: number): P2 => {
-  const dx = X - CAM.x, dz = Z - CAM.z;
-  const d = Math.max(0.2, dx * SN + dz * CS);
-  const r = dx * CS - dz * SN;
-  return [VX + (F * r) / d, VY - (F * (Y - CAM.y)) / d];
+  const [r, u, d0] = kamU(X, Y, Z);
+  const d = Math.max(0.12, d0);
+  const sx = (F * r) / d, sy = (F * u) / d;
+  return [VX + sx * RC - sy * RS, VY - (sx * RS + sy * RC)];
 };
-/** derinlik (m): karakter boyu için */
-export const yanD = (X: number, Z: number) => (X - CAM.x) * SN + (Z - CAM.z) * CS;
+/** derinlik (m): karakter boyu için (göz hizası ~1.2 m) */
+export const yanD = (X: number, Z: number, Y = 1.0) => Math.max(0.12, kamU(X, Y, Z)[2]);
+/** odak uzaklığı (px): ölçek hesapları için */
+export const yanF = () => F;
 /** karakter işareti: ayak noktası + rig boyu (göz hizası ~ boy·0.93 m) */
 export const yanIsaret = (X: number, Z: number, boy = 1.62): [number, number, number] => {
   const [x, y] = yanP(X, 0, Z);
-  const px = (F * boy * 0.93) / yanD(X, Z);
+  const px = (F * boy * 0.93) / yanD(X, Z, boy * 0.5);
   return [x, y, (px / 765) * 1000];
 };
 const pl = (pts: P2[]) => `M ${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L ")} Z`;
@@ -59,6 +80,8 @@ export const yanKapiBosluk = (): P2[] => [yanP(DX1, 0, WZ), yanP(DX2, 0, WZ), ya
 /** kapı kolu ekran noktası (kamera hedefi için) */
 export const YAN_KOL: P2 = yanP(DX1 + 0.1, 1.0, WZ);
 export const YAN_KAPI: P2 = yanP((DX1 + DX2) / 2, 1.05, WZ);
+/** B10: o anki kamerayla depo kapısı merkezi */
+export const yanKapiNokta = (): P2 => yanP((DX1 + DX2) / 2, 1.05, WZ);
 
 /* ------------------------------------------------------------------ arka plan */
 /** B9 P2: kapı altı gölgeleri (0..1 kapı boyunca aralıklar): [ışık, ayakMerkez, ayakGenişlik, patiMerkez, patiGenişlik, ayakOpaklık] */
