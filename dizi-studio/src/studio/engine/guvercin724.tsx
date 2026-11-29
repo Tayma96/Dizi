@@ -11,6 +11,8 @@ import React from "react";
 import type { Viseme } from "../rig/types";
 
 const O = "#2b1d1a";
+/** çizgi telafisi: küçük ölçekte çizgiler kılcal kalmasın (dünya biriminde ~2,6) */
+const CK = React.createContext(1);
 const SW = 4;
 const R = {
   govde: "#7a879c", govdeA: "#9aa6b8", govdeK: "#5b677d", govdeKK: "#4a5468", isik: "#c3ccd8",
@@ -50,12 +52,15 @@ const uzuv = (A: P, B: P, wa: number, wm: number, wb: number, kasYan = 0.4) => {
   return `M ${p(A, wa, 1)} Q ${p(M, wm * 1.08, 1)} ${p(B, wb, 1)} L ${p(B, wb, -1)} Q ${p(M, wm * 1.08, -1)} ${p(A, wa, -1)} Z`;
 };
 /** iki katmanlı çizim: önce koyu dış hat, sonra dolgu → parçalar arasında dikiş kalmaz */
-const Iki: React.FC<{ d: string[]; fill: string; sw?: number }> = ({ d, fill, sw = SW }) => (
+const Iki: React.FC<{ d: string[]; fill: string; sw?: number }> = ({ d, fill, sw = SW }) => {
+  const ck = React.useContext(CK);
+  return (
   <>
-    {d.map((x, i) => <path key={`o${i}`} d={x} fill={O} stroke={O} strokeWidth={sw * 2} strokeLinejoin="round" />)}
+    {d.map((x, i) => <path key={`o${i}`} d={x} fill={O} stroke={O} strokeWidth={(sw * 2) * ck} strokeLinejoin="round" />)}
     {d.map((x, i) => <path key={`f${i}`} d={x} fill={fill} />)}
   </>
-);
+  );
+};
 const caps = (x1: number, y1: number, x2: number, y2: number, r: number) => {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = (-dy / L) * r, ny = (dx / L) * r;
   return `M ${x1 + nx} ${y1 + ny} L ${x2 + nx} ${y2 + ny} A ${r} ${r} 0 0 0 ${x2 - nx} ${y2 - ny} L ${x1 - nx} ${y1 - ny} A ${r} ${r} 0 0 0 ${x1 + nx} ${y1 + ny} Z`;
@@ -63,6 +68,7 @@ const caps = (x1: number, y1: number, x2: number, y2: number, r: number) => {
 
 /** el (sırt görünüşü): bilek orijinde, parmaklar +x; ayna: başparmak −y tarafında */
 const El: React.FC<{ tip: ElT["tip"]; ayna: boolean }> = ({ tip, ayna }) => {
+  const ck = React.useContext(CK);
   const s = ayna ? -1 : 1;
   const F: [number, number, number, number, number, number][] =
     tip === "acik" ? [[-19, 50, 26, 22, -0.22, 7.4], [-6, 54, 30, 24, -0.06, 7.8], [7, 53, 28, 23, 0.08, 7.6], [19, 48, 22, 18, 0.24, 6.8]]
@@ -85,20 +91,21 @@ const El: React.FC<{ tip: ElT["tip"]; ayna: boolean }> = ({ tip, ayna }) => {
   return (
     <g transform={`scale(1 ${s})`}>
       <Iki d={parca} fill={R.ten} sw={3.4} />
-      <path d="M 0 16 C 16 22 36 24 50 20" stroke={R.tenK} strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
-      {bogum.map(([x, y], i) => <path key={i} d={`M ${x - 3} ${y - 4} q 3 4 0 8`} stroke={R.tenKK} strokeWidth={2} fill="none" opacity={0.7} />)}
+      <path d="M 0 16 C 16 22 36 24 50 20" stroke={R.tenK} strokeWidth={(5) * ck} fill="none" opacity={0.7} strokeLinecap="round" />
+      {bogum.map(([x, y], i) => <path key={i} d={`M ${x - 3} ${y - 4} q 3 4 0 8`} stroke={R.tenKK} strokeWidth={(2) * ck} fill="none" opacity={0.7} />)}
       {tirnak.map((n, i) => (
-        <ellipse key={`t${i}`} cx={n.x} cy={n.y} rx={n.r * 0.62} ry={n.r * 0.55} fill={R.tirnak} stroke={R.tenK} strokeWidth={1.4} transform={`rotate(${n.a} ${n.x} ${n.y})`} />
+        <ellipse key={`t${i}`} cx={n.x} cy={n.y} rx={n.r * 0.62} ry={n.r * 0.55} fill={R.tirnak} stroke={R.tenK} strokeWidth={(1.4) * ck} transform={`rotate(${n.a} ${n.x} ${n.y})`} />
       ))}
-      <ellipse cx={b3[0] - 3} cy={b3[1]} rx={5} ry={4.4} fill={R.tirnak} stroke={R.tenK} strokeWidth={1.4} />
-      <path d="M 6 -6 Q 22 -8 34 -14 M 8 6 Q 24 6 36 2" stroke={R.tenK} strokeWidth={2} fill="none" opacity={0.55} />
-      <path d="M 2 -14 l 4 -5 M 10 -16 l 4 -5 M 18 -16 l 4 -5" stroke={R.kil} strokeWidth={1.6} opacity={0.5} />
+      <ellipse cx={b3[0] - 3} cy={b3[1]} rx={5} ry={4.4} fill={R.tirnak} stroke={R.tenK} strokeWidth={(1.4) * ck} />
+      <path d="M 6 -6 Q 22 -8 34 -14 M 8 6 Q 24 6 36 2" stroke={R.tenK} strokeWidth={(2) * ck} fill="none" opacity={0.55} />
+      <path d="M 2 -14 l 4 -5 M 10 -16 l 4 -5 M 18 -16 l 4 -5" stroke={R.kil} strokeWidth={(1.6) * ck} opacity={0.5} />
     </g>
   );
 };
 
 /** dudaklar (ağız merkezi orijinde). v: viseme; kose: + gülümser, − düşer */
 const Dudak: React.FC<{ v: Viseme | null; kose: number; uid: string }> = ({ v, kose, uid }) => {
+  const ck = React.useContext(CK);
   const sh: Record<Viseme, { w: number; h: number; dis?: boolean; dil?: boolean; f?: boolean }> = {
     X: { w: 1, h: 0 }, M: { w: 0.95, h: 0 }, A: { w: 0.92, h: 46, dis: true, dil: true }, E: { w: 1.02, h: 24, dis: true },
     I: { w: 1.05, h: 14, dis: true }, O: { w: 0.68, h: 34, dil: true }, U: { w: 0.54, h: 18 }, F: { w: 0.97, h: 10, f: true }, L: { w: 0.95, h: 18, dis: true, dil: true },
@@ -133,33 +140,33 @@ const Dudak: React.FC<{ v: Viseme | null; kose: number; uid: string }> = ({ v, k
           <path d={agiz} fill={R.ic} />
           <g clipPath={`url(#${uid}ag)`}>
             {s.dis || s.f ? <rect x={-W * 0.56} y={-u - 6} width={W * 1.12} height={s.f ? 14 : 16} rx={5} fill={R.dis} /> : null}
-            {s.dis ? <path d={`M ${-W * 0.2} ${-u - 6} v 18 M 0 ${-u - 6} v 18 M ${W * 0.2} ${-u - 6} v 18`} stroke="#dcd5c8" strokeWidth={2} /> : null}
+            {s.dis ? <path d={`M ${-W * 0.2} ${-u - 6} v 18 M 0 ${-u - 6} v 18 M ${W * 0.2} ${-u - 6} v 18`} stroke="#dcd5c8" strokeWidth={(2) * ck} /> : null}
             {s.dil ? <ellipse cx={0} cy={d + 12} rx={W * 0.42} ry={18} fill={R.dil} /> : null}
           </g>
         </g>
       ) : null}
       {/* alt dudak */}
-      <path d={`${altUst} ${altAlt} Z`} fill={R.dudak} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+      <path d={`${altUst} ${altAlt} Z`} fill={R.dudak} stroke={O} strokeWidth={(SW) * ck} strokeLinejoin="round" />
       <g clipPath={`url(#${uid}al)`}>
         <ellipse cx={W * 0.18} cy={LT * 1.18 + d} rx={W * 0.95} ry={LT * 0.4} fill={R.dudakK} opacity={0.5} />
         <ellipse cx={-0.2 * W} cy={LT * 0.5 + d} rx={0.3 * W} ry={10 * kal} fill={R.dudakA} opacity={0.9} />
         {[-0.55, -0.32, -0.1, 0.12, 0.34, 0.56].map((k, i) => (
-          <path key={i} d={`M ${k * W} ${LT * 0.18 + d} q ${2 + i} ${LT * 0.4} ${-1} ${LT * 0.78}`} stroke={R.dudakK} strokeWidth={2} fill="none" opacity={0.45} />
+          <path key={i} d={`M ${k * W} ${LT * 0.18 + d} q ${2 + i} ${LT * 0.4} ${-1} ${LT * 0.78}`} stroke={R.dudakK} strokeWidth={(2) * ck} fill="none" opacity={0.45} />
         ))}
       </g>
       <ellipse cx={-0.24 * W} cy={LT * 0.44 + d} rx={0.1 * W} ry={4.2} fill={R.dudakP} opacity={0.95} />
       <ellipse cx={-0.08 * W} cy={LT * 0.5 + d} rx={0.035 * W} ry={2.6} fill={R.dudakP} opacity={0.8} />
-      {s.f ? <rect x={-W * 0.42} y={-2} width={W * 0.84} height={12} rx={4} fill={R.dis} stroke={O} strokeWidth={2.5} /> : null}
+      {s.f ? <rect x={-W * 0.42} y={-2} width={W * 0.84} height={12} rx={4} fill={R.dis} stroke={O} strokeWidth={(2.5) * ck} /> : null}
       {/* üst dudak */}
-      <path d={`${ustUst} ${ustAlt} Z`} fill={`url(#${uid}dg)`} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+      <path d={`${ustUst} ${ustAlt} Z`} fill={`url(#${uid}dg)`} stroke={O} strokeWidth={(SW) * ck} strokeLinejoin="round" />
       <g clipPath={`url(#${uid}ul)`}>
         {[-0.5, -0.25, 0.25, 0.5].map((k, i) => (
-          <path key={i} d={`M ${k * W} ${-UT * 0.9 - u} q 2 ${UT * 0.4} 0 ${UT * 0.75}`} stroke={R.dudakK} strokeWidth={1.8} fill="none" opacity={0.4} />
+          <path key={i} d={`M ${k * W} ${-UT * 0.9 - u} q 2 ${UT * 0.4} 0 ${UT * 0.75}`} stroke={R.dudakK} strokeWidth={(1.8) * ck} fill="none" opacity={0.4} />
         ))}
       </g>
-      <path d={`M ${-0.56 * W} ${-UT * 0.52 - u} Q ${-0.3 * W} ${-UT * 0.88 - u} -10 ${-UT * 0.66 - u}`} stroke={R.dudakA} strokeWidth={5} strokeLinecap="round" fill="none" opacity={0.85} />
-      {!acik ? <path d={`M ${L + 4} ${kY} C ${-0.5 * W} ${8} ${0.5 * W} ${8} ${Rr - 4} ${kY}`} stroke={O} strokeWidth={3.6} fill="none" strokeLinecap="round" /> : null}
-      <path d={`M ${L - 5} ${kY - 10} q -7 10 0 20 M ${Rr + 5} ${kY - 10} q 7 10 0 20`} stroke={R.dudakK} strokeWidth={2.6} fill="none" opacity={0.55} />
+      <path d={`M ${-0.56 * W} ${-UT * 0.52 - u} Q ${-0.3 * W} ${-UT * 0.88 - u} -10 ${-UT * 0.66 - u}`} stroke={R.dudakA} strokeWidth={(5) * ck} strokeLinecap="round" fill="none" opacity={0.85} />
+      {!acik ? <path d={`M ${L + 4} ${kY} C ${-0.5 * W} ${8} ${0.5 * W} ${8} ${Rr - 4} ${kY}`} stroke={O} strokeWidth={(3.6) * ck} fill="none" strokeLinecap="round" /> : null}
+      <path d={`M ${L - 5} ${kY - 10} q -7 10 0 20 M ${Rr + 5} ${kY - 10} q 7 10 0 20`} stroke={R.dudakK} strokeWidth={(2.6) * ck} fill="none" opacity={0.55} />
     </g>
   );
 };
@@ -181,12 +188,16 @@ export type GuvercinProps = {
   adim?: number;
   hiz?: number;
   guruldama?: number;
+  /** boy (cm, gagadan ayağa). Kullanıcı kararı: normal güvercinin %50 fazlası ≈ 45 cm (Ece ≈ 165 cm). Çizim 151 cm'de tasarlandı. */
+  boy?: number;
   uid?: string;
 };
 
 export const Guvercin: React.FC<GuvercinProps> = ({
-  t, viseme = null, poz = "karin", poz2, pozK = 0, kapak = 0, kas = 0, bak = [0, 0], kose = 0, kizar = 0, bas = 0.25, adim = 0, hiz = 0, guruldama = 0, uid = "gv",
+  t, viseme = null, poz = "karin", poz2, pozK = 0, kapak = 0, kas = 0, bak = [0, 0], kose = 0, kizar = 0, bas = 0.25, adim = 0, hiz = 0, guruldama = 0, boy = 45, uid = "gv",
 }) => {
+  const olcek = boy / 151;
+  const ck = Math.max(1, 0.65 / olcek);
   const nefes = Math.sin((t * 2 * Math.PI) / 3.2);
   const gur = guruldama * Math.sin(t * 38) * 2.4;
   const yal = hiz * 14 * Math.sin(adim);
@@ -218,17 +229,17 @@ export const Guvercin: React.FC<GuvercinProps> = ({
     return (
       <g key={`b${s}`}>
         <Iki d={[sirt, ...parm]} fill={R.ten} />
-        <path d={`M ${fx(-30)} ${fy - 24} C ${fx(0)} ${fy - 18} ${fx(30)} ${fy - 18} ${fx(56)} ${fy - 22}`} stroke={R.tenK} strokeWidth={4} fill="none" opacity={0.6} />
-        <path d={`M ${fx(-4)} ${fy - 66} Q ${fx(-10)} ${fy - 46} ${fx(-22)} ${fy - 30}`} stroke={R.tenK} strokeWidth={3} fill="none" opacity={0.55} />
-        {T.map(([px, rx], i) => <ellipse key={i} cx={fx(px)} cy={fy - 8} rx={rx * 0.58} ry={rx * 0.42} fill={R.tirnak} stroke={R.tenK} strokeWidth={1.3} />)}
+        <path d={`M ${fx(-30)} ${fy - 24} C ${fx(0)} ${fy - 18} ${fx(30)} ${fy - 18} ${fx(56)} ${fy - 22}`} stroke={R.tenK} strokeWidth={(4) * ck} fill="none" opacity={0.6} />
+        <path d={`M ${fx(-4)} ${fy - 66} Q ${fx(-10)} ${fy - 46} ${fx(-22)} ${fy - 30}`} stroke={R.tenK} strokeWidth={(3) * ck} fill="none" opacity={0.55} />
+        {T.map(([px, rx], i) => <ellipse key={i} cx={fx(px)} cy={fy - 8} rx={rx * 0.58} ry={rx * 0.42} fill={R.tirnak} stroke={R.tenK} strokeWidth={(1.3) * ck} />)}
         <Iki d={[baldir]} fill={R.ten} />
-        <path d={`M ${x + 20} ${ust + 12} C ${x + 34} ${ust + 60} ${x + 28} ${bilek - 40} ${x + 16} ${bilek - 4}`} stroke={R.tenK} strokeWidth={9} fill="none" opacity={0.55} strokeLinecap="round" />
-        <path d={`M ${x - 22} ${ust + 20} C ${x - 30} ${ust + 60} ${x - 26} ${bilek - 50} ${x - 18} ${bilek - 20}`} stroke={R.tenA} strokeWidth={6} fill="none" opacity={0.6} strokeLinecap="round" />
-        <path d={`M ${x + s * 20} ${bilek - 12} q ${s * 6} 4 ${s * 2} 10`} stroke={R.tenKK} strokeWidth={2.4} fill="none" opacity={0.7} />
+        <path d={`M ${x + 20} ${ust + 12} C ${x + 34} ${ust + 60} ${x + 28} ${bilek - 40} ${x + 16} ${bilek - 4}`} stroke={R.tenK} strokeWidth={(9) * ck} fill="none" opacity={0.55} strokeLinecap="round" />
+        <path d={`M ${x - 22} ${ust + 20} C ${x - 30} ${ust + 60} ${x - 26} ${bilek - 50} ${x - 18} ${bilek - 20}`} stroke={R.tenA} strokeWidth={(6) * ck} fill="none" opacity={0.6} strokeLinecap="round" />
+        <path d={`M ${x + s * 20} ${bilek - 12} q ${s * 6} 4 ${s * 2} 10`} stroke={R.tenKK} strokeWidth={(2.4) * ck} fill="none" opacity={0.7} />
         {Array.from({ length: 12 }).map((_, i) => {
           const yy = ust + 22 + (i % 6) * ((bilek - ust - 44) / 5);
           const xx = x - 22 + ((i * 41) % 44);
-          return <path key={i} d={`M ${xx} ${yy} l ${(i % 2 ? 1 : -1) * 5} -8`} stroke={R.kil} strokeWidth={1.8} opacity={0.55} strokeLinecap="round" />;
+          return <path key={i} d={`M ${xx} ${yy} l ${(i % 2 ? 1 : -1) * 5} -8`} stroke={R.kil} strokeWidth={(1.8) * ck} opacity={0.55} strokeLinecap="round" />;
         })}
       </g>
     );
@@ -247,25 +258,25 @@ export const Guvercin: React.FC<GuvercinProps> = ({
     return (
       <g key={`k${s}`}>
         <Iki d={[ust, alt, dirsek]} fill={R.ten} />
-        <path d={`M ${E[0] + nx * 14 * yon} ${E[1] + ny * 14 * yon} L ${H[0] + nx * 10 * yon} ${H[1] + ny * 10 * yon}`} stroke={R.tenK} strokeWidth={9} strokeLinecap="round" opacity={0.6} />
-        <path d={`M ${lerp(S[0], E[0], 0.3) - nx * 12 * yon} ${lerp(S[1], E[1], 0.3) - ny * 12 * yon} L ${lerp(S[0], E[0], 0.85) - nx * 10 * yon} ${lerp(S[1], E[1], 0.85) - ny * 10 * yon}`} stroke={R.tenA} strokeWidth={7} strokeLinecap="round" opacity={0.6} />
+        <path d={`M ${E[0] + nx * 14 * yon} ${E[1] + ny * 14 * yon} L ${H[0] + nx * 10 * yon} ${H[1] + ny * 10 * yon}`} stroke={R.tenK} strokeWidth={(9) * ck} strokeLinecap="round" opacity={0.6} />
+        <path d={`M ${lerp(S[0], E[0], 0.3) - nx * 12 * yon} ${lerp(S[1], E[1], 0.3) - ny * 12 * yon} L ${lerp(S[0], E[0], 0.85) - nx * 10 * yon} ${lerp(S[1], E[1], 0.85) - ny * 10 * yon}`} stroke={R.tenA} strokeWidth={(7) * ck} strokeLinecap="round" opacity={0.6} />
         {Array.from({ length: 9 }).map((_, i) => {
           const k = 0.12 + (i / 9) * 0.78, o = ((i * 37) % 26) - 13;
-          return <path key={i} d={`M ${lerp(E[0], H[0], k) + nx * o} ${lerp(E[1], H[1], k) + ny * o} l ${(dx / L) * 7 + 2} ${(dy / L) * 7 - 3}`} stroke={R.kil} strokeWidth={1.7} opacity={0.55} strokeLinecap="round" />;
+          return <path key={i} d={`M ${lerp(E[0], H[0], k) + nx * o} ${lerp(E[1], H[1], k) + ny * o} l ${(dx / L) * 7 + 2} ${(dy / L) * 7 - 3}`} stroke={R.kil} strokeWidth={(1.7) * ck} opacity={0.55} strokeLinecap="round" />;
         })}
         <g transform={`translate(${H[0]} ${H[1]}) rotate(${el.a + (s > 0 ? sallaA : 0)})`}>
           <El tip={el.tip} ayna={Math.cos((el.a * Math.PI) / 180) >= 0} />
         </g>
         {/* kanadın üst kapağı kolun kökünü örter (kol kanat altından çıkar) */}
         <g transform={`translate(${gx} ${gY}) scale(${s} 1)`}>
-          <path d="M 150 -650 C 222 -610 272 -556 288 -470 Q 274 -436 258 -458 Q 244 -430 226 -454 Q 210 -428 194 -452 Q 186 -444 182 -460 C 172 -530 160 -592 150 -650 Z" fill={R.kanat} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+          <path d="M 150 -650 C 222 -610 272 -556 288 -470 Q 274 -436 258 -458 Q 244 -430 226 -454 Q 210 -428 194 -452 Q 186 -444 182 -460 C 172 -530 160 -592 150 -650 Z" fill={R.kanat} stroke={O} strokeWidth={(SW) * ck} strokeLinejoin="round" />
           <g clipPath={`url(#${uid}kn)`}>
             {[[-600, 2], [-548, 3], [-500, 3]].map(([y, n], r) => Array.from({ length: n }).map((_, c) => {
               const x = 182 + c * 30 + r * 6;
-              return <path key={`${r}${c}`} d={`M ${x - 14} ${y} Q ${x} ${y + 18} ${x + 14} ${y}`} stroke={R.kanatK} strokeWidth={2.4} fill="none" opacity={0.7} />;
+              return <path key={`${r}${c}`} d={`M ${x - 14} ${y} Q ${x} ${y + 18} ${x + 14} ${y}`} stroke={R.kanatK} strokeWidth={(2.4) * ck} fill="none" opacity={0.7} />;
             }))}
           </g>
-          <path d="M 168 -620 C 214 -584 254 -540 270 -490" stroke={R.kanatA} strokeWidth={6} fill="none" opacity={0.75} strokeLinecap="round" />
+          <path d="M 168 -620 C 214 -584 254 -540 270 -490" stroke={R.kanatA} strokeWidth={(6) * ck} fill="none" opacity={0.75} strokeLinecap="round" />
         </g>
       </g>
     );
@@ -282,25 +293,26 @@ export const Guvercin: React.FC<GuvercinProps> = ({
     });
     return (
       <g key={`w${s}`} transform={`scale(${s} 1)`}>
-        {uc.map((d, i) => <path key={i} d={d} fill={i % 2 ? R.ucTuy : "#475163"} stroke={O} strokeWidth={3.2} strokeLinejoin="round" />)}
-        <path d={ortu} fill={R.kanat} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+        {uc.map((d, i) => <path key={i} d={d} fill={i % 2 ? R.ucTuy : "#475163"} stroke={O} strokeWidth={(3.2) * ck} strokeLinejoin="round" />)}
+        <path d={ortu} fill={R.kanat} stroke={O} strokeWidth={(SW) * ck} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}kn)`}>
         {[[-610, 3], [-560, 4], [-505, 4], [-450, 4]].map(([y, n], r) =>
           Array.from({ length: n }).map((_, c) => {
             const x = 176 + c * 30 + r * 4 + (y < -580 ? 8 : 0);
-            return <path key={`${r}${c}`} d={`M ${x - 14} ${y} Q ${x} ${y + 18} ${x + 14} ${y}`} stroke={R.kanatK} strokeWidth={2.4} fill="none" opacity={0.7} />;
+            return <path key={`${r}${c}`} d={`M ${x - 14} ${y} Q ${x} ${y + 18} ${x + 14} ${y}`} stroke={R.kanatK} strokeWidth={(2.4) * ck} fill="none" opacity={0.7} />;
           }),
         )}
         </g>
         <path d="M 190 -408 C 220 -400 260 -396 290 -398 L 288 -366 C 262 -364 226 -366 198 -376 Z" fill={R.bant} />
         <path d="M 204 -342 C 230 -334 258 -330 284 -330 L 274 -300 C 252 -300 230 -304 212 -312 Z" fill={R.bant} />
-        <path d="M 168 -620 C 220 -580 262 -520 272 -440" stroke={R.kanatA} strokeWidth={6} fill="none" opacity={0.75} strokeLinecap="round" />
+        <path d="M 168 -620 C 220 -580 262 -520 272 -440" stroke={R.kanatA} strokeWidth={(6) * ck} fill="none" opacity={0.75} strokeLinecap="round" />
       </g>
     );
   };
 
   return (
-    <g>
+    <CK.Provider value={ck}>
+    <g transform={`scale(${olcek})`}>
       <defs>
         <radialGradient id={`${uid}gog`} cx="-80" cy="-500" r="360" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={R.govdeA} /><stop offset="0.55" stopColor={R.govde} /><stop offset="1" stopColor={R.govdeKK} />
@@ -327,9 +339,9 @@ export const Guvercin: React.FC<GuvercinProps> = ({
         {[-150, -96, -40, 18, 70, 126].map((x, i) => {
           const r = i % 2 ? 17 : 22;
           const y = -182 - Math.pow(Math.abs(x) / 170, 2) * 36;
-          return <path key={i} d={`M ${x - r} ${y - 10} Q ${x - r} ${y + r * 0.9} ${x + 2} ${y + r} Q ${x + r} ${y + r * 0.8} ${x + r} ${y - 10} Z`} fill={x > 60 ? R.govdeK : R.govde} stroke={O} strokeWidth={3} strokeLinejoin="round" />;
+          return <path key={i} d={`M ${x - r} ${y - 10} Q ${x - r} ${y + r * 0.9} ${x + 2} ${y + r} Q ${x + r} ${y + r * 0.8} ${x + r} ${y - 10} Z`} fill={x > 60 ? R.govdeK : R.govde} stroke={O} strokeWidth={(3) * ck} strokeLinejoin="round" />;
         })}
-        <path d={govde} fill={`url(#${uid}gog)`} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+        <path d={govde} fill={`url(#${uid}gog)`} stroke={O} strokeWidth={(SW) * ck} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}gv)`}>
           <ellipse cx={-96} cy={-660} rx={120} ry={95} fill={`url(#${uid}y1)`} />
           <ellipse cx={96} cy={-660} rx={120} ry={95} fill={`url(#${uid}y1)`} />
@@ -339,7 +351,7 @@ export const Guvercin: React.FC<GuvercinProps> = ({
             Array.from({ length: 7 - (r % 2) }).map((__, c) => {
               const x = -180 + c * 60 + (r % 2) * 30, y = -520 + r * 50;
               if (Math.abs(x) > 230 - r * 6) return null;
-              return <path key={`${r}-${c}`} d={`M ${x - 22} ${y} Q ${x} ${y + 18} ${x + 22} ${y}`} stroke={R.govdeKK} strokeWidth={2.4} fill="none" opacity={0.35} />;
+              return <path key={`${r}-${c}`} d={`M ${x - 22} ${y} Q ${x} ${y + 18} ${x + 22} ${y}`} stroke={R.govdeKK} strokeWidth={(2.4) * ck} fill="none" opacity={0.35} />;
             }),
           )}
           {/* sağ tarafta gölge hilali */}
@@ -348,7 +360,7 @@ export const Guvercin: React.FC<GuvercinProps> = ({
         {kanat(1)}
         {kanat(-1)}
         {/* sol kenarda arka ışık */}
-        <path d="M -186 -630 C -262 -560 -286 -480 -284 -400" stroke={R.isik} strokeWidth={6} fill="none" opacity={0.65} strokeLinecap="round" />
+        <path d="M -186 -630 C -262 -560 -286 -480 -284 -400" stroke={R.isik} strokeWidth={(6) * ck} fill="none" opacity={0.65} strokeLinecap="round" />
       </g>
       {/* baş */}
       <g transform={`translate(${gx * 1.1} ${gY * 1.05 + basY}) translate(0 -760) scale(${basS}) translate(0 760)`}>
@@ -357,12 +369,12 @@ export const Guvercin: React.FC<GuvercinProps> = ({
           <ellipse cx={-70} cy={-736} rx={60} ry={34} fill={`url(#${uid}y1)`} opacity={0.8} />
           <ellipse cx={70} cy={-736} rx={60} ry={34} fill={`url(#${uid}y1)`} opacity={0.8} />
         </g>
-        <path d="M -99 -772 C -98 -780 -98 -785 -98 -790 C -102 -872 -56 -914 0 -914 C 56 -914 102 -872 98 -790 C 98 -785 98 -780 99 -772" stroke={O} strokeWidth={SW} fill="none" strokeLinejoin="round" />
-        <path d="M -60 -890 Q -20 -906 22 -898" stroke={R.isik} strokeWidth={7} fill="none" opacity={0.55} strokeLinecap="round" />
-        <path d="M 84 -840 C 94 -800 94 -770 100 -740" stroke={R.govdeKK} strokeWidth={10} fill="none" opacity={0.35} strokeLinecap="round" />
+        <path d="M -99 -772 C -98 -780 -98 -785 -98 -790 C -102 -872 -56 -914 0 -914 C 56 -914 102 -872 98 -790 C 98 -785 98 -780 99 -772" stroke={O} strokeWidth={(SW) * ck} fill="none" strokeLinejoin="round" />
+        <path d="M -60 -890 Q -20 -906 22 -898" stroke={R.isik} strokeWidth={(7) * ck} fill="none" opacity={0.55} strokeLinecap="round" />
+        <path d="M 84 -840 C 94 -800 94 -770 100 -740" stroke={R.govdeKK} strokeWidth={(10) * ck} fill="none" opacity={0.35} strokeLinecap="round" />
         {[-1, 1].map((s) => (
           <g key={s} transform={`translate(${s * 62} -834)`}>
-            <circle r={24} fill={R.halka} stroke={O} strokeWidth={3.2} />
+            <circle r={24} fill={R.halka} stroke={O} strokeWidth={(3.2) * ck} />
             <circle r={17} fill={R.irisK} />
             <circle r={14.5} fill={R.iris} />
             <circle cx={-3} cy={-3} r={8} fill={R.irisA} opacity={0.6} />
@@ -373,7 +385,7 @@ export const Guvercin: React.FC<GuvercinProps> = ({
               <g clipPath={`url(#${uid}gz)`}>
                 <g transform={`rotate(${-s * kas * 18})`}>
                   <rect x={-30} y={-34} width={60} height={8 + 50 * kapak + Math.abs(kas) * 6} fill={R.bas} />
-                  <path d={`M -30 ${-26 + 50 * kapak + Math.abs(kas) * 6} Q 0 ${-22 + 50 * kapak + Math.abs(kas) * 6} 30 ${-26 + 50 * kapak + Math.abs(kas) * 6}`} stroke={O} strokeWidth={3.4} fill="none" />
+                  <path d={`M -30 ${-26 + 50 * kapak + Math.abs(kas) * 6} Q 0 ${-22 + 50 * kapak + Math.abs(kas) * 6} 30 ${-26 + 50 * kapak + Math.abs(kas) * 6}`} stroke={O} strokeWidth={(3.4) * ck} fill="none" />
                 </g>
               </g>
             ) : null}
@@ -381,10 +393,10 @@ export const Guvercin: React.FC<GuvercinProps> = ({
         ))}
         {kizar > 0.01 ? [-1, 1].map((s) => <ellipse key={`k${s}`} cx={s * 70} cy={-778} rx={26} ry={13} fill="#e8687a" opacity={0.5 * kizar} />) : null}
         {/* gaga + cere */}
-        <path d="M -18 -820 Q 0 -828 18 -820 L 13 -786 Q 8 -768 0 -762 Q -8 -768 -13 -786 Z" fill={R.gaga} stroke={O} strokeWidth={3.4} strokeLinejoin="round" />
-        <path d="M -4 -814 L -2 -772" stroke={R.gagaA} strokeWidth={5} strokeLinecap="round" />
-        <path d="M 0 -764 q 6 -4 8 -12" stroke="#7b7e88" strokeWidth={2.4} fill="none" />
-        <path d="M -24 -822 C -30 -846 -18 -858 -6 -854 C -2 -860 2 -860 6 -854 C 18 -858 30 -846 24 -822 C 18 -808 -18 -808 -24 -822 Z" fill={R.cere} stroke={O} strokeWidth={3.2} strokeLinejoin="round" />
+        <path d="M -18 -820 Q 0 -828 18 -820 L 13 -786 Q 8 -768 0 -762 Q -8 -768 -13 -786 Z" fill={R.gaga} stroke={O} strokeWidth={(3.4) * ck} strokeLinejoin="round" />
+        <path d="M -4 -814 L -2 -772" stroke={R.gagaA} strokeWidth={(5) * ck} strokeLinecap="round" />
+        <path d="M 0 -764 q 6 -4 8 -12" stroke="#7b7e88" strokeWidth={(2.4) * ck} fill="none" />
+        <path d="M -24 -822 C -30 -846 -18 -858 -6 -854 C -2 -860 2 -860 6 -854 C 18 -858 30 -846 24 -822 C 18 -808 -18 -808 -24 -822 Z" fill={R.cere} stroke={O} strokeWidth={(3.2) * ck} strokeLinejoin="round" />
         {[[-12, -836], [-6, -828], [8, -838], [13, -828], [0, -842], [-15, -826]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={2.2} fill={R.cereK} />)}
         <g transform="translate(0 -716)">
           <Dudak v={viseme} kose={kose} uid={uid} />
@@ -393,5 +405,6 @@ export const Guvercin: React.FC<GuvercinProps> = ({
       {kol(-1, sol)}
       {kol(1, sag)}
     </g>
+    </CK.Provider>
   );
 };
