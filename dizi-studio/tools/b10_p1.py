@@ -224,7 +224,7 @@ for _c in (ECE, MERT, ELIF):
 # ================================================================== güvercin (yan: dünya metresi)
 G = {}
 GY = KF()
-GY.a(28.55, 1.5, 0, -1.95).a(30.35, 1.06, 0, -0.38)                       # içeri yürür (sırtı dönük, eller arkada)
+GY.a(28.55, 1.42, 0, -1.05).a(30.35, 1.06, 0, -0.38)                       # içeri yürür (sırtı dönük, eller arkada)
 GY.a(30.55, 1.04, 0.35, -0.2).a(30.85, 1.0, 1.28, 0.08).a(31.12, 0.92, 0.96, 0.3)   # kalkış → tezgâha konar (hedefi aşar)
 GY.a(31.5, 0.78, 0.95, 0.6).a(31.62, 0.76, 0.93, 0.66).a(31.78, 0.74, 0.62, 0.72)   # cilalı tezgâhta kayar, arka kenardan düşer
 for i in range(6):                                                         # kenara tutunur, çırpınır
@@ -311,7 +311,7 @@ UCAN.append({"tip": "cips", "renk": "#d8402e", "k": [[R3(CIPS_VUR - 0.32), -0.3,
              "sal": [R3(CIPS_VUR + 0.3), R3(ZIL), 0.02]})
 # geç kalan tek cips "pıt" (Mert'in önüne, tezgâha)
 T_PIT = 25.5
-esya("cips", "#2f6fd0", [0.3, 1.1, 0.4], [0.82, 2.25, 0.75], T_KALK + 0.7, 0.97, 25, 0.03, gec=T_PIT, zem=(0.78, 0.4))
+esya("cips", "#2f6fd0", [0.3, 1.1, 0.4], [0.3, 2.2, 0.75], T_KALK + 0.7, 0.97, 25, 0.03, gec=T_PIT, zem=(0.25, 0.35))
 # rafın üstünden kutu içecekler
 for i in range(3):
     esya("kutu", ["#c81e2a", "#2a8a4a", "#2a5ad8"][i], [-0.5 + 0.15 * i, 1.0, 0.25], [-0.6 + 0.25 * i, 1.4 + 0.12 * i, 0.0], T_KALK + 0.55 + 0.12 * i, 0.97, 30 * i, 0.03)
@@ -362,8 +362,8 @@ kes(24.95, "yan", MP[0] + 25, fM + 95, 3.0); it(25.95, "yan", MP[0] + 25, fM + 9
 # 8) kapı POV: göz hizası boş → aşağı tilt → çıplak ayaklar
 kes(25.95, "kapi", 540, 610, 2.15); it(26.45, "kapi", 540, 615, 2.2); it(27.3, "kapi", 545, 1150, 2.7); it(28.55, "kapi", 555, 1330, 2.2)
 # 9) yan: güvercin içeri yürür (sırtı dönük), kalkar, tezgâha konar, kayar, tutunur, tırmanır, tüy düzeltir
-g0 = gp(1.45, 0.25, -1.6)
-kes(28.55, "yan", g0[0] - 40, g0[1] - 40, 1.85); it(30.3, "yan", gp(1.06, 0.3, -0.3)[0] - 60, gp(1.06, 0.3, -0.3)[1] - 160, 1.9)
+g0 = gp(1.42, 0.25, -1.05)
+kes(28.55, "yan", g0[0] - 40, g0[1] - 60, 1.85); it(30.3, "yan", gp(1.06, 0.3, -0.3)[0] - 60, gp(1.06, 0.3, -0.3)[1] - 160, 1.9)
 c1 = gp(0.9, 0.95, 0.5)
 it(30.9, "yan", c1[0], c1[1] - 120, 2.05); it(34.75, "yan", c1[0] + 10, c1[1] - 110, 2.25)
 # 10) guv_6 (tezgâh üstü, kamera iner: Mert'in boş yüzü üstte)
@@ -378,12 +378,12 @@ gi = gp(1.45, 0.4, 0.8)
 kes(42.55, "yan", gi[0] - 10, gi[1] - 170, 1.9); it(44.55, "yan", gi[0] - 5, gi[1] - 160, 2.0)
 # 12) guv_11: alçak iki kişilik (önde kuş, arkada dev Ece), Elif tiksinir, Ece öfkelenir, Ece öne çıkar
 gl = gp(1.55, 0.25, 1.02)
-kes(44.55, "yan", gl[0] - 10, gl[1] - 200, 2.35); it(46.85, "yan", gl[0] - 10, gl[1] - 215, 2.5)
+kes(44.55, "yan", gl[0] - 30, fE + 470, 1.62); it(46.85, "yan", gl[0] - 30, fE + 455, 1.72)
 kes(46.85, "yan", ELS[0] + 4, fL + 100 - HAV, 3.0); it(48.4, "yan", ELS[0] + 8, fL + 95 - HAV, 3.1)
 kes(48.4, "yan", EK[0] + 5, fE + 100, 3.2); it(49.9, "yan", EK[0] + 5, fE + 92, 3.5)
-kes(49.9, "yan", gl[0] - 5, gl[1] - 300, 1.95); it(ve("G11"), "yan", gl[0] - 5, gl[1] - 320, 2.05)
+kes(49.9, "yan", gl[0] - 20, fE + 455, 1.72); it(ve("G11"), "yan", gl[0] - 20, fE + 440, 1.82)
 # 13) "Lan... siktir" (alçaktan Ece, güçlü) → "git!": tekme yakın plan → kuş fırlar
-kes(L["E5"], "yan", EF[0] + 10, fy(EF) + 260, 2.1); it(TEKME - 0.12, "yan", EF[0] + 10, fy(EF) + 245, 2.2)
+kes(L["E5"], "yan", EF[0] + 10, fy(EF) + 150, 2.35); it(TEKME - 0.12, "yan", EF[0] + 10, fy(EF) + 135, 2.5)
 gk = gp(1.5, 0.3, 1.02)
 kes(R3(TEKME - 0.12), "yan", gk[0] - 20, gk[1] - 120, 2.6); it(TEKME + 0.7, "yan", gk[0] - 60, gk[1] - 200, 2.4)
 # 14) kapı: kuş kapıdan uçup çıkar (sırtı), kapı kapanır, zil
@@ -391,9 +391,9 @@ kes(R3(TEKME + 0.71), "kapi", 540, 1050, 1.5); it(56.95, "kapi", 540, 1000, 1.62
 # 15) Ece soluk soluğa: "Ne söylediğini kendi bile anlamıyor... Göt!"
 kes(56.9, "yan", EF[0] + 10, fy(EF) + 140, 2.75); it(ve("E6") + 0.25, "yan", EF[0] + 8, fy(EF) + 120, 3.0)
 # 16) kanca: depo kapısı aralık (Ece'nin arkası), Mert'in göz bebekleri Ece'nin arkasına; saat 02:59 → 03:00; kararma
-kes(R3(ve("E6") + 0.25), "yan", (MP[0] + EK[0]) / 2 + 30, fM + 215, 1.95); it(61.75, "yan", (MP[0] + EK[0]) / 2 + 40, fM + 200, 2.1)
-kes(61.75, "yan", MP[0] + 25, fM + 95, 3.1); it(62.55, "yan", MP[0] + 25, fM + 95, 3.2)
-kes(62.55, "saat", 540, 900, 1.0); it(SON, "saat", 540, 900, 1.1)
+kes(R3(ve("E6") + 0.25), "yan", EK[0] - 55, fM + 230, 1.8); it(61.75, "yan", EK[0] - 45, fM + 215, 1.92)
+kes(61.75, "yan", MP[0] + 25, fM + 95, 3.1); it(62.45, "yan", MP[0] + 25, fM + 95, 3.2)
+kes(62.45, "saat", 540, 900, 1.0); it(SON, "saat", 540, 900, 1.1)
 
 # ================================================================== ışık ve renk senaryosu
 FLOR = KF().a(0, 0.66).a(3.0, 0.66).a(9.0, 0.56).a(17.0, 0.56).a(19.6, 0.6)
@@ -413,7 +413,7 @@ KARART = [[0, 0], [SON - 0.5, 0], [SON - 0.02, 1], [SON, 1]]
 ODAK = [[0, 0], [2.74, 0], [2.75, 1], [13.24, 1], [13.25, 0], [46.84, 0], [46.85, 0.8], [48.39, 0.8], [48.4, 0]]
 SARS = [[0, 0], [20.3, 0], [20.6, 0.12], [ZIL, 0.18], [ZIL + 0.02, 0], [DUS, 0], [DUS + 0.03, 0.4], [DUS + 0.3, 0], [TEKME - 0.02, 0], [TEKME, 0.5], [TEKME + 0.25, 0]]
 # depo kapısı: Ece kapının önünden ayrılınca aralık kalır (kanca)
-DEPO = [[0, 0], [51.4, 0], [52.0, 0.015], [60.4, 0.02], [61.2, 0.075], [SON, 0.08]]
+DEPO = [[0, 0], [51.4, 0], [52.0, 0.015], [60.4, 0.02], [61.3, 0.12], [SON, 0.125]]
 KA = [[0, 0.7, 0.55, 0.14, -1, 0, 0.9], [ZIL, 0.7, 0.55, 0.14, -1, 0, 0.9], [ZIL + 0.02, 0.85, 0.55, 0.14, -1, 0, 0.0], [SON, 0.85, 0.55, 0.14, -1, 0, 0.0]]
 
 # kolye pulları (Elif'in boynu), tüyler
@@ -422,14 +422,14 @@ PUL = [[R3(11.3 + 0.13 * i), round(neck[0] - 18 + (i * 13) % 36, 1), round(neck[
        for i in range(10)]
 imp = gp(1.55, 0.25, 1.02)
 TUY = [[R3(TEKME + 0.05), round(imp[0] + 10, 1), round(imp[1] - 20, 1), 330, 0.8], [R3(TEKME + 0.12), round(imp[0] - 30, 1), round(imp[1] - 60, 1), 380, 0.7],
-       [R3(L["E6"] - 0.3), EF[0] + 70, round(fy(EF) - 90, 1), 360, 0.75]]
-TUY_KAPI = [[54.7, 560, 1180, 420, 1.6], [55.1, 520, 1080, 380, 1.2]]
+       [R3(L["E6"] - 0.3), EF[0] + 135, round(fy(EF) - 120, 1), 380, 0.6]]
+TUY_KAPI = [[54.7, 600, 1180, 420, 0.8], [55.1, 470, 1080, 380, 0.6]]
 SERP = [[20.35, 21.25, 830, 1], [22.08, R3(ZIL - 0.05), round(fE + 150, 1), -1]]
 KAPI = [[0, 0], [ZIL - 0.05, 0], [ZIL + 0.45, 1], [56.05, 1], [56.6, 0], [SON, 0]]
 SENSOR = [[ZIL - 0.25, ZIL + 0.4], [55.8, 56.6]]
 AYAK_HAL = [[0, 0, 1], [14.6, 0, 1], [15.6, 1, 1], [SON, 1, 1]]
 
-ORTAK = {**B9.ORTAK, "saat": [[0, "02:59"], [62.85, "03:00"]], "duvarSaat": [[0, "02:59"], [62.85, "03:00"]], "flor": FLOR.s(), "cizir": CIZIR,
+ORTAK = {**B9.ORTAK, "saat": [[0, "02:59"], [62.95, "03:00"]], "duvarSaat": [[0, "02:59"], [62.95, "03:00"]], "flor": FLOR.s(), "cizir": CIZIR,
          "depo": DEPO, "depoKol": [[0, 0.12], [51.4, 0.12], [51.8, 0]], "kapiAlt": KA, "kapiAltBas": 0.6, "sars": SARS, "karart": KARART,
          "yanPara": [], "paraYakin": [], "dusen": [], "orumcek": [[0, 0, 1, 0, 1]], "kadinOnde": [], "kadinArka": [[-99, 999]],
          "odak": ODAK, "odakKirp": round(yP(1.0, 0.95, 0.65)[1] + 2, 1), "grade": GRADE, "ton": TON, "kadinRim": RIM, "ucan": UCAN, "stand": STAND, "serp": SERP, "tuy": TUY, "tuyKapi": TUY_KAPI, "pul": PUL,
@@ -475,7 +475,7 @@ SFX = [E(0.0, "muzik/b9_dehset", 0.22, sure=3.4, zarf=[[0, 1], [2.6, 0.8], [3.4,
        E(55.85, "b7_otomatik_isik_kapi", 0.0), E(CIK_ZIL, "b10_zil", 0.6),
        E(L["E6"] - 0.6, "b8y4_ece_nefes", 0.35, sure=0.7),
        E(60.4, "b8y_kol_gicirti", 0.45, sure=1.2), E(60.9, "b10_sub", 0.4), E(61.0, "muzik/gerilim", 0.25, sure=round(SON - 61.0, 3), zarf=[[0, 0], [1.0, 1], [2.7, 1]]),
-       E(62.85, "b8y_saat_bip", 0.55), E(SON - 0.5, "b10_sub", 0.55)]
+       E(62.95, "b8y_saat_bip", 0.55), E(SON - 0.5, "b10_sub", 0.55)]
 SFX = [s for s in SFX if s["volume"] > 0]
 AMB = [[0, 0.8], [2.9, 0.8], [3.6, 0.25], [17.0, 0.3], [19.4, 0.6], [ZIL - 0.02, 0.6], [ZIL, 0.0], [DUS, 0.0], [DUS + 0.05, 0.9], [60.0, 0.8], [SON - 0.01, 0.5], [SON, 0]]
 
