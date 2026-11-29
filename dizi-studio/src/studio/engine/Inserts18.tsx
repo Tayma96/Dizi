@@ -23,6 +23,7 @@ import { Market724YanBG, Market724YanTezgah, YAN_KAPI, YanAyakkabi, kapiAltGolge
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
+import { AyakYakin, EceBacak, GuvercinGolge, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
 import { NahEller, nahGeo } from "./nahEl";
@@ -370,6 +371,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   const darbe = kf1(p.darbe, tg, 0);
   const nahTit: [number, number] = [darbe * 10 * Math.sin(tg * 90), darbe * 8 * Math.cos(tg * 77)];
   let eceQ = K.ece as Prm | undefined;
+  if (p.eceGizle && aralik(p.eceGizle, tg)) eceQ = undefined;   // B10: tekme yakınında Ece'nin yerine ayrı çizilmiş bacak
   if (view === "kasa" && p.eceKasaAra && !aralik(p.eceKasaAra, tg)) eceQ = undefined;
   // B8 (yeni) P1 (opt-in): kasa görünümünde Ece'nin yerine ensesi/omzu (OTS); tezgah görünümünde Sabri'nin ensesi
   const eceSirt = view === "kasa" && p.eceSirt && aralik(p.eceSirtAra ?? [[-99, 99]], tg) ? kf(p.eceSirt, tg, [200, 1250, 1]) : null;
@@ -421,6 +423,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {/* kapı aralığının dibi: dışarının kaldırımı (iç duvar rengi görünmesin) */}
           <rect x={300} y={1186} width={500} height={66} fill="#1c222a" />
           {sens ? <circle cx={606} cy={571} r={16} fill="#ff3020" opacity={0.35} filter="url(#b8gb6)" /> : null}
+          {view === "kapi" ? <GuvercinKapi p={p} tg={tg} /> : null}
+          {view === "kapi" ? <Tuyler p={p} tg={tg} anahtar="tuyKapi" /> : null}
         </SVG>
         {dis ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: "brightness(0.9) saturate(0.92)" }}>{kar(ece)}</div> : null}
         {dis ? (
@@ -459,23 +463,28 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     const klip = aralik(p.mertKlip, tg);
     const ustY = yanTezgahUst(0.7);
     const bosluk = yanKapiBosluk().map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ");
+    // B10: hayalete soğuk kenar ışığı (arka ışık)
+    const rim = p.kadinRim ? kf1(p.kadinRim, tg, 0) : 0;
+    const kSt: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rim > 0.01 ? `drop-shadow(0 0 ${(5 * rim).toFixed(1)}px rgba(150,200,255,${(0.95 * rim).toFixed(2)})) drop-shadow(0 0 ${(16 * rim).toFixed(1)}px rgba(110,160,255,${(0.5 * rim).toFixed(2)}))` : undefined };
     sahne = (
       <>
         <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={p.kanatTit ? kf1(p.kanatTit, tg, 0) : 0} /></SVG>
         {p.orumcek ? <SVG blend="multiply"><OrumcekGolge k={kf(p.orumcek, tg, [0, 1, 0, 1])} tg={tg} /></SVG> : null}
         {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
-        {kadin && aralik(p.kadinArka, tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kadin.govde}</div> : null}
+        {kadin && aralik(p.kadinArka, tg) ? <div style={kSt}>{kadin.govde}</div> : null}
         {mert ? (
           <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: klip ? `polygon(${bosluk})` : undefined,
             filter: sil > 0.01 ? `brightness(${(1 - 0.9 * sil).toFixed(3)}) saturate(${(1 - 0.7 * sil).toFixed(3)}) drop-shadow(0 0 ${(4 * sil).toFixed(1)}px rgba(255,214,150,${(0.9 * sil).toFixed(2)}))` : undefined }}>
             {mert.govde}{mert.on}
           </div>
         ) : null}
-        {kadin && aralik(p.kadinArka, tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kadin.on}</div> : null}
-        {kadin && !aralik(p.kadinArka, tg) && !aralik(p.kadinOnde, tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kadin.govde}{kadin.on}</div> : null}
+        {kadin && aralik(p.kadinArka, tg) ? <div style={kSt}>{kadin.on}</div> : null}
+        {kadin && !aralik(p.kadinArka, tg) && !aralik(p.kadinOnde, tg) ? <div style={kSt}>{kadin.govde}{kadin.on}</div> : null}
         {sabri ? sabri.govde : null}
         {ece && p.eceArkada ? ece.govde : null}
+        {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
         <SVG><Market724YanTezgah sars={sars} frame={f} /></SVG>
+        {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
         {sabri ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${ustY + 4}px, -600px ${ustY + 4}px)` }}>{sabri.on}</div> : null}
         {ece && p.eceArkada ? (() => {
           // kollar yalnız TEZGÂHIN önünde kalan kısımda kırpılır; tezgâhın sağında (kapı önü) serbest
@@ -486,6 +495,17 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {ece && !p.eceArkada ? ece.on : null}
         {kadin && aralik(p.kadinOnde, tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kadin.govde}{kadin.on}</div> : null}
         {p.dusen ? <SVG><DusenPara k={p.dusen} tg={tg} /></SVG> : null}
+        {p.ucan || p.guvYer || p.tuy || p.pul || p.serp || p.eceBacak ? (
+          <SVG>
+            <GuvercinGolge p={p} tg={tg} />
+            <Ucanlar p={p} tg={tg} />
+            <GuvercinYan p={p} tg={tg} katman="on" />
+            <EceBacak p={p} tg={tg} />
+            <Pullar p={p} tg={tg} />
+            <Tuyler p={p} tg={tg} />
+            <Serpantin p={p} tg={tg} />
+          </SVG>
+        ) : null}
         {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => {
           // B9 P1 kanca: [t, X, Z, yaw°, ezik]; iz: sürüklenme izinin başı [X, Z]
           const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]);
@@ -500,6 +520,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = <SVG><SiseYakin tg={tg} f={f} odak={kf1(p.siseOdak, tg, 1)} /></SVG>;
   } else if (view === "golge") {
     sahne = <SVG><GolgeYakin tg={tg} f={f} tuhaf={kf1(p.golgeTuhaf, tg, 0)} /></SVG>;
+  } else if (view === "ayak") {
+    sahne = <SVG><AyakYakin p={p} tg={tg} flor={flor} /></SVG>;
   } else if (view === "saat") {
     sahne = <SVG><DuvarSaat tg={tg} f={f} yazi={basamak<string>(p.duvarSaat, tg, "02:59")} isik={flor} /></SVG>;
   } else if (view === "tv" && tvDurum) {
@@ -699,7 +721,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   const lmb = lamba;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z * fxKamera(p.fx as Fx[] | undefined, view, tg), sx, sy) }}>
+      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z * fxKamera(p.fx as Fx[] | undefined, view, tg), sx, sy), filter: p.grade ? (() => { const [gs, gb, gc] = kf(p.grade, tg, [1, 1, 1]); return `saturate(${gs.toFixed(3)}) brightness(${gb.toFixed(3)}) contrast(${gc.toFixed(3)})`; })() : undefined }}>
         <svg width={0} height={0} style={{ position: "absolute" }}>
           <defs>
             <filter id="b8gb6"><feGaussianBlur stdDeviation="6" /></filter>
@@ -809,6 +831,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       )}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 44%, rgba(0,0,0,0) ${view === "kagit" ? 50 : 55}%, rgba(8,10,24,${0.5 + 0.25 * karart}) 100%)` }} />
       <AnimeFxEkran fx={p.fx as Fx[] | undefined} view={view} tg={tg} f={f} />
+      {p.ton ? (() => { const [r, g, b, o] = kf(p.ton, tg, [255, 255, 255, 0]); return o > 0.005 ? <AbsoluteFill style={{ backgroundColor: `rgb(${r.toFixed(0)},${g.toFixed(0)},${b.toFixed(0)})`, mixBlendMode: "multiply", opacity: o }} /> : null; })() : null}
       {p.karart ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: kf1(p.karart, tg, 0) }} /> : null}
     </AbsoluteFill>
   );
