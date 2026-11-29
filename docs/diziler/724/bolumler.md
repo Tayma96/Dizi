@@ -387,3 +387,18 @@ Notlar: B9 doğaçlama izni var (25 Kasım: "doğaçlama serbest", görüntü y�
 > Ece depo kapısında hala yaslanıyordur fps kamerasıyla mert ve kızın yerdeki o hallerine bakarken arkalarında rafın arasından aslan geçmiştir.
 
 Bağlam: Sarıyer aslanı (22 Kasım 2026, Uskumruköy; termal kameralardan kayboldu; dişi aslan olduğu söylendi). Replikler: Ece "Bu ses...?", Ece "Sen konuşmayı haberlerden mi öğrendin lan?", Yaratık (spiker sesi) "Bu arada aranan aslan da yanımda. O da kapıyı açmanızı rica ediyor.", Ece "He amına koyim, bi bu eksikti! Barkodu okutulmamış twerkçü!" (okunuş: twörkçü). Doğaçlama: TV bülten metni, Ece'nin kıskançlık "Hıh"ı, Mert'in kıza ilgisi (su şişesi vb.).
+
+## Bölüm 10, Parça 1 (kullanıcının metni AYNEN, 29 Kasım 2026)
+> Ece: "sen... sen nesin?" Der elife.
+> Elif:"merakını gidereyim tatlım"der. O esnada belden yuksrı tek kadraj solo çekim eliftedir kamera, elif şekil değiştirir gibi yavaş yavaş gözlerinin maviliği siyaha dönüşür gözünğn beyazıda kaybolur ve gözleri simsiyah olur. Sarı saçları bembeyaz olur, cildi ceset gibi bembeyaz ve çürümeye başlamıştır, yani elif bir hayalettir. Bunu iyi yansıt güzel bir görsel şölen istiyorum, en sonda da kamera ayaklarına yönelir ve elif havalanıyordur ayakları yerden kesilir.
+>
+> Ece:"bismillahh" "eüzübillahimine şeytani rac.." derken nir gürültü kopar raflardski şeyler havaya ıçuyordur ışıklar pırpır ediyordur.
+>
+> Tam o sırada marketin  kapısı  açılır o açılma zil sesi gelir. Sessizlik olur Elifte ecede dönüp kapıya bakar. Mertinde göz bebekleri kapıya kayar(bu ince detay)
+>
+> Kapıda o çizdiğimiz güvercin vardır yerde çıplak ayaklarıyla şap şap yürüyordur. Yaklaşınca kasaya doğru kanat çırpıp ıçıp kadaya konar, konduktan sonra  attığım ses kaydındaki 6 saniyelik videodaki ses çıkar, seste "burdan çıkmak istiyor musun" der ama dediği anlaşılmaz meme bu şekilde zaten o yüzden alt yazıyıda anlamsız şeyler yaz anlaşılmıyor gibi, 6 saniyelik videonun sesini ayır sesini kullancaz sadece, ardından ece anlamaz dediğini "ne?" Der.
+> Güvercin kasadan aşağı iner kanatlarıyla kendini yavaşlatarak sonra 11 saniyelik videodaki sesi al onu kullan, tam 7-8. Saniyesindeyken sesi kes çünkğ tam o saniyede ece "lan... siktir git!" Diyerek tekmeyi koyar kuşa ve kuş fırlar kapıya doğru kanatlarını çırpar ve 3 saniyelik videodaki repliği söyler.
+>
+> Doğaçlama serbest, görüntü yönetmeni derinlikleri, detsyları, kamera açılarını herşeyi profesyonel gibi detaylıca işleyip yapsın, kusursuz bir video bekliyorum.
+
+Notlar: B10 doğaçlama izni (senarist yardımcısı + görüntü yönetmeni). Güvercin sesleri kullanıcının kendi ürettiği videolardan: `public/voice/724-10-p1/guv_6.wav` (5,6 sn: "Bu gonu..." anlaşılmaz), `guv_11.wav` (10,7 sn: "Diyorum ki, bugün buradan çıkmak istiyorsan bana kulak ver."; "bana" 7,14'te başlar → kesme orada), `guv_3.wav` (2,6 sn: "Orospu çocuğu", bozuk telaffuz). Güvercin boyu 45 cm. Elif = hayalet (para avcısı kılığı düşer).
