@@ -178,6 +178,23 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
     return (<g transform={tr}><rect x={-8} y={-60} width={16} height={80} rx={6} fill="#1a1418" stroke={O} strokeWidth={3} /><rect x={-2} y={-104} width={4} height={46} fill="#8a8a90" /><g>{new Array(9).fill(0).map((_, i) => <path key={i} d={`M -9 ${-104 - i * 4} L 9 ${-106 - i * 4}`} stroke="#140c10" strokeWidth={3} />)}</g></g>);
   if (n === "ruj")
     return (<g transform={tr}><rect x={-12} y={-50} width={24} height={70} rx={3} fill="#d8b050" stroke={O} strokeWidth={3} /><rect x={-10} y={-62} width={20} height={14} fill="#c8a040" stroke={O} strokeWidth={2} /><path d="M -8 -62 L -8 -84 L 8 -96 L 8 -62 Z" fill="#c41e3a" stroke={O} strokeWidth={2.5} /><path d="M -4 -66 L -4 -84" stroke="#ff6a80" strokeWidth={2} /></g>);
+  if (n === "cay")  // B11: ince belli cam çay bardağı (tavşan kanı çay, cam kenarı, parlama, ince buhar)
+    return (
+      <g transform={tr}>
+        <path d="M -17 -64 Q -19 -44 -9 -30 Q -17 -14 -14 4 L 14 4 Q 17 -14 9 -30 Q 19 -44 17 -64 Z" fill="#ffffff" fillOpacity={0.28} />
+        <path d="M -16 -54 Q -17 -42 -8 -30 Q -15 -14 -12 0 L 12 0 Q 15 -14 8 -30 Q 17 -42 16 -54 Z" fill="#a8341a" fillOpacity={0.9} />
+        <ellipse cx={0} cy={-54} rx={16} ry={3.5} fill="#c8542a" />
+        <path d="M -17 -64 Q -19 -44 -9 -30 Q -17 -14 -14 4 L 14 4 Q 17 -14 9 -30 Q 19 -44 17 -64" fill="none" stroke="#6a5a58" strokeWidth={2.4} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-64} rx={17} ry={4} fill="none" stroke="#8a7a78" strokeWidth={2} />
+        <path d="M -12 -58 Q -14 -44 -6 -33" stroke="#ffffff" strokeWidth={3} opacity={0.7} fill="none" strokeLinecap="round" />
+        <path d="M -9 -20 Q -11 -10 -9 -2" stroke="#ffffff" strokeWidth={2.5} opacity={0.55} fill="none" strokeLinecap="round" />
+        <rect x={-15} y={2} width={30} height={5} rx={2} fill="#d8d0cc" stroke="#6a5a58" strokeWidth={1.5} />
+        <path d="M -4 -72 q -6 -10 0 -20 q 6 -10 0 -20" stroke="#ffffff" strokeWidth={3} opacity={0.22} fill="none" strokeLinecap="round" />
+        <path d="M 6 -74 q 5 -8 0 -16" stroke="#ffffff" strokeWidth={2.5} opacity={0.18} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  if (n === "telefon")  // B11: akıllı telefon (ekran ışıklı)
+    return (<g transform={tr}><rect x={-24} y={-96} width={48} height={92} rx={8} fill="#1a1c22" stroke={O} strokeWidth={3} /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#8ab8e8" /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#ffffff" opacity={0.25} /></g>);
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
     return (
       <g transform={tr}>
@@ -450,7 +467,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );

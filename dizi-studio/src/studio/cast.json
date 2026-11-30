@@ -2229,5 +2229,31 @@
   "blush": true,
   "sivilce": true,
   "sacToka": "#f6f4ee"
+ },
+ {
+  "id": "saglikci112",
+  "name": "Sağlıkçı",
+  "role": "7/24 B11: 112 sağlık görevlisi, lacivert üniforma, reflektörlü şerit",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#e8bd98",
+  "skinShade": "#d2a07c",
+  "iris": "#3a2a20",
+  "hair": {
+   "style": "shortMale",
+   "color": "#2a1f1a",
+   "shade": "#4a3a30"
+  },
+  "outfit": {
+   "type": "shirt",
+   "top": "#1f3050",
+   "topShade": "#16233c",
+   "bottom": "#1a2438",
+   "shoes": "#1a1a1a"
+  },
+  "blush": false,
+  "refleks": true
  }
 ]

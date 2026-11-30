@@ -168,6 +168,8 @@ export type Look = {
   mole?: boolean;
   /** kaşta yara izi */
   scar?: boolean;
+  /** B11: sağlık görevlisi üniforması (göğüste reflektörlü şerit + 112 arması) */
+  refleks?: boolean;
   /** sağ bilekte hasta bilekliği */
   bileklik?: boolean;
   /** yüzde kan (0-1): alında yarık, yanaktan süzülen kan */
@@ -319,6 +321,8 @@ export type Pose = {
   opucuk?: number;
   /** B10,5: saç dalgalanması 0..1 (kenarlar zamanla dalgalanır, uçlar bukle) */
   sacDalga?: number;
+  /** B11: oksijen maskesi 0..1 */
+  oksijen?: number;
   sivBeyaz?: number;
   sivBitti?: number;
   basParmak?: number;

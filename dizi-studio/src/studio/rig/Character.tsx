@@ -1012,6 +1012,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {(t === "shirt" || t === "suit" || t === "school") && out.accent ? (
           <path d="M 194 356 L 206 356 L 212 372 L 204 470 L 200 482 L 196 470 L 188 372 Z" fill={out.accent} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
         ) : null}
+        {look.refleks ? (
+          <g>
+            <path d="M 140 536 Q 200 544 260 536 L 261 556 Q 200 564 139 556 Z" fill="#c8ccd0" stroke={OUT} strokeWidth={2.5} />
+            <path d="M 140 546 Q 200 554 260 546" stroke="#f4f6f0" strokeWidth={4} fill="none" opacity={0.9} />
+            <path d="M 139 572 Q 200 580 261 572" stroke="#e8e030" strokeWidth={7} fill="none" />
+            <rect x={214} y={384} width={34} height={24} rx={4} fill="#f4f4f0" stroke={OUT} strokeWidth={2} />
+            <text x={231} y={402} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={14} fill="#d8282a">112</text>
+          </g>
+        ) : null}
         {t === "suit" ? (
           <g>
             <path d="M 172 330 L 200 420 L 228 330 Z" fill="#f4f2ec" stroke={OUT} strokeWidth={3} />
@@ -1272,6 +1281,21 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {[[134, 226, -1], [266, 228, 1]].map(([x, y, sd], i) => <path key={`is${i}`} d={`M ${x + dx} ${y} q ${sd * 10} -8 ${sd * 24} -6`} stroke="#ffffff" strokeWidth={4} fill="none" opacity={0.75} strokeLinecap="round" />)}
         <path d={`M ${200 + dx} ${210} l 0 26`} stroke="#ffffff" strokeWidth={3} opacity={0.55} strokeLinecap="round" />
       </g> : null}
+      {(pose.oksijen ?? 0) > 0.01 ? (() => {
+        // B11: oksijen maskesi (şeffaf yeşilimsi silikon), kulaklara lastik, alttan hortum; her nefeste buğulanır
+        const k = pose.oksijen!, bug = 0.12 + 0.28 * Math.max(0, Math.sin(frame * 0.11));
+        const x = 200 + dx;
+        return (
+          <g opacity={Math.min(1, k * 1.5)}>
+            <path d={`M ${x - 46} 252 L 112 226 M ${x + 46} 252 L 288 226`} stroke="#d8dce0" strokeWidth={4} opacity={0.85} />
+            <path d={`M ${x} 218 Q ${x + 40} 222 ${x + 48} 258 Q ${x + 46} 300 ${x} 312 Q ${x - 46} 300 ${x - 48} 258 Q ${x - 40} 222 ${x} 218 Z`} fill="#cfe8dc" fillOpacity={0.38} stroke="#8ab8a8" strokeWidth={3.5} />
+            <path d={`M ${x} 222 Q ${x + 36} 226 ${x + 43} 258 Q ${x + 41} 296 ${x} 306 Q ${x - 41} 296 ${x - 43} 258 Q ${x - 36} 226 ${x} 222 Z`} fill="#ffffff" opacity={bug} />
+            <path d={`M ${x - 24} 232 Q ${x - 30} 252 ${x - 20} 276`} stroke="#ffffff" strokeWidth={4} opacity={0.6} fill="none" strokeLinecap="round" />
+            <rect x={x - 10} y={308} width={20} height={14} rx={4} fill="#a8c8bc" stroke="#6a9888" strokeWidth={2} />
+            <path d={`M ${x} 322 Q ${x + 10} 380 ${x - 6} 460`} stroke="#c8e0d8" strokeWidth={10} fill="none" opacity={0.85} />
+          </g>
+        );
+      })() : null}
       {look.facialHair === "mustache" || look.facialHair === "beard" ? (
         <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
       ) : null}

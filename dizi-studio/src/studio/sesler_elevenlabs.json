@@ -305,6 +305,15 @@
    "speed": 1.0
   }
  },
+ "saglikci112": {
+  "voice_id": "9IVUOktoy2pc7WdsXQgd",
+  "sahip": "bfb1031b470e9c806e7dd6cf5d6733f467ddc616ed59af772d13e2b7f763057d",
+  "ad": "Ahmet Akyalcin",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "sarhos724": {
   "voice_id": "Dzgub2SzfGvifooR4JMV",
   "sahip": "f0d1207528476696cf00d74c0cf6c00aea0c404cca67943deb3ddc8dd37973a6",
@@ -341,24 +350,6 @@
    "speed": 1.0
   }
  },
- "yerli_kadin": {
-  "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
-  "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",
-  "ad": "i50A6Mcx7A7vVwCVZVeZ",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
- "zeynep_dd": {
-  "voice_id": "8eSMFxjAUgbRqmAkLPBt",
-  "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
-  "ad": "8eSMFxjAUgbRqmAkLPBt",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
  "yaratik724": {
   "voice_id": "j9K9HnBcmgA6xNWqjlX0",
   "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
@@ -372,6 +363,24 @@
   "voice_id": "Q2IX97JeHBY3vNGzgM5s",
   "sahip": "a28ab06fdab535f13936bb656cf22f7710ef9ccc6e8ae33601d46c244cbcdf36",
   "ad": "Cavit (TV sunucu)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "yerli_kadin": {
+  "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
+  "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",
+  "ad": "i50A6Mcx7A7vVwCVZVeZ",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "zeynep_dd": {
+  "voice_id": "8eSMFxjAUgbRqmAkLPBt",
+  "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
+  "ad": "8eSMFxjAUgbRqmAkLPBt",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0

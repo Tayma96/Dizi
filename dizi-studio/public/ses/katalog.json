@@ -650,6 +650,48 @@
   "loop": false,
   "desc": "ElevenLabs SFX: small cream tube squeeze, soft squish"
  },
+ "efekt/b12e_bardak": {
+  "file": "ses/efekt/b12e_bardak.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: tea glass slammed down hard on a wooden table, liquid spills"
+ },
+ "efekt/b12e_diz": {
+  "file": "ses/efekt/b12e_diz.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "ElevenLabs SFX: person kneeling down quickly on wooden floor, knees thud"
+ },
+ "efekt/b12e_kapi": {
+  "file": "ses/efekt/b12e_kapi.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: door flung open and slamming against the wall"
+ },
+ "efekt/b12e_oksijen": {
+  "file": "ses/efekt/b12e_oksijen.mp3",
+  "category": "efekt",
+  "duration": 4.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: oxygen mask hissing with soft breathing through it"
+ },
+ "efekt/b12e_sandalye": {
+  "file": "ses/efekt/b12e_sandalye.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: chair scraping back fast on wooden floor"
+ },
+ "efekt/b12e_siren": {
+  "file": "ses/efekt/b12e_siren.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: turkish ambulance siren wailing, passing by fast at night on a wet street, doppler"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",

@@ -304,7 +304,7 @@ const TepeGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, 
 };
 
 /* ------------------------------------------------------------------ ODA görünümü (yatağın ayak ucundan) */
-const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }> = ({ p, tg, ece, f }) => {
+export const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }> = ({ p, tg, ece, f }) => {
   const kapi = kf1(p.odaKapi, tg, 0.12);
   const [gx, gv] = kf(p.golge, tg, [0, 0]);
   const yorganAc = kf1(p.yorganAc, tg, 0);   // 0 örtülü, 1 kenara atılmış

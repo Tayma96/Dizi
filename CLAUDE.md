@@ -24,6 +24,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 - **7/24 Bölüm 11 (yeni, 30 Kasım 2026) ses onayı:** kullanıcı "1000 k üst limit olsun her parça için, kaliteden taviz yok". Parça başına en fazla 1.000 kredi; kuru çalıştırma ve harcama bildirimi geçerli.
 - **ElevenLabs kredisi asla aşılmaz.** Önce kuru çalıştırma + maliyet, kullanıcı onayı, sonra `--onayla`. Önce hesap1 (~6 bin), sonra hesap2 (~60 bin). Ayrıntı: `.claude/skills/elevenlabs-seslendirme/SKILL.md`
 
+**Kullanıcı istisnası (30 Kasım 2026): 7/24 Bölüm 11 Parça 1 için kullanıcı açıkça "profesyonel görüntü yönetmeni alt ajanı başlat, senarist yardımcısı desteklesin, doğaçlama serbest" dedi; bu iş için alt ajan kullanılır.**
+
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
 ## Ekip (ajanlar: `.claude/agents/`)
