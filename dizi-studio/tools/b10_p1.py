@@ -662,9 +662,12 @@ if __name__ == "__main__":
         sys.exit()
     beats = []
     man = {k: v for k, v in MG.items() if not k.startswith("i_")}
+    import sfx_bol
+    _ar = [(a, b) for a, b, _r in bolumler()]
+    BOLUK = sfx_bol.bol(SFX, _ar, K)
     for j, (a, b, r) in enumerate(bolumler()):
         ek = yan(a)
-        sfx = [{**s, "at": R3(s["at"] - a)} for s in SFX if a <= s["at"] < b]
+        sfx = BOLUK[j]
         if r:
             assert b - a - D[r] >= 0.08, (r, a, b)
             bb = {"type": "line", "who": WHO[r], "text": TAKE[r]["text"], "emotion": "notr", "gapAfter": round((b - a) - D[r], 4), "ekle": ek}

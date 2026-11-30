@@ -214,11 +214,19 @@ def yan(t0):
 
 if __name__ == "__main__":
     os.makedirs(VD, exist_ok=True)
-    SFX = [{"name": "efekt/b10p2_kok", "at": 0.0, "volume": 1.0}]
+    SFX = [{"name": "efekt/b10p2_kok", "at": 0.0, "volume": 1.0},
+           {"name": "efekt/b10e_boyun", "at": 0.15, "volume": 0.8},            # açılış: Elif'in başı kamçı gibi döner
+           {"name": "efekt/b10e_kalp", "at": 27.25, "volume": 0.55, "sure": 3.0},   # altın kalp atışı (görüntüdeki atışlarla)
+           {"name": "efekt/b10e_kalp", "at": 30.2, "volume": 0.4, "sure": 1.0},
+           {"name": "efekt/b10e_tirmalama", "at": 31.1, "volume": 0.45, "sure": 2.4, "zarf": [[0, 1], [1.6, 0.8], [2.4, 0]]},   # tavandan kaçış
+           {"name": "efekt/b10e_tirmalama", "at": 48.6, "volume": 0.55, "sure": 4.0, "zarf": [[0, 0.3], [2.0, 1], [3.6, 1], [4.0, 0]]}]   # kanca: tam Ece'nin üstünde
     beats, man = [], {}
+    import sfx_bol
+    _ar = [(a, b) for a, b, _r in bolumler()]
+    BOLUK = sfx_bol.bol(SFX, _ar, K)
     for j, (a, b, r) in enumerate(bolumler()):
         ek = yan(a)
-        sfx = [{**s, "at": R3(s["at"] - a)} for s in SFX if a <= s["at"] < b]
+        sfx = BOLUK[j]
         if r:
             bb = {"type": "line", "who": WHO[r], "text": TAKE[r]["text"], "emotion": "notr", "gapAfter": round((b - a) - D[r], 4), "ekle": ek, "label": LABEL[r]}
             man[f"i_{j + 1:02d}"] = TAKE[r]
