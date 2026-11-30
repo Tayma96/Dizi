@@ -530,56 +530,230 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number 
 );
 
 
-/* ------------------------------------------------------------------ B11 P2: kameraya (aynaya) fışkıran irin, akan damlalar, ıslak mendille silme (EKRAN koordinatı) */
-const LEKE: [number, number, number, number][] = [[540, 860, 150, 0.95], [400, 760, 90, 0.8], [700, 980, 110, 0.85], [610, 640, 70, 0.7], [330, 1010, 60, 0.6], [800, 760, 55, 0.6], [470, 1120, 80, 0.75], [760, 1180, 45, 0.5]];
-const Irin: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+/* ------------------------------------------------------------------ B11 P2: MAKRO (yanak derisi tam ekran, dünya koordinatı 1080x1920; kamera sürünerek yaklaşır)
+ *  makro: { sik, beyaz, parmak, titre, damla, halat, krem, kremEl } [[t,v]]; patla: t (fiskir) */
+const GOZENEK = (() => { const L: number[][] = []; for (let i = 0; i < 170; i++) L.push([R(`gx${i}`) * 1300 - 110, R(`gy${i}`) * 2100 - 90, 1.6 + R(`gr${i}`) * 2.8]); return L; })();
+const Makro: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
+  const m = (p.makro ?? {}) as Prm;
+  const sik = kf1(m.sik, tg, 0), bey = kf1(m.beyaz, tg, 0), par = kf1(m.parmak, tg, 0), tit = kf1(m.titre, tg, 0);
+  const dam = kf1(m.damla, tg, 0), hal = kf1(m.halat, tg, 0), krem = kf1(m.krem, tg, 0);
+  const [kx, ky, kv] = kf(m.kremEl, tg, [900, 2300, 0]);
+  const tp = p.fiskir as number | undefined;
+  const patladi = tp !== undefined && tg >= tp;
+  const cx = 540, cy = 900;
+  const zonk = !patladi && sik < 0.05 ? 1 + 0.045 * Math.max(0, Math.sin(tg * 7.5)) : 1;
+  const jx = tit * (5 * Math.sin(f * 2.3) + 2 * Math.sin(f * 5.1)), jy = tit * (4 * Math.cos(f * 1.9) + 2 * Math.cos(f * 4.3));
+  const d = 240 - 70 * sik;     // başparmak uçları kubbenin dibine bastırır (min 170 px): ASLA birleşmez
+  const basP = (k: number) => (
+    <g key={k} transform={`translate(${cx + k * d + jx} ${cy + 40 + 260 * (1 - par) + jy}) rotate(${k * -32}) scale(${k} 1)`}>
+      {/* EL: ön kol (kadraj dışından) -> bilek -> yumruk (kıvrık parmaklar dış yanda) -> deriye bastıran başparmak (tırnak kameraya) */}
+      <g transform={`scale(1 ${1 - 0.05 * sik})`}>
+        <path d="M -60 300 Q -40 120 60 60 L 360 160 Q 420 500 380 1500 L -100 1500 Z" fill="#7a4a30" opacity={0.28} transform="translate(-26 34)" filter="url(#mkYum)" />
+        <path d="M 40 600 L 280 610 Q 330 1000 360 1500 L -60 1500 Q -10 1000 40 600 Z" fill="#e6b088" stroke={O} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 250 700 Q 290 1000 320 1450" stroke="#c89068" strokeWidth={30} fill="none" opacity={0.6} />
+        <path d="M 60 640 Q 170 660 270 640" stroke="#c89070" strokeWidth={5} fill="none" opacity={0.7} />
+        {/* yumruk (elin sırtı) */}
+        <path d="M -78 340 Q -96 220 26 196 L 262 150 Q 340 148 352 236 Q 372 340 340 440 Q 322 570 262 640 L 36 662 Q -66 560 -78 340 Z" fill="#e6b088" stroke={O} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 300 250 Q 330 360 300 520" stroke="#c89068" strokeWidth={24} fill="none" opacity={0.6} />
+        {/* kıvrık parmaklar: boğum çizgileri + tırnak uçları */}
+        {[[160, 330, 300], [176, 420, 316], [186, 506, 300]].map(([x0, y, x1], i) => <g key={i}><path d={`M ${x0} ${y} Q ${(x0 + x1) / 2 + 20} ${y - 26} ${x1 + 40} ${y + 4}`} stroke="#c89070" strokeWidth={6} fill="none" /><path d={`M ${x1 + 18} ${y - 6} q 18 -6 30 6 q -6 16 -26 12 Z`} fill="#ff8fb3" stroke={O} strokeWidth={3} /></g>)}
+        {[[150, 268], [228, 286], [300, 300]].map(([x, y], i) => <ellipse key={`bg${i}`} cx={x} cy={y} rx={30} ry={18} fill="#ffffff" opacity={0.22} />)}
+        {/* işaret parmağı (başparmağın yanında kıvrık, deriye yaslı) */}
+        <path d="M 50 214 Q 110 130 236 128 Q 316 134 318 206 Q 308 256 236 256 L 120 266 Q 64 262 50 214 Z" fill="#e6b088" stroke={O} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M 262 152 Q 310 156 312 200 Q 300 226 268 222 Q 248 196 262 152 Z" fill="#ff7fa6" stroke={O} strokeWidth={3.5} />
+        <path d="M 150 140 Q 160 200 150 258" stroke="#c89070" strokeWidth={5} fill="none" />
+        {/* başparmak */}
+        <path d="M -104 130 Q -114 -6 0 -22 Q 114 -6 104 130 L 114 360 Q 40 404 -70 384 Z" fill="#e6b088" stroke={O} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 66 120 Q 84 260 90 350" stroke="#c89068" strokeWidth={22} fill="none" opacity={0.7} />
+        <path d="M -64 46 Q -62 -2 0 -8 Q 62 -2 64 46 Q 62 132 0 140 Q -62 132 -64 46 Z" fill="#ff7fa6" stroke={O} strokeWidth={5} />
+        <path d="M -64 46 Q -62 -2 0 -8 Q 62 -2 64 46 Q 62 132 0 140 Q -62 132 -64 46 Z" fill="#ffffff" opacity={0.28 * sik} />
+        <path d="M -40 30 Q -30 0 -6 -2" stroke="#ffffff" strokeWidth={9} opacity={0.6} fill="none" strokeLinecap="round" />
+        <path d="M 46 18 L 64 26 L 58 40 Z" fill="#e6b088" />
+        <path d="M -58 142 Q 0 158 58 142" stroke="#c89070" strokeWidth={4} fill="none" />
+        {[260, 282].map((y, i) => <path key={i} d={`M -70 ${y} Q 0 ${y + 14} 80 ${y}`} stroke="#c89070" strokeWidth={5} fill="none" opacity={0.8} />)}
+      </g>
+      {/* ucun önünde deri tümseği (baskı) */}
+      <path d="M -90 -18 Q 0 -70 90 -18" stroke="#f8dcc8" strokeWidth={22} fill="none" opacity={0.55 * sik} strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <SVG>
+      <defs>
+        <radialGradient id="mkTen" cx="0.5" cy="0.47" r="0.75"><stop offset="0" stopColor="#f6d2b6" /><stop offset="0.7" stopColor="#ecbc9c" /><stop offset="1" stopColor="#d8a080" /></radialGradient>
+        <radialGradient id="mkHale" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#e2564e" stopOpacity={0.75} /><stop offset="0.6" stopColor="#e8786a" stopOpacity={0.35} /><stop offset="1" stopColor="#e8786a" stopOpacity={0} /></radialGradient>
+        <radialGradient id="mkKub" cx="0.42" cy="0.35" r="0.7"><stop offset="0" stopColor="#f49088" /><stop offset="1" stopColor="#c43a34" /></radialGradient>
+        <radialGradient id="mkBey" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stopColor="#fffdf4" /><stop offset="0.55" stopColor="#f8eec8" /><stop offset="1" stopColor={sik > 0.75 ? "#e8c868" : "#eedca0"} /></radialGradient>
+        <filter id="mkYum"><feGaussianBlur stdDeviation="2" /></filter>
+        <radialGradient id="mkIsik" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff6e6" stopOpacity={0.35} /><stop offset="1" stopColor="#fff6e6" stopOpacity={0} /></radialGradient>
+      </defs>
+      <rect x={-1400} y={-1200} width={3900} height={4600} fill="url(#mkTen)" />
+      {GOZENEK.map(([x, y, r], i) => <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 0.8} fill="#a06a56" opacity={0.42} /><ellipse cx={x - r * 0.3} cy={y - r * 0.3} rx={r * 0.4} ry={r * 0.3} fill="#fff0e0" opacity={0.3} /></g>)}
+      {GOZENEK.slice(0, 26).map(([x, y], i) => <circle key={`kz${i}`} cx={(x * 1.7) % 1080} cy={(y * 1.3) % 1900} r={7 + (i % 3) * 4} fill="#e89080" opacity={0.18} />)}
+      {[0, 1, 2, 3].map((i) => <path key={i} d={`M -100 ${300 + i * 380} Q 540 ${250 + i * 390} 1180 ${330 + i * 370}`} stroke="#d8a088" strokeWidth={3} fill="none" opacity={0.35} />)}
+      {/* ampul ışığı: sol üstten sıcak parlama */}
+      <ellipse cx={240} cy={300} rx={700} ry={520} fill="url(#mkIsik)" />
+      <g transform={`translate(${cx} ${cy}) scale(1.6) translate(${-cx} ${-cy})`}>
+      {/* iltihaplı hale (sıkınca büyür) + kılcal damarlar */}
+      <circle cx={cx} cy={cy} r={240 * (1 + 0.18 * sik) * zonk} fill="url(#mkHale)" />
+      {sik > 0.4 ? [0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * Math.PI * 2 + 0.4; return <path key={`k${i}`} d={`M ${cx + Math.cos(a) * 95} ${cy + Math.sin(a) * 85} q ${Math.cos(a + 0.6) * 30} ${Math.sin(a + 0.6) * 30} ${Math.cos(a) * 70} ${Math.sin(a) * 60} q ${Math.cos(a - 0.7) * 20} ${Math.sin(a - 0.7) * 20} ${Math.cos(a) * 40} ${Math.sin(a) * 30}`} stroke="#c8303a" strokeWidth={3} fill="none" opacity={(sik - 0.4) * 1.4} />; }) : null}
+      {/* büzüşen deri: başparmaklardan sivilceye doğru kıvrımlar (sıkıştıkça belirginleşir) */}
+      {par > 0.3 ? [-1, 1].map((k) => [-2, -1, 0, 1, 2].map((j) => (
+        <path key={`b${k}${j}`} d={`M ${cx + k * (d / 1.6 - 30)} ${cy + j * 34} Q ${cx + k * (d / 1.6) * 0.72} ${cy + j * 30 - 10} ${cx + k * 70} ${cy + j * 20}`} stroke="#b07058" strokeWidth={3.5 + 2.5 * sik} fill="none" opacity={Math.min(1, sik * 1.8)} strokeLinecap="round" />
+      ))) : null}
+      {/* ağaran halka (baskı) */}
+      <ellipse cx={cx} cy={cy} rx={130 + 10 * sik} ry={118} fill="none" stroke="#fbe6d8" strokeWidth={26 * sik} opacity={0.6 * sik} />
+      {!patladi ? (
+        <g transform={`translate(${cx} ${cy}) scale(${zonk}) translate(${-cx} ${-cy})`}>
+          {/* kubbe: sıkınca yukarı şişer, daralır */}
+          <ellipse cx={cx} cy={cy - 20 * sik} rx={88 * (1 - 0.22 * sik)} ry={78 * (1 + 0.5 * sik)} fill="url(#mkKub)" stroke="#9a2a26" strokeWidth={3} />
+          <ellipse cx={cx - 26} cy={cy - 40 - 30 * sik} rx={22} ry={14} fill="#ffffff" opacity={0.35} />
+          {/* beyaz uç: büyür, gerilir, camsılaşır (içinde sarı çekirdek) */}
+          <ellipse cx={cx} cy={cy - 30 - 34 * sik} rx={(18 + 30 * bey) * (1 - 0.15 * sik)} ry={(18 + 30 * bey) * (1 + 0.35 * sik)} fill="url(#mkBey)" stroke="#e0c070" strokeWidth={2} opacity={0.25 + 0.75 * Math.max(bey, 0.15)} />
+          {sik > 0.7 ? <ellipse cx={cx + 3} cy={cy - 24 - 34 * sik} rx={14 * sik} ry={20 * sik} fill="#e8b848" opacity={0.45} /> : null}
+          <ellipse cx={cx - 12} cy={cy - 52 - 40 * sik} rx={8 + 4 * sik} ry={6 + 3 * sik} fill="#ffffff" opacity={0.95} />
+          {/* sahte başlangıç: berrak damla sızar, durur */}
+          {dam > 0.01 ? <g><ellipse cx={cx + 4} cy={cy - 76 - 34 * sik - 10 * dam} rx={14 * dam} ry={16 * dam} fill="#eaf6ff" opacity={0.75} stroke="#b8d0e0" strokeWidth={1.5} /><circle cx={cx} cy={cy - 82 - 34 * sik - 12 * dam} r={4 * dam} fill="#ffffff" /></g> : null}
+        </g>
+      ) : (
+        <g>
+          {/* açık krater: yırtık kenar, ıslak parlaklık, dibinde kan */}
+          <ellipse cx={cx} cy={cy - 10} rx={78} ry={66} fill="#d8504a" stroke="#9a2a26" strokeWidth={3} />
+          <path d={`M ${cx - 34} ${cy - 18} q 10 -24 34 -26 q 26 4 30 26 q -6 30 -32 30 q -28 -4 -32 -30 Z`} fill="#6a1412" />
+          <path d={`M ${cx - 36} ${cy - 22} l 8 6 l -2 10 M ${cx + 30} ${cy - 24} l -8 8 l 4 8`} stroke="#f2e2a0" strokeWidth={4} fill="none" />
+          <ellipse cx={cx - 30} cy={cy - 50} rx={20} ry={8} fill="#ffffff" opacity={0.55} />
+          {/* çıkmaya devam eden irin halatı (kıvrılarak uzar) */}
+          {hal > 0.01 ? (() => {
+            const Lh = hal * 260;
+            const yol = `M ${cx} ${cy - 18} C ${cx + 20} ${cy - 18 - Lh * 0.4} ${cx + 70 + Lh * 0.25} ${cy - 30 - Lh * 0.55} ${cx + 40 + Lh * 0.45} ${cy - 10 - Lh * 0.2}`;
+            return <g><path d={yol} stroke="#c8a840" strokeWidth={40} fill="none" strokeLinecap="round" /><path d={yol} stroke="#f2e2a0" strokeWidth={32} fill="none" strokeLinecap="round" /><path d={yol} stroke="#fffbe8" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} transform="translate(-6 -6)" /></g>;
+          })() : null}
+          {/* krem (dolgun, parlak beyaz) */}
+          {krem > 0.01 ? <g opacity={Math.min(1, krem * 2)}><path d={`M ${cx - 70 * krem} ${cy} Q ${cx - 60 * krem} ${cy - 70 * krem} ${cx} ${cy - 76 * krem} Q ${cx + 64 * krem} ${cy - 70 * krem} ${cx + 70 * krem} ${cy} Q ${cx + 40 * krem} ${cy + 50 * krem} ${cx} ${cy + 46 * krem} Q ${cx - 46 * krem} ${cy + 50 * krem} ${cx - 70 * krem} ${cy} Z`} fill="#fbfaf6" stroke="#d8d4c8" strokeWidth={3} /><ellipse cx={cx - 24 * krem} cy={cy - 40 * krem} rx={18 * krem} ry={9 * krem} fill="#ffffff" /></g> : null}
+        </g>
+      )}
+      </g>
+      {par > 0.01 ? <>{basP(-1)}{basP(1)}</> : null}
+      {/* krem süren işaret parmağı (ucunda krem) */}
+      {kv > 0.01 ? (
+        <g transform={`translate(${kx} ${ky}) rotate(-24)`}>
+          <path d="M -80 60 Q -86 -40 0 -54 Q 86 -40 80 60 L 96 900 L -96 900 Z" fill="#f0c8a8" stroke={O} strokeWidth={7} />
+          <path d="M -48 10 Q -46 -26 0 -32 Q 46 -26 48 10 Q 46 70 0 76 Q -46 70 -48 10 Z" fill="#ff7fa6" stroke={O} strokeWidth={5} />
+          {krem < 0.05 ? <ellipse cx={0} cy={-62} rx={40} ry={22} fill="#fbfaf6" stroke="#d8d4c8" strokeWidth={3} /> : null}
+        </g>
+      ) : null}
+    </SVG>
+  );
+};
+
+/* ------------------------------------------------------------------ B11 P2: kameraya (aynaya) fışkıran irin: İKİ ATIM, kalın topaklar, teller, kan çizgileri, ağır damlalar;
+ *  ıslak mendil: 1. geçiş sıvazlar (beter eder), 2. geçiş gıcırdayarak temizler (EKRAN koordinatı) */
+type Leke = { x: number; y: number; r: number; o: number; kan: boolean; dalga: number };
+const lekeUret = (n: number, tohum: string, mx: number, my: number, yay: number, rMin: number, rMax: number): Leke[] =>
+  new Array(n).fill(0).map((_, i) => {
+    // halka dağılım: merkezde (yüz) daha seyrek, kenarlara doğru yoğun; yüz yer yer görünür
+    const a = R(`${tohum}a${i}`) * Math.PI * 2, d = yay * (0.5 + 0.5 * Math.pow(R(`${tohum}d${i}`), 0.8));
+    return { x: mx + Math.cos(a) * d * 1.05, y: my + Math.sin(a) * d * 0.95, r: rMin + R(`${tohum}r${i}`) * (rMax - rMin), o: 0.82 + R(`${tohum}o${i}`) * 0.18, kan: R(`${tohum}k${i}`) < 0.22, dalga: R(`${tohum}w${i}`) };
+  });
+const LEKE1 = lekeUret(27, "L1", 545, 900, 560, 70, 210);
+const LEKE2 = lekeUret(14, "L2", 560, 930, 470, 55, 160);
+const Irin: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
   const tp = p.fiskir as number | undefined;
   if (tp === undefined || tg < tp) return null;
-  const [mx, my] = (p.irinMerkez ?? [560, 900]) as number[];
-  const u = tg - tp;
+  const [mx, my] = (p.irinMerkez ?? [545, 900]) as number[];
+  const u = tg - tp, u2 = u - 0.35;
   const sil = (p.silme ?? [99, 99]) as number[];
-  // silme: 1. geçiş soldan sağa (üstte), 2. geçiş sağdan sola (altta)
-  const g1 = Math.max(0, Math.min(1, (tg - sil[0]) / ((sil[1] - sil[0]) * 0.5)));
-  const g2 = Math.max(0, Math.min(1, (tg - sil[0] - (sil[1] - sil[0]) * 0.5) / ((sil[1] - sil[0]) * 0.5)));
-  const x1 = -260 + g1 * 1600, x2 = 1340 - g2 * 1600;
-  const elVar = tg >= sil[0] && tg < sil[1] + 0.25;
-  const elX = g2 > 0 ? x2 : x1, elY = g2 > 0 ? 1080 : 820;
-  const temiz = (x: number) => Math.min(1, (g1 > 0 && x1 > x ? 0.55 : 0) + (g2 > 0 && x2 < x ? 0.45 : 0));
+  const yari = (sil[1] - sil[0]) * 0.5;
+  const g1 = Math.max(0, Math.min(1, (tg - sil[0]) / yari));
+  const g2 = Math.max(0, Math.min(1, (tg - sil[0] - yari) / yari));
+  const x1 = -300 + g1 * 1680, x2 = 1380 - g2 * 1680;
+  const elVar = tg >= sil[0] && tg < sil[1] + 0.3;
+  const elX = g2 > 0 ? x2 : x1, elY = g2 > 0 ? 1080 + 80 * Math.sin(g2 * 6) : 820 + 60 * Math.sin(g1 * 6);
+  // 1. geçiş: lekeler yarıya iner ama sıvazlanmış şerit oluşur; 2. geçiş: tamamen
+  const kalan = (x: number) => (g2 > 0 && x2 < x ? 0 : g1 > 0 && x1 > x ? 0.5 : 1);
+  const akis = (L: Leke, uu: number, i: number) => {
+    // ağır, düzensiz akış: yavaş başlar, durur, sonra hızlanır
+    const t = Math.max(0, uu - 0.12 - L.dalga * 0.5);
+    return (L.r * 0.9 + 120) * (1 - Math.exp(-t * (0.35 + (i % 4) * 0.08))) + (t > 1.6 ? (t - 1.6) * (14 + (i % 3) * 10) : 0);
+  };
+  const ciz = (L: Leke, i: number, uu: number, tag: string) => {
+    const k = kalan(L.x);
+    if (k < 0.02 || uu < 0.1) return null;
+    const yay = Math.min(1, (uu - 0.1) / 0.07);
+    const { x, y, r } = L;
+    const ak = akis(L, uu, i);
+    const w = r * (0.16 + 0.06 * (i % 3));
+    return (
+      <g key={`${tag}${i}`} opacity={L.o * k}>
+        <g transform={`translate(${x} ${y}) scale(${yay}) translate(${-x} ${-y})`}>
+          <path d={`M ${x - r} ${y + r * 0.1} Q ${x - r * 1.1} ${y - r * 0.85} ${x - r * 0.15} ${y - r * 0.95} Q ${x + r * 0.7} ${y - r * 1.15} ${x + r * 1.02} ${y - r * 0.15} Q ${x + r * 1.12} ${y + r * 0.62} ${x + r * 0.3} ${y + r * 0.85} Q ${x - r * 0.45} ${y + r * 1.05} ${x - r} ${y + r * 0.1} Z`} fill="#eedb8e" stroke="#c4a23c" strokeWidth={4} />
+          <path d={`M ${x - r * 0.55} ${y - r * 0.1} Q ${x - r * 0.2} ${y - r * 0.75} ${x + r * 0.55} ${y - r * 0.35} Q ${x + r * 0.3} ${y + r * 0.35} ${x - r * 0.55} ${y - r * 0.1} Z`} fill="#fbf4d4" opacity={0.92} />
+          {L.kan ? <path d={`M ${x - r * 0.45} ${y - r * 0.05} L ${x + r * 0.1} ${y + r * 0.28} M ${x - r * 0.2} ${y - r * 0.3} L ${x + r * 0.35} ${y + r * 0.02}`} stroke="#d06a5c" strokeWidth={r * 0.08} fill="none" opacity={0.55} strokeLinecap="round" /> : null}
+          <path d={`M ${x - r * 0.5} ${y - r * 0.55} q ${r * 0.2} ${-r * 0.12} ${r * 0.42} ${-r * 0.04}`} stroke="#ffffff" strokeWidth={r * 0.07} fill="none" opacity={0.55} strokeLinecap="round" />
+        </g>
+        {/* akan damla: kalın kuyruk + ucunda şişen damla */}
+        {/* akan damla: tek parça kalın kuyruk (hafif dalgalı), ucu yuvarlak ve biraz şişkin */}
+        <path d={`M ${x} ${y + r * 0.5} Q ${x + w * 0.4 * Math.sin(i)} ${y + r * 0.6 + ak * 0.5} ${x} ${y + r * 0.6 + ak}`} stroke="#c4a23c" strokeWidth={w * 1.5 + 6} fill="none" strokeLinecap="round" />
+        <path d={`M ${x} ${y + r * 0.5} Q ${x + w * 0.4 * Math.sin(i)} ${y + r * 0.6 + ak * 0.5} ${x} ${y + r * 0.6 + ak}`} stroke="#eedb8e" strokeWidth={w * 1.5} fill="none" strokeLinecap="round" />
+        <circle cx={x} cy={y + r * 0.6 + ak + w * 0.15} r={w * 0.95} fill="#eedb8e" />
+        <path d={`M ${x - w * 0.35} ${y + r * 0.6} L ${x - w * 0.35} ${y + r * 0.6 + ak * 0.9}`} stroke="#fbf4d4" strokeWidth={w * 0.3} opacity={0.6} strokeLinecap="round" />
+      </g>
+    );
+  };
+  // gözün önünden yavaşça süzülen büyük damla
+  const kayY = 640 + Math.max(0, u - 2.2) * 120;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
-      {/* fışkırma: merkezden kameraya büyüyen damlalar (ilk 0,14 sn) */}
-      {u < 0.16 ? LEKE.map(([x, y, r], i) => { const k = u / 0.16; return <circle key={`j${i}`} cx={mx + (x - mx) * k} cy={my + (y - my) * k} r={4 + r * 0.5 * k * k} fill="#f6eaa8" opacity={0.9} />; }) : null}
-      {u >= 0.14 ? LEKE.map(([x, y, r, op], i) => {
-        const a = op * (1 - temiz(x));
-        if (a < 0.02) return null;
-        const akis = (60 + r * 1.6) * (1 - Math.exp(-(u - 0.14) * (0.5 + (i % 3) * 0.15)));
-        const yay = Math.min(1, (u - 0.14) / 0.08);
+      {/* fışkırma halatı: merkezden kameraya genişleyen koni (ilk 0,14 sn) + ikinci atım */}
+      {/* KAMERAYA GELEN TOPAK: büyüyerek yaklaşır, ekranı bir an tamamen kaplar (lense çarpma), sonra lekelere dağılır */}
+      {u < 0.2 ? (() => {
+        const q = Math.min(1, u / 0.11), rr = 30 + 1400 * q * q * q;
+        const vur = u >= 0.11 ? Math.max(0, 1 - (u - 0.11) / 0.09) : 0;
         return (
-          <g key={`l${i}`} opacity={a}>
-            {/* yapışan leke: düzensiz kenar */}
-            <path d={`M ${x - r} ${y} Q ${x - r * 1.05} ${y - r * 0.9} ${x - r * 0.2} ${y - r * 0.95} Q ${x + r * 0.6} ${y - r * 1.1} ${x + r} ${y - r * 0.2} Q ${x + r * 1.1} ${y + r * 0.6} ${x + r * 0.3} ${y + r * 0.8} Q ${x - r * 0.4} ${y + r * 1.0} ${x - r} ${y} Z`} fill="#efdc8a" stroke="#c8a840" strokeWidth={3} transform={`translate(${x} ${y}) scale(${yay}) translate(${-x} ${-y})`} />
-            <path d={`M ${x - r * 0.6} ${y - r * 0.2} Q ${x - r * 0.1} ${y - r * 0.7} ${x + r * 0.5} ${y - r * 0.3} Q ${x + r * 0.2} ${y + r * 0.2} ${x - r * 0.6} ${y - r * 0.2} Z`} fill="#fbf6dc" opacity={0.9} transform={`translate(${x} ${y}) scale(${yay}) translate(${-x} ${-y})`} />
-            <ellipse cx={x - r * 0.35} cy={y - r * 0.45} rx={r * 0.18} ry={r * 0.1} fill="#ffffff" opacity={0.9} />
-            {/* akan damla: aşağı uzar, ucunda damla şişer */}
-            <path d={`M ${x - r * 0.18} ${y + r * 0.6} L ${x - r * 0.08} ${y + r * 0.6 + akis} L ${x + r * 0.08} ${y + r * 0.6 + akis} L ${x + r * 0.18} ${y + r * 0.6} Z`} fill="#efdc8a" stroke="#c8a840" strokeWidth={2} />
-            <ellipse cx={x} cy={y + r * 0.6 + akis + r * 0.12} rx={r * 0.16} ry={r * 0.2} fill="#efdc8a" stroke="#c8a840" strokeWidth={2} />
-            <circle cx={x - r * 0.05} cy={y + r * 0.6 + akis + r * 0.06} r={r * 0.05} fill="#ffffff" opacity={0.8} />
+          <g>
+            {u < 0.11 ? <g><circle cx={mx + 20 * q} cy={my - 10 * q} r={rr} fill="#eedb8e" stroke="#c4a23c" strokeWidth={6} /><ellipse cx={mx - rr * 0.35} cy={my - rr * 0.4} rx={rr * 0.25} ry={rr * 0.14} fill="#ffffff" opacity={0.7} /></g> : null}
+            {vur > 0 ? <rect x={0} y={0} width={1080} height={1920} fill="#efe0a0" opacity={0.92 * vur} /> : null}
           </g>
         );
-      }) : null}
+      })() : null}
+      {/* fışkırma: sivilceden kameraya doğru kalınlaşan irin halatları (perspektif), uçlarında topak */}
+      {[[u2, LEKE2, 0.12]].map(([uu, liste, sure], g) => {
+        const q = (uu as number) / (sure as number);
+        if (q <= 0 || q >= 1.15) return null;
+        return (liste as Leke[]).slice(0, 9).map((L, i) => {
+          const k = Math.min(1, q);
+          const ex = mx + (L.x - mx) * k, ey = my + (L.y - my) * k;
+          const qx = mx + (L.x - mx) * 0.45 + (i % 2 ? 40 : -40), qy = my + (L.y - my) * 0.45 - 30;
+          const w = 10 + 70 * k * k;
+          return (
+            <g key={`h${g}${i}`} opacity={q > 1 ? 1 - (q - 1) / 0.15 : 0.95}>
+              <path d={`M ${mx} ${my} Q ${qx} ${qy} ${ex} ${ey}`} stroke="#c4a23c" strokeWidth={w + 6} fill="none" strokeLinecap="round" />
+              <path d={`M ${mx} ${my} Q ${qx} ${qy} ${ex} ${ey}`} stroke="#eedb8e" strokeWidth={w} fill="none" strokeLinecap="round" />
+              <circle cx={ex} cy={ey} r={w * 0.9} fill="#eedb8e" stroke="#c4a23c" strokeWidth={4} />
+            </g>
+          );
+        });
+      })}
+      {/* teller: komşu lekeler arasında sarkan ince köprüler */}
+      {u > 0.2 ? LEKE1.slice(0, 12).map((L, i) => { const M = LEKE1[(i + 5) % 12]; const k = Math.min(kalan(L.x), kalan(M.x)); if (k < 0.5) return null; const sark = 40 + 30 * Math.sin(tg * 2 + i); return <path key={`t${i}`} d={`M ${L.x} ${L.y} Q ${(L.x + M.x) / 2} ${(L.y + M.y) / 2 + sark} ${M.x} ${M.y}`} stroke="#eedb8e" strokeWidth={5} fill="none" opacity={0.75} />; }) : null}
+      {LEKE1.map((L, i) => ciz(L, i, u, "a"))}
+      {u2 > 0 ? LEKE2.map((L, i) => ciz(L, i, u2, "b")) : null}
       {/* minik sıçrantılar */}
-      {u >= 0.14 ? new Array(22).fill(0).map((_, i) => { const a = (i * 2.39) % (Math.PI * 2), d = 120 + (i * 53) % 260, x = mx + Math.cos(a) * d, y = my + Math.sin(a) * d * 0.9; return <circle key={`s${i}`} cx={x} cy={y} r={4 + (i % 4) * 3} fill="#efdc8a" stroke="#c8a840" strokeWidth={1.5} opacity={0.85 * (1 - temiz(x))} />; }) : null}
-      {/* 1. geçişin bıraktığı sıvazlanmış iz (2. geçişte silinir) */}
-      {g1 > 0 ? [0, 1, 2, 3].map((i) => <path key={`iz${i}`} d={`M -100 ${700 + i * 70} Q ${x1 * 0.5} ${690 + i * 70 + 30 * Math.sin(i)} ${x1} ${712 + i * 70}`} stroke="#e8dca0" strokeWidth={34} opacity={0.12 * (g2 > 0 ? 1 - g2 : 1)} fill="none" strokeLinecap="round" />) : null}
-      {/* ıslak mendil + parmak uçları (aynanın öbür tarafından, cama bastırılmış) */}
+      {u >= 0.12 ? new Array(46).fill(0).map((_, i) => { const a = (i * 2.39) % (Math.PI * 2), dd = 160 + (i * 53) % 560, x = mx + Math.cos(a) * dd, y = my + Math.sin(a) * dd * 0.95; return <circle key={`s${i}`} cx={x} cy={y} r={5 + (i % 5) * 4} fill="#eedb8e" stroke="#c4a23c" strokeWidth={1.5} opacity={0.85 * kalan(x)} />; }) : null}
+      {/* süzülen büyük damla (gözün önü) */}
+      {u > 0.4 && kalan(420) > 0.4 ? <g opacity={kalan(420)}><path d={`M 400 560 Q 404 ${(560 + kayY) / 2} 412 ${kayY}`} stroke="#eedb8e" strokeWidth={44} fill="none" strokeLinecap="round" /><ellipse cx={414} cy={kayY + 22} rx={34} ry={44} fill="#eedb8e" stroke="#c4a23c" strokeWidth={3} /><ellipse cx={402} cy={kayY + 6} rx={9} ry={6} fill="#ffffff" /></g> : null}
+      {/* 1. geçişin sıvazladığı geniş leke (2. geçişte silinir) */}
+      {g1 > 0 ? [0, 1, 2, 3, 4].map((i) => <path key={`iz${i}`} d={`M -120 ${640 + i * 90} Q ${x1 * 0.5} ${610 + i * 92 + 40 * Math.sin(i * 1.7)} ${x1} ${660 + i * 88}`} stroke="#e8d488" strokeWidth={70} opacity={0.32 * (g2 > 0 ? Math.max(0, 1 - g2 * 1.3) : 1)} fill="none" strokeLinecap="round" />) : null}
+      {/* cam izleri (temizlikten sonra hafif) */}
+      {g2 > 0.9 ? [0, 1, 2].map((i) => <path key={`c${i}`} d={`M 120 ${700 + i * 140} Q 540 ${660 + i * 140} 960 ${720 + i * 140}`} stroke="#ffffff" strokeWidth={10} opacity={0.12} fill="none" />) : null}
+      {/* ıslak mendil + parmak uçları (aynanın öbür yüzünden cama bastırılmış) */}
       {elVar ? (
-        <g transform={`translate(${elX} ${elY}) rotate(${g2 > 0 ? 8 : -8})`}>
-          <path d="M -80 120 L -110 1100 L 110 1100 L 80 120 Z" fill="#f0c8a8" stroke={O} strokeWidth={6} />
-          {[-90, -30, 30, 90].map((x, i) => <ellipse key={i} cx={x} cy={-150 + Math.abs(x) * 0.4} rx={34} ry={56} fill="#f0c8a8" stroke={O} strokeWidth={5} />)}
-          <rect x={-190} y={-170} width={380} height={310} rx={28} fill="#f8fbfc" fillOpacity={0.88} stroke="#b8c8d0" strokeWidth={5} />
-          {new Array(6).fill(0).map((_, i) => <path key={i} d={`M ${-170 + i * 68} -150 L ${-150 + i * 68} 120`} stroke="#d8e4ea" strokeWidth={4} />)}
-          {[-90, -30, 30, 90].map((x, i) => <ellipse key={`p${i}`} cx={x} cy={-150 + Math.abs(x) * 0.4} rx={30} ry={48} fill="#f0c8a8" opacity={0.35} />)}
-          <path d="M -150 -120 Q 0 -150 150 -110" stroke="#efdc8a" strokeWidth={14} opacity={0.5} fill="none" />
+        <g transform={`translate(${elX} ${elY}) rotate(${g2 > 0 ? 10 : -10})`}>
+          <path d="M -90 150 L -130 1200 L 130 1200 L 90 150 Z" fill="#f0c8a8" stroke={O} strokeWidth={6} />
+          {[-110, -38, 38, 110].map((x, i) => <ellipse key={i} cx={x} cy={-170 + Math.abs(x) * 0.45} rx={40} ry={66} fill="#f0c8a8" stroke={O} strokeWidth={5} />)}
+          <rect x={-240} y={-200} width={480} height={380} rx={34} fill="#f8fbfc" fillOpacity={0.9} stroke="#b8c8d0" strokeWidth={6} />
+          {new Array(7).fill(0).map((_, i) => <path key={i} d={`M ${-215 + i * 70} -180 L ${-195 + i * 70} 160`} stroke="#d8e4ea" strokeWidth={5} />)}
+          {[-110, -38, 38, 110].map((x, i) => <ellipse key={`p${i}`} cx={x} cy={-170 + Math.abs(x) * 0.45} rx={36} ry={56} fill="#f0c8a8" opacity={0.38} />)}
+          <path d="M -200 -150 Q 0 -190 200 -140" stroke="#e8d488" strokeWidth={26} opacity={0.6} fill="none" />
         </g>
       ) : null}
     </svg>
@@ -603,6 +777,14 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   const K = (p.kar?.[view] ?? {}) as Prm;
   const ece = K.ece ? karakter(K.ece.id ?? "ece_badi", K.ece, tg, f, fps, t0f) : null;
   const anne = K.anne ? karakter(K.anne.id ?? "anne724", K.anne, tg, f, fps, t0f) : null;
+  // ıslak lens: irin camdayken arkadaki görüntü bulanık; silme ilerledikçe netleşir
+  const lensBul = (() => {
+    const tp = p.fiskir as number | undefined;
+    if (tp === undefined || tg < tp + 0.1 || (view !== "ayna" && view !== "makro")) return 0;
+    const sl = (p.silme ?? [99, 99]) as number[];
+    const temiz = Math.max(0, Math.min(1, (tg - sl[0]) / (sl[1] - sl[0])));
+    return 3.2 * (1 - temiz);
+  })();
   const masaSars = p.masaVur !== undefined && tg >= p.masaVur && tg < p.masaVur + 0.45 ? Math.sin((tg - p.masaVur) * 40) * Math.exp(-(tg - p.masaVur) * 7) : 0;
   let sahne: React.ReactNode = null;
   if (view === "saat") sahne = <SaatGorunum p={p} tg={tg} f={f} />;
@@ -610,6 +792,7 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "oda") sahne = <OdaGorunum p={p} tg={tg} ece={ece} f={f} />;
   else if (view === "kutu") sahne = <KutuGorunum p={p} tg={tg} />;
   else if (view === "ayna") sahne = <AynaGorunum p={p} tg={tg} ece={ece} f={f} />;
+  else if (view === "makro") sahne = <Makro p={p} tg={tg} f={f} />;
   else if (view === "salon") {
     sahne = (
       <>
@@ -674,8 +857,8 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   const isik = p.ton ? kf(p.ton, tg, [0, 0, 0, 0]) : null;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z, sx, sy, rol) }}>{sahne}</AbsoluteFill>
-      {view === "ayna" ? <Irin p={p} tg={tg} /> : null}
+      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z, sx, sy, rol), filter: lensBul > 0.05 ? `blur(${lensBul.toFixed(2)}px)` : undefined }}>{sahne}</AbsoluteFill>
+      {view === "ayna" || view === "makro" ? <Irin p={p} tg={tg} f={f} /> : null}
       {isik && isik[3] > 0.01 ? <AbsoluteFill style={{ backgroundColor: `rgb(${isik[0]},${isik[1]},${isik[2]})`, opacity: isik[3], mixBlendMode: "soft-light" }} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
     </AbsoluteFill>

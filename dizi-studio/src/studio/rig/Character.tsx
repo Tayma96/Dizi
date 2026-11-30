@@ -1234,7 +1234,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           {/* B11 P2: iki başparmak (sağ ve sol) sivilceyi iki yandan sıkar; tırnaklar pembe ojeli */}
           {(pose.basParmak ?? 0) > 0.01 ? [-1, 1].map((k) => {
             const sik = pose.sivSik ?? 0, g = pose.basParmak ?? 0;
-            const tx = 252 + dx + k * (44 - 26 * sik), ty = 250 + 120 * (1 - g);
+            const tx = 252 + dx + k * (46 - 14 * sik), ty = 250 + 120 * (1 - g);   // uçlar asla birleşmez
             return (
               <g key={`bp${k}`} transform={`translate(${tx} ${ty}) rotate(${k * -28})`}>
                 {/* el (yumruk) aşağıda, başparmak yukarı: kısa, eklem çizgili */}

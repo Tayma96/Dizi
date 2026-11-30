@@ -308,10 +308,10 @@
   "kredi": 26
  },
  "i_06": {
-  "key": "1be27614c646",
-  "file": "voice/724-11-p2-ses/D_05.mp3",
+  "key": "7dc01d872d54",
+  "file": "voice/724-11-p2-ses2/H_02.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
-  "emotion": "mutlu",
+  "emotion": "ofkeli",
   "text": "Yırtıllll!",
   "duration": 1.411,
   "asrScore": null,
@@ -319,39 +319,43 @@
   "words": [
    {
     "w": "Yırtıllll!",
-    "start": 0.16,
-    "end": 1.36
+    "start": 0.228,
+    "end": 1.364
    }
   ],
   "mouth": [
    {
-    "t": 0.16,
-    "v": "I"
-   },
-   {
-    "t": 0.24,
-    "v": "L"
-   },
-   {
-    "t": 0.48,
-    "v": "I"
-   },
-   {
-    "t": 0.64,
-    "v": "L"
-   },
-   {
-    "t": 0.96,
+    "t": 0.094,
     "v": "X"
    },
    {
-    "t": 1.36,
+    "t": 0.228,
+    "v": "I"
+   },
+   {
+    "t": 0.404,
+    "v": "L"
+   },
+   {
+    "t": 0.564,
+    "v": "I"
+   },
+   {
+    "t": 0.644,
+    "v": "L"
+   },
+   {
+    "t": 1.044,
+    "v": "X"
+   },
+   {
+    "t": 1.364,
     "v": "X"
    }
   ],
   "kaynak": "elevenlabs",
   "model": "eleven_v4",
   "hesap": "proxy",
-  "kredi": 16
+  "kredi": 24
  }
 }

@@ -587,6 +587,20 @@
   "loop": false,
   "desc": "B10 P2 (korku): tavandan toz/sıva taneleri dökülür."
  },
+ "efekt/b11e_akis": {
+  "file": "ses/efekt/b11e_akis.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: thick viscous goo slowly sliding and dripping down a glass mirror, gross slimy wet"
+ },
+ "efekt/b11e_mendil": {
+  "file": "ses/efekt/b11e_mendil.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: pulling a single wet wipe out of a plastic pack, quick fwip"
+ },
  "efekt/b11e_patlama": {
   "file": "ses/efekt/b11e_patlama.mp3",
   "category": "efekt",
@@ -600,6 +614,13 @@
   "duration": 2.5,
   "loop": false,
   "desc": "ElevenLabs SFX: wet wipe rubbing on a glass mirror, squeaky smear"
+ },
+ "efekt/b11e_tup": {
+  "file": "ses/efekt/b11e_tup.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "ElevenLabs SFX: small cream tube squeeze, soft squish"
  },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
