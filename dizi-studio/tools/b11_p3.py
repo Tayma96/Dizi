@@ -15,7 +15,7 @@ VD = f"{K}/public/voice/{EP}"
 MS = json.load(open(f"{K}/public/voice/724-11-p3-ses/manifest.json"))
 M1 = dict(MS["J_01"])
 M1["file"] = "voice/724-11-p3-ses/J_01_eko.mp3"
-M1["duration"] = 3.788
+M1["duration"] = 2.4   # altyazı kelimelerle biter; yankılı ses dosyası (3,79 sn) sonuna kadar çalar
 M1["text"] = "Beni neden öldürdün Ece.."
 D = float(M1["duration"])
 VF = 2 / 30
@@ -32,7 +32,9 @@ def fr(t):
 GOR = 24.0          # Mert belirmeye başlar
 BAS_M = 25.7        # replik
 L = {"M1": fr(BAS_M - VF)}
-SON = R3(L["M1"] + VF + D + 0.2)
+CIG = 28.3                                     # çığlık: Mert'in cümlesi bitince
+SON = 30.4
+KS = json.load(open(f"{K}/public/voice/724-11-p3-ses2/manifest.json"))["K_02"]
 
 
 def kesme(liste, t, a, b=None, t1=None):
@@ -53,7 +55,7 @@ kesme(AY, 12.6, (605, 1065, 2.6), (605, 1062, 2.7), 14.0)        # allık
 kesme(AY, 14.0, (560, 1155, 4.6), (560, 1155, 5.0), 17.6)        # dudak: ruj, mm-pa, parlatıcı
 kesme(AY, 17.6, (560, 1100, 3.0), (560, 1010, 1.55), 20.6)       # açılış: yavaşça geri çekilir
 kesme(AY, 20.6, (585, 1035, 2.1), (585, 1030, 2.2), GOR)         # 4 no bakış, öpücük, gülüş, parmak dişte
-AY += [[GOR + 1.4, 650, 1050, 1.3], [SON, 655, 1052, 1.34]]       # geri çekilir: arkada Mert
+AY += [[GOR + 1.4, 650, 1050, 1.3], [27.2, 640, 1048, 1.36], [CIG - 0.004, 625, 1046, 1.48], [CIG + 0.12, 585, 1035, 2.5], [SON, 585, 1032, 2.7]]   # Mert belirir -> ikisi -> çığlıkta yüze hızla
 
 # makyaj: [fondöten, kaş, far, eyeliner, rimel, allık, aydınlatıcı, ruj, parlatıcı] (B: yalnız fondöten + ruj + parlatıcı görünür)
 MK = [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [3.5, 0, 0, 0, 0, 0, 0, 0, 0, 0], [6.3, 1, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -80,22 +82,24 @@ ER += [[6.45, 130, -425], [6.7] + el("pudraFirca", 62, -735), [7.1] + el("pudraF
        [11.7] + el("kasKalemi", 22, -824), [12.0] + el("kasKalemi", 48, -830), [12.2] + el("kasKalemi", 26, -824), [12.5] + el("kasKalemi", 60, -828),
        [12.7] + el("pudraFirca", 55, -735), [13.0] + el("pudraFirca", 68, -748), [13.3] + el("pudraFirca", 50, -722), [13.6] + el("pudraFirca", 64, -740), [13.9] + el("pudraFirca", 55, -730), [13.98, 130, -425],
        [14.1] + el("ruj", -20, -704), [14.6] + el("ruj", 20, -704), [15.2] + el("ruj", -18, -699), [15.6] + el("ruj", 18, -699), [16.2] + el("ruj", 0, -702), [16.4, 130, -425],
-       [22.0, 130, -425], [22.5, 6, -656], [SON, 6, -656]]                                         # işaret parmağı dişte
+       [22.0, 130, -425], [22.5, 6, -656], [24.6, 6, -656], [25.3, 40, -600], [CIG - 0.1, 40, -600], [CIG + 0.15, 70, -735], [SON, 72, -738]]   # parmak dişte -> korkuyla iner -> yanağına
 EL = [[0, -130, -425], [0.3, -130, -425], [0.8, -115, -905], [1.0, -115, -905], [1.3, -150, -860], [1.8, -150, -790], [2.4, -140, -650], [2.8, -130, -425],
-      [18.4, -130, -425], [18.75, -140, -760], [19.2, -175, -560], [19.7, -130, -425]]           # saçını omzundan geri atar
+      [18.4, -130, -425], [18.75, -140, -760], [19.2, -175, -560], [19.7, -130, -425], [CIG - 0.1, -130, -425], [CIG + 0.15, -70, -735], [SON, -72, -738]]           # saçını omzundan geri atar
 ECE = {"id": "ece_badi", "idler": [[0, "ece_badi"], [1.05, "ece_badi_guzel"]], "yay": 1, "elGoreli": True, "dogalKol": True, "onKol": True,
        "yer": [[0, 560, 2200, 1480]], "mk": MK, "elR": sorted(ER, key=lambda k: k[0]), "elL": EL,
        "tutR": [[0, None], [0.95, "toka"], [1.7, None], [3.3, "sunger"], [6.4, None], [6.6, "pudraFirca"], [8.0, "farFirca"], [9.0, "eyeliner"],
                 [10.15, "rimel"], [11.55, None], [11.65, "kasKalemi"], [12.6, "pudraFirca"], [13.98, None], [14.05, "ruj"], [16.35, None]],
-       "elPozR": [[0, "tut"], [9.0, "tutam"], [11.55, "tut"], [11.65, "tutam"], [12.6, "tut"], [14.05, "tutam"], [16.35, "acik"], [22.0, "isaret"]],
-       "elPozL": [[0, "tut"], [1.8, "acik"]],
+       "elPozR": [[0, "tut"], [9.0, "tutam"], [11.55, "tut"], [11.65, "tutam"], [12.6, "tut"], [14.05, "tutam"], [16.35, "acik"], [22.0, "isaret"], [25.0, "acik"]],
+       "elPozL": [[0, "tut"], [1.8, "acik"]], "solgun": [[0, 0], [24.6, 0], [25.4, 0.7]], "nefes": [[0, 1.0], [24.6, 1.0], [24.9, 3.6]],
+       "gozSok": [[0, 0], [24.55, 0], [24.8, 0.95], [CIG - 0.05, 0.95], [CIG, 1.0]],
+       "konus": [{"t": R3(CIG), "cues": KS["mouth"]}],
        "sivBitti": [[0, 1]], "krem": [[0, 1]],
        "tilt": [[0, 0], [1.05, -12], [1.45, 11], [1.85, -8], [2.25, 6], [2.65, -3], [3.0, 0], [3.2, -8], [8.0, -4], [14.0, 0], [18.6, 8], [19.4, -3], [20.6, -6],
-                [22.0, 7], [GOR, 6], [SON, 5]],
+                [22.0, 7], [GOR, 6], [24.6, 4]] + [[R3(24.8 + i * 0.16), (2.2 if i % 2 else -2.2)] for i in range(21)] + [[CIG, 0], [CIG + 0.3, -6], [SON, -4]],
        "bak": [[0, 0.1, 0.1, 0.0], [3.2, 0.3, 0.2, -0.15], [8.0, 0.2, 0.1, -0.1], [14.0, 0.0, 0.25, 0.0], [17.6, 0.0, 0.0, 0.0],
-               [20.6, 0.6, -0.1, 0.38], [21.3, 0.55, -0.12, 0.35], [22.0, 0.3, -0.1, 0.25]],
+               [20.6, 0.6, -0.1, 0.38], [21.3, 0.55, -0.12, 0.35], [22.0, 0.3, -0.1, 0.25], [24.5, 0.3, -0.1, 0.25], [24.75, 0.75, -0.05, 0.15], [CIG, 0.75, -0.05, 0.15], [CIG + 0.1, 0.0, -0.1, 0.0]],
        "duygu": [[0, "mutlu"], [3.2, "notr"], [8.0, "dusunceli"], [10.15, "agizAcik"], [11.55, "notr"], [14.0, "notr"], [17.6, "mutlu"],
-                 [20.6, "alayci"], [21.3, "notr"], [21.9, "gulen"], [23.0, "mutlu"]],
+                 [20.6, "alayci"], [21.3, "notr"], [21.9, "gulen"], [23.0, "mutlu"], [24.6, "korkmus"], [CIG, "dehset"]],
        "gozKis": [[0, 0, 0], [20.5, 0, 0], [20.7, 0.4, 0.4], [21.9, 0.25, 0.25]],
        "opucuk": [[0, 0], [21.2, 0], [21.3, 1], [21.85, 1], [21.9, 0]],
        "agzi": [[22.0, 22.9]], "sacDagin": True,
@@ -108,7 +112,8 @@ MERT_BAS = {"id": "mert724", "yer": [[0, 1010, 1700, 1050]], "basYer": [[0, 925,
             "konus": [{"t": R3(L["M1"] + VF), "cues": M1["mouth"]}]}
 ORTAK = {"kurgu": [[0, "ayna"]], "cam": {"ayna": AY}, "titre": {"ayna": 1}, "kutuAcik": [[0, 1]],
          "mertGor": [[0, 0], [GOR, 0], [GOR + 1.0, 1]], "titrek": [[GOR - 0.4, GOR + 0.8]], "soguk": [[0, 0], [GOR - 0.1, 0], [GOR + 0.6, 1]],
-         "karart": [[0, 0], [SON - 0.5, 0], [SON, 1]],
+         "karart": [[0, 0], [SON - 0.45, 0], [SON - 0.15, 1]], "hepsiTitrer": [[CIG, SON]],
+         "sars": [[0, 0], [CIG - 0.01, 0], [CIG + 0.05, 0.45], [SON, 0.3]],
          "buyu": [[0, 0], [1.0, 0], [1.3, 1], [2.8, 1], [3.4, 0]], "buyuT": 1.0,
          "kar": {"ayna": {"ece": ECE, "mert": MERT, "mertBas": MERT_BAS}}}
 
@@ -123,11 +128,11 @@ SFX = [E(0, "ortam/sehir", 0.06, sure=GOR, zarf=[[0, 1], [GOR, 1]]),
        E(3.5, "b11e_sunger", 0.55), E(5.0, "b11e_sunger", 0.5), E(6.7, "b11e_firca", 0.5), E(8.1, "b11e_firca", 0.35),
        E(12.7, "b11e_firca", 0.45), E(14.05, "b11e_ruj", 0.6), E(16.6, "b11e_mmpa", 0.6),
        E(21.4, "b11e_mmpa", 0.55), E(22.0, "b11_kikir", 0.6),
-       E(GOR - 0.4, "b11_cizirti", 0.55), E(GOR - 0.1, "muzik/b10p2_drone_alt", 0.45, sure=R3(SON - GOR + 0.1), zarf=[[0, 0], [0.8, 1], [R3(SON - GOR + 0.1), 1]])]
+       E(GOR - 0.4, "b11_cizirti", 0.55), E(24.6, "el_nefes_tutma", 0.5), E(CIG, "b11_ciglik", 1.0), E(CIG, "b11_cizirti", 0.5), E(GOR - 0.1, "muzik/b10p2_drone_alt", 0.45, sure=R3(SON - GOR + 0.1), zarf=[[0, 0], [0.8, 1], [R3(CIG - GOR), 1.3], [R3(SON - GOR + 0.1), 1.3]])]
 
 
 def bolumler():
-    sin = sorted(set([0.0, SON] + list(L.values())))
+    sin = sorted(set([0.0, SON, CIG] + list(L.values())))
     rl = {v: r for r, v in L.items()}
     return [(a, b, rl.get(a)) for a, b in zip(sin[:-1], sin[1:])]
 

@@ -551,8 +551,8 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number;
       {/* ayna çerçevesi (kameranın önünde): ampullü çerçeve kenarları */}
       <path d="M -600 -400 H 1680 V 2320 H -600 Z M 40 120 H 1040 V 1800 H 40 Z" fill="#f2e6d8" fillRule="evenodd" stroke={O} strokeWidth={6} />
       {[200, 450, 700, 950, 1200, 1450, 1700].map((y) => [10, 1070].map((x) => {
-        const titrer = x === 1070 && y === 450 && aralik(p.titrek, tg);
-        const yan = titrer ? (random(`amp${Math.floor(f / 2)}`) > 0.5 ? 1 : 0.1) : x === 1070 && y === 450 && p.titrek && tg >= p.titrek[0][1] ? 0.08 : 1;
+        const titrer = (x === 1070 && y === 450 && aralik(p.titrek, tg)) || aralik(p.hepsiTitrer, tg);
+        const yan = titrer ? (random(`amp${x}${y}${Math.floor(f / 2)}`) > 0.5 ? 1 : 0.1) : x === 1070 && y === 450 && p.titrek && tg >= p.titrek[0][1] ? 0.08 : 1;
         return <g key={`${x}${y}`} opacity={yan}><circle cx={x} cy={y} r={44} fill="#fff6d8" opacity={0.35} /><circle cx={x} cy={y} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>;
       }))}
       {[240, 540, 840].map((x) => <g key={x}><circle cx={x} cy={80} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>)}
