@@ -587,6 +587,20 @@
   "loop": false,
   "desc": "B10 P2 (korku): tavandan toz/sıva taneleri dökülür."
  },
+ "efekt/b11e_patlama": {
+  "file": "ses/efekt/b11e_patlama.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: cartoon gross pimple pop, wet squelch then a juicy splat hitting glass"
+ },
+ "efekt/b11e_silme": {
+  "file": "ses/efekt/b11e_silme.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: wet wipe rubbing on a glass mirror, squeaky smear"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",
