@@ -460,3 +460,11 @@ Ece aynanın karşısındadır. Zoom yapar kamera yüzüne aynaya doğru.
 Sağ baş parmağı ve sol baş parmağıyla sivilceyi hafifçe sıkar, sivilcenin ucu beyazlaşır ama patlamaz.
 "Bugün senle vedalaşıyoruz yiğidim" deyip parmaklarını birleştirip iyice sıkar ve sivilcenin içindeki o irin iltahap kameraya doğru fışkırır, sarı beyaz şekilde kameranın ekranından akar, ece kamerayı(aslında aynayı) ıslak mendille irin akarken siler.
 "Yırtıllll" der. Kutuyu açıp kremi sürer üstüne.
+
+## Bölüm 10,5 (dosyalar 724-11-*), Parça 3 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Parça 3: ece saçlarını açar,  makyaj yapar yavaş ve detaylı tasarla buraları, 
+Ece aşırı güzel bir kadın haline gelmeli bu bölümde,
+Tam herşey hazır makyaj bittiğinde 4 numaralı bakışı atsın aynaya dudağını öpücük verir gibi büzüp  sonra gülüp sağ elinin işaret parmağını dişine getirsin manken kızlar böyle gülüp tırnağını ısırır gibi cilveli poz verir ya öyle.
+Tam onu yaparken aynada arkasında mertin başsız bedeni belirsin, kolunun altında da mertin kopmuş başı, "beni neden öldürdün ece.." desin ve bitsin. Bitiş ekranı bölüm 10,5 olarak görünsğn bu 11. Bölüm değil 10,5 olcak.
+Ek (kullanıcı): "Makyaj yaparken sivilceside artık fondoten mi sürüyo ne sürüyorsa görünmesin en son."
+Kararlar: 4 numaralı bakış = yan, süzen bakış (baş yana, gözler yarı kapalı, tek kaş kalkık); bitiş kartı = 7/24 + BÖLÜM 10,5.
