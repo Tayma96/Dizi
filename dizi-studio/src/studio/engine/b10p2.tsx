@@ -39,12 +39,13 @@ export const yaratikDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   const s0 = pxm(X, 1.0, Z) * ol;
   const s = yanD(X, Z, Y) > 0.2 && y - yH > 5 ? Math.max(0.6 * s0, Math.min(1.8 * s0, (y - yH) / 3.5)) : s0;
   const yon = (p.yaratikYon as number | undefined) ?? 1;
+  const co = kfS(p.yaratikCo, tg, [0])[0];   // B10 P2 v3: kapıdan geçerken çömelir, başını eğer
   return {
     X, Z,
     n: (
       <svg key="yrt" viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none",
         clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
-        <g transform={`translate(${x} ${y}) scale(${s * yon} ${s})`}><Yaratik ph={ph} t={tg} agiz={ag} govdeEgil={eg} uzan={uz} uzanBoy={uzB} gozIsik={gi} seg={0.3} /></g>
+        <g transform={`translate(${x} ${y}) scale(${s * yon} ${s})`}><Yaratik ph={ph} t={tg} agiz={ag} govdeEgil={eg} uzan={uz} uzanBoy={uzB} gozIsik={gi} seg={0.3} comel={co} /></g>
       </svg>
     ),
   };
@@ -56,29 +57,61 @@ export const GolgeDuvar: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   if (!p.golgeW || !aralik(p.golgeVar, tg)) return null;
   const [X, Y, Z, ay, op] = kfS(p.golgeW, tg, [0, 1.5, 1.9, 0, 0]);
   if (op < 0.01 || yanD(X, Z, Y) < 0.4) return null;
+  // B10 P2 v3 (kullanıcı: "vahşeti, korkuyu hissettir"): golgeFaz [t, çırpınma, sprey, çökme, çiğneme]
+  const [cirp, sprey, cok, cig] = kfS(p.golgeFaz, tg, [0, 0, 0, 0]);
   const [x, y] = yanP(X, Y, Z);
   const k = pxm(X, Y, Z) * 1.1;
-  const c = ay, sars = c > 0.1 && c < 0.9 ? 0.006 * Math.sin(tg * 60) : 0;
+  const c = ay, sars = (c > 0.05 && c < 0.95 ? 0.012 : 0) * Math.sin(tg * 60) + cirp * 0.008 * Math.sin(tg * 47);
+  const S = "#06050c";
+  const savur = (s: number) => cirp * (28 * Math.sin(tg * 23 + s) + 14 * Math.sin(tg * 41 + 2 * s)) + cok * 6 * s;
+  const tekme = (s: number) => cirp * 22 * Math.sin(tg * 19 + s * 1.7);
+  // sıçrama damlaları: boyundan iki yöne kavisli fışkırma (gölge) — sprey 0..1 ilerleme
+  const damla = new Array(34).fill(0).map((_, i) => {
+    const yon = i % 2 ? 1 : -1, h = (i * 0.618) % 1, u = Math.min(1, sprey * (0.7 + h * 0.6));
+    const vx = yon * (0.18 + 0.5 * h), vy = -(0.35 + 0.45 * ((i * 0.37) % 1));
+    return { cx: vx * u, cy: 0.02 + vy * u + 0.9 * u * u * (0.6 + h), r: 0.006 + 0.012 * ((i * 0.71) % 1) };
+  });
+  // duvara yapışan koyu kırmızı lekeler (kalıcı) + aşağı akan izler (çökmeyle uzar)
+  const leke = new Array(16).fill(0).map((_, i) => ({ cx: (i % 2 ? 1 : -1) * (0.12 + 0.42 * ((i * 0.618) % 1)), cy: -0.32 + 0.45 * ((i * 0.37) % 1), r: 0.008 + 0.022 * ((i * 0.53) % 1) }));
   return (
-    <g transform={`translate(${x + sars * k} ${y}) scale(${k})`} opacity={op} fill="#06050c" stroke="none">
-      {/* Mert: gövde (göğüs, omuzlar, sarkık kollar, eller) */}
-      <path d="M -0.2 0.95 L -0.19 0.35 Q -0.2 0.16 -0.12 0.12 Q -0.06 0.1 -0.045 0.06 L 0.045 0.06 Q 0.06 0.1 0.12 0.12 Q 0.2 0.16 0.19 0.35 L 0.2 0.95 Z" />
-      <path d="M -0.19 0.18 Q -0.27 0.22 -0.28 0.45 L -0.3 0.78 Q -0.3 0.86 -0.26 0.86 L -0.24 0.78 L -0.22 0.46 Z" />
-      <path d="M 0.19 0.18 Q 0.27 0.22 0.28 0.45 L 0.3 0.78 Q 0.3 0.86 0.26 0.86 L 0.24 0.78 L 0.22 0.46 Z" />
-      <g transform={`translate(${-0.08 * c} ${-0.45 * c}) rotate(${-14 * c})`}>
-        {/* boyun + baş (ayrılınca yukarı gider) */}
-        <rect x={-0.035} y={-0.02} width={0.07} height={0.09 * (1 - c)} />
-        <ellipse cx={0} cy={-0.1} rx={0.08} ry={0.1} />
-        {/* yaratığın kafası: profilden uzun kafatası, alt-üst çeneler başı sarar */}
-        <path d="M -0.02 -0.2 Q 0.08 -0.36 0.3 -0.34 Q 0.42 -0.3 0.4 -0.22 Q 0.3 -0.2 0.12 -0.19 Q 0.1 -0.14 0.11 -0.08 L -0.02 -0.05 Z" />
-        <path d="M 0.11 -0.02 Q 0.18 0.02 0.12 0.06 L -0.04 0.04 L -0.02 -0.02 Z" />
-        {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${0.0 + i * 0.022} -0.19 l 0.008 0.04 l 0.008 -0.04`} />)}
-        {/* eklemli uzun boyun: yukarı-sağa, çerçeve dışına */}
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => <ellipse key={`n${i}`} cx={0.36 + i * 0.07} cy={-0.36 - i * 0.09} rx={0.045} ry={0.035} transform={`rotate(-40 ${0.36 + i * 0.07} ${-0.36 - i * 0.09})`} />)}
+    <g transform={`translate(${x + sars * k} ${y}) scale(${k})`} opacity={op}>
+      {/* duvardaki kan: kopmadan sonra kalır, aşağı akar */}
+      {sprey > 0.05 ? (
+        <g fill="#4a060c" opacity={Math.min(0.9, sprey * 1.2)}>
+          {leke.map((l, i) => <circle key={i} cx={l.cx} cy={l.cy} r={l.r * Math.min(1, sprey * 1.4)} />)}
+          {leke.slice(0, 9).map((l, i) => <rect key={`a${i}`} x={l.cx - l.r * 0.35} y={l.cy} width={l.r * 0.7} height={cok * (0.12 + 0.25 * ((i * 0.41) % 1))} rx={l.r * 0.35} />)}
+        </g>
+      ) : null}
+      <g fill={S} stroke="none">
+        {/* Mert: çırpınan gövde → kopunca çöker */}
+        <g transform={`translate(0 ${cok * 0.32}) rotate(${cok * 22 + cirp * 4 * Math.sin(tg * 17)} 0 0.95)`}>
+          {/* bacaklar (tekmeler) */}
+          {[-1, 1].map((s) => <path key={`b${s}`} d="M -0.05 0.92 L -0.06 1.55 L 0.03 1.55 L 0.04 0.92 Z" transform={`translate(${s * 0.09} 0) rotate(${tekme(s)} 0 0.92)`} />)}
+          <path d="M -0.2 0.95 L -0.19 0.35 Q -0.2 0.16 -0.12 0.12 Q -0.06 0.1 -0.045 0.06 L 0.045 0.06 Q 0.06 0.1 0.12 0.12 Q 0.2 0.16 0.19 0.35 L 0.2 0.95 Z" />
+          {/* kollar: çırpınır, kopunca sarkar */}
+          <path d="M -0.19 0.18 Q -0.27 0.22 -0.28 0.45 L -0.3 0.78 Q -0.3 0.86 -0.26 0.86 L -0.24 0.78 L -0.22 0.46 Z" transform={`rotate(${savur(-1)} -0.19 0.2)`} />
+          <path d="M 0.19 0.18 Q 0.27 0.22 0.28 0.45 L 0.3 0.78 Q 0.3 0.86 0.26 0.86 L 0.24 0.78 L 0.22 0.46 Z" transform={`rotate(${-savur(1)} 0.19 0.2)`} />
+          {/* boyun kütüğü (kopunca) */}
+          {c > 0.9 ? <rect x={-0.04} y={0.02} width={0.08} height={0.06} /> : null}
+        </g>
+        {/* sıçrayan damlalar (gölge) */}
+        {sprey > 0.02 && sprey < 0.999 ? damla.map((d, i) => <circle key={`d${i}`} cx={d.cx} cy={d.cy} r={d.r} />) : null}
+        <g transform={`translate(${-0.08 * c} ${-0.45 * c - 0.06 * cok}) rotate(${-14 * c + 8 * cig * Math.sin(tg * 14)})`}>
+          {/* Mert'in başı: çeneler arasında (kopunca yukarı) */}
+          <rect x={-0.035} y={-0.02} width={0.07} height={0.09 * (1 - c)} />
+          <ellipse cx={0} cy={-0.1} rx={0.08} ry={0.1} />
+          {/* yaratığın kafası: üst çene sabit, alt çene çiğnerken açılıp kapanır */}
+          <path d="M -0.02 -0.2 Q 0.08 -0.36 0.3 -0.34 Q 0.42 -0.3 0.4 -0.22 Q 0.3 -0.2 0.12 -0.19 Q 0.1 -0.14 0.11 -0.08 L -0.02 -0.05 Z" />
+          <g transform={`rotate(${cig * 16 * Math.max(0, Math.sin(tg * 14))} 0.11 -0.04)`}>
+            <path d="M 0.11 -0.02 Q 0.2 0.03 0.14 0.08 L -0.04 0.04 L -0.02 -0.02 Z" />
+          </g>
+          {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${0.0 + i * 0.022} -0.19 l 0.008 0.04 l 0.008 -0.04`} />)}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => <ellipse key={`n${i}`} cx={0.36 + i * 0.07} cy={-0.36 - i * 0.09} rx={0.045} ry={0.035} transform={`rotate(-40 ${0.36 + i * 0.07} ${-0.36 - i * 0.09})`} />)}
+        </g>
+        {/* yaratığın eklemli kolu omzu kavrar; çekişlerde gerilir */}
+        <path d={`M 0.7 -0.9 L ${0.55 + 0.04 * c} -0.45 L ${0.62 + 0.03 * cirp * Math.sin(tg * 23)} -0.12 L 0.3 0.1`} stroke={S} strokeWidth={0.04} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+        {[0, 1, 2, 3].map((i) => <path key={`p${i}`} d={`M 0.3 0.1 Q ${0.22 - i * 0.03} ${0.06 + i * 0.03} ${0.14 - i * 0.02} ${0.16 + i * 0.03}`} stroke={S} strokeWidth={0.014} fill="none" strokeLinecap="round" />)}
       </g>
-      {/* yaratığın eklemli kolu: üstten iner, iki dirsek, uzun parmaklar omzu kavrar */}
-      <path d="M 0.7 -0.9 L 0.55 -0.45 L 0.62 -0.12 L 0.3 0.1" stroke="#06050c" strokeWidth={0.04} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-      {[0, 1, 2, 3].map((i) => <path key={`p${i}`} d={`M 0.3 0.1 Q ${0.22 - i * 0.03} ${0.06 + i * 0.03} ${0.14 - i * 0.02} ${0.16 + i * 0.03}`} stroke="#06050c" strokeWidth={0.014} fill="none" strokeLinecap="round" />)}
     </g>
   );
 };
@@ -88,8 +121,10 @@ export const GolgeIsik: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const [X, Y, Z] = kfS(p.golgeW, tg, [0, 1.5, 1.9, 0, 0]);
   const [x, y] = yanP(X, Y, Z);
   const r = pxm(X, Y, Z) * 1.2;
+  const [cirp] = kfS(p.golgeFaz, tg, [0, 0, 0, 0]);
+  const cak = cirp > 0.05 ? (Math.sin(tg * 37) > 0.2 ? 1 : 0.35) : 1;
   return (
-    <g>
+    <g opacity={cak}>
       <defs><radialGradient id="gIs" gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}><stop offset="0" stopColor="#f4ecdc" stopOpacity={0.95} /><stop offset="0.7" stopColor="#d8d0c0" stopOpacity={0.6} /><stop offset="1" stopColor="#d8d0c0" stopOpacity={0} /></radialGradient></defs>
       <rect x={-600} y={-400} width={2280} height={2720} fill="url(#gIs)" />
     </g>
@@ -106,6 +141,37 @@ export const IsirmaArka: React.FC<{ tg: number }> = ({ tg }) => (
     <rect x={-600} y={-400} width={2280} height={2720} fill="#7088c0" opacity={0.08 + 0.03 * Math.sin(tg * 9)} />
   </g>
 );
+/** B10 P2 v3: ısırmada canavarın GÖVDESİ (Mert'in arkasında; kafa artık havada asılı değil, bir bedene bağlı) */
+export const IsirmaGovde: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const [x, y, s, ag, gi] = kfS(p.isirmaY, tg, [540, 3000, 500, 0, 1]);
+  return (
+    <g style={{ filter: "drop-shadow(0 0 5px rgba(170,200,255,0.7))" }}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}><Yaratik ph={0} t={tg} agiz={ag} gozIsik={gi} seg={0.4} /></g>
+    </g>
+  );
+};
+/** B10 P2 v3: Mert'in omuzlarını arkadan kavrayan uzun kemik pençeler (ön katman); g: 0..1 görünürlük/kavrama */
+export const IsirmaPence: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const [g, sx, sy, ar] = kfS(p.isirmaPence, tg, [0, 560, 1090, 150]);
+  if (g < 0.01) return null;
+  const el = (yon: number) => {
+    const ox = sx + yon * ar, oy = sy;
+    const parmak = [0, 1, 2, 3].map((i) => {
+      const bx = ox + yon * (-28 + i * 20), by = oy - 70;
+      const ux = bx - yon * (18 - i * 4) * g, uy = oy + (60 + i * 8) * g;
+      return `M ${bx} ${by} Q ${bx + yon * 14} ${oy - 10} ${ux} ${uy}`;
+    }).join(" ");
+    return (
+      <g key={yon} opacity={Math.min(1, g * 1.5)}>
+        {/* bilek: omzun arkasından gelir */}
+        <path d={`M ${ox + yon * 40} ${oy - 210} Q ${ox + yon * 30} ${oy - 120} ${ox} ${oy - 70}`} stroke="#24232a" strokeWidth={26} fill="none" strokeLinecap="round" />
+        <path d={parmak} stroke="#121116" strokeWidth={13} fill="none" strokeLinecap="round" />
+        <path d={parmak} stroke="#d9d2c0" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.55} />
+      </g>
+    );
+  };
+  return <g style={{ filter: "drop-shadow(0 0 4px rgba(170,200,255,0.8))" }}>{el(-1)}{el(1)}</g>;
+};
 export const IsirmaBas: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const [x, y, s, ag, gi] = kfS(p.isirmaY, tg, [540, 3000, 500, 0, 1]);
   const hx = x + 0.16 * s, hy = y - 3.5 * s;

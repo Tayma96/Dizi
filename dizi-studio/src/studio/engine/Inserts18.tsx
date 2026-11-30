@@ -23,7 +23,7 @@ import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanK
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
-import { CantaW, CesetW, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
+import { CantaW, CesetW, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
@@ -620,8 +620,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       <>
         <SVG><IsirmaArka tg={tg} /></SVG>
         <SVG><defs><radialGradient id="isrM" gradientUnits="userSpaceOnUse" cx={560} cy={1350} r={700}><stop offset="0" stopColor="#8a9ac8" stopOpacity={0.55} /><stop offset="1" stopColor="#8a9ac8" stopOpacity={0} /></radialGradient></defs><rect x={-600} y={-400} width={2280} height={2720} fill="url(#isrM)" /></SVG>
+        <SVG><IsirmaGovde p={p} tg={tg} /></SVG>
         {mert ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: "brightness(1.35) drop-shadow(0 0 5px rgba(170,200,255,0.95)) drop-shadow(0 0 18px rgba(120,150,230,0.5))" }}>{mert.govde}{mert.on}</div> : null}
-        <SVG><IsirmaBas p={p} tg={tg} /></SVG>
+        <SVG><IsirmaBas p={p} tg={tg} /><IsirmaPence p={p} tg={tg} /></SVG>
       </>
     );
   } else if (view === "mertEl") {

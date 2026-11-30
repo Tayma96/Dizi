@@ -222,7 +222,7 @@ const Sahne: React.FC<{ c: Cam; t: number; f: number; yaratik: number[]; yaratik
  * çatlak kemik beyazı uzun kafa: iki derin göz çukuru + altında küçük siyah göz kümesi; alından çeneye DİKEY YARIK ağız
  * (agiz 0..1 açılır: içi koyu kırmızı, kenarlarında iğne dişler, sarkan salya). */
 /** B10 P2: dışa açık. govdeEgil: kalçadan öne eğilme (°, + öne/sağa), uzan: sağ kolun omuzdan dönüşü (°), uzanBoy: kol uzama çarpanı, gozIsik: göz kümesi parlaması 0..1, kafaDon: başın eğimi (°) */
-export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; agiz?: number; govdeEgil?: number; uzan?: number; uzanBoy?: number; gozIsik?: number; uzanSol?: number }> = ({ ph, t, egik = 0, seg = 0, agiz = 0, govdeEgil = 0, uzan = 0, uzanBoy = 1, gozIsik = 0, uzanSol = 0 }) => {
+export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; agiz?: number; govdeEgil?: number; uzan?: number; uzanBoy?: number; gozIsik?: number; uzanSol?: number; comel?: number }> = ({ ph, t, egik = 0, seg = 0, agiz = 0, govdeEgil = 0, uzan = 0, uzanBoy = 1, gozIsik = 0, uzanSol = 0, comel = 0 }) => {
   const a = Math.sin(ph), b = Math.cos(ph);
   const sarsil = Math.sin(t * 23) * (Math.sin(t * 1.7) > 0.85 ? 0.08 : 0) + seg * 0.06 * Math.sin(t * 41);
   const DERI = "#24232a", DERI2 = "#3a3842", KENAR = "#c89060", KEMIK = "#d9d2c0";
@@ -267,9 +267,12 @@ export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: num
   return (
     <g>
       <ellipse cx={0} cy={0} rx={0.7} ry={0.09} fill="#000" opacity={0.5} />
-      {bacak(-1)}
-      {bacak(1)}
-      <g transform={govdeEgil ? `rotate(${govdeEgil} 0 -1.8)` : undefined}>
+      <g transform={comel ? `scale(${1 + 0.12 * comel} ${1 - 0.42 * comel})` : undefined}>
+        {bacak(-1)}
+        {bacak(1)}
+      </g>
+      <g transform={comel ? `translate(0 ${0.76 * comel})` : undefined}>
+      <g transform={govdeEgil || comel ? `rotate(${govdeEgil} 0 -1.8) translate(0 -1.8) scale(1 ${1 - 0.12 * comel}) translate(0 1.8)` : undefined}>
       {/* leğen kemiği + sıska gövde, öne kambur */}
       <path d="M -0.17 -1.72 Q 0 -1.62 0.17 -1.72 L 0.13 -1.9 Q 0 -1.84 -0.13 -1.9 Z" fill={DERI2} />
       <path d="M -0.14 -1.86 Q -0.26 -2.35 -0.24 -2.9 Q -0.02 -3.06 0.24 -2.9 Q 0.25 -2.35 0.13 -1.86 Q 0 -1.8 -0.14 -1.86 Z" fill={DERI} stroke="#0a090c" strokeWidth={0.025} />
@@ -308,6 +311,7 @@ export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: num
       {/* lamba ışığından kenar parlaması */}
       <path d="M 0.24 -2.9 Q 0.25 -2.35 0.13 -1.86" stroke={KENAR} strokeWidth={0.012} opacity={0.6} fill="none" />
       <path d="M 0.36 -3.75 Q 0.44 -3.55 0.38 -3.25" stroke={KENAR} strokeWidth={0.012} opacity={0.5} fill="none" />
+      </g>
       </g>
     </g>
   );
