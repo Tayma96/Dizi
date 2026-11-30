@@ -453,3 +453,10 @@ Ece:"tamam anne tamam için rahat etsin"der.
 Annesi sonra masanın altından bir kutu çıkarıp eceye uzatır; "sivilcen için bir şeyler aldım sana kullan bunları"der.
 
 Ece:"yüce  haşmetlum çok yaşa" der gururlu ve mutlu şekilde. Kutuyu alır ece.  Odasına gider, masasında büyük bir ayna vardır karşına oturur.
+
+## Bölüm 11, Parça 2 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Ece aynanın karşısındadır. Zoom yapar kamera yüzüne aynaya doğru.
+"Bi iyileşmedin nalet sivilce" der.(nalet der)
+Sağ baş parmağı ve sol baş parmağıyla sivilceyi hafifçe sıkar, sivilcenin ucu beyazlaşır ama patlamaz.
+"Bugün senle vedalaşıyoruz yiğidim" deyip parmaklarını birleştirip iyice sıkar ve sivilcenin içindeki o irin iltahap kameraya doğru fışkırır, sarı beyaz şekilde kameranın ekranından akar, ece kamerayı(aslında aynayı) ıslak mendille irin akarken siler.
+"Yırtıllll" der. Kutuyu açıp kremi sürer üstüne.
