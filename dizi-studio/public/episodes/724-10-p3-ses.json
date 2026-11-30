@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-10-p3-ses",
+ "episodeNo": 10,
+ "title": "Bölüm 10 · Parça 3 (replik çekimleri)",
+ "scenes": [
+  {
+   "id": "C",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Pamuk Prenses'in zabıtaları mısınız abi siz?",
+     "tags": "[whispering, scared]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Pamuk Prenses'in zabıtaları mısınız abi siz?",
+     "tags": "[whispering, scared]"
+    }
+   ]
+  }
+ ]
+}

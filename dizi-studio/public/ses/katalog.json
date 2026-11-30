@@ -195,6 +195,27 @@
   "loop": false,
   "desc": "ElevenLabs SFX: loud sharp neck bones cracking and snapping, horror, close"
  },
+ "efekt/b10e_cuce_adim": {
+  "file": "ses/efekt/b10e_cuce_adim.mp3",
+  "category": "efekt",
+  "duration": 4.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: ceramic garden gnome figurines walking on tile floor, many tiny hard porcelain footsteps clicking in sync"
+ },
+ "efekt/b10e_cuce_duduk": {
+  "file": "ses/efekt/b10e_cuce_duduk.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: tiny shrill whistle signal, single short blow"
+ },
+ "efekt/b10e_cuce_sarki": {
+  "file": "ses/efekt/b10e_cuce_sarki.mp3",
+  "category": "efekt",
+  "duration": 8.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: group of tiny creatures humming a creepy rhythmic work chant, gibberish, low voices, marching"
+ },
  "efekt/b10e_donusum": {
   "file": "ses/efekt/b10e_donusum.mp3",
   "category": "efekt",

@@ -22,6 +22,7 @@ import { KdGobekOrnek } from "./studio/kd/GobekliOrnek";
 import { KdKancaSahne } from "./studio/kd/KancaSahne";
 import { KdP2Acilis } from "./studio/kd/P2Acilis";
 import { KdP2Devam } from "./studio/kd/P2Devam";
+import { CuceSayfa } from "./studio/sheets/CuceSayfa";
 import { GuvercinSayfa, GuvercinTest } from "./studio/sheets/GuvercinSayfa";
 import { KdDugmeOrnek, KdKanca, KdLogoKare } from "./studio/engine/KirmiziDugme";
 
@@ -92,6 +93,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Donus25D" component={Donus25DSheet} durationInFrames={30} fps={30} width={2400} height={900} />
         <Composition id="B4OrnekBas" component={B4Ornek} durationInFrames={132} fps={30} width={1080} height={1920} defaultProps={{ kind: "kapi_arka" as const, text: ["1.4", "2.4"] }} />
         <Composition id="B4OrnekKosu" component={B4Ornek} durationInFrames={96} fps={30} width={1080} height={1920} defaultProps={{ kind: "kosu_takip" as const, text: [] as string[] }} />
+        <Composition id="CuceSayfa" component={CuceSayfa} durationInFrames={30} fps={30} width={3000} height={1700} />
         <Composition id="GuvercinSayfa" component={GuvercinSayfa} durationInFrames={30} fps={30} width={3600} height={1700} />
         <Composition id="GuvercinTest" component={GuvercinTest} durationInFrames={210} fps={30} width={1080} height={1920} defaultProps={{ cues: [] as { t: number; v: "X" }[] }} />
         <Composition id="Bocek" component={BocekSheet} durationInFrames={60} fps={30} width={3200} height={1500} />
