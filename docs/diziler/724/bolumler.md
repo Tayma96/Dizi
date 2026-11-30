@@ -424,3 +424,32 @@ Notlar: ton TAM KORKU (mizah yok). Vahşet (ısırma sonrası koparma, kan) göl
 > "Mert...?" Der sabri.
 > "Adam öldüü amına koyım" der ece.
 > Sabri "gerisini ben hallederim git dinlen" deyip parayı uzatır, ecenin elinde o canavardan aldığı para çantasıda vardır. Sabriden aldığı 1 deste parayıda çantaya atar. Marketten çıkmaya yakın ece kameraya bakar:"Artık takip edip beğencen mi şu hesabı!" Der seyirciye kızmış şekilde.
+
+## Bölüm 11, Parça 1 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Kamera masadaki çalar saate odaklıdır 18:00 alarm çalar
+Ece gözünde göz bandı, rastgele saate vurup alarmı susturmaya çalışır.
+Kamera eceyi yatağın üstünden çeker 
+Ecenin yorganı göğsüne kadar çekilidir, elleri yorganın dışındadır, yorgan dağılmıştır üstünde bi bacak yorganın dışında biri içindedir, yerde o para çantası içi boş duruyordur tüm para ecenin yatağının üstündedir paranın içinde yüzüyor gibi hayal kurmuş gece ve tüm parayı üstüne boca etmiş, 2-3 balya da masanın üstünde var.
+
+Ece uykudan uyanır kollarını gerer yanlara doğru esneyerek sabah mı oldu ya der
+Annesi o an salondan doğru bağırır odaya girmeden hee sabah oldu  ama amerikada der
+Hadi kalk yemeğini ye der eceye
+
+Ece doğrulur üstünde şort ve badi vardır, seksapakite kat
+
+Kamera salona gider annesi sofrayı kurmuş ve masaya oturmuştur, ece odadan çıkıp masaya gelir, günaydın sultanım der annesini öpüp ve masaya oturur.
+
+Yemeğe başlarlar annesi sorar nasıl geçti iş?
+Ece bi an flashback olur mertin kafasının kopup kanı yüzüne sıçradığı o an aklında canlanır, 
+"Çok güzeldi anne ölüyorlar işim için o derece" der baygın bi sesle.
+Anne:"müdürünün numarasını ver bana" der.
+Ece:"niye napcan kii" der.
+Anne:"ne demek napcan gecenin köründe çalışıp bok gibi parayla geliyorsun eve" der kızgın şekilde.
+Üzgün bir ses tonuyla:"orospu mu olcan kızım sen başımıza" der.
+Ece şaşkın:" anneeeğğ" der.
+Annesi:"yeminle bacağına sıçarım yaz su numarayı kağıda"der.
+Ece:"tamam anne tamam için rahat etsin"der.
+
+Annesi sonra masanın altından bir kutu çıkarıp eceye uzatır; "sivilcen için bir şeyler aldım sana kullan bunları"der.
+
+Ece:"yüce  haşmetlum çok yaşa" der gururlu ve mutlu şekilde. Kutuyu alır ece.  Odasına gider, masasında büyük bir ayna vardır karşına oturur.
