@@ -113,7 +113,7 @@ export const GuvercinGolge: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 export const GuvercinKapi: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   if (!p.guvKapi || !aralik(p.guvKapiVar, tg)) return null;
   const [x, y, h] = kfS(p.guvKapi, tg, [540, 1250, 170]);
-  const d = guvDurum(p, tg);
+  const d = { ...guvDurum(p, tg), profil: 0, arkadan: aralik(p.guvKapiArka, tg), yaw: 0 };
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(h / GUV_H).toFixed(4)})`}>
       {d.sark < 0.3 ? <ellipse cx={0} cy={6} rx={240} ry={30} fill="#000" opacity={0.15} /> : null}
