@@ -1439,6 +1439,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d={`M ${190 + dx} 194 Q ${200 + dx} 186 ${210 + dx} 194 M ${130 + dx} 192 L 114 186 M ${270 + dx} 192 L 286 186`} />
         </g>
       ) : null}
+      {look.gozlukBasta ? (
+        <g transform={`translate(${dx * 0.6} 0)`}>
+          {/* başın üstüne itilmiş okuma gözlüğü: camlar saçın üstünde, saplar saçın içine girer */}
+          <path d="M 122 104 Q 140 88 160 84 M 278 104 Q 260 88 240 84" stroke={look.gozlukBasta} strokeWidth={4.5} fill="none" />
+          {[150, 250].map((x) => <ellipse key={x} cx={x} cy={74} rx={30} ry={17} fill="#dfeaf2" fillOpacity={0.45} stroke={look.gozlukBasta} strokeWidth={5} />)}
+          <path d="M 180 72 Q 200 64 220 72" stroke={look.gozlukBasta} strokeWidth={4.5} fill="none" />
+          {[136, 236].map((x) => <path key={x} d={`M ${x} 70 l 14 -8`} stroke="#ffffff" strokeWidth={3} opacity={0.8} />)}
+        </g>
+      ) : null}
       {pose.gozBandi ? <GozBandi b={pose.gozBandi} dx={dx} /> : null}
       <KarMaske look={look} dx={dx} uid={uid} />
       <Kask look={look} dx={dx} uid={uid} yansima={pose.kaskYansima ?? 0} />

@@ -1,0 +1,73 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-12-p2-ses",
+ "episodeNo": 11,
+ "title": "B11 P2 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "saglikci112",
+     "emotion": "notr",
+     "text": "Yine bayıldı! Hızlı gidelim!",
+     "tags": "[urgent, shouting to the driver over the siren]"
+    },
+    {
+     "type": "line",
+     "who": "saglikci112",
+     "emotion": "notr",
+     "text": "Yine bayıldı! Hızlı gidelim!",
+     "tags": "[alarmed, quick, loud]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Kızım!",
+     "tags": "[sharp gasp, terrified cry]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Kızım!",
+     "tags": "[panicked, breaking voice]"
+    },
+    {
+     "type": "line",
+     "who": "doktor724",
+     "emotion": "notr",
+     "text": "Kızınızda görünür bir rahatsızlık yok. Ani şoktan kaynaklı bir baygınlık.",
+     "tags": "[calm, tired, reassuring]"
+    },
+    {
+     "type": "line",
+     "who": "doktor724",
+     "emotion": "notr",
+     "text": "Kızınızda görünür bir rahatsızlık yok. Ani şoktan kaynaklı bir baygınlık.",
+     "tags": "[soft, warm, gentle]"
+    },
+    {
+     "type": "line",
+     "who": "doktor724",
+     "emotion": "notr",
+     "text": "Bir süre gözetim altında tutalım, kontrollerine devam edelim.",
+     "tags": "[calm, kind, professional]"
+    },
+    {
+     "type": "line",
+     "who": "doktor724",
+     "emotion": "notr",
+     "text": "Bir süre gözetim altında tutalım, kontrollerine devam edelim.",
+     "tags": "[gentle, tired, reassuring]"
+    }
+   ]
+  }
+ ]
+}

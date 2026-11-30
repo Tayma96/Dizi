@@ -649,7 +649,7 @@ const Battaniye: React.FC<{ q: Prm; tg: number }> = ({ q, tg }) => {
 };
 
 /* ------------------------------------------------------------------ AMBULANS ÜST AÇI: Ece'nin yüzü (cliffhanger) */
-const AmbYuz: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; K: Prm }> = ({ p, tg, ece, K }) => {
+const AmbYuz: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; K: Prm; view?: string }> = ({ p, tg, ece, K, view }) => {
   const bip = (p.bipler ?? []) as number[];
   const { d } = bipFaz(bip, tg);
   const yesil = d < 0.18 ? 1 - d / 0.18 : 0;
@@ -660,6 +660,11 @@ const AmbYuz: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; K: Prm }> = ({ 
   const [ex, ey, es] = kf(q?.yer, tg, [540, 2700, 2600]);
   const S = es / 1000, top = ey - 980 * S;
   const bx = ex, by = top + 210 * S;   // yüz merkezi
+  const kor = view === "koridorTavan";   // hastane koridoru: sedyede, tavandan geçen floresan bantları
+  const bantlar = (p.bantlar ?? []) as number[][];
+  const tut = kf1(p.tutun, tg, 0);   // eller battaniyenin kenarını kavrar
+  const kan = p.kanat as number[] | undefined;   // çift kanatlı kapı: kanat kadrajı silerek geçer
+  const ku = kan ? cl((tg - kan[0]) / (kan[1] - kan[0])) : -1;
   return (
     <>
       <SVG>
@@ -683,14 +688,47 @@ const AmbYuz: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; K: Prm }> = ({ 
         {/* battaniye göğüste (üstten) */}
         <path d={`M ${bx - 700} ${top + 520 * S} Q ${bx} ${top + 480 * S} ${bx + 700} ${top + 520 * S} L ${bx + 700} 2400 L ${bx - 700} 2400 Z`} fill="#4a5a7a" stroke="#2a344a" strokeWidth={6} />
         <path d={`M ${bx - 700} ${top + 500 * S} Q ${bx} ${top + 462 * S} ${bx + 700} ${top + 500 * S} L ${bx + 700} ${top + 560 * S} Q ${bx} ${top + 520 * S} ${bx - 700} ${top + 560 * S} Z`} fill="#e8ecf0" stroke="#9aa4b0" strokeWidth={5} />
+        {/* eller battaniyenin kenarını kavrar (dehşet) */}
+        {tut > 0.02 ? [-1, 1].map((sd) => {
+          const hx = bx + sd * (150 + 30 * tut), hy = top + 508 * S + 6 * Math.sin(tg * 40 + sd) * tut;
+          return (
+            <g key={sd} opacity={cl(tut * 3)}>
+              <path d={`M ${hx - 70} ${hy - 30} Q ${hx} ${hy - 60 - 20 * tut} ${hx + 70} ${hy - 30} Q ${hx + 30} ${hy - 10} ${hx} ${hy - 14} Q ${hx - 30} ${hy - 10} ${hx - 70} ${hy - 30} Z`} fill="#d8dce6" opacity={0.7} />
+              {[-48, -16, 16, 48].map((dx3, i) => <g key={i}><ellipse cx={hx + dx3} cy={hy + 10} rx={20} ry={30} fill="#f0c8a8" stroke={O} strokeWidth={4} /><ellipse cx={hx + dx3} cy={hy + 26} rx={10} ry={8} fill="#ff8fb3" stroke={O} strokeWidth={2} /></g>)}
+              <path d={`M ${hx - 70} ${hy + 20} Q ${hx} ${hy + 60} ${hx + 70} ${hy + 20}`} stroke="#c8a88a" strokeWidth={4} fill="none" />
+            </g>
+          );
+        }) : null}
+        {/* koridor: hemşirenin elinde yüksekte tutulan serum torbası (sağ üst), hortum Ece'ye iner */}
+        {kor ? (
+          <g transform={`translate(${880 + 8 * Math.sin(tg * 5)} ${180 + 6 * Math.sin(tg * 7)})`}>
+            <path d="M 0 140 Q 40 600 -160 1000" stroke="#d8eaf2" strokeWidth={9} fill="none" />
+            <path d="M -70 -120 L 70 -120 L 60 110 Q 0 140 -60 110 Z" fill="#e8f4fa" fillOpacity={0.85} stroke="#8ab0c8" strokeWidth={5} />
+            <rect x={-40} y={-40} width={80} height={90} fill="#c8e4f4" opacity={0.7} />
+            <path d="M 60 -150 Q 130 -170 200 -120 L 230 -60 L 170 -40 L 120 -120 Z" fill="#f2cdb0" stroke={O} strokeWidth={5} />
+            <path d="M 200 -120 L 320 -60 L 300 0 L 170 -40 Z" fill="#7a2a3c" stroke={O} strokeWidth={5} />
+          </g>
+        ) : null}
       </SVG>
       {/* IŞIK: monitörün yeşil atımı yüzün sol yanına; çakar; geçen lamba bandı; kenar karanlık */}
       <SVG blend="screen">
-        <ellipse cx={bx - 520} cy={by} rx={420} ry={620} fill="#3aff6a" opacity={0.13 * yesil} filter="url(#b12ybl)" />
-        <ellipse cx={bx + 600} cy={by - 500} rx={700} ry={600} fill={kir ? "#ff3030" : "#3060ff"} opacity={kir || mav ? 0.12 : 0} filter="url(#b12ybl)" />
+        {bantlar.map(([b0, b1], i) => { const u = (tg - b0) / (b1 - b0); return u >= 0 && u < 1 ? <rect key={i} x={-600} y={-500 + u * 2900} width={2280} height={260} fill="#f4fbff" opacity={0.42 * Math.sin(u * Math.PI)} filter="url(#b12ybl)" /> : null; })}
+        {kor ? null : <ellipse cx={bx - 520} cy={by} rx={420} ry={620} fill="#3aff6a" opacity={0.13 * yesil} filter="url(#b12ybl)" />}
+        <ellipse cx={bx + 600} cy={by - 500} rx={700} ry={600} fill={kir ? "#ff3030" : "#3060ff"} opacity={(kir || mav) && !kor ? 0.12 : 0} filter="url(#b12ybl)" />
         {bu >= 0 && bu < 1 ? <path d={`M ${1500 - bu * 2600} -400 l 300 0 l -500 2720 l -300 0 Z`} fill="#ffd890" opacity={0.32 * Math.sin(bu * Math.PI)} filter="url(#b12ybl)" /> : null}
       </SVG>
-      <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#7088b0" opacity={0.35} /></SVG>
+      <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill={kor ? "#a8b8c0" : "#7088b0"} opacity={kor ? 0.25 : 0.35} /></SVG>
+      {ku >= 0 && ku < 1 ? (
+        <SVG>
+          {/* çift kanatlı kapının kanadı kadrajı soldan sağa siler (yuvarlak camlı, itme plakalı) */}
+          <g transform={`translate(${-1900 + ku * 3400} 0)`}>
+            <rect x={0} y={-400} width={1500} height={2720} fill="#9aa8ae" stroke="#5a6468" strokeWidth={10} />
+            <rect x={0} y={-400} width={40} height={2720} fill="#6a767a" />
+            <circle cx={750} cy={600} r={180} fill="#cfe2ea" stroke="#5a6468" strokeWidth={14} />
+            <rect x={600} y={1200} width={300} height={90} rx={10} fill="#c8ccd0" stroke="#5a6468" strokeWidth={6} />
+          </g>
+        </SVG>
+      ) : null}
       <SVG><defs><radialGradient id="b12yvin" cx="0.5" cy="0.45" r="0.7"><stop offset="0.45" stopColor="#04060c" stopOpacity={0} /><stop offset="1" stopColor="#04060c" stopOpacity={0.8} /></radialGradient></defs><rect x={-600} y={-400} width={2280} height={2720} fill="url(#b12yvin)" /></SVG>
     </>
   );
@@ -712,9 +750,10 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const sx = (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0)), sy = (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
   const K = (p.kar?.[view] ?? {}) as Prm;
   const gizli = (q?: Prm) => ((q?.gizle ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b);
-  const ece = K.ece ? karakter(K.ece.id ?? "ece_badi_guzel", K.ece, tg, f, fps, t0f) : null;
-  const anne = K.anne && !gizli(K.anne) ? karakter(K.anne.id ?? "anne724", K.anne, tg, f, fps, t0f) : null;
-  const sag = K.sag ? karakter("saglikci112", K.sag, tg, f, fps, t0f) : null;
+  const VARS: Record<string, string> = { ece: "ece_badi_guzel", anne: "anne724", sag: "saglikci112" };
+  const C: Record<string, KarCiz | null> = {};
+  for (const [k, q] of Object.entries(K)) if (q && typeof q === "object" && !Array.isArray(q) && (q.id || VARS[k]) && !gizli(q as Prm)) C[k] = karakter((q as Prm).id ?? VARS[k], q as Prm, tg, f, fps, t0f);
+  const ece = C.ece ?? null, anne = C.anne ?? null, sag = C.sag ?? null;
   let sahne: React.ReactNode = null;
   if (view === "salon") sahne = <Salon p={p} tg={tg} f={f} anne={anne} />;
   else if (view === "oda") {
@@ -735,7 +774,7 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   } else if (view === "telefon") sahne = <Telefon p={p} tg={tg} f={f} />;
   else if (view === "ambDis") sahne = <AmbDis p={p} tg={tg} f={f} />;
   else if (view === "ambIc") sahne = <AmbIc p={p} tg={tg} f={f} ece={ece} anne={anne} sag={sag} K={K} />;
-  else if (view === "ambYuz") sahne = <AmbYuz p={p} tg={tg} ece={ece} K={K} />;
+  else if (view === "ambYuz" || view === "koridorTavan") sahne = <AmbYuz p={p} tg={tg} ece={ece} K={K} view={view} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
   return (

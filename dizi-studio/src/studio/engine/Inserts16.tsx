@@ -430,6 +430,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       kolye: look.kolye ? renkKar(look.kolye, "#8a8a5a", Math.min(1, hk * 1.4)) : look.kolye,
     };
   }
+  // B11 P2: iris rengi geçersiz kılma (POV'da ışıkla maviye dönen gözler): iris [[t, renk|null]]
+  if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));

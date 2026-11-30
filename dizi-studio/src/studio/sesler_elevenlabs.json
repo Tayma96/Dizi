@@ -89,6 +89,15 @@
    "speed": 1.0
   }
  },
+ "doktor724": {
+  "voice_id": "oppP7By4ZUSatPEc3enA",
+  "sahip": "b4fbc86f1607d0b08604cc2240313059e6e030add1e1232e310ee755f9f705f3",
+  "ad": "Gulce - Calm, Natural and Steady",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "ece724": {
   "voice_id": "o9DOmAyPjfFu8AfoFAnM",
   "sahip": "7c072be0a20904bf77404e14d233998a8923689f4d44a1034075b033b49c53fd",

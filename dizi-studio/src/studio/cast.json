@@ -2255,5 +2255,86 @@
   },
   "blush": false,
   "refleks": true
+ },
+ {
+  "id": "doktor724",
+  "name": "Doktor",
+  "role": "7/24 B11: acil servis doktoru, ~45, kadın, nöbet yorgunu, sakin; başında okuma gözlüğü, yeşil forma + beyaz önlük, steteskop",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#ecc3a0",
+  "skinShade": "#d4a67f",
+  "iris": "#3e2a1e",
+  "hair": {
+   "style": "bun",
+   "color": "#3b2c26",
+   "shade": "#7c6e68"
+  },
+  "outfit": {
+   "type": "labcoat",
+   "top": "#f4f4f0",
+   "topShade": "#d8dad4",
+   "bottom": "#3d7a64",
+   "shoes": "#e8ece8",
+   "accent": "#4a8a70"
+  },
+  "gozAlti": true,
+  "gozlukBasta": "#2a2a30",
+  "isimlik": "DOKTOR",
+  "blush": false,
+  "earrings": "#c8c8c8"
+ },
+ {
+  "id": "hemsire724",
+  "name": "Hemşire",
+  "role": "7/24 B11: acil servis hemşiresi, genç, bordo forma, kısa saç",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f2cdb0",
+  "skinShade": "#dcb090",
+  "iris": "#4a3020",
+  "hair": {
+   "style": "bob",
+   "color": "#2a1c16",
+   "shade": "#4a3428"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#7a2a3c",
+   "topShade": "#5a1a2a",
+   "bottom": "#7a2a3c",
+   "shoes": "#f2f2f2"
+  },
+  "blush": false
+ },
+ {
+  "id": "mert_pov724",
+  "name": "Mert",
+  "role": "7/24 B11 P2: Ece'nin halüsinasyonu (yalnız POV): Mert'in yüzü ve saçı, sağlıkçı üniforması",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#f0c8a4",
+  "skinShade": "#d8ac84",
+  "iris": "#3f8fd8",
+  "hair": {
+   "style": "daginik",
+   "color": "#7a5434",
+   "shade": "#5a3a22"
+  },
+  "outfit": {
+   "type": "shirt",
+   "top": "#1f3050",
+   "topShade": "#16233c",
+   "bottom": "#1a2438",
+   "shoes": "#1a1a1a"
+  },
+  "blush": false,
+  "refleks": true
  }
 ]
