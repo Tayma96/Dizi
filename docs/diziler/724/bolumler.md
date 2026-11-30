@@ -468,3 +468,8 @@ Tam herşey hazır makyaj bittiğinde 4 numaralı bakışı atsın aynaya dudağ
 Tam onu yaparken aynada arkasında mertin başsız bedeni belirsin, kolunun altında da mertin kopmuş başı, "beni neden öldürdün ece.." desin ve bitsin. Bitiş ekranı bölüm 10,5 olarak görünsğn bu 11. Bölüm değil 10,5 olcak.
 Ek (kullanıcı): "Makyaj yaparken sivilceside artık fondoten mi sürüyo ne sürüyorsa görünmesin en son."
 Kararlar: 4 numaralı bakış = yan, süzen bakış (baş yana, gözler yarı kapalı, tek kaş kalkık); bitiş kartı = 7/24 + BÖLÜM 10,5.
+
+## Bölüm 11, Parça 1 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Bölüm 11 e başkayalım.
+Annesinden baslar kamera ecenin cığlığı gelir başlar başlamaz, kanca yapcaz bunu, annesi panik olur çay bardağını masaya fırlatır gibi bırakıp sandalyeden fırlayıp ecenin odasına koşaraj eceeee diye bağırır. Odaya girer bakarki ece yerde baygındır, çömelir ecenin başını dizine alır ece kızım eceee noldu diye panik halinde bağırır 112'yi ambulansı arar yardım edin der. Kamera ambulansa gelir sirenler yanıyordur  ambulansın içinde ece vardır ağzına oksijen veriyorlardır, 
+Parça 1 bu, yine her detayı düşün, doğaçlamalar serbest, ince ince her animasyonu her detayı derinliği düşüne düşüne yap
