@@ -152,6 +152,15 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         </g>
       </g>
     );
+  if (n === "kremTup")  // B11 P2: akne kremi tüpü (orijin = kavrama), ucu yukarı-içe
+    return (
+      <g transform={`${tr} rotate(-30)`}>
+        <path d="M -18 40 L -18 -50 Q -18 -60 -8 -64 L 8 -64 Q 18 -60 18 -50 L 18 40 Z" fill="#f4f0e8" stroke={O} strokeWidth={3} />
+        <rect x={-16} y={-30} width={32} height={40} fill="#7ac0a8" />
+        <rect x={-9} y={-84} width={18} height={22} rx={3} fill="#3a9a7a" stroke={O} strokeWidth={2.5} />
+        <path d="M -20 40 L 20 40 L 16 54 L -16 54 Z" fill="#e8e0d0" stroke={O} strokeWidth={2.5} />
+      </g>
+    );
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
     return (
       <g transform={tr}>
@@ -424,7 +433,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );

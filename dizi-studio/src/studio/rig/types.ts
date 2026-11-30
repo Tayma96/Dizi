@@ -309,6 +309,11 @@ export type Pose = {
   diz?: number;
   /** 7/24 B11: şirin göz bandı (pembe, kedi kulaklı, işlemeli uykulu gözler + fiyonk). 1 = gözlerde, 2 = alnına itilmiş, arası kayar */
   gozBandi?: number;
+  /** 7/24 B11 P2: sivilce sıkma: sik 0..1, beyaz 0..1, bitti 0/1; başparmaklar görünürlüğü 0..1 */
+  sivSik?: number;
+  sivBeyaz?: number;
+  sivBitti?: number;
+  basParmak?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
   onluk?: number;
   /** bacakları çizme (yatakta, battaniye altında) */

@@ -1210,10 +1210,42 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       ) : null}
       {look.sivilce ? (
         <g>
-          <ellipse cx={252 + dx} cy={240} rx={17} ry={14} fill="#e8706a" opacity={0.45} />
-          <circle cx={252 + dx} cy={240} r={9} fill="#d8524a" stroke="#9a2e28" strokeWidth={1.5} />
-          <circle cx={251 + dx} cy={238} r={4} fill="#fbf2d8" />
-          <circle cx={249 + dx} cy={236} r={1.6} fill="#ffffff" />
+          {(() => {
+            // B11 P2: sıkma: sik 0..1 (başparmaklar yaklaşır, deri büzüşür), beyaz 0..1 (uç beyazlar, şişer), bitti (patladı: kırmızı iz)
+            const sik = pose.sivSik ?? 0, bey = pose.sivBeyaz ?? 0, bit = pose.sivBitti ?? 0;
+            const sx = 252 + dx, sy = 240;
+            const ger = 1 + 0.35 * sik;   // sıkınca yukarı doğru şişer
+            return bit > 0.5 ? (
+              <g>
+                <ellipse cx={sx} cy={sy} rx={19} ry={15} fill="#e85a54" opacity={0.6} />
+                <circle cx={sx} cy={sy} r={6} fill="#c83a34" stroke="#8a2420" strokeWidth={1.2} />
+                <circle cx={sx} cy={sy} r={2.5} fill="#7a1a18" />
+              </g>
+            ) : (
+              <g>
+                <ellipse cx={sx} cy={sy} rx={17 + 6 * sik} ry={14 + 3 * sik} fill="#e8706a" opacity={0.45 + 0.3 * sik} />
+                {sik > 0.05 ? [-1, 1].map((k) => <path key={k} d={`M ${sx + k * (30 - 14 * sik)} ${sy - 14} Q ${sx + k * (22 - 10 * sik)} ${sy} ${sx + k * (30 - 14 * sik)} ${sy + 14}`} stroke="#c88a70" strokeWidth={2} fill="none" opacity={sik} />) : null}
+                <ellipse cx={sx} cy={sy - 2 * sik} rx={9} ry={9 * ger} fill="#d8524a" stroke="#9a2e28" strokeWidth={1.5} />
+                <ellipse cx={sx - 1} cy={sy - 2 - 4 * sik} rx={4 + 3.5 * bey} ry={(4 + 3.5 * bey) * (1 + 0.3 * sik)} fill="#fbf2d8" stroke={bey > 0.3 ? "#e8d8a0" : "none"} strokeWidth={1} />
+                <circle cx={sx - 3} cy={sy - 5 - 4 * sik} r={1.6 + bey} fill="#ffffff" />
+              </g>
+            );
+          })()}
+          {/* B11 P2: iki başparmak (sağ ve sol) sivilceyi iki yandan sıkar; tırnaklar pembe ojeli */}
+          {(pose.basParmak ?? 0) > 0.01 ? [-1, 1].map((k) => {
+            const sik = pose.sivSik ?? 0, g = pose.basParmak ?? 0;
+            const tx = 252 + dx + k * (44 - 26 * sik), ty = 250 + 120 * (1 - g);
+            return (
+              <g key={`bp${k}`} transform={`translate(${tx} ${ty}) rotate(${k * -28})`}>
+                {/* el (yumruk) aşağıda, başparmak yukarı: kısa, eklem çizgili */}
+                <path d={`M ${-k * 6 - 34} 70 Q ${-k * 6 - 40} 40 ${-k * 4 - 14} 34 Q ${k * 10} 30 ${k * 14 + 28} 46 Q ${k * 16 + 40} 80 ${k * 10 + 30} 110 L ${-k * 6 - 30} 112 Z`} fill={skin} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+                {[0, 1, 2].map((j) => <path key={j} d={`M ${-k * 6 - 26 + j * 18} 62 q 6 -6 12 0`} stroke={look.skinShade} strokeWidth={2} fill="none" />)}
+                <path d="M -14 -10 Q -15 -30 0 -32 Q 15 -30 14 -10 L 16 42 Q 0 50 -16 42 Z" fill={skin} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+                <path d="M -8 -22 Q 0 -30 8 -22 Q 8 -10 0 -8 Q -8 -10 -8 -22 Z" fill="#ff8fb3" stroke={OUT} strokeWidth={1.5} />
+                <path d="M -10 14 Q 0 19 10 14" stroke={look.skinShade} strokeWidth={2} fill="none" />
+              </g>
+            );
+          }) : null}
           {pose.krem ? <path d={`M ${236 + dx} 236 Q ${246 + dx} 224 ${264 + dx} 232 Q ${272 + dx} 246 ${256 + dx} 252 Q ${238 + dx} 252 ${236 + dx} 236 Z`} fill="#f8f6f0" opacity={0.92} stroke="#d8d4c8" strokeWidth={1.5} /> : null}
         </g>
       ) : null}
