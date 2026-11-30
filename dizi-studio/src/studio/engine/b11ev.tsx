@@ -553,6 +553,9 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
         </SVG>
         {anne ? anne.govde : null}
         {ece ? ece.govde : null}
+        {/* kollar masanın ARKASINDA: eller masanın uzak kenarında, dirsekler masa arkasında saklı (önden perspektif) */}
+        {anne ? anne.on : null}
+        {ece ? ece.on : null}
         <SVG>
           <g transform={`translate(0 ${-Math.abs(masaSars) * 14})`}>
             <Ev724SalonFG frame={f} tabak2 zeytin={0} tabak1 />
@@ -570,9 +573,6 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
             ))}
           </g>
         </SVG>
-        {/* kollar masanın ÜSTÜNDE: önkollar masaya yatar, dirsekler masa kenarında (önden kısaltılmış) */}
-        {anne ? anne.on : null}
-        {ece ? ece.on : null}
         {/* IŞIK: sarkıt lambanın sıcak konisi masaya; pencere soğuk; köşeler karanlık */}
         <SVG blend="soft-light">
           <defs><radialGradient id="b11lamba" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd080" stopOpacity={0.95} /><stop offset="1" stopColor="#ffd080" stopOpacity={0} /></radialGradient></defs>

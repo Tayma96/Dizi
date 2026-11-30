@@ -850,9 +850,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     if (pose.body === "sit") {
       return (
         <g>
-          <path d="M 140 600 L 120 700 L 196 712 L 200 640 L 204 712 L 280 700 L 260 600 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          <path d="M 126 696 L 132 880 L 186 880 L 194 706 Z" fill={legFill} stroke={OUT} strokeWidth={SW} />
-          <path d="M 206 706 L 214 880 L 268 880 L 274 696 Z" fill={legFill} stroke={OUT} strokeWidth={SW} />
+          {/* önden oturan bacak (B11 düzeltme): uyluklar kameraya doğru kısalır; DİZ üstte yuvarlak kapak, altı açık: kapağın iki yanı
+              baldırın dış çizgilerine devam eder, baldır bileğe doğru incelir */}
+          <path d="M 140 600 L 122 690 Q 160 676 196 692 L 200 640 L 204 692 Q 240 676 278 690 L 260 600 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {[-1, 1].map((sd) => (
+            <g key={sd} transform={sd > 0 ? "translate(400 0) scale(-1 1)" : undefined}>
+              <path d="M 124 716 Q 122 668 159 664 Q 196 668 194 716 Q 190 770 186 800 Q 184 842 178 878 L 138 878 Q 132 842 132 800 Q 128 770 124 716 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+              <path d="M 140 690 Q 159 676 178 690" stroke="#ffffff" strokeWidth={5} opacity={0.35} fill="none" strokeLinecap="round" />
+              <path d="M 134 742 Q 136 790 140 840" stroke="#00000022" strokeWidth={5} fill="none" />
+            </g>
+          ))}
           {look.terlik || look.tavsanTerlik ? null : <path d="M 124 876 Q 120 908 156 908 L 190 908 L 190 876 Z" fill={out.shoes === "skin" ? skin : out.shoes} stroke={OUT} strokeWidth={SW} />}
           {look.terlik || look.tavsanTerlik ? null : <path d="M 210 876 L 210 908 L 244 908 Q 280 908 276 876 Z" fill={out.shoes === "skin" ? skin : out.shoes} stroke={OUT} strokeWidth={SW} />}
           {look.serit ? <path d="M 133 704 L 138 874 M 267 704 L 262 874" stroke={look.serit} strokeWidth={6} /> : null}

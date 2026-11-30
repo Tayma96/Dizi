@@ -72,7 +72,8 @@ export const Eye: React.FC<{
   const kSon = kara > 0.86 ? Math.min(1, (kara - 0.86) / 0.12) : 0;
   const open0 = open00 * (1 - 0.18 * bos);
   const lookX = lookX0 * (1 - bos), lookY = lookY0 * (1 - bos) + 0.15 * bos;
-  const open = sok > 0 ? open0 + (1.42 - open0) * sok : open0;
+  // B11: şok gözü açıklığı ÇARPIMSAL (göz kırpma her durumda çalışır: kullanıcı kuralı ~4 sn'de bir)
+  const open = sok > 0 ? open0 * (1 + 0.42 * sok) : open0;
   const w = 22 * squeeze;
   const h = 15;
   const clipId = `eye-${uid}`;
