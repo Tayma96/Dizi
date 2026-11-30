@@ -140,6 +140,18 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <rect x={30} y={36} width={78} height={30} rx={4} fill="#fffaf0" stroke={O} strokeWidth={2} />
       </g>
     );
+  if (n === "gozBandiEl")  // B11: elden sarkan pembe kedi göz bandı (lastiğinden tutulur)
+    return (
+      <g transform={`${tr} rotate(12)`}>
+        <path d="M 0 0 Q -6 30 -4 52" stroke="#ff8fb3" strokeWidth={6} fill="none" />
+        <g transform="translate(-4 90)">
+          <path d="M -70 0 Q -72 -34 -36 -36 Q -18 -38 0 -28 Q 18 -38 36 -36 Q 72 -34 70 0 Q 72 34 36 34 Q 18 36 0 24 Q -18 36 -36 34 Q -72 34 -70 0 Z" fill="#ffb3cc" stroke={O} strokeWidth={4} />
+          <path d="M -54 -28 L -42 -60 L -28 -32 Z M 54 -28 L 42 -60 L 28 -32 Z" fill="#ffb3cc" stroke={O} strokeWidth={3} />
+          <path d="M -46 2 q 14 10 28 0 M 18 2 q 14 10 28 0" stroke="#6a2a50" strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M 0 -8 q -5 -6 -9 -2 q -2 4 9 11 q 11 -7 9 -11 q -4 -4 -9 2 Z" fill="#ff5f8f" />
+        </g>
+      </g>
+    );
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
     return (
       <g transform={tr}>

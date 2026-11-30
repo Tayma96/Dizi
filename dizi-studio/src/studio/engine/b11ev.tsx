@@ -373,6 +373,14 @@ const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }
         <path d="M 100 1040 Q 440 990 780 1040" stroke="#9a6a44" strokeWidth={10} fill="none" />
         <path d="M 120 1140 Q 440 1110 760 1140 L 760 1250 L 120 1250 Z" fill="#fbf6fb" stroke="#c8bcd0" strokeWidth={5} />
         <g transform="translate(700 1170) rotate(14)"><path d="M -90 -50 Q 0 -66 90 -50 Q 106 0 90 50 Q 0 66 -90 50 Q -106 0 -90 -50 Z" fill="#ffd6e4" stroke="#d8a0b8" strokeWidth={5} /></g>
+        {/* yatağa fırlatılmış göz bandı */}
+        {p.bantYatak !== undefined && tg >= p.bantYatak ? (
+          <g transform={`translate(560 ${1236 - 60 * Math.max(0, 1 - (tg - p.bantYatak) / 0.25)}) rotate(-18) scale(0.55)`}>
+            <path d="M -70 0 Q -72 -34 -36 -36 Q -18 -38 0 -28 Q 18 -38 36 -36 Q 72 -34 70 0 Q 72 34 36 34 Q 18 36 0 24 Q -18 36 -36 34 Q -72 34 -70 0 Z" fill="#ffb3cc" stroke={O} strokeWidth={5} />
+            <path d="M -54 -28 L -42 -60 L -28 -32 Z M 54 -28 L 42 -60 L 28 -32 Z" fill="#ffb3cc" stroke={O} strokeWidth={4} />
+            <path d="M -46 2 q 14 10 28 0 M 18 2 q 14 10 28 0" stroke="#6a2a50" strokeWidth={5} fill="none" />
+          </g>
+        ) : null}
         {/* pembe peluş kedi */}
         <g transform="translate(180 1190) rotate(-10)">
           <ellipse cx={0} cy={20} rx={52} ry={44} fill="#ffc0d4" stroke={O} strokeWidth={4} />
@@ -543,8 +551,8 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
             </g>
           ))}
         </SVG>
-        {kar(anne)}
-        {kar(ece)}
+        {anne ? anne.govde : null}
+        {ece ? ece.govde : null}
         <SVG>
           <g transform={`translate(0 ${-Math.abs(masaSars) * 14})`}>
             <Ev724SalonFG frame={f} tabak2 zeytin={0} tabak1 />
@@ -562,6 +570,9 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
             ))}
           </g>
         </SVG>
+        {/* kollar masanın ÜSTÜNDE: önkollar masaya yatar, dirsekler masa kenarında (önden kısaltılmış) */}
+        {anne ? anne.on : null}
+        {ece ? ece.on : null}
         {/* IŞIK: sarkıt lambanın sıcak konisi masaya; pencere soğuk; köşeler karanlık */}
         <SVG blend="soft-light">
           <defs><radialGradient id="b11lamba" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd080" stopOpacity={0.95} /><stop offset="1" stopColor="#ffd080" stopOpacity={0} /></radialGradient></defs>

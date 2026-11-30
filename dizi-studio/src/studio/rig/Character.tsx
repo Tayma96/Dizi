@@ -23,10 +23,11 @@ const LONG_COATS = new Set(["coat", "labcoat"]);
 const useBlink = (seed: number) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const period = Math.round(fps * (2.8 + random(`blink-${seed}`) * 2.4));
+  // kullanıcı (30 Kasım 2026): herkes ~4 sn'de bir, HIZLI kırpar (kapan-aç ~0,13 sn)
+  const period = Math.round(fps * (3.7 + random(`blink-${seed}`) * 0.6));
   const offset = Math.round(random(`blink-o-${seed}`) * period);
   const t = (frame + offset) % period;
-  return interpolate(t, [0, 2, 4, 6], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return interpolate(t, [0, 1.5, 2.5, 4], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 };
 
 const currentViseme = (cues: MouthCue[], time: number): Viseme | null => {
