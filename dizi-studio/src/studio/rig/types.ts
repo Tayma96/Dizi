@@ -386,4 +386,8 @@ export type Pose = {
    *  sac (beyazlar; renk karakter() içinde look'tan), ten (ceset beyazı, çürüme lekeleri, göz çukurları, boyunda damarlar),
    *  dudak (griye döner, çatlar), kolye (altın pul pul dökülür, paslı zincir), yuz (saç telleri su altındaymış gibi yukarı süzülür) */
   hayalet?: { goz: number; sac: number; ten: number; dudak: number; kolye: number; yuz: number };
+  /** 7/24 B10 P2 (opt-in): yüze sıçramış kan 0..1 (sağ yanak-alın, damlalar + akıntı) */
+  kanSicra?: number;
+  /** 7/24 B10 P2 (opt-in): zombi ısırığı 0..1 (boyunda iki sıra diş izi, boyundan yüze yayılan kararmış damarlar) */
+  isirik?: number;
 };

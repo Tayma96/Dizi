@@ -221,7 +221,8 @@ const Sahne: React.FC<{ c: Cam; t: number; f: number; yaratik: number[]; yaratik
  * fazladan eklemli, yere sarkan kollar, asfaltta sürünen iğne pençeler; omur omur uzun boyun;
  * çatlak kemik beyazı uzun kafa: iki derin göz çukuru + altında küçük siyah göz kümesi; alından çeneye DİKEY YARIK ağız
  * (agiz 0..1 açılır: içi koyu kırmızı, kenarlarında iğne dişler, sarkan salya). */
-const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; agiz?: number }> = ({ ph, t, egik = 0, seg = 0, agiz = 0 }) => {
+/** B10 P2: dışa açık. govdeEgil: kalçadan öne eğilme (°, + öne/sağa), uzan: sağ kolun omuzdan dönüşü (°), uzanBoy: kol uzama çarpanı, gozIsik: göz kümesi parlaması 0..1, kafaDon: başın eğimi (°) */
+export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; agiz?: number; govdeEgil?: number; uzan?: number; uzanBoy?: number; gozIsik?: number; uzanSol?: number }> = ({ ph, t, egik = 0, seg = 0, agiz = 0, govdeEgil = 0, uzan = 0, uzanBoy = 1, gozIsik = 0, uzanSol = 0 }) => {
   const a = Math.sin(ph), b = Math.cos(ph);
   const sarsil = Math.sin(t * 23) * (Math.sin(t * 1.7) > 0.85 ? 0.08 : 0) + seg * 0.06 * Math.sin(t * 41);
   const DERI = "#24232a", DERI2 = "#3a3842", KENAR = "#c89060", KEMIK = "#d9d2c0";
@@ -251,8 +252,9 @@ const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; ag
       const ux = s * (-0.05 + i * 0.035), uy = 0.78 - Math.abs(i - 2) * 0.05;
       return `M ${bilek[0]} ${bilek[1]} q ${ux * 0.5} ${uy * 0.5} ${ux} ${uy}`;
     }).join(" ");
+    const ua = s > 0 ? uzan : uzanSol;
     return (
-      <g>
+      <g transform={ua ? `rotate(${ua} ${omuz[0]} ${omuz[1]}) translate(${omuz[0]} ${omuz[1]}) scale(1 ${s > 0 ? uzanBoy : 1}) translate(${-omuz[0]} ${-omuz[1]})` : undefined}>
         <path d={`M ${omuz[0]} ${omuz[1]} L ${e1[0]} ${e1[1]} L ${e2[0]} ${e2[1]} L ${bilek[0]} ${bilek[1]}`} stroke={DERI} strokeWidth={0.055} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {eklem(e1[0], e1[1], 0.04)}
         {eklem(e2[0], e2[1], 0.035)}
@@ -267,6 +269,7 @@ const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; ag
       <ellipse cx={0} cy={0} rx={0.7} ry={0.09} fill="#000" opacity={0.5} />
       {bacak(-1)}
       {bacak(1)}
+      <g transform={govdeEgil ? `rotate(${govdeEgil} 0 -1.8)` : undefined}>
       {/* leğen kemiği + sıska gövde, öne kambur */}
       <path d="M -0.17 -1.72 Q 0 -1.62 0.17 -1.72 L 0.13 -1.9 Q 0 -1.84 -0.13 -1.9 Z" fill={DERI2} />
       <path d="M -0.14 -1.86 Q -0.26 -2.35 -0.24 -2.9 Q -0.02 -3.06 0.24 -2.9 Q 0.25 -2.35 0.13 -1.86 Q 0 -1.8 -0.14 -1.86 Z" fill={DERI} stroke="#0a090c" strokeWidth={0.025} />
@@ -290,6 +293,9 @@ const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; ag
         {[[-0.12, -0.04, 0.016], [-0.09, 0.0, 0.012], [0.1, -0.03, 0.014], [0.13, 0.01, 0.011], [-0.13, 0.05, 0.01], [0.12, 0.07, 0.01]].map(([x, y, r], i) => (
           <g key={i}><circle cx={x} cy={y} r={r} fill="#080607" /><circle cx={x + r * 0.3} cy={y - r * 0.3} r={r * 0.3} fill="#e8dccc" /></g>
         ))}
+        {gozIsik > 0.01 ? [[-0.12, -0.04, 0.016], [-0.09, 0.0, 0.012], [0.1, -0.03, 0.014], [0.13, 0.01, 0.011], [-0.13, 0.05, 0.01], [0.12, 0.07, 0.01], [-0.08, -0.16, 0.03], [0.08, -0.16, 0.03]].map(([x, y, r], i) => (
+          <g key={`gi${i}`} opacity={gozIsik}><circle cx={x} cy={y} r={r * 2.6} fill="#ffcf60" opacity={0.35} /><circle cx={x} cy={y} r={r * 0.9} fill="#fff0b0" /></g>
+        )) : null}
         {/* dikey yarık ağız: alından çeneye; açılınca baklava şeklinde, içi koyu kırmızı, iğne dişler */}
         <path d={`M 0 -0.34 Q ${0.01 + 0.1 * ac} 0 0 0.4 Q ${-0.01 - 0.1 * ac} 0 0 -0.34 Z`} fill="#24060a" stroke="#120304" strokeWidth={0.01} />
         {ac > 0.05 ? <path d={`M 0 -0.2 Q ${0.05 * ac} 0.03 0 0.28 Q ${-0.05 * ac} 0.03 0 -0.2 Z`} fill="#6a0c16" opacity={0.8} /> : null}
@@ -302,6 +308,7 @@ const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: number; ag
       {/* lamba ışığından kenar parlaması */}
       <path d="M 0.24 -2.9 Q 0.25 -2.35 0.13 -1.86" stroke={KENAR} strokeWidth={0.012} opacity={0.6} fill="none" />
       <path d="M 0.36 -3.75 Q 0.44 -3.55 0.38 -3.25" stroke={KENAR} strokeWidth={0.012} opacity={0.5} fill="none" />
+      </g>
     </g>
   );
 };

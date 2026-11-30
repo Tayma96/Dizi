@@ -1028,6 +1028,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       <path d={facePath} fill={skin} stroke={OUT} strokeWidth={SW} />
       <path d={facePath} fill="#c9d6e0" opacity={pale * 0.45} />
       {pose.hayalet && pose.hayalet.ten > 0.01 ? <HayaletYuz ten={pose.hayalet.ten} dx={dx} facePath={facePath} uid={uid} /> : null}
+      {pose.isirik && pose.isirik > 0.01 ? (
+        <g opacity={Math.min(1, pose.isirik)} stroke="#2a2c3a" fill="none" strokeLinecap="round">
+          {[[118, 300, 150, 250, 146, 210], [282, 300, 252, 252, 260, 214], [140, 300, 170, 270, 176, 236], [260, 296, 236, 268, 232, 244]].map(([x0, y0, x1, y1, x2, y2], i) => {
+            const k = Math.min(1, pose.isirik! * 1.4 - i * 0.12);
+            if (k <= 0) return null;
+            return <path key={i} d={`M ${x0 + dx * 0.5} ${y0} Q ${x1 + dx} ${y1 + (1 - k) * 40} ${x0 + (x2 - x0) * k + dx} ${y0 + (y2 - y0) * k}`} strokeWidth={2.6} />;
+          })}
+          <path d={facePath} fill="#7a8290" stroke="none" opacity={0.22 * pose.isirik} />
+        </g>
+      ) : null}
       <YuzEk look={look} dx={dx} kilo={kilo} />
       {pose.mumParlak ? (
         <g opacity={Math.min(1, pose.mumParlak)}>
@@ -1198,6 +1208,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         </g>
       ) : null}
       {pose.sweat ? <path d={`M ${280} 140 q -7 16 0 22 q 7 -6 0 -22 z`} fill="#bfe3ff" stroke="#6fa8cf" strokeWidth={2} /> : null}
+      {pose.kanSicra && pose.kanSicra > 0.01 ? (
+        <g opacity={Math.min(1, pose.kanSicra * 1.5)}>
+          {[[236, 210, 7], [252, 232, 5], [228, 246, 4], [262, 208, 4], [218, 196, 3], [270, 240, 3], [244, 262, 6], [206, 226, 3], [258, 150, 4], [240, 136, 3], [190, 270, 3], [276, 196, 2.5], [230, 178, 2.5]].map(([x, y, r], i) => (
+            <circle key={i} cx={x + dx} cy={y} r={r * (0.6 + 0.4 * Math.min(1, pose.kanSicra! * 2))} fill={i % 3 ? "#8a0c14" : "#a8141c"} />
+          ))}
+          <path d={`M ${244 + dx} ${262} q 2 ${18 * pose.kanSicra} -1 ${34 * pose.kanSicra}`} stroke="#7a0a12" strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d={`M ${236 + dx} ${212} q -1 ${14 * pose.kanSicra} 1 ${26 * pose.kanSicra}`} stroke="#8a0c14" strokeWidth={3} fill="none" strokeLinecap="round" />
+          <path d={`M ${252 + dx} 150 l 14 -6 M ${244 + dx} 140 l 10 -10`} stroke="#8a0c14" strokeWidth={2.5} strokeLinecap="round" />
+        </g>
+      ) : null}
       {kapali ? null : <HairFront look={look} dx={yaw * 10 + strong * 30} />}
       {kapali ? null : <KulakEk look={look} dx={dx} />}
       {kapali ? null : <SacEk look={look} dx={dx} />}
@@ -1321,6 +1341,13 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <OnBoyun look={look} />
           <KulaklikKablo look={look} />
           {yk > 0 ? <path d={`M 193 ${330 - 22 * yk} q 7 -7 14 0`} fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.9} /> : null}
+          {pose.isirik && pose.isirik > 0.05 ? (
+            <g opacity={Math.min(1, pose.isirik * 1.5)}>
+              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`u${i}`} cx={208 + i * 4} cy={296 + i * 5} rx={2.6} ry={1.8} fill="#5a1a22" />)}
+              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`a${i}`} cx={198 + i * 4} cy={310 + i * 5} rx={2.6} ry={1.8} fill="#5a1a22" />)}
+              <path d="M 186 300 q 6 14 2 30 M 214 300 q -4 16 4 32 M 200 296 q 2 10 -2 22" stroke="#2a2c3a" strokeWidth={2.6} fill="none" />
+            </g>
+          ) : null}
           {pose.hayalet && pose.hayalet.ten > 0.2 ? (
             <g stroke="#5a6c98" strokeWidth={2.2} fill="none" strokeLinecap="round" opacity={Math.min(0.85, (pose.hayalet.ten - 0.2) * 1.3)}>
               <path d="M 186 292 q -4 14 2 26 q 4 8 -2 18 M 188 312 l -7 9" />
