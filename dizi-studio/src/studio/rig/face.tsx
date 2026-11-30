@@ -210,11 +210,11 @@ const Dudak: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: nu
     const w = viseme === "O" || viseme === "U" ? 12 : 19, h = viseme === "A" ? 20 : viseme === "O" ? 15 : 10;
     return <ellipse cx={cx} cy={cy + h * 0.45} rx={w + 5} ry={h * 0.6 + 6} fill="none" stroke={R} strokeWidth={7} opacity={ruj} />;
   }
+  // B10,5 (kullanıcı: ağır makyaj kötü): yalnız hafif renk; ağız şekli değişmez (ince alt dudak gölgesi + minik parlaklık)
   return (
     <g opacity={ruj}>
-      <path d={`M ${cx - 24} ${cy} Q ${cx - 14} ${cy - 11} ${cx - 4} ${cy - 8} Q ${cx} ${cy - 5} ${cx + 4} ${cy - 8} Q ${cx + 14} ${cy - 11} ${cx + 24} ${cy} Q ${cx} ${cy + 3} ${cx - 24} ${cy} Z`} fill={R} />
-      <path d={`M ${cx - 22} ${cy + 1} Q ${cx} ${cy + 17} ${cx + 22} ${cy + 1} Q ${cx} ${cy + 6} ${cx - 22} ${cy + 1} Z`} fill={R} />
-      <ellipse cx={cx - 3} cy={cy + 9} rx={8} ry={2.6} fill="#ffffff" opacity={0.85 * parlak} />
+      <path d={`M ${cx - 15} ${cy + 3} Q ${cx} ${cy + 10} ${cx + 15} ${cy + 3} Q ${cx} ${cy + 6} ${cx - 15} ${cy + 3} Z`} fill="#e07a86" opacity={0.75} />
+      <ellipse cx={cx - 2} cy={cy + 6} rx={4} ry={1.4} fill="#ffffff" opacity={0.6 * parlak} />
     </g>
   );
 };
