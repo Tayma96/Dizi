@@ -523,7 +523,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {odak > 0.01 && kadin ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rimF, clipPath: (() => { const yy = p.odakKirpW ? yanP(p.odakKirpW[0], p.odakKirpW[1], p.odakKirpW[2])[1] : 2400; return `polygon(-600px -400px, 1680px -400px, 1680px ${yy}px, -600px ${yy}px)`; })() }}>{kadin.govde}{kadin.on}</div> : null}
         <SVG><PullarW p={p} tg={tg} /></SVG>
         {p.reyon && aralik(p.reyonAra ?? [[-99, 999]], tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px) brightness(0.8)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
-        {sirt ? (() => { const [sx2, sy2] = yanP(sirt[0], sirt[1], sirt[2]); const sc = (yanF() * sirt[3]) / yanD(sirt[0], sirt[2], sirt[1]) / 156; return <OnPlan karanlik={0.75} bulan={6}><SirtEce x={sx2} y={sy2} s={sc} yon={sirt[4] ?? 1} /></OnPlan>; })() : null}
+        {sirt ? (() => { const [sx2, sy2] = yanP(sirt[0], sirt[1], sirt[2]); const sc = (yanF() * sirt[3]) / yanD(sirt[0], sirt[2], sirt[1]) / 156; return <OnPlan karanlik={0.5} bulan={5}><SirtEce x={sx2} y={sy2} s={sc} yon={sirt[4] ?? 1} /></OnPlan>; })() : null}
       </>
     );
   } else if (view === "yan") {
