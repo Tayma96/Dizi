@@ -160,7 +160,7 @@ export const EV724_MARKS = {
  * 7/24 · Ece'nin evi, SALON (B7 p3), akşam: arkada sofra, solda Ece'nin oda kapısı, sağda antreye geçiş.
  * Karakterler masanın ARKASINDA durur (ayak y≈1640); masa ve üstündekiler FG'de çizilir.
  * ===================================================================================== */
-export const Ev724SalonBG: React.FC<{ frame: number; odaKapi: number }> = ({ odaKapi }) => (
+export const Ev724SalonBG: React.FC<{ frame: number; odaKapi: number; saat?: [number, number] }> = ({ odaKapi, saat }) => (
   <g>
     <defs>
       <linearGradient id="sl_duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6d2b0" /><stop offset="1" stopColor="#d4bc96" /></linearGradient>
@@ -185,7 +185,9 @@ export const Ev724SalonBG: React.FC<{ frame: number; odaKapi: number }> = ({ oda
     <rect x={340} y={458} width={420} height={18} rx={8} fill="#8a6440" />
     {/* duvarda saat ve tablo */}
     <circle cx={880} cy={520} r={54} fill="#f8f4ea" stroke="#5a4028" strokeWidth={8} />
-    <path d="M 880 520 L 880 482 M 880 520 L 906 532" stroke="#2a1c12" strokeWidth={6} strokeLinecap="round" />
+    {saat ? (() => { const am = (saat[1] / 60) * 2 * Math.PI, ah = (((saat[0] % 12) + saat[1] / 60) / 12) * 2 * Math.PI;
+      return <path d={`M 880 520 L ${880 + 40 * Math.sin(am)} ${520 - 40 * Math.cos(am)} M 880 520 L ${880 + 26 * Math.sin(ah)} ${520 - 26 * Math.cos(ah)}`} stroke="#2a1c12" strokeWidth={6} strokeLinecap="round" />; })()
+      : <path d="M 880 520 L 880 482 M 880 520 L 906 532" stroke="#2a1c12" strokeWidth={6} strokeLinecap="round" />}
     <rect x={820} y={700} width={170} height={130} fill="#9ab88a" stroke="#6a4a30" strokeWidth={10} />
     <path d="M 830 800 Q 880 740 920 790 Q 950 760 980 800 V 820 H 830 Z" fill="#5a7a4a" />
     {/* solda Ece'nin oda kapısı (içe açılır; açıkken arkası karanlık oda) */}
@@ -202,7 +204,7 @@ export const Ev724SalonBG: React.FC<{ frame: number; odaKapi: number }> = ({ oda
 );
 
 /** Sofra (FG): masa örtüsü, tabaklar, ekmek, çay bardakları, peynir, domates, zeytin kâsesi (zeytin: kalan sayı) */
-export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: number; yukari?: number; tabak1?: boolean; caylar?: boolean }> = ({ tabak2, zeytin, yukari = 0, tabak1 = true, caylar = true }) => (
+export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: number; yukari?: number; tabak1?: boolean; caylar?: boolean; sade?: boolean }> = ({ tabak2, zeytin, yukari = 0, tabak1 = true, caylar = true, sade = false }) => (
   <g transform={`translate(0 ${-yukari})`}>
     {/* sarkıt lamba */}
     <path d="M 540 0 V 330" stroke="#3a2a1c" strokeWidth={5} />
@@ -213,7 +215,8 @@ export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: nu
     <path d="M 20 1640 L 1060 1640 L 1060 1800 L 20 1800 Z" fill="#f2ece0" stroke="#8a7a62" strokeWidth={5} />
     {new Array(14).fill(0).map((_, i) => <rect key={i} x={20 + i * 74.3} y={1770} width={37} height={30} fill="#c8483a" opacity={0.8} />)}
     <rect x={90} y={1800} width={30} height={400} fill="#6a4a2c" /><rect x={960} y={1800} width={30} height={400} fill="#6a4a2c" />
-    {/* tabaklar */}
+    {sade ? null : <>
+    {/* tabaklar (sade: sofra kaldırılmış; yalnız masa) */}
     {tabak1 ? <g><ellipse cx={330} cy={1585} rx={86} ry={26} fill="#ffffff" stroke="#9a9488" strokeWidth={4} />
     <ellipse cx={330} cy={1583} rx={56} ry={16} fill="#f2f0ea" /></g> : null}
     {tabak2 ? <g><ellipse cx={760} cy={1585} rx={86} ry={26} fill="#ffffff" stroke="#9a9488" strokeWidth={4} /><ellipse cx={760} cy={1583} rx={56} ry={16} fill="#f2f0ea" /></g> : null}
@@ -236,5 +239,6 @@ export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: nu
     {[[630, 1572], [648, 1566], [666, 1572], [640, 1580], [660, 1580], [652, 1574]].slice(0, zeytin).map(([x, y], i) => (
       <ellipse key={i} cx={x} cy={y} rx={9} ry={7} fill="#2a2228" stroke="#000" strokeWidth={1.5} />
     ))}
+    </>}
   </g>
 );

@@ -323,6 +323,8 @@ export type Pose = {
   sacDalga?: number;
   /** B11: oksijen maskesi 0..1 */
   oksijen?: number;
+  /** B11: maske buğusu 0..1 (verilirse nefes fazı yerine bu kullanılır) */
+  maskeBugu?: number;
   sivBeyaz?: number;
   sivBitti?: number;
   basParmak?: number;

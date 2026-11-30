@@ -1282,17 +1282,23 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <path d={`M ${200 + dx} ${210} l 0 26`} stroke="#ffffff" strokeWidth={3} opacity={0.55} strokeLinecap="round" />
       </g> : null}
       {(pose.oksijen ?? 0) > 0.01 ? (() => {
-        // B11: oksijen maskesi (şeffaf yeşilimsi silikon), kulaklara lastik, alttan hortum; her nefeste buğulanır
-        const k = pose.oksijen!, bug = 0.12 + 0.28 * Math.max(0, Math.sin(frame * 0.11));
+        // B11: oksijen maskesi (şeffaf yeşilimsi silikon, sert kenar, burun klipsi), kulaklara lastik, alttan boğumlu hortum; nefeste buğulanır
+        const k = pose.oksijen!, ph = pose.maskeBugu ?? Math.max(0, Math.sin(frame * 0.085)), bug = 0.1 + 0.42 * ph * ph;
         const x = 200 + dx;
         return (
           <g opacity={Math.min(1, k * 1.5)}>
-            <path d={`M ${x - 46} 252 L 112 226 M ${x + 46} 252 L 288 226`} stroke="#d8dce0" strokeWidth={4} opacity={0.85} />
-            <path d={`M ${x} 218 Q ${x + 40} 222 ${x + 48} 258 Q ${x + 46} 300 ${x} 312 Q ${x - 46} 300 ${x - 48} 258 Q ${x - 40} 222 ${x} 218 Z`} fill="#cfe8dc" fillOpacity={0.38} stroke="#8ab8a8" strokeWidth={3.5} />
-            <path d={`M ${x} 222 Q ${x + 36} 226 ${x + 43} 258 Q ${x + 41} 296 ${x} 306 Q ${x - 41} 296 ${x - 43} 258 Q ${x - 36} 226 ${x} 222 Z`} fill="#ffffff" opacity={bug} />
-            <path d={`M ${x - 24} 232 Q ${x - 30} 252 ${x - 20} 276`} stroke="#ffffff" strokeWidth={4} opacity={0.6} fill="none" strokeLinecap="round" />
-            <rect x={x - 10} y={308} width={20} height={14} rx={4} fill="#a8c8bc" stroke="#6a9888" strokeWidth={2} />
-            <path d={`M ${x} 322 Q ${x + 10} 380 ${x - 6} 460`} stroke="#c8e0d8" strokeWidth={10} fill="none" opacity={0.85} />
+            <path d={`M ${x - 48} 250 Q ${x - 80} 236 108 222 M ${x + 48} 250 Q ${x + 80} 236 292 222`} stroke="#eef2f0" strokeWidth={6} opacity={0.95} fill="none" />
+            <path d={`M ${x - 48} 250 Q ${x - 80} 236 108 222 M ${x + 48} 250 Q ${x + 80} 236 292 222`} stroke="#9aa8a4" strokeWidth={1.6} opacity={0.8} fill="none" />
+            <path d={`M ${x} 214 Q ${x + 42} 218 ${x + 51} 258 Q ${x + 49} 302 ${x} 316 Q ${x - 49} 302 ${x - 51} 258 Q ${x - 42} 218 ${x} 214 Z`} fill="#bfe6d6" fillOpacity={0.42} stroke="#3e7a6a" strokeWidth={4.5} />
+            <path d={`M ${x} 222 Q ${x + 36} 226 ${x + 43} 258 Q ${x + 41} 296 ${x} 306 Q ${x - 41} 296 ${x - 43} 258 Q ${x - 36} 226 ${x} 222 Z`} fill="none" stroke="#e8fff6" strokeWidth={2.5} opacity={0.7} />
+            <ellipse cx={x} cy={276 - 6 * ph} rx={30 + 8 * ph} ry={22 + 10 * ph} fill="#ffffff" opacity={bug} />
+            <path d={`M ${x - 14} 216 Q ${x} 210 ${x + 14} 216`} stroke="#b8c4c8" strokeWidth={5} fill="none" strokeLinecap="round" />
+            <path d={`M ${x - 26} 232 Q ${x - 34} 254 ${x - 22} 280`} stroke="#ffffff" strokeWidth={5} opacity={0.75} fill="none" strokeLinecap="round" />
+            <path d={`M ${x + 30} 240 Q ${x + 34} 256 ${x + 30} 270`} stroke="#ffffff" strokeWidth={3} opacity={0.45} fill="none" strokeLinecap="round" />
+            <rect x={x - 13} y={306} width={26} height={18} rx={5} fill="#8fc4b0" stroke="#3e7a6a" strokeWidth={3} />
+            <path d={`M ${x} 324 Q ${x + 12} 384 ${x - 6} 470`} stroke="#3e7a6a" strokeWidth={14} fill="none" opacity={0.9} strokeLinecap="round" />
+            <path d={`M ${x} 324 Q ${x + 12} 384 ${x - 6} 470`} stroke="#d4eee4" strokeWidth={10} fill="none" strokeLinecap="round" />
+            <path d={`M ${x} 324 Q ${x + 12} 384 ${x - 6} 470`} stroke="#9cc8b8" strokeWidth={10} fill="none" strokeDasharray="2.5 6" />
           </g>
         );
       })() : null}

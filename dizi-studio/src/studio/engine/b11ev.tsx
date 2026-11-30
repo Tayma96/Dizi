@@ -322,7 +322,8 @@ export const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: n
         <path d="M -100 300 Q 200 380 500 300 Q 800 380 1100 300" stroke="#2a2230" strokeWidth={3} fill="none" />
         {new Array(16).fill(0).map((_, i) => { const x = -80 + i * 76, y = 300 + 40 * Math.sin((i / 15) * Math.PI * 2) * 0.9 + (i % 2) * 14; return <g key={i}><circle cx={x} cy={y + 14} r={30} fill="#ffd890" opacity={0.18 + 0.06 * Math.sin(f * 0.15 + i)} filter="url(#b11obl)" /><circle cx={x} cy={y + 14} r={9} fill="#ffe6a8" /></g>; })}
         {/* pencere (sol): alacakaranlık + şehir; pembe perdeler */}
-        <rect x={-80} y={460} width={380} height={560} fill="url(#b11ogok)" stroke="#e8e0f0" strokeWidth={16} />
+        {p.gece ? <linearGradient id="b11ogece" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#070b1e" /><stop offset="0.75" stopColor="#141c3a" /><stop offset="1" stopColor="#2a2a48" /></linearGradient> : null}
+        <rect x={-80} y={460} width={380} height={560} fill={p.gece ? "url(#b11ogece)" : "url(#b11ogok)"} stroke="#e8e0f0" strokeWidth={16} />
         {new Array(16).fill(0).map((_, i) => <rect key={i} x={-60 + (i * 61) % 340} y={830 + (i * 41) % 160} width={10} height={9} fill="#ffd890" opacity={0.75} />)}
         <path d="M -80 860 L 0 800 L 60 840 L 140 760 L 220 820 L 300 790 L 300 1020 L -80 1020 Z" fill="#141a30" />
         <path d="M -110 440 Q -60 740 -110 1060 L -20 1060 Q 10 740 -40 440 Z" fill="#f4b8cc" stroke="#c87898" strokeWidth={4} />
@@ -361,13 +362,15 @@ export const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: n
         <rect x={-140} y={1150} width={190} height={330} fill="#9a6a44" stroke={O} strokeWidth={5} />
         <rect x={-110} y={1080} width={120} height={70} rx={10} fill="#f2e8dc" stroke={O} strokeWidth={4} />
         <rect x={-100} y={1090} width={100} height={46} rx={6} fill="#1a0c0e" />
-        <text x={-50} y={1124} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={30} fill="#ff2a2a">18:0{Math.floor(tg / 60) % 10}</text>
+        <text x={-50} y={1124} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={30} fill="#ff2a2a">{p.saat ?? `18:0${Math.floor(tg / 60) % 10}`}</text>
         <ellipse cx={-50} cy={1150} rx={110} ry={26} fill="#ff3030" opacity={0.18} filter="url(#b11obl)" />
         {/* masa sandalyesi: arkalığında Ece'nin market kazağı (sarı) */}
+        {p.sandalyeYok ? null : <g>
         <path d="M 800 1000 L 820 1400 M 960 1000 L 940 1400" stroke="#d8ccc0" strokeWidth={22} strokeLinecap="round" />
         <rect x={790} y={990} width={180} height={60} rx={14} fill="#e8dcd0" stroke={O} strokeWidth={4} />
         <path d="M 800 1010 Q 880 980 960 1010 L 990 1180 Q 940 1200 930 1150 L 900 1060 L 860 1060 L 830 1150 Q 820 1200 770 1180 Z" fill="#c8902a" stroke={O} strokeWidth={4} strokeLinejoin="round" />
         <path d="M 810 1030 Q 880 1010 950 1030" stroke="#a8741a" strokeWidth={5} fill="none" />
+        </g>}
         {/* yatak başlığı + yatak (arkada; Ece içinde oturur) */}
         <rect x={60} y={1010} width={760} height={260} rx={30} fill="#7a5034" stroke={O} strokeWidth={6} />
         <path d="M 100 1040 Q 440 990 780 1040" stroke="#9a6a44" strokeWidth={10} fill="none" />

@@ -238,6 +238,14 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
           {kivrik}
           {bas(true)}
         </g>
+      ) : poz === "iki" ? (
+        <g>
+          {parmak(-w * 0.12, w * 1.15, w * 1.5, 3, 0.42)}
+          {parmak(w * 0.3, w * 1.15, w * 1.42, -3, 0.42)}
+          {avuc}
+          {kivrik}
+          {bas(true)}
+        </g>
       ) : poz === "tutam" ? (
         <g>
           {parmak(w * 0.22, w * 1.15, w * 0.9, -6, 0.42)}
