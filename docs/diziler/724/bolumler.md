@@ -473,3 +473,8 @@ Kararlar: 4 numaralı bakış = yan, süzen bakış (baş yana, gözler yarı ka
 Bölüm 11 e başkayalım.
 Annesinden baslar kamera ecenin cığlığı gelir başlar başlamaz, kanca yapcaz bunu, annesi panik olur çay bardağını masaya fırlatır gibi bırakıp sandalyeden fırlayıp ecenin odasına koşaraj eceeee diye bağırır. Odaya girer bakarki ece yerde baygındır, çömelir ecenin başını dizine alır ece kızım eceee noldu diye panik halinde bağırır 112'yi ambulansı arar yardım edin der. Kamera ambulansa gelir sirenler yanıyordur  ambulansın içinde ece vardır ağzına oksijen veriyorlardır, 
 Parça 1 bu, yine her detayı düşün, doğaçlamalar serbest, ince ince her animasyonu her detayı derinliği düşüne düşüne yap
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 2 (kullanıcının metni AYNEN, 30 Kasım 2026)
+2. Parçaya geçelim, ece gözlerini açar ambulanstaki o çalışanı mert olarak görür ve korkup tekrar bayılır. 
+Hastaneye gelirler apar topar muayeneye alır doktor bakar. Kızınızda görünür bir rahatsızlık yok ani şoktan kaynaklı bir baygınlık der. Bir süre gözetim altında tutalım kontrollerine devam edelim der.
+Senarist yardımcısı yardım et.
