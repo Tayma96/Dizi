@@ -112,6 +112,20 @@
      "emotion": "alayci",
      "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
      "tags": "[muttering, out of breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[stressed, upset, shaky breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[stressed, upset, shaky breath]"
     }
    ]
   }
