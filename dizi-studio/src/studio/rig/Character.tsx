@@ -784,6 +784,21 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         </g>
       );
     }
+    if (diz2 > 0.01) {
+      // B10 P2: iki diz yerde (önden): uyluklar kısalarak iner, dizler yerde; baldırlar ve tabanlar arkada, yere yatık
+      const zemin = 985 - groundShift - 10;
+      return (
+        <g>
+          {[[150, 196], [204, 252]].map(([a, b], i) => (
+            <g key={i}>
+              <path d={`M ${a} ${zemin - 6} L ${b} ${zemin - 6} L ${b + 4} ${zemin + 10} L ${a - 4} ${zemin + 10} Z`} fill={out.shoes} stroke={OUT} strokeWidth={SW} opacity={0.9} />
+              <path d={`M ${a - 2} 600 L ${a} ${zemin - 4} L ${b} ${zemin - 4} L ${b + 2} 600 Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+              <ellipse cx={(a + b) / 2} cy={zemin - 8} rx={28} ry={14} fill={legFill} stroke={OUT} strokeWidth={SW} />
+            </g>
+          ))}
+        </g>
+      );
+    }
     if (dizK > 0) {
       // diz çökme (önden): sol uyluk dik iner, diz yere değer, baldır geriye (görünmez) kısalır;
       // sağ uyluk kameraya doğru kısalır, diz yukarıda, baldır dik, ayak yere basar
@@ -1270,9 +1285,10 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   );
 
   const dizK = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, pose.diz ?? 0));
+  const diz2 = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, (pose.diz ?? 0) - 1));
   const syB = age.sy * (look.boy ?? 1);
   const yerK = Math.max(0, Math.min(1, pose.yerOtur ?? 0));
-  const groundShift = 680 * (1 - syB) + 185 * dizK + 345 * yerK;
+  const groundShift = 680 * (1 - syB) + 185 * dizK + 230 * diz2 + 345 * yerK;
   const bodyT = `translate(200 300) scale(${age.sx} ${syB}) translate(-200 -300)${running ? ` rotate(${2.4 * runU} 200 600)` : ""}${sLean > 0 ? ` translate(0 ${24 * sLean}) rotate(${-13 * sLean} 200 980)` : ""}`;
   const torsoScale = `translate(200 470) scale(${wx} ${1 + breathe}) translate(-200 -470)`;
   const runTilt = running ? 3.2 * Math.sin(runPh - 0.6) : 0;

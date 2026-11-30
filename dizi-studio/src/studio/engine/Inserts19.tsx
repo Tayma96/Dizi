@@ -263,7 +263,7 @@ export const Yaratik: React.FC<{ ph: number; t: number; egik?: number; seg?: num
       </g>
     );
   };
-  const ac = Math.max(0, Math.min(1, agiz));
+  const ac = Math.max(0, Math.min(2.6, agiz));   // B10 P2: ısırmada 1'in üstü = sonuna kadar açık
   return (
     <g>
       <ellipse cx={0} cy={0} rx={0.7} ry={0.09} fill="#000" opacity={0.5} />

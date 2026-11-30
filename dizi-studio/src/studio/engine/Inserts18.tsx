@@ -23,7 +23,7 @@ import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanK
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
-import { CantaW, CesetW, GolgeDuvar, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
+import { CantaW, CesetW, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
@@ -515,7 +515,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
           {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => { const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]); return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>; })() : null}
           {p.depoKara ? (() => { const v = kf1(p.depoKara, tg, 0); return v > 0.01 ? <SVG><path d={`M ${yanKapiBosluk().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Z`} fill="#030306" opacity={v} /></SVG> : null; })() : null}
-          {p.golgeW ? <SVG blend="multiply"><GolgeDuvar p={p} tg={tg} /></SVG> : null}
+          {p.golgeW ? <SVG><GolgeIsik p={p} tg={tg} /></SVG> : null}
+          {p.golgeW ? <SVG><GolgeDuvar p={p} tg={tg} /></SVG> : null}
           {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}
           {odak > 0.01 ? arka.map((c) => c.n) : null}
           {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
@@ -614,6 +615,15 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = <SVG><SiseYakin tg={tg} f={f} odak={kf1(p.siseOdak, tg, 1)} /></SVG>;
   } else if (view === "golge") {
     sahne = <SVG><GolgeYakin tg={tg} f={f} tuhaf={kf1(p.golgeTuhaf, tg, 0)} /></SVG>;
+  } else if (view === "isirma") {
+    sahne = (
+      <>
+        <SVG><IsirmaArka tg={tg} /></SVG>
+        <SVG><defs><radialGradient id="isrM" gradientUnits="userSpaceOnUse" cx={560} cy={1350} r={700}><stop offset="0" stopColor="#8a9ac8" stopOpacity={0.55} /><stop offset="1" stopColor="#8a9ac8" stopOpacity={0} /></radialGradient></defs><rect x={-600} y={-400} width={2280} height={2720} fill="url(#isrM)" /></SVG>
+        {mert ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: "brightness(1.35) drop-shadow(0 0 5px rgba(170,200,255,0.95)) drop-shadow(0 0 18px rgba(120,150,230,0.5))" }}>{mert.govde}{mert.on}</div> : null}
+        <SVG><IsirmaBas p={p} tg={tg} /></SVG>
+      </>
+    );
   } else if (view === "mertEl") {
     sahne = <SVG><MertElYakin tg={tg} t0={p.mertElT0 ?? 0} /></SVG>;
   } else if (view === "ayak") {

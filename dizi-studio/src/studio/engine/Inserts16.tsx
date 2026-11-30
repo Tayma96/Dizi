@@ -366,8 +366,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
-    const dizK = q.diz ? Math.max(0, Math.min(1, kfD1(q.diz, tg, 0))) : 0;   // B10 P2: diz çökme (gövde 185 birim iner)
-    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * dizK) * S];
+    const dzv = q.diz ? kfD1(q.diz, tg, 0) : 0;   // B10 P2: diz çökme (gövde 185 birim iner; >1: iki diz yerde, +230)
+    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * Math.max(0, Math.min(1, dzv)) + 230 * Math.max(0, Math.min(1, dzv - 1))) * S];
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
