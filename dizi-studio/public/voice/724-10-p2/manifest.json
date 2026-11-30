@@ -1,5 +1,572 @@
 {
- "i_02": {
+ "i_01": {
+  "key": "4cb9bed0af81",
+  "file": "voice/724-10-p2-ses/B_07.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "fisilti",
+  "text": "Mert... Mert, çık oradan!",
+  "duration": 2.743,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Mert...",
+    "start": 0.132,
+    "end": 1.252
+   },
+   {
+    "w": "Mert,",
+    "start": 1.332,
+    "end": 1.732
+   },
+   {
+    "w": "çık",
+    "start": 1.772,
+    "end": 1.892
+   },
+   {
+    "w": "oradan!",
+    "start": 1.972,
+    "end": 2.692
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.001,
+    "v": "X"
+   },
+   {
+    "t": 0.132,
+    "v": "M"
+   },
+   {
+    "t": 0.212,
+    "v": "E"
+   },
+   {
+    "t": 0.345,
+    "v": "L"
+   },
+   {
+    "t": 0.612,
+    "v": "X"
+   },
+   {
+    "t": 1.332,
+    "v": "M"
+   },
+   {
+    "t": 1.452,
+    "v": "E"
+   },
+   {
+    "t": 1.492,
+    "v": "L"
+   },
+   {
+    "t": 1.572,
+    "v": "X"
+   },
+   {
+    "t": 1.772,
+    "v": "L"
+   },
+   {
+    "t": 1.812,
+    "v": "I"
+   },
+   {
+    "t": 1.852,
+    "v": "L"
+   },
+   {
+    "t": 1.892,
+    "v": "X"
+   },
+   {
+    "t": 1.972,
+    "v": "O"
+   },
+   {
+    "t": 2.012,
+    "v": "L"
+   },
+   {
+    "t": 2.052,
+    "v": "A"
+   },
+   {
+    "t": 2.132,
+    "v": "L"
+   },
+   {
+    "t": 2.212,
+    "v": "A"
+   },
+   {
+    "t": 2.292,
+    "v": "L"
+   },
+   {
+    "t": 2.372,
+    "v": "X"
+   },
+   {
+    "t": 2.692,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 19
+ },
+ "i_03": {
+  "key": "9964f439e82d",
+  "file": "voice/724-10-p2-ses/B_09.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "sehvetli",
+  "text": "Onu çoktan aldım tatlım.",
+  "duration": 2.325,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Onu",
+    "start": 0.041,
+    "end": 0.281
+   },
+   {
+    "w": "çoktan",
+    "start": 0.361,
+    "end": 0.841
+   },
+   {
+    "w": "aldım",
+    "start": 0.921,
+    "end": 1.321
+   },
+   {
+    "w": "tatlım.",
+    "start": 1.481,
+    "end": 2.281
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.041,
+    "v": "O"
+   },
+   {
+    "t": 0.121,
+    "v": "L"
+   },
+   {
+    "t": 0.201,
+    "v": "U"
+   },
+   {
+    "t": 0.361,
+    "v": "L"
+   },
+   {
+    "t": 0.441,
+    "v": "O"
+   },
+   {
+    "t": 0.561,
+    "v": "L"
+   },
+   {
+    "t": 0.734,
+    "v": "A"
+   },
+   {
+    "t": 0.788,
+    "v": "L"
+   },
+   {
+    "t": 0.841,
+    "v": "X"
+   },
+   {
+    "t": 0.921,
+    "v": "A"
+   },
+   {
+    "t": 1.001,
+    "v": "L"
+   },
+   {
+    "t": 1.161,
+    "v": "I"
+   },
+   {
+    "t": 1.241,
+    "v": "M"
+   },
+   {
+    "t": 1.321,
+    "v": "X"
+   },
+   {
+    "t": 1.481,
+    "v": "L"
+   },
+   {
+    "t": 1.534,
+    "v": "A"
+   },
+   {
+    "t": 1.588,
+    "v": "L"
+   },
+   {
+    "t": 1.721,
+    "v": "I"
+   },
+   {
+    "t": 1.801,
+    "v": "M"
+   },
+   {
+    "t": 1.961,
+    "v": "X"
+   },
+   {
+    "t": 2.281,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 27
+ },
+ "i_05": {
+  "key": "e86710ca42b0",
+  "file": "voice/724-10-p2-ses/B_11.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "korkmus",
+  "text": "Mert, aloo benim Ece. Meeğğrtt.",
+  "duration": 3.527,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Mert,",
+    "start": 0.119,
+    "end": 0.639
+   },
+   {
+    "w": "aloo",
+    "start": 0.759,
+    "end": 1.359
+   },
+   {
+    "w": "benim",
+    "start": 1.479,
+    "end": 1.719
+   },
+   {
+    "w": "Ece.",
+    "start": 1.799,
+    "end": 2.359
+   },
+   {
+    "w": "Meeğğrtt.",
+    "start": 2.599,
+    "end": 3.319
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.119,
+    "v": "M"
+   },
+   {
+    "t": 0.199,
+    "v": "E"
+   },
+   {
+    "t": 0.306,
+    "v": "L"
+   },
+   {
+    "t": 0.519,
+    "v": "X"
+   },
+   {
+    "t": 0.759,
+    "v": "A"
+   },
+   {
+    "t": 0.879,
+    "v": "L"
+   },
+   {
+    "t": 0.999,
+    "v": "O"
+   },
+   {
+    "t": 1.239,
+    "v": "X"
+   },
+   {
+    "t": 1.479,
+    "v": "M"
+   },
+   {
+    "t": 1.532,
+    "v": "E"
+   },
+   {
+    "t": 1.586,
+    "v": "L"
+   },
+   {
+    "t": 1.639,
+    "v": "I"
+   },
+   {
+    "t": 1.679,
+    "v": "M"
+   },
+   {
+    "t": 1.719,
+    "v": "X"
+   },
+   {
+    "t": 1.799,
+    "v": "E"
+   },
+   {
+    "t": 1.879,
+    "v": "L"
+   },
+   {
+    "t": 1.999,
+    "v": "E"
+   },
+   {
+    "t": 2.119,
+    "v": "X"
+   },
+   {
+    "t": 2.599,
+    "v": "M"
+   },
+   {
+    "t": 2.759,
+    "v": "E"
+   },
+   {
+    "t": 2.999,
+    "v": "L"
+   },
+   {
+    "t": 3.159,
+    "v": "X"
+   },
+   {
+    "t": 3.319,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 21
+ },
+ "i_06": {
+  "key": "5ee563d0079d",
+  "file": "voice/724-10-p2-ses/B_13k.mp3",
+  "voice": "elevenlabs:Yunus - Charismatic Turkish Male",
+  "emotion": "notr",
+  "text": "E... ce...",
+  "duration": 2.15,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "E...",
+    "start": 0.616,
+    "end": 1.256
+   },
+   {
+    "w": "ce...",
+    "start": 1.456,
+    "end": 2.056
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.216,
+    "v": "X"
+   },
+   {
+    "t": 0.616,
+    "v": "E"
+   },
+   {
+    "t": 0.776,
+    "v": "X"
+   },
+   {
+    "t": 1.456,
+    "v": "L"
+   },
+   {
+    "t": 1.556,
+    "v": "E"
+   },
+   {
+    "t": 1.656,
+    "v": "X"
+   },
+   {
+    "t": 2.056,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 12
+ },
+ "i_08": {
+  "key": "925450c0ae74",
+  "file": "voice/724-10-p2-ses/B_15.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "bagiriyor",
+  "text": "Al onu!",
+  "duration": 0.94,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Al",
+    "start": 0.104,
+    "end": 0.264
+   },
+   {
+    "w": "onu!",
+    "start": 0.344,
+    "end": 0.904
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.104,
+    "v": "A"
+   },
+   {
+    "t": 0.184,
+    "v": "L"
+   },
+   {
+    "t": 0.264,
+    "v": "X"
+   },
+   {
+    "t": 0.344,
+    "v": "O"
+   },
+   {
+    "t": 0.384,
+    "v": "L"
+   },
+   {
+    "t": 0.424,
+    "v": "U"
+   },
+   {
+    "t": 0.584,
+    "v": "X"
+   },
+   {
+    "t": 0.904,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 7
+ },
+ "i_11": {
+  "key": "9c939a5b4672",
+  "file": "voice/724-10-p2-ses/B_17.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "alayci",
+  "text": "Sıra sende.",
+  "duration": 2.351,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Sıra",
+    "start": 1.16,
+    "end": 1.36
+   },
+   {
+    "w": "sende.",
+    "start": 1.44,
+    "end": 2.32
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.206,
+    "v": "X"
+   },
+   {
+    "t": 1.16,
+    "v": "L"
+   },
+   {
+    "t": 1.2,
+    "v": "I"
+   },
+   {
+    "t": 1.28,
+    "v": "L"
+   },
+   {
+    "t": 1.32,
+    "v": "A"
+   },
+   {
+    "t": 1.44,
+    "v": "L"
+   },
+   {
+    "t": 1.52,
+    "v": "E"
+   },
+   {
+    "t": 1.6,
+    "v": "L"
+   },
+   {
+    "t": 1.76,
+    "v": "E"
+   },
+   {
+    "t": 2.0,
+    "v": "X"
+   },
+   {
+    "t": 2.32,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 14
+ },
+ "i_13": {
   "key": "a38f9c96e164",
   "file": "voice/724-10-p2-ses/B_01_bogaz.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",
@@ -100,7 +667,7 @@
   "hesap": "proxy",
   "kredi": 23
  },
- "i_04": {
+ "i_15": {
   "key": "88c93a547be3",
   "file": "voice/724-10-p2-ses/B_03.mp3",
   "voice": "elevenlabs:Cavit (TV sunucu)",
@@ -274,7 +841,54 @@
   "hesap": "proxy",
   "kredi": 22
  },
- "i_06": {
+ "i_17": {
+  "key": "e8e8ed35da57",
+  "file": "voice/724-10-p2-ses/B_19.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "agliyor",
+  "text": "Mert...",
+  "duration": 2.586,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Mert...",
+    "start": 1.509,
+    "end": 2.549
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0,
+    "v": "X"
+   },
+   {
+    "t": 1.509,
+    "v": "M"
+   },
+   {
+    "t": 1.589,
+    "v": "E"
+   },
+   {
+    "t": 1.776,
+    "v": "L"
+   },
+   {
+    "t": 2.229,
+    "v": "X"
+   },
+   {
+    "t": 2.549,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 10
+ },
+ "i_18": {
   "key": "049ff908853a",
   "file": "voice/724-10-p2-ses/B_05.mp3",
   "voice": "elevenlabs:Nazlı Yeni",

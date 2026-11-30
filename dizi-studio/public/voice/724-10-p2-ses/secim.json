@@ -1,1 +1,13 @@
-{"L1": "B_01", "Y1": "B_03", "E1": "B_05", "_not": "L1 Elif boğulurken 'Tamam, al! Tamaam..!' (Whisper: 'Tamam! Al! Tamam!'), Y1 canavar (Cavit, kibar spiker) 'Anlaşmamızın karşılığı olarak ödemen.', E1 Ece öğürme (B_05 sert, B_06 yumuşak yedek)."}
+{
+ "L1": "B_01",
+ "Y1": "B_03",
+ "E1": "B_05",
+ "_not": "L1 Elif boğulurken 'Tamam, al! Tamaam..!' (Whisper: 'Tamam! Al! Tamam!'), Y1 canavar (Cavit, kibar spiker) 'Anlaşmamızın karşılığı olarak ödemen.', E1 Ece öğürme (B_05 sert, B_06 yumuşak yedek). Yeni replikler (30 Kasım, kullanıcı seçimi): E0 'Mert... Mert, çık oradan!', L0 'Onu çoktan aldım tatlım.', E9 'Mert, aloo benim Ece. Meeğğrtt.', M10 'E... ce...' (B_13 ilk 1,9 sn), E12 'Al onu!', L19 'Sıra sende.', E44 'Mert...'.",
+ "E0": "B_07",
+ "L0": "B_09",
+ "E9": "B_11",
+ "M10": "B_13k",
+ "E12": "B_15",
+ "L19": "B_17",
+ "E44": "B_19"
+}

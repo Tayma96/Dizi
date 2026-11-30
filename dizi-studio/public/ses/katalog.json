@@ -429,7 +429,7 @@
  "efekt/b10p2_kok": {
   "file": "ses/efekt/b10p2_kok.mp3",
   "category": "efekt",
-  "duration": 53.5,
+  "duration": 57.9,
   "loop": false,
   "desc": "B10 P2: ortam + efekt + müzik (diyalogsuz), tam_ref ile aynı kazanç; motorda tek katman olarak kullanılabilir."
  },
@@ -513,7 +513,7 @@
  "efekt/b10p2_tam_ref": {
   "file": "ses/efekt/b10p2_tam_ref.mp3",
   "category": "efekt",
-  "duration": 53.5,
+  "duration": 57.9,
   "loop": false,
   "desc": "B10 P2: BÜTÜN ses (diyalog dahil) referans ön-miks, -14 LUFS, 48 kHz, 53,5 sn."
  },
@@ -2515,7 +2515,7 @@
  "muzik/b10p2_muzik": {
   "file": "ses/muzik/b10p2_muzik.mp3",
   "category": "muzik",
-  "duration": 53.5,
+  "duration": 57.9,
   "loop": false,
   "desc": "B10 P2: yalnız müzik/drone (sessizlikler dahil), tam_ref ile aynı kazanç."
  },

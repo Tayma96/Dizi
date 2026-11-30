@@ -19,7 +19,7 @@ import soundfile as sf
 SR = 48000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
-SURE = 53.5
+SURE = 57.9   # B10 P2 v3: yeni replikler için 8,9 sn sonrası +3,0; 43,8 sn sonrası +4,4 (OLAYLAR aşağıda kaydırılır)
 TAKILMA = [0.45, 0.85, 1.20, 1.50, 1.75, 2.00]
 V = "voice/724-10-p2-ses/"
 E = "ses/efekt/"
@@ -145,6 +145,13 @@ OLAYLAR = [
     (53.12, E + "b10p2_ense_hece.mp3", -9, dict(bin=[165], dur=0.3, fo=0.04), "Tek fısıltı hecesi; 53,5'te KESME"),
 ]
 
+
+
+def _KAY(t):
+    return round(t + 4.4, 3) if t >= 43.8 else (round(t + 3.0, 3) if t >= 8.9 else t)
+
+
+OLAYLAR = [(_KAY(o[0]),) + tuple(o[1:]) for o in OLAYLAR]
 
 def yukle(rel):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(PUB, rel), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],

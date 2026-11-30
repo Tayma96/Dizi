@@ -202,6 +202,50 @@ ORTAK["isirmaY"] = [[12.6, 396, 3970, 900, 0, 0], [12.68, 396, 3970, 900, 0, 1],
 ORTAK["kar"]["yan"]["ece"]["gizle"] = ORTAK["kar"]["yan"]["ece"]["gizle"] + SIRT
 
 
+# ================================================================== B10 P2 v3 (kullanıcı: "çok uzun sessiz sahneler var, diyalog ekleyelim")
+# Yeni replikler için zaman açılır: 8,9 sn sonrası +3,0; 43,8 sn sonrası toplam +4,4 (görüntü + ses kökü aynı kaydırmayla).
+import copy as _copy
+
+
+def KAY(t):
+    return R3(t + 4.4) if t >= 43.8 else (R3(t + 3.0) if t >= 8.9 else t)
+
+
+_ARALIK = ("Var", "Ara", "gizle", "Gizle", "cizir", "Cizir", "kirpmaz", "agzi", "Kirp", "sensor", "disarida")
+_DUZ = ("kalpAtis",)
+
+
+def _kay(v, ad=""):
+    if isinstance(v, dict):
+        return {k: (KAY(x) if k in ("t", "t0", "mertElT0") and isinstance(x, (int, float)) else _kay(x, k)) for k, x in v.items()}
+    if isinstance(v, list):
+        if v and all(isinstance(x, (int, float)) for x in v):
+            return [KAY(x) for x in v] if ad in _DUZ else v
+        if v and all(isinstance(x, list) and x and isinstance(x[0], (int, float)) for x in v):
+            if any(a in ad for a in _ARALIK) and all(len(x) == 2 and all(isinstance(y, (int, float)) for y in x) for x in v):
+                return [[KAY(x[0]), KAY(x[1])] for x in v]
+            return [[KAY(x[0])] + x[1:] for x in v]
+        return [_kay(x, ad) for x in v]
+    return v
+
+
+ORTAK = _kay(_copy.deepcopy(ORTAK))
+SON = KAY(53.5)
+L = {r: fr(KAY(SES[r]) - VF) for r in SES}
+YENI = {"E0": (0.05, "ece_sivil", "ECE"), "L0": (6.0, "kacan724", "ELİF"), "E9": (8.95, "ece_sivil", "ECE"), "M10": (12.62, "mert724", "MERT"),
+        "E12": (14.95, "ece_sivil", "ECE"), "L19": (21.0, "kacan724", "ELİF"), "E44": (45.4, "ece_sivil", "ECE")}
+_KARAD = {"ece_sivil": "ece", "kacan724": "kadin", "mert724": "mert"}
+for r, (t, who, lab) in YENI.items():
+    TAKE[r] = dict(MS[SEC[r]])
+    WHO[r], LABEL[r], D[r] = who, lab, TAKE[r]["duration"]
+    L[r] = fr(t - VF)
+    kk = ORTAK["kar"]["yan"].get(_KARAD[who])
+    if kk is not None:
+        kk.setdefault("konus", []).append({"t": R3(t), "cues": TAKE[r]["mouth"]})
+_sira = sorted(L, key=L.get)
+for a, b in zip(_sira[:-1], _sira[1:]):
+    assert ve(a) + 0.08 <= L[b], (a, b, ve(a), L[b])
+
 def bolumler():
     sin = sorted(set([0.0, SON] + list(L.values()) + [R3(ve(r) + 0.35) for r in L]))
     rl = {v: r for r, v in L.items()}
@@ -223,6 +267,7 @@ if __name__ == "__main__":
     beats, man = [], {}
     import sfx_bol
     _ar = [(a, b) for a, b, _r in bolumler()]
+    SFX = [{**x, "at": KAY(x["at"])} for x in SFX]
     BOLUK = sfx_bol.bol(SFX, _ar, K)
     for j, (a, b, r) in enumerate(bolumler()):
         ek = yan(a)
