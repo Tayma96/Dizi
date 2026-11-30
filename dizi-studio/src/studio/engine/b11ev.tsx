@@ -50,9 +50,9 @@ const basamak = <T,>(k: [number, T][] | undefined, t: number, def: T): T => {
 };
 const aralik = (r: number[][] | undefined, t: number) => (r ?? []).some(([a, b]) => t >= a && t < b);
 const O = "#2b1d1a";
-const camT = (cx: number, cy: number, z: number, sx = 0, sy = 0) => `translate(${540 + sx}px, ${960 + sy}px) scale(${z}) translate(${-cx}px, ${-cy}px)`;
-const SVG: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <svg viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none" }}>{children}</svg>
+const camT = (cx: number, cy: number, z: number, sx = 0, sy = 0, r = 0) => `translate(${540 + sx}px, ${960 + sy}px) rotate(${r}deg) scale(${z}) translate(${-cx}px, ${-cy}px)`;
+const SVG: React.FC<{ children: React.ReactNode; blend?: React.CSSProperties["mixBlendMode"]; filtre?: string }> = ({ children, blend, filtre }) => (
+  <svg viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none", mixBlendMode: blend, filter: filtre }}>{children}</svg>
 );
 const kar = (k: KarCiz | null) => (k ? <>{k.govde}{k.on}</> : null);
 const R = (s: string) => random(s);
@@ -112,7 +112,10 @@ const SaatGorunum: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) 
         <linearGradient id="b11ahsap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a5a3a" /><stop offset="1" stopColor="#5a3820" /></linearGradient>
         <radialGradient id="b11kirmizi" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ff3030" stopOpacity={0.55} /><stop offset="1" stopColor="#ff3030" stopOpacity={0} /></radialGradient>
         <filter id="b11bl"><feGaussianBlur stdDeviation="10" /></filter>
+        <radialGradient id="b11vin" cx="0.5" cy="0.5" r="0.7"><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient>
       </defs>
+      <filter id="b11dof"><feGaussianBlur stdDeviation="5" /></filter>
+      <g filter="url(#b11dof)">
       <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11duvar)" />
       {/* duvar kâğıdı: minik yıldızlar */}
       {new Array(60).fill(0).map((_, i) => <path key={i} d={`M ${(i * 97) % 1300 - 100} ${(i * 173) % 1100 + 20} l 4 10 l 10 2 l -8 6 l 2 10 l -8 -6 l -8 6 l 2 -10 l -8 -6 l 10 -2 Z`} fill="#c8b8e8" opacity={0.12} />)}
@@ -128,12 +131,14 @@ const SaatGorunum: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) 
       <path d="M -40 520 L 140 520 L 190 760 L -90 760 Z" fill="#f4dcc8" stroke={O} strokeWidth={5} opacity={0.95} />
       <rect x={40} y={760} width={22} height={420} fill="#c8a880" stroke={O} strokeWidth={4} />
       <ellipse cx={51} cy={1180} rx={110} ry={26} fill="#c8a880" stroke={O} strokeWidth={4} />
+      </g>
       {/* komodin üstü */}
       <path d="M -200 1120 L 1280 1120 L 1400 1980 L -320 1980 Z" fill="url(#b11ahsap)" />
       {new Array(9).fill(0).map((_, i) => <path key={i} d={`M -260 ${1160 + i * 90} Q 540 ${1150 + i * 92} 1340 ${1160 + i * 90}`} stroke="#4a2e1a" strokeWidth={3} opacity={0.35} fill="none" />)}
       <path d="M -200 1120 L 1280 1120" stroke="#b08060" strokeWidth={8} />
-      {/* saatin kırmızı ışığı yüzeyde */}
-      <ellipse cx={560} cy={1190} rx={360} ry={90} fill="url(#b11kirmizi)" />
+      {/* saatin kırmızı ışığı yüzeyde (alarm çaldıkça nabız gibi) */}
+      <ellipse cx={560} cy={1190} rx={360} ry={90} fill="url(#b11kirmizi)" opacity={caliyor ? 0.7 + 0.3 * Math.sin(f * 0.9) : 0.6} />
+      <ellipse cx={560} cy={1160} rx={520} ry={150} fill="url(#b11kirmizi)" opacity={caliyor ? 0.25 + 0.2 * Math.sin(f * 0.9) : 0.15} />
       {/* bardak (ilk vuruş: sallanır, su çalkalanır) */}
       <g transform={`rotate(${bardakEg} 230 1180)`}>
         <ellipse cx={230} cy={1180} rx={70} ry={16} fill="#000" opacity={0.3} />
@@ -200,6 +205,10 @@ const SaatGorunum: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) 
           </g>
         );
       })() : null}
+      {/* ışık: pencereden soğuk kenar (sağdan), bardakta kırmızı yansıma, köşeler karanlık */}
+      <path d={`M 1080 120 L 600 1120 L 1080 1120 Z`} fill="#8aa8ff" opacity={0.07} />
+      <path d="M 280 920 L 286 1160" stroke="#ff4a3a" strokeWidth={6} opacity={0.35} />
+      <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11vin)" />
       {/* vurulunca saat ekranı bir an söner (SNOOZE) */}
       {tg >= v3 && tg < v3 + 0.12 ? <rect x={360} y={850} width={400} height={230} fill="#000" opacity={0.6} /> : null}
     </SVG>
@@ -282,7 +291,12 @@ const TepeGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, 
           return n.tip ? <DesteUst key={i} x={n.x} y={n.y + 30 * kay} a={n.a} s={0.8} /> : <Banknot key={i} x={n.x + (i % 2 ? 20 : -20) * kay} y={n.y + 40 * kay} a={n.a + 30 * kay} s={n.s} />;
         })}
         {/* yanağına yapışmış banknot: uyanınca kayıp düşer */}
-        {yanak || yUc < 1 ? <Banknot x={612 + 120 * yUc} y={500 + 160 * yUc} a={-28 + 80 * yUc} s={0.8} kivrik={0.5} /> : null}
+        {/* dudağında banknot: her nefeste kalkıp iner; uyanınca uçar */}
+        {yanak || yUc < 1 ? <Banknot x={548 + 160 * yUc} y={652 - (yanak ? 10 * Math.max(0, Math.sin(tg * 2.2)) : 0) - 220 * yUc + 300 * yUc * yUc} a={-8 + (yanak ? 14 * Math.max(0, Math.sin(tg * 2.2)) : 0) + 200 * yUc} s={0.7} kivrik={0.4 + (yanak ? 0.4 * Math.sin(tg * 2.2) : 0)} /> : null}
+        {/* panjurdan sızan sokak lambası şeritleri (çapraz) */}
+        <g style={{ mixBlendMode: "screen" }}>
+          {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M ${-200 + i * 150} ${-200 + i * 40} L ${40 + i * 150} ${-260 + i * 40} L ${1240 + i * 150} ${1900 + i * 40} L ${1000 + i * 150} ${1960 + i * 40} Z`} fill="#ffa850" opacity={0.1} />)}
+        </g>
         <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11tepeIs)" />
       </SVG>
     </>
@@ -338,11 +352,35 @@ const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }
         {/* kapı ışığında annenin geçen gölgesi */}
         {gv > 0.01 ? <ellipse cx={1095 + 110 * kapi * gx} cy={900} rx={40} ry={260} fill="#2a1a10" opacity={0.6 * gv} filter="url(#b11obl)" /> : null}
         <path d={`M 1090 520 L ${1090 - 180 * (1 - kapi) - 30} 560 L ${1090 - 180 * (1 - kapi) - 30} 1460 L 1090 1420 Z`} fill="#e8dcd0" stroke={O} strokeWidth={5} />
+        {/* duvar rafı: kitaplar, saksı, anneyle fotoğraf */}
+        <rect x={60} y={880} width={300} height={16} fill="#c8a880" stroke={O} strokeWidth={3} />
+        {[[80, 34, 90, "#c84878"], [116, 26, 76, "#4a7ac0"], [144, 30, 84, "#e8b040"], [176, 22, 70, "#7a5ab0"]].map(([x, w, h, c], i) => <rect key={i} x={x as number} y={880 - (h as number)} width={w as number} height={h as number} fill={c as string} stroke={O} strokeWidth={2.5} />)}
+        <g transform="translate(250 880)"><path d="M -22 0 L -18 -36 L 18 -36 L 22 0 Z" fill="#d87a4a" stroke={O} strokeWidth={3} />{[-1, 0, 1].map((k) => <path key={k} d={`M 0 -36 q ${k * 26} -30 ${k * 10} -60`} stroke="#4a9a4a" strokeWidth={8} fill="none" strokeLinecap="round" />)}</g>
+        <g transform="translate(320 880) rotate(4)"><rect x={-26} y={-66} width={52} height={66} fill="#f4f0e8" stroke={O} strokeWidth={3} /><rect x={-20} y={-60} width={40} height={44} fill="#e8c8a8" /><circle cx={-8} cy={-44} r={8} fill="#5a3a26" /><circle cx={9} cy={-42} r={8} fill="#3a2418" /></g>
+        {/* başucu komodini + saat (18:00 kırmızı) */}
+        <rect x={-140} y={1150} width={190} height={330} fill="#9a6a44" stroke={O} strokeWidth={5} />
+        <rect x={-110} y={1080} width={120} height={70} rx={10} fill="#f2e8dc" stroke={O} strokeWidth={4} />
+        <rect x={-100} y={1090} width={100} height={46} rx={6} fill="#1a0c0e" />
+        <text x={-50} y={1124} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={30} fill="#ff2a2a">18:0{Math.floor(tg / 60) % 10}</text>
+        <ellipse cx={-50} cy={1150} rx={110} ry={26} fill="#ff3030" opacity={0.18} filter="url(#b11obl)" />
+        {/* masa sandalyesi: arkalığında Ece'nin market kazağı (sarı) */}
+        <path d="M 800 1000 L 820 1400 M 960 1000 L 940 1400" stroke="#d8ccc0" strokeWidth={22} strokeLinecap="round" />
+        <rect x={790} y={990} width={180} height={60} rx={14} fill="#e8dcd0" stroke={O} strokeWidth={4} />
+        <path d="M 800 1010 Q 880 980 960 1010 L 990 1180 Q 940 1200 930 1150 L 900 1060 L 860 1060 L 830 1150 Q 820 1200 770 1180 Z" fill="#c8902a" stroke={O} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M 810 1030 Q 880 1010 950 1030" stroke="#a8741a" strokeWidth={5} fill="none" />
         {/* yatak başlığı + yatak (arkada; Ece içinde oturur) */}
         <rect x={60} y={1010} width={760} height={260} rx={30} fill="#7a5034" stroke={O} strokeWidth={6} />
         <path d="M 100 1040 Q 440 990 780 1040" stroke="#9a6a44" strokeWidth={10} fill="none" />
         <path d="M 120 1140 Q 440 1110 760 1140 L 760 1250 L 120 1250 Z" fill="#fbf6fb" stroke="#c8bcd0" strokeWidth={5} />
         <g transform="translate(700 1170) rotate(14)"><path d="M -90 -50 Q 0 -66 90 -50 Q 106 0 90 50 Q 0 66 -90 50 Q -106 0 -90 -50 Z" fill="#ffd6e4" stroke="#d8a0b8" strokeWidth={5} /></g>
+        {/* pembe peluş kedi */}
+        <g transform="translate(180 1190) rotate(-10)">
+          <ellipse cx={0} cy={20} rx={52} ry={44} fill="#ffc0d4" stroke={O} strokeWidth={4} />
+          <circle cx={0} cy={-34} r={40} fill="#ffc0d4" stroke={O} strokeWidth={4} />
+          <path d="M -34 -56 L -30 -88 L -10 -68 Z M 34 -56 L 30 -88 L 10 -68 Z" fill="#ffc0d4" stroke={O} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -18 -36 q 6 5 12 0 M 6 -36 q 6 5 12 0" stroke={O} strokeWidth={3.5} fill="none" />
+          <ellipse cx={0} cy={-24} rx={5} ry={3.5} fill="#ff6f9a" />
+        </g>
       </SVG>
       {ece && !aralik(p.eceOnde, tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: "polygon(-600px -400px, 1680px -400px, 1680px 1645px, -600px 1645px)" }}>{kar(ece)}</div> : null}
       <SVG>
@@ -350,12 +388,33 @@ const OdaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }
         <path d={`M 20 1260 Q 440 ${1230 - 20 * yorganAc} 860 1260 L 900 1640 L -20 1640 Z`} fill="#efe8f2" stroke="#c8bcd0" strokeWidth={5} />
         <path d={`M ${20 + 520 * yorganAc} ${1250 + 30 * yorganAc} Q ${440 + 260 * yorganAc} ${1220 + 40 * yorganAc} ${860 + 60 * yorganAc} 1270 L ${900 + 40 * yorganAc} 1660 L ${-20 + 560 * yorganAc} 1680 Z`} fill="#c8b8f4" stroke="#6a5aa8" strokeWidth={6} strokeLinejoin="round" />
         {[0, 1, 2].map((i) => <path key={i} d={`M ${120 + 520 * yorganAc + i * 180} 1300 Q ${160 + 520 * yorganAc + i * 170} 1480 ${120 + 520 * yorganAc + i * 190} 1650`} stroke="#9a8ad8" strokeWidth={6} fill="none" opacity={0.6} />)}
+        {kf1(p.tumsek, tg, 0) > 0.01 ? <ellipse cx={440} cy={1262 - 26 * kf1(p.tumsek, tg, 0)} rx={160} ry={60 * kf1(p.tumsek, tg, 0)} fill="#c8b8f4" stroke="#6a5aa8" strokeWidth={5} /> : null}
         <rect x={-40} y={1640} width={980} height={70} rx={10} fill="#5a3a26" stroke={O} strokeWidth={6} />
         {/* yorganda ve yerde banknotlar */}
         {NOTLAR.slice(0, 26).map((n, i) => <Banknot key={i} x={60 + (n.x - 200) * 1.2} y={1300 + (n.y - 260) * 0.2} a={n.a} s={0.8} />)}
         {NOTLAR.slice(26, 44).map((n, i) => <Banknot key={`y${i}`} x={(n.x - 200) * 1.6 - 80} y={1760 + (n.y - 260) * 0.1} a={n.a} s={1.1} />)}
       </SVG>
       {ece && aralik(p.eceOnde, tg) ? kar(ece) : null}
+      <SVG>
+        {/* kedi terlikler (yatağın önünde) */}
+        {[[150, 1830, -8], [250, 1850, 10]].map(([x, y, a], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}>
+            <ellipse cx={0} cy={0} rx={56} ry={26} fill="#ffb3cc" stroke={O} strokeWidth={4} />
+            <path d="M -40 -14 L -34 -40 L -18 -20 Z M 40 -14 L 34 -40 L 18 -20 Z" fill="#ffb3cc" stroke={O} strokeWidth={3} />
+            <path d="M -12 -6 q 4 4 8 0 M 4 -6 q 4 4 8 0" stroke={O} strokeWidth={2.5} fill="none" />
+          </g>
+        ))}
+      </SVG>
+      {/* IŞIK: sağdan ayna ampulleri (sıcak anahtar), soldan pencere (soğuk dolgu), kapı huzmesi; köşeler karanlık */}
+      <SVG blend="soft-light">
+        <defs>
+          <radialGradient id="b11sicak" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffcf80" stopOpacity={0.9} /><stop offset="1" stopColor="#ffcf80" stopOpacity={0} /></radialGradient>
+          <radialGradient id="b11soguk" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#6a8aff" stopOpacity={0.8} /><stop offset="1" stopColor="#6a8aff" stopOpacity={0} /></radialGradient>
+        </defs>
+        <circle cx={880} cy={700} r={760} fill="url(#b11sicak)" />
+        <circle cx={60} cy={760} r={640} fill="url(#b11soguk)" />
+      </SVG>
+      <SVG><defs><radialGradient id="b11ovin" cx="0.5" cy="0.45" r="0.75"><stop offset="0.5" stopColor="#0a0818" stopOpacity={0} /><stop offset="1" stopColor="#0a0818" stopOpacity={0.6} /></radialGradient></defs><rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11ovin)" /></SVG>
       {/* Ece kalkarken üstünden düşen banknotlar */}
       <SVG>
         {(p.dusenPara ?? []).map((d: number[], i: number) => {
@@ -428,12 +487,22 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number 
       <path d="M -100 1580 H 1180" stroke="#ffffff" strokeWidth={8} opacity={0.5} />
       <g transform="translate(300 1600)"><rect x={-110} y={-70} width={220} height={140} rx={8} fill="#c8a070" stroke={O} strokeWidth={4} /><path d="M -110 0 H 110 M 0 -70 V 70" stroke="#ff7fa6" strokeWidth={14} /></g>
       <Balya x={860} y={1640} s={0.8} />
+      {/* masa: parfüm, fırça kupası, tarak */}
+      <g transform="translate(560 1620)"><rect x={-26} y={-70} width={52} height={70} rx={8} fill="#f4b8cc" fillOpacity={0.7} stroke={O} strokeWidth={3} /><rect x={-10} y={-92} width={20} height={22} fill="#d8c090" stroke={O} strokeWidth={3} /></g>
+      <g transform="translate(130 1610)"><rect x={-34} y={-60} width={68} height={70} rx={6} fill="#a8d8c8" stroke={O} strokeWidth={3} />{[-18, 0, 16].map((x, i) => <g key={i}><path d={`M ${x} -60 L ${x + (i - 1) * 6} -150`} stroke="#5a3a26" strokeWidth={6} /><ellipse cx={x + (i - 1) * 6} cy={-158} rx={10} ry={16} fill="#f0d0b0" stroke={O} strokeWidth={2} /></g>)}</g>
+      <g transform="translate(700 1660) rotate(-8)"><rect x={-80} y={-10} width={160} height={20} rx={6} fill="#ff8fb3" stroke={O} strokeWidth={3} />{new Array(14).fill(0).map((_, i) => <path key={i} d={`M ${-74 + i * 11} 10 v 18`} stroke="#ff8fb3" strokeWidth={4} />)}</g>
       {/* ayna çerçevesi (kameranın önünde): ampullü çerçeve kenarları */}
       <path d="M -600 -400 H 1680 V 2320 H -600 Z M 40 120 H 1040 V 1800 H 40 Z" fill="#f2e6d8" fillRule="evenodd" stroke={O} strokeWidth={6} />
       {[200, 450, 700, 950, 1200, 1450, 1700].map((y) => [10, 1070].map((x) => <g key={`${x}${y}`}><circle cx={x} cy={y} r={44} fill="#fff6d8" opacity={0.35} /><circle cx={x} cy={y} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>))}
       {[240, 540, 840].map((x) => <g key={x}><circle cx={x} cy={80} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>)}
+      {/* aynanın kenarında yapışkan notlar */}
+      {[[90, 260, -8, "#fff27a", "SİVİLCE GİT!"], [80, 520, 6, "#a8e8ff", "su iç ♥"], [960, 300, 7, "#ffb3cc", "kira!!"]].map(([x, y, a, c, t], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}><rect x={-70} y={-60} width={140} height={120} fill={c as string} stroke="#00000030" strokeWidth={2} /><text x={0} y={8} textAnchor="middle" fontFamily="'Comic Sans MS', cursive" fontWeight={700} fontSize={20} fill="#3a2a30">{t}</text></g>
+      ))}
       <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11aynaIs)" />
     </SVG>
+    {/* ampullerin sıcak ışığı yüzde (soft-light) */}
+    <SVG blend="soft-light"><ellipse cx={540} cy={900} rx={560} ry={700} fill="#ffd8a0" opacity={0.55} /></SVG>
   </>
 );
 
@@ -447,12 +516,14 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   const t0f = -Math.round(t0 * fps);
   const view = basamak<string>(p.kurgu, tg, "saat");
   const [cx, cy, z] = kf(p.cam?.[view], tg, [540, 960, 1]);
+  const rol = kf1(p.roll?.[view], tg, 0);
   const tA = p.titre?.[view] ?? 2;
   const sars = kf1(p.sars, tg, 0);
   const sx = (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0)), sy = (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
   const K = (p.kar?.[view] ?? {}) as Prm;
   const ece = K.ece ? karakter(K.ece.id ?? "ece_badi", K.ece, tg, f, fps, t0f) : null;
   const anne = K.anne ? karakter(K.anne.id ?? "anne724", K.anne, tg, f, fps, t0f) : null;
+  const masaSars = p.masaVur !== undefined && tg >= p.masaVur && tg < p.masaVur + 0.45 ? Math.sin((tg - p.masaVur) * 40) * Math.exp(-(tg - p.masaVur) * 7) : 0;
   let sahne: React.ReactNode = null;
   if (view === "saat") sahne = <SaatGorunum p={p} tg={tg} f={f} />;
   else if (view === "tepe") sahne = <TepeGorunum p={p} tg={tg} ece={ece} />;
@@ -462,10 +533,42 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "salon") {
     sahne = (
       <>
-        <SVG><Ev724SalonBG frame={f} odaKapi={kf1(p.salonKapi, tg, 0)} /></SVG>
+        <SVG><Ev724SalonBG frame={f} odaKapi={kf1(p.salonKapi, tg, 0)} />
+          {/* sandalye arkalıkları (oturanların arkasında); Ece'ninki oturmadan önce çekilir */}
+          {[[730, 0], [450, kf1(p.sandalye, tg, 0)]].map(([x, dx], i) => (
+            <g key={i} transform={`translate(${x + dx} 0)`}>
+              <path d="M -120 1560 L -110 1140 Q 0 1110 110 1140 L 120 1560" fill="none" stroke="#7a5034" strokeWidth={26} strokeLinejoin="round" />
+              <path d="M -110 1140 Q 0 1110 110 1140" stroke="#9a6a44" strokeWidth={10} fill="none" />
+              {[1220, 1300].map((y) => <path key={y} d={`M -112 ${y} Q 0 ${y - 22} 112 ${y}`} stroke="#7a5034" strokeWidth={16} fill="none" />)}
+            </g>
+          ))}
+        </SVG>
         {kar(anne)}
         {kar(ece)}
-        <SVG><Ev724SalonFG frame={f} tabak2 zeytin={0} tabak1 /></SVG>
+        <SVG>
+          <g transform={`translate(0 ${-Math.abs(masaSars) * 14})`}>
+            <Ev724SalonFG frame={f} tabak2 zeytin={0} tabak1 />
+            {/* çorba kâseleri (buğulu) + çay bardakları; masaya vurulunca zıplar */}
+            {[[450, 1590], [730, 1590]].map(([x, y], i) => (
+              <g key={i} transform={`translate(${x} ${y - Math.abs(masaSars) * (8 + i * 6)})`}>
+                <ellipse cx={0} cy={16} rx={82} ry={18} fill="#000" opacity={0.2} />
+                <path d="M -76 -6 Q -70 40 0 44 Q 70 40 76 -6 Z" fill="#f4f0e8" stroke={O} strokeWidth={4} />
+                <ellipse cx={0} cy={-6} rx={76} ry={16} fill="#e88a3a" stroke={O} strokeWidth={4} />
+                <ellipse cx={-20} cy={-9} rx={22} ry={5} fill="#ffb060" opacity={0.7} />
+                <path d="M -66 4 Q 0 14 66 4" stroke="#4a7ac0" strokeWidth={4} fill="none" opacity={0.6} />
+                {[0, 1, 2].map((k) => { const u = ((tg * 0.45 + k * 0.33) % 1); return <path key={k} d={`M ${-30 + k * 30} ${-20 - 120 * u} q ${12 * Math.sin(tg * 3 + k)} -30 0 -60`} stroke="#ffffff" strokeWidth={8} strokeLinecap="round" fill="none" opacity={0.35 * Math.sin(u * Math.PI)} />; })}
+                <g transform="translate(110 -10)"><path d="M -16 -50 L 16 -50 L 12 10 L -12 10 Z" fill="#c84a2a" fillOpacity={0.75} stroke="#f2e8e0" strokeWidth={3} /><ellipse cx={0} cy={14} rx={24} ry={6} fill="#f2f2f2" stroke={O} strokeWidth={2} /></g>
+              </g>
+            ))}
+          </g>
+        </SVG>
+        {/* IŞIK: sarkıt lambanın sıcak konisi masaya; pencere soğuk; köşeler karanlık */}
+        <SVG blend="soft-light">
+          <defs><radialGradient id="b11lamba" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd080" stopOpacity={0.95} /><stop offset="1" stopColor="#ffd080" stopOpacity={0} /></radialGradient></defs>
+          <path d="M 470 400 L 610 400 L 1180 1700 L -100 1700 Z" fill="#ffd890" opacity={0.45} />
+          <ellipse cx={540} cy={1300} rx={700} ry={520} fill="url(#b11lamba)" />
+        </SVG>
+        <SVG><defs><radialGradient id="b11svin" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stopColor="#1a0e06" stopOpacity={0} /><stop offset="1" stopColor="#1a0e06" stopOpacity={0.55} /></radialGradient></defs><rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11svin)" /></SVG>
       </>
     );
   }
@@ -488,7 +591,7 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   const isik = p.ton ? kf(p.ton, tg, [0, 0, 0, 0]) : null;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z, sx, sy) }}>{sahne}</AbsoluteFill>
+      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z, sx, sy, rol) }}>{sahne}</AbsoluteFill>
       {isik && isik[3] > 0.01 ? <AbsoluteFill style={{ backgroundColor: `rgb(${isik[0]},${isik[1]},${isik[2]})`, opacity: isik[3], mixBlendMode: "soft-light" }} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
     </AbsoluteFill>
