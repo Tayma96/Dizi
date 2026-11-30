@@ -19,7 +19,7 @@ import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Market724BG, Market724FG } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
-import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
+import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
@@ -503,7 +503,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const [X, Z, , hv] = kf(q.yerW, tg, [0, 0, 1.6, 0]);
       // B10 P2: tavandan geçerken tavan çizgisinin üstü kırpılır
       const tk = q.tavanKirp && aralik(q.tavanKirp, tg) ? yanP(X, 3.0, Z)[1] : null;
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : undefined }}>{k.govde}{k.on}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0), arka: tezArkasi(X, Z) });
+      // B10 P4: girişin dışındaki karakter (X > 5.4) yalnız kapının camından görünür
+      const disari = X > 5.4 ? `polygon(${yanGirisBosluk().map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari }}>{k.govde}{k.on}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0), arka: tezArkasi(X, Z) });
     };
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     { const yd = yaratikDugum(p, tg); if (yd) liste.push({ n: yd.n, d: yanD(yd.X, yd.Z), arka: tezArkasi(yd.X, yd.Z) }); }

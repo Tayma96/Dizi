@@ -53,20 +53,23 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
 
 /** cesedin yerde bıraktığı koyu sürüklenme izi (iz yolu boyunca t0→t1 uzar) */
 export const SuruklemeIzi: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
-  if (!p.izYol || tg < p.izYol[0][0]) return null;
-  const yol = p.izYol as number[][];        // [[t, X, Z]]
-  const pts = yol.filter((q) => q[0] <= tg).map((q) => yanP(q[1], 0.003, q[2]));
-  const son = kfS(yol, tg, [0, 0]);
-  pts.push(yanP(son[0], 0.003, son[1]));
-  if (pts.length < 2) return null;
-  const d = `M ${pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" L ")}`;
-  const w = Math.max(3, Math.min(26, pxm(yol[0][1], 0, yol[0][2]) * 0.05));
-  return (
-    <g opacity={0.85}>
-      <path d={d} stroke="#3a060a" strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${w * 2.2} ${w * 1.6}`} />
-      <path d={d} stroke="#6a0c14" strokeWidth={w * 0.4} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.6} strokeDasharray={`${w * 2.2} ${w * 1.6}`} />
-    </g>
-  );
+  // B10 P4 düzeltme (kullanıcı: "yerde şeritler var"): kesik çizgi yerine seyrek, düzensiz kan damlaları
+  if (!p.izYol || !p.izYol.length || tg < p.izYol[0][0]) return null;
+  const yol = p.izYol as number[][];
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < yol.length - 1; i++) {
+    if (yol[i][0] > tg) break;
+    for (let j = 0; j < 2; j++) {
+      const u = (j + 0.3 + 0.4 * ((i * 7 + j * 3) % 5) / 5) / 2;
+      const X = yol[i][1] + (yol[i + 1][1] - yol[i][1]) * u + 0.06 * Math.sin(i * 3.1 + j);
+      const Z = yol[i][2] + (yol[i + 1][2] - yol[i][2]) * u + 0.05 * Math.cos(i * 2.3 + j);
+      if (yanD(X, Z, 0) < 0.3) continue;
+      const [x, y] = yanP(X, 0.003, Z);
+      const r = pxm(X, 0, Z) * (0.012 + 0.012 * (((i + j) * 0.618) % 1));
+      out.push(<ellipse key={`${i}-${j}`} cx={x} cy={y} rx={r} ry={r * 0.55} fill="#4a070c" opacity={0.85} />);
+    }
+  }
+  return <g>{out}</g>;
 };
 
 /** yerdeki çatlak kol saati (cüce alana kadar) */

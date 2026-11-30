@@ -104,6 +104,8 @@ const kenar = (acik: number): [number, number] => {
   return [DX2 - KANAT * Math.cos(a), WZ + KANAT * Math.sin(a)];
 };
 /** kapı boşluğunun ekran poligonu (Mert'i keserken: duvarın ardındaki kısım) */
+/** B10 P4: giriş kapısının cam boşluğu (dışarıdaki karakterleri kırpmak için) */
+export const yanGirisBosluk = (): P2[] => [yanP(5.4, 0, -2.7), yanP(5.4, 0, -1.1), yanP(5.4, 2.2, -1.1), yanP(5.4, 2.2, -2.7)];
 export const yanKapiBosluk = (): P2[] => [yanP(DX1, 0, WZ), yanP(DX2, 0, WZ), yanP(DX2, DH, WZ), yanP(DX1, DH, WZ)];
 /** kapı kolu ekran noktası (kamera hedefi için) */
 export const YAN_KOL: P2 = yanP(DX1 + 0.1, 1.0, WZ);
