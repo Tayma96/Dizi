@@ -42,6 +42,8 @@ export type Outfit =
   | "yerli"
   /** Kırmızı Düğme: beyaz atlet (kolsuz, fitilli) */
   | "atlet"
+  /** 7/24 B11: siyah askılı badi (kum saati beden) + saten şort (dantel paçalı); kollar ve bacaklar çıplak */
+  | "badi"
   /** Kırmızı Düğme: kurye montu (dik yaka, reflektör şeritler, göğüste uydurma logo) */
   | "kurye"
   /** Kırmızı Düğme: tek parça beyaz tulum (fermuar, kırmızı fermuar çekeceği) */
@@ -305,6 +307,8 @@ export type Pose = {
   sendeleK?: number;
   /** diz çökme 0..1 (önden: sol diz yerde, sağ ayak basılı, diz yukarıda); geçiş için ara değerler */
   diz?: number;
+  /** 7/24 B11: şirin göz bandı (pembe, kedi kulaklı, işlemeli uykulu gözler + fiyonk). 1 = gözlerde, 2 = alnına itilmiş, arası kayar */
+  gozBandi?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
   onluk?: number;
   /** bacakları çizme (yatakta, battaniye altında) */

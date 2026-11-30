@@ -2174,5 +2174,32 @@
   },
   "blush": false,
   "korkunc": true
+ },
+ {
+  "id": "ece_badi",
+  "name": "Ece",
+  "role": "7/24 B11: Ece yatak odasında, siyah askılı badi + pembe saten şort, saçı açık, sivilceli",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sivilce": true
  }
 ]
