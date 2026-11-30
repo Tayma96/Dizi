@@ -15,9 +15,11 @@ EP = "724-11-p1"
 VD = f"{K}/public/voice/{EP}"
 MS = json.load(open(f"{K}/public/voice/724-11-p1-ses/manifest.json"))
 MS.update(json.load(open(f"{K}/public/voice/724-11-p1-ses2/manifest.json")))
+MS.update(json.load(open(f"{K}/public/voice/724-11-p1-ses3/manifest.json")))
 SEC = {"E1": "D_01", "A1": "D_02", "A2": "D_03", "E2": "D_04", "A3": "D_05", "E3": "D_06", "A4": "D_08", "E4": "D_09", "A5": "D_10",
-       "A6": "F_01", "E5": "D_14", "A7": "D_16", "E6": "D_17", "A8": "D_18", "E7": "D_20"}
-TAKE = {r: MS[k] for r, k in SEC.items()}
+       "A6": "G_01", "E5": "D_14", "A7": "D_16", "E6": "D_17", "A8": "D_18", "E7": "D_20"}
+TAKE = {r: dict(MS[k]) for r, k in SEC.items()}
+TAKE["A6"]["text"] = "Orospu mu olcan kızım sen başımıza?"   # v4 telaffuzu için "Orrospu" yazılarak üretildi; altyazı doğru yazımla
 WHO = {r: ("ece_sivil" if r[0] == "E" else "anne724") for r in SEC}
 LABEL = {r: ("ECE" if r[0] == "E" else "ANNE") for r in SEC}
 D = {r: float(TAKE[r]["duration"]) for r in TAKE}

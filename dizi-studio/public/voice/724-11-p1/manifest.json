@@ -1362,190 +1362,186 @@
   "kredi": 33
  },
  "i_15": {
-  "key": "3d51b7d2aaec",
-  "file": "voice/724-11-p1-ses2/F_01.mp3",
+  "key": "93be226a79a1",
+  "file": "voice/724-11-p1-ses3/G_01.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
   "emotion": "uzgun",
   "text": "Orospu mu olcan kızım sen başımıza?",
-  "duration": 3.344,
+  "duration": 2.978,
   "asrScore": null,
   "heard": null,
   "words": [
    {
-    "w": "Orospu",
-    "start": 0,
-    "end": 0.557
+    "w": "Orrospu",
+    "start": 0.447,
+    "end": 1.047
    },
    {
     "w": "mu",
-    "start": 0.615,
-    "end": 0.766
+    "start": 1.087,
+    "end": 1.167
    },
    {
     "w": "olcan",
-    "start": 0.882,
-    "end": 1.393
+    "start": 1.247,
+    "end": 1.567
    },
    {
     "w": "kızım",
-    "start": 1.474,
-    "end": 1.834
+    "start": 1.607,
+    "end": 1.887
    },
    {
     "w": "sen",
-    "start": 1.95,
-    "end": 2.183
+    "start": 1.967,
+    "end": 2.127
    },
    {
     "w": "başımıza?",
-    "start": 2.264,
-    "end": 3.297
+    "start": 2.207,
+    "end": 3.007
    }
   ],
   "mouth": [
    {
-    "t": 0,
-    "v": "O"
-   },
-   {
-    "t": 0.116,
-    "v": "L"
-   },
-   {
-    "t": 0.232,
-    "v": "O"
-   },
-   {
-    "t": 0.325,
-    "v": "L"
-   },
-   {
-    "t": 0.418,
-    "v": "M"
-   },
-   {
-    "t": 0.488,
-    "v": "U"
-   },
-   {
-    "t": 0.615,
-    "v": "M"
-   },
-   {
-    "t": 0.65,
-    "v": "U"
-   },
-   {
-    "t": 0.766,
+    "t": 0.031,
     "v": "X"
    },
    {
-    "t": 0.882,
+    "t": 0.447,
     "v": "O"
    },
    {
-    "t": 1.033,
+    "t": 0.567,
     "v": "L"
    },
    {
-    "t": 1.231,
+    "t": 0.767,
+    "v": "O"
+   },
+   {
+    "t": 0.847,
+    "v": "L"
+   },
+   {
+    "t": 0.927,
+    "v": "M"
+   },
+   {
+    "t": 1.007,
+    "v": "U"
+   },
+   {
+    "t": 1.087,
+    "v": "M"
+   },
+   {
+    "t": 1.127,
+    "v": "U"
+   },
+   {
+    "t": 1.167,
+    "v": "X"
+   },
+   {
+    "t": 1.247,
+    "v": "O"
+   },
+   {
+    "t": 1.287,
+    "v": "L"
+   },
+   {
+    "t": 1.407,
     "v": "A"
    },
    {
-    "t": 1.347,
+    "t": 1.487,
     "v": "L"
    },
    {
-    "t": 1.393,
-    "v": "X"
-   },
-   {
-    "t": 1.474,
-    "v": "L"
-   },
-   {
-    "t": 1.521,
+    "t": 1.647,
     "v": "I"
    },
    {
-    "t": 1.637,
+    "t": 1.687,
     "v": "L"
    },
    {
-    "t": 1.707,
+    "t": 1.727,
     "v": "I"
    },
    {
-    "t": 1.8,
+    "t": 1.807,
     "v": "M"
    },
    {
-    "t": 1.834,
+    "t": 1.887,
     "v": "X"
    },
    {
-    "t": 1.95,
+    "t": 1.967,
     "v": "L"
    },
    {
-    "t": 2.009,
+    "t": 2.02,
     "v": "E"
    },
    {
-    "t": 2.159,
+    "t": 2.074,
     "v": "L"
    },
    {
-    "t": 2.183,
+    "t": 2.127,
     "v": "X"
    },
    {
-    "t": 2.264,
+    "t": 2.207,
     "v": "M"
    },
    {
-    "t": 2.31,
+    "t": 2.247,
     "v": "A"
    },
    {
-    "t": 2.426,
+    "t": 2.287,
     "v": "L"
    },
    {
-    "t": 2.496,
+    "t": 2.367,
     "v": "I"
    },
    {
-    "t": 2.612,
+    "t": 2.42,
     "v": "M"
    },
    {
-    "t": 2.682,
+    "t": 2.474,
     "v": "I"
    },
    {
-    "t": 2.775,
+    "t": 2.527,
     "v": "L"
    },
    {
-    "t": 2.856,
+    "t": 2.647,
     "v": "A"
    },
    {
-    "t": 3.03,
+    "t": 2.767,
     "v": "X"
    },
    {
-    "t": 3.297,
+    "t": 3.007,
     "v": "X"
    }
   ],
   "kaynak": "elevenlabs",
-  "model": "eleven_multilingual_v2",
+  "model": "eleven_v4",
   "hesap": "proxy",
-  "kredi": 14
+  "kredi": 19
  },
- "i_16": {
+ "i_17": {
   "key": "93dec70e3791",
   "file": "voice/724-11-p1-ses/D_14.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1592,7 +1588,7 @@
   "hesap": "proxy",
   "kredi": 12
  },
- "i_17": {
+ "i_18": {
   "key": "7ee4c85355ea",
   "file": "voice/724-11-p1-ses/D_16.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
@@ -1817,7 +1813,7 @@
   "hesap": "proxy",
   "kredi": 25
  },
- "i_18": {
+ "i_19": {
   "key": "6edebbc293cc",
   "file": "voice/724-11-p1-ses/D_17.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1985,7 +1981,7 @@
   "hesap": "proxy",
   "kredi": 22
  },
- "i_20": {
+ "i_21": {
   "key": "21ebb67983b8",
   "file": "voice/724-11-p1-ses/D_18.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
@@ -2219,7 +2215,7 @@
   "hesap": "proxy",
   "kredi": 27
  },
- "i_22": {
+ "i_23": {
   "key": "3de72afd3afc",
   "file": "voice/724-11-p1-ses/D_20.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
