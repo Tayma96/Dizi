@@ -455,6 +455,167 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
           <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanSpill)" opacity={0.35 * Math.min(1, acik * 1.2)} />
         </g>
       ) : null}
+      <Market724YanDetay frame={frame} fl={fl} />
+    </g>
+  );
+};
+
+
+/* ------------------------------------------------------------------ B10: market detayları (eski bölümlerdeki dolu market; kullanıcı: "çevre doluydu, bomboş beyaz olmuş") */
+/** kutu: yalnız kameraya bakan yüzler çizilir (arka yüz ayıklama) */
+const Kutu: React.FC<{ x1: number; x2: number; y1: number; y2: number; z1: number; z2: number; on: string; yan: string; ust: string; cz?: string }> = ({ x1, x2, y1, y2, z1, z2, on, yan, ust, cz = "#22262a" }) => (
+  <g>
+    {CAM.z < z1 ? <path d={qZ(z1, x1, x2, y1, y2)} fill={on} stroke={cz} strokeWidth={3} strokeLinejoin="round" /> : null}
+    {CAM.z > z2 ? <path d={qZ(z2, x1, x2, y1, y2)} fill={on} stroke={cz} strokeWidth={3} strokeLinejoin="round" /> : null}
+    {CAM.x < x1 ? <path d={qX(x1, z1, z2, y1, y2)} fill={yan} stroke={cz} strokeWidth={3} strokeLinejoin="round" /> : null}
+    {CAM.x > x2 ? <path d={qX(x2, z1, z2, y1, y2)} fill={yan} stroke={cz} strokeWidth={3} strokeLinejoin="round" /> : null}
+    {CAM.y > y2 ? <path d={qY(y2, x1, x2, z1, z2)} fill={ust} stroke={cz} strokeWidth={3} strokeLinejoin="round" /> : null}
+  </g>
+);
+/** X sabit düzlemde yazı (doğu duvarı/cam) */
+const xMatris = (X: number, Zc: number, Y: number, ol: number) => {
+  const o = yanP(X, Y, Zc), ex = yanP(X, Y, Zc - 0.01), ey = yanP(X, Y - 0.01, Zc);
+  return `matrix(${((ex[0] - o[0]) * 100 * ol).toFixed(4)} ${((ex[1] - o[1]) * 100 * ol).toFixed(4)} ${((ey[0] - o[0]) * 100 * ol).toFixed(4)} ${((ey[1] - o[1]) * 100 * ol).toFixed(4)} ${o[0].toFixed(1)} ${o[1].toFixed(1)})`;
+};
+const SISE = ["#3aa0e0", "#e83a3a", "#f2a020", "#2fb05a", "#f4f0e0", "#7a3ad0", "#e8d040", "#1a1a1a"];
+/** yazı yalnız güvenli açıdan: merkez kameradan >1,6 m ve ekran içinde (yakın/eğik açıda afin yaklaşım taşar) */
+const yaziOk = (X: number, Y: number, Z: number) => {
+  const d = kamU(X, Y, Z)[2];
+  if (d < 1.6) return false;
+  const [x, y] = yanP(X, Y, Z);
+  return x > -150 && x < 1230 && y > -150 && y < 2070;
+};
+export const Market724YanDetay: React.FC<{ frame: number; fl?: number }> = ({ frame, fl = 1 }) => {
+  const X = DOGU - 0.006;
+  // yağmur çizgileri (cam ardında, aşağı kayar)
+  const yagmur = (Z1: number, Z2: number, Xw: number, anahtar: string) =>
+    new Array(26).fill(0).map((_, i) => {
+      const z = Z1 + ((i * 0.618) % 1) * (Z2 - Z1);
+      const y = 2.5 - (((frame * 0.11 + i * 0.37) % 2.4));
+      return <path key={`${anahtar}${i}`} d={line([Xw, y, z], [Xw, y - 0.22, z + 0.03])} stroke="#9ab4d0" strokeWidth={2} opacity={0.35} />;
+    });
+  const panel = (Z1: number, Z2: number, k: string) => (
+    <g key={k}>
+      <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 2.5, Z2], [X, 2.5, Z1]])} fill="#0e1628" />
+      <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 1.0, Z2], [X, 1.0, Z1]])} fill="#ff9a40" opacity={0.16} />
+      {yagmur(Z1 + 0.05, Z2 - 0.05, X, k)}
+      <path d={plW([[X - 0.01, 0.4, Z1], [X - 0.01, 0.4, Z2], [X - 0.01, 2.5, Z2], [X - 0.01, 2.5, Z1]])} fill="#a8c4d8" opacity={0.12} stroke="#8a9298" strokeWidth={6} />
+    </g>
+  );
+  const vitrin = CAM.x < DOGU - 0.1;
+  return (
+    <g>
+      {/* ===== doğu duvarı: kapının iki yanında cam vitrin (yağmurlu gece sokağı), afişler, neon ===== */}
+      {vitrin ? (
+        <g>
+          {panel(-4.5, -2.85, "pa")}
+          {panel(-0.95, 1.75, "pb")}
+          {/* afişler */}
+          <path d={plW([[X - 0.015, 1.25, -4.2], [X - 0.015, 1.25, -3.5], [X - 0.015, 2.05, -3.5], [X - 0.015, 2.05, -4.2]])} fill="#e8302a" />
+          {yaziOk(X - 0.02, 1.55, -3.85) ? <text transform={xMatris(X - 0.02, -3.85, 1.55, 0.0024)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={120} fill="#fff6d0">%50</text> : null}
+          {yaziOk(X - 0.02, 1.36, -3.85) ? <text transform={xMatris(X - 0.02, -3.85, 1.36, 0.0024)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={40} fill="#fff6d0">İNDİRİM</text> : null}
+          <path d={plW([[X - 0.015, 1.3, 0.9], [X - 0.015, 1.3, 1.6], [X - 0.015, 2.0, 1.6], [X - 0.015, 2.0, 0.9]])} fill="#f2c21a" />
+          {yaziOk(X - 0.02, 1.62, 1.25) ? <text transform={xMatris(X - 0.02, 1.25, 1.62, 0.0022)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={54} fill="#1a1a1a">2 AL</text> : null}
+          {yaziOk(X - 0.02, 1.45, 1.25) ? <text transform={xMatris(X - 0.02, 1.25, 1.45, 0.0022)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={54} fill="#c81e1e">1 ÖDE</text> : null}
+          {/* 7/24 AÇIK neon (kırmızı, hafif titrer) */}
+          {yaziOk(X - 0.02, 2.18, -0.25) ? <text transform={xMatris(X - 0.02, -0.25, 2.18, 0.0028)} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={80} fill="#ff3a4a" opacity={0.75 + 0.25 * Math.sin(frame * 0.7) * Math.sin(frame * 0.13)} style={{ filter: "drop-shadow(0 0 6px #ff3a4a)" }}>7/24 AÇIK</text> : null}
+          {/* sepet yığını (kapının sağı) */}
+          {[0, 1, 2, 3].map((i) => <Kutu key={`sp${i}`} x1={4.92} x2={5.32} y1={i * 0.1} y2={i * 0.1 + 0.2} z1={-0.92} z2={-0.55} on="#d83a2a" yan="#b02a1e" ust="#e85a3a" />)}
+          {/* sakız/gazete standı (kapının solu) */}
+          <Kutu x1={4.78} x2={5.25} y1={0} y2={1.45} z1={-3.75} z2={-3.15} on="#3a3e44" yan="#2a2e34" ust="#5a5e66" />
+          {[0.25, 0.55, 0.85, 1.15].map((y, r) => new Array(5).fill(0).map((_, i) => {
+            const z = -3.72 + i * 0.112;
+            return CAM.x < 4.78 ? <path key={`ss${r}${i}`} d={qX(4.775, z, z + 0.09, y, y + 0.2)} fill={PAKET[(i * 3 + r * 5) % PAKET.length]} /> : null;
+          }))}
+        </g>
+      ) : null}
+      {/* ===== arka duvar: soğuk içecek dolapları (ışıklı cam kapılar) ===== */}
+      {CAM.z < WZ - 0.6 ? (
+        <g>
+          <path d={qZ(WZ - 0.6, 2.4, 5.3, 0, 2.1)} fill="#2a2e34" stroke="#1a1c20" strokeWidth={4} />
+          {[0, 1, 2, 3].map((k) => {
+            const a = 2.45 + k * 0.712, b = a + 0.66;
+            return (
+              <g key={`dl${k}`}>
+                <path d={qZ(WZ - 0.61, a, b, 0.12, 1.95)} fill="#dff2ff" opacity={0.85 * fl + 0.1} />
+                {[0.22, 0.6, 0.98, 1.36, 1.72].map((y, r) => (
+                  <g key={r}>
+                    <path d={qZ(WZ - 0.612, a + 0.02, b - 0.02, y - 0.015, y)} fill="#9aa4ac" />
+                    {new Array(7).fill(0).map((_, i) => {
+                      const x = a + 0.04 + i * 0.087;
+                      return <path key={i} d={qZ(WZ - 0.613, x, x + 0.06, y, y + (r % 2 ? 0.24 : 0.2))} fill={SISE[(i + r * 3 + k * 2) % SISE.length]} />;
+                    })}
+                  </g>
+                ))}
+                <path d={qZ(WZ - 0.615, a, b, 0.12, 1.95)} fill="#ffffff" opacity={0.12} stroke="#8a9298" strokeWidth={5} />
+                <path d={line([b - 0.06, 0.8, WZ - 0.62], [b - 0.06, 1.3, WZ - 0.62])} stroke="#c8ccd0" strokeWidth={5} />
+              </g>
+            );
+          })}
+          <path d={qZ(WZ - 0.6, 2.4, 5.3, 2.1, 2.4)} fill="#1e5aa8" stroke="#1a1c20" strokeWidth={4} />
+          {yaziOk(3.85, 2.18, WZ - 0.605) ? <text transform={zMatris(WZ - 0.605, 3.85, 2.18, 0.0024)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={90} fill="#ffffff">SOĞUK İÇECEK</text> : null}
+          {CAM.x < 2.4 ? <path d={qX(2.4, WZ - 0.6, WZ, 0, 2.4)} fill="#22262a" /> : null}
+        </g>
+      ) : null}
+      {/* ===== duvar rafları: arka duvarın batı ucu ve batı duvarı (ürün dolu) ===== */}
+      {CAM.z < WZ - 0.45 ? (
+        <g>
+          <path d={qZ(WZ - 0.45, -3.95, -2.75, 0, 2.05)} fill="#3a3e44" stroke="#22262a" strokeWidth={4} />
+          {[0.12, 0.5, 0.88, 1.26, 1.64].map((y, r) => (
+            <g key={`ar${r}`}>
+              {new Array(6).fill(0).map((_, i) => { const x = -3.9 + i * 0.19; return <path key={i} d={qZ(WZ - 0.452, x, x + 0.16, y + 0.03, y + 0.3)} fill={PAKET[(i * 5 + r * 3) % PAKET.length]} />; })}
+              <path d={qZ(WZ - 0.453, -3.95, -2.75, y, y + 0.03)} fill="#c8ccd0" />
+            </g>
+          ))}
+          {CAM.x > -2.75 ? <path d={qX(-2.75, WZ - 0.45, WZ, 0, 2.05)} fill="#2a2e34" /> : null}
+        </g>
+      ) : null}
+      {CAM.x > -3.55 ? (
+        <g>
+          <path d={qX(-3.55, -4.4, 1.3, 0, 2.05)} fill="#3a3e44" stroke="#22262a" strokeWidth={4} />
+          {[0.12, 0.5, 0.88, 1.26, 1.64].map((y, r) => (
+            <g key={`br${r}`}>
+              {new Array(24).fill(0).map((_, i) => { const z = -4.35 + i * 0.235; return <path key={i} d={qX(-3.552, z, z + 0.2, y + 0.03, y + 0.3)} fill={PAKET[(i * 3 + r * 7) % PAKET.length]} />; })}
+              <path d={qX(-3.553, -4.4, 1.3, y, y + 0.03)} fill="#c8ccd0" />
+            </g>
+          ))}
+        </g>
+      ) : null}
+      {/* ===== dondurma dolabı (yatay, camlı kapak) ===== */}
+      <Kutu x1={4.25} x2={5.25} y1={0} y2={0.85} z1={-0.15} z2={0.55} on="#f2f4f6" yan="#d8dcde" ust="#cfe8f8" />
+      {CAM.y > 0.85 ? <path d={qY(0.86, 4.32, 5.18, -0.08, 0.48)} fill="#9fd4f4" opacity={0.7} /> : null}
+      {CAM.z < -0.15 ? (yaziOk(4.75, 0.5, -0.155) ? <text transform={zMatris(-0.155, 4.75, 0.5, 0.0022)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={70} fill="#1e5aa8">DONDURMA</text> : null) : null}
+      {/* ===== indirim standı: su paleti ===== */}
+      <Kutu x1={2.6} x2={3.6} y1={0} y2={0.12} z1={-4.25} z2={-3.4} on="#b88a50" yan="#9a7040" ust="#c89a60" />
+      {[0, 1, 2].map((r) => [0, 1, 2].map((i) => (
+        <Kutu key={`su${r}${i}`} x1={2.63 + i * 0.32} x2={2.92 + i * 0.32} y1={0.12 + r * 0.22} y2={0.32 + r * 0.22} z1={-4.2} z2={-3.45} on="#5ab4f0" yan="#3a94d0" ust="#8ad0ff" cz="#1e4a6a" />
+      )))}
+      <path d={line([3.1, 0.78, -3.8], [3.1, 1.45, -3.8])} stroke="#4a4e54" strokeWidth={4} />
+      <path d={qZ(-3.8, 2.75, 3.45, 1.4, 1.75)} fill="#e8302a" stroke="#22262a" strokeWidth={3} />
+      {CAM.z < -3.8 ? (yaziOk(3.1, 1.52, -3.81) ? <text transform={zMatris(-3.81, 3.1, 1.52, 0.0022)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={80} fill="#fff6d0">%25</text> : null) : null}
+      {/* ===== asılı reyon tabelaları ===== */}
+      {[[-2.5, -2.7, "ATIŞTIRMALIK", "#2f9e5a"], [-2.5, -0.9, "TEMİZLİK", "#7a4ad0"], [3.85, 0.6, "İÇECEK", "#1e5aa8"]].map(([x, z, ad, c]) => {
+        const xx = x as number, zz = z as number;
+        return (
+          <g key={ad as string}>
+            <path d={line([xx - 0.4, 2.75, zz], [xx - 0.4, 3, zz])} stroke="#6a6e74" strokeWidth={2} />
+            <path d={line([xx + 0.4, 2.75, zz], [xx + 0.4, 3, zz])} stroke="#6a6e74" strokeWidth={2} />
+            <path d={qZ(zz, xx - 0.55, xx + 0.55, 2.5, 2.75)} fill={c as string} stroke="#22262a" strokeWidth={3} />
+            {CAM.z < zz ? (yaziOk(xx, 2.56, zz - 0.005) ? <text transform={zMatris(zz - 0.005, xx, 2.56, 0.0018)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={70} fill="#ffffff">{ad as string}</text> : null) : null}
+          </g>
+        );
+      })}
+      {/* ===== güvenlik aynası (köşe) + tavan kamera kubbesi ===== */}
+      {(() => {
+        const [mx, my] = yanP(5.2, 2.55, 1.7), r = (0.22 * F) / yanD(5.2, 1.7, 2.55);
+        const [kx, ky] = yanP(3.5, 2.97, -1.0), rk = (0.09 * F) / yanD(3.5, -1.0, 2.97);
+        return (
+          <g>
+            {r > 1 && r < 400 ? <><ellipse cx={mx} cy={my} rx={r} ry={r * 0.9} fill="#8a96a4" stroke="#1a1c20" strokeWidth={4} /><ellipse cx={mx - r * 0.25} cy={my - r * 0.25} rx={r * 0.35} ry={r * 0.25} fill="#dfe8f0" opacity={0.6} /></> : null}
+            {rk > 1 && rk < 300 ? <><path d={`M ${kx - rk} ${ky} A ${rk} ${rk} 0 0 0 ${kx + rk} ${ky} Z`} fill="#1a1c20" /><circle cx={kx} cy={ky + rk * 0.45} r={rk * 0.18} fill="#ff2a2a" opacity={(frame % 30) < 15 ? 0.9 : 0.2} /></> : null}
+          </g>
+        );
+      })()}
     </g>
   );
 };

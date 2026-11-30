@@ -188,6 +188,83 @@
   "loop": false,
   "desc": "B10 P2 (korku): b10_zombi_hirilti -3 yt, 2,5 kHz alçak geçiren: daha boğazdan, çene oynamadan."
  },
+ "efekt/b10e_boyun": {
+  "file": "ses/efekt/b10e_boyun.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: loud sharp neck bones cracking and snapping, horror, close"
+ },
+ "efekt/b10e_donusum": {
+  "file": "ses/efekt/b10e_donusum.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: eerie supernatural transformation: deep sub swell, reversed whispers, hair rustling, skin crackling, horror"
+ },
+ "efekt/b10e_kalp": {
+  "file": "ses/efekt/b10e_kalp.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: slow heavy heartbeat of a metallic golden heart, deep thump with metallic ring"
+ },
+ "efekt/b10e_kanat": {
+  "file": "ses/efekt/b10e_kanat.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: pigeon wings flapping hard and fast, taking off, feathers whooshing, close"
+ },
+ "efekt/b10e_kayma": {
+  "file": "ses/efekt/b10e_kayma.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: something skidding and sliding across a smooth laminate counter, squeak, then a grab"
+ },
+ "efekt/b10e_poltergeist": {
+  "file": "ses/efekt/b10e_poltergeist.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: poltergeist in a shop: low rumbling wind, shelves rattling, objects whirling in the air, fluorescent lights buzzing and flickering"
+ },
+ "efekt/b10e_sangir": {
+  "file": "ses/efekt/b10e_sangir.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: many packaged snacks, cans and boxes falling from the air onto tile floor at once, clattering crash"
+ },
+ "efekt/b10e_sap": {
+  "file": "ses/efekt/b10e_sap.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: bare human feet slapping on a smooth tile floor, slow small steps, wet slap, close"
+ },
+ "efekt/b10e_tekme": {
+  "file": "ses/efekt/b10e_tekme.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: solid kick into a soft feathered body, thud, pigeon squawks loudly and flaps away"
+ },
+ "efekt/b10e_tirmalama": {
+  "file": "ses/efekt/b10e_tirmalama.mp3",
+  "category": "efekt",
+  "duration": 4.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: long sharp nails scratching across a ceiling above, moving slowly, creepy, muffled through drywall"
+ },
+ "efekt/b10e_zil": {
+  "file": "ses/efekt/b10e_zil.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: cheerful two-tone electronic ding-dong door chime of a small convenience store, clean, close"
+ },
  "efekt/b10p2_agir_adim": {
   "file": "ses/efekt/b10p2_agir_adim.mp3",
   "category": "efekt",
