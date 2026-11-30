@@ -134,16 +134,20 @@ E_BAK.a(TEKME + 0.3, -0.3, 0.1, -0.25).a(54.6, 0.25, 0.0, 0.3).a(56.9, 0.25, 0.0
 don(E_BAK, L["E6"] + 0.3, [0.25, 0.05, 0.3], [-0.05, 0.1, -0.05], 0.4)
 E_BAK.a(SON, -0.05, 0.1, -0.05)
 E_DUY = KF()
-for t, d in [(0, "korkmus"), (L["E1"], "korkmus"), (6.6, "korkmus"), (9.5, "dehset"), (17.0, "dehset"), (L["E2"], "korkmus"), (L["E3"], "dehset"),
-             (ZIL + 0.2, "saskin"), (DUS, "korkmus"), (27.0, "saskin"), (33.6, "igrenmis"), (L["G6"], "saskin"), (38.6, "supheli"), (L["E4"], "saskin"),
-             (L["G11"], "supheli"), (47.0, "soguk"), (48.6, "ofkeli"), (L["E5"], "ofkeli"), (TEKME + 0.4, "korkmus"), (L["E6"], "alayci"), (ws("E6", 5) - 0.1, "ofkeli"),
-             (ve("E6") + 0.3, "korkmus")]:
+for t, d in [(0, "dehset"), (L["E1"], "korkmus"), (6.6, "dehset"), (17.0, "dehset"), (L["E2"], "dehset"), (L["E3"], "dehset"),
+             (ZIL + 0.2, "saskin"), (DUS, "dehset"), (27.0, "saskin"), (33.6, "igrenmis"), (L["G6"], "saskin"), (38.6, "igrenmis"), (L["E4"], "saskin"),
+             (L["G11"], "igrenmis"), (46.4, "ofkeli"), (L["E5"], "ofkeli"), (TEKME + 0.4, "korkmus"), (L["E6"], "aci"), (ws("E6", 5) - 0.1, "ofkeli"),
+             (ve("E6") + 0.3, "yorgun")]:
     E_DUY.a(t, d)
 E_SOK = KF().a(0, 0.55).a(3.0, 0.4).a(9.5, 0.85).a(17.0, 1.0).a(L["E2"], 0.6).a(ZIL, 0.7).a(DUS + 1.0, 0.3).a(28.6, 0.5).a(33.6, 0.1).a(L["G11"], 0)
 E_SOK.a(TEKME, 0).a(TEKME + 0.4, 0.3).a(L["E6"], 0).a(ve("E6") + 0.3, 0.5).a(SON, 0.7)
-E_NEFES = KF().a(0, 3.2).a(9.5, 3.8).a(ZIL, 1.0).a(DUS, 3.0).a(28.0, 2.0).a(L["G11"], 1.6).a(TEKME, 4.0).a(SON, 4.2)
+E_NEFES = KF().a(0, 3.6).a(9.5, 4.2).a(ZIL, 1.0).a(DUS, 3.6).a(28.0, 2.4).a(L["G11"], 2.0).a(TEKME, 4.4).a(SON, 4.6)
 E_TILT = KF().a(0, -3).a(L["E1"] + 1.4, -6).a(9.5, 4).a(17.0, 7).a(L["E2"], 0).a(ZIL + 0.5, -4).a(L["E4"], 9).a(ve("E4") + 0.4, 6).a(L["G11"], 2).a(48.6, -3) \
     .a(L["E6"], 5).a(ws("E6", 5), -6).a(SON, -2)
+for _i in range(30):                                       # dehşette titreme (dönüşüm sonrası, dua, E6 nefes nefese)
+    E_TILT.a(17.05 + _i * 0.09, -2.5 if _i % 2 else 2.5)
+for _i in range(24):
+    E_TILT.a(L["E6"] + 0.05 + _i * 0.11, 3 + (2 if _i % 2 else -2))
 E_EGIL = KF().a(0, -3).a(9.5, -5).a(L["E2"], 2).a(ZIL, 0).a(48.6, 3).a(L["E5"], 6).a(TEKME + 0.4, 9).a(L["E6"], 6).a(ws("E6", 5), 2).a(SON, 3)
 E_GOZKIS = KF().a(0, 0, 0).a(33.6, 0.3, 0.3).a(34.6, 0, 0).a(38.6, 0.4, 0.35).a(L["E4"], 0, 0).a(47.0, 0.35, 0.35).a(48.6, 0.55, 0.5).a(TEKME, 0.6, 0.6) \
     .a(TEKME + 0.4, 0, 0).a(L["E6"], 0.45, 0.45).a(ve("E6"), 0.3, 0.3).a(ve("E6") + 0.4, 0, 0)
@@ -480,7 +484,7 @@ EL_Lr.a(ZIL + 0.6, -30, -600).a(ZIL + 1.2, -118, -430)
 EL_Rr.a(ZIL + 0.6, 30, -600).a(ZIL + 1.2, 112, -420)
 EL_Rr.a(L["E4"] + 0.1, 112, -420).a(ws("E4", 0), 175, -520).a(ve("E4") + 0.5, 175, -520).a(ve("E4") + 1.0, 112, -420)
 EL_Lr.a(SON, -118, -430)
-EL_Rr.a(L["E6"] + 0.2, 112, -420).a(ws("E6", 1), 200, -560).a(we("E6", 4), 230, -540).a(ve("E6") + 0.3, 112, -420).a(SON, 112, -420)
+EL_Rr.a(L["E6"] + 0.05, 112, -420).a(ws("E6", 1), 40, -870).a(we("E6", 4), 30, -880).a(ws("E6", 5), 250, -600).a(ve("E6") + 0.2, 240, -580).a(ve("E6") + 0.7, 112, -420).a(SON, 112, -420)
 ECE2 = gor({**ECE, "elL": EL_Lr.s(), "elR": EL_Rr.s(), "elGoreli": True},
            [[0, *W_ECE, 1.6, 0], [50.6, *W_ECE, 1.6, 0], [51.3, *W_ECE2, 1.6, 0], [SON, *W_ECE2, 1.6, 0]])
 MERT2 = gor({**MERT, "elL": [[0, -118, -420]], "elR": [[0, 100, -430]], "elGoreli": True}, [[0, *W_MERT, 1.75, 0]])
