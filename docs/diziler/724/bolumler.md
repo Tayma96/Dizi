@@ -417,3 +417,10 @@ Notlar: ton TAM KORKU (mizah yok). Vahşet (ısırma sonrası koparma, kan) göl
 
 ## Bölüm 10, Parça 3 (kullanıcının metni AYNEN, 30 Kasım 2026)
 > Ece yerde diz çökmüş beklerken depo kapısı açılır, 6 tane bahçe cin cücesi girer markete ve cesedi depoya götürür.
+
+## Bölüm 10, Parça 4 (kullanıcının metni AYNEN, 30 Kasım 2026)
+> Sanırım deliriyorum der ece ayağa kalkarak,
+> Saat 7:30 olur, sabri gelir. Günaydın kızım der.
+> "Mert...?" Der sabri.
+> "Adam öldüü amına koyım" der ece.
+> Sabri "gerisini ben hallederim git dinlen" deyip parayı uzatır, ecenin elinde o canavardan aldığı para çantasıda vardır. Sabriden aldığı 1 deste parayıda çantaya atar. Marketten çıkmaya yakın ece kameraya bakar:"Artık takip edip beğencen mi şu hesabı!" Der seyirciye kızmış şekilde.
