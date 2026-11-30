@@ -271,8 +271,21 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
           <g transform={levha ? `rotate(${levha.toFixed(2)} ${vx} ${vy})` : undefined}>
             {levha ? <path d={qZ(WZ - 0.019, DX1 + 0.1, DX2 - 0.1, DH + 0.14, DH + 0.42)} fill="#000" opacity={0.25} transform="translate(5 7)" /> : null}
             <path d={qZ(WZ - 0.02, DX1 + 0.1, DX2 - 0.1, DH + 0.14, DH + 0.42)} fill="#e8e0c0" stroke="#2a2e32" strokeWidth={3} />
-            <text transform={zMatris(WZ - 0.021, (DX1 + DX2) / 2, DH + 0.27, 0.002)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={56} fill="#1a1a1a">DEPO</text>
-            <text transform={zMatris(WZ - 0.021, (DX1 + DX2) / 2, DH + 0.17, 0.002)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={40} fill="#1a1a1a">PERSONEL</text>
+            {(() => {
+              // B10 P3 düzeltme: çok yakın/eğik bakışta afin yazı matrisi levhadan taşar ("Dn" gibi kopuk harfler) -> yazı levha içinde kalmıyorsa çizme
+              const kose = [yanP(DX1 + 0.1, DH + 0.14, WZ - 0.02), yanP(DX2 - 0.1, DH + 0.14, WZ - 0.02), yanP(DX2 - 0.1, DH + 0.42, WZ - 0.02), yanP(DX1 + 0.1, DH + 0.42, WZ - 0.02)];
+              const xs = kose.map((k) => k[0]), ys = kose.map((k) => k[1]);
+              const gen = Math.max(...xs) - Math.min(...xs);
+              const [ax, ay] = yanP((DX1 + DX2) / 2, DH + 0.27, WZ - 0.02);
+              const ic = ax > Math.min(...xs) + gen * 0.3 && ax < Math.max(...xs) - gen * 0.3 && ay > Math.min(...ys) && ay < Math.max(...ys);
+              if (!ic || yanD((DX1 + DX2) / 2, WZ, DH + 0.27) < 1.2) return null;
+              return (
+                <>
+                  <text transform={zMatris(WZ - 0.021, (DX1 + DX2) / 2, DH + 0.27, 0.002)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={56} fill="#1a1a1a">DEPO</text>
+                  <text transform={zMatris(WZ - 0.021, (DX1 + DX2) / 2, DH + 0.17, 0.002)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={40} fill="#1a1a1a">PERSONEL</text>
+                </>
+              );
+            })()}
             <circle cx={vx} cy={vy} r={4} fill="#8a9098" stroke="#2a2e32" strokeWidth={1.5} />
             {!levha ? (() => { const [wx, wy] = yanP(DX2 - 0.16, DH + 0.38, WZ - 0.02); return <circle cx={wx} cy={wy} r={4} fill="#8a9098" stroke="#2a2e32" strokeWidth={1.5} />; })() : null}
           </g>
@@ -619,7 +632,21 @@ export const Market724YanDetay: React.FC<{ frame: number; fl?: number; gun?: num
         const [kx, ky] = yanP(3.5, 2.97, -1.0), rk = (0.09 * F) / yanD(3.5, -1.0, 2.97);
         return (
           <g>
-            {r > 1 && r < 400 ? <><ellipse cx={mx} cy={my} rx={r} ry={r * 0.9} fill="#8a96a4" stroke="#1a1c20" strokeWidth={4} /><ellipse cx={mx - r * 0.25} cy={my - r * 0.25} rx={r * 0.35} ry={r * 0.25} fill="#dfe8f0" opacity={0.6} /></> : null}
+            {r > 1 && r < 400 ? (() => {
+              // dışbükey güvenlik aynası: duvara dirsekle tutturulmuş, kalın siyah çerçeve, bükük yansıma (tavan ışığı + raf şeritleri)
+              const [bx, by] = yanP(5.4, 2.62, 1.7);
+              return (
+                <>
+                  <path d={`M ${bx} ${by} L ${mx} ${my - r * 0.2}`} stroke="#2a2c30" strokeWidth={Math.max(3, r * 0.14)} strokeLinecap="round" />
+                  <rect x={bx - r * 0.18} y={by - r * 0.3} width={r * 0.36} height={r * 0.6} rx={r * 0.06} fill="#3a3c40" />
+                  <ellipse cx={mx} cy={my} rx={r} ry={r * 0.9} fill="#5e6a78" stroke="#141518" strokeWidth={Math.max(4, r * 0.16)} />
+                  <ellipse cx={mx} cy={my + r * 0.1} rx={r * 0.8} ry={r * 0.55} fill="#7f8c9a" />
+                  <path d={`M ${mx - r * 0.75} ${my + r * 0.25} Q ${mx} ${my + r * 0.6} ${mx + r * 0.75} ${my + r * 0.25}`} stroke="#c8ccd0" strokeWidth={Math.max(1.5, r * 0.06)} fill="none" opacity={0.7} />
+                  {[-0.45, -0.15, 0.15, 0.45].map((u, i) => <path key={i} d={`M ${mx + r * u} ${my - r * 0.55} Q ${mx + r * u * 1.3} ${my} ${mx + r * u} ${my + r * 0.5}`} stroke={["#c84040", "#4080c8", "#d8b040", "#50a070"][i]} strokeWidth={Math.max(1.5, r * 0.07)} fill="none" opacity={0.55} />)}
+                  <ellipse cx={mx - r * 0.3} cy={my - r * 0.35} rx={r * 0.3} ry={r * 0.16} fill="#f4f8fc" opacity={0.75} transform={`rotate(-20 ${mx - r * 0.3} ${my - r * 0.35})`} />
+                </>
+              );
+            })() : null}
             {rk > 1 && rk < 300 ? <><path d={`M ${kx - rk} ${ky} A ${rk} ${rk} 0 0 0 ${kx + rk} ${ky} Z`} fill="#1a1c20" /><circle cx={kx} cy={ky + rk * 0.45} r={rk * 0.18} fill="#ff2a2a" opacity={(frame % 30) < 15 ? 0.9 : 0.2} /></> : null}
           </g>
         );

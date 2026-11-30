@@ -126,8 +126,15 @@ export const PhoneMessage: React.FC<{ from: string; text: string; dur: number; s
 };
 
 /* ---------------- Bölüm sonu kartı ---------------- */
-export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string }> = ({ series, episodeNo, text, sub }) => {
+export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string; sade?: boolean }> = ({ series, episodeNo, text, sub, sade }) => {
   const frame = useCurrentFrame();
+  if (sade)  // yalnız kullanıcının yazısı (ör. "Bölüm 11 yarın" + "Takip edin lütfen")
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090c", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#f4ead8", textAlign: "center", width: 940, textShadow: "0 0 40px rgba(255,190,120,0.35)", opacity: interpolate(frame, [4, 16], [0, 1], clamp), translate: `0px ${interpolate(frame, [4, 16], [24, 0], clamp)}px` }}>{text}</div>
+        {sub ? <div style={{ marginTop: 56, fontFamily: SANS, fontWeight: 800, fontSize: 52, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 48px", borderRadius: 60, opacity: interpolate(frame, [18, 30], [0, 1], clamp) }}>{sub}</div> : null}
+      </AbsoluteFill>
+    );
   const words = series.toLocaleUpperCase("tr-TR").split(" ");
   return (
     <AbsoluteFill style={{ backgroundColor: "#07090c", justifyContent: "center", alignItems: "center" }}>

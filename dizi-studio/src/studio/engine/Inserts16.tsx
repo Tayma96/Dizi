@@ -100,6 +100,44 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
 /* ------------------------------------------------------------------ eşyalar (el ölçeğinde, s = karakter ölçeği) */
 export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: number }> = ({ n, x, y, s, a = 0 }) => {
   const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)})`;
+  if (n === "paraCanta" || n === "paraCantaAcik") {
+    // B10 P4: canavarın siyah para çantası, SAPINDAN elde (orijin = kavrama noktası); sap tek parça halka. Rig birimi (~0,5 m en)
+    const acik = n === "paraCantaAcik";
+    return (
+      <g transform={`${tr} scale(0.8)`}>
+        <path d="M -74 70 Q -70 -8 0 -8 Q 70 -8 74 70" stroke="#0a0806" strokeWidth={17} fill="none" strokeLinecap="round" />
+        <path d="M -74 70 Q -70 -8 0 -8 Q 70 -8 74 70" stroke="#2e2822" strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d="M -66 58 Q -60 4 0 3" stroke="#5a5048" strokeWidth={3} fill="none" opacity={0.7} />
+        <path d="M -150 92 Q -150 58 -112 56 L 112 56 Q 150 58 150 92 L 158 228 Q 158 250 132 252 L -132 252 Q -158 250 -158 228 Z" fill="#221d19" stroke="#060504" strokeWidth={6} strokeLinejoin="round" />
+        <path d="M -150 92 Q -140 70 -112 70 L -100 248 L -132 248 Q -152 246 -152 226 Z" fill="#171310" />
+        <path d="M 150 92 Q 140 70 112 70 L 100 248 L 132 248 Q 152 246 152 226 Z" fill="#171310" />
+        <path d="M -118 64 Q -40 52 100 66" stroke="#4a4038" strokeWidth={5} fill="none" opacity={0.8} />
+        <path d="M -96 150 Q 0 140 96 150" stroke="#3a322c" strokeWidth={4} fill="none" />
+        {[-74, 74].map((x) => <rect key={x} x={x - 9} y={56} width={18} height={26} rx={3} fill="#6a5e50" stroke="#060504" strokeWidth={3} />)}
+        {acik ? (
+          <g>
+            <path d="M -110 60 Q 0 44 110 60 L 104 86 Q 0 74 -104 86 Z" fill="#0a0806" stroke="#060504" strokeWidth={4} />
+            {[-70, -24, 22, 68].map((dx, i) => <rect key={i} x={dx - 20} y={54 - (i % 2) * 6} width={40} height={24} fill="#3a9058" stroke="#1a4a2a" strokeWidth={3} transform={`rotate(${(i - 1.5) * 5} ${dx} 66)`} />)}
+            <path d="M -110 60 Q 0 44 110 60" stroke="#8a8070" strokeWidth={4} strokeDasharray="6 4" fill="none" />
+          </g>
+        ) : (
+          <path d="M -112 58 Q 0 48 112 58" stroke="#8a8070" strokeWidth={4} strokeDasharray="6 4" fill="none" />
+        )}
+        <rect x={98} y={50} width={14} height={22} rx={3} fill="#b8b0a0" stroke="#060504" strokeWidth={2} />
+        <rect x={-62} y={170} width={124} height={34} rx={3} fill="#e8e0c0" stroke="#5a5040" strokeWidth={3} />
+        <text x={0} y={196} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#1a1a1a">50.000</text>
+        <path d="M -140 236 Q 0 246 140 236" stroke="#000" strokeWidth={6} opacity={0.35} fill="none" />
+      </g>
+    );
+  }
+  if (n === "deste")  // B10 P4: bantlı deste (orijin = kavrayan el, destenin ortası)
+    return (
+      <g transform={tr}>
+        {[10, 5, 0].map((dy, i) => <rect key={i} x={-56 + i * 2} y={-30 + dy} width={112} height={50} rx={3} fill={i === 2 ? "#4aa468" : "#3a8a56"} stroke="#1a4a2a" strokeWidth={3} />)}
+        <rect x={-14} y={-31} width={28} height={52} fill="#e8e0c0" stroke="#5a5040" strokeWidth={2.5} />
+        <ellipse cx={-34} cy={-5} rx={13} ry={11} fill="none" stroke="#1a4a2a" strokeWidth={2.5} opacity={0.6} />
+      </g>
+    );
   if (n === "su" || n === "suAcik" || n === "suYarim")  // B9 P2: pet su şişesi (el ortasından kavrar); suAcik: kapaksız; suYarim: yarıya inmiş
     return (
       <g transform={tr}>
@@ -367,7 +405,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
     const dzv = q.diz ? kfD1(q.diz, tg, 0) : 0;   // B10 P2: diz çökme (gövde 185 birim iner; >1: iki diz yerde, +230)
-    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * Math.max(0, Math.min(1, dzv)) + 230 * Math.max(0, Math.min(1, dzv - 1))) * S];
+    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * Math.max(0, Math.min(1, dzv)) + 95 * Math.max(0, Math.min(1, dzv - 1))) * S];
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
@@ -408,9 +446,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       H = [omuz[0] + sgn * Math.sin(up) * (L1 + L2) * 0.9, omuz[1] + Math.cos(up) * (L1 + L2) * 0.9];
     }
     // çorap bilekten (lastikten) tutulur, aşağı sarkar; kot belinden tutulur
-    const dy = tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
+    const dy = tut?.startsWith("paraCanta") ? -4 * S : tut === "deste" ? 6 * S : tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
-    if (tut) kollar.push(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim") ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
+    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
   sideDraw("L");
   sideDraw("R");

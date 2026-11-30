@@ -256,7 +256,7 @@ export type EpisodeScript = {
   fps?: number;
   scenes: Scene[];
   /** false: bitiş kartı yok (örnek/fragman) */
-  endCard?: {
+  endCard?: { sade?: boolean;
     text?: string;
     sub?: string;
     /** 7/24 B5 (opt-in): "yorum" = son karenin üstüne parlak yorum çağrısı kartı (sohbet balonları, ok, yorum ikonu) */

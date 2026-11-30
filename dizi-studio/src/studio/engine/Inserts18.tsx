@@ -17,7 +17,7 @@
  * ===================================================================================== */
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
-import { Market724BG, Market724FG } from "../sets/market724";
+import { Market724BG, Market724FG, SokakSabah } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
 import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
@@ -436,6 +436,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       </>
     );
   } else if (view === "kapi" || view === "tezgah") {
+    const sabahK = p.gun ? kf1(p.gun, tg, 0) : 0;   // B10 P4: sabah sokağı
+    const disS = aralik(p.disaridaS, tg) && view === "kapi";   // B10 P4: Sabri camın ardında
+    const sabriK = view === "kapi" ? sabri : null;
     const dis = aralik(p.disarida, tg) && view === "kapi";
     const op = view === "tezgah" ? 0 : kapi;
     const sl = 250 * 0.96 * op;
@@ -443,7 +446,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = (
       <>
         <SVG>
-          <Market724BG view="kapi" frame={f} doorOpen={op} saat={saat} iz={0} turb={0} yagmur={0.4} />
+          <Market724BG view="kapi" frame={f} doorOpen={op} saat={saat} iz={0} turb={0} yagmur={sabahK > 0.5 ? 0 : 0.4} dis={sabahK > 0.5 ? <SokakSabah id="k724sab" x={0} y={420} w={1080} h={1250 - 420 - 60} ufuk={1130} frame={f} /> : undefined} />
           {/* kapı aralığının dibi: dışarının kaldırımı (iç duvar rengi görünmesin) */}
           <rect x={300} y={1186} width={500} height={66} fill="#1c222a" />
           {sens ? <circle cx={606} cy={571} r={16} fill="#ff3020" opacity={0.35} filter="url(#b8gb6)" /> : null}
@@ -451,7 +454,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {view === "kapi" ? <Tuyler p={p} tg={tg} anahtar="tuyKapi" /> : null}
         </SVG>
         {dis ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: "brightness(0.9) saturate(0.92)" }}>{kar(ece)}</div> : null}
-        {dis ? (
+        {disS && sabriK ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: "brightness(0.9) saturate(0.92)" }}>{kar(sabriK)}</div> : null}
+        {dis || (disS && sabriK) ? (
           <SVG>
             {/* Ece camın ardındayken: kanatların camı, çerçeveler ve yansımalar ÖNÜNDE */}
             {[[300 - sl, 550 - sl], [550 + sl, 800 + sl]].map(([a, b], i) => (
@@ -469,6 +473,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           </SVG>
         ) : null}
         {!dis && view === "kapi" ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kar(ece)}</div> : null}
+        {!disS && sabriK ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kar(sabriK)}</div> : null}
         {view === "tezgah" ? <SVG><AnimeArka v={anime} tg={tg} cx={animeMerkez[0]} cy={animeMerkez[1]} yarim={animeYarim} /></SVG> : null}
         {view === "tezgah" && ece ? ece.govde : null}
         <SVG>

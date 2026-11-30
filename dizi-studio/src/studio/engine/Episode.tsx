@@ -739,7 +739,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script, manifest, part = 0 }) 
             {script.endCard && script.endCard.tip === "yorum" ? (
               <YorumKarti satirlar={script.endCard.satirlar ?? []} arka={script.endCard.arka} etiket={script.endCard.etiket} dur={endDur} />
             ) : (
-              <EndCard series={script.seriesTitle} episodeNo={script.episodeNo} text={script.endCard ? script.endCard.text : undefined} sub={script.endCard ? script.endCard.sub : undefined} />
+              <EndCard series={script.seriesTitle} episodeNo={script.episodeNo} text={script.endCard ? script.endCard.text : undefined} sub={script.endCard ? script.endCard.sub : undefined} sade={script.endCard ? script.endCard.sade : undefined} />
             )}
             <Audio src={staticFile("ses/muzik/jenerik_tema.mp3")} volume={0.6} />
           </Sequence>

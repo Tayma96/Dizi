@@ -78,12 +78,21 @@ export const YerSaat: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const [X, Z, g] = kfS(p.yerSaat, tg, [0, 0, 0]);
   if (g < 0.05 || yanD(X, Z, 0) < 0.3) return null;
   const [x, y] = yanP(X, 0.01, Z);
-  const r = pxm(X, 0, Z) * 0.025;
+  const r = pxm(X, 0, Z) * 0.022;
+  // Mert'in kol saati: deri kayış (iki yana), çelik kasa, beyaz kadran, akrep/yelkovan (03:00), camda çatlak; yerde yatık (elips)
   return (
     <g opacity={g}>
-      <ellipse cx={x} cy={y} rx={r * 1.4} ry={r * 0.7} fill="#1a1a1a" />
-      <ellipse cx={x} cy={y - r * 0.15} rx={r} ry={r * 0.5} fill="#e8e4d8" stroke="#1a1a1a" strokeWidth={2} />
-      <path d={`M ${x - r * 0.6} ${y - r * 0.3} L ${x + r * 0.5} ${y + r * 0.1}`} stroke="#555" strokeWidth={1.5} />
+      <ellipse cx={x + r * 0.2} cy={y + r * 0.25} rx={r * 3.2} ry={r * 0.9} fill="#000" opacity={0.3} />
+      <path d={`M ${x - r * 3.1} ${y + r * 0.15} Q ${x - r * 2} ${y - r * 0.35} ${x - r * 0.9} ${y - r * 0.12} L ${x - r * 0.9} ${y + r * 0.32} Q ${x - r * 2} ${y + r * 0.2} ${x - r * 3.1} ${y + r * 0.6} Z`} fill="#5a3a24" stroke="#1a1008" strokeWidth={1.5} />
+      <path d={`M ${x + r * 0.9} ${y - r * 0.12} Q ${x + r * 2} ${y - r * 0.4} ${x + r * 2.9} ${y - r * 0.05} L ${x + r * 2.9} ${y + r * 0.4} Q ${x + r * 2} ${y + r * 0.12} ${x + r * 0.9} ${y + r * 0.32} Z`} fill="#5a3a24" stroke="#1a1008" strokeWidth={1.5} />
+      {[-2.2, -1.7].map((u) => <ellipse key={u} cx={x + r * u} cy={y + r * 0.12} rx={r * 0.08} ry={r * 0.05} fill="#1a1008" />)}
+      <ellipse cx={x} cy={y + r * 0.1} rx={r * 1.12} ry={r * 0.62} fill="#9aa0a6" stroke="#2a2e32" strokeWidth={1.5} />
+      <ellipse cx={x} cy={y} rx={r * 0.92} ry={r * 0.5} fill="#f2efe6" stroke="#2a2e32" strokeWidth={1.2} />
+      {[0, 1, 2, 3].map((i) => { const a = (i * Math.PI) / 2; return <ellipse key={i} cx={x + Math.sin(a) * r * 0.75} cy={y - Math.cos(a) * r * 0.4} rx={r * 0.06} ry={r * 0.04} fill="#2a2e32" />; })}
+      <path d={`M ${x} ${y} L ${x} ${y - r * 0.38}`} stroke="#1a1a1a" strokeWidth={Math.max(1, r * 0.08)} strokeLinecap="round" />
+      <path d={`M ${x} ${y} L ${x + r * 0.5} ${y}`} stroke="#1a1a1a" strokeWidth={Math.max(1, r * 0.11)} strokeLinecap="round" />
+      <path d={`M ${x - r * 0.6} ${y - r * 0.28} L ${x - r * 0.1} ${y + r * 0.05} L ${x + r * 0.2} ${y - r * 0.1} M ${x - r * 0.1} ${y + r * 0.05} L ${x + r * 0.05} ${y + r * 0.36}`} stroke="#ffffff" strokeWidth={Math.max(0.8, r * 0.05)} opacity={0.85} fill="none" />
+      <ellipse cx={x - r * 0.35} cy={y - r * 0.2} rx={r * 0.25} ry={r * 0.1} fill="#ffffff" opacity={0.35} />
     </g>
   );
 };

@@ -223,17 +223,19 @@ export const cantaTasinan = (p: Prm, tg: number): { X: number; Z: number } | nul
 };
 export const CantaW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }> = ({ p, tg, katman = "zemin" }) => {
   if (!p.canta || tg < p.canta[0][0]) return null;
+  if (p.cantaElde && (p.cantaElde as number[][]).some(([a, b]) => tg >= a && tg < b)) return null;   // elde (rig eşyası) taşınırken
   if ((katman === "zemin") === !!cantaTasinan(p, tg)) return null;
   const [X, Z, d, Yel = -1] = kfS(p.canta, tg, [0, 0, 1, -1]);
   const Y = Yel >= 0 ? Yel : 0.55 * (1 - d) * (1 - d);     // B10 P4: 4. değer verilirse elde taşınan yükseklik
   if (yanD(X, Z, Y) < 0.3) return null;
   const [x, y] = yanP(X, Y, Z);
-  const k = pxm(X, Y, Z) * 0.001;   // yerel 1000 = 1 m
+  const k = pxm(X, Y, Z) * 0.001 * 0.8;   // B10 P4: %80 (elde taşınan rig eşyasıyla aynı boy)   // yerel 1000 = 1 m
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`}>
       <ellipse cx={0} cy={0} rx={300} ry={50} fill="#000" opacity={0.4} />
       <path d="M -260 0 L -240 -230 Q 0 -270 240 -230 L 260 0 Z" fill="#2a2420" stroke="#0a0806" strokeWidth={8} />
-      <path d="M -200 -232 Q -180 -330 -60 -330 M 200 -232 Q 180 -330 60 -330" stroke="#1a1612" strokeWidth={22} fill="none" />
+      <path d="M -200 -232 Q -196 -345 0 -345 Q 196 -345 200 -232" stroke="#0a0806" strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d="M -200 -232 Q -196 -345 0 -345 Q 196 -345 200 -232" stroke="#2e2822" strokeWidth={16} fill="none" strokeLinecap="round" />
       <path d="M -150 -236 Q 0 -280 150 -236 L 120 -200 Q 0 -230 -120 -200 Z" fill="#0a0806" />
       {/* aralıktan görünen deste */}
       {[-90, -30, 30, 90].map((dx, i) => <rect key={i} x={dx - 26} y={-262} width={52} height={40} fill="#3a9058" stroke="#1a4a2a" strokeWidth={4} />)}
@@ -267,7 +269,7 @@ export const CesetW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }
   // B10 P3: HACİMLİ ceset: yuvarlak uçlu silindirler (gövde, bacaklar, kollar), derinliğe göre sıralı; u beden ekseni, v yan, y yukarı
   const Wd = (u: number, v: number, y: number): [number, number, number] => [X + u * ca - v * sa, y + Y0, Z + u * sa + v * ca];
   const tasiniyor = Y0 > 0.02;
-  const pxmW = (q: [number, number, number]) => Math.abs(yanP(q[0], q[1] + 0.5, q[2])[1] - yanP(q[0], q[1] - 0.5, q[2])[1]);
+  const pxmW = (q: [number, number, number]) => pxm(q[0], q[1], q[2]);   // mesafeye göre (tepeden bakışta dikey ölçü kısalıp bacakları çubuk yapıyordu)
   type Sil = { a: [number, number, number]; b: [number, number, number]; r: number; f: string; k: string };
   const S: Sil[] = [
     { a: Wd(0.7, -0.1, 0.08), b: Wd(1.4, -0.11, 0.07), r: 0.075, f: "#3a5682", k: "#22324e" },       // bacaklar (kot)

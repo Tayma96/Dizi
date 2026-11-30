@@ -785,17 +785,27 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       );
     }
     if (diz2 > 0.01) {
-      // B10 P2: iki diz yerde (önden): uyluklar kısalarak iner, dizler yerde; baldırlar ve tabanlar arkada, yere yatık
-      const zemin = 985 - groundShift - 10;
+      // B10 (düzeltme): iki dizi üstünde, topuklarına oturmuş (önden). Kalça yerden ~105 birim yukarıda; uyluklar kameraya
+      // doğru kısalır, dizler yere değer (kameraya yakın: biraz geniş/aşağıda); ayaklar kalçanın altında, topuklar yanlardan görünür.
+      const zemin = 985 - groundShift;
+      const kz = zemin - 4;
+      const shoe = out.shoes === "skin" ? skin : out.shoes;
       return (
         <g>
-          {[[150, 196], [204, 252]].map(([a, b], i) => (
-            <g key={i}>
-              <path d={`M ${a} ${zemin - 6} L ${b} ${zemin - 6} L ${b + 4} ${zemin + 10} L ${a - 4} ${zemin + 10} Z`} fill={out.shoes} stroke={OUT} strokeWidth={SW} opacity={0.9} />
-              <path d={`M ${a - 2} 600 L ${a} ${zemin - 4} L ${b} ${zemin - 4} L ${b + 2} 600 Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-              <ellipse cx={(a + b) / 2} cy={zemin - 8} rx={28} ry={14} fill={legFill} stroke={OUT} strokeWidth={SW} />
-            </g>
+          <ellipse cx={200} cy={zemin + 2} rx={120} ry={16} fill="#000" opacity={0.3} />
+          {[[146, 200, -1], [200, 254, 1]].map(([a, b, sd]) => (
+            <path key={`t${sd}`} d={`M ${sd < 0 ? a - 10 : b + 10} ${kz - 2} q ${sd * 22} 2 ${sd * 30} -14 l ${-sd * 4} -12 q ${-sd * 16} -4 ${-sd * 30} 6 Z`} fill={shoe} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
           ))}
+          {[[146, 200, -1], [200, 254, 1]].map(([a, b, sd]) => {
+            const ka = a + sd * 8 - 6, kb = b + sd * 8 + 6;
+            return (
+              <g key={sd}>
+                <path d={`M ${a - 2} 585 L ${b + 2} 585 Q ${kb + 4} ${kz - 40} ${kb} ${kz - 16} Q ${(ka + kb) / 2} ${kz + 8} ${ka} ${kz - 16} Q ${ka - 4} ${kz - 40} ${a - 2} 585 Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+                <path d={`M ${ka + 10} ${kz - 22} Q ${(ka + kb) / 2} ${kz - 6} ${kb - 10} ${kz - 22}`} stroke="#00000030" strokeWidth={5} fill="none" />
+              </g>
+            );
+          })}
+          <path d={`M 200 600 L 200 ${kz - 30}`} stroke="#00000035" strokeWidth={5} />
         </g>
       );
     }
@@ -1288,7 +1298,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const diz2 = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, (pose.diz ?? 0) - 1));
   const syB = age.sy * (look.boy ?? 1);
   const yerK = Math.max(0, Math.min(1, pose.yerOtur ?? 0));
-  const groundShift = 680 * (1 - syB) + 185 * dizK + 230 * diz2 + 345 * yerK;
+  const groundShift = 680 * (1 - syB) + 185 * dizK + 95 * diz2 + 345 * yerK;
   const bodyT = `translate(200 300) scale(${age.sx} ${syB}) translate(-200 -300)${running ? ` rotate(${2.4 * runU} 200 600)` : ""}${sLean > 0 ? ` translate(0 ${24 * sLean}) rotate(${-13 * sLean} 200 980)` : ""}`;
   const torsoScale = `translate(200 470) scale(${wx} ${1 + breathe}) translate(-200 -470)`;
   const runTilt = running ? 3.2 * Math.sin(runPh - 0.6) : 0;
