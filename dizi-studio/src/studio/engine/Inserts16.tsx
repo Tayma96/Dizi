@@ -458,7 +458,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
   const badi = look.outfit.type === "badi" || look.outfit.type === "atlet";   // kolsuz: IK kol ten rengi
-  const renk = badi ? look.skin : look.outfit.top, manset = badi ? look.skinShade : look.outfit.topShade;
+  const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
@@ -508,7 +508,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     // çorap bilekten (lastikten) tutulur, aşağı sarkar; kot belinden tutulur
     const dy = tut?.startsWith("paraCanta") ? -4 * S : tut === "deste" ? 6 * S : tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
-    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
+    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
   sideDraw("L");
   sideDraw("R");

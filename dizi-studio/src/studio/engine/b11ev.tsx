@@ -497,7 +497,7 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number;
       const [bx, by, bs] = kf(K.mertBas.yer, tg, [1010, 1700, 1050]);
       const bS = bs / 1000, bBoyun = by - (980 - 322) * bS, bMerkez = by - (980 - 190) * bS;
       return (
-        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: gor, filter: "brightness(0.72) saturate(0.45) contrast(1.12)" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: gor, filter: "brightness(0.86) saturate(0.45) contrast(1.15)" }}>
           <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-600px ${boyun}px, 1680px ${boyun}px, 1680px 2400px, -600px 2400px)` }}>{kar(mert)}</div>
           <SVG>
             <ellipse cx={mx} cy={boyun + 4} rx={42 * S} ry={16 * S} fill="#5a0a10" stroke="#2a0406" strokeWidth={3} />
@@ -514,7 +514,15 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number;
         </div>
       );
     })() : null}
+    {/* BÜYÜ (saç açılınca): başın arkasında sıcak hale ışığı */}
+    {kf1(p.buyu, tg, 0) > 0.01 ? <SVG blend="screen"><defs><radialGradient id="b11hale" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd9a8" stopOpacity={0.85} /><stop offset="1" stopColor="#ffd9a8" stopOpacity={0} /></radialGradient></defs><ellipse cx={560} cy={1000} rx={520} ry={560} fill="url(#b11hale)" opacity={kf1(p.buyu, tg, 0)} /></SVG> : null}
     {ece ? kar(ece) : null}
+    {/* BÜYÜ: çapraz kayan ışık süzmesi + yumuşak ışıltı (şampuan reklamı hissi) */}
+    {kf1(p.buyu, tg, 0) > 0.01 ? (() => {
+      const b = kf1(p.buyu, tg, 0), u = ((tg - (p.buyuT ?? 0)) / 2.2) % 1;
+      const x = -500 + u * 2200;
+      return <SVG blend="screen"><path d={`M ${x} -400 L ${x + 260} -400 L ${x - 500} 2320 L ${x - 760} 2320 Z`} fill="#fff4dc" opacity={0.28 * b} /><rect x={-600} y={-400} width={2280} height={2720} fill="#fff0e0" opacity={0.08 * b} /></SVG>;
+    })() : null}
     <SVG>
       {/* masa kenarı (önde) + kutu */}
       <rect x={-100} y={1560} width={1280} height={500} fill="#e8dcd0" stroke={O} strokeWidth={6} />

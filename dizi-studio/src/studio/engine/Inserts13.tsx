@@ -207,8 +207,15 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
       {k ? tir(x, y0 + L + w * 0.02, gen / 0.4 * 0.9) : null}
     </g>
   );
-  const avuc = <path d={`M ${-w * 0.92} ${-w * 0.5} Q ${-w * 1.02} ${w * 0.7} ${-w * 0.84} ${w * 1.42} Q 0 ${w * 1.62} ${w * 0.84} ${w * 1.42} Q ${w * 1.02} ${w * 0.7} ${w * 0.92} ${-w * 0.5} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />;
-  const kivrik = [-0.62, -0.2, 0.22, 0.62].map((x, i) => <ellipse key={i} cx={w * x} cy={w * 1.5} rx={w * 0.24} ry={w * 0.22} fill={ten} stroke={OUT} strokeWidth={sw * 0.8} />);
+  // avuç: bilekte dar, boğumlarda geniş, yumuşak kenar
+  const avuc = <path d={`M ${-w * 0.62} ${-w * 0.55} C ${-w * 0.75} ${w * 0.2} ${-w * 1.0} ${w * 0.7} ${-w * 0.92} ${w * 1.2} Q ${-w * 0.5} ${w * 1.55} 0 ${w * 1.55} Q ${w * 0.5} ${w * 1.55} ${w * 0.92} ${w * 1.2} C ${w * 1.0} ${w * 0.7} ${w * 0.75} ${w * 0.2} ${w * 0.62} ${-w * 0.55} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />;
+  // kıvrık parmaklar: tek parça yumruk kenarı (hafif boğum dalgaları) + ince boğum çizgileri
+  const kivrik = (
+    <g>
+      <path d={`M ${-w * 0.92} ${w * 1.15} Q ${-w * 0.78} ${w * 1.78} ${-w * 0.42} ${w * 1.72} Q ${-w * 0.2} ${w * 1.84} ${w * 0.02} ${w * 1.74} Q ${w * 0.26} ${w * 1.84} ${w * 0.48} ${w * 1.72} Q ${w * 0.82} ${w * 1.74} ${w * 0.92} ${w * 1.15}`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+      {[-0.42, 0.02, 0.48].map((x, i) => <path key={i} d={`M ${w * x} ${w * 1.42} L ${w * x} ${w * 1.66}`} stroke={OUT} strokeWidth={sw * 0.5} opacity={0.45} strokeLinecap="round" />)}
+    </g>
+  );
   const bas = (onde: boolean) => onde
     ? <path d={`M ${w * 0.8} ${w * 0.1} Q ${w * 0.55} ${w * 0.9} ${w * 0.05} ${w * 1.22} Q ${-w * 0.1} ${w * 1.05} ${w * 0.15} ${w * 0.75} Q ${w * 0.45} ${w * 0.35} ${w * 0.55} ${w * 0.05} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
     : <g>{parmak(w * 0.95, w * 0.1, w * 0.9, -38, 0.46)}</g>;
@@ -228,14 +235,14 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
         <g>
           {parmak(w * 0.22, w * 1.15, w * 1.55, -2, 0.44)}
           {avuc}
-          {kivrik.filter((_, i) => i !== 2)}
+          {kivrik}
           {bas(true)}
         </g>
       ) : poz === "tutam" ? (
         <g>
           {parmak(w * 0.22, w * 1.15, w * 0.9, -6, 0.42)}
           {avuc}
-          {kivrik.filter((_, i) => i !== 2)}
+          {kivrik}
           {bas(true)}
         </g>
       ) : (
