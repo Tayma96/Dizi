@@ -238,13 +238,27 @@ export const CantaW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 };
 
 /** yerde yatan beden (kan yok; omuzdan yukarısı karanlık gradyanda / tezgâh kenarında) */
-export const CesetW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+/** B10 P3: taşınan cesedin merkezi (derinlik sıralaması için); taşınmıyorsa null */
+export const cesetTasinan = (p: Prm, tg: number): { X: number; Z: number } | null => {
+  if (!p.cesetYol || tg < p.cesetYol[0][0]) return null;
+  const [X, Z, Y, aci, gor] = kfS(p.cesetYol, tg, [0, 0, 0, 0, 1]);
+  if (Y < 0.02 || gor < 0.02) return null;
+  const a = (aci * Math.PI) / 180;
+  return { X: X + 0.7 * Math.cos(a), Z: Z + 0.7 * Math.sin(a) };
+};
+export const CesetW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }> = ({ p, tg, katman = "zemin" }) => {
+  const tas = cesetTasinan(p, tg);
+  if ((katman === "zemin") === !!tas) return null;
   const c = p.ceset as Prm | undefined;
   if (!c || tg < c.t0) return null;
-  const { X, Z, aci = 0 } = c;
+  let { X, Z, aci = 0 } = c;
+  let Y0 = 0, gor = 1;
+  // B10 P3: cüceler taşır: cesetYol [[t, X, Z, yükseklik, açı, görünürlük]]
+  if (p.cesetYol && tg >= p.cesetYol[0][0]) { [X, Z, Y0, aci, gor] = kfS(p.cesetYol, tg, [X, Z, 0, aci, 1]); }
+  if (gor < 0.02) return null;
   const a = (aci * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
   // yerel: u beden ekseni (omuz → ayak), v yan
-  const W = (u: number, v: number, y = 0.02): [number, number] => yanP(X + u * ca - v * sa, y, Z + u * sa + v * ca);
+  const W = (u: number, v: number, y = 0.02): [number, number] => yanP(X + u * ca - v * sa, y + Y0, Z + u * sa + v * ca);
   const pl = (pts: [number, number][]) => `M ${pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" L ")} Z`;
   const gov = pl([W(0, -0.22, 0.12), W(0.62, -0.18, 0.12), W(0.62, 0.18, 0.12), W(0, 0.22, 0.12)]);
   const bac1 = pl([W(0.6, -0.17, 0.08), W(1.45, -0.2, 0.06), W(1.45, -0.05, 0.06), W(0.6, -0.01, 0.08)]);
@@ -252,7 +266,7 @@ export const CesetW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const kol = pl([W(0.05, 0.22, 0.06), W(0.25, 0.62, 0.05), W(0.32, 0.6, 0.05), W(0.12, 0.2, 0.06)]);
   const el = W(0.3, 0.68, 0.04);
   return (
-    <g>
+    <g opacity={gor}>
       <path d={bac1} fill="#3a4a66" stroke="#0a0c10" strokeWidth={3} />
       <path d={bac2} fill="#34445e" stroke="#0a0c10" strokeWidth={3} />
       {[W(1.45, -0.12, 0.05), W(1.4, 0.17, 0.05)].map((q, i) => <ellipse key={i} cx={q[0]} cy={q[1]} rx={14} ry={8} fill="#e8e8e8" stroke="#0a0c10" strokeWidth={2} />)}

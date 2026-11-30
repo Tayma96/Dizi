@@ -216,6 +216,13 @@
   "loop": false,
   "desc": "ElevenLabs SFX: group of tiny creatures humming a creepy rhythmic work chant, gibberish, low voices, marching"
  },
+ "efekt/b10e_cuce_sss": {
+  "file": "ses/efekt/b10e_cuce_sss.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: tiny high-pitched creepy shushing sound, single soft shhh, close"
+ },
  "efekt/b10e_donusum": {
   "file": "ses/efekt/b10e_donusum.mp3",
   "category": "efekt",
