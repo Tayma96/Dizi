@@ -5,7 +5,26 @@ import type { Look } from "./types";
 const SW = 4;
 
 /** Hair behind the head/body. `dx` shifts with head yaw. */
-export const HairBack: React.FC<{ look: Look; dx: number; sway: number }> = ({ look, dx, sway }) => {
+/** B10,5: dalgalı uzun saç silüeti: kenarlar S kıvrımlı (faz ile akar), uçlar bukle bukle; dalga 0..1 genliği artırır */
+const dalgaliYol = (dx: number, sway: number, dalga: number, faz: number) => {
+  const A = 9 + 16 * dalga;
+  const sol: [number, number][] = [], sag: [number, number][] = [];
+  for (let y = 180; y <= 500; y += 20) {
+    const u = (y - 180) / 320;
+    const w = A * u * Math.sin(y * 0.045 + faz);
+    sol.push([104 - 10 * u + w + sway * u, y]);
+    sag.push([296 + 10 * u + A * u * Math.sin(y * 0.045 + faz + 1.7) + sway * u, y]);
+  }
+  const yum = (pts: [number, number][]) => pts.slice(1).map((pt, i) => { const a = pts[i]; return `Q ${a[0].toFixed(1)} ${a[1]} ${((a[0] + pt[0]) / 2).toFixed(1)} ${(a[1] + pt[1]) / 2}`; }).join(" ");
+  const sL = sol[sol.length - 1], sR = sag[sag.length - 1];
+  // uçlar: 4 bukle (yarım daireler), salınımla
+  const bukle = [0, 1, 2, 3].map((i) => {
+    const x0 = sL[0] + ((sR[0] - sL[0]) * (i + 1)) / 4, xm = sL[0] + ((sR[0] - sL[0]) * (i + 0.5)) / 4;
+    return `Q ${xm.toFixed(1)} ${(sL[1] + 34 + 8 * Math.sin(faz + i)).toFixed(1)} ${x0.toFixed(1)} ${sL[1] + 4 * Math.sin(faz * 1.3 + i)}`;
+  }).join(" ");
+  return `M ${108 + dx} 170 L ${sol[0][0].toFixed(1)} ${sol[0][1]} ${yum(sol)} L ${sL[0].toFixed(1)} ${sL[1]} ${bukle} L ${sR[0].toFixed(1)} ${sR[1]} ${yum([...sag].reverse())} L ${292 + dx} 170 C 280 70 120 70 ${108 + dx} 170 Z`;
+};
+export const HairBack: React.FC<{ look: Look; dx: number; sway: number; dalga?: number; faz?: number }> = ({ look, dx, sway, dalga = 0, faz = 0 }) => {
   const { color, shade, style } = look.hair;
   const p = { fill: color, stroke: OUT, strokeWidth: SW, strokeLinejoin: "round" as const };
   switch (style) {
@@ -19,11 +38,14 @@ export const HairBack: React.FC<{ look: Look; dx: number; sway: number }> = ({ l
     case "longWavy":
       return (
         <g>
-          <path
-            d={`M ${108 + dx} 170 C 92 280 96 380 ${110 + sway} 470 C ${100 + sway} 520 ${150 + sway} 545 200 538 C ${250 + sway} 545 ${300 + sway} 520 ${290 + sway} 470 C 304 380 308 280 ${292 + dx} 170 C 280 70 120 70 ${108 + dx} 170 Z`}
-            {...p}
-          />
-          <path d={`M 130 380 q 10 40 -4 80 M 270 380 q -10 40 4 80`} stroke={shade} strokeWidth={5} fill="none" />
+          <path d={dalgaliYol(dx, sway, dalga, faz)} {...p} />
+          {/* iç dalga telleri (S kıvrımları) + parlak ışık şeridi */}
+          {[[124, 0], [146, 1.1], [254, 2.2], [276, 3.1]].map(([x, ph], i) => {
+            const A = 7 + 10 * dalga;
+            const d = `M ${x + sway * 0.3} 300 C ${x + A * Math.sin(faz + ph)} 350 ${x - A * Math.sin(faz + ph + 1)} 400 ${x + sway * 0.8} 460`;
+            return <path key={i} d={d} stroke={shade} strokeWidth={5} fill="none" strokeLinecap="round" />;
+          })}
+          {[[134, 0.4], [266, 2.6]].map(([x, ph], i) => <path key={`p${i}`} d={`M ${x} 250 C ${x + 8 * Math.sin(faz + ph)} 300 ${x - 8 * Math.sin(faz + ph)} 350 ${x + sway * 0.5} 400`} stroke="#ffffff" strokeWidth={4} opacity={0.18 + 0.12 * dalga} fill="none" strokeLinecap="round" />)}
         </g>
       );
     case "ponytail":
@@ -135,6 +157,18 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
           {strand(`M ${180 + dx} 106 C 160 120 140 140 126 168`)}
           {strand(`M 112 196 C 104 260 112 320 104 380`)}
           {strand(`M 290 200 C 298 260 290 320 298 380`)}
+          {look.sacToka ? (
+            // B10,5: sağ taraf kulağın arkasına alınmış (şakaktan kulak arkasına telller) + beyaz incili toka saçı orada tutar
+            <g>
+              {strand(`M ${238 + dx} 112 C 262 128 280 152 294 188`)}
+              {strand(`M ${226 + dx} 120 C 252 140 268 164 286 196`)}
+              <g transform={`translate(${268 + dx} 148) rotate(-52)`}>
+                {/* minimal: ince, sade beyaz çıtçıt toka */}
+                <rect x={-15} y={-3} width={30} height={6} rx={3} fill={look.sacToka} stroke={OUT} strokeWidth={2} />
+                <path d="M -11 -1 L 11 -1" stroke="#ffffff" strokeWidth={1.5} opacity={0.9} />
+              </g>
+            </g>
+          ) : null}
         </g>
       );
     case "ponytail":

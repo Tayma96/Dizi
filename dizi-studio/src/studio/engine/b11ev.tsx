@@ -895,6 +895,7 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
       {view === "ayna" || view === "makro" ? <Irin p={p} tg={tg} f={f} /> : null}
       {isik && isik[3] > 0.01 ? <AbsoluteFill style={{ backgroundColor: `rgb(${isik[0]},${isik[1]},${isik[2]})`, opacity: isik[3], mixBlendMode: "soft-light" }} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
+      {kf1(p.karart, tg, 0) > 0.01 ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: kf1(p.karart, tg, 0) }} /> : null}
     </AbsoluteFill>
   );
 };

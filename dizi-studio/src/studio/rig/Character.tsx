@@ -1267,7 +1267,6 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           {pose.krem ? <path d={`M ${236 + dx} 236 Q ${246 + dx} 224 ${264 + dx} 232 Q ${272 + dx} 246 ${256 + dx} 252 Q ${238 + dx} 252 ${236 + dx} 236 Z`} fill="#f8f6f0" opacity={0.92} stroke="#d8d4c8" strokeWidth={1.5} /> : null}
         </g>
       ) : null}
-      {(pose.mk?.[0] ?? 0) > 0.01 ? <ellipse cx={200 + dx} cy={214} rx={92} ry={104} fill="#fff6ee" opacity={0.12 * pose.mk![0]} /> : null}
       {(pose.mk?.[5] ?? 0) > 0.01 ? [148, 252].map((x, i) => <ellipse key={`al${i}`} cx={x + dx} cy={246} rx={27} ry={14} fill="#ff6f8f" opacity={0.42 * pose.mk![5]} />) : null}
       {(pose.mk?.[6] ?? 0) > 0.01 ? <g opacity={pose.mk![6]}>
         {[[134, 226, -1], [266, 228, 1]].map(([x, y, sd], i) => <path key={`is${i}`} d={`M ${x + dx} ${y} q ${sd * 10} -8 ${sd * 24} -6`} stroke="#ffffff" strokeWidth={4} fill="none" opacity={0.75} strokeLinecap="round" />)}
@@ -1470,7 +1469,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <g transform={bodyT}>
           <g transform={headT}>
             {pose.hayalet && pose.hayalet.yuz > 0.01 && !kapali ? <SacYuz look={look} dx={yaw * 10} frame={frame} k={pose.hayalet.yuz} /> : null}
-            {kapali ? null : <HairBack look={look} dx={yaw * 10} sway={sway * 2 + (pose.sacEk ?? 0) + (running ? 26 * Math.sin(runPh - 1.1) : 0)} />}
+            {kapali ? null : <HairBack look={look} dx={yaw * 10} sway={sway * 2 + (pose.sacEk ?? 0) + (running ? 26 * Math.sin(runPh - 1.1) : 0)} dalga={pose.sacDalga ?? 0} faz={frame * 0.06 + (pose.sacEk ?? 0) * 0.04} />}
           </g>
         </g>
         <g transform={bodyT}>

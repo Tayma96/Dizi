@@ -162,6 +162,8 @@ export type Look = {
   /** korkunç yüz: çökük göz çukurları, kanlı gözler, iğne ucu göz bebekleri, dikişli yara, çatlak dudak, sivri dişler */
   korkunc?: boolean;
   earrings?: string;
+  /** B10,5: saç tokası rengi (sağ taraf kulak arkasına alınmış + toka) */
+  sacToka?: string;
   blush?: boolean;
   mole?: boolean;
   /** kaşta yara izi */
@@ -315,6 +317,8 @@ export type Pose = {
   mk?: number[];
   /** B10,5: öpücük dudağı (>0.5 büzük) */
   opucuk?: number;
+  /** B10,5: saç dalgalanması 0..1 (kenarlar zamanla dalgalanır, uçlar bukle) */
+  sacDalga?: number;
   sivBeyaz?: number;
   sivBitti?: number;
   basParmak?: number;
