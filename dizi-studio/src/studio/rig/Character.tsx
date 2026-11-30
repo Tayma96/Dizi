@@ -1183,10 +1183,28 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <ellipse cx={252 + dx} cy={238} rx={19} ry={10} fill="#ef8f8a" />
       </g>
       <MakyajAlt look={look} dx={dx} />
+      {/* B10,5 makyaj: FAR (gül-kahve, göz kapağında; gözlerin altında çizilir) */}
+      {(pose.mk?.[2] ?? 0) > 0.01 ? [160, 240].map((ex, i) => { const k = pose.mk![2]; const x = ex + dx; return <path key={`far${i}`} d={`M ${x - 31} ${190} Q ${x} ${164} ${x + 31} ${190} Q ${x} ${181} ${x - 31} ${190} Z`} fill="#c88a90" opacity={0.3 * k} />; }) : null}
       <Eye cx={160 + dx} cy={198} look={look} lookX={lookX + (0.95 - lookX) * tk} lookY={lookY + 0.25 * tk} open={eyeOpenBase * (1 - 0.3 * tk) * (1 - 0.55 * (pose.gozKis?.[0] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeL} uid={`${uid}l`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[0] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} />
       <Eye cx={240 + dx} cy={198} look={look} lookX={lookX + (-0.95 - lookX) * tk} lookY={lookY - 0.1 * tk} open={eyeOpenBase * (1 + 0.22 * tk) * (1 - 0.55 * (pose.gozKis?.[1] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeR} flip uid={`${uid}r`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[1] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} />
       <Brow cx={160 + dx} cy={160} inner={face.browInner + (-12 - face.browInner) * tk} outer={face.browOuter + (-4 - face.browOuter) * tk} lift={face.browLift + (8 - face.browLift) * tk} color={browColor} thick={look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeL} />
       <Brow cx={240 + dx} cy={160} inner={face.browInner + (14 - face.browInner) * tk} outer={face.browOuter + (12 - face.browOuter) * tk} lift={face.browLift + (-16 - face.browLift) * tk} color={browColor} thick={look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeR} flip />
+      {/* B10,5 makyaj: KAŞ (koyulaşır, dolgunlaşır), EYELINER (kanatlı, çizgi çizgi), RİMEL (kirpikler uzar) */}
+      {(pose.mk?.[1] ?? 0) > 0.01 ? <g opacity={pose.mk![1]}>
+        <Brow cx={160 + dx} cy={160} inner={face.browInner} outer={face.browOuter} lift={face.browLift} color="#2a1810" thick={8.5} squeeze={squeezeL} />
+        <Brow cx={240 + dx} cy={160} inner={face.browInner} outer={face.browOuter} lift={face.browLift} color="#2a1810" thick={8.5} squeeze={squeezeR} flip />
+      </g> : null}
+      {(pose.mk?.[3] ?? 0) > 0.01 ? [-1, 1].map((sd) => {
+        const k = pose.mk![3], x = (sd < 0 ? 160 : 240) + dx, ac = Math.max(0.25, eyeOpenBase);
+        const y = 198 - 14 * ac;
+        const d = `M ${x - sd * 18} ${y + 2} Q ${x} ${y - 6} ${x + sd * 24} ${y + 1} L ${x + sd * 31} ${y - 3}`;
+        return <path key={`ln${sd}`} d={d} stroke="#2a1418" strokeWidth={2.8} fill="none" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${k} 1`} />;
+      }) : null}
+      {(pose.mk?.[4] ?? 0) > 0.01 ? [-1, 1].map((sd) => {
+        const k = pose.mk![4], x = (sd < 0 ? 160 : 240) + dx, ac = Math.max(0.25, eyeOpenBase);
+        const y = 198 - 14 * ac;
+        return <g key={`rm${sd}`} opacity={Math.min(1, k * 1.5)}>{[0.1, 0.35, 0.6, 0.85].map((q, i) => { const px = x - sd * 22 + sd * 44 * q, py = y + 1 - 7 * Math.sin(q * Math.PI); const L = 5 + 9 * k * (0.6 + q * 0.6); return <path key={i} d={`M ${px} ${py} q ${sd * 3} ${-L * 0.6} ${sd * L * 0.55} ${-L}`} stroke="#140c10" strokeWidth={2.6} fill="none" strokeLinecap="round" />; })}</g>;
+      }) : null}
       <path d={`M ${202 + dx * 1.3} ${214 - 6 * tk} Q ${196 + dx * 1.5 - Math.abs(yaw) * 6 * Math.sign(yaw || 1) - 8 * tk} ${236 - 8 * tk} ${204 + dx * 1.3 + 6 * tk} ${244 - 9 * tk}`} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinecap="round" />
       {tk > 0.05 ? (
         // taklit: burun kıvrık (sırt kırışıkları, kalkık burun kanatları)
@@ -1208,8 +1226,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <circle cx={230 + dx} cy={136} r={3.5} fill="#e8f6ff" opacity={0.9} />
         </g>
       ) : null}
-      {look.sivilce ? (
-        <g>
+      {look.sivilce && (pose.mk?.[0] ?? 0) < 0.995 ? (
+        <g opacity={1 - (pose.mk?.[0] ?? 0)}>
           {(() => {
             // B11 P2: sıkma: sik 0..1 (başparmaklar yaklaşır, deri büzüşür), beyaz 0..1 (uç beyazlar, şişer), bitti (patladı: kırmızı iz)
             const sik = pose.sivSik ?? 0, bey = pose.sivBeyaz ?? 0, bit = pose.sivBitti ?? 0;
@@ -1249,6 +1267,12 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           {pose.krem ? <path d={`M ${236 + dx} 236 Q ${246 + dx} 224 ${264 + dx} 232 Q ${272 + dx} 246 ${256 + dx} 252 Q ${238 + dx} 252 ${236 + dx} 236 Z`} fill="#f8f6f0" opacity={0.92} stroke="#d8d4c8" strokeWidth={1.5} /> : null}
         </g>
       ) : null}
+      {(pose.mk?.[0] ?? 0) > 0.01 ? <ellipse cx={200 + dx} cy={214} rx={92} ry={104} fill="#fff6ee" opacity={0.12 * pose.mk![0]} /> : null}
+      {(pose.mk?.[5] ?? 0) > 0.01 ? [148, 252].map((x, i) => <ellipse key={`al${i}`} cx={x + dx} cy={246} rx={27} ry={14} fill="#ff6f8f" opacity={0.42 * pose.mk![5]} />) : null}
+      {(pose.mk?.[6] ?? 0) > 0.01 ? <g opacity={pose.mk![6]}>
+        {[[134, 226, -1], [266, 228, 1]].map(([x, y, sd], i) => <path key={`is${i}`} d={`M ${x + dx} ${y} q ${sd * 10} -8 ${sd * 24} -6`} stroke="#ffffff" strokeWidth={4} fill="none" opacity={0.75} strokeLinecap="round" />)}
+        <path d={`M ${200 + dx} ${210} l 0 26`} stroke="#ffffff" strokeWidth={3} opacity={0.55} strokeLinecap="round" />
+      </g> : null}
       {look.facialHair === "mustache" || look.facialHair === "beard" ? (
         <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
       ) : null}
@@ -1278,7 +1302,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
               {!vis && (pose.aglaAgiz !== undefined || hcK > 0) ? (
                 <AglaAgiz o={Math.max(0, Math.min(1, (pose.aglaAgiz ?? 0.45 * hcK) + 0.5 * hcVer - 0.45 * hcSpaz))} cx={200 + dx * 1.1} cy={274 + 2 * yk} frame={frame} titre={0.6 + hcK} />
               ) : (
-                <Mouth viseme={vis} rest={hikK > 0.1 && !vis ? "o" : yk > 0.15 ? "tight" : face.mouth} cx={200 + dx * 1.1} cy={274 + 2 * yk} amp={amp} scream={emo === "dehset"} />
+                <Mouth viseme={vis} rest={(hikK > 0.1 || (pose.opucuk ?? 0) > 0.5) && !vis ? "o" : yk > 0.15 ? "tight" : face.mouth} cx={200 + dx * 1.1} cy={274 + 2 * yk} amp={amp} scream={emo === "dehset"} ruj={pose.mk?.[7]} parlak={pose.mk?.[8]} opucuk={(pose.opucuk ?? 0) > 0.5 && !vis} />
               )}
             </g>
             <MakyajUst look={look} dx={dx} mouthX={200 + dx * 1.1} mouthY={274 + 2 * yk} konusuyor={!!vis && vis !== "X"} restMouth={face.mouth} />

@@ -594,12 +594,26 @@
   "loop": false,
   "desc": "ElevenLabs SFX: thick viscous goo slowly sliding and dripping down a glass mirror, gross slimy wet"
  },
+ "efekt/b11e_firca": {
+  "file": "ses/efekt/b11e_firca.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: fluffy makeup brush sweeping across cheek, soft asmr swish"
+ },
  "efekt/b11e_mendil": {
   "file": "ses/efekt/b11e_mendil.mp3",
   "category": "efekt",
   "duration": 1.0,
   "loop": false,
   "desc": "ElevenLabs SFX: pulling a single wet wipe out of a plastic pack, quick fwip"
+ },
+ "efekt/b11e_mmpa": {
+  "file": "ses/efekt/b11e_mmpa.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: lips pressing together then a small kiss smack mm-pa"
  },
  "efekt/b11e_patlama": {
   "file": "ses/efekt/b11e_patlama.mp3",
@@ -608,12 +622,26 @@
   "loop": false,
   "desc": "ElevenLabs SFX: cartoon gross pimple pop, wet squelch then a juicy splat hitting glass"
  },
+ "efekt/b11e_ruj": {
+  "file": "ses/efekt/b11e_ruj.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: lipstick cap pulled off with a small pop, then lipstick gliding on lips"
+ },
  "efekt/b11e_silme": {
   "file": "ses/efekt/b11e_silme.mp3",
   "category": "efekt",
   "duration": 2.5,
   "loop": false,
   "desc": "ElevenLabs SFX: wet wipe rubbing on a glass mirror, squeaky smear"
+ },
+ "efekt/b11e_sunger": {
+  "file": "ses/efekt/b11e_sunger.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: soft makeup sponge dabbing on skin, gentle asmr pats"
  },
  "efekt/b11e_tup": {
   "file": "ses/efekt/b11e_tup.mp3",

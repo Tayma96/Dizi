@@ -476,7 +476,7 @@ const KutuGorunum: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 };
 
 /* ------------------------------------------------------------------ AYNA görünümü (aynanın gözünden) */
-const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number }> = ({ p, tg, ece, f }) => (
+const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number; mert?: KarCiz | null; mertBas?: KarCiz | null; K?: Prm }> = ({ p, tg, ece, f, mert, mertBas, K }) => (
   <>
     <SVG>
       <defs><radialGradient id="b11aynaIs" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#fff2d8" stopOpacity={0.35} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
@@ -488,6 +488,32 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number 
       {new Array(12).fill(0).map((_, i) => <circle key={i} cx={-60 + i * 100} cy={330 + 30 * Math.sin(i)} r={8} fill="#ffe6a8" opacity={0.6 + 0.2 * Math.sin(f * 0.15 + i)} />)}
       <rect x={880} y={500} width={120} height={900} fill="#ffd8a0" opacity={0.25} />
     </SVG>
+    {/* MERT (aynada, Ece'nin arkasında): başsız beden (boyun üstü kırpılır) + kolunun altında başı; soğuk, soluk */}
+    {mert && K?.mert ? (() => {
+      const [mx, my, ms] = kf(K.mert.yer, tg, [840, 1700, 1050]);
+      const S = ms / 1000, boyun = my - (980 - 322) * S;
+      const gor = kf1(p.mertGor, tg, 0);
+      const [hx, hy, hr] = kf(K.mertBas.basYer, tg, [1010, 1230, -20]);
+      const [bx, by, bs] = kf(K.mertBas.yer, tg, [1010, 1700, 1050]);
+      const bS = bs / 1000, bBoyun = by - (980 - 322) * bS, bMerkez = by - (980 - 190) * bS;
+      return (
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: gor, filter: "brightness(0.72) saturate(0.45) contrast(1.12)" }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-600px ${boyun}px, 1680px ${boyun}px, 1680px 2400px, -600px 2400px)` }}>{kar(mert)}</div>
+          <SVG>
+            <ellipse cx={mx} cy={boyun + 4} rx={42 * S} ry={16 * S} fill="#5a0a10" stroke="#2a0406" strokeWidth={3} />
+            <ellipse cx={mx} cy={boyun + 2} rx={22 * S} ry={8 * S} fill="#8a1a1e" />
+            <path d={`M ${mx - 18 * S} ${boyun + 10} q 4 ${30 + 20 * Math.sin(tg)} 0 ${60 + 30 * ((tg * 0.3) % 1)}`} stroke="#6a0a10" strokeWidth={9 * S} fill="none" strokeLinecap="round" />
+          </SVG>
+          {mertBas ? (
+            <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: `${bx}px ${bMerkez}px`, transform: `translate(${hx - bx}px, ${hy - bMerkez}px) rotate(${hr}deg)`,
+              clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${bBoyun + 14}px, -600px ${bBoyun + 14}px)` }}>
+              {mertBas.govde}
+              <SVG><ellipse cx={bx} cy={bBoyun + 8} rx={40 * bS} ry={14 * bS} fill="#5a0a10" stroke="#2a0406" strokeWidth={3} /></SVG>
+            </div>
+          ) : null}
+        </div>
+      );
+    })() : null}
     {ece ? kar(ece) : null}
     <SVG>
       {/* masa kenarı (önde) + kutu */}
@@ -516,7 +542,11 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number 
       <g transform="translate(700 1660) rotate(-8)"><rect x={-80} y={-10} width={160} height={20} rx={6} fill="#ff8fb3" stroke={O} strokeWidth={3} />{new Array(14).fill(0).map((_, i) => <path key={i} d={`M ${-74 + i * 11} 10 v 18`} stroke="#ff8fb3" strokeWidth={4} />)}</g>
       {/* ayna çerçevesi (kameranın önünde): ampullü çerçeve kenarları */}
       <path d="M -600 -400 H 1680 V 2320 H -600 Z M 40 120 H 1040 V 1800 H 40 Z" fill="#f2e6d8" fillRule="evenodd" stroke={O} strokeWidth={6} />
-      {[200, 450, 700, 950, 1200, 1450, 1700].map((y) => [10, 1070].map((x) => <g key={`${x}${y}`}><circle cx={x} cy={y} r={44} fill="#fff6d8" opacity={0.35} /><circle cx={x} cy={y} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>))}
+      {[200, 450, 700, 950, 1200, 1450, 1700].map((y) => [10, 1070].map((x) => {
+        const titrer = x === 1070 && y === 450 && aralik(p.titrek, tg);
+        const yan = titrer ? (random(`amp${Math.floor(f / 2)}`) > 0.5 ? 1 : 0.1) : x === 1070 && y === 450 && p.titrek && tg >= p.titrek[0][1] ? 0.08 : 1;
+        return <g key={`${x}${y}`} opacity={yan}><circle cx={x} cy={y} r={44} fill="#fff6d8" opacity={0.35} /><circle cx={x} cy={y} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>;
+      }))}
       {[240, 540, 840].map((x) => <g key={x}><circle cx={x} cy={80} r={22} fill="#fff8e0" stroke="#c8b890" strokeWidth={3} /></g>)}
       {/* aynanın kenarında yapışkan notlar */}
       {[[90, 260, -8, "#fff27a", "SİVİLCE GİT!"], [80, 520, 6, "#a8e8ff", "su iç ♥"], [960, 300, 7, "#ffb3cc", "kira!!"]].map(([x, y, a, c, t], i) => (
@@ -524,8 +554,9 @@ const AynaGorunum: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; f: number 
       ))}
       <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b11aynaIs)" />
     </SVG>
-    {/* ampullerin sıcak ışığı yüzde (soft-light) */}
-    <SVG blend="soft-light"><ellipse cx={540} cy={900} rx={560} ry={700} fill="#ffd8a0" opacity={0.55} /></SVG>
+    {/* ampullerin sıcak ışığı yüzde (soft-light); beliriş anında soğuk maviye döner */}
+    <SVG blend="soft-light"><ellipse cx={540} cy={900} rx={560} ry={700} fill="#ffd8a0" opacity={0.55 * (1 - kf1(p.soguk, tg, 0))} /></SVG>
+    {kf1(p.soguk, tg, 0) > 0.01 ? <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a78b8" opacity={0.45 * kf1(p.soguk, tg, 0)} /></SVG> : null}
   </>
 );
 
@@ -775,7 +806,10 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   const sars = kf1(p.sars, tg, 0);
   const sx = (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0)), sy = (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
   const K = (p.kar?.[view] ?? {}) as Prm;
-  const ece = K.ece ? karakter(K.ece.id ?? "ece_badi", K.ece, tg, f, fps, t0f) : null;
+  const ece = K.ece ? karakter(basamak<string>(K.ece.idler, tg, K.ece.id ?? "ece_badi"), K.ece, tg, f, fps, t0f) : null;
+  // B10,5 P3: aynada beliren başsız Mert + kolunun altında kopmuş başı
+  const mert = K.mert ? karakter("mert724", K.mert, tg, f, fps, t0f) : null;
+  const mertBas = K.mertBas ? karakter("mert724", K.mertBas, tg, f, fps, t0f) : null;
   const anne = K.anne ? karakter(K.anne.id ?? "anne724", K.anne, tg, f, fps, t0f) : null;
   // ıslak lens: irin camdayken arkadaki görüntü bulanık; silme ilerledikçe netleşir
   const lensBul = (() => {
@@ -791,7 +825,7 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "tepe") sahne = <TepeGorunum p={p} tg={tg} ece={ece} />;
   else if (view === "oda") sahne = <OdaGorunum p={p} tg={tg} ece={ece} f={f} />;
   else if (view === "kutu") sahne = <KutuGorunum p={p} tg={tg} />;
-  else if (view === "ayna") sahne = <AynaGorunum p={p} tg={tg} ece={ece} f={f} />;
+  else if (view === "ayna") sahne = <AynaGorunum p={p} tg={tg} ece={ece} f={f} mert={mert} mertBas={mertBas} K={K} />;
   else if (view === "makro") sahne = <Makro p={p} tg={tg} f={f} />;
   else if (view === "salon") {
     sahne = (

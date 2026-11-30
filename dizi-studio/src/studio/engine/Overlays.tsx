@@ -126,7 +126,7 @@ export const PhoneMessage: React.FC<{ from: string; text: string; dur: number; s
 };
 
 /* ---------------- Bölüm sonu kartı ---------------- */
-export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string; sade?: boolean }> = ({ series, episodeNo, text, sub, sade }) => {
+export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string; sade?: boolean; no?: string; yazisiz?: boolean }> = ({ series, episodeNo, text, sub, sade, no, yazisiz }) => {
   const frame = useCurrentFrame();
   if (sade)  // yalnız kullanıcının yazısı (ör. "Bölüm 11 yarın" + "Takip edin lütfen")
     return (
@@ -146,11 +146,11 @@ export const EndCard: React.FC<{ series: string; episodeNo: number; text?: strin
         ))}
       </div>
       <div style={{ marginTop: 44, fontFamily: SANS, fontWeight: 900, fontSize: 44, letterSpacing: 14, color: "#ff6b6b", opacity: interpolate(frame, [30, 45], [0, 1], clamp) }}>
-        BÖLÜM {episodeNo}
+        BÖLÜM {no ?? episodeNo}
       </div>
-      <div style={{ marginTop: 70, fontFamily: SANS, fontWeight: 800, fontSize: 46, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 44px", borderRadius: 60, opacity: interpolate(frame, [50, 65], [0, 1], clamp) }}>
+      {yazisiz ? null : <div style={{ marginTop: 70, fontFamily: SANS, fontWeight: 800, fontSize: 46, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 44px", borderRadius: 60, opacity: interpolate(frame, [50, 65], [0, 1], clamp) }}>
         {text ?? "Devamı yarın · Takip et"}
-      </div>
+      </div>}
       {sub ? <div style={{ marginTop: 26, fontFamily: SANS, fontWeight: 800, fontSize: 36, color: "#bbb", opacity: interpolate(frame, [60, 75], [0, 1], clamp) }}>{sub}</div> : null}
     </AbsoluteFill>
   );

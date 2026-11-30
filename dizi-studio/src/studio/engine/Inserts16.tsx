@@ -22,7 +22,7 @@ import { Banyo724BG, Banyo724FG } from "../sets/banyo724";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
 import { kfYay, yaySim } from "./canli";
-import { ik, Kol, type V2 } from "./Inserts13";
+import { El, ik, Kol, type V2 } from "./Inserts13";
 import { Insert11, type Insert11Kind } from "./Inserts11";
 import { Insert14, type Insert14Kind } from "./Inserts14";
 import { Insert15, type Insert15Kind } from "./Inserts15";
@@ -81,7 +81,7 @@ const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string }> = ({ S, E, H, w, renk, manset, el }) => {
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean }> = ({ S, E, H, w, renk, manset, el, poz, ayna }) => {
   // kontrol noktası: eğri dirsekten geçsin (Q eğrisi orta noktası = E)
   const C: V2 = [2 * E[0] - (S[0] + H[0]) / 2, 2 * E[1] - (S[1] + H[1]) / 2];
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} Q ${C[0].toFixed(1)} ${C[1].toFixed(1)} ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
@@ -92,7 +92,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      <circle cx={H[0]} cy={H[1]} r={w * 0.95} fill={el} stroke={O} strokeWidth={w * 0.18} />
+      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} />
     </g>
   );
 };
@@ -161,6 +161,23 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -20 40 L 20 40 L 16 54 L -16 54 Z" fill="#e8e0d0" stroke={O} strokeWidth={2.5} />
       </g>
     );
+  // B10,5 makyaj aletleri: orijin = kavrama; uç YUKARI (yerel -y)
+  if (n === "toka")
+    return (<g transform={tr}><ellipse cx={0} cy={-18} rx={34} ry={22} fill="none" stroke="#ff8fb3" strokeWidth={18} />{new Array(10).fill(0).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 34} cy={-18 + Math.sin(a) * 22} r={7} fill="#ffb3cc" stroke={O} strokeWidth={1.5} />; })}</g>);
+  if (n === "sunger")
+    return (<g transform={tr}><path d="M 0 -150 Q 46 -96 44 -40 Q 40 0 0 4 Q -40 0 -44 -40 Q -46 -96 0 -150 Z" fill="#ff9fbf" stroke={O} strokeWidth={4} /><path d="M 0 -150 Q 30 -120 34 -96 Q 10 -104 -2 -100 Q -14 -126 0 -150 Z" fill="#e8b88e" /><ellipse cx={-14} cy={-60} rx={8} ry={20} fill="#ffffff" opacity={0.35} /></g>);
+  if (n === "pudraFirca" || n === "farFirca") {
+    const b = n === "pudraFirca";
+    return (<g transform={tr}><rect x={-7} y={-90} width={14} height={110} rx={6} fill="#2a2030" stroke={O} strokeWidth={3} /><rect x={-9} y={-112} width={18} height={26} fill="#d8c090" stroke={O} strokeWidth={2.5} />
+      <path d={b ? "M -9 -112 Q -40 -150 -30 -190 Q 0 -214 30 -190 Q 40 -150 9 -112 Z" : "M -8 -112 Q -16 -136 -8 -158 Q 0 -166 8 -158 Q 16 -136 8 -112 Z"} fill={b ? "#6a4a3a" : "#c88a9a"} stroke={O} strokeWidth={3} />
+      <path d={b ? "M -26 -186 Q 0 -206 26 -186" : "M -6 -156 Q 0 -162 6 -156"} stroke={b ? "#f2d8c8" : "#ffd0dc"} strokeWidth={b ? 8 : 4} fill="none" opacity={0.8} /></g>);
+  }
+  if (n === "eyeliner" || n === "kasKalemi")
+    return (<g transform={tr}><path d={`M -7 20 L -7 -110 L 0 ${n === "eyeliner" ? -138 : -128} L 7 -110 L 7 20 Z`} fill={n === "eyeliner" ? "#1a1418" : "#8a5a3a"} stroke={O} strokeWidth={3} /><path d={`M -2 -120 L 0 ${n === "eyeliner" ? -138 : -128} L 2 -120 Z`} fill={n === "eyeliner" ? "#000" : "#3a2418"} /><rect x={-8} y={-20} width={16} height={6} fill="#d8c090" /></g>);
+  if (n === "rimel")
+    return (<g transform={tr}><rect x={-8} y={-60} width={16} height={80} rx={6} fill="#1a1418" stroke={O} strokeWidth={3} /><rect x={-2} y={-104} width={4} height={46} fill="#8a8a90" /><g>{new Array(9).fill(0).map((_, i) => <path key={i} d={`M -9 ${-104 - i * 4} L 9 ${-106 - i * 4}`} stroke="#140c10" strokeWidth={3} />)}</g></g>);
+  if (n === "ruj")
+    return (<g transform={tr}><rect x={-12} y={-50} width={24} height={70} rx={3} fill="#d8b050" stroke={O} strokeWidth={3} /><rect x={-10} y={-62} width={20} height={14} fill="#c8a040" stroke={O} strokeWidth={2} /><path d="M -8 -62 L -8 -84 L 8 -96 L 8 -62 Z" fill="#c41e3a" stroke={O} strokeWidth={2.5} /><path d="M -4 -66 L -4 -84" stroke="#ff6a80" strokeWidth={2} /></g>);
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
     return (
       <g transform={tr}>
@@ -433,7 +450,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );
@@ -450,6 +467,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
+    const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "acik");
+    const ayn = side === "R";
     let H: V2;
     if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
@@ -469,15 +488,15 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
           E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
         }
         r = { E, H: [hx, hy] };
-        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
-        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
-        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
       }
       H = r.H;
     } else {

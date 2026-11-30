@@ -1,0 +1,38 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p3-ses",
+ "episodeNo": 11,
+ "title": "B10,5 P3 replikler",
+ "scenes": [
+  {
+   "id": "J",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "mert724",
+     "emotion": "uzgun",
+     "text": "Beni neden öldürdün Ece...",
+     "tags": "[hollow whisper, ghostly, sad, slow]"
+    },
+    {
+     "type": "line",
+     "who": "mert724",
+     "emotion": "uzgun",
+     "text": "Beni neden öldürdün Ece...",
+     "tags": "[eerie, breathy whisper, mournful]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "gulen",
+     "text": "Hı hı hı.",
+     "tags": "[flirty giggle, playful]"
+    }
+   ]
+  }
+ ]
+}

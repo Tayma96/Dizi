@@ -199,7 +199,41 @@ export const Brow: React.FC<{
 };
 
 /** Mouth: viseme (talking) or resting shape. */
-export const Mouth: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean }> = ({
+/** B10,5: rujlu dudak katmanı (ağız çiziminin altında): kapalı/dinlenik = dolgun üst (kupid yayı) + alt dudak; açık = halka; "o" = büzülmüş öpücük */
+const Dudak: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; ruj: number; parlak: number }> = ({ viseme, rest, cx, cy, ruj, parlak }) => {
+  const R = "#c8485a";   // doğal gül ruj
+  const acik = viseme && viseme !== "X" && viseme !== "M";
+  if (rest === "o" && !acik) return (
+    <g opacity={ruj}><ellipse cx={cx} cy={cy + 2} rx={13} ry={11} fill={R} /><ellipse cx={cx} cy={cy + 2} rx={5} ry={4} fill="#6a0e1a" /><ellipse cx={cx - 4} cy={cy + 7} rx={4} ry={2} fill="#ffffff" opacity={0.8 * parlak} /></g>
+  );
+  if (acik) {
+    const w = viseme === "O" || viseme === "U" ? 12 : 19, h = viseme === "A" ? 20 : viseme === "O" ? 15 : 10;
+    return <ellipse cx={cx} cy={cy + h * 0.45} rx={w + 5} ry={h * 0.6 + 6} fill="none" stroke={R} strokeWidth={7} opacity={ruj} />;
+  }
+  return (
+    <g opacity={ruj}>
+      <path d={`M ${cx - 24} ${cy} Q ${cx - 14} ${cy - 11} ${cx - 4} ${cy - 8} Q ${cx} ${cy - 5} ${cx + 4} ${cy - 8} Q ${cx + 14} ${cy - 11} ${cx + 24} ${cy} Q ${cx} ${cy + 3} ${cx - 24} ${cy} Z`} fill={R} />
+      <path d={`M ${cx - 22} ${cy + 1} Q ${cx} ${cy + 17} ${cx + 22} ${cy + 1} Q ${cx} ${cy + 6} ${cx - 22} ${cy + 1} Z`} fill={R} />
+      <ellipse cx={cx - 3} cy={cy + 9} rx={8} ry={2.6} fill="#ffffff" opacity={0.85 * parlak} />
+    </g>
+  );
+};
+export const Mouth: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean; ruj?: number; parlak?: number; opucuk?: boolean }> = (p) => (
+  <g>
+    {p.opucuk ? (
+      // öpücük: büzülmüş dolgun dudak (koyu ağız açıklığı YOK), ortada ince kıvrım, parlak nokta
+      <g>
+        <path d={`M ${p.cx - 13} ${p.cy + 1} Q ${p.cx - 12} ${p.cy - 9} ${p.cx} ${p.cy - 7} Q ${p.cx + 12} ${p.cy - 9} ${p.cx + 13} ${p.cy + 1} Q ${p.cx + 11} ${p.cy + 13} ${p.cx} ${p.cy + 13} Q ${p.cx - 11} ${p.cy + 13} ${p.cx - 13} ${p.cy + 1} Z`} fill={(p.ruj ?? 0) > 0.3 ? "#c8485a" : "#d87878"} stroke={OUT} strokeWidth={3} />
+        <path d={`M ${p.cx - 7} ${p.cy + 2} Q ${p.cx} ${p.cy + 5} ${p.cx + 7} ${p.cy + 2}`} stroke={OUT} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+        <ellipse cx={p.cx - 4} cy={p.cy + 8} rx={3.5} ry={1.8} fill="#ffffff" opacity={0.8} />
+      </g>
+    ) : <>
+      {(p.ruj ?? 0) > 0.01 ? <Dudak viseme={p.viseme} rest={p.rest} cx={p.cx} cy={p.cy} ruj={p.ruj ?? 0} parlak={p.parlak ?? 0} /> : null}
+      <MouthIc {...p} />
+    </>}
+  </g>
+);
+const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean }> = ({
   viseme,
   rest,
   cx,

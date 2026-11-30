@@ -311,6 +311,10 @@ export type Pose = {
   gozBandi?: number;
   /** 7/24 B11 P2: sivilce sıkma: sik 0..1, beyaz 0..1, bitti 0/1; başparmaklar görünürlüğü 0..1 */
   sivSik?: number;
+  /** B10,5 makyaj 0..1: [fondöten, kaş, far, eyeliner, rimel, allık, aydınlatıcı, ruj, parlatıcı] */
+  mk?: number[];
+  /** B10,5: öpücük dudağı (>0.5 büzük) */
+  opucuk?: number;
   sivBeyaz?: number;
   sivBitti?: number;
   basParmak?: number;

@@ -196,7 +196,60 @@ export const ik = (S: V2, T: V2, L1: number, L2: number, bukum: 1 | -1): { E: V2
 };
 const OUT = "#2b1d1a";
 /** iki parçalı kol: dış çizgi + dolgu (eklemler yuvarlak, kopmaz) */
-export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el?: string; elYok?: boolean }> = ({ S, E, H, w, renk, manset, el, elYok }) => {
+/** B10,5: GERÇEK EL (yuvarlak top el yerine). Önkol yönünde (E→H) uzanır. poz: "acik" | "tut" | "isaret" | "tutam" (fırça/ruj ucu tutar).
+ *  ayna: sağ el (başparmak öbür yanda). Tırnaklar pembe ojeli (oje verilmezse ten). */
+export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string }> = ({ H, ang, w, ten, poz = "acik", ayna, oje = "#ff7fa6" }) => {
+  const sw = w * 0.16;
+  const tir = (x: number, y: number, k = 1) => <ellipse cx={x} cy={y} rx={w * 0.15 * k} ry={w * 0.2 * k} fill={oje} stroke={OUT} strokeWidth={sw * 0.5} />;
+  const parmak = (x: number, y0: number, L: number, a = 0, gen = 0.4, k = 1) => (
+    <g transform={`rotate(${a} ${x} ${y0})`}>
+      <path d={`M ${x - w * gen / 2} ${y0} L ${x - w * gen / 2 * 0.92} ${y0 + L} Q ${x} ${y0 + L + w * gen * 0.6} ${x + w * gen / 2 * 0.92} ${y0 + L} L ${x + w * gen / 2} ${y0} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+      {k ? tir(x, y0 + L + w * 0.02, gen / 0.4 * 0.9) : null}
+    </g>
+  );
+  const avuc = <path d={`M ${-w * 0.92} ${-w * 0.5} Q ${-w * 1.02} ${w * 0.7} ${-w * 0.84} ${w * 1.42} Q 0 ${w * 1.62} ${w * 0.84} ${w * 1.42} Q ${w * 1.02} ${w * 0.7} ${w * 0.92} ${-w * 0.5} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />;
+  const kivrik = [-0.62, -0.2, 0.22, 0.62].map((x, i) => <ellipse key={i} cx={w * x} cy={w * 1.5} rx={w * 0.24} ry={w * 0.22} fill={ten} stroke={OUT} strokeWidth={sw * 0.8} />);
+  const bas = (onde: boolean) => onde
+    ? <path d={`M ${w * 0.8} ${w * 0.1} Q ${w * 0.55} ${w * 0.9} ${w * 0.05} ${w * 1.22} Q ${-w * 0.1} ${w * 1.05} ${w * 0.15} ${w * 0.75} Q ${w * 0.45} ${w * 0.35} ${w * 0.55} ${w * 0.05} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+    : <g>{parmak(w * 0.95, w * 0.1, w * 0.9, -38, 0.46)}</g>;
+  return (
+    <g transform={`translate(${H[0].toFixed(1)} ${H[1].toFixed(1)}) rotate(${((ang * 180) / Math.PI - 90).toFixed(1)}) ${ayna ? "scale(-1 1)" : ""}`}>
+      {poz === "acik" ? (
+        <g>
+          {parmak(-w * 0.62, w * 1.1, w * 1.05, 8, 0.4)}
+          {parmak(-w * 0.2, w * 1.2, w * 1.25, 2, 0.42)}
+          {parmak(w * 0.22, w * 1.2, w * 1.18, -3, 0.42)}
+          {parmak(w * 0.62, w * 1.1, w * 0.95, -9, 0.38)}
+          {avuc}
+          <path d={`M ${-w * 0.5} ${w * 1.2} L ${-w * 0.5} ${w * 1.45} M ${0} ${w * 1.25} L 0 ${w * 1.5} M ${w * 0.42} ${w * 1.22} L ${w * 0.42} ${w * 1.46}`} stroke={OUT} strokeWidth={sw * 0.6} opacity={0.5} />
+          {bas(false)}
+        </g>
+      ) : poz === "isaret" ? (
+        <g>
+          {parmak(w * 0.22, w * 1.15, w * 1.55, -2, 0.44)}
+          {avuc}
+          {kivrik.filter((_, i) => i !== 2)}
+          {bas(true)}
+        </g>
+      ) : poz === "tutam" ? (
+        <g>
+          {parmak(w * 0.22, w * 1.15, w * 0.9, -6, 0.42)}
+          {avuc}
+          {kivrik.filter((_, i) => i !== 2)}
+          {bas(true)}
+        </g>
+      ) : (
+        <g>
+          {avuc}
+          {kivrik}
+          {bas(true)}
+        </g>
+      )}
+    </g>
+  );
+};
+
+export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el?: string; elYok?: boolean; poz?: string; ayna?: boolean }> = ({ S, E, H, w, renk, manset, el, elYok, poz, ayna }) => {
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} L ${E[0].toFixed(1)} ${E[1].toFixed(1)} L ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
   const ang = Math.atan2(H[1] - E[1], H[0] - E[0]);
   const mx = H[0] - Math.cos(ang) * w * 0.55, my = H[1] - Math.sin(ang) * w * 0.55;
@@ -205,7 +258,7 @@ export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={OUT} strokeWidth={w * 2 + w * 0.36} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      {elYok ? null : <circle cx={H[0]} cy={H[1]} r={w * 0.95} fill={el ?? "#d8a47c"} stroke={OUT} strokeWidth={w * 0.18} />}
+      {elYok ? null : <El H={H} ang={ang} w={w * 0.82} ten={el ?? "#d8a47c"} poz={poz} ayna={ayna} />}
     </g>
   );
 };
