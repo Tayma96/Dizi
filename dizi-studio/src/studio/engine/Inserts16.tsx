@@ -130,6 +130,25 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
       </g>
     );
   }
+  if (n === "hediyeKutu")  // B11: annenin kutusu (kraft, pembe kurdele); sağ elde, iki elin ortasında durur (90 birim sola)
+    return (
+      <g transform={`${tr} translate(-95 10) scale(0.8)`}>
+        <rect x={-120} y={-80} width={240} height={160} rx={8} fill="#c8a070" stroke={O} strokeWidth={5} />
+        <path d="M -120 0 H 120 M 0 -80 V 80" stroke="#ff7fa6" strokeWidth={16} />
+        <path d="M 0 -4 q -40 -34 -46 -6 q 6 24 46 6 Z M 0 -4 q 40 -34 46 -6 q -6 24 -46 6 Z" fill="#ff8fb3" stroke={O} strokeWidth={3} />
+        <circle cx={0} cy={-2} r={9} fill="#ff5f8f" stroke={O} strokeWidth={3} />
+        <rect x={30} y={36} width={78} height={30} rx={4} fill="#fffaf0" stroke={O} strokeWidth={2} />
+      </g>
+    );
+  if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
+    return (
+      <g transform={tr}>
+        <rect x={-6} y={-10} width={12} height={70} rx={5} fill="#c8ccd0" stroke={O} strokeWidth={2.5} />
+        <path d="M -14 -10 L -14 -54 M -5 -10 L -5 -58 M 5 -10 L 5 -58 M 14 -10 L 14 -54" stroke="#c8ccd0" strokeWidth={5} strokeLinecap="round" />
+        <path d="M -16 -12 Q 0 -2 16 -12" stroke={O} strokeWidth={2.5} fill="none" />
+        <ellipse cx={0} cy={-58} rx={16} ry={12} fill="#c88a40" stroke={O} strokeWidth={2.5} />
+      </g>
+    );
   if (n === "deste")  // B10 P4: bantlı deste (orijin = kavrayan el, destenin ortası)
     return (
       <g transform={tr}>
@@ -393,7 +412,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );

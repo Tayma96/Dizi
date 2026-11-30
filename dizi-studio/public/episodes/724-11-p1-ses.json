@@ -1,0 +1,157 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p1-ses",
+ "episodeNo": 11,
+ "title": "Bölüm 11 · Parça 1 (replik çekimleri)",
+ "scenes": [
+  {
+   "id": "D",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Sabah mı oldu ya?",
+     "tags": "[yawning]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "kizgin",
+     "text": "Hee, sabah oldu ama Amerika'da!",
+     "tags": "[shouting, sarcastic]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "kizgin",
+     "text": "Hadi kalk, yemeğini ye!",
+     "tags": "[shouting]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Günaydın sultanım.",
+     "tags": "[sweet]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Nasıl geçti iş?",
+     "tags": "[casual]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Çok güzeldi anne, ölüyorlar işim için, o derece.",
+     "tags": "[dazed, monotone]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Çok güzeldi anne, ölüyorlar işim için, o derece.",
+     "tags": "[dazed, monotone]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "supheli",
+     "text": "Müdürünün numarasını ver bana.",
+     "tags": "[stern]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "saskin",
+     "text": "Niye, n'apcan ki?",
+     "tags": "[nervous]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "kizgin",
+     "text": "Ne demek n'apcan? Gecenin köründe çalışıp bok gibi parayla geliyorsun eve!",
+     "tags": "[angry]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "kizgin",
+     "text": "Ne demek n'apcan? Gecenin köründe çalışıp bok gibi parayla geliyorsun eve!",
+     "tags": "[angry]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orospu mu olcan kızım sen başımıza?",
+     "tags": "[sad, worried]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orospu mu olcan kızım sen başımıza?",
+     "tags": "[sad, disappointed, clearly articulated]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "saskin",
+     "text": "Anneeeğğ!",
+     "tags": "[shocked]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "saskin",
+     "text": "Anneeeğğ!",
+     "tags": "[shocked]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "kizgin",
+     "text": "Yeminle bacağına sıçarım, yaz şu numarayı kağıda!",
+     "tags": "[threatening]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Tamam anne tamam, için rahat etsin.",
+     "tags": "[sighing]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "mutlu",
+     "text": "Sivilcen için bir şeyler aldım sana, kullan bunları.",
+     "tags": "[warm]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Yüce haşmetlum, çok yaşa!",
+     "tags": "[proud, theatrical]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Yüce haşmetlum, çok yaşa!",
+     "tags": "[proud, theatrical]"
+    }
+   ]
+  }
+ ]
+}

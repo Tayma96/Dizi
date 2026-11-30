@@ -14,7 +14,7 @@ export const EceBadiSayfa: React.FC = () => {
   );
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#f6eef0, #e2d6da)" }}>
-      {kutu(40, 60, 1150, { emotion: "notr" }, "önden")}
+      {kutu(40, 60, 1150, { emotion: "yorgun", sacDagin: true }, "topuz, dağınık")}
       {kutu(560, 60, 1150, { emotion: "mutlu", yaw: 0.35, lookX: 0.3, tilt: 6, armR: { upper: 40, fore: 110 } }, "kendinden emin")}
       {kutu(1080, 60, 1150, { emotion: "notr", eyesClosed: 1, gozBandi: 1 }, "göz bandı (uyurken)")}
       {kutu(1600, 60, 1150, { emotion: "yorgun", gozBandi: 2, armL: { upper: 150, fore: 10 }, armR: { upper: 150, fore: 10 } }, "alnında, gerinir")}
