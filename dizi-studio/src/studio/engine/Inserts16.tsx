@@ -355,7 +355,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );
@@ -366,7 +366,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
-    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK) * S];
+    const dizK = q.diz ? Math.max(0, Math.min(1, kfD1(q.diz, tg, 0))) : 0;   // B10 P2: diz çökme (gövde 185 birim iner)
+    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * dizK) * S];
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);

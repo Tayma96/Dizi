@@ -1343,8 +1343,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           {yk > 0 ? <path d={`M 193 ${330 - 22 * yk} q 7 -7 14 0`} fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.9} /> : null}
           {pose.isirik && pose.isirik > 0.05 ? (
             <g opacity={Math.min(1, pose.isirik * 1.5)}>
-              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`u${i}`} cx={208 + i * 4} cy={296 + i * 5} rx={2.6} ry={1.8} fill="#5a1a22" />)}
-              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`a${i}`} cx={198 + i * 4} cy={310 + i * 5} rx={2.6} ry={1.8} fill="#5a1a22" />)}
+              <ellipse cx={212} cy={312} rx={20} ry={16} fill="#6a2a3a" opacity={0.45} />
+              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`u${i}`} cx={202 + i * 5} cy={298 + i * 5} rx={3.6} ry={2.4} fill="#3a0a12" />)}
+              {[0, 1, 2, 3, 4].map((i) => <ellipse key={`a${i}`} cx={196 + i * 5} cy={314 + i * 5} rx={3.6} ry={2.4} fill="#3a0a12" />)}
               <path d="M 186 300 q 6 14 2 30 M 214 300 q -4 16 4 32 M 200 296 q 2 10 -2 22" stroke="#2a2c3a" strokeWidth={2.6} fill="none" />
             </g>
           ) : null}

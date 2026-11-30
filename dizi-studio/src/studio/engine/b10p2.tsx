@@ -34,7 +34,10 @@ export const yaratikDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   const [X, Z, ol, ph, eg, uz, uzB, ag, gi, Y = 0] = kfS(p.yaratikW, tg, [0, 0, 0.68, 0, 0, 0, 1, 0, 0, 0]);
   if (yanD(X, Z, 1.4) < 0.4) return null;
   const [x, y] = yanP(X, Y, Z);
-  const s = pxm(X, 1.0, Z) * ol;
+  // eğik kamerada da baş doğru yerde: ayak ve baş noktası ayrı izdüşer
+  const yH = yanP(X, Y + 3.5 * ol, Z)[1];
+  const s0 = pxm(X, 1.0, Z) * ol;
+  const s = yanD(X, Z, Y) > 0.2 && y - yH > 5 ? Math.max(0.6 * s0, Math.min(1.8 * s0, (y - yH) / 3.5)) : s0;
   const yon = (p.yaratikYon as number | undefined) ?? 1;
   return {
     X, Z,
@@ -54,26 +57,28 @@ export const GolgeDuvar: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   if (op < 0.01 || yanD(X, Z, Y) < 0.4) return null;
   const [x, y] = yanP(X, Y, Z);
   const k = pxm(X, Y, Z) * 0.95;
-  const ust = -ay * 0.35;                  // baş yukarı çekilir
+  const cek = ay;                           // 0: kavrar, 1: baş ayrılmış ve yukarıda
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`} opacity={op}>
-      <defs><filter id="gdB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.012" /></filter></defs>
-      <g filter="url(#gdB)" fill="#05040a">
-        {/* Mert: omuzlar ve boyun (yerinde) */}
-        <path d="M -0.26 0.32 Q -0.24 0.12 -0.1 0.08 L -0.06 -0.02 L 0.06 -0.02 L 0.1 0.08 Q 0.24 0.12 0.26 0.32 Z" />
-        {/* Mert'in başı (ayrılma ile yukarı, hafif döner) */}
-        <g transform={`translate(0 ${ust}) rotate(${ay * 25} 0 -0.1)`}>
-          <ellipse cx={0} cy={-0.12} rx={0.09} ry={0.11} />
-          {ay > 0.15 ? <path d={`M -0.05 -0.02 q 0.05 ${0.05 + ay * 0.06} 0.1 0`} stroke="#05040a" strokeWidth={0.02} fill="none" /> : null}
+      <defs><filter id="gdB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.008" /></filter></defs>
+      <g filter="url(#gdB)" fill="#04030a" stroke="none">
+        {/* Mert: gövde ve omuzlar (yerinde; çekişte hafif öne çöker) */}
+        <path d={`M -0.3 0.9 L -0.28 0.28 Q -0.26 0.12 -0.1 0.08 L -0.05 ${-0.02 + cek * 0.04} L 0.05 ${-0.02 + cek * 0.04} L 0.1 0.08 Q 0.26 0.12 0.28 0.28 L 0.3 0.9 Z`} />
+        {/* kollar sarkık */}
+        <path d="M -0.28 0.3 L -0.36 0.8 L -0.3 0.82 L -0.22 0.36 Z M 0.28 0.3 L 0.36 0.8 L 0.3 0.82 L 0.22 0.36 Z" />
+        {/* yaratığın uzun parmakları omuzları kavrar */}
+        {[-1, 1].map((sd) => [0, 1, 2].map((i) => <path key={`${sd}${i}`} d={`M ${sd * (0.16 + i * 0.03)} ${-0.5 - cek * 0.3} Q ${sd * (0.3 + i * 0.02)} ${-0.1 - cek * 0.1} ${sd * (0.2 + i * 0.03)} ${0.16 + i * 0.02}`} stroke="#04030a" strokeWidth={0.016} fill="none" />))}
+        <g transform={`translate(0 ${-cek * 0.42})`}>
+          {/* Mert'in başı (çenelerin arasında) */}
+          <ellipse cx={0} cy={-0.12} rx={0.085} ry={0.105} />
+          {/* yaratığın kafası: iki yana açılmış çeneler başı sarar; uzun boyun yukarı */}
+          <path d="M -0.02 -0.2 Q -0.2 -0.24 -0.17 -0.04 Q -0.15 0.06 -0.08 0.04 Q -0.12 -0.08 -0.02 -0.12 Z" />
+          <path d="M 0.02 -0.2 Q 0.2 -0.24 0.17 -0.04 Q 0.15 0.06 0.08 0.04 Q 0.12 -0.08 0.02 -0.12 Z" />
+          <path d="M -0.12 -0.18 Q -0.14 -0.42 0 -0.48 Q 0.14 -0.42 0.12 -0.18 Z" />
+          {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={0.02 + i * 0.025} cy={-0.52 - i * 0.075} r={0.032} />)}
+          {/* iğne dişler (siluette çentik) */}
+          {[0, 1, 2, 3].map((i) => <path key={`d${i}`} d={`M ${-0.15 + i * 0.012} ${-0.04 - i * 0.04} l 0.04 0.01 M ${0.15 - i * 0.012} ${-0.04 - i * 0.04} l -0.04 0.01`} stroke="#04030a" strokeWidth={0.008} />)}
         </g>
-        {/* yaratığın kafası: yukarıdan iner, dikey ağız açık, başı kavrar */}
-        <g transform={`translate(${0.02} ${ust - 0.3}) rotate(${8 + ay * 18})`}>
-          <path d="M -0.13 0.2 Q -0.18 -0.04 -0.12 -0.28 Q 0 -0.38 0.12 -0.28 Q 0.18 -0.04 0.13 0.2 L 0.05 0.28 L 0 0.12 L -0.05 0.28 Z" />
-          {/* boyun omurları yukarı */}
-          {[0, 1, 2, 3].map((i) => <circle key={i} cx={0.04 + i * 0.03} cy={-0.36 - i * 0.07} r={0.035} />)}
-        </g>
-        {/* uzun parmaklar omuzları kavrar */}
-        {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 0.32} -0.4 Q ${sd * 0.3} -0.05 ${sd * 0.2} 0.12`} stroke="#05040a" strokeWidth={0.025} fill="none" />)}
       </g>
     </g>
   );
@@ -93,7 +98,7 @@ export const KalpW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
     <g>
       <g style={{ mixBlendMode: "screen" }} opacity={gl * (0.55 + 0.45 * atis)}>
         <defs><radialGradient id="klpG"><stop offset="0" stopColor="#ffd060" stopOpacity={0.85} /><stop offset="0.5" stopColor="#ffb030" stopOpacity={0.3} /><stop offset="1" stopColor="#ffb030" stopOpacity={0} /></radialGradient></defs>
-        <circle cx={x} cy={y - 20 * k * 100} r={300 * k * 100} fill="url(#klpG)" />
+        <circle cx={x} cy={y - 30 * k} r={260 * k} fill="url(#klpG)" />
       </g>
       <g transform={`translate(${x} ${y}) scale(${k * sc})`}>
         <path d="M -10 -46 C -40 -52 -52 -20 -46 6 C -40 34 -14 52 4 58 C 30 44 50 16 46 -12 C 42 -40 18 -50 6 -44 Z" fill="#d8a838" stroke="#5a3a08" strokeWidth={3} />
@@ -184,7 +189,7 @@ export const SacTeli: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => (
       const [x, y] = yanP(X + 0.03 * Math.sin((tg - t0) * 4) * (1 - u), Yy, Z);
       const k = pxm(X, Yy, Z);
       const L = 0.22 * k;
-      return <path key={i} d={`M ${x} ${y} q ${L * 0.3} ${L * 0.25 * Math.sin(tg * 3)} ${L * 0.5} ${L * 0.5} t ${L * 0.4} ${L * 0.3}`} stroke="#f2f4f6" strokeWidth={Math.max(1.5, k * 0.003)} fill="none" opacity={0.95} />;
+      return <path key={i} d={`M ${x} ${y} q ${L * 0.3} ${L * 0.25 * Math.sin(tg * 3)} ${L * 0.5} ${L * 0.5} t ${L * 0.4} ${L * 0.3}`} stroke="#f2f4f6" strokeWidth={Math.max(3, k * 0.005)} fill="none" opacity={0.95} />;
     })}
   </g>
 );
@@ -216,7 +221,7 @@ export const MertElYakin: React.FC<{ tg: number; t0: number }> = ({ tg, t0 }) =>
   return (
     <g>
       <defs>
-        <radialGradient id="meI" gradientUnits="userSpaceOnUse" cx={560} cy={980} r={900}><stop offset="0" stopColor="#9aa8c0" /><stop offset="0.6" stopColor="#3a4250" /><stop offset="1" stopColor="#0c0e14" /></radialGradient>
+        <radialGradient id="meI" gradientUnits="userSpaceOnUse" cx={560} cy={980} r={900}><stop offset="0" stopColor="#c4cede" /><stop offset="0.6" stopColor="#6a7484" /><stop offset="1" stopColor="#1c2028" /></radialGradient>
         <filter id="meB"><feGaussianBlur stdDeviation="10" /></filter>
       </defs>
       <rect x={-600} y={-400} width={2280} height={2720} fill="url(#meI)" />
@@ -246,7 +251,7 @@ export const MertElYakin: React.FC<{ tg: number; t0: number }> = ({ tg, t0 }) =>
         <path d="M -60 -30 Q -20 -70 30 -60" stroke="#ffffff" strokeWidth={6} fill="none" opacity={0.35} />
       </g>
       {/* soğuk tepe ışığı */}
-      <rect x={-600} y={-400} width={2280} height={2720} fill="#5a70b8" opacity={0.18} style={{ mixBlendMode: "multiply" }} />
+      <rect x={-600} y={-400} width={2280} height={2720} fill="#5a70b8" opacity={0.08} style={{ mixBlendMode: "multiply" }} />
     </g>
   );
 };
