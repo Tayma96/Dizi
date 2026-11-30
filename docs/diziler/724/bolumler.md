@@ -414,3 +414,6 @@ Notlar: B10 doğaçlama izni (senarist yardımcısı + görüntü yönetmeni). G
 > Böyle vahşet sahneleri insta ve tiktokta ceza yiyebilir o yüzden gölgede yaşanacak.
 
 Notlar: ton TAM KORKU (mizah yok). Vahşet (ısırma sonrası koparma, kan) gölgede/siluette; kan yalnız Ece'nin yüzüne sıçrama. "tabanın içinden" = tavanın içinden (Elif tavandan geçerek kaçar). Elif'in kalbi: altın, organ biçiminde.
+
+## Bölüm 10, Parça 3 (kullanıcının metni AYNEN, 30 Kasım 2026)
+> Ece yerde diz çökmüş beklerken depo kapısı açılır, 6 tane bahçe cin cücesi girer markete ve cesedi depoya götürür.
