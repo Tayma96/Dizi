@@ -26,3 +26,8 @@
 ## Komutlar
 - Kare kolajı: `node tools/kareler.mjs 724-10-p1 0 out/b10/x.png <sn...> --olcek=0.2 --sutun=10 [--yeniden]` (10'dan fazla kare tek çağrıda bozuluyor).
 - Render (onaydan sonra): `npx remotion render src/index.ts GKK-B1 out/724-10-p1-ham.mp4 --concurrency=4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --props='{"episodeId":"724-10-p1","part":0}'` → `ffmpeg -i ... -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k ../bolumler/724-10-p1.mp4`
+
+## v2 durumu (30 Kasım)
+- Üretici v2 bloğu `tools/b10_p1.py` içinde ("v2 (çok kurulum)"): 27 kurulum (`cek(...)` = yanKam), karakterler `yerW`, güvercin `guvYon` (kameraya göre otomatik profil/önden/arkadan), eşyalar kafaların üstünde.
+- Motor: Inserts18 yan+yanKam dalı (derinlik sıralaması + tezgâh örtme testi, kameranın arkasındaki karakter/eşya çizilmez), güvercin PROFİL görünüşü (`GuvercinProfil`), dünya koordinatlı tüy/pul/serpantin/tekme bacağı, SirtEce omuz üstü (`sirtEceW`), tezgâh yazısı arkadan görünmez, GİRİŞ/saat düz.
+- Kolaj: dizi-studio/out/b10-p1-kontrol3.png (14 kare). Tam render alınmadı (onay bekliyor).

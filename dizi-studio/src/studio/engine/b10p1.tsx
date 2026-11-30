@@ -87,8 +87,9 @@ export const GuvercinYan: React.FC<{ p: Prm; tg: number; katman: "arka" | "on" }
   const arka = aralik(p.guvTezArka, tg);
   if ((katman === "arka") !== arka) return null;
   const [X, Y, Z] = kfS(p.guvYer, tg, [0, 0, 0]);
+  if (yanD(X, Z, Y + 0.2) < 0.3) return null;
   const [x, y] = yanP(X, Y, Z);
-  const s = (1600 * 0.45) / yanD(X, Z) / GUV_H;
+  const s = (yanF() * 0.45) / yanD(X, Z, Y + 0.2) / GUV_H;
   const d = guvDurum(p, tg);
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})`}>
@@ -103,8 +104,9 @@ export const GuvercinGolge: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const [X, Y, Z] = kfS(p.guvYer, tg, [0, 0, 0]);
   const zem = k1(p.guvZemin, tg, 0);
   if (Y - zem < 0.03) return null;
+  if (yanD(X, Z, zem) < 0.3) return null;
   const [x, y] = yanP(X, zem, Z);
-  const r = (1600 * 0.2) / yanD(X, Z) * Math.max(0.4, 1 - (Y - zem) * 0.8);
+  const r = (yanF() * 0.2) / yanD(X, Z, zem) * Math.max(0.4, 1 - (Y - zem) * 0.8);
   return <ellipse cx={x} cy={y} rx={r} ry={r * 0.22} fill="#000" opacity={0.22} />;
 };
 /** kapi görünümü: güvercin ekran px'inde: guvKapi [[t, x, y, boyPx]] */
@@ -155,8 +157,9 @@ export const Ucanlar: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
           X += a * Math.sin(tg * 31 + i); Y += a * 0.7 * Math.sin(tg * 27 + i * 2);
           r += 9 * Math.sin(tg * 23 + i);
         }
+        if (yanD(X, Z, Y) < 0.6) return null;
         const [x, y] = yanP(X, Y, Z);
-        const pm = 1600 / yanD(X, Z);
+        const pm = yanF() / yanD(X, Z, Y);
         const b = ESYA[o.tip] ?? ESYA.kutu;
         return <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})`}><EsyaCiz tip={o.tip} renk={o.renk ?? "#d8402e"} w={b.w * pm} h={b.h * pm} /></g>;
       })}
@@ -168,8 +171,9 @@ export const SakizStand: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   if (!p.stand) return null;
   const [X, Z] = p.stand.yer as number[];
   const don = k1(p.stand.don, tg, 0);
+  if (yanD(X, Z, 1.0) < 0.4) return null;
   const [x, y] = yanP(X, 0.95, Z);
-  const pm = 1600 / yanD(X, Z);
+  const pm = yanF() / yanD(X, Z, 1.0);
   const W = 0.26 * pm, H = 0.34 * pm;
   const c = Math.cos((don * Math.PI) / 180);
   const renk = ["#e8a628", "#2f9e5a", "#e86a9a", "#2f6fd0"];

@@ -472,8 +472,8 @@ export const Market724YanTezgah: React.FC<{ sars?: number; frame: number }> = ({
       <path d={qZ(Z1, X1, X2, 0, H - 0.05)} fill="#c63c22" stroke="#2a1410" strokeWidth={5} />
       <path d={qX(X2, Z1, Z2, 0, H - 0.05)} fill="#9a2c18" stroke="#2a1410" strokeWidth={5} />
       <path d={qZ(Z1 - 0.001, X1, X2, H - 0.12, H - 0.05)} fill="#000" opacity={0.18} />
-      <text transform={zMatris(Z1 - 0.002, -0.55, 0.42, 0.0034)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={60} fill="#fff4ea">CAN MARKET</text>
-      <text transform={zMatris(Z1 - 0.002, -0.55, 0.22, 0.0034)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={46} fill="#fff4ea">7/24</text>
+      {CAM.z < Z1 ? <><text transform={zMatris(Z1 - 0.002, -0.55, 0.42, 0.0034)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={60} fill="#fff4ea">CAN MARKET</text>
+      <text transform={zMatris(Z1 - 0.002, -0.55, 0.22, 0.0034)} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={46} fill="#fff4ea">7/24</text></> : null}
       {/* üst tabla */}
       <path d={plW([[X1, H, Z1 - 0.03], [X2 + 0.03, H, Z1 - 0.03], [X2 + 0.03, H, Z2], [X1, H, Z2]])} fill="#f2f0ea" stroke="#5a4a40" strokeWidth={4} />
       <path d={plW([[X1, H, Z1 - 0.03], [X2 + 0.03, H, Z1 - 0.03], [X2 + 0.03, H - 0.05, Z1 - 0.03], [X1, H - 0.05, Z1 - 0.03]])} fill="#dcd8cc" stroke="#5a4a40" strokeWidth={3} />

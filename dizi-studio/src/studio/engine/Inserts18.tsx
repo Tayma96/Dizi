@@ -375,6 +375,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     const q = q0 as Prm;
     if (q?.yerW && view === "yan") {
       const [X, Z, boy, hav] = kf(q.yerW, tg, [0, 0, 1.62, 0]);
+      if (yanD(X, Z, boy * 0.5) < 0.35) continue;   // kameranın arkasında / dibinde: çizilmez
       const [x, y, sz] = yanIsaret(X, Z, boy);
       const pxm = sz * 0.765 / (boy * 0.93);
       K[ad] = { ...q, yer: [[0, x, y - hav * pxm, sz]] };
