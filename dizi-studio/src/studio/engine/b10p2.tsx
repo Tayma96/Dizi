@@ -257,26 +257,47 @@ export const CesetW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }
   if (p.cesetYol && tg >= p.cesetYol[0][0]) { [X, Z, Y0, aci, gor] = kfS(p.cesetYol, tg, [X, Z, 0, aci, 1]); }
   if (gor < 0.02) return null;
   const a = (aci * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
-  // yerel: u beden ekseni (omuz → ayak), v yan
-  const W = (u: number, v: number, y = 0.02): [number, number] => yanP(X + u * ca - v * sa, y + Y0, Z + u * sa + v * ca);
-  const pl = (pts: [number, number][]) => `M ${pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" L ")} Z`;
-  const gov = pl([W(0, -0.22, 0.12), W(0.62, -0.18, 0.12), W(0.62, 0.18, 0.12), W(0, 0.22, 0.12)]);
-  const bac1 = pl([W(0.6, -0.17, 0.08), W(1.45, -0.2, 0.06), W(1.45, -0.05, 0.06), W(0.6, -0.01, 0.08)]);
-  const bac2 = pl([W(0.6, 0.01, 0.08), W(1.4, 0.1, 0.06), W(1.4, 0.25, 0.06), W(0.6, 0.17, 0.08)]);
-  const kol = pl([W(0.05, 0.22, 0.06), W(0.25, 0.62, 0.05), W(0.32, 0.6, 0.05), W(0.12, 0.2, 0.06)]);
-  const el = W(0.3, 0.68, 0.04);
+  // B10 P3: HACİMLİ ceset: yuvarlak uçlu silindirler (gövde, bacaklar, kollar), derinliğe göre sıralı; u beden ekseni, v yan, y yukarı
+  const Wd = (u: number, v: number, y: number): [number, number, number] => [X + u * ca - v * sa, y + Y0, Z + u * sa + v * ca];
+  const tasiniyor = Y0 > 0.02;
+  const pxmW = (q: [number, number, number]) => Math.abs(yanP(q[0], q[1] + 0.5, q[2])[1] - yanP(q[0], q[1] - 0.5, q[2])[1]);
+  type Sil = { a: [number, number, number]; b: [number, number, number]; r: number; f: string; k: string };
+  const S: Sil[] = [
+    { a: Wd(0.7, -0.1, 0.08), b: Wd(1.4, -0.11, 0.07), r: 0.075, f: "#3a5682", k: "#22324e" },       // bacaklar (kot)
+    { a: Wd(0.7, 0.1, 0.08), b: Wd(1.36, 0.12, 0.07), r: 0.075, f: "#38527c", k: "#22324e" },
+    { a: Wd(1.42, -0.11, 0.06), b: Wd(1.52, -0.11, 0.08), r: 0.06, f: "#e8e8e8", k: "#a8a8a8" },     // ayakkabılar
+    { a: Wd(1.38, 0.12, 0.06), b: Wd(1.48, 0.12, 0.08), r: 0.06, f: "#e8e8e8", k: "#a8a8a8" },
+    { a: Wd(0.08, 0, 0.11), b: Wd(0.62, 0, 0.1), r: 0.17, f: "#34466a", k: "#1e2840" },              // gövde (lacivert gömlek)
+    { a: Wd(-0.03, 0, 0.12), b: Wd(0.03, 0, 0.12), r: 0.055, f: "#4a0a10", k: "#22040a" },            // boyun kütüğü
+  ];
+  if (tasiniyor) {   // kollar aşağı sarkar, eller ucunda
+    S.push({ a: Wd(0.1, -0.22, 0.12), b: Wd(0.14, -0.27, -0.38), r: 0.05, f: "#2c3a5a", k: "#1a2238" });
+    S.push({ a: Wd(0.1, 0.22, 0.12), b: Wd(0.16, 0.27, -0.36), r: 0.05, f: "#2c3a5a", k: "#1a2238" });
+    S.push({ a: Wd(0.14, -0.27, -0.4), b: Wd(0.15, -0.27, -0.5), r: 0.045, f: "#d8b898", k: "#a88868" });
+    S.push({ a: Wd(0.16, 0.27, -0.38), b: Wd(0.17, 0.27, -0.48), r: 0.045, f: "#d8b898", k: "#a88868" });
+  } else {           // yerde: bir kol yana açılmış
+    S.push({ a: Wd(0.1, 0.2, 0.06), b: Wd(0.45, 0.5, 0.05), r: 0.05, f: "#2c3a5a", k: "#1a2238" });
+    S.push({ a: Wd(0.45, 0.5, 0.05), b: Wd(0.55, 0.62, 0.04), r: 0.045, f: "#d8b898", k: "#a88868" });
+    S.push({ a: Wd(0.12, -0.2, 0.06), b: Wd(0.5, -0.26, 0.05), r: 0.05, f: "#2c3a5a", k: "#1a2238" });
+  }
+  const sirali = S.map((q) => { const m: [number, number, number] = [(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, (q.a[2] + q.b[2]) / 2]; return { ...q, z: yanD(m[0], m[2], m[1]), m }; })
+    .sort((p1, p2) => p2.z - p1.z);
+  const golge = tasiniyor ? null : `M ${[Wd(-0.05, -0.28, 0.004), Wd(1.6, -0.28, 0.004), Wd(1.6, 0.36, 0.004), Wd(-0.05, 0.36, 0.004)].map((q) => { const r = yanP(q[0], q[1] - Y0, q[2]); return `${r[0].toFixed(1)} ${r[1].toFixed(1)}`; }).join(" L ")} Z`;
   return (
     <g opacity={gor}>
-      <path d={bac1} fill="#3a4a66" stroke="#0a0c10" strokeWidth={3} />
-      <path d={bac2} fill="#34445e" stroke="#0a0c10" strokeWidth={3} />
-      {[W(1.45, -0.12, 0.05), W(1.4, 0.17, 0.05)].map((q, i) => <ellipse key={i} cx={q[0]} cy={q[1]} rx={14} ry={8} fill="#e8e8e8" stroke="#0a0c10" strokeWidth={2} />)}
-      <path d={gov} fill="#1f2a3c" stroke="#0a0c10" strokeWidth={3} />
-      <path d={kol} fill="#d8b898" stroke="#0a0c10" strokeWidth={3} />
-      <circle cx={el[0]} cy={el[1]} r={8} fill="#d8b898" stroke="#0a0c10" strokeWidth={2} />
-      <path d={gov} fill="#000" opacity={0.45} />
-      {(() => { const a0 = W(0, 0, 0.12), a1 = W(0.5, 0, 0.12); return <defs><linearGradient id="csL" gradientUnits="userSpaceOnUse" x1={a0[0]} y1={a0[1]} x2={a1[0]} y2={a1[1]}><stop offset="0" stopColor="#020204" stopOpacity={1} /><stop offset="1" stopColor="#020204" stopOpacity={0} /></linearGradient></defs>; })()}
-      <path d={gov} fill="url(#csL)" />
-
+      {golge ? <path d={golge} fill="#000" opacity={0.28} /> : null}
+      {sirali.map((q, i) => {
+        const [ax, ay] = yanP(...q.a), [bx, by] = yanP(...q.b);
+        const w = Math.max(2, 2 * q.r * pxmW(q.m));
+        const d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${bx.toFixed(1)} ${by.toFixed(1)}`;
+        return (
+          <g key={i}>
+            <path d={d} stroke="#0a0c10" strokeWidth={w + 5} strokeLinecap="round" fill="none" />
+            <path d={d} stroke={q.f} strokeWidth={w} strokeLinecap="round" fill="none" />
+            <path d={d} stroke={q.k} strokeWidth={w * 0.35} strokeLinecap="round" fill="none" opacity={0.55} transform={`translate(0 ${(w * 0.25).toFixed(1)})`} />
+          </g>
+        );
+      })}
     </g>
   );
 };
