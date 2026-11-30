@@ -449,6 +449,156 @@ ORTAK["eceBacak"] = [[R3(TEKME - 0.12), round(hip[0], 1), round(hip[1], 1), roun
                      [R3(TEKME + 0.7), round(hip[0], 1), round(hip[1], 1), round(pm, 1), 20]]
 
 
+# ================================================================== v2 (çok kurulum): karakterler dünya konumunda (yerW), çekim başına kamera (yanKam)
+# Kurallar: herkes yere basar (yerW → derinlikle boy/gölge), çizim sırası derinliğe göre (motor), eşyalar yüzlerin önünden geçmez.
+W_ECE, W_ECE2 = (1.47, 1.74), (1.55, 1.45)          # depo kapısının önü → tekme için bir adım öne
+W_MERT = (-0.6, 1.28)                              # kasada (tezgâhın arkası), Ece'den ~2 m
+W_EL0, W_EL1, W_EL2 = (-0.72, 1.55), (-0.1, 1.56), (-0.16, 1.64)   # Mert'in arkası → yanına süzülür → tiksinip geri süzülür
+HAVm = 0.1
+
+
+def gor(ch, yerW):
+    """el anahtarlarını rig birimine çevir (el() çıktısı ekran; v2'de doğrudan göreli [dx,dy])"""
+    ch = dict(ch)
+    ch["yerW"] = yerW
+    ch.pop("yer", None)
+    return ch
+
+
+def rel(k):
+    return [[t, x, y] for t, x, y in k]
+
+
+# --- Ece (eller göreli, rig birimi)
+EL_Lr = KF().a(0, -205, -500).a(L["E2"] - 0.2, -205, -500).a(L["E2"] + 0.45, -30, -600)
+EL_Rr = KF().a(0, 150, -560).a(L["E2"] - 0.15, 150, -560).a(L["E2"] + 0.5, 30, -600)
+for i in range(7):
+    t = L["E3"] + i * 0.3
+    EL_Lr.a(t, -32, -600 + (3 if i % 2 else -3))
+    EL_Rr.a(t, 32, -600 + (-3 if i % 2 else 3))
+EL_Lr.a(ZIL + 0.6, -30, -600).a(ZIL + 1.2, -118, -430)
+EL_Rr.a(ZIL + 0.6, 30, -600).a(ZIL + 1.2, 112, -420)
+EL_Rr.a(L["E4"] + 0.1, 112, -420).a(ws("E4", 0), 175, -520).a(ve("E4") + 0.5, 175, -520).a(ve("E4") + 1.0, 112, -420)
+EL_Lr.a(SON, -118, -430)
+EL_Rr.a(L["E6"] + 0.2, 112, -420).a(ws("E6", 1), 200, -560).a(we("E6", 4), 230, -540).a(ve("E6") + 0.3, 112, -420).a(SON, 112, -420)
+ECE2 = gor({**ECE, "elL": EL_Lr.s(), "elR": EL_Rr.s(), "elGoreli": True},
+           [[0, *W_ECE, 1.6, 0], [50.6, *W_ECE, 1.6, 0], [51.3, *W_ECE2, 1.6, 0], [SON, *W_ECE2, 1.6, 0]])
+MERT2 = gor({**MERT, "elL": [[0, -118, -420]], "elR": [[0, 100, -430]], "elGoreli": True}, [[0, *W_MERT, 1.75, 0]])
+ELIF2 = gor({**ELIF, "elL": [[0, -150, -560], [T_SUZ0, -150, -560], [T_SUZ1, -112, -430]] + [[R3(46.9 + i * 0.3), -112, -430 + (12 if i % 2 else 0)] for i in range(10)],
+             "elR": [[0, 108, -430], [19.5, 108, -430], [20.3, 175, -560], [DUS - 0.2, 180, -565], [DUS + 0.4, 108, -430]], "elGoreli": True},
+            [[0, *W_EL0, 1.66, 0], [T_SUZ0, *W_EL0, 1.66, 0], [T_SUZ1, *W_EL1, 1.66, 0], [T_HAV0, *W_EL1, 1.66, 0], [T_HAV1, *W_EL1, 1.66, HAVm],
+             [46.9, *W_EL1, 1.66, HAVm], [47.7, *W_EL2, 1.66, HAVm + 0.02], [SON, *W_EL2, 1.66, HAVm + 0.02]])
+# Elif'in bakışı: Ece sağında (çoğu kamerada); B9 tablosu korunur
+
+# --- güvercin (dünya metresi) + yön (derece: 0 doğu, 90 kuzey)
+G2 = {k: v for k, v in G.items() if not k.startswith("guvKapi")}
+GY = KF()
+GY.a(26.0, 5.15, 0, -1.9).a(30.3, 2.3, 0, 0.15)                                  # girişten Ece'ye doğru yürür
+GY.a(30.55, 2.0, 0.4, 0.2).a(30.85, 1.4, 1.3, 0.25).a(31.12, 1.08, 0.95, 0.3)    # kalkış → tezgâha konar
+GY.a(31.5, 0.96, 0.95, 0.58).a(31.62, 0.94, 0.93, 0.66).a(31.78, 0.93, 0.62, 0.72)   # kayar, arka kenardan düşer
+for i in range(6):
+    t = 31.9 + i * 0.2
+    GY.a(t, 0.93, 0.62 + (0.035 if i % 2 else 0), 0.72)
+GY.a(33.1, 0.93, 0.63, 0.72).a(33.45, 0.93, 0.95, 0.62).a(34.15, 1.05, 0.95, 0.42)
+GY.a(42.6, 1.05, 0.95, 0.42).a(42.95, 1.28, 0.95, 0.45)
+GY.a(43.05, 1.34, 1.02, 0.55).a(43.55, 1.52, 0.42, 0.9).a(43.88, 1.6, 0.0, 1.05)
+GY.a(TEKME, 1.6, 0.0, 1.05).a(TEKME + 0.35, 2.3, 0.9, 0.55).a(TEKME + 1.2, 3.4, 1.3, -0.6).a(55.9, 5.6, 1.25, -1.9)
+G2["guvYer"] = GY.s()
+G2["guvVar"] = [[26.0, 56.0]]
+G2["guvTezArka"] = [[31.66, 33.32]]
+G2["guvYon"] = [[0, 144], [30.3, 144], [30.5, 120], [31.1, 100], [31.7, 100], [33.6, 100], [34.2, 72], [42.6, 72], [42.65, 10], [43.0, 20], [43.9, 72],
+                [TEKME, 72], [TEKME + 0.1, -30], [56.0, -36]]
+G2.pop("guvArka", None)
+G2["guvKafa"] = G["guvKafa"]
+G2["guvYaw"] = [[0, 0]]
+
+# --- uçan eşyalar: yüzlerin önünden geçmez; kafaların ÜSTÜNDE ve yanlarda asılı kalır
+UCAN.clear()
+for i in range(9):                                  # sigara dolabı (Mert'in solu, yukarı)
+    X0, Y0 = -1.3 + (i % 3) * 0.2, 1.25 + (i // 3) * 0.22
+    esya("sigara", RENK[i % 8], [X0, Y0, 1.82], [X0 - 0.35 + 0.04 * i, 2.0 + 0.05 * (i % 4), 1.5 - 0.06 * i], T_KALK + 0.11 * i, 0.0, (i * 77) % 360 - 180)
+for i in range(4):                                  # kazı kazan kartları (yukarı)
+    esya("kart", ["#f2c830", "#3ab86a", "#e8402e", "#2a7ad8"][i], [0.05 + i * 0.1, 1.45, 1.84], [0.25 + i * 0.2, 2.1 + 0.08 * i, 1.6], T_KALK + 0.25 + 0.15 * i, 0.0, 40 * i - 60, 0.03)
+for i in range(5):                                  # tezgâhtaki stand (sağ uçta, yukarı)
+    esya("sakiz" if i % 2 else "cikolata", RENK[(i + 3) % 8], [0.05 + 0.04 * i, 1.08, 0.3], [0.5 + 0.12 * i, 2.05 + 0.08 * i, 0.25 + 0.06 * i], T_KALK + 0.4 + 0.1 * i, 0.97, (i * 53) % 180 - 90, 0.03)
+UCAN.append({"tip": "cips", "renk": "#d8402e", "k": [[R3(CIPS_VUR - 0.32), -1.35, 1.78, 1.32, 0], [CIPS_VUR, -0.74, 1.74, 1.26, 40], [R3(CIPS_VUR + 0.3), -0.9, 2.25, 1.2, 140],
+                                                    [R3(ZIL), -0.95, 2.25, 1.2, 160], [R3(DUS), -0.95, 2.25, 1.2, 160], [R3(DUS + 0.45), -0.95, 0.97, 0.5, 250]],
+             "sal": [R3(CIPS_VUR + 0.3), R3(ZIL), 0.02]})
+esya("cips", "#2f6fd0", [0.3, 1.1, 0.4], [-0.2, 2.25, 0.9], T_KALK + 0.7, 0.97, 25, 0.03, gec=T_PIT, zem=(-0.25, 0.35))
+for i in range(3):
+    esya("kutu", ["#c81e2a", "#2a8a4a", "#2a5ad8"][i], [0.9 + 0.12 * i, 1.0, 0.3], [0.9 + 0.2 * i, 1.95 + 0.1 * i, 0.2], T_KALK + 0.55 + 0.12 * i, 0.97, 30 * i, 0.03)
+STAND = {"yer": [0.05, 0.3], "don": [[0, 0], [T_KALK + 0.3, 0], [ZIL, 900], [SON, 900]]}
+
+# --- kamera kurulumları: [x, y, z, hedefX, hedefY, hedefZ, odak, roll]
+YK = []
+
+
+def cek(t0, t1, a, b=None):
+    """çekim: t0'da a kurulumu, t1'e kadar b'ye kayar (yoksa sabit); kesmede önceki anahtar t0−0.004'e taşınır"""
+    if YK:
+        YK.append([R3(t0 - 0.004)] + YK[-1][1:])
+    YK.append([R3(t0)] + list(a) + [960])
+    if b:
+        YK.append([R3(t1 - 0.004)] + list(b) + [960])
+
+
+KUR = []
+
+
+def gorunum(t, v):
+    KUR.append([R3(t), v])
+
+
+gorunum(0, "yan")
+cek(0, 2.75, (-1.05, 1.7, -2.9, 0.45, 1.2, 1.4, 820, 0), (-0.85, 1.66, -2.55, 0.45, 1.2, 1.4, 860, 0))                     # A kuruluş (ön planda flu reyon)
+cek(2.75, 7.0, (0.85, 1.48, -0.3, -0.1, 1.5, 1.56, 1750, 0), (0.85, 1.48, -0.3, -0.1, 1.5, 1.56, 2150, 0))                  # B Elif solo: yavaş itiş
+cek(7.0, 12.1, (0.85, 1.48, -0.3, -0.1, 1.5, 1.56, 2150, 0), (0.85, 1.5, -0.3, -0.1, 1.6, 1.56, 2150, 0))
+cek(12.1, 13.25, (0.85, 1.5, -0.3, -0.1, 1.6, 1.56, 2150, 0), (0.85, 1.5, -0.3, -0.1, 0.9, 1.56, 2150, 0))                  # aşağı tilt
+gorunum(13.25, "ayak")
+gorunum(17.0, "yan")
+cek(17.0, 20.05, (1.22, 1.5, 0.3, 1.47, 1.48, 1.74, 1850, 0), (1.22, 1.5, 0.3, 1.47, 1.48, 1.74, 2100, 0))                  # D Ece MCU
+cek(20.05, 21.3, (-3.6, 2.92, -4.2, 0.4, 0.6, 1.0, 820, 0), (-3.5, 2.9, -4.0, 0.4, 0.6, 1.0, 860, 0))                       # E tavan yüksek açı
+cek(21.3, 22.05, (-0.55, 1.62, -0.25, -0.6, 1.62, 1.28, 2000, 0))                                                         # F Mert MCU (cips)
+cek(22.05, ZIL, (0.8, 1.5, -0.2, 1.47, 1.42, 1.74, 1650, 7), (0.8, 1.5, -0.2, 1.47, 1.42, 1.74, 1750, 7))                  # G dutch dua
+cek(ZIL, 24.95, (4.4, 1.75, -2.0, 0.2, 1.15, 1.2, 700, 0), (4.3, 1.74, -1.9, 0.2, 1.15, 1.2, 720, 0))                      # H girişten içeri: asılı kalan her şey
+cek(24.95, 25.95, (-0.6, 1.62, 0.05, -0.6, 1.62, 1.28, 2300, 0))                                                          # I Mert göz bebekleri
+cek(25.95, 26.5, (1.45, 1.52, 1.5, 5.4, 1.45, -1.9, 1150, 0))                                                             # J Ece POV giriş → aşağı tilt
+cek(26.5, 28.55, (1.45, 1.52, 1.5, 5.4, 1.45, -1.9, 1150, 0), (1.45, 1.52, 1.5, 3.4, 0.15, -0.6, 1500, 0))
+cek(28.55, 30.4, (4.0, 0.25, -0.3, 1.5, 0.5, 1.0, 850, 0), (3.9, 0.25, -0.2, 1.5, 0.55, 1.0, 870, 0))                      # K yer seviyesi
+cek(30.4, 34.75, (2.6, 1.35, -1.2, 1.0, 1.0, 0.5, 1150, 0), (2.5, 1.35, -1.1, 0.98, 1.05, 0.5, 1200, 0))                   # L kalkış/konma/tutunma
+cek(34.75, 37.7, (2.3, 1.12, 0.0, 0.9, 1.15, 0.5, 1250, 0), (2.25, 1.12, 0.02, 0.9, 1.15, 0.5, 1330, 0))                  # M profil iki kişilik
+cek(37.7, 39.1, (0.7, 1.12, 0.05, 1.47, 1.45, 1.74, 1350, 0))                                                             # N kuşun omzu üstünden Ece
+cek(39.1, L["E4"], (1.9, 1.1, 0.15, 1.05, 1.15, 0.45, 1400, 0))                                                            # O kuş profil yakın
+cek(L["E4"], R3(ve("E4") + 0.15), (1.3, 1.5, 0.4, 1.47, 1.5, 1.74, 2100, 0))                                               # P "Ne?"
+cek(R3(ve("E4") + 0.15), 42.55, (1.4, 1.45, 1.6, 1.05, 1.08, 0.42, 1500, 0))                                               # Q Ece'nin gözünden kuş (kafa yatırır)
+cek(42.55, 44.55, (3.0, 1.35, -0.6, 1.4, 0.6, 0.9, 1000, 0))                                                               # R paraşüt iniş
+cek(44.55, 46.85, (1.55, 0.3, 0.25, 1.55, 1.1, 1.74, 950, 0), (1.55, 0.3, 0.3, 1.55, 1.12, 1.74, 1000, 0))                 # S alçak: kuşun sırtı, Ece dev
+cek(46.85, 48.4, (0.6, 1.5, -0.1, -0.15, 1.5, 1.62, 1600, 0))                                                              # T Elif tiksinir
+cek(48.4, 49.9, (1.85, 1.45, 1.82, 1.6, 0.35, 1.05, 1100, 0))                                                              # U Ece'nin omzu üstünden kuş
+cek(49.9, L["E5"], (1.25, 1.45, 0.55, 1.47, 1.47, 1.74, 1900, -5))                                                         # V Ece öfke (dutch)
+cek(L["E5"], R3(TEKME - 0.12), (1.62, 0.3, 0.45, 1.55, 1.2, 1.5, 1050, 0))                                                 # W alçak açı Ece
+cek(R3(TEKME - 0.12), R3(TEKME + 0.75), (2.4, 0.45, 1.85, 1.55, 0.35, 1.1, 1150, 0))                                        # X tekme
+cek(R3(TEKME + 0.75), 56.95, (2.0, 1.5, 0.6, 5.4, 1.2, -1.9, 1100, 0))                                                     # Y kuş kapıdan çıkar
+cek(56.95, R3(ve("E6") + 0.25), (1.2, 1.5, 0.5, 1.55, 1.5, 1.45, 1850, 0), (1.2, 1.5, 0.5, 1.55, 1.5, 1.45, 1950, 0))      # Z E6
+cek(R3(ve("E6") + 0.25), 61.75, (-0.1, 1.6, -1.6, 0.9, 1.2, 1.6, 900, 0), (-0.05, 1.6, -1.45, 0.9, 1.2, 1.6, 930, 0))     # AA kanca: depo kapısı aralık
+cek(61.75, 62.45, (-0.6, 1.62, 0.05, -0.6, 1.62, 1.28, 2300, 0))                                                          # AB Mert göz bebekleri
+gorunum(62.45, "saat")
+CAMv2 = {"yan": [[0, 540, 960, 1.0]], "ayak": CAM["ayak"], "saat": CAM["saat"]}
+ODAKv2 = [[0, 0], [2.74, 0], [2.75, 1], [13.24, 1], [13.25, 0], [46.84, 0], [46.85, 0.8], [48.39, 0.8], [48.4, 0]]
+GIZLE = [[25.95, 28.55], [R3(ve("E4") + 0.15), 42.55], [48.4, 49.9], [R3(TEKME - 0.12), R3(TEKME + 0.75)]]
+TUYW = [[R3(TEKME + 0.05), 1.66, 0.35, 1.0, 0.34, 1.0], [R3(TEKME + 0.12), 1.7, 0.5, 0.95, 0.5, 0.8], [R3(L["E6"] - 0.3), 1.8, 1.8, 1.3, 1.6, 0.8]]
+PULW = [[R3(11.3 + 0.13 * i), -0.1 + 0.02 * ((i * 7) % 5 - 2), 1.36 + HAVm * min(1, max(0, (11.3 + 0.13 * i - T_HAV0) / (T_HAV1 - T_HAV0))), 1.5] for i in range(10)]
+SERPW = [[20.35, 21.25, 1.9, 0.9, -2.5, 2.5], [22.08, R3(ZIL - 0.05), 0.75, 1.25, 0.3, 2.6]]
+EBW = [[R3(TEKME - 0.12), 1.55, 0.86, 1.45, -8], [R3(TEKME - 0.05), 1.55, 0.86, 1.45, -32], [TEKME, 1.55, 0.86, 1.45, 8], [R3(TEKME + 0.2), 1.55, 0.86, 1.45, 50],
+       [R3(TEKME + 0.7), 1.55, 0.86, 1.45, 18]]
+ORTAK = {**ORTAK, **G2, "kurgu": KUR, "cam": CAMv2, "yanKam": YK, "kar": {"yan": {"ece": ECE2, "mert": MERT2, "kadin": ELIF2}}, "ucan": UCAN, "stand": STAND,
+         "odak": ODAKv2, "odakKirpW": [0.15, 0.95, 0.65], "eceGizle": GIZLE, "eceBacakW": EBW, "eceBacakVar": [[R3(TEKME - 0.12), R3(TEKME + 0.75)]],
+         "tuyW": TUYW, "pulW": PULW, "serpW": SERPW, "reyon": [[-3.6, -1.5, -2.2]], "reyonBlur": [[0, 6]], "reyonAra": [[0, 2.75]],
+         "sirtEceW": [[0, 1.47, 1.52, 1.74, 0.12, 1]], "sirtEceAra": [[48.4, 49.9]], "kapi": KAPI}
+for _k in ("serp", "tuy", "tuyKapi", "pul", "eceBacak", "odakKirp"):
+    ORTAK.pop(_k, None)
+
+
 def E(t, isim, vol=0.5, **kw):
     return {"name": isim if "/" in isim else f"efekt/{isim}", "at": R3(t), "volume": vol, **kw}
 

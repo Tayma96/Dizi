@@ -66,20 +66,20 @@ const guvDurum = (p: Prm, tg: number) => {
     kanat: ka, kanatAci: aci, kafaYat: k1(p.guvKafa, tg, 0), don: k1(p.guvDon, tg, 0), sark: k1(p.guvSark, tg, 0), ez: k1(p.guvEz, tg, 0),
     arkadan: aralik(p.guvArka, tg), yaw: k1(p.guvYaw, tg, 0), hiz, adim: tg * 2 * Math.PI * 2.2, viseme: vis, bak: [bx, by] as [number, number],
     kose: k1(p.guvKose, tg, 0), kapak: k1(p.guvKapak, tg, 0), kas: k1(p.guvKas, tg, 0), elTit: k1(p.guvElTit, tg, 0), kizar: k1(p.guvKizar, tg, 0),
-    profil: guvProfil(p, tg),
+    ...(() => { const y = guvYonu(p, tg); return y ? { profil: y.profil, arkadan: y.arka, yaw: y.yaw } : { profil: 0 }; })(),
   };
 };
 /** B10 v2: güvercinin dünyadaki yönü (guvYon [[t, derece]]; 0 = +X doğu, 90 = +Z kuzey) → o anki kamerada profil/önden/arkadan */
 let _kamYaw = 0;
 export const guvKamYaw = (y: number) => { _kamYaw = y; };
-const guvProfil = (p: Prm, tg: number): number => {
-  if (!p.guvYon) return 0;
+const guvYonu = (p: Prm, tg: number): { profil: number; arka: boolean; yaw: number } | null => {
+  if (!p.guvYon) return null;
   const yon = k1(p.guvYon, tg, 0);
-  // kameraya göre: göreli açı r (0 = kameraya dönük); |sin r| büyükse profil
-  const r = ((yon - _kamYaw + 540) % 360) - 180;   // kamYaw: kameranın baktığı yön (derece, aynı eksen)
-  const s = Math.sin((r * Math.PI) / 180);
-  if (Math.abs(s) < 0.5) return 0;
-  return s > 0 ? -1 : 1;
+  // göreli açı r = kuşun yönü − kameranın bakış yönü: 0 → sırtı bize, ±180 → yüzü bize, ±90 → profil
+  const r = (((yon - _kamYaw + 540) % 360) - 180) * Math.PI / 180;
+  const s = Math.sin(r), c = Math.cos(r);
+  if (Math.abs(s) >= 0.55) return { profil: s > 0 ? -1 : 1, arka: false, yaw: 0 };
+  return { profil: 0, arka: c > 0, yaw: c > 0 ? 0 : -s * 0.9 };
 };
 /** yan görünüm: güvercin dünya konumunda (X, Y, Z metre); katman "arka" = tezgâhın ARKASINDA çizilir */
 export const GuvercinYan: React.FC<{ p: Prm; tg: number; katman: "arka" | "on" }> = ({ p, tg, katman }) => {

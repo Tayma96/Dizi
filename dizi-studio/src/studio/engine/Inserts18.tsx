@@ -23,7 +23,7 @@ import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanI
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
-import { AyakYakin, EceBacak, EceBacakW, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
+import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
 import { NahEller, nahGeo } from "./nahEl";
@@ -367,6 +367,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   if (view === "yan") {
     const yk = p.yanKam ? kf(p.yanKam, tg, [1.9, 1.45, -3.4, 1.0, 1.45, 1.0, 1600, 0]) : null;
     yanKamAyarla(yk ? { x: yk[0], y: yk[1], z: yk[2], hx: yk[3], hy: yk[4], hz: yk[5], f: yk[6], roll: yk[7], vy: yk[8] ?? 960 } : undefined);
+    if (yk) guvKamYaw((Math.atan2(yk[5] - yk[2], yk[3] - yk[0]) * 180) / Math.PI);
   }
   const K0 = (p.kar?.[view] ?? {}) as Prm;
   const K: Prm = {};
@@ -518,9 +519,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             <SerpantinW p={p} tg={tg} />
           </SVG>
         </div>
-        {odak > 0.01 && kadin ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rimF, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${kf1(p.odakKirp, tg, 1500)}px, -600px ${kf1(p.odakKirp, tg, 1500)}px)` }}>{kadin.govde}{kadin.on}</div> : null}
+        {odak > 0.01 && kadin ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rimF, clipPath: (() => { const yy = p.odakKirpW ? yanP(p.odakKirpW[0], p.odakKirpW[1], p.odakKirpW[2])[1] : 2400; return `polygon(-600px -400px, 1680px -400px, 1680px ${yy}px, -600px ${yy}px)`; })() }}>{kadin.govde}{kadin.on}</div> : null}
         <SVG><PullarW p={p} tg={tg} /></SVG>
-        {p.reyon ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px) brightness(0.8)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
+        {p.reyon && aralik(p.reyonAra ?? [[-99, 999]], tg) ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px) brightness(0.8)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
         {sirt ? (() => { const [sx2, sy2] = yanP(sirt[0], sirt[1], sirt[2]); const sc = (yanF() * sirt[3]) / yanD(sirt[0], sirt[2], sirt[1]) / 156; return <OnPlan karanlik={0.75} bulan={6}><SirtEce x={sx2} y={sy2} s={sc} yon={sirt[4] ?? 1} /></OnPlan>; })() : null}
       </>
     );
