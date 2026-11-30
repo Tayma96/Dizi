@@ -202,7 +202,7 @@ export const Ev724SalonBG: React.FC<{ frame: number; odaKapi: number }> = ({ oda
 );
 
 /** Sofra (FG): masa örtüsü, tabaklar, ekmek, çay bardakları, peynir, domates, zeytin kâsesi (zeytin: kalan sayı) */
-export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: number; yukari?: number; tabak1?: boolean }> = ({ tabak2, zeytin, yukari = 0, tabak1 = true }) => (
+export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: number; yukari?: number; tabak1?: boolean; caylar?: boolean }> = ({ tabak2, zeytin, yukari = 0, tabak1 = true, caylar = true }) => (
   <g transform={`translate(0 ${-yukari})`}>
     {/* sarkıt lamba */}
     <path d="M 540 0 V 330" stroke="#3a2a1c" strokeWidth={5} />
@@ -221,7 +221,7 @@ export const Ev724SalonFG: React.FC<{ frame: number; tabak2: boolean; zeytin: nu
     <path d="M 470 1560 L 590 1560 L 575 1600 L 485 1600 Z" fill="#b8844c" stroke="#5a3a1c" strokeWidth={4} />
     <path d="M 482 1562 Q 500 1525 530 1540 Q 560 1520 582 1560 Z" fill="#e8b878" stroke="#8a5a2a" strokeWidth={3} />
     {/* çay bardakları */}
-    {[[245, 1555], [850, 1555]].map(([x, y], i) => (
+    {(caylar ? [[245, 1555], [850, 1555]] : []).map(([x, y], i) => (
       <g key={i}><path d={`M ${x - 14} ${y - 40} Q ${x - 6} ${y - 20} ${x - 12} ${y} L ${x + 12} ${y} Q ${x + 6} ${y - 20} ${x + 14} ${y - 40} Z`} fill="#b8401a" opacity={0.85} stroke="#7a2a10" strokeWidth={3} />
         <ellipse cx={x} cy={y + 6} rx={22} ry={6} fill="#e8e4da" stroke="#9a9488" strokeWidth={2} /></g>
     ))}

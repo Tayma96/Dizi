@@ -36,6 +36,8 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
     cur.push(w);
   }
   if (cur.length) chunks.push(cur);
+  // sozBekle (opt-in): sesin başındaki nefes/hıçkırık boyunca altyazı gösterilmez, ilk kelimeyle gelir
+  if ((beat as { sozBekle?: boolean }).sozBekle && words.length && time < words[0].start - 0.1) return null;
   let ci = chunks.findIndex((c) => time < c[c.length - 1].end + 0.05);
   if (ci < 0) ci = chunks.length - 1;
   const chunk = chunks[ci];

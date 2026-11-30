@@ -81,7 +81,7 @@ const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean }> = ({ S, E, H, w, renk, manset, el, poz, ayna }) => {
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje }) => {
   // kontrol noktası: eğri dirsekten geçsin (Q eğrisi orta noktası = E)
   const C: V2 = [2 * E[0] - (S[0] + H[0]) / 2, 2 * E[1] - (S[1] + H[1]) / 2];
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} Q ${C[0].toFixed(1)} ${C[1].toFixed(1)} ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
@@ -92,7 +92,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} />
+      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} oje={oje} />
     </g>
   );
 };
@@ -455,7 +455,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
-        body: aralik(q.yuru, tg) ? "walk" : aralik(q.otur, tg) ? "sit" : undefined, tears: q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
+        body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
         gesture: q.jest ? (basamak<string | null>(q.jest, tg, null) ?? undefined) as never : undefined,
         sweat: aralik(q.ter, tg) || undefined, pale: q.solgun ? kfD1(q.solgun, tg, 0) || undefined : undefined,
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,
@@ -505,15 +505,15 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
           E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
         }
         r = { E, H: [hx, hy] };
-        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
+        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
-        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
+        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
-        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} />);
+        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
       }
       H = r.H;
     } else {

@@ -256,7 +256,7 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
   );
 };
 
-export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el?: string; elYok?: boolean; poz?: string; ayna?: boolean }> = ({ S, E, H, w, renk, manset, el, elYok, poz, ayna }) => {
+export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el?: string; elYok?: boolean; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, elYok, poz, ayna, oje }) => {
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} L ${E[0].toFixed(1)} ${E[1].toFixed(1)} L ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
   const ang = Math.atan2(H[1] - E[1], H[0] - E[0]);
   const mx = H[0] - Math.cos(ang) * w * 0.55, my = H[1] - Math.sin(ang) * w * 0.55;
@@ -265,7 +265,7 @@ export const Kol: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={OUT} strokeWidth={w * 2 + w * 0.36} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      {elYok ? null : <El H={H} ang={ang} w={w * 0.82} ten={el ?? "#d8a47c"} poz={poz} ayna={ayna} />}
+      {elYok ? null : <El H={H} ang={ang} w={w * 0.82} ten={el ?? "#d8a47c"} poz={poz} ayna={ayna} oje={oje} />}
     </g>
   );
 };
