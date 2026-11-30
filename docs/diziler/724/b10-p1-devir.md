@@ -31,3 +31,4 @@
 - Üretici v2 bloğu `tools/b10_p1.py` içinde ("v2 (çok kurulum)"): 27 kurulum (`cek(...)` = yanKam), karakterler `yerW`, güvercin `guvYon` (kameraya göre otomatik profil/önden/arkadan), eşyalar kafaların üstünde.
 - Motor: Inserts18 yan+yanKam dalı (derinlik sıralaması + tezgâh örtme testi, kameranın arkasındaki karakter/eşya çizilmez), güvercin PROFİL görünüşü (`GuvercinProfil`), dünya koordinatlı tüy/pul/serpantin/tekme bacağı, SirtEce omuz üstü (`sirtEceW`), tezgâh yazısı arkadan görünmez, GİRİŞ/saat düz.
 - Kolaj: dizi-studio/out/b10-p1-kontrol3.png (14 kare). Tam render alınmadı (onay bekliyor).
+- Render: bolumler/724-10-p1.mp4 (63,8 sn, −14,4 LUFS). Son kolaj: dizi-studio/out/b10-p1-son.png.
