@@ -230,6 +230,13 @@
   "loop": false,
   "desc": "ElevenLabs SFX: eerie supernatural transformation: deep sub swell, reversed whispers, hair rustling, skin crackling, horror"
  },
+ "efekt/b10e_fermuar": {
+  "file": "ses/efekt/b10e_fermuar.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: zipper of a stuffed duffel bag getting stuck, then forced closed"
+ },
  "efekt/b10e_kalp": {
   "file": "ses/efekt/b10e_kalp.mp3",
   "category": "efekt",
@@ -257,6 +264,13 @@
   "duration": 5.0,
   "loop": false,
   "desc": "ElevenLabs SFX: poltergeist in a shop: low rumbling wind, shelves rattling, objects whirling in the air, fluorescent lights buzzing and flickering"
+ },
+ "efekt/b10e_poset": {
+  "file": "ses/efekt/b10e_poset.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: paper bakery bag rustling"
  },
  "efekt/b10e_sangir": {
   "file": "ses/efekt/b10e_sangir.mp3",

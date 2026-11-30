@@ -215,10 +215,17 @@ export const KalpW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 };
 
 /** para çantası: Ece'nin önüne bırakılır; aralık, bantta 50.000 okunur */
-export const CantaW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+/** B10 P4: elde taşınan çantanın konumu (derinlik sıralaması için); yerdeyse null */
+export const cantaTasinan = (p: Prm, tg: number): { X: number; Z: number } | null => {
   if (!p.canta || tg < p.canta[0][0]) return null;
-  const [X, Z, d] = kfS(p.canta, tg, [0, 0, 1]);
-  const Y = 0.55 * (1 - d) * (1 - d);
+  const [X, Z, , Yel = -1] = kfS(p.canta, tg, [0, 0, 1, -1]);
+  return Yel >= 0.05 ? { X, Z } : null;
+};
+export const CantaW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }> = ({ p, tg, katman = "zemin" }) => {
+  if (!p.canta || tg < p.canta[0][0]) return null;
+  if ((katman === "zemin") === !!cantaTasinan(p, tg)) return null;
+  const [X, Z, d, Yel = -1] = kfS(p.canta, tg, [0, 0, 1, -1]);
+  const Y = Yel >= 0 ? Yel : 0.55 * (1 - d) * (1 - d);     // B10 P4: 4. değer verilirse elde taşınan yükseklik
   if (yanD(X, Z, Y) < 0.3) return null;
   const [x, y] = yanP(X, Y, Z);
   const k = pxm(X, Y, Z) * 0.001;   // yerel 1000 = 1 m
@@ -298,6 +305,22 @@ export const CesetW: React.FC<{ p: Prm; tg: number; katman?: "zemin" | "liste" }
           </g>
         );
       })}
+    </g>
+  );
+};
+
+/** B10 P4: deste para (dünya nesnesi) [[t, X, Y, Z, görünür]] */
+export const DesteW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  if (!p.deste || tg < p.deste[0][0]) return null;
+  const [X, Y, Z, g] = kfS(p.deste, tg, [0, 0, 0, 0]);
+  if (g < 0.05 || yanD(X, Z, Y) < 0.3) return null;
+  const [x, y] = yanP(X, Y, Z);
+  const k = pxm(X, Y, Z) * 0.001;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`} opacity={g}>
+      <rect x={-80} y={-40} width={160} height={70} rx={6} fill="#3a9058" stroke="#0e2a16" strokeWidth={8} />
+      <rect x={-80} y={-14} width={160} height={18} fill="#e8e0c0" stroke="#0e2a16" strokeWidth={4} />
+      <path d="M -70 -30 L 70 -30" stroke="#6ac088" strokeWidth={6} />
     </g>
   );
 };

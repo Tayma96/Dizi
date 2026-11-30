@@ -172,7 +172,7 @@ const TvMini: React.FC<{ mod: number; tt: number; frame: number }> = ({ mod, tt,
 export const yanTvRenk = (mod: number) => (mod < 0.5 ? "#5a7ad8" : mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#c050ff");
 
 /** B10: doğu duvarında giriş: iki sürgülü cam kanat (acik 0..1), dışarıda gece sokağı + sodyum lamba, üstte LED saat */
-const GirisKapi: React.FC<{ acik: number; fl: number; saat: string }> = ({ acik, fl, saat }) => {
+const GirisKapi: React.FC<{ acik: number; fl: number; saat: string; gun?: number }> = ({ acik, fl, saat, gun = 0 }) => {
   const Z1 = -2.7, Z2 = -1.1, H = 2.2, X = DOGU - 0.005, m = (Z1 + Z2) / 2, w = (Z2 - Z1) / 2;
   const sl = w * 0.96 * Math.min(1, Math.max(0, acik));
   const xM = (Zc: number, Y: number, ol: number) => {
@@ -184,6 +184,8 @@ const GirisKapi: React.FC<{ acik: number; fl: number; saat: string }> = ({ acik,
       {/* dışarısı */}
       <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, H, Z2], [X, H, Z1]])} fill="#0e1424" />
       <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, 0.55, Z2], [X, 0.55, Z1]])} fill="#2a2a30" />
+      {gun > 0.01 ? <path d={plW([[X, 0.55, Z1], [X, 0.55, Z2], [X, H, Z2], [X, H, Z1]])} fill="#a8cce8" opacity={0.85 * gun} /> : null}
+      {gun > 0.01 ? <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, 0.55, Z2], [X, 0.55, Z1]])} fill="#c8b8a0" opacity={0.7 * gun} /> : null}
       <path d={plW([[X, 1.2, m - 0.25], [X, 1.2, m + 0.25], [X, 2.1, m + 0.4], [X, 2.1, m - 0.4]])} fill="#ff9a40" opacity={0.28} />
       <path d={plW([[X, 0, Z1], [X, 0, Z2], [X, 0.06, Z2], [X, 0.06, Z1]])} fill="#ffb060" opacity={0.35} />
       {/* sürgülü kanatlar */}
@@ -241,7 +243,7 @@ export const Market724YanReyon: React.FC<{ raflar?: number[][] }> = ({ raflar = 
     </g>
   );
 };
-export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0 }) => {
+export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0 }) => {
   const [ex, ez] = kenar(acik);
   const a = kanatAci(acik);
   const ic = Math.min(1, acik * 6); // depo ışığı (aralıkta bile parlak)
@@ -312,8 +314,10 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
       <path d={plW([[-3.6, 0.45, GUNEY + 0.01], [3.4, 0.45, GUNEY + 0.01], [3.4, 2.6, GUNEY + 0.01], [-3.6, 2.6, GUNEY + 0.01]])} fill="#101624" />
       {[-2.2, -0.8, 0.6, 2.0].map((X) => <path key={`vc${X}`} d={plW([[X - 0.03, 0.45, GUNEY + 0.02], [X + 0.03, 0.45, GUNEY + 0.02], [X + 0.03, 2.6, GUNEY + 0.02], [X - 0.03, 2.6, GUNEY + 0.02]])} fill="#9aa2a8" />)}
       <path d={plW([[-1.0, 0.45, GUNEY + 0.015], [1.6, 0.45, GUNEY + 0.015], [1.6, 2.6, GUNEY + 0.015], [-1.0, 2.6, GUNEY + 0.015]])} fill="#e88a3a" opacity={0.12} />
+      {gun > 0.01 ? <path d={plW([[-3.6, 0.45, GUNEY + 0.016], [3.4, 0.45, GUNEY + 0.016], [3.4, 2.6, GUNEY + 0.016], [-3.6, 2.6, GUNEY + 0.016]])} fill="#a8cce8" opacity={0.85 * gun} /> : null}
+      {gun > 0.01 ? <path d={plW([[-3.6, 0.45, GUNEY + 0.017], [3.4, 0.45, GUNEY + 0.017], [3.4, 1.4, GUNEY + 0.017], [-3.6, 1.4, GUNEY + 0.017]])} fill="#ffc88a" opacity={0.5 * gun} /> : null}
       {/* B10: GİRİŞ (doğu duvarı, sürgülü cam kapı; dışarıda sodyum sokak ışığı) */}
-      <GirisKapi acik={girisAcik} fl={fl} saat={saat} />
+      <GirisKapi acik={girisAcik} fl={fl} saat={saat} gun={gun} />
       {/* süpürgelik */}
       <path d={qZ(WZ - 0.005, -4, DX1 - 0.07, 0, 0.1)} fill="#9aa2a8" />
       <path d={qZ(WZ - 0.005, DX2 + 0.07, DOGU, 0, 0.1)} fill="#9aa2a8" />
@@ -455,7 +459,7 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
           <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanSpill)" opacity={0.35 * Math.min(1, acik * 1.2)} />
         </g>
       ) : null}
-      <Market724YanDetay frame={frame} fl={fl} />
+      <Market724YanDetay frame={frame} fl={fl} gun={gun} />
     </g>
   );
 };
@@ -485,7 +489,7 @@ const yaziOk = (X: number, Y: number, Z: number) => {
   const [x, y] = yanP(X, Y, Z);
   return x > -150 && x < 1230 && y > -150 && y < 2070;
 };
-export const Market724YanDetay: React.FC<{ frame: number; fl?: number }> = ({ frame, fl = 1 }) => {
+export const Market724YanDetay: React.FC<{ frame: number; fl?: number; gun?: number }> = ({ frame, fl = 1, gun = 0 }) => {
   const X = DOGU - 0.006;
   // yağmur çizgileri (cam ardında, aşağı kayar)
   const yagmur = (Z1: number, Z2: number, Xw: number, anahtar: string) =>
@@ -498,6 +502,8 @@ export const Market724YanDetay: React.FC<{ frame: number; fl?: number }> = ({ fr
     <g key={k}>
       <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 2.5, Z2], [X, 2.5, Z1]])} fill="#0e1628" />
       <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 1.0, Z2], [X, 1.0, Z1]])} fill="#ff9a40" opacity={0.16} />
+      {gun > 0.01 ? <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 2.5, Z2], [X, 2.5, Z1]])} fill="#a8cce8" opacity={0.85 * gun} /> : null}
+      {gun > 0.01 ? <path d={plW([[X, 0.4, Z1], [X, 0.4, Z2], [X, 1.3, Z2], [X, 1.3, Z1]])} fill="#ffc88a" opacity={0.55 * gun} /> : null}
       {yagmur(Z1 + 0.05, Z2 - 0.05, X, k)}
       <path d={plW([[X - 0.01, 0.4, Z1], [X - 0.01, 0.4, Z2], [X - 0.01, 2.5, Z2], [X - 0.01, 2.5, Z1]])} fill="#a8c4d8" opacity={0.12} stroke="#8a9298" strokeWidth={6} />
     </g>
