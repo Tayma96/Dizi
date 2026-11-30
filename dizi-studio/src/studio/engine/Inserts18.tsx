@@ -17,7 +17,7 @@
  * ===================================================================================== */
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
-import { Market724BG, Market724FG, SokakSabah } from "../sets/market724";
+import { EkmekReyonu, Market724BG, Market724FG, SokakSabah } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
 import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
@@ -470,6 +470,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             <rect x={0} y={596} width={1080} height={18} fill="#9aa2a8" />
             {/* camda kayan floresan yansıması (ikincil hareket) */}
             {[0, 1].map((i) => <path key={i} d={`M ${(tg * 40 + i * 520) % 1300 - 200} 420 l 160 760`} stroke="#ffffff" strokeWidth={26} opacity={0.05} />)}
+            {/* B10 P4: ekmek reyonu dükkânın içinde: camın ardındakiler onun ARKASINDA kalır */}
+            <EkmekReyonu />
           </SVG>
         ) : null}
         {!dis && view === "kapi" ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>{kar(ece)}</div> : null}

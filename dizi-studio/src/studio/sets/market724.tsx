@@ -414,6 +414,17 @@ const GenelFG: React.FC<MarketProps> = () => (
 /* =================================== KAPI =================================== */
 // Kasanın yanından kapıya bakış. Duvar düzlemi: tavan y=380, zemin y=1250 (3 m → 290 px/m). Kaçış noktası (540, 786).
 const KVY = 786, KFL = 1250, KS = 290;
+/** ekmek reyonu (kapı görünümü, sol, camın önünde): B10 P4'te camın ardındakilerin üstüne yeniden çizilir */
+export const EkmekReyonu: React.FC = () => (
+  <g>
+    <path d="M 0 840 L 240 860 L 250 1330 L 0 1350 Z" fill="#b07838" stroke="#5a3a18" strokeWidth={6} />
+    {[990, 1150].map((y) => <path key={y} d={`M 0 ${y} L 246 ${y + 8}`} stroke="#5a3a18" strokeWidth={10} />)}
+    {[0, 1, 2].map((i) => [960, 1120, 1290].map((y) => <ellipse key={`${i}${y}`} cx={50 + i * 72} cy={y - 18} rx={32} ry={20} fill="#f2d49a" stroke="#9a6a2a" strokeWidth={3} />))}
+    <rect x={10} y={866} width={220} height={40} fill="#f8f4e8" stroke="#5a3a18" strokeWidth={3} />
+    <text x={120} y={896} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#5a3a18">TAZE EKMEK</text>
+  </g>
+);
+
 const KapiBG: React.FC<MarketProps> = ({ frame, doorOpen, saat, iz, turb, dis, kepenkKatman, yagmur }) => {
   const fl = flicker(frame, turb);
   const op = Math.max(0, Math.min(1, doorOpen));
@@ -478,12 +489,7 @@ const KapiBG: React.FC<MarketProps> = ({ frame, doorOpen, saat, iz, turb, dis, k
       {/* ters neon (sağ cam) */}
       <rect x={850} y={560} width={200} height={60} rx={12} fill="#ff4a8a" opacity={0.12} />
       <text x={950} y={604} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={40} fill="#ff6aa0" transform="scale(-1 1) translate(-1900 0)">AÇIK 7/24</text>
-      {/* ekmek reyonu (sol, camın önünde) */}
-      <path d="M 0 840 L 240 860 L 250 1330 L 0 1350 Z" fill="#b07838" stroke="#5a3a18" strokeWidth={6} />
-      {[990, 1150].map((y) => <path key={y} d={`M 0 ${y} L 246 ${y + 8}`} stroke="#5a3a18" strokeWidth={10} />)}
-      {[0, 1, 2].map((i) => [960, 1120, 1290].map((y) => <ellipse key={`${i}${y}`} cx={50 + i * 72} cy={y - 18} rx={32} ry={20} fill="#f2d49a" stroke="#9a6a2a" strokeWidth={3} />))}
-      <rect x={10} y={866} width={220} height={40} fill="#f8f4e8" stroke="#5a3a18" strokeWidth={3} />
-      <text x={120} y={896} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#5a3a18">TAZE EKMEK</text>
+      <EkmekReyonu />
       {/* zemin */}
       <rect y={KFL} width={W} height={H - KFL} fill="url(#k724zem)" />
       {[-6, -4, -2, 0, 2, 4, 6].map((k) => <path key={k} d={`M ${540 + k * 90} ${KFL} L ${540 + k * 90 + ((540 + k * 90 - 540) * (H - KFL)) / (KFL - KVY)} ${H}`} stroke="#b2b8b4" strokeWidth={3} />)}
