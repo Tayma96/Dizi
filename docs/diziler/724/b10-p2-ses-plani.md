@@ -47,7 +47,7 @@ Ham dosyaların hiçbiri silinmedi.
 | 31,6-42,6 | Müzik yok | Kaçış, tırmalama; Y1 müziksiz ve kuru |
 | 42,6-43,9 | `sub_kabaran`, öğürmede kesilir | Ece cesedi görür |
 | 47,2-49,6 | `motif_bozuk` (−16), tırmalama dönünce **ölü kesilir** | Leitmotif kilit anda, bozulmuş |
-| 49,6-53,5 | Müzik yok; son 1,25 sn yalnız oda tonu | Kanca: sting yok, sessizlik |
+| 49,6-53,5 | Müzik yok; son 1,1 sn yalnız oda tonu + ensede nefes/fısıltı | Kanca: sting yok; korkuyu ensedeki nefes taşır |
 
 ## Saniye saniye zaman çizelgesi
 Replik hizaları: **L1** B_01 27,50-30,14 (Tamam 27,54 · al 28,18 · Tamaam 28,98-30,10) · **Y1** B_03 37,30-39,78 (Anlaşmamızın 37,30 · karşılığı 38,10 · olarak 38,66 · ödemen 38,92-39,50) · **E1** B_05 43,90-46,98 (öğürmeler 44,0 / 44,7 / 45,6).
@@ -68,22 +68,27 @@ Replik hizaları: **L1** B_01 27,50-30,14 (Tamam 27,54 · al 28,18 · Tamaam 28,
 |  2.00 | efekt | `b10p2_takilma_3.mp3` | -7 dB (0.45) | +0.00 |  | Stop-motion takılma 6 (+floresan pırpırı) |
 |  2.40 | efekt | `b10p2_role_kapa.mp3` | -6 dB (0.50) | +0.00 |  | Röle 'tık': ışık SÖNER, her şey susar |
 |  2.42 | ortam | `b8_market_gece.mp3` | -38 dB (0.01) | +0.00 | off 2.42, dur 0.38, fi 0.005, fo 0.005 | Işık sönük: neredeyse sessiz |
+|  2.48 | efekt | `b10p2_ense_nefes_al.mp3` | +0 dB (1.00) | binaural 150°→175° | dur 0.32, fo 0.02 | KARANLIKTA ensede nefes; sting keser |
 |  2.80 | ortam | `b8_market_gece.mp3` | -10 dB (0.32) | +0.00 | off 2.8, dur 12.25, fi 0.005, fo 0.005 | Ortam döner; 15,05'te ÖLÜ KESİLİR |
 |  2.80 | efekt | `b10p2_role_ac.mp3` | -6 dB (0.50) | +0.00 |  | Röle 'tık-tık', ışık pırpırla yanar |
 |  2.80 | muzik | `b10p2_sting_ani.mp3` | +0 dB (1.00) | +0.00 |  | JUMP SCARE: Elif tavan köşesinde |
 |  2.85 | ortam | `b10_vizilti.mp3` | -18 dB (0.13) | +0.00 | off 2.85, dur 12.2, fi 0.03, fo 0.005 | Floresan (röle açılınca) |
 |  3.00 | muzik | `b10p2_drone_alt.mp3` | -16 dB (0.16) | +0.00 | dur 9.6, fi 2.0, fo 0.005, rampa -16→-10 dB | Alçak drone kabarır; 12,6'da ölü kesilir |
+|  3.05 | efekt | `b10p2_ense_fisilti_1.mp3` | +2 dB (1.26) | binaural 250°→180°→120° | dur 0.85, fo 0.05 | Ece'nin eli kolda: kulağın arkasında soldan sağa fısıltı; çığlık keser |
 | **2) Isırık ifşası** | | | | | | |
 |  3.55 | efekt | `b8y_kol_gicirti.mp3` | -12 dB (0.25) | -0.10 | dur 0.45, fo 0.1 | Ece'nin eli kapı kolunu bastırır (yarıda kalır) |
 |  3.90 | efekt | `b10_hayalet_ciglik_tiz.mp3` | -3 dB (0.71) | -0.35 |  | Elif'in TİZ çığlığı |
 |  5.00 | muzik | `b10p2_drone_metal.mp3` | -22 dB (0.08) | +0.00 | off 2.0, dur 7.6, fi 2.5, fo 0.005, rampa -22→-15 dB | Metal drone katmanı |
 |  5.90 | efekt | `b10p2_cene_dus.mp3` | -6 dB (0.50) | +0.15 |  | Mert'in çenesi ip kopmuş gibi düşer |
+|  6.20 | efekt | `b10p2_ense_fisilti_2.mp3` | +0 dB (1.00) | binaural 250°→180°→110°→160° | dur 2.7, fo 0.03 | Isırık ifşası: ensede dolaşan fısıltı; gözler kilitlenince SUSAR |
 |  6.30 | efekt | `b10p2_damar.mp3` | -12 dB (0.25) | +0.15 |  | Diş izi, kararmış damarlar yayılır |
+|  7.60 | efekt | `b10p2_ense_dudak.mp3` | -4 dB (0.63) | binaural 170°→190° |  | Kulak dibinde dudak/dil şıpırtısı |
 |  8.00 | efekt | `b10p2_goz_kayma.mp3` | -14 dB (0.20) | +0.15 |  | Göz bebekleri ayrı ayrı kayar |
 |  9.00 | efekt | `b10p2_goz_kilit.mp3` | -6 dB (0.50) | +0.15 |  | İki göz aynı anda Ece'ye KİLİTLENİR |
 |  9.20 | efekt | `b10_zombi_hirilti_bogaz.mp3` | -5 dB (0.56) | +0.15 |  | Boğazdan hırıltı (çene oynamaz) |
 | 10.00 | efekt | `b10p2_parmak_citlama.mp3` | -8 dB (0.40) | +0.20 |  | Parmaklar eklem eklem çıtlar |
 | 11.00 | muzik | `b10p2_riser_ters.mp3` | -6 dB (0.50) | +0.00 |  | Ters şişme, kapı açılışında ölü kesilir |
+| 11.05 | efekt | `b10p2_ense_nefes_ver.mp3` | -2 dB (0.79) | binaural 120°→200° |  | Elif ensede yavaşça soluk verir, sonra Mert'i iter |
 | 11.60 | efekt | `b10_esinti.mp3` | -14 dB (0.20) | -0.30 |  | Elif tasma çözer gibi iter |
 | **3) Kapı, ısırma, gölge, kopma → SESSİZLİK** | | | | | | |
 | 12.00 | efekt | `b10_firlama.mp3` | -6 dB (0.50) | +0.15 |  | Mert atılır |
@@ -161,13 +166,40 @@ Replik hizaları: **L1** B_01 27,50-30,14 (Tamam 27,54 · al 28,18 · Tamaam 28,
 | 49.60 | ortam | `b8_market_gece.mp3` | -13 dB (0.22) | +0.00 | off 49.6, dur 3.9, fo 0.3, rampa -13→-19 dB | Tırmalama dönerken ortam çekilir |
 | 49.60 | efekt | `b10p2_tirmalama_gelen.mp3` | -4 dB (0.63) | -0.40→+0.00 |  | Tırmalama geri gelir, tam Ece'nin üstünde DURUR (52,25) |
 | 50.50 | efekt | `el_nefes_tutma.mp3` | -8 dB (0.40) | -0.10 |  | Ece nefesini tutar |
-| 52.25-53.50 | — | — | — | — | yalnız oda tonu + vızıltı | Tırmalama durdu; omza saç teli düşer (sessiz); KESME 53,50 |
+| 52.40 | efekt | `b10p2_ense_nefes_al.mp3` | -6 dB (0.50) | binaural 200°→165° |  | KANCA: saç teli düşerken tam ensede nefes |
+| 53.05 | efekt | `b10p2_ense_dudak.mp3` | -12 dB (0.25) | binaural 170° | dur 0.1 | Dudak tıkı |
+| 53.12 | efekt | `b10p2_ense_hece.mp3` | -9 dB (0.35) | binaural 165° | dur 0.3, fo 0.04 | Tek fısıltı hecesi; 53,5'te KESME |
+| 53.50 | — | — | — | — | | KESME (fısıltı hecesinin hemen ardından) |
+
+## Ensede gezen sesler (Elif'in hayaleti, binaural) · 30 Kasım 2026 eki
+Kullanıcı isteği (genel yönetmen aktardı): "o ensede gezen sesler". Hepsi **ücretsiz**: `tools/ses_kutuphanesi.py` → `e_b10p2_ense`. Fısıltılar Elif'in kendi repliği B_01'den (bizim ElevenLabs üretimimiz) LPC ile fısıltıya çevrilip ters ve kırpık hecelere bölündü. Whisper hiçbir sözcük çıkaramadı, yani anlaşılmaz. **ElevenLabs kredisi harcanmadı.**
+- Kaynaklar (mono): `b10p2_ense_fisilti_1` (1,6 sn), `b10p2_ense_fisilti_2` (3,0 sn), `b10p2_ense_hece` (0,3 sn), `b10p2_ense_nefes_al` (0,9 sn), `b10p2_ense_nefes_ver` (1,3 sn, titrek), `b10p2_ense_dudak` (3 ıslak tık).
+- Konum `tools/b10p2_miks.py` içindeki `binaural()` ile verilir. Açı: 0° ön, 90° sağ, 180° tam arka, 270° sol.
+  - ITD: uzak kulağa 0,5 ms'ye kadar gecikme.
+  - Uzak kulakta baş gölgesi: 2,5 kHz alçak geçiren, −6 dB.
+  - Arkadan gelme hissi: iki kulakta 4,5 kHz üstü kısma.
+  - Kulaklıkta kafanın arkasında dolaşır. Hoparlörde/mono'da faz sorunu ölçülmedi: mono toplam L ve R ile aynı seviyede kalıyor. Orada yakın, kuru fısıltı olarak duyulur.
+- **Binaural yalnız ön-mikste (`b10p2_kok`, `b10p2_tam_ref`) var.** Motor bu konumu veremez; olaylar tek tek JSON'a yazılacaksa kök kullanılmalı.
+
+| sn | dosya | seviye | konum | an |
+|---|---|---|---|---|
+| 2,48-2,80 | `b10p2_ense_nefes_al` | 0 dB | 150°→175° (sağ arka → tam arka) | Işık sönükken ensede nefes; jump scare sting'i keser |
+| 3,05-3,90 | `b10p2_ense_fisilti_1` | +2 dB | 250°→180°→120° (sol arkadan sağ arkaya) | Ece'nin eli kolda; Elif'in tiz çığlığı fısıltıyı keser |
+| 6,20-8,90 | `b10p2_ense_fisilti_2` | 0 dB | 250°→180°→110°→160° (dolaşır) | Isırık ifşası; gözler kilitlenince (9,00) birden susar |
+| 7,60 | `b10p2_ense_dudak` | −4 dB | 170°→190° | Kulak dibinde dudak/dil şıpırtısı |
+| 11,05-12,35 | `b10p2_ense_nefes_ver` | −2 dB | 120°→200° | Elif yavaşça soluk verir, ardından Mert'i iter |
+| 52,40-53,30 | `b10p2_ense_nefes_al` | −6 dB | 200°→165° | Kanca: saç teli düşerken tam ensede nefes |
+| 53,05 | `b10p2_ense_dudak` | −12 dB | 170° | Dudak tıkı |
+| 53,12-53,42 | `b10p2_ense_hece` | −9 dB | 165° | Tek fısıltı hecesi; 53,50'de kesme |
+
+Ön-miks sonrası ölçüm: `b10p2_tam_ref` −14,2 LUFS, tepe −1,9 dBTP.
 
 ## Reverb / uzam notları
 - Market içi: kısa, sert fayans yankısı (efektlerde gömülü, 0,3-0,8 sn). Depo içi (ağız, göz kümesi, canavar nefesi): daha karanlık ve uzun (1,0-1,6 sn, tiz sönümlü). Elif'in tiz çığlığı: 1,6 sn depo yankısı.
 - Tavan arkası sesleri (tırmalama, tavan dalgası): mesafeye göre alçak geçiren 3,5 kHz → 0,7 kHz ve seviye düşüşü.
 - Ceset "güm": 500 Hz alçak geçiren, karanlık 1,2 sn yankı (şok altında, kulak çınlarken duyulan ses).
-- Y1 ve kanca son 1,25 sn: yankı ekleme yok, kuru ve yakın.
+- Y1 ve kanca son saniye: yankı ekleme yok, kuru ve yakın.
+- Ensede sesler: tamamen kuru, çok yakın (yakın mikrofon); konum yalnız binaural işlemle verilir.
 
 ## Görüntüyle mutlaka çakışması gereken anlar (görüntü yönetmenine)
 2,40 ışık söner · 2,80 Elif tavan köşesinde · 3,90 çığlık · 5,90 çene düşer · 9,00 gözler kilitlenir · 12,00 Mert atılır / kapı açılır · 13,00 ısırma · 14,60 gölgede kopma · 15,00 kan yüze · 17,55 "güm" (görülmez, Ece irkilir) · 20,00 canavar açılmaya başlar · 22,20 baş floresana çarpar (lamba sallanması 22,3-42,6, sarkaç 1,6 sn) · 23,00 cesede basış · 26,30 boğazdan yakalama · 27,30 / 28,45 / 29,60 kalp atışları (altın ışık) · 30,30 gözler kalbe döner · 30,90 kaçış · 36,60 çanta yere · 42,20 mandal · 43,90 öğürme · 49,60-52,25 tırmalama · 53,50 kesme.
@@ -183,7 +215,8 @@ Replik hizaları: **L1** B_01 27,50-30,14 (Tamam 27,54 · al 28,18 · Tamaam 28,
 8. Cesede basışta çok boğuk bir ıslaklık duyulur (−18 dB; görüntüde kan yok).
 9. Altın kalbin son atışı canavarın avucunda boğulur (30,75).
 10. Bozuk leitmotif: jenerik temanın ilk 5 notası, akordu kaymış çanla Ece'nin yalnızlığında çalar, tırmalama dönünce kesilir.
-11. Kanca: tırmalama tam üstte durur, Ece nefesini tutar, son 1,25 sn'de yalnız oda tonu kalır. Sting yok, kesme sessizlikte.
+11. Kanca: tırmalama tam üstte durur, Ece nefesini tutar; saç teli düşerken tam ensesinde bir nefes, dudak tıkı ve tek fısıltı hecesi; hecenin hemen ardından kesme. Sting yok.
+13. Ensede gezen sesler (yukarıdaki tablo): karanlıkta nefes, kol anında ve ısırık ifşasında dolaşan anlaşılmaz fısıltılar, kancada ensede nefes ve tek hece.
 12. Opsiyon `B_01_bogaz`: Elif'in repliği boğazı sıkılmış gibi işlendi; metin ve zamanlama aynı.
 
 ## Dinleyip onaylanması gerekenler (ben dinleyemiyorum, yalnız ölçtüm)
@@ -191,6 +224,7 @@ Replik hizaları: **L1** B_01 27,50-30,14 (Tamam 27,54 · al 28,18 · Tamaam 28,
 - Kulak çınlaması (7 kHz, −25 dB): telefonda rahatsız etmeyecek ama duyulacak seviyede mi?
 - Jump scare (2,80) ve ısırma (13,00) şiddeti. Isırma şu an en yüksek an; kısa vadeli ölçüm yaklaşık −9 dBFS RMS.
 - B_01 mi, B_01_bogaz mı?
+- Ensede seslerin kulaklıkta arkadan dolaşma hissi ve fısıltıların yeterince anlaşılmaz ama "insan" gelmesi (kulaklıkla dinlenmeli).
 
 ## ElevenLabs seçenekleri (KURU çalıştırma, kredi harcanmadı; yalnız sentez beğenilmezse)
 | İsim | Tarif | Süre | Tahmini kredi |

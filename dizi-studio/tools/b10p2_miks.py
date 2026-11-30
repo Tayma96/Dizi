@@ -134,6 +134,15 @@ OLAYLAR = [
     (48.70, E + "b8y3_nefes_korku.mp3", -8, dict(pan=-0.1, off=2.2, dur=1.6, fo=0.3), "Hıçkırık 2"),
     (49.60, E + "b10p2_tirmalama_gelen.mp3", -4, dict(pan=(-0.4, 0.0)), "Tırmalama geri gelir, tam Ece'nin üstünde DURUR (52,25)"),
     (50.50, E + "el_nefes_tutma.mp3", -8, dict(pan=-0.1), "Ece nefesini tutar"),
+    # --- ENSEDE GEZEN SESLER (Elif'in hayaleti; binaural: az 0 ön, 90 sağ, 180 tam arka, 270 sol) ---
+    (2.48, E + "b10p2_ense_nefes_al.mp3", 0, dict(bin=[150, 175], dur=0.32, fo=0.02), "KARANLIKTA ensede nefes; sting keser"),
+    (3.05, E + "b10p2_ense_fisilti_1.mp3", 2, dict(bin=[250, 180, 120], dur=0.85, fo=0.05), "Ece'nin eli kolda: kulağın arkasında soldan sağa fısıltı; çığlık keser"),
+    (6.20, E + "b10p2_ense_fisilti_2.mp3", 0, dict(bin=[250, 180, 110, 160], dur=2.7, fo=0.03), "Isırık ifşası: ensede dolaşan fısıltı; gözler kilitlenince SUSAR"),
+    (7.60, E + "b10p2_ense_dudak.mp3", -4, dict(bin=[170, 190]), "Kulak dibinde dudak/dil şıpırtısı"),
+    (11.05, E + "b10p2_ense_nefes_ver.mp3", -2, dict(bin=[120, 200]), "Elif ensede yavaşça soluk verir, sonra Mert'i iter"),
+    (52.40, E + "b10p2_ense_nefes_al.mp3", -6, dict(bin=[200, 165]), "KANCA: saç teli düşerken tam ensede nefes"),
+    (53.05, E + "b10p2_ense_dudak.mp3", -12, dict(bin=[170], dur=0.1), "Dudak tıkı"),
+    (53.12, E + "b10p2_ense_hece.mp3", -9, dict(bin=[165], dur=0.3, fo=0.04), "Tek fısıltı hecesi; 53,5'te KESME"),
 ]
 
 
@@ -158,6 +167,26 @@ def kaynak(rel, need):
             out = np.concatenate([out[:-xf], out[-xf:] * (1 - w) + x[:xf] * w, x[xf:]])
         x = out
     return x
+
+
+def binaural(mono, azs):
+    """Basit HRTF benzeri konum: ITD (en çok 0,5 ms), uzak kulakta baş gölgesi (2,5 kHz alçak geçiren, -6 dB),
+    arkadan gelme hissi için iki kulakta 4,5 kHz üstü kısma. azs: zamana yayılan açı noktaları (derece)."""
+    n = len(mono)
+    az = np.radians(np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(azs)), azs))
+    s_, c_ = np.sin(az), np.cos(az)
+    lpf = lambda x, f: sg.sosfilt(sg.butter(2, f / (SR / 2), output="sos"), x)
+    far = lpf(mono, 2500)
+    idx = np.arange(n, dtype=float)
+    out = []
+    for side in (-1, 1):  # sol, sağ
+        w = np.clip(-side * s_, 0, 1)  # bu kulak uzak taraftaysa 0-1
+        y = (mono * (1 - 0.8 * w) + far * 0.8 * w) * 10 ** (-6 * w / 20)
+        y = np.interp(idx - 0.0005 * w * SR, idx, y)
+        b = np.clip(-c_, 0, 1) * 0.6
+        y = y * (1 - b) + lpf(y, 4500) * b
+        out.append(y)
+    return np.stack(out, 1)
 
 
 def pan_egrisi(p, n, t0):
@@ -201,6 +230,8 @@ def render():
         a = (p + 1) * np.pi / 4
         mono = x.mean(1)
         st = np.stack([mono * np.cos(a), mono * np.sin(a)], 1) * np.sqrt(2) if "pan" in o else x
+        if "bin" in o:
+            st = binaural(mono, o["bin"])
         bus[o.get("bus", "efekt")][i0: i0 + m] += st * amp[:, None]
     # müzik diyalog altında ~-7 dB kısılır (motorun otomatik ducking'i ile aynı); 0,15 sn atak, 0,4 sn bırakma
     act = (np.abs(bus["diyalog"]).max(1) > 10 ** (-40 / 20)).astype(float)
@@ -240,7 +271,7 @@ def tablo():
         if "gate" in o:
             ek.append("takılma kapısı")
         p = o.get("pan", 0)
-        ps = "sarkaç" if p == "salla" else (f"{p[0]:+.2f}→{p[1]:+.2f}" if isinstance(p, tuple) else f"{p:+.2f}")
+        ps = ("binaural " + "→".join(f"{z}°" for z in o["bin"])) if "bin" in o else "sarkaç" if p == "salla" else (f"{p[0]:+.2f}→{p[1]:+.2f}" if isinstance(p, tuple) else f"{p:+.2f}")
         print(f"| {t:5.2f} | {o.get('bus', 'efekt')} | `{rel.split('/')[-1]}` | {db:+d} dB ({lin:.2f}) | {ps} | {', '.join(ek)} | {notu} |")
 
 
