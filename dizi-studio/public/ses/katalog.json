@@ -272,6 +272,48 @@
   "loop": false,
   "desc": "B10 P2 (korku): tek eklem çıtlaması 3 (parmak/kol)."
  },
+ "efekt/b10p2_ense_dudak": {
+  "file": "ses/efekt/b10p2_ense_dudak.mp3",
+  "category": "efekt",
+  "duration": 0.55,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): dudak/dil şıpırtısı (3 ıslak tık), kulak dibinde."
+ },
+ "efekt/b10p2_ense_fisilti_1": {
+  "file": "ses/efekt/b10p2_ense_fisilti_1.mp3",
+  "category": "efekt",
+  "duration": 1.63,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): kulak dibinde anlaşılmaz fısıltı (B_01'in ters fısıltısı: 'mamat-la' + 'sss'), 1,4 sn."
+ },
+ "efekt/b10p2_ense_fisilti_2": {
+  "file": "ses/efekt/b10p2_ense_fisilti_2.mp3",
+  "category": "efekt",
+  "duration": 3.02,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): ensede dolaşan uzun fısıltı akışı (6 ters/kırpık hece + 'sss'), ~3 sn."
+ },
+ "efekt/b10p2_ense_hece": {
+  "file": "ses/efekt/b10p2_ense_hece.mp3",
+  "category": "efekt",
+  "duration": 0.34,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): tek fısıltı hecesi (kanca, kesmeden hemen önce)."
+ },
+ "efekt/b10p2_ense_nefes_al": {
+  "file": "ses/efekt/b10p2_ense_nefes_al.mp3",
+  "category": "efekt",
+  "duration": 0.9,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): çok yakın, kuru nefes alma (kulak arkasında)."
+ },
+ "efekt/b10p2_ense_nefes_ver": {
+  "file": "ses/efekt/b10p2_ense_nefes_ver.mp3",
+  "category": "efekt",
+  "duration": 1.3,
+  "loop": false,
+  "desc": "B10 P2 ensede (Elif hayaleti): çok yakın, yavaş ve titrek nefes verme."
+ },
  "efekt/b10p2_gerilme": {
   "file": "ses/efekt/b10p2_gerilme.mp3",
   "category": "efekt",

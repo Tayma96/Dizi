@@ -19,11 +19,11 @@ import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Market724BG, Market724FG } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
-import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanIsaret, yanKamAyarla, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
+import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanIsaret, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
-import { AyakYakin, EceBacak, GuvercinGolge, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
+import { AyakYakin, EceBacak, EceBacakW, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
 import { NahEller, nahGeo } from "./nahEl";
@@ -471,6 +471,59 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {sabriSirt ? <OnPlan><SirtSabri x={sabriSirt[0]} y={sabriSirt[1]} s={sabriSirt[2]} /></OnPlan> : null}
       </>
     );
+  } else if (view === "yan" && p.yanKam) {
+    // B10: çekim başına kamera; karakterler DERİNLİĞE göre sıralanır; kameradan bakınca tezgâhın ardında kalanlar tezgâhtan ÖNCE çizilir
+    const acik = depoAcik ?? 0;
+    const odak = p.odak ? kf1(p.odak, tg, 0) : 0;
+    const rim = p.kadinRim ? kf1(p.kadinRim, tg, 0) : 0;
+    const rimF = rim > 0.01 ? `drop-shadow(0 0 ${(5 * rim).toFixed(1)}px rgba(150,200,255,${(0.95 * rim).toFixed(2)})) drop-shadow(0 0 ${(16 * rim).toFixed(1)}px rgba(110,160,255,${(0.5 * rim).toFixed(2)}))` : undefined;
+    const kam = yanKamKonum();
+    const tezArkasi = (X: number, Z: number) => {
+      // kamera → ayak (y 0.4) doğrusu tezgâh kutusunu (X −2.2..1.35, Z 0..0.65, Y<0.95) kesiyor mu
+      if (Z < 0.66) return false;
+      for (let i = 1; i < 40; i++) {
+        const u = i / 40, x = kam.x + (X - kam.x) * u, z = kam.z + (Z - kam.z) * u, y = kam.y + (0.4 - kam.y) * u;
+        if (x > -2.2 && x < 1.38 && z > 0 && z < 0.65 && y < 0.95) return true;
+      }
+      return false;
+    };
+    const liste: { n: React.ReactNode; d: number; arka: boolean }[] = [];
+    const ekle = (ad: string, k: KarCiz | null, filt?: string) => {
+      const q = K[ad] as Prm | undefined;
+      if (!k || !q?.yerW) return;
+      const [X, Z] = kf(q.yerW, tg, [0, 0]);
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: filt }}>{k.govde}{k.on}</div>, d: yanD(X, Z), arka: tezArkasi(X, Z) });
+    };
+    ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
+    const arka = liste.filter((c) => c.arka).sort((a, b) => b.d - a.d), on = liste.filter((c) => !c.arka).sort((a, b) => b.d - a.d);
+    const sirt = p.sirtEceW && aralik(p.sirtEceAra, tg) ? kf(p.sirtEceW, tg, [0, 0, 0, 0.12]) : null;
+    sahne = (
+      <>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.4).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
+          <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} /></SVG>
+          {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
+          {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => { const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]); return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>; })() : null}
+          {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}
+          {odak > 0.01 ? arka.map((c) => c.n) : null}
+          {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
+          <SVG><Market724YanTezgah sars={sars} frame={f} /></SVG>
+          {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
+          <SVG><GuvercinGolge p={p} tg={tg} /></SVG>
+          {on.map((c) => c.n)}
+          <SVG>
+            <Ucanlar p={p} tg={tg} />
+            <GuvercinYan p={p} tg={tg} katman="on" />
+            <EceBacakW p={p} tg={tg} />
+            <TuylerW p={p} tg={tg} />
+            <SerpantinW p={p} tg={tg} />
+          </SVG>
+        </div>
+        {odak > 0.01 && kadin ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rimF, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${kf1(p.odakKirp, tg, 1500)}px, -600px ${kf1(p.odakKirp, tg, 1500)}px)` }}>{kadin.govde}{kadin.on}</div> : null}
+        <SVG><PullarW p={p} tg={tg} /></SVG>
+        {p.reyon ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px) brightness(0.8)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
+        {sirt ? (() => { const [sx2, sy2] = yanP(sirt[0], sirt[1], sirt[2]); const sc = (yanF() * sirt[3]) / yanD(sirt[0], sirt[2], sirt[1]) / 156; return <OnPlan karanlik={0.75} bulan={6}><SirtEce x={sx2} y={sy2} s={sc} yon={sirt[4] ?? 1} /></OnPlan>; })() : null}
+      </>
+    );
   } else if (view === "yan") {
     // B8 (yeni) P1: tezgâhın yan açısı: Ece solda (önde), Sabri sağda (tezgâhın arkasında), depo kapısı arkada kadraj içinde
     const acik = depoAcik ?? 0;
@@ -790,7 +843,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
                 <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanHavuz)" opacity={0.55} />
               </SVG>
               <SVG blend="multiply">
-                <defs><radialGradient id="yanKose" gradientUnits="userSpaceOnUse" cx={YAN_KAPI[0] + 60} cy={YAN_KAPI[1] - 60} r={420}><stop offset="0" stopColor="#4a5060" stopOpacity={0.6 * (1 - Math.min(1, (depoAcik ?? 0) * 9))} /><stop offset="1" stopColor="#5a6070" stopOpacity={0} /></radialGradient></defs>
+                <defs><radialGradient id="yanKose" gradientUnits="userSpaceOnUse" cx={yanKapiNokta()[0] + 60} cy={yanKapiNokta()[1] - 60} r={420}><stop offset="0" stopColor="#4a5060" stopOpacity={0.6 * (1 - Math.min(1, (depoAcik ?? 0) * 9))} /><stop offset="1" stopColor="#5a6070" stopOpacity={0} /></radialGradient></defs>
                 <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanKose)" />
               </SVG>
               {p.kapiAlt && ac < 0.02 ? (() => {
@@ -822,7 +875,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
               })() : null}
               {ac > 0.01 ? (
                 <SVG blend="screen">
-                  <defs><radialGradient id="yanSicak" gradientUnits="userSpaceOnUse" cx={YAN_KAPI[0]} cy={YAN_KAPI[1] + 40} r={560}><stop offset="0" stopColor="#ffb860" stopOpacity={0.42 * ac} /><stop offset="0.6" stopColor="#ff9a40" stopOpacity={0.12 * ac} /><stop offset="1" stopColor="#ff9a40" stopOpacity={0} /></radialGradient></defs>
+                  <defs><radialGradient id="yanSicak" gradientUnits="userSpaceOnUse" cx={yanKapiNokta()[0]} cy={yanKapiNokta()[1] + 40} r={560}><stop offset="0" stopColor="#ffb860" stopOpacity={0.42 * ac} /><stop offset="0.6" stopColor="#ff9a40" stopOpacity={0.12 * ac} /><stop offset="1" stopColor="#ff9a40" stopOpacity={0} /></radialGradient></defs>
                   <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanSicak)" />
                 </SVG>
               ) : null}

@@ -246,12 +246,15 @@ export type GuvercinProps = {
   yaw?: number;
   /** B10: sağ elin titreşimi (tüy düzeltme) */
   elTit?: number;
+  /** B10: profil görünüşü: +1 sağa (gaga kadraj sağına), −1 sola; 0 önden/arkadan */
+  profil?: number;
 };
 
 export const Guvercin: React.FC<GuvercinProps> = ({
   t, viseme = null, poz = "karin", poz2, pozK = 0, kapak = 0, kas = 0, bak = [0, 0], kose = 0, kizar = 0, bas = 0.25, adim = 0, hiz = 0, guruldama = 0, boy = 45, uid = "gv",
-  kanat: kanatAc = 0, kanatAci = 20, kafaYat = 0, don = 0, sark = 0, ez = 0, arkadan = false, yaw = 0, elTit = 0,
+  kanat: kanatAc = 0, kanatAci = 20, kafaYat = 0, don = 0, sark = 0, ez = 0, arkadan = false, yaw = 0, elTit = 0, profil = 0,
 }) => {
+  if (profil) return <GuvercinProfil {...{ t, viseme, poz, poz2, pozK, kapak, bak, kizar, bas, adim, hiz, boy, uid, kanat: kanatAc, kanatAci, kafaYat, don, sark, ez, elTit, yon: profil > 0 ? 1 : -1 }} />;
   const olcek = boy / 151;
   const ck = Math.max(1, 0.65 / olcek);
   const nefes = Math.sin((t * 2 * Math.PI) / 3.2);
@@ -516,6 +519,132 @@ export const Guvercin: React.FC<GuvercinProps> = ({
       {!arkada || arkadan ? kol(1, sag) : null}
       </g>
     </g>
+    </CK.Provider>
+  );
+};
+
+/* ===================================================================================== B10: PROFİL (yandan) görünüş
+ * Aynı karakter, aynı renkler/öğeler: küçük baş, kalın sedefli boyun, kabarık göğüs, katlı kanat (iki siyah bant), kuyruk,
+ * gaganın dibinde öne fırlamış dolgun insan dudakları, kıllı insan kolu ve çıplak insan ayakları. Yerel: gaga +x yönünde. */
+const PROFIL_EL: Record<GuvercinPoz, ElT> = {
+  karin: { h: [150, -430], a: 160, tip: "duz" }, yan: { h: [40, -262], a: 95, tip: "duz" }, isaret: { h: [215, -650], a: -72, tip: "isaret" },
+  salla: { h: [200, -720], a: -92, tip: "acik" }, agiz: { h: [150, -720], a: 200, tip: "duz" }, arka: { h: [-175, -390], a: 175, tip: "duz" },
+  tutun: { h: [170, -770], a: -60, tip: "acik" }, boyun: { h: [128, -706], a: 200, tip: "isaret" }, tada: { h: [160, -770], a: -70, tip: "acik" },
+  parasut: { h: [262, -560], a: -20, tip: "acik" }, savrul: { h: [250, -690], a: -40, tip: "acik" },
+};
+const DUDAK_AC: Record<string, number> = { X: 0, M: 0, A: 40, E: 22, I: 13, O: 32, U: 16, F: 9, L: 17 };
+const GuvercinProfil: React.FC<{
+  t: number; viseme: Viseme | null; poz: GuvercinPoz; poz2?: GuvercinPoz; pozK: number; kapak: number; bak: [number, number]; kizar: number; bas: number;
+  adim: number; hiz: number; boy: number; uid: string; kanat: number; kanatAci: number; kafaYat: number; don: number; sark: number; ez: number; elTit: number; yon: number;
+}> = ({ t, viseme, poz, poz2, pozK, kapak, bak, kizar, bas, adim, hiz, boy, uid, kanat, kanatAci, kafaYat, don, sark, ez, elTit, yon }) => {
+  const olcek = boy / 151;
+  const ck = Math.max(1, 0.65 / olcek);
+  const nefes = Math.sin((t * 2 * Math.PI) / 3.2);
+  const e = pozK * pozK * (3 - 2 * pozK);
+  const el = mixEl(PROFIL_EL[poz], PROFIL_EL[poz2 ?? poz], e);
+  if (elTit) el.h = [el.h[0] + elTit * 8 * Math.sin(t * 2 * Math.PI * 6), el.h[1]];
+  const zipla = hiz * 12 * Math.abs(Math.sin(adim));
+  const gY = -zipla + nefes * 2;
+  // güvercin yürüyüşü: baş ileri-geri (adımla)
+  const basX = hiz > 0.05 ? 26 * Math.sin(adim * 2) * Math.min(1, hiz) : bas * 6 * Math.sin(t * 2 * Math.PI * 0.55);
+  const acik = kanat > 0.12;
+  const sw = SW * ck;
+  const bacak = (s: number, on: boolean) => {
+    const ph = adim + (s > 0 ? 0 : Math.PI);
+    const ileri = hiz * 46 * Math.sin(ph);
+    const kalk = hiz * 30 * Math.max(0, Math.cos(ph));
+    const kalca: P = [s * 14, -205 + gY];
+    const bilek: P = [s * 14 + ileri, -60 - kalk];
+    const diz: P = [lerp(kalca[0], bilek[0], 0.5) + 18, lerp(kalca[1], bilek[1], 0.5)];
+    const ust = uzuv(kalca, diz, 34, 36, 26), alt = uzuv(diz, bilek, 26, 28, 20);
+    const ax = bilek[0], ay = bilek[1];
+    const ayak = `M ${ax - 34} ${ay - 4} C ${ax - 42} ${ay + 40} ${ax - 30} ${ay + 58} ${ax - 6} ${ay + 58} L ${ax + 88} ${ay + 58} C ${ax + 112} ${ay + 56} ${ax + 112} ${ay + 34} ${ax + 92} ${ay + 26} C ${ax + 60} ${ay + 16} ${ax + 30} ${ay + 6} ${ax + 20} ${ay - 6} Z`;
+    return (
+      <g key={`pb${s}`} opacity={on ? 1 : 0.92}>
+        <Iki d={[ust, alt]} fill={on ? R.ten : R.tenK} />
+        <g transform={sark ? `rotate(${58 * sark} ${ax} ${ay})` : undefined}>
+          <Iki d={[ayak]} fill={on ? R.ten : R.tenK} />
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={ax + 74 + i * 10} cy={ay + 50 - i * 3} rx={7} ry={5} fill={R.tirnak} stroke={R.tenK} strokeWidth={1.2 * ck} />)}
+          <path d={`M ${ax - 20} ${ay + 40} Q ${ax + 30} ${ay + 50} ${ax + 80} ${ay + 46}`} stroke={R.tenK} strokeWidth={3 * ck} fill="none" opacity={0.6} />
+        </g>
+        {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${lerp(diz[0], bilek[0], i / 7) - 10 + (i % 2) * 18} ${lerp(diz[1], bilek[1], i / 7)} l 5 -8`} stroke={R.kil} strokeWidth={1.8 * ck} opacity={0.55} />)}
+      </g>
+    );
+  };
+  const kol = (on: boolean) => {
+    const S: P = [on ? 40 : 10, -540 + gY];
+    const H: P = [el.h[0] - (on ? 0 : 40), el.h[1] + gY];
+    const E = ik(S, H, 152, 146, el.h[1] < -560 ? -1 : 1);
+    const ust = uzuv(S, E, 25, 27, 20, 0.35), alt = uzuv(E, H, 21, 23, 15, 0.3);
+    return (
+      <g key={`pk${on}`}>
+        <Iki d={[ust, alt, `M ${E[0] - 19} ${E[1]} a 19 19 0 1 0 38 0 a 19 19 0 1 0 -38 0 Z`]} fill={on ? R.ten : R.tenK} />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M ${lerp(E[0], H[0], 0.15 + i * 0.13)} ${lerp(E[1], H[1], 0.15 + i * 0.13) - 6 + (i % 2) * 12} l 6 -4`} stroke={R.kil} strokeWidth={1.7 * ck} opacity={0.55} />)}
+        <g transform={`translate(${H[0]} ${H[1]}) rotate(${el.a})`}><El tip={el.tip} ayna={Math.cos((el.a * Math.PI) / 180) >= 0} /></g>
+      </g>
+    );
+  };
+  const govde = "M -40 -770 C -180 -720 -262 -580 -252 -430 C -244 -290 -150 -186 0 -182 C 150 -180 254 -280 258 -440 C 262 -590 180 -700 96 -770 Z";
+  const kanatKatli = "M 70 -650 C -40 -640 -190 -560 -250 -420 C -300 -330 -360 -280 -420 -250 C -330 -250 -250 -280 -190 -320 C -100 -380 30 -470 90 -560 Z";
+  const kuyruk = "M -200 -360 L -470 -250 L -462 -190 L -170 -250 Z";
+  const ac = DUDAK_AC[viseme ?? "X"] ?? 0;
+  const dk = (on: boolean) => (on ? 1 : 0);
+  const fl = (p: number) => p;
+  return (
+    <CK.Provider value={ck}>
+      <g transform={`scale(${olcek * yon} ${olcek})`}>
+        {sark < 0.5 ? <ellipse cx={0} cy={4} rx={200} ry={20} fill="#000" opacity={0.2} /> : null}
+        <g transform={`${ez ? `scale(${1 + 0.6 * ez} ${1 - ez})` : ""} ${don ? `rotate(${don} 0 -450)` : ""}`}>
+          {acik ? <g transform={`translate(10 ${-640 + gY}) scale(-0.85 0.85) rotate(${-kanatAci - 10})`} opacity={0.85}><AcikKanat acilma={Math.min(1, kanat)} /></g> : null}
+          {kol(false)}
+          {bacak(-1, false)}
+          <g transform={`translate(0 ${gY})`}>
+            <path d={kuyruk} fill={R.kanatK} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <path d="M -440 -244 L -462 -190 L -420 -200 L -400 -250 Z" fill={R.bant} />
+            <path d={govde} fill={`url(#${uid}pg)`} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <defs>
+              <radialGradient id={`${uid}pg`} cx="60" cy="-520" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={R.govdeA} /><stop offset="0.6" stopColor={R.govde} /><stop offset="1" stopColor={R.govdeKK} /></radialGradient>
+              <radialGradient id={`${uid}py`}><stop offset="0" stopColor={R.yesil} stopOpacity={0.85} /><stop offset="0.6" stopColor={R.yesil} stopOpacity={0.4} /><stop offset="1" stopColor={R.yesil} stopOpacity={0} /></radialGradient>
+            </defs>
+            <ellipse cx={70} cy={-680} rx={110} ry={80} fill={`url(#${uid}py)`} />
+            <ellipse cx={90} cy={-630} rx={90} ry={40} fill={R.mor} opacity={0.25} />
+            <path d={kanatKatli} fill={R.kanat} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <path d="M -120 -430 C -170 -390 -210 -350 -250 -330 L -236 -306 C -190 -330 -150 -366 -104 -408 Z" fill={R.bant} />
+            <path d="M -40 -500 C -100 -450 -150 -410 -190 -384 L -176 -362 C -130 -392 -84 -434 -26 -484 Z" fill={R.bant} />
+            {[[-560, 3], [-500, 4], [-440, 3]].map(([y, n], r) => Array.from({ length: n }).map((_, c) => { const x = 10 - c * 50 - r * 30; return <path key={`${r}${c}`} d={`M ${x - 20} ${y} Q ${x} ${y + 16} ${x + 20} ${y}`} stroke={R.kanatK} strokeWidth={2.4 * ck} fill="none" opacity={0.7} />; }))}
+            <path d="M 60 -640 C -20 -630 -130 -580 -200 -480" stroke={R.kanatA} strokeWidth={6 * ck} fill="none" opacity={0.7} strokeLinecap="round" />
+          </g>
+          {bacak(1, true)}
+          {/* baş */}
+          <g transform={`translate(${basX} ${gY}) rotate(${kafaYat} 40 -760)`}>
+            <path d="M -50 -800 C -60 -880 -10 -940 50 -940 C 120 -940 150 -880 140 -820 C 136 -780 120 -760 96 -740 L -30 -740 Z" fill={R.bas} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <path d="M -30 -900 Q 20 -930 70 -925" stroke={R.isik} strokeWidth={7 * ck} fill="none" opacity={0.55} strokeLinecap="round" />
+            {/* göz */}
+            <g transform="translate(70 -862)">
+              <circle r={24} fill={R.halka} stroke={O} strokeWidth={3.2 * ck} />
+              <circle r={16} fill={R.iris} />
+              <circle cx={4 + bak[0] * 3} cy={bak[1] * 3} r={7} fill="#121012" />
+              <circle cx={-2} cy={-6} r={3.4} fill="#fff" />
+              {kapak > 0.02 ? <g clipPath={`url(#${uid}pz)`}><rect x={-30} y={-30} width={60} height={6 + 50 * kapak} fill={R.bas} /><path d={`M -30 ${-24 + 50 * kapak} H 30`} stroke={O} strokeWidth={3 * ck} /></g> : null}
+              <defs><clipPath id={`${uid}pz`}><circle r={24} /></clipPath></defs>
+            </g>
+            {kizar > 0.01 ? <ellipse cx={80} cy={-810} rx={26} ry={13} fill="#e8687a" opacity={0.5 * kizar} /> : null}
+            {/* gaga + cere */}
+            <path d="M 128 -858 L 214 -842 Q 222 -836 212 -830 L 130 -826 Z" fill={R.gaga} stroke={O} strokeWidth={3.4 * ck} strokeLinejoin="round" />
+            <path d="M 120 -872 C 126 -892 150 -892 156 -874 C 160 -860 132 -854 120 -862 Z" fill={R.cere} stroke={O} strokeWidth={3 * ck} />
+            {/* dudaklar (gaganın dibinde öne fırlamış) */}
+            <ellipse cx={150} cy={-778} rx={66} ry={26} fill="#1c2030" opacity={0.25} transform="translate(-6 30)" />
+            {ac > 0.5 ? <path d={`M 118 -796 Q 180 -800 200 ${-790 + ac * 0.3} Q 180 ${-780 + ac} 118 ${-776 + ac * 0.6} Z`} fill={R.ic} /> : null}
+            <path d={`M 112 -812 C 140 -836 196 -834 214 -810 C 220 -798 206 -794 ${200} -796 C 170 -800 140 -800 114 -796 Z`} fill={R.dudakUst} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <path d={`M 114 ${-790 + ac * 0.5} C 140 ${-788 + ac} 176 ${-786 + ac} 206 ${-788 + ac * 0.8} C 220 ${-776 + ac} 200 ${-752 + ac} 168 ${-752 + ac} C 140 ${-752 + ac} 116 ${-764 + ac * 0.7} 114 ${-790 + ac * 0.5} Z`} fill={R.dudak} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+            <ellipse cx={176} cy={-768 + ac} rx={14} ry={4} fill={R.dudakP} opacity={0.9} />
+            <path d="M 140 -824 Q 170 -830 196 -820" stroke={R.dudakA} strokeWidth={5 * ck} fill="none" opacity={0.8} strokeLinecap="round" />
+          </g>
+          {kol(true)}
+          {acik ? <g transform={`translate(30 ${-650 + gY}) scale(-1 1) rotate(${-kanatAci})`}><AcikKanat acilma={Math.min(1, kanat)} /></g> : null}
+          {dk(false) && fl(0) ? null : null}
+        </g>
+      </g>
     </CK.Provider>
   );
 };

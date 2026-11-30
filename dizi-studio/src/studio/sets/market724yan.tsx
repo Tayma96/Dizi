@@ -44,6 +44,8 @@ export const yanP = (X: number, Y: number, Z: number): P2 => {
 };
 /** derinlik (m): karakter boyu için (göz hizası ~1.2 m) */
 export const yanD = (X: number, Z: number, Y = 1.0) => Math.max(0.12, kamU(X, Y, Z)[2]);
+/** B10: o anki kamera konumu */
+export const yanKamKonum = () => ({ ...CAM });
 /** odak uzaklığı (px): ölçek hesapları için */
 export const yanF = () => F;
 /** karakter işareti: ayak noktası + rig boyu (göz hizası ~ boy·0.93 m) */
@@ -174,7 +176,7 @@ const GirisKapi: React.FC<{ acik: number; fl: number; saat: string }> = ({ acik,
   const Z1 = -2.7, Z2 = -1.1, H = 2.2, X = DOGU - 0.005, m = (Z1 + Z2) / 2, w = (Z2 - Z1) / 2;
   const sl = w * 0.96 * Math.min(1, Math.max(0, acik));
   const xM = (Zc: number, Y: number, ol: number) => {
-    const o = yanP(X - 0.01, Y, Zc), ex = yanP(X - 0.01, Y, Zc + 0.01), ey = yanP(X - 0.01, Y - 0.01, Zc);
+    const o = yanP(X - 0.01, Y, Zc), ex = yanP(X - 0.01, Y, Zc - 0.01), ey = yanP(X - 0.01, Y - 0.01, Zc);
     return `matrix(${((ex[0] - o[0]) * 100 * ol).toFixed(4)} ${((ex[1] - o[1]) * 100 * ol).toFixed(4)} ${((ey[0] - o[0]) * 100 * ol).toFixed(4)} ${((ey[1] - o[1]) * 100 * ol).toFixed(4)} ${o[0].toFixed(1)} ${o[1].toFixed(1)})`;
   };
   return (

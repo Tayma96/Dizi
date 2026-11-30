@@ -10,7 +10,7 @@
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
-import { yanD, yanP } from "../sets/market724yan";
+import { yanD, yanF, yanP } from "../sets/market724yan";
 import { Guvercin, type GuvercinPoz } from "./guvercin724";
 import { NotDesen } from "./b9p36";
 import type { Viseme } from "../rig/types";
@@ -66,7 +66,20 @@ const guvDurum = (p: Prm, tg: number) => {
     kanat: ka, kanatAci: aci, kafaYat: k1(p.guvKafa, tg, 0), don: k1(p.guvDon, tg, 0), sark: k1(p.guvSark, tg, 0), ez: k1(p.guvEz, tg, 0),
     arkadan: aralik(p.guvArka, tg), yaw: k1(p.guvYaw, tg, 0), hiz, adim: tg * 2 * Math.PI * 2.2, viseme: vis, bak: [bx, by] as [number, number],
     kose: k1(p.guvKose, tg, 0), kapak: k1(p.guvKapak, tg, 0), kas: k1(p.guvKas, tg, 0), elTit: k1(p.guvElTit, tg, 0), kizar: k1(p.guvKizar, tg, 0),
+    profil: guvProfil(p, tg),
   };
+};
+/** B10 v2: güvercinin dünyadaki yönü (guvYon [[t, derece]]; 0 = +X doğu, 90 = +Z kuzey) → o anki kamerada profil/önden/arkadan */
+let _kamYaw = 0;
+export const guvKamYaw = (y: number) => { _kamYaw = y; };
+const guvProfil = (p: Prm, tg: number): number => {
+  if (!p.guvYon) return 0;
+  const yon = k1(p.guvYon, tg, 0);
+  // kameraya göre: göreli açı r (0 = kameraya dönük); |sin r| büyükse profil
+  const r = ((yon - _kamYaw + 540) % 360) - 180;   // kamYaw: kameranın baktığı yön (derece, aynı eksen)
+  const s = Math.sin((r * Math.PI) / 180);
+  if (Math.abs(s) < 0.5) return 0;
+  return s > 0 ? -1 : 1;
 };
 /** yan görünüm: güvercin dünya konumunda (X, Y, Z metre); katman "arka" = tezgâhın ARKASINDA çizilir */
 export const GuvercinYan: React.FC<{ p: Prm; tg: number; katman: "arka" | "on" }> = ({ p, tg, katman }) => {
@@ -333,6 +346,86 @@ export const AyakYakin: React.FC<{ p: Prm; tg: number; flor: number }> = ({ p, t
       {/* ışık: soğuk mavi üstten, havalanınca ayakların altında GÖLGE YOK (Mert'inki var) */}
       <rect x={-600} y={-400} width={2280} height={2720} fill="#7a90d0" opacity={0.12} style={{ mixBlendMode: "multiply" }} />
       {flor < -1 ? null : null}
+    </g>
+  );
+};
+/* ------------------------------------------------------------------ B10 v2: dünya koordinatlı katmanlar (her kamerada doğru yerde) */
+const pxm = (X: number, Y: number, Z: number) => yanF() / yanD(X, Z, Y);
+/** tuyW [[t0, X, Y, Z, düşüş_m, ölçek]] */
+export const TuylerW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => (
+  <g>
+    {((p.tuyW ?? []) as number[][]).map(([t0, X, Y, Z, dus, sc = 1], i) => {
+      if (tg < t0) return null;
+      const u = Math.min(1, (tg - t0) / 3.2);
+      const Yy = Math.max(0.01, Y - dus * u), Xx = X + 0.08 * Math.sin((tg - t0) * 2.6 + i) * (1 - u * 0.5);
+      const [x, y] = yanP(Xx, Yy, Z);
+      const k = pxm(Xx, Yy, Z) * 0.1 / 80 * sc;
+      const r = 35 * Math.sin((tg - t0) * 2.6 + i + 0.8);
+      return (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}>
+          <path d="M 0 -40 C 18 -30 20 10 4 40 L -4 40 C -20 10 -18 -30 0 -40 Z" fill="#9aa6b8" stroke={O} strokeWidth={2.5 / Math.max(0.3, k)} />
+          <path d="M 0 -36 L 0 46" stroke="#e8ecf2" strokeWidth={2} />
+        </g>
+      );
+    })}
+  </g>
+);
+/** pulW [[t0, X, Y, Z]] (kolyeden dökülen altın pullar) */
+export const PullarW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => (
+  <g>
+    {((p.pulW ?? []) as number[][]).map(([t0, X, Y, Z], i) => {
+      if (tg < t0 || tg > t0 + 1.6) return null;
+      const u = (tg - t0) / 1.6;
+      const Yy = Y - 1.4 * u * u;
+      const [x, y] = yanP(X + 0.02 * Math.sin((tg - t0) * 9 + i), Yy, Z);
+      const k = pxm(X, Yy, Z) * 0.012 / 8;
+      const par = 0.5 + 0.5 * Math.sin((tg - t0) * 22 + i);
+      return <g key={i} transform={`translate(${x} ${y}) rotate(${(tg - t0) * 400 + i * 40}) scale(${k * (0.6 + 0.6 * Math.abs(Math.cos((tg - t0) * 11 + i)))} ${k})`}>
+        <path d="M -4 -3 L 3 -4 L 5 2 L -2 4 Z" fill={par > 0.7 ? "#fff6c0" : "#e2b43c"} stroke="#7a5a10" strokeWidth={0.8} />
+      </g>;
+    })}
+  </g>
+);
+/** serpW [[t0, t1, Y, Z, X0, X1]]: odadan geçen tuvalet kâğıdı (dünya) */
+export const SerpantinW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => (
+  <g>
+    {((p.serpW ?? []) as number[][]).map(([t0, t1, Y0, Z0, X0, X1], i) => {
+      if (tg < t0 || tg > t1 + 0.8) return null;
+      const u = Math.min(1, (tg - t0) / (t1 - t0));
+      const n = 40, pts: [number, number, number][] = [];
+      for (let j = 0; j <= n * u; j++) {
+        const k = j / n, X = X0 + (X1 - X0) * k;
+        pts.push([X, Y0 + 0.35 * Math.sin(k * 9 + tg * 3 + i) + 0.12 * Math.sin(k * 23 - tg * 5), Z0 + 0.3 * Math.sin(k * 5 + i)]);
+      }
+      if (pts.length < 2) return null;
+      const sc = pts.map((q) => yanP(...q));
+      const d = `M ${sc.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" L ")}`;
+      const son = pts[pts.length - 1], w = pxm(son[0], son[1], son[2]) * 0.1;
+      const op = tg > t1 ? 1 - (tg - t1) / 0.8 : 1;
+      return (
+        <g key={i} opacity={op}>
+          <path d={d} stroke={O} strokeWidth={w * 1.2} fill="none" strokeLinejoin="round" />
+          <path d={d} stroke="#f6f4ee" strokeWidth={w} fill="none" strokeLinejoin="round" />
+          <g transform={`translate(${sc[sc.length - 1][0]} ${sc[sc.length - 1][1]}) rotate(${tg * 900})`}>
+            <circle r={w * 0.65} fill="#f6f4ee" stroke={O} strokeWidth={3} />
+            <circle r={w * 0.22} fill="#c8b89a" stroke={O} strokeWidth={2} />
+          </g>
+        </g>
+      );
+    })}
+  </g>
+);
+/** eceBacakW [[t, X, kalçaY, Z, açı°]] (+ duran bacak): tekme. eceBacakVar aralığında */
+export const EceBacakW: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  if (!p.eceBacakW || !aralik(p.eceBacakVar, tg)) return null;
+  const [X, Y, Z, a] = kfS(p.eceBacakW, tg, [0, 0.86, 0, 0]);
+  const [hx, hy] = yanP(X, Y, Z);
+  const pm = pxm(X, Y * 0.5, Z);
+  const [sx, sy] = yanP(X + 0.12, Y, Z + 0.05);
+  return (
+    <g>
+      <EceBacak p={{ eceBacak: [[0, sx, sy, pm, -4]], eceBacakVar: [[-99, 999]] }} tg={0} />
+      <EceBacak p={{ eceBacak: [[0, hx, hy, pm, a]], eceBacakVar: [[-99, 999]] }} tg={0} />
     </g>
   );
 };

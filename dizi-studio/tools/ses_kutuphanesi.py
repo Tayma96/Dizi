@@ -836,12 +836,75 @@ def m_b10p2():
     save("muzik", "b10p2_motif_bozuk", fade(reverb(buf, 3.0, 0.45), 0, 1.0), f"{R}: jenerik_tema motifinin ilk 5 notası, alt oktav, akordu kayan/bant titremeli çan (bozuk leitmotif).")
 
 
+def _fisiltilastir(x, order=18, fr=0.02):
+    """LPC ile sesi fısıltıya çevirir: ses tellerinin titreşimi yerine gürültü (formantlar kalır)."""
+    from scipy.linalg import solve_toeplitz
+    x = sg.lfilter([1, -0.97], [1], x)
+    n, h = int(fr * SR), int(fr * SR / 2)
+    w = np.hanning(n)
+    out = np.zeros(len(x) + n)
+    for i in range(0, len(x) - n, h):
+        f = x[i:i + n] * w
+        r = np.correlate(f, f, "full")[n - 1:n + order]
+        if r[0] < 1e-8:
+            continue
+        a = solve_toeplitz(r[:order], -r[1:order + 1])
+        err = max(r[0] + np.dot(a, r[1:order + 1]), 1e-12)
+        y = sg.lfilter([np.sqrt(err / n)], np.concatenate([[1], a]), rng.standard_normal(n))
+        out[i:i + n] += y * w
+    out = sg.lfilter([1], [1, -0.97], out[: len(x)])
+    return hp(out, 250)
+
+
+def e_b10p2_ense():
+    """B10 P2 'ensede gezen' sesler (mono kaynak; binaural konum b10p2_miks.py'de verilir).
+    Fısıltılar Elif'in kendi repliği B_01'den (ElevenLabs, bizim üretim) LPC fısıltılaştırma + ters çevirme ile: anlaşılmaz hece."""
+    R = "B10 P2 ensede (Elif hayaleti)"
+    v = _yukle("voice/724-10-p2-ses/B_01.mp3")
+    fs = _fisiltilastir(v)
+    seg = lambda a, b: fs[int(a * SR): int(b * SR)].copy()
+    tamam, al, tamaam = seg(0.02, 0.58), seg(0.66, 1.26), seg(1.46, 2.62)
+    def yumusat(x, f=0.02):
+        return fade(x.copy(), f, f * 2)
+    ters = lambda x: yumusat(x[::-1])
+    def dizi(parcalar, bosluk=0.05):
+        out = np.zeros(int(SR * (sum(len(p) / SR + bosluk for p in parcalar) + 0.1)))
+        t0 = 0.0
+        for p in parcalar:
+            place(out, p, t0)
+            t0 += len(p) / SR + bosluk
+        return out
+    sss = bp(noise(0.45), 3500, 8000) * np.sin(np.pi * t_(0.45) / 0.45) ** 2 * 0.25
+    x = dizi([ters(tamam), ters(al)[: int(0.4 * SR)], sss], 0.04)
+    save("efekt", "b10p2_ense_fisilti_1", x, f"{R}: kulak dibinde anlaşılmaz fısıltı (B_01'in ters fısıltısı: 'mamat-la' + 'sss'), 1,4 sn.")
+    hece = [ters(tamam[: int(0.3 * SR)]), ters(tamaam[int(0.5 * SR):]), yumusat(_perde(al, -1)[: int(0.35 * SR)][::-1]),
+            ters(tamaam[: int(0.45 * SR)]), sss * 0.7, ters(tamam[int(0.25 * SR):])]
+    x = dizi(hece, 0.07)
+    save("efekt", "b10p2_ense_fisilti_2", x, f"{R}: ensede dolaşan uzun fısıltı akışı (6 ters/kırpık hece + 'sss'), ~3 sn.")
+    save("efekt", "b10p2_ense_hece", yumusat(ters(tamam[: int(0.34 * SR)]), 0.015), f"{R}: tek fısıltı hecesi (kanca, kesmeden hemen önce).")
+    def nefes(d, al_mi=True):
+        tt = t_(d)
+        e = (tt / d) ** 1.5 if al_mi else (1 - tt / d) ** 0.8 * np.minimum(1, tt / 0.08)
+        e *= 1 + 0.25 * np.sin(2 * np.pi * 9 * tt) * (0 if al_mi else 1)  # verirken titrek
+        n = bp(noise(d, "pink"), 350, 2600 if al_mi else 1800) + bp(noise(d), 2500, 5500) * (0.35 if al_mi else 0.12)
+        n += bp(noise(d), 900, 1300) * 0.4
+        return fade(n * e, 0.02, 0.06)
+    save("efekt", "b10p2_ense_nefes_al", nefes(0.9, True), f"{R}: çok yakın, kuru nefes alma (kulak arkasında).")
+    save("efekt", "b10p2_ense_nefes_ver", nefes(1.3, False), f"{R}: çok yakın, yavaş ve titrek nefes verme.")
+    x = np.zeros(int(0.55 * SR))
+    for at, a in ((0.0, 1.0), (0.17, 0.6), (0.36, 0.8)):
+        tt = t_(0.03)
+        c = bp(noise(0.03), 1200, 4500) * np.exp(-tt / 0.003) + np.sin(2 * np.pi * rng.uniform(1600, 2400) * tt) * np.exp(-tt / 0.006) * 0.5
+        place(x, c * a, at)
+    save("efekt", "b10p2_ense_dudak", x, f"{R}: dudak/dil şıpırtısı (3 ıslak tık), kulak dibinde.")
+
+
 if __name__ == "__main__":
     want = set(sys.argv[1:])
     jobs = {
         "muzik": [m_huzunlu_piyano, m_gerilim, m_gizem, m_umut, m_romantik, m_aksiyon, m_hafif, m_jenerik, m_cliffhanger, m_b10p2],
         "ortam": [a_all],
-        "efekt": [e_all, e_b10p2],
+        "efekt": [e_all, e_b10p2, e_b10p2_ense],
     }
     cat_path = os.path.join(OUT, "katalog.json")
     if os.path.exists(cat_path):
