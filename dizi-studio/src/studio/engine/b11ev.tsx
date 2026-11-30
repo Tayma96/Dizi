@@ -544,7 +544,7 @@ const B11Ev: React.FC<{ text?: string[] }> = ({ text }) => {
         <SVG><Ev724SalonBG frame={f} odaKapi={kf1(p.salonKapi, tg, 0)} />
           {/* sandalye arkalıkları (oturanların arkasında); Ece'ninki oturmadan önce çekilir */}
           {[[730, 0], [450, kf1(p.sandalye, tg, 0)]].map(([x, dx], i) => (
-            <g key={i} transform={`translate(${x + dx} 0)`}>
+            <g key={i} transform={`translate(${x + dx} -120)`}>
               <path d="M -120 1560 L -110 1140 Q 0 1110 110 1140 L 120 1560" fill="none" stroke="#7a5034" strokeWidth={26} strokeLinejoin="round" />
               <path d="M -110 1140 Q 0 1110 110 1140" stroke="#9a6a44" strokeWidth={10} fill="none" />
               {[1220, 1300].map((y) => <path key={y} d={`M -112 ${y} Q 0 ${y - 22} 112 ${y}`} stroke="#7a5034" strokeWidth={16} fill="none" />)}
