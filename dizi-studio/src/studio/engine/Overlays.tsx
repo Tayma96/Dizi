@@ -25,15 +25,22 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
   const time = (frame - vStart) / fps;
   // chunk into groups of max 6 words; show the chunk containing the current word
   // satır başına en fazla 37 karakter (mobil okunabilirlik)
+  // cumleBol (opt-in): parçalar noktalama (. , ! ? …) sonrasında biter; cümle ortasından bölünmez (satır sınırı 40)
+  const cumleBol = (beat as { cumleBol?: boolean }).cumleBol;
+  const sinir = cumleBol ? 40 : 37;
   const chunks: (typeof words)[] = [];
   let cur: typeof words = [];
   for (const w of words) {
     const len = cur.reduce((n, x) => n + x.w.length + 1, 0) + w.w.length;
-    if (cur.length && len > 37) {
+    if (cur.length && len > sinir) {
       chunks.push(cur);
       cur = [];
     }
     cur.push(w);
+    if (cumleBol && /[.,!?…]$/.test(w.w) && cur.length >= 2) {
+      chunks.push(cur);
+      cur = [];
+    }
   }
   if (cur.length) chunks.push(cur);
   // sozBekle (opt-in): sesin başındaki nefes/hıçkırık boyunca altyazı gösterilmez, ilk kelimeyle gelir

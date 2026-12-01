@@ -83,10 +83,10 @@ def goreli(yer, yat, w):
 
 # ================= KURGU
 KUR = [[0, "ambYuz"], [0.4, "ambPov"], [4.6, "ambYuz"], [6.0, "ambPov"], [7.2, "ambIc"], [10.4, "hastaneDis"], [11.9, "koridorAyak"],
-       [12.8, "koridorTavan"], [14.2, "perdeDis"], [15.2, "gozMakro"], [16.6, "muayene"], [18.4, "perdeOnu"], [28.5, "kapanis"]]
+       [12.8, "koridorTavan"], [14.2, "perdeDis"], [15.2, "gozMakro"], [16.6, "muayene"], [18.4, "perdeOnu"], [27.2, "kapanis"]]
 YUZ = []
 kesme(YUZ, 0, (540, 860, 1.17), (540, 870, 1.2), 0.4)
-kesme(YUZ, 4.6, (540, 900, 1.24), (540, 870, 1.42), 6.0)        # çığlık: yavaş yaklaşma (gerilim)
+kesme(YUZ, 4.6, (540, 940, 1.22), (540, 930, 1.32), 6.0)        # çığlık: yavaş yaklaşma (gerilim)
 POV = [[0.4, 540, 960, 1.0], [7.2, 540, 960, 1.0]]
 IC = []
 kesme(IC, 7.2, (670, 1180, 1.3), (660, 1170, 1.38), 10.4)
@@ -100,9 +100,10 @@ PON = []
 kesme(PON, 18.4, (560, 1200, 1.12), (560, 1180, 1.16), 19.6)      # doktor perdeyi aralar (geniş-orta)
 kesme(PON, 19.6, (560, 1150, 1.34), (560, 1140, 1.38), 21.0)      # iki çekim: D1 başlar
 kesme(PON, 21.0, (760, 1160, 1.95), (760, 1150, 2.05), 24.4)      # anne yakın: rahatlama -> "şok"ta kaş çatma
-kesme(PON, 24.4, (330, 1150, 1.95), (330, 1140, 2.02), 26.6)      # doktor yakın: D2, not alır
-kesme(PON, 26.6, (560, 1150, 1.34), (560, 1140, 1.38), 28.5)      # iki çekim: anne başını sallar, gözü perdede
-KAP = [[28.5, 430, 1100, 0.86], [30, 440, 1090, 0.9]]
+kesme(PON, 24.4, (330, 1150, 1.95), (330, 1140, 2.02), 26.3)      # doktor yakın: D2, not alır
+kesme(PON, 26.3, (560, 1150, 1.34), (560, 1140, 1.38), 27.2)      # iki çekim: anne başını sallar, gözü perdede
+# kapanış: önce perde aralığında uyuyan Ece (sol), sonra kamera sağa kayıp koridordaki sağlıkçıyı orta planda yakalar
+KAP = [[27.2, 300, 1280, 1.05], [27.9, 310, 1280, 1.07], [28.45, 800, 1180, 1.32], [30, 810, 1170, 1.36]]
 CAM = {"ambYuz": YUZ, "ambPov": POV, "ambIc": IC, "hastaneDis": DIS, "koridorAyak": AYAK, "koridorTavan": TAV, "perdeDis": PDIS,
        "gozMakro": GOZ, "muayene": MUA, "perdeOnu": PON, "kapanis": KAP}
 
@@ -122,8 +123,8 @@ KALP = [R3(0.45 + i * 0.5) for i in range(9)] + [R3(4.6 + i * 0.38) for i in ran
 # ================= ÜST AÇI (Ece'nin yüzü)
 BUGU = [[0, 0.2], [0.1, 0.6], [0.4, 0.1], [4.6, 0.2], [4.7, 1.0], [5.95, 1.0], [6.0, 0.4]]
 ECE_Z = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 540, 2700, 2600]],
-         "goz": [[0, 1], [0.06, 1], [0.16, 0], [4.6, 0]], "gozSok": [[0, 0], [0.12, 0.7], [4.6, 0.8], [4.68, 1.0]],
-         "duygu": [[0, "korkmus"], [4.62, "dehset"]], "solgun": [[0, 0.45]], "sacDalga": [[0, 0.25]], "oksijen": [[0, 1]], "nefes": [[0, 2.6], [4.6, 3.2]],
+         "goz": [[0, 1], [0.06, 1], [0.16, 0], [4.6, 0]], "gozSok": [[0, 0], [0.12, 0.45], [4.6, 0.5], [4.68, 0.62]],
+         "duygu": [[0, "korkmus"], [4.62, "korkmus"]], "solgun": [[0, 0.45]], "sacDalga": [[0, 0.25]], "oksijen": [[0, 1]], "nefes": [[0, 2.6], [4.6, 3.2]],
          "maskeBugu": BUGU, "bak": [[0, 0, -0.4, 0], [0.2, 0.2, -0.6, 0.05], [4.6, 0.3, -0.7, 0.1], [5.3, -0.2, -0.7, -0.05], [5.8, 0.25, -0.65, 0.08]],
          "tilt": [[0, -3], [4.62, -6], [4.8, 2], [5.0, -5], [5.2, 3], [5.5, -4], [5.9, 1]], "kirpmaz": [[0, 99]]}
 YUZ_P = {"tutun": [[0, 0], [4.7, 0], [4.85, 1], [5.95, 1], [6.0, 0]]}
@@ -224,38 +225,40 @@ DOK_P = {"id": "doktor724", "yay": 1, "dogalKol": True, "elGoreli": True, "onKol
          "bak": [[0, -0.6, 0.0, -0.45], [18.75, 0.45, 0.0, 0.35], [25.0, 0.2, 0.6, 0.15], [25.9, 0.45, 0.0, 0.35]],
          "duygu": [[0, "yorgun"], [19.1, "notr"], [d1yok[1], "yorgun"], [24.6, "notr"], [27.6, "yorgun"]],
          "tutL": [[0, "pano"]], "tutR": [[0, None], [24.9, "kalem"], [27.1, None]],
-         "elL": [[0, -70, -420], [24.6, -70, -420], [24.9, -40, -500], [26.2, -40, -500], [26.5, -70, -420]],
+         "elL": [[0, -175, -330], [24.6, -175, -330], [24.9, -70, -500], [26.0, -70, -500], [26.3, -175, -330]],
          "elR": [[0, 110, -360], [18.4, 90, -600], [18.75, 110, -360], [24.7, 110, -360], [24.95, -10, -520], [25.2, 4, -515], [25.45, -12, -522], [25.7, 6, -514], [26.0, -10, -520], [26.6, 40, -560], [27.0, 52, -585], [27.3, 110, -380]],
          "elPozL": [[0, "tut"]], "elPozR": [[0, "acik"], [24.9, "tut"], [27.1, "acik"]],
          "tilt": [[0, 0], [21.2, -3], [24.6, 2], [27.0, -2]], "konus": konus(["D1", "D2"])}
 ANNE_P = {"id": "anne724", "yay": 1, "dogalKol": True, "elGoreli": True, "onKol": True, "oje": "#e8b8a0", "yer": [[0, 760, 1900, 1120]],
-          "bak": [[0, -0.6, 0.0, -0.4], [d1sok[0], -0.95, 0.1, -0.7], [d1sok[0] + 1.2, -0.6, 0.0, -0.45], [26.8, -0.95, 0.05, -0.75]],
-          "duygu": [[0, "korkmus"], [d1yok[1], "agliyor"], [d1sok[0], "dusunceli"], [27.4, "uzgun"]],
+          "bak": [[0, -0.6, 0.0, -0.4], [d1sok[0], -0.95, 0.1, -0.7], [d1sok[0] + 1.2, -0.6, 0.0, -0.45], [26.4, -0.95, 0.05, -0.75]],
+          "duygu": [[0, "korkmus"], [d1yok[1], "agliyor"], [d1sok[0], "dusunceli"], [26.5, "uzgun"]],
           "tears": [[0, 0.4], [d1yok[1], 0.7]],
           "nefes": [[0, 0.3], [d1yok[1], 3.2], [d1yok[1] + 1.2, 1.4]], "omuzDus": [[0, 0], [d1yok[1], 0], [d1yok[1] + 0.35, 0.9], [24.6, 0.5]],
           "goz": [[0, 0], [d1yok[1], 0], [d1yok[1] + 0.15, 0.7], [d1yok[1] + 0.6, 0.6], [d1yok[1] + 0.8, 0]],
           "elL": [[0, -30, -500], [d1yok[1], -30, -500], [d1yok[1] + 0.4, -20, -540]], "elR": [[0, 20, -490], [d1yok[1], 20, -490], [d1yok[1] + 0.4, 30, -545]],
           "elPozL": [[0, "tut"]], "elPozR": [[0, "tut"]],
-          "tilt": [[0, 2], [27.0, 2], [27.2, 8], [27.4, 1], [27.6, 7], [27.85, 2]]}
+          "tilt": [[0, 2], [26.45, 2], [26.6, 8], [26.75, 1], [26.9, 7], [27.1, 2]]}
 PON_P = {"perdeAc": [[18.4, 0], [18.8, 1]]}
 
 # ================= KAPANIŞ
 ECE_KP = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 470, 1440, 600]], "yat": [[0, -82]],
           "goz": [[0, 1]], "duygu": [[0, "baygin"]], "oksijen": [[0, 1]], "nefes": [[0, 1.0]], "elL": [[0, -150, -430]], "tilt": [[0, 22]]}
-SAG_K = {"id": "saglikci112", "yay": 1, "dogalKol": True, "elGoreli": True, "yer": [[0, 880, 1250, 460], [29.35, 880, 1250, 460], [29.95, 1010, 1240, 450]],
-         "yuru": [[29.35, 30]], "bak": [[0, -0.6, 0.1, -0.5], [29.3, 0.8, 0, 0.7]],
-         "elR": [[0, 110, -380], [28.8, 110, -380], [29.0, 70, -700], [29.1, 52, -690], [29.2, 70, -702], [29.3, 52, -690], [29.4, 110, -380]],
-         "elPozR": [[0, "acik"]], "duygu": [[0, "yorgun"]], "tilt": [[0, -6], [29.0, -14], [29.4, -4]]}
+SAG_K = {"id": "saglikci112", "yay": 1, "dogalKol": True, "elGoreli": True, "onKol": True, "yer": [[0, 760, 1750, 895], [27.2, 760, 1750, 895], [28.0, 900, 1760, 900], [29.45, 900, 1760, 900], [30, 1180, 1770, 905]],
+         "yuru": [[27.2, 28.0], [29.45, 30]],
+         "bak": [[0, 0.6, 0.1, 0.5], [28.3, 0.6, 0.1, 0.5], [28.6, -0.85, 0.05, -0.75], [28.95, -0.6, 0.45, -0.5], [29.35, -0.6, 0.45, -0.5], [29.5, 0.7, 0.1, 0.6]],
+         "elR": [[0, 150, -430], [28.6, 150, -430], [28.85, 125, -600], [29.0, 112, -650], [29.15, 124, -632], [29.3, 110, -655], [29.45, 150, -430]],
+         "elL": [[0, -150, -430]], "elPozR": [[0, "acik"], [28.8, "tut"], [29.45, "acik"]], "elPozL": [[0, "acik"]],
+         "duygu": [[0, "yorgun"], [28.6, "dusunceli"]], "tilt": [[0, 0], [28.6, -4], [28.9, -12], [29.4, -6], [29.6, 0]]}
 
 ORTAK = {"kurgu": KUR, "cam": CAM, "titre": {"ambYuz": 1.6, "ambPov": 3.0, "ambIc": 2.4, "hastaneDis": 2.0, "koridorAyak": 6, "koridorTavan": 4, "perdeDis": 2.2,
                                              "gozMakro": 1.2, "muayene": 1.4, "perdeOnu": 1.2, "kapanis": 1.0},
          "roll": {"ambIc": [[7.2, -1.0], [8.8, 0.9], [10.4, -0.8]], "koridorTavan": [[12.8, -2], [13.5, 2], [14.2, -1.5]], "ambYuz": [[4.6, 0], [6.0, -2]]},
          "sars": [[0, 0], [8.95, 0], [9.0, 0.08], [9.1, 0], [9.22, 0.08], [9.32, 0], [11.0, 0], [11.05, 0.12], [11.25, 0], [14.0, 0], [14.05, 0.15], [14.25, 0]],
          **YUZ_P, **POV_P, **PDIS_P, **GOZ_P, **MUA_P, **PON_P,
-         "ambX2": [[10.4, -560], [11.1, 372], [11.9, 380]], "fren": [[10.4, 0], [10.95, 0], [11.0, 1]], "arkaKapi": [[11.3, 0], [11.7, 1]], "camKapi": [[11.2, 0], [11.6, 1]],
+         "ambX2": [[10.4, 1750], [11.1, 268], [11.9, 262]], "fren": [[10.4, 0], [10.95, 0], [11.0, 1]], "arkaKapi": [[11.3, 0], [11.7, 1]], "camKapi": [[11.2, 0], [11.6, 1]],
          "kay2": [[11.9, 0], [12.8, 1000]], "bantlar": BANT, "kanat": [13.95, 14.24],
          "bipler": BIP, "bipler2": BIP2, "maskeAl": 0, "spo": [[0, 93], [5.0, 91], [10.4, 94]],
-         "karart": [[0, 0], [29.65, 0], [30, 1]],
+         "karart": [[0, 0], [29.7, 0], [30, 1]],
          "kar": {"ambYuz": {"ece": ECE_Z}, "ambPov": {"sag": SAG_P, "mert": MERT_P}, "ambIc": {"ece": ECE_A, "sag": SAG, "anne": ANNE_A},
                  "koridorAyak": {"sag": SAG_AY, "anne": ANNE_AY}, "koridorTavan": {"ece": ECE_K}, "perdeDis": {"anne": ANNE_PD, "hem": HEM},
                  "muayene": {"ece": ECE_M, "dok": DOK_M}, "perdeOnu": {"dok": DOK_P, "anne": ANNE_P}, "kapanis": {"ece": ECE_KP, "sag": SAG_K}}}
@@ -287,7 +290,7 @@ SFX = [E(0, "b12p2_ekg", 0.32, sure=10.6),
        E(18.4, "b12p2_perde", 0.45),
        E(18.6, "muzik/huzunlu_piyano", 0.1, sure=11.4, zarf=[[0, 0], [1.5, 1], [10.6, 1], [11.4, 0]]),
        E(21.15, "b12s_nefes_ver", 0.35), E(26.95, "b12p2_tik", 0.35),
-       E(28.5, "b12p2_adim_uzak", 0.3)]
+       E(27.2, "b12p2_adim_uzak", 0.3), E(29.45, "b12p2_adim_uzak", 0.25)]
 
 
 def bolumler():
@@ -309,7 +312,7 @@ if __name__ == "__main__":
     for j, (a, b, r) in enumerate(bolumler()):
         ek = ins(a)
         if r:
-            bb = {"type": "line", "who": WHO[r], "text": TAKE[r]["text"], "emotion": "notr", "gapAfter": round((b - a) - D[r], 4), "ekle": ek, "label": LABEL[r], "sozBekle": True}
+            bb = {"type": "line", "who": WHO[r], "text": TAKE[r]["text"], "emotion": "notr", "gapAfter": round((b - a) - D[r], 4), "ekle": ek, "label": LABEL[r], "sozBekle": True, "cumleBol": True}
             man[f"i_{j + 1:02d}"] = TAKE[r]
         else:
             bb = {"type": "insert", "dur": R3(b - a), **ek}

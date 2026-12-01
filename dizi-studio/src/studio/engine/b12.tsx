@@ -375,13 +375,15 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
 };
 
 /* ------------------------------------------------------------------ AMBULANS DIŞ: gece sokağı, ıslak asfalt, birikinti, geçen ambulans */
-const Ambulans: React.FC<{ tg: number; f: number; isik: number }> = ({ tg, f, isik }) => {
+const Ambulans: React.FC<{ tg: number; f: number; isik: number; ayna?: boolean }> = ({ tg, f, isik, ayna }) => {
+  // ayna: araç ters yönde (ön solda); yazılar ters dönmez
+  const yaz = (x: number) => (ayna ? { x: -x, transform: "scale(-1 1)" } : { x });
   // çakar deseni: kırmızı/mavi çift çakma
   const fz = (tg * 2.6) % 1, kir = (fz < 0.08 || (fz > 0.14 && fz < 0.22)) ? 1 : 0.15, mav = ((fz > 0.5 && fz < 0.58) || (fz > 0.64 && fz < 0.72)) ? 1 : 0.15;
   const tek = tg * 1400;
   const ent = 2 * Math.sin(tg * 9) ;
   return (
-    <g>
+    <g transform={ayna ? "scale(-1 1)" : undefined}>
       <ellipse cx={20} cy={112} rx={470} ry={26} fill="#000" opacity={0.55} />
       <g transform={`translate(0 ${ent})`}>
         {/* gövde: kutu kasa (arka) + kabin (ön, sağda) */}
@@ -401,8 +403,8 @@ const Ambulans: React.FC<{ tg: number; f: number; isik: number }> = ({ tg, f, is
           {new Array(22).fill(0).map((_, i) => <rect key={i} x={-430 + i * 40} y={i % 2 ? -64 : -41} width={20} height={23} fill="#f2d020" />)}
           <rect x={-430} y={-64} width={876} height={46} fill="none" stroke={O} strokeWidth={4} />
         </g>
-        <text x={-110} y={-110} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={70} fill="#d8282a" stroke="#7a0a0a" strokeWidth={1.5}>AMBULANS</text>
-        <text x={-110} y={56} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={46} fill="#1a4ac8">112 ACİL</text>
+        <text {...yaz(-110)} y={-110} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={70} fill="#d8282a" stroke="#7a0a0a" strokeWidth={1.5}>AMBULANS</text>
+        <text {...yaz(-110)} y={56} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={46} fill="#1a4ac8">112 ACİL</text>
         <path d="M 60 30 L 100 30 L 112 6 L 126 52 L 140 18 L 150 30 L 200 30" stroke="#d8282a" strokeWidth={6} fill="none" strokeLinejoin="round" />
         {/* tekerler (çamurluk + dönen jant) */}
         {[-262, 290].map((x) => (
@@ -691,12 +693,33 @@ const AmbYuz: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; K: Prm; view?: 
         <path d={`M ${bx - 700} ${top + 500 * S} Q ${bx} ${top + 462 * S} ${bx + 700} ${top + 500 * S} L ${bx + 700} ${top + 560 * S} Q ${bx} ${top + 520 * S} ${bx - 700} ${top + 560 * S} Z`} fill="#e8ecf0" stroke="#9aa4b0" strokeWidth={5} />
         {/* eller battaniyenin kenarını kavrar (dehşet) */}
         {tut > 0.02 ? [-1, 1].map((sd) => {
-          const hx = bx + sd * (150 + 30 * tut), hy = top + 508 * S + 6 * Math.sin(tg * 40 + sd) * tut;
+          const w = 165;   // el genişliği (üstten, yakın)
+          const tt = 5 * Math.sin(tg * 38 + sd * 2) * tut;   // titreme
+          const hx = bx + sd * (230 + 20 * tut) + tt, hy = top + 490 * S + 4 * Math.sin(tg * 31 + sd) * tut;
+          const ust = hy - 0.16 * w;   // boğum hattı (kumaşın üstü)
           return (
             <g key={sd} opacity={cl(tut * 3)}>
-              <path d={`M ${hx - 70} ${hy - 30} Q ${hx} ${hy - 60 - 20 * tut} ${hx + 70} ${hy - 30} Q ${hx + 30} ${hy - 10} ${hx} ${hy - 14} Q ${hx - 30} ${hy - 10} ${hx - 70} ${hy - 30} Z`} fill="#d8dce6" opacity={0.7} />
-              {[-48, -16, 16, 48].map((dx3, i) => <g key={i}><ellipse cx={hx + dx3} cy={hy + 10} rx={20} ry={30} fill="#f0c8a8" stroke={O} strokeWidth={4} /><ellipse cx={hx + dx3} cy={hy + 26} rx={10} ry={8} fill="#ff8fb3" stroke={O} strokeWidth={2} /></g>)}
-              <path d={`M ${hx - 70} ${hy + 20} Q ${hx} ${hy + 60} ${hx + 70} ${hy + 20}`} stroke="#c8a88a" strokeWidth={4} fill="none" />
+              {/* çekilen kumaş: kenar ellere doğru toplanır, kırışıklar ışınsal */}
+              <path d={`M ${hx - w * 1.1} ${hy + 6} Q ${hx - w * 0.5} ${hy - 30 * tut} ${hx} ${hy - 34 * tut} Q ${hx + w * 0.5} ${hy - 30 * tut} ${hx + w * 1.1} ${hy + 6} L ${hx + w * 1.1} ${hy + 60} L ${hx - w * 1.1} ${hy + 60} Z`} fill="#e8ecf0" stroke="#9aa4b0" strokeWidth={4} />
+              {[-0.9, -0.55, 0.55, 0.9].map((k, i) => <path key={i} d={`M ${hx + k * w * 0.55} ${hy + 40} Q ${hx + k * w * 0.9} ${hy + 160} ${hx + k * w * 1.4} ${hy + 300}`} stroke="#34405a" strokeWidth={6} fill="none" opacity={0.55} />)}
+              {/* el sırtı (bilekten, battaniyenin altından gelir) */}
+              <path d={`M ${hx - w * 0.42} ${ust} Q ${hx - w * 0.5} ${hy + w * 0.45} ${hx - w * 0.3} ${hy + w * 0.95} L ${hx + w * 0.3} ${hy + w * 0.95} Q ${hx + w * 0.5} ${hy + w * 0.45} ${hx + w * 0.42} ${ust} Z`} fill="#eec4a2" stroke={O} strokeWidth={5} strokeLinejoin="round" />
+              {/* kirişler (gerilmiş tendonlar) */}
+              {[-0.24, -0.08, 0.08, 0.24].map((k, i) => <path key={i} d={`M ${hx + k * w} ${ust + 16} L ${hx + k * w * 0.7} ${hy + w * 0.8}`} stroke="#d4a080" strokeWidth={4} opacity={0.5 * tut} />)}
+              {/* kıvrık parmaklar: boğumdan kumaşın üstüne kıvrılır (tırnaklar görünmez) */}
+              {[-0.3, -0.1, 0.1, 0.3].map((k, i) => {
+                const fx = hx + k * w, uz = (i === 0 || i === 3 ? 0.2 : 0.25) * w, hw = w * 0.1, r = w * 0.05, uy = ust - uz;
+                return (
+                  <g key={i}>
+                    {/* bükülmüş parmak: üstten orta boğum görünür (köşeli yuvarlak), uç kumaşın altına kıvrılır */}
+                    <path d={`M ${fx - hw} ${ust + 10} L ${fx - hw} ${uy + r} Q ${fx - hw} ${uy} ${fx - hw + r} ${uy} L ${fx + hw - r} ${uy} Q ${fx + hw} ${uy} ${fx + hw} ${uy + r} L ${fx + hw} ${ust + 10} Z`} fill="#f2ccac" stroke={O} strokeWidth={4} strokeLinejoin="round" />
+                    <path d={`M ${fx - hw * 0.7} ${uy + uz * 0.3} Q ${fx} ${uy + uz * 0.22} ${fx + hw * 0.7} ${uy + uz * 0.3}`} stroke="#c89878" strokeWidth={3} fill="none" />
+                    <rect x={fx - hw * 0.6} y={uy + 3} width={hw * 1.2} height={uz * 0.16} rx={3} fill="#ffe4d0" opacity={0.6 * tut} />
+                  </g>
+                );
+              })}
+              {/* başparmak içe (yanda, kumaşı sıkıştırır) */}
+              <path d={`M ${hx - sd * w * 0.42} ${ust + w * 0.25} Q ${hx - sd * w * 0.6} ${ust + w * 0.05} ${hx - sd * w * 0.48} ${ust - w * 0.12} Q ${hx - sd * w * 0.38} ${ust - w * 0.16} ${hx - sd * w * 0.34} ${ust - w * 0.02} Z`} fill="#eec4a2" stroke={O} strokeWidth={4.5} strokeLinejoin="round" />
             </g>
           );
         }) : null}
@@ -770,15 +793,15 @@ const AmbPov: React.FC<{ p: Prm; tg: number; f: number; sag: KarCiz | null; mert
         </SVG>
       </div>
       <SVG><defs><radialGradient id="b12pled" cx="0.52" cy="0.12" r="0.7"><stop offset="0" stopColor="#ffffff" stopOpacity={1} /><stop offset="0.45" stopColor="#dfe8ee" stopOpacity={0.8} /><stop offset="1" stopColor="#7a8690" stopOpacity={0} /></radialGradient>
-        <filter id="b12pbl"><feGaussianBlur stdDeviation="34" /></filter><filter id="b12pbl2"><feGaussianBlur stdDeviation="14" /></filter></defs>
+        <filter id="b12pbl"><feGaussianBlur stdDeviation="34" /></filter><filter id="b12pbl2"><feGaussianBlur stdDeviation="14" /></filter><filter id="b12pbl3"><feGaussianBlur stdDeviation="26" /></filter></defs>
         <ellipse cx={560} cy={300} rx={520} ry={360} fill="#ffffff" opacity={0.55} filter="url(#b12pbl)" />
       </SVG>
       {figur(sag, 1 - mk)}
       {figur(mert, mk)}
       {/* yakındaki eller (odak dışı): alnına uzanan el; maskeyi düzelten parmaklar */}
       <SVG>
-        {hAlk > 0.01 ? <g opacity={hAlk} filter="url(#b12pbl2)"><Kol S={[1500, 1300]} E={[1150, 520]} H={[hAlx, hAly]} w={130} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="acik" ayna /></g> : null}
-        {hMk > 0.01 ? <g opacity={hMk} filter="url(#b12pbl2)"><Kol S={[1500, 2500]} E={[1150, 2150]} H={[hMx, hMy]} w={120} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="tutam" ayna /><Kol S={[-420, 2500]} E={[-80, 2150]} H={[1080 - hMx, hMy + 20]} w={120} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="tutam" /></g> : null}
+        {hAlk > 0.01 ? <g opacity={0.9 * hAlk} filter="url(#b12pbl3)"><Kol S={[1500, 1300]} E={[1150, 520]} H={[hAlx, hAly]} w={130} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="acik" ayna /></g> : null}
+        {hMk > 0.01 ? <g opacity={0.9 * hMk} filter="url(#b12pbl3)"><Kol S={[1500, 2500]} E={[1150, 2150]} H={[hMx, hMy]} w={120} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="tutam" ayna /><Kol S={[-420, 2500]} E={[-80, 2150]} H={[1080 - hMx, hMy + 20]} w={120} renk="#1f3050" manset="#16233c" el="#f0c8a4" poz="tutam" /></g> : null}
       </SVG>
       {/* ışık bantları (geçen sokak lambaları) + çakar */}
       <SVG blend="screen">
@@ -873,14 +896,19 @@ const HastaneDis: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) =
         <rect x={650} y={1480} width={380} height={340} fill="#eef6f4" opacity={0.25} />
       </g>
       {/* ambulans: gelir, durur (fren lambası), arka kapı açılır */}
+      <g transform={`translate(${ax} ${1384 + 2 * 112 * 0.86}) scale(0.86 -0.86)`} opacity={0.18} filter="url(#b12hbl)"><Ambulans tg={tg} f={f} isik={0} ayna /></g>
       <g transform={`translate(${ax} 1384) scale(0.86)`}>
-        <Ambulans tg={tg} f={f} isik={1} />
-        <rect x={-450} y={-50} width={30} height={46} rx={6} fill="#ff2020" opacity={0.3 + 0.7 * fren} />
-        <ellipse cx={-470} cy={-26} rx={90} ry={60} fill="#ff2020" opacity={0.35 * fren} filter="url(#b12hbl)" />
-        {arka > 0.01 ? <path d={`M -430 -262 L ${-430 - 190 * arka} ${-280 + 10 * arka} L ${-430 - 190 * arka} ${110 - 10 * arka} L -430 92 Z`} fill="#e8eaec" stroke={O} strokeWidth={6} /> : null}
-        {arka > 0.3 ? <path d="M -428 -240 L -428 80" stroke="#fffbe8" strokeWidth={10} opacity={0.6 * arka} /> : null}
+        {/* arka kapının içinden sızan sıcak ışık (önce), kapı kanadı açılınca */}
+        <Ambulans tg={tg} f={f} isik={1} ayna />
+        <g transform="scale(-1 1)">
+          <rect x={-450} y={-50} width={30} height={46} rx={6} fill="#ff2020" opacity={0.3 + 0.7 * fren} />
+          <ellipse cx={-470} cy={-26} rx={90} ry={60} fill="#ff2020" opacity={0.35 * fren} filter="url(#b12hbl)" />
+          {arka > 0.01 ? <path d={`M -430 -262 L ${-430 - 190 * arka} ${-280 + 10 * arka} L ${-430 - 190 * arka} ${110 - 10 * arka} L -430 92 Z`} fill="#e8eaec" stroke={O} strokeWidth={6} /> : null}
+          {arka > 0.01 ? <rect x={-424 - 180 * arka} y={-230} width={150 * arka} height={90} rx={6} fill="#c8d8e0" stroke={O} strokeWidth={4} /> : null}
+          {arka > 0.3 ? <path d="M -428 -240 L -428 80" stroke="#fffbe8" strokeWidth={10} opacity={0.6 * arka} /> : null}
+          {arka > 0.3 ? <path d="M -430 -240 L -760 -160 L -760 300 L -430 90 Z" fill="#fff2d0" opacity={0.18 * arka} filter="url(#b12hbl)" /> : null}
+        </g>
       </g>
-      <g transform={`translate(${ax} ${1384 + 2 * 112 * 0.86}) scale(0.86 -0.86)`} opacity={0.18} filter="url(#b12hbl)"><Ambulans tg={tg} f={f} isik={0} /></g>
     </SVG>
   );
 };
