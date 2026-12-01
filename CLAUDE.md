@@ -50,6 +50,7 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 ## Belgeler
 - `docs/uretim-rehberi.md`: üretim hattı, komutlar, bölüm JSON formatı, tüm varlık kataloğu
 - `docs/arastirma.md`: izleyiciyi tutma, senaryo, görüntü ve ses yönetimi araştırması (kaynaklı)
+- `docs/strateji-izlenme.md`: izleyiciyi tutma araştırması + üretim kuralları B1–B12 + 7 kapılı süreç (K1–K7) + proje planı. **Her parça bu süreçle üretilir** (şablon: `docs/diziler/_sablon/parca-plani.md`, ölçüm: `docs/diziler/724/raporlar/olcum.md`).
 - `docs/arastirma-2.md`: ses/müzik kaynakları ve lisanslar, platform kuralları, para kazanma, dağıtım
 - `docs/diziler/_sablon/`: yeni dizi için incil şablonları
 
