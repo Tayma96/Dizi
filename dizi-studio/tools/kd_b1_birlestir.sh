@@ -8,7 +8,7 @@ KANCA=../ornekler/kd-kanca-sahne.mp4
 ASS=$(mktemp --suffix=.ass)
 KS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$KANCA")
 AS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ACI")
-python3 tools/kd_altyazi.py "$ASS" --kanca "$KS" --acilis "$AS" >/dev/null
+python3 tools/kd_altyazi.py "$ASS" --kanca "$KS" --acilis "$AS" --kurgu "${KURGU:-public/episodes/kd-b1-kurgu2.json}" >/dev/null
 norm="scale=1080:1920,fps=30,setsar=1,format=yuv420p"
 anorm="aresample=48000,aformat=channel_layouts=stereo"
 ffmpeg -loglevel error -y -i "$KANCA" -i "$ACI" -i "$DEV" -filter_complex \

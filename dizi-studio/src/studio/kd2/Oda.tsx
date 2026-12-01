@@ -69,6 +69,24 @@ export function OdaArka({ k }: { k: Kamera }) {
     <g>
       {yuz.map(([ad, pts, renk]) => { const d = duzlem(k, pts); return d ? <path key={ad} d={d} fill={renk} /> : null; })}
       {kose.map(([a, b], i) => { const d = duzlem(k, [a, b], false); return d ? <path key={i} d={d} stroke={MUREKKEP} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} /> : null; })}
+      {/* tavanda gömme ışık panelleri (kaynağı belirsiz ışığın tek ipucu) */}
+      {[[-1.6, 1.2], [1.6, 1.2], [-1.6, 5.2], [1.6, 5.2], [-1.6, 8.6], [1.6, 8.6]].map(([x, z], i) => {
+        const d = duzlem(k, [[x - 0.6, y1 - 0.005, z - 0.45], [x + 0.6, y1 - 0.005, z - 0.45], [x + 0.6, y1 - 0.005, z + 0.45], [x - 0.6, y1 - 0.005, z + 0.45]]);
+        return d ? <path key={`t${i}`} d={d} fill="#ffffff" stroke="#d4dde3" strokeWidth={2} /> : null;
+      })}
+      {/* köşelerde güvenlik kamerası kubbeleri: biri izliyor */}
+      {([[3.75, y1 - 0.05, -1.75], [-3.75, y1 - 0.05, 9.75]] as V3[]).map((c, i) => {
+        const p = proj(k, c);
+        if (p.z < 0.3) return null;
+        const r = 0.13 * p.s;
+        return (
+          <g key={`kam${i}`}>
+            <path d={`M ${p.x - r} ${p.y} A ${r} ${r} 0 0 0 ${p.x + r} ${p.y} Z`} fill="#1c1f24" stroke={MUREKKEP} strokeWidth={2} />
+            <circle cx={p.x} cy={p.y + r * 0.45} r={r * 0.22} fill="#3a4250" />
+            <circle cx={p.x + r * 0.55} cy={p.y + r * 0.2} r={Math.max(1.5, r * 0.08)} fill="#ff2a2a" />
+          </g>
+        );
+      })}
     </g>
   );
 }

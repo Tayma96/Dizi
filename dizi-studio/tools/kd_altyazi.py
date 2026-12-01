@@ -2,7 +2,7 @@
 Kullanım: python3 tools/kd_altyazi.py <cikis.ass> --kanca 5.9 --acilis 24.267"""
 import json, sys, os, argparse
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))
-ap = argparse.ArgumentParser(); ap.add_argument("cikis"); ap.add_argument("--kanca", type=float, default=5.9); ap.add_argument("--acilis", type=float, default=24.267)
+ap = argparse.ArgumentParser(); ap.add_argument("cikis"); ap.add_argument("--kanca", type=float, default=5.9); ap.add_argument("--acilis", type=float, default=24.267); ap.add_argument("--kurgu", default="public/episodes/kd-b1-kurgu2.json")
 a = ap.parse_args()
 
 def man(klasor):
@@ -22,7 +22,7 @@ ekle("kd-b1-p2", "acilis_02", A + 14.7)
 ekle("kd-b1-p2", "acilis_03", A + 18.5)
 # devam (kurgu)
 D = a.kanca + a.acilis
-K = json.load(open("public/episodes/kd-b1-kurgu.json", encoding="utf-8"))
+K = json.load(open(a.kurgu, encoding="utf-8"))
 for c in K["ses"]:
     ad = c.get("ad")
     if not ad or ad == "bas": continue
