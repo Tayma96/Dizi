@@ -1205,7 +1205,7 @@ const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number;
   return (
     <g>
       <rect x={-14} y={-14} width={w + 28} height={h + 28} rx={20} fill="#15191c" stroke="#3a4248" strokeWidth={6} />
-      <rect x={0} y={0} width={w} height={h} rx={8} fill={alarm ? "#250606" : "#03100a"} />
+      <rect x={0} y={0} width={w} height={h} rx={8} fill={alarm ? "#1a0606" : "#03100a"} />
       <polyline points={pts.join(" ")} fill="none" stroke={durdu ? "#ff4a4a" : "#4aff7a"} strokeWidth={4} strokeLinejoin="round" />
       <text x={w - 18} y={h * 0.46} textAnchor="end" fontFamily="Arial" fontWeight={900} fontSize={70} fill={durdu ? "#ff5a5a" : "#4aff7a"}>{nabiz}</text>
       <text x={w - 18} y={h * 0.46 + 24} textAnchor="end" fontFamily="Arial" fontSize={18} fill={durdu ? "#ff5a5a" : "#4aff7a"}>NABIZ</text>
@@ -1280,7 +1280,7 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
         {/* monitör (yatak başında, sağ üstte duvar kolu) + kablolar */}
         <path d="M 1500 -120 L 1380 150" stroke="#3a4248" strokeWidth={26} strokeLinecap="round" />
         <g transform="translate(990 110) rotate(4) scale(1.3)"><Monitor3 tg={tg} bip={bip} dur={dur} /></g>
-        <ellipse cx={1260} cy={320} rx={720} ry={540} fill={alarm ? "url(#b3alm)" : "url(#b3mon)"} opacity={alarm ? 0.28 : 0.18 + 0.25 * yesil} />
+        <ellipse cx={1260} cy={320} rx={720} ry={540} fill={alarm ? "url(#b3alm)" : "url(#b3mon)"} opacity={alarm ? 0.14 : 0.18 + 0.25 * yesil} />
         <path d="M 1160 520 Q 1000 1300 640 2500 M 1230 520 Q 1080 1400 760 2560" stroke="#2a2e32" strokeWidth={8} fill="none" />
         {/* sol: yan yatağı ayıran perde (yakın), altında karanlık aralık */}
         <PerdeP x0={-1900} x1={-460} y0={-40} y1={1430} renk="#2c4c48" isik={0.6} />
@@ -1305,20 +1305,20 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
         {/* yatağın sağ kenarı (koltuk tarafı) */}
         <path d="M 1380 1500 L 2100 2900 L 2300 2900 L 1500 1480 Z" fill="#7a8490" />
         {/* Ece'nin sağ kolu (çıplak) şiltenin üstünde, öne uzanır; eli (avuç aşağı) annenin elinde */}
-        <path d={uzuvYol([1830, 3000], [1650, 2320], [rx + 10, ry + 40], 190, 92)} fill="#e6bc9c" stroke={O} strokeWidth={7} />
+        <path d={uzuvYol([1830, 3000], [1650, 2320], [rx + 6, ry + 24], 180, 52)} fill="#e6bc9c" stroke={O} strokeWidth={6} />
         <path d={uzuvYol([1760, 2950], [1600, 2330], [rx - 4, ry + 50], 40, 14)} fill="#f6d8c0" opacity={0.45} />
         <path d={`M ${rx + 80} ${ry + 330} q 30 40 10 80`} stroke="#c8987a" strokeWidth={5} fill="none" opacity={0.6} />
-        <g transform={`translate(${rx} ${ry})`}><El H={[0, 0]} ang={-1.05} w={82} ten="#ecc4a4" poz="tutam" oje="#ff8fb3" /></g>
+        <g transform={`translate(${rx} ${ry})`}><El H={[0, 0]} ang={-1.0} w={40} ten="#ecc4a4" poz="acik" oje="#ff8fb3" /></g>
       </BuyukSVG>
       {C.anne ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${dk * 4 * sar}px, 0)` }}>{C.anne.on}</div> : null}
       <BuyukSVG>
         {/* Ece'nin sol eli: battaniyenin altından çıkar, annenin koluna uzanır, sarsar (parmakta oksimetre, kırmızı ışık) */}
         {lk > 0.01 ? (
           <g opacity={cl(lk * 3)}>
-            <path d={uzuvYol([420, 3050], [880, 2350], [lx + sar * 20 - 30, ly + sar * 6 + 70], 200, 96)} fill="#e6bc9c" stroke={O} strokeWidth={7} />
-            <path d={uzuvYol([470, 3000], [880, 2380], [lx + sar * 20 - 40, ly + sar * 6 + 90], 44, 14)} fill="#f6d8c0" opacity={0.45} />
-            <g transform={`translate(${lx + sar * 20} ${ly + sar * 6})`}><El H={[0, 0]} ang={-0.75} w={88} ten="#ecc4a4" poz={lk > 0.8 ? "tut" : "acik"} oje="#ff8fb3" /></g>
-            <g transform={`translate(${lx + sar * 20 + 30} ${ly + sar * 6 - 70}) rotate(-40)`}><rect x={-24} y={-22} width={48} height={44} rx={10} fill="#e8eaec" stroke={O} strokeWidth={4} /><circle cx={0} cy={0} r={30} fill="#ff2020" opacity={0.45} filter="url(#b3bl2)" /></g>
+            <path d={uzuvYol([420, 3050], [880, 2350], [lx + sar * 20 - 16, ly + sar * 6 + 34], 190, 58)} fill="#e6bc9c" stroke={O} strokeWidth={6} />
+            <path d={uzuvYol([470, 3000], [880, 2380], [lx + sar * 20 - 24, ly + sar * 6 + 50], 40, 10)} fill="#f6d8c0" opacity={0.45} />
+            <g transform={`translate(${lx + sar * 20} ${ly + sar * 6})`}><El H={[0, 0]} ang={-0.75} w={46} ten="#ecc4a4" poz={lk > 0.8 ? "tut" : "acik"} oje="#ff8fb3" /></g>
+            <g transform={`translate(${lx + sar * 20 + 18} ${ly + sar * 6 - 44}) rotate(-40) scale(0.6)`}><rect x={-24} y={-22} width={48} height={44} rx={10} fill="#e8eaec" stroke={O} strokeWidth={4} /><circle cx={0} cy={0} r={30} fill="#ff2020" opacity={0.45} filter="url(#b3bl2)" /></g>
             <path d={`M ${lx + sar * 20 + 10} ${ly + sar * 6 - 40} Q ${lx - 200} ${ly + 400} ${lx - 600} ${ly + 1300}`} stroke="#5a5e64" strokeWidth={7} fill="none" />
           </g>
         ) : null}
@@ -1365,7 +1365,7 @@ const FotoK2: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg }) => {
             <feFlood floodColor="rgb(128,128,128)" result="n" />
             <feImage href={staticFile("foto/b12p3/bump2.png")} x={kx - 300} y={ky - 250} width={600} height={820} preserveAspectRatio="none" result="m" />
             <feMerge result="map"><feMergeNode in="n" /><feMergeNode in="m" /></feMerge>
-            <feDisplacementMap in="SourceGraphic" in2="map" scale={-70 * b} xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap in="SourceGraphic" in2="map" scale={-130 * b} xChannelSelector="R" yChannelSelector="G" />
           </filter>
           <clipPath id="b3perdeUst"><path d="M 0 0 H 1080 V 1250 Q 900 1272 760 1258 Q 600 1276 450 1262 Q 300 1270 0 1258 Z" /></clipPath>
           <radialGradient id="b3k2v" cx="0.5" cy="0.5" r="0.72"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.7} /></radialGradient>
@@ -1375,7 +1375,7 @@ const FotoK2: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg }) => {
         {toy(0, sdx, sk)}{toy(1, rdx, rk)}
         <g clipPath="url(#b3perdeUst)">
           <g filter={b > 0.01 ? "url(#b3bulge)" : undefined}><image href={staticFile("foto/b12p3/k2_temiz.png")} x={0} y={0} width={1080} height={1920} preserveAspectRatio="none" /></g>
-          {b > 0.01 ? <image href={staticFile("foto/b12p3/golge2.png")} x={kx - 300} y={ky - 250} width={600} height={820} opacity={cl(b * 0.75)} preserveAspectRatio="none" /> : null}
+          {b > 0.01 ? <image href={staticFile("foto/b12p3/golge2.png")} x={kx - 300} y={ky - 250} width={600} height={820} opacity={cl(b * 0.62)} preserveAspectRatio="none" style={{ mixBlendMode: "soft-light" }} /> : null}
         </g>
         <rect x={0} y={0} width={1080} height={1920} fill="url(#b3k2v)" />
       </svg>
@@ -1465,9 +1465,12 @@ const UyanisOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, Kar
         <PerdePanel x0={860} x1={1700} y0={60} y1={1650} renk="#2f5552" />
         <rect x={840} y={1650} width={860} height={120} fill="#05080a" opacity={0.9} />
         {/* refakatçi koltuğu (sol, önde) */}
-        <path d="M -420 1240 Q -420 1150 -330 1150 L 120 1150 Q 200 1150 200 1240 L 200 1960 L -420 1960 Z" fill="#383d44" stroke="#22262a" strokeWidth={8} />
+        <path d="M -230 1180 Q -230 1020 -120 1010 L 220 1010 Q 320 1020 320 1180 L 330 1960 L -240 1960 Z" fill="#383d44" stroke="#22262a" strokeWidth={8} />
+        <path d="M -200 1060 Q 50 1040 300 1060" stroke="#4a5058" strokeWidth={8} fill="none" />
         {/* yatak başlığı + yastık */}
         <rect x={250} y={880} width={600} height={46} rx={18} fill="#6a7278" stroke="#3a4248" strokeWidth={6} />
+        {/* monitör kabloları: yastığın arkasından Ece'nin göğsüne (karakterlerin arkasında kalır) */}
+        <path d="M 60 360 Q 200 900 470 1060 M 80 360 Q 240 960 500 1090" stroke="#2a2e32" strokeWidth={5} fill="none" opacity={0.8} />
         <path d="M 300 960 Q 550 920 800 960 Q 820 1060 800 1140 Q 550 1170 300 1140 Q 280 1060 300 960 Z" fill="#dfe5ea" stroke="#9aa4ae" strokeWidth={5} />
       </SVG>
       {!anneArka && C.anne ? kar(C.anne) : null}
@@ -1481,14 +1484,13 @@ const UyanisOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, Kar
         <rect x={200} y={1560} width={700} height={70} rx={14} fill="#6a7278" stroke="#3a4248" strokeWidth={6} />
         <rect x={230} y={1630} width={22} height={200} fill="#4a5258" /><rect x={848} y={1630} width={22} height={200} fill="#4a5258" />
         <rect x={252} y={1630} width={596} height={700} fill="#06090a" />
-        {/* monitör kabloları: Ece'nin göğsüne iner */}
-        <path d="M 60 360 Q 260 700 480 820 M 80 360 Q 300 760 520 860" stroke="#2a2e32" strokeWidth={5} fill="none" opacity={0.8} />
+
         {/* annenin kayan battaniyesi (uyanınca düşer) */}
         {kk > 0.01 ? <path d={`M ${kx - 160} ${ky} Q ${kx} ${ky - 40} ${kx + 160} ${ky} L ${kx + 140} ${ky + 120} Q ${kx} ${ky + 150} ${kx - 140} ${ky + 120} Z`} fill="#7a6a9a" stroke="#4a3e6a" strokeWidth={5} opacity={kk} /> : null}
       </SVG>
       {C.ece ? C.ece.on : null}
       {/* annenin eli Ece'nin uzak omzunda (kolu Ece'nin sırtından dolanır), parmaklar hafifçe okşar */}
-      {kf1(p.anneEl, tg, 0) > 0.01 ? <SVG><g opacity={cl(kf1(p.anneEl, tg, 0) * 2)}><El H={[650 + 4 * Math.sin(tg * 3), 1000 + 6 * Math.sin(tg * 2.4)]} ang={2.3} w={46} ten="#eec4a2" poz="acik" oje="#e8b8a0" /></g></SVG> : null}
+      {kf1(p.anneEl, tg, 0) > 0.01 ? <SVG><g opacity={cl(kf1(p.anneEl, tg, 0) * 2)}><El H={[612 + 3 * Math.sin(tg * 3), 978 + 3 * Math.sin(tg * 2.4)]} ang={2.05} w={21} ten="#eec4a2" poz="acik" oje="#e8b8a0" /></g></SVG> : null}
       {perdeYakin ? null : null}
       <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a90" opacity={0.48} /></SVG>
       <SVG blend="screen"><ellipse cx={120} cy={300} rx={700} ry={700} fill="#3aff6a" opacity={0.04 + 0.04 * yesil} filter="url(#b3ubl)" /></SVG>
