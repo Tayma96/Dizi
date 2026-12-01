@@ -66,10 +66,10 @@ if __name__ == "__main__":
     for i, (a, b) in enumerate([(0.12, 0.42), (0.59, 0.86), (1.14, 1.42), (2.14, 2.42)]):
         ff(f"b12p3s_tak{i + 1}", ["-i", f"{EF}/b12p3_toynak.mp3"], f"atrim={a}:{b},asetpts=PTS-STARTPTS,apad=pad_dur=0.6,aecho=0.6:0.5:60|130:0.3|0.15,afade=t=out:st=0.6:d=0.25")
     ff("b12p3s_tak_uzak", ["-i", f"{EF}/b12p3_toynak.mp3"], "atrim=0.59:0.86,asetpts=PTS-STARTPTS,apad=pad_dur=1.2,lowpass=f=2200,aecho=0.7:0.7:90|210|380:0.4|0.25|0.12,afade=t=out:st=0.9:d=0.5,volume=0.8")
-    x = np.zeros(int((29.35 - 15.65) * SR))
+    x = np.zeros(int((B.T_K4 - 7.2 + 0.3) * SR))
     for k in B.KALP:
-        koy(x, k - 15.65, gum(52, 0.22, 16))
-        koy(x, k - 15.65 + 0.12, gum(44, 0.2, 18), 0.7)
+        koy(x, k - 7.2, gum(52, 0.22, 16))
+        koy(x, k - 7.2 + 0.12, gum(44, 0.2, 18), 0.7)
     yaz("b12p3s_kalp", lp_hizli(x, 170))
     t = t_(0.5)
     yaz("b12p3s_savrul", bp_hizli(rng.standard_normal(len(t)), 1800, 0.5) * np.sin(np.pi * t / 0.5) ** 2)
@@ -102,4 +102,48 @@ if __name__ == "__main__":
     for i, tt in enumerate((0.0, 0.18, 0.31)):
         koy(gc, tt, np.sin(2 * np.pi * (420 - 60 * i) * t_(0.16) + 3 * np.sin(2 * np.pi * 37 * t_(0.16))) * np.exp(-t_(0.16) * 14), 0.6)
     yaz("b12p3s_gicirti", gc + 0.2 * gum(70, 0.7, 8))
+    # boşa basılan çağırma düğmesi (plastik tık, ses/ışık yok)
+    t = t_(0.12)
+    yaz("b12p3s_tus_bos", bp_hizli(rng.standard_normal(len(t)), 1800, 1.2) * np.exp(-t * 120))
+    # kısa acı nefesi (serum hattı kolu çeker)
+    t = t_(0.6)
+    yaz("b12p3s_ah", bp_hizli(rng.standard_normal(len(t)), 1300, 0.8) * np.exp(-((t - 0.08) / 0.06) ** 2) + 0.35 * bp_hizli(rng.standard_normal(len(t)), 800, 0.7) * np.exp(-((t - 0.3) / 0.12) ** 2))
+    # serum hattının gerilmesi (plastik gıcırtı) + direğin tıkırtısı
+    t = t_(0.5)
+    ht = 0.3 * np.sin(2 * np.pi * (900 + 400 * t) * t) * np.exp(-((t - 0.1) / 0.08) ** 2)
+    koy(ht, 0.12, np.sin(2 * np.pi * 2600 * t_(0.05)) * np.exp(-t_(0.05) * 70), 0.4)
+    yaz("b12p3s_hat", ht)
+    # toynak sürtmesi (vinilde kayma)
+    t = t_(0.5)
+    yaz("b12p3s_surt", bp_hizli(rng.standard_normal(len(t)), 2400, 0.6) * np.sin(np.pi * t / 0.5) ** 0.7 * (1 + 0.6 * np.sin(2 * np.pi * 40 * t)) + 0.4 * gum(90, 0.5, 9))
+    # hayvansı burun soluması (iki kısa, sert)
+    t = t_(1.0)
+    br = np.zeros(len(t))
+    for tt, g in ((0.0, 1.0), (0.32, 0.7)):
+        d = t_(0.3)
+        koy(br, tt, (bp_hizli(rng.standard_normal(len(d)), 700, 0.6) + 0.5 * bp_hizli(rng.standard_normal(len(d)), 180, 0.8)) * np.exp(-((d - 0.06) / 0.05) ** 2), g)
+    yaz("b12p3s_burun", lp_hizli(br, 2200))
+    # tek halka tıkı (rayda)
+    t = t_(0.25)
+    yaz("b12p3s_halka_tik", (np.sin(2 * np.pi * 3300 * t) + 0.5 * np.sin(2 * np.pi * 5100 * t)) * np.exp(-t * 35) + 0.2 * bp_hizli(rng.standard_normal(len(t)), 3000, 1) * np.exp(-t * 60))
+    # titrek nefes verişi (sahte rahatlama)
+    t = t_(1.1)
+    yaz("b12p3s_titrek_nefes", bp_hizli(rng.standard_normal(len(t)), 800, 0.7) * np.sin(np.pi * t / 1.1) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 9 * t))))
+    # Ece'nin çığlığı: rüyada yankılı ve boğuk (ilk 0.55 sn), uyanışta kuru oda sesi (devamı)
+    kes = B.T_UY - B.T_K4 - 0.02
+    ff("b12p3s_ciglik_ruya", ["-i", f"{K}/public/voice/724-12-p3-ciglik/A_02.mp3"], f"atrim=0:{kes + 0.05:.3f},lowpass=f=2400,aecho=0.8:0.8:90|180|300:0.5|0.35|0.2,volume=1.4,alimiter=limit=0.95")
+    ff("b12p3s_ciglik_kuru", ["-i", f"{K}/public/voice/724-12-p3-ciglik/A_02.mp3"], f"atrim=start={kes:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=2.9:d=0.5,atrim=0:3.4")
+    # sarı alarm "dıt-dıt-dıt"
+    t = t_(2.65)
+    al = np.zeros(len(t))
+    for k in range(int(2.65 / 0.9) + 1):
+        for j in range(3):
+            koy(al, k * 0.9 + j * 0.16, bip(0.1, 990), 0.8)
+    yaz("b12p3s_alarm", al)
+    # koridordan yaklaşan lastik tabanlı adımlar
+    t = t_(1.6)
+    ad = np.zeros(len(t))
+    for i in range(5):
+        koy(ad, 0.05 + i * 0.3, lp_hizli(rng.standard_normal(int(0.09 * SR)), 700) * np.exp(-t_(0.09) * 35), 0.4 + 0.15 * i)
+    yaz("b12p3s_hemsire_adim", ad)
     print("tamam")

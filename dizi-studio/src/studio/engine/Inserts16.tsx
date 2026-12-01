@@ -530,14 +530,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) { const e0 = E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
         kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) { const e0 = r.E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
         kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) { const e0 = r.E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
       }
       H = r.H;
     } else {

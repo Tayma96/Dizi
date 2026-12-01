@@ -995,6 +995,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         ) : null}
         {skirtGirl ? <path d={`M 170 610 L 150 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 230 610 L 250 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 200 612 L 200 ${t === "dress" ? (look.mini ? 698 : 840) : 768}`} stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} /> : null}
         {t === "badi" ? <Badi look={look} /> : <path d={body} fill={t === "atlet" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
+        {look.hastaOnlugu ? (
+          <g>
+            {/* hasta önlüğü: bol kesim, V yaka, benek deseni, boyunda bağcık */}
+            <path d="M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 296 760 Q 200 780 104 760 L 114 470 Q 108 360 132 336 Z" fill={look.hastaOnlugu} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            {new Array(30).fill(0).map((_, i) => <circle key={i} cx={128 + (i % 6) * 30 + (Math.floor(i / 6) % 2) * 15} cy={380 + Math.floor(i / 6) * 76} r={3.2} fill="#4a6a8a" opacity={0.55} />)}
+            <path d="M 168 334 L 200 392 L 232 334" fill="#dfe8f0" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d="M 150 520 Q 200 540 250 520 M 142 640 Q 200 664 258 640" stroke="#000" strokeWidth={4} opacity={0.12} fill="none" />
+            <path d="M 214 346 q 18 -4 26 8 M 214 346 q 14 10 20 22" stroke="#e8eef2" strokeWidth={4} fill="none" strokeLinecap="round" />
+          </g>
+        ) : null}
         {t === "badi" ? null : <path d={`M 250 360 Q 268 470 ${longCoat ? 266 : 252} ${torsoEnd - 8} L ${longCoat ? 284 : 268} ${torsoEnd - 8} Q 286 470 268 350 Z`} fill={out.topShade} opacity={0.7}  />}
         {/* per-outfit details */}
         {t === "tshirt" || t === "sweater" || t === "dress" || t === "tracksuit" ? <path d="M 172 330 Q 200 362 228 330" fill="none" stroke={OUT} strokeWidth={SW} /> : null}

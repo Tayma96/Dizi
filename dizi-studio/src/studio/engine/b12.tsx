@@ -1189,7 +1189,7 @@ const PerdeP: React.FC<{ x0: number; x1: number; y0: number; y1: number; renk: s
   );
 };
 /** monitör ekranı (yerel 0..w x 0..h): EKG (bip listesiyle), nabız, SpO2; ritim durunca düz çizgi, kırmızı alarm (sessiz) */
-const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number }> = ({ tg, bip, dur, w = 420, h = 280 }) => {
+const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number; alarmYok?: boolean; sari?: boolean }> = ({ tg, bip, dur, w = 420, h = 280, alarmYok, sari }) => {
   const [d0, d1] = dur;
   const durdu = tg >= d0 && tg < d1;
   const pts: string[] = [];
@@ -1201,15 +1201,18 @@ const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number;
   }
   const nb = bipFaz(bip, Math.floor(tg));
   const nabiz = durdu ? "--" : `${Math.round(60 / Math.max(0.35, nb.ara))}`;
-  const alarm = durdu && Math.floor(tg * 2.2) % 2 === 0;
+  const alarm = !alarmYok && durdu && Math.floor(tg * 2.2) % 2 === 0;
+  const sy = sari && Math.floor(tg * 3) % 2 === 0;
   return (
     <g>
       <rect x={-14} y={-14} width={w + 28} height={h + 28} rx={20} fill="#15191c" stroke="#3a4248" strokeWidth={6} />
+      <rect x={w / 2 - 40} y={-40} width={80} height={22} rx={8} fill={sy ? "#ffd23a" : "#4a4020"} />
+      {sy ? <ellipse cx={w / 2} cy={-30} rx={160} ry={70} fill="#ffd23a" opacity={0.25} /> : null}
       <rect x={0} y={0} width={w} height={h} rx={8} fill={alarm ? "#1a0606" : "#03100a"} />
-      <polyline points={pts.join(" ")} fill="none" stroke={durdu ? "#ff4a4a" : "#4aff7a"} strokeWidth={4} strokeLinejoin="round" />
-      <text x={w - 18} y={h * 0.46} textAnchor="end" fontFamily="Arial" fontWeight={900} fontSize={70} fill={durdu ? "#ff5a5a" : "#4aff7a"}>{nabiz}</text>
-      <text x={w - 18} y={h * 0.46 + 24} textAnchor="end" fontFamily="Arial" fontSize={18} fill={durdu ? "#ff5a5a" : "#4aff7a"}>NABIZ</text>
-      <text x={18} y={h - 24} fontFamily="Arial" fontWeight={900} fontSize={34} fill="#5ac8ff">{durdu ? "SpO2 --" : "SpO2 98%"}</text>
+      <polyline points={pts.join(" ")} fill="none" stroke="#4aff7a" strokeWidth={4} strokeLinejoin="round" />
+      <text x={w - 18} y={h * 0.46} textAnchor="end" fontFamily="Arial" fontWeight={900} fontSize={70} fill="#4aff7a">{durdu ? "---" : nabiz}</text>
+      <text x={w - 18} y={h * 0.46 + 24} textAnchor="end" fontFamily="Arial" fontSize={18} fill="#4aff7a">NABIZ</text>
+      <text x={18} y={h - 24} fontFamily="Arial" fontWeight={900} fontSize={34} fill="#5ac8ff">{durdu ? "SpO2 ---" : "SpO2 98%"}</text>
       {alarm ? <path d={`M ${w - 52} 18 l 20 34 l -40 0 Z`} fill="#ff3a3a" /> : null}
     </g>
   );
@@ -1235,7 +1238,10 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
   const durdu = tg >= dur[0] && tg < dur[1];
   const { d } = bipFaz(bip, tg);
   const yesil = durdu ? 0 : d < 0.2 ? 1 - d / 0.2 : 0;
-  const alarm = durdu && Math.floor(tg * 2.2) % 2 === 0;
+  const alarm = false;
+  const [kmx, kmy, kmk] = kf(p.kumanda, tg, [0, 0, 0]);   // hemşire çağırma kumandası (yastığın yanında)
+  const kbas = kf1(p.kumBas, tg, 0);
+  const iv = kf1(p.serumGer, tg, 0);                       // serum hattı gerilmesi 0..1
   const nf = Math.sin(tg * 1.6);   // Ece'nin nefesi (göğüs/battaniye)
   const [lx, ly, lk] = kf(p.solEl, tg, [700, 2700, 0]);   // Ece'nin sol eli (annesini sarsar)
   const sar = kf1(p.sarsVar, tg, 0) * Math.sin(tg * 21);
@@ -1264,14 +1270,13 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
         <rect x={-300} y={380} width={200} height={260} fill="#2a3a46" stroke="#36424a" strokeWidth={8} />
         <rect x={-300} y={380} width={200} height={260} fill="#9ab8d0" opacity={0.18} />
         <circle cx={-60} cy={760} r={14} fill="#7a8286" />
-        <rect x={-372} y={1150} width={344} height={8} fill="#f2e2b8" opacity={0.6} />
-        <path d="M -372 1158 L -28 1158 L 40 1260 L -440 1260 Z" fill="#f2e2b8" opacity={0.06} />
+        <rect x={-372} y={1150} width={344} height={8} fill="#000" opacity={0.7} />
         {/* duvar saati 03:07 */}
         <g transform="translate(430 470)">
           <circle r={68} fill="#d8dcde" stroke="#4a5458" strokeWidth={8} />
           {new Array(12).fill(0).map((_, i) => <rect key={i} x={-2} y={-60} width={4} height={10} fill="#3a4448" transform={`rotate(${i * 30})`} />)}
           <path d={`M 0 0 L ${30 * Math.sin((3.12 / 12) * 2 * Math.PI)} ${-30 * Math.cos((3.12 / 12) * 2 * Math.PI)} M 0 0 L ${50 * Math.sin((7 / 60) * 2 * Math.PI)} ${-50 * Math.cos((7 / 60) * 2 * Math.PI)}`} stroke="#1a1e20" strokeWidth={6} strokeLinecap="round" />
-          <path d={`M 0 0 L ${54 * Math.sin(((tg * 6) / 360) * 2 * Math.PI)} ${-54 * Math.cos(((tg * 6) / 360) * 2 * Math.PI)}`} stroke="#c83030" strokeWidth={2.5} />
+          <path d="M 0 0 L 38 -38" stroke="#c83030" strokeWidth={2.5} />
         </g>
         {/* pencere (sağ): panjur aralarından soğuk sokak ışığı */}
         <rect x={1900} y={240} width={820} height={900} fill="#0a121c" stroke="#3a454c" strokeWidth={16} />
@@ -1279,7 +1284,7 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
         <path d="M 1900 300 L 1300 1500 L 1500 1700 L 1900 900 Z" fill="#8ab0e8" opacity={0.05} />
         {/* monitör (yatak başında, sağ üstte duvar kolu) + kablolar */}
         <path d="M 1500 -120 L 1380 150" stroke="#3a4248" strokeWidth={26} strokeLinecap="round" />
-        <g transform="translate(990 110) rotate(4) scale(1.3)"><Monitor3 tg={tg} bip={bip} dur={dur} /></g>
+        <g transform="translate(990 110) rotate(4) scale(1.3)"><Monitor3 tg={tg} bip={bip} dur={dur} alarmYok /></g>
         <ellipse cx={1260} cy={320} rx={720} ry={540} fill={alarm ? "url(#b3alm)" : "url(#b3mon)"} opacity={alarm ? 0.14 : 0.18 + 0.25 * yesil} />
         <path d="M 1160 520 Q 1000 1300 640 2500 M 1230 520 Q 1080 1400 760 2560" stroke="#2a2e32" strokeWidth={8} fill="none" />
         {/* sol: yan yatağı ayıran perde (yakın), altında karanlık aralık */}
@@ -1308,10 +1313,25 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
         <path d={uzuvYol([1830, 3000], [1650, 2320], [rx + 6, ry + 24], 180, 52)} fill="#e6bc9c" stroke={O} strokeWidth={6} />
         <path d={uzuvYol([1760, 2950], [1600, 2330], [rx - 4, ry + 50], 40, 14)} fill="#f6d8c0" opacity={0.45} />
         <path d={`M ${rx + 80} ${ry + 330} q 30 40 10 80`} stroke="#c8987a" strokeWidth={5} fill="none" opacity={0.6} />
+        <path d={`M ${rx + 20} ${ry + 50} l 40 22`} stroke="#f2f2ee" strokeWidth={26} strokeLinecap="round" />
         <g transform={`translate(${rx} ${ry})`}><El H={[0, 0]} ang={-1.0} w={40} ten="#ecc4a4" poz="acik" oje="#ff8fb3" /></g>
       </BuyukSVG>
       {C.anne ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${dk * 4 * sar}px, 0)` }}>{C.anne.on}</div> : null}
       <BuyukSVG>
+        {/* hasta önlüğünün yakası (göğüs, en alt): EKG kabloları yakadan çıkar */}
+        <path d={`M -900 ${2760 + 10 * nf} Q 540 ${2690 + 16 * nf} 2000 ${2760 + 10 * nf} L 2000 3000 L -900 3000 Z`} fill="#a9c0d4" />
+        {new Array(24).fill(0).map((_, i) => <circle key={i} cx={-500 + (i % 12) * 230} cy={2800 + Math.floor(i / 12) * 90 + 10 * nf} r={7} fill="#4a6a8a" opacity={0.5} />)}
+        <path d={`M 640 ${2770 + 10 * nf} Q 760 2400 1160 560 M 720 ${2780 + 10 * nf} Q 880 2420 1230 560`} stroke="#2a2e32" strokeWidth={9} fill="none" />
+        {/* hemşire çağırma kumandası (kablolu, yastığın yanında) */}
+        {kmk > 0.01 ? (
+          <g transform={`translate(${kmx} ${kmy}) rotate(-20)`}>
+            <path d="M 0 60 Q -60 300 -300 500" stroke="#d8d4c8" strokeWidth={10} fill="none" />
+            <rect x={-60} y={-110} width={120} height={200} rx={30} fill="#e8e2d2" stroke={O} strokeWidth={6} />
+            <circle cx={0} cy={-40} r={34} fill="#7a1a1a" stroke={O} strokeWidth={5} transform={`scale(${1 - 0.08 * kbas})`} />
+            <path d="M -24 -48 L 24 -48 M 0 -72 L 0 -24" stroke="#c8a0a0" strokeWidth={8} opacity={0.6} />
+            <rect x={-30} y={30} width={60} height={26} rx={8} fill="#c8c2b2" />
+          </g>
+        ) : null}
         {/* Ece'nin sol eli: battaniyenin altından çıkar, annenin koluna uzanır, sarsar (parmakta oksimetre, kırmızı ışık) */}
         {lk > 0.01 ? (
           <g opacity={cl(lk * 3)}>
@@ -1320,6 +1340,9 @@ const PovOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz
             <g transform={`translate(${lx + sar * 20} ${ly + sar * 6})`}><El H={[0, 0]} ang={-0.75} w={46} ten="#ecc4a4" poz={lk > 0.8 ? "tut" : "acik"} oje="#ff8fb3" /></g>
             <g transform={`translate(${lx + sar * 20 + 18} ${ly + sar * 6 - 44}) rotate(-40) scale(0.6)`}><rect x={-24} y={-22} width={48} height={44} rx={10} fill="#e8eaec" stroke={O} strokeWidth={4} /><circle cx={0} cy={0} r={30} fill="#ff2020" opacity={0.45} filter="url(#b3bl2)" /></g>
             <path d={`M ${lx + sar * 20 + 10} ${ly + sar * 6 - 40} Q ${lx - 200} ${ly + 400} ${lx - 600} ${ly + 1300}`} stroke="#5a5e64" strokeWidth={7} fill="none" />
+            {/* serum kanülü (önkolda bant) + hat: yukarı-sola, serum direğine; gerilince düzleşir */}
+            <g transform={`translate(${lx + sar * 20 - 120} ${ly + sar * 6 + 200}) rotate(-30)`}><rect x={-40} y={-26} width={80} height={52} rx={6} fill="#f4f2ec" opacity={0.92} stroke="#b8b4a8" strokeWidth={3} /><rect x={-8} y={-20} width={16} height={40} fill="#e8e0f0" stroke="#8a7ab0" strokeWidth={3} /></g>
+            <path d={`M ${lx + sar * 20 - 120} ${ly + sar * 6 + 180} Q ${lx - 500 + 300 * iv} ${ly - 300 * (1 - iv)} -1900 -900`} stroke="#e8f2f6" strokeWidth={8} fill="none" opacity={0.85} />
           </g>
         ) : null}
       </BuyukSVG>
@@ -1402,7 +1425,9 @@ const FotoK3: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         </defs>
         <image href={staticFile("foto/b12p3/k3.png")} x={0} y={0} width={1080} height={1920} preserveAspectRatio="none" />
         {/* gözün ıslak parıltısı nefes alır gibi kıpırdar */}
-        <ellipse cx={330 * S} cy={360 * S} rx={60} ry={40} fill="url(#b3goz)" opacity={0.35 * parla} style={{ mixBlendMode: "screen" }} />
+        <ellipse cx={330 * S} cy={360 * S} rx={60} ry={40} fill="url(#b3goz)" opacity={0.35 * parla * (1 - kf1(p.gozCek, tg, 0))} style={{ mixBlendMode: "screen" }} />
+        <ellipse cx={330 * S} cy={370 * S} rx={95} ry={150} fill="#020303" opacity={kf1(p.gozCek, tg, 0)} filter="url(#b3gozbl)" />
+        <defs><filter id="b3gozbl"><feGaussianBlur stdDeviation="14" /></filter></defs>
         <g filter="url(#b3hb)">
           {cek > 0.001 ? <rect x={0} y={0} width={Math.max(0, kx + 289 * S)} height={1090 * S} fill="#030504" /> : null}
           {/* sol panel (elsiz, temiz), sağa kaydırılmış: aralığı örter */}
@@ -1459,7 +1484,11 @@ const UyanisOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, Kar
         <rect x={160} y={560} width={760} height={120} rx={10} fill="#2a3338" stroke="#3a454c" strokeWidth={5} />
         {[220, 290, 760, 830].map((x) => <circle key={x} cx={x} cy={620} r={18} fill={x < 300 ? "#3a8a5a" : "#c8ccd0"} stroke={O} strokeWidth={3} />)}
         <path d="M 120 420 L 230 300" stroke="#3a4248" strokeWidth={22} strokeLinecap="round" />
-        <g transform="translate(-40 150) scale(0.7)"><Monitor3 tg={tg} bip={bip} dur={(p.ritimDur ?? [999, 999]) as number[]} /></g>
+        <g transform="translate(-40 150) scale(0.7)"><Monitor3 tg={tg} bip={bip} dur={(p.ritimDur ?? [999, 999]) as number[]} alarmYok sari={kf1(p.sariAlarm, tg, 0) > 0.5} /></g>
+        {/* serum direği (Ece'nin sol yanı = ekranın sağı, perdenin önünde) */}
+        <path d="M 930 260 L 930 1700" stroke="#8a9298" strokeWidth={12} />
+        <path d="M 880 1700 L 980 1700 M 930 1700 L 870 1760 M 930 1700 L 990 1760" stroke="#6a7278" strokeWidth={10} />
+        <path d="M 890 280 L 970 280 L 964 460 Q 930 480 896 460 Z" fill="#e8f4fa" fillOpacity={0.6} stroke="#8ab0c8" strokeWidth={4} />
         <ellipse cx={110} cy={260} rx={420} ry={360} fill="url(#b3umon)" opacity={0.15 + 0.25 * yesil} />
         {/* sağ: yan yatağı ayıran perde (çekili) */}
         <PerdePanel x0={860} x1={1700} y0={60} y1={1650} renk="#2f5552" />
@@ -1489,11 +1518,36 @@ const UyanisOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, Kar
         {kk > 0.01 ? <path d={`M ${kx - 160} ${ky} Q ${kx} ${ky - 40} ${kx + 160} ${ky} L ${kx + 140} ${ky + 120} Q ${kx} ${ky + 150} ${kx - 140} ${ky + 120} Z`} fill="#7a6a9a" stroke="#4a3e6a" strokeWidth={5} opacity={kk} /> : null}
       </SVG>
       {C.ece ? C.ece.on : null}
+      {p.serumUc ? (() => { const [ux, uy] = kf(p.serumUc, tg, [700, 1200]); return <SVG><path d={`M 930 470 Q ${(930 + ux) / 2 + 40} ${(470 + uy) / 2 + 120} ${ux} ${uy}`} stroke="#e8f2f6" strokeWidth={4} fill="none" opacity={0.8} /><rect x={ux - 14} y={uy - 10} width={28} height={20} rx={4} fill="#f4f2ec" opacity={0.9} /></SVG>; })() : null}
       {/* annenin eli Ece'nin uzak omzunda (kolu Ece'nin sırtından dolanır), parmaklar hafifçe okşar */}
       {kf1(p.anneEl, tg, 0) > 0.01 ? <SVG><g opacity={cl(kf1(p.anneEl, tg, 0) * 2)}><El H={[612 + 3 * Math.sin(tg * 3), 978 + 3 * Math.sin(tg * 2.4)]} ang={2.05} w={21} ten="#eec4a2" poz="acik" oje="#e8b8a0" /></g></SVG> : null}
       {perdeYakin ? null : null}
       <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a90" opacity={0.48} /></SVG>
       <SVG blend="screen"><ellipse cx={120} cy={300} rx={700} ry={700} fill="#3aff6a" opacity={0.04 + 0.04 * yesil} filter="url(#b3ubl)" /></SVG>
+    </>
+  );
+};
+/** kapanış B: gerçek odadaki perde (raydan eteğe); raydaki bir halka kendi kendine hafifçe sallanır, etek boş */
+const PerdeSon: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const t0 = (p.halkaT ?? 0) as number;
+  const u = Math.max(0, tg - t0);
+  const a = tg >= t0 ? 9 * Math.sin(u * 9) * Math.exp(-u * 1.6) : 0;
+  return (
+    <>
+      <SVG>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#182024" />
+        <rect x={-600} y={170} width={2280} height={18} fill="#9aa4a8" />
+        <PerdePanel x0={-620} x1={1700} y0={250} y1={1540} renk="#2f5552" />
+        <rect x={-600} y={1540} width={2280} height={900} fill="#11171a" />
+        <rect x={-600} y={1540} width={2280} height={40} fill="#05080a" opacity={0.8} />
+        {/* sallanan halka (raydan asılı, perdeyle bağlantısı gevşek) */}
+        <g transform={`rotate(${a} 610 182)`}>
+          <circle cx={610} cy={214} r={24} fill="none" stroke="#c8ccd0" strokeWidth={8} />
+          <path d="M 610 236 L 610 262" stroke="#8a9296" strokeWidth={6} />
+        </g>
+        <ellipse cx={540} cy={1000} rx={900} ry={700} fill="#ffe8b0" opacity={0.04} />
+      </SVG>
+      <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#6a7690" opacity={0.42} /></SVG>
     </>
   );
 };
@@ -1567,6 +1621,8 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "k4") sahne = <FotoK4 p={p} tg={tg} f={f} />;
   else if (view === "uyanis") sahne = <UyanisOda p={p} tg={tg} f={f} C={C} />;
   else if (view === "perdeEtek") sahne = <PerdeEtek p={p} tg={tg} />;
+  else if (view === "perdeSon") sahne = <PerdeSon p={p} tg={tg} />;
+  else if (view === "tepki") sahne = <UyanisOda p={p} tg={tg} f={f} C={C} />;
   else if (view === "kapanis") sahne = <Kapanis p={p} tg={tg} f={f} C={C} K={K} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);

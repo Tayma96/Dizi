@@ -159,6 +159,8 @@ export type Look = {
     accent?: string;
   };
   glasses?: string;
+  /** B11 P3: hasta önlüğü (renk): bol, kısa kollu, benekli, boyunda bağcık; altındaki giysiyi örter */
+  hastaOnlugu?: string;
   /** B11: başın üstüne itilmiş okuma gözlüğü (çerçeve rengi) */
   gozlukBasta?: string;
   /** korkunç yüz: çökük göz çukurları, kanlı gözler, iğne ucu göz bebekleri, dikişli yara, çatlak dudak, sivri dişler */
