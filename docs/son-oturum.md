@@ -82,3 +82,8 @@
 - B9 P3-P5 kaba: docs/diziler/724/b9-senaryo-p3-p5.md (Gemini taslak + Claude düzeltme; yeni kural 5 el yazısıyla), sesler public/voice/724-09-p3 (A1_*, A2_01 'Kural iki!'), üretici tools/b9_p3.py (Gemini yazdı, düzeltildi; 122 sn). Render kullanıcı tarafından durduruldu. TikTok analizi: B8'de izleyicinin ~yarısı 1. saniyede çıkıyor (ilk kare sakin Ece yüzü) → her bölümde ilk kare hareketin ortasında + ses + tek satır merak yazısı.
 - B9 P3-6 KABA: tools/b9_p3b.py (Gemini yazdı, düzeltildi: take eşlemesi, son replik birleşti, '...Mert?' (B_14) kullanılmadı) → bolumler/724-09-p3-6-kaba.mp4 (74,5 sn; hedef ~2:50, uzatılacak). Para/kart görselleri yok; düzeltmeler izleyerek yapılacak.
 - B9 bitti (görüntü yönetmeni durduruldu, son hâli render edildi): bolumler/724-09-p3-6.mp4 (116 MB, gitignore), 724-09-tam.mp4 (3:26, 195 MB, gitignore). Üretici tools/b9_p36.py, motor engine/b9p36.tsx; sesler C_01..C_21 (+B_04).
+
+## 1 Aralık 2026: Kırmızı Düğme yeni motor (kd2) ve Bölüm 1
+- kd2 motoru (`dizi-studio/src/studio/kd2/`): görünmez 3D iskelet + 2D çizgi film çizimi, 7/24 başı (Bas25D, opt-in `erkek`/`ek`), 4 karakter + maskeli + kasklı kurye, beyaz oda ve flashback mekânları; 2D sinema dili (sabit kamera, kesme).
+- Kullanıcı kararları: anime görünüm yok; 3D film hissi yok (sabit kamera, düz arka plan); her düzeltmede video gönderilmez; Mixamo yok ("mevcut sistemle").
+- **B1 hazır:** `bolumler/kd-01.mp4` (3:51) + 4 parça. Ayrıntı `docs/diziler/dugme/bolumler.md` sonu. Kullanıcı geri bildirimi bekleniyor.
