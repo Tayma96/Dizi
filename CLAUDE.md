@@ -27,6 +27,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 
 **Kullanıcı istisnası (30 Kasım 2026): 7/24 Bölüm 11 Parça 1 için kullanıcı açıkça "profesyonel görüntü yönetmeni alt ajanı başlat, senarist yardımcısı desteklesin, doğaçlama serbest" dedi; bu iş için alt ajan kullanılır. Parça 3 için de kullanıcı "bu sahneyi görüntü yönetmenine ver" dedi (1 Aralık 2026). Parça 4 (+1 dk, 724-12-p4) için kullanıcı "Senarist yardımcısı yardım et doğaçlama serbest" dedi; bölüm sonunda seyirciye seçim sorulur ("girsin mi girmesin mi?"). Parça 2 için kullanıcı "Senarist yardımcısı yardım et" dedi ve sahneler için görüntü yönetmeni alt ajanını seçti; doğaçlama replikler ("Yine bayıldı! Hızlı gidelim!", "Kızım!") onaylandı; doktor: yorgun kadın doktor; kapanış A.**
 
+**Not (1 Aralık 2026):** "Senarist yardımcısı yardım et" gibi bir rol çağrısı alt ajan başlatma isteği DEĞİLDİR; ana oturum o rolde kendisi cevap verir. Alt ajan yalnız kullanıcı açıkça "alt ajan başlat/çalıştır" ya da "...e ver" dediğinde çalıştırılır.
+
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
 ## Ekip (ajanlar: `.claude/agents/`)
