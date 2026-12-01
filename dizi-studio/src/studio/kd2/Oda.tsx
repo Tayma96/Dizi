@@ -101,7 +101,7 @@ export function OdaUstKatman({ k }: { k: Kamera }) {
   );
 }
 
-export function Kaide({ k, uid, batma = 0 }: { k: Kamera; uid: string; batma?: number }) {
+export function Kaide({ k, uid, batma = 0, sayi = "001" }: { k: Kamera; uid: string; batma?: number; sayi?: string }) {
   const { x, z, h: h0, r } = KAIDE;
   const halka0 = (y: number, rr: number) => Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return proj(k, [x + Math.cos(t) * rr, y, z + Math.sin(t) * rr]); });
   // gömülme: gövde yerin altına iner; zeminde kapanan dairesel derz kalır
@@ -147,7 +147,7 @@ export function Kaide({ k, uid, batma = 0 }: { k: Kamera; uid: string; batma?: n
       <path d={yolE(b1)} fill="#ea2a33" stroke={MUREKKEP} strokeWidth={w * 0.7} />
       <ellipse cx={bm.x - 0.05 * s} cy={bm.y - 0.006 * s} rx={0.035 * s} ry={0.01 * s} fill="#fff" opacity={0.75} />
       {lcdGor && lcdVar && <path d={yolE(lcd)} fill="#1b1d22" stroke={MUREKKEP} strokeWidth={w * 0.6} />}
-      {lcdGor && lcdVar && <text x={(lcd[0].x + lcd[1].x) / 2} y={(lcd[0].y + lcd[3].y) / 2 + 0.024 * s} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={0.066 * s} fill="#ff3a3a">001</text>}
+      {lcdGor && lcdVar && <text x={(lcd[0].x + lcd[1].x) / 2} y={(lcd[0].y + lcd[3].y) / 2 + 0.024 * s} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={0.066 * s} fill="#ff3a3a">{sayi}</text>}
     </g>
   );
 }

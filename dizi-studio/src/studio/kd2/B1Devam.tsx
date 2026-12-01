@@ -787,7 +787,7 @@ type Cekim = { a: number; b: number; ciz: (f: number, t: number) => React.ReactN
 const odaSahne = (k: Kamera, f: number, kimler: ("gobekli" | "teyze" | "influencer" | "kurye")[], ek: Oge[] = [], son?: React.ReactNode) => {
   const l: Oge[] = kimler.map((id) => karOge(k, id, ODA_FN[id](f), `o${id}${Math.floor(f / 1000)}`, f));
   const kz = proj(k, [0, 0.9, 4.2]).z;
-  if (kz > 1.6) l.push({ z: proj(k, [0, 0.5, 4.2]).z, el: <Kaide key="kd" k={k} uid={`kd${Math.floor(f / 1000)}`} batma={kaideBatma(f)} /> });
+  if (kz > 1.6) l.push({ z: proj(k, [0, 0.5, 4.2]).z, el: <Kaide key="kd" k={k} uid={`kd${Math.floor(f / 1000)}`} batma={kaideBatma(f)} sayi={f >= F(170.2) ? "002" : "001"} /> });
   return (
     <g>
       <OdaArka k={k} />
