@@ -148,7 +148,7 @@ function odaKiz(f: number): Kar {
     const dur = poz({ kolL: { on: 0.9, yan: 0.25, ic: 0.6, dirsek: 1.9, kivrim: 0.6 }, kolR: { on: 0.95, yan: 0.25, ic: 0.6, dirsek: 1.95, kivrim: 0.6 } }, AYAKTA(KIZ_K0, KIZ_Y));
     const yukari = poz({ basEg: -0.4, belEg: -0.1 }, KIZ_ADIM);
     const kaldir = poz({ bacR: { on: -0.1, diz: 1.0, bilek: 0.45 }, basEg: -0.4, belEg: -0.05 }, KIZ_ADIM);
-    const irk = poz({ basEg: 0.35, belEg: 0.12, kolL: { on: 0.9, yan: 0.3, dirsek: 1.7 }, kolR: { on: 0.85, yan: 0.3, dirsek: 1.8 } }, AYAKTA(KIZ_ADIM_KOK, KIZ_ADIM_Y));
+    const irk = poz({ basEg: 0.35, belEg: 0.12, kolL: { on: 0.9, yan: 0.3, dirsek: 1.7 }, kolR: { on: 0.85, yan: 0.3, dirsek: 1.8 } }, AYAKTA(add(KIZ_ADIM_KOK, [Math.sin(KIZ_ADIM_Y) * 0.22, 0, Math.cos(KIZ_ADIM_Y) * 0.22]), KIZ_ADIM_Y)); // düğmeden öne adım: üstünde durmaz
     P = gec(f, [[F(184.05), dur], [F(184.5), KIZ_ADIM], [F(185.1), KIZ_ADIM], [F(185.35), yukari], [F(185.5), yukari], [F(185.7), kaldir], [F(186.1), kaldir], [F(186.3), irk]]);
     emo = "dehset"; lookY = f > F(185.2) && f < F(186.1) ? -0.7 : f >= F(186.1) ? 0.5 : 0;
   }
@@ -805,7 +805,7 @@ const GENIS_A = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.55, 4.2], fo
 const KAIDE_ALT = kamera([0.5, 0.7, 1.2], [-0.4, 0.7, 4.2], 46, 1080, 1920); // kaide yer hizasından: yere gömülüşü; kız ve kurye arkada izler
 const GENIS_B = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.75, 4.2], fov, 1080, 1920); // düğme dalgası: geri çekilme (kopuş)
 const UST_ACI = (fov: number) => kamera([0.05, 3.45, -1.8], [0.05, 0, 4.6], fov, 1080, 1920); // tavan köşesinden üst açı: dört küçük insan, düğme denizi (çaresizlik)
-const KIZ_TEK = kamera([2.2, 2.9, 3.8], [-0.75, 0.5, 3.8], 46, 1080, 1920); // kız tek, boydan, önden, yüksekten (oda onu izliyor): arkası seyrek zemin, başın yanında düğme yok; ördek önüne düşer
+const KIZ_TEK = kamera([1.9, 2.9, 1.9], [-0.7, 0.55, 3.85], 46, 1080, 1920); // kız tek, boydan, önden, yüksekten (oda onu izliyor): arkası seyrek zemin, başın yanında düğme yok; ördek önüne düşer
 const TOPUK = kamera(add(KIZ_DUGME.c, [-0.55, 0.38, -1.2]), add(KIZ_DUGME.c, [0, 0.16, 0]), 40, 1080, 1920);
 const KIZ_ALT = (fov: number) => kamera([0.5, 0.5, 3.7], [-0.45, 1.9, 3.65], fov, 1080, 1920); // alttan: yukarı bakan yüz + tavanda açılan bölme
 const GOB_ORTA = kamera([-1.19, 1.5, 2.16], [1.75, 0.6, 3.45], 54, 1080, 1920); // göbekli orta: arkadaki duvar bölmesi + terliğin yayı + yer
