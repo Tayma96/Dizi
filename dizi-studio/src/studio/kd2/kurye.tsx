@@ -192,6 +192,58 @@ export function Birlesik({ c, parcalar, s, ic, maske }: { c: Ctx; parcalar: Parc
   );
 }
 
+// ---------- Çizilmiş uzuv: kas/kumaş profili (boru değil) ----------
+export type Profil = [number, number][];
+const profilR = (p: Profil, t: number) => {
+  if (t <= p[0][0]) return p[0][1];
+  for (let i = 1; i < p.length; i++) if (t <= p[i][0]) return lerp(p[i - 1][1], p[i][1], (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]));
+  return p[p.length - 1][1];
+};
+export const PROFIL = {
+  ustKol: [[0, 1], [0.3, 1.05], [0.72, 0.92], [1, 0.87]] as Profil,
+  onKol: [[0, 0.96], [0.22, 1.07], [0.75, 0.86], [1, 0.8]] as Profil,
+  uyluk: [[0, 1], [0.35, 0.98], [0.8, 0.8], [1, 0.76]] as Profil,
+};
+/** a→b uzvu, yarıçap profili ile; kenar çizgileri (vurgu için) de döner */
+export const uzuv = (c: Ctx, a: V3, b: V3, r0: number, prof: Profil, n = 14) => {
+  const A = proj(c.k, a), B = proj(c.k, b);
+  const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy);
+  const rAt = (t: number) => profilR(prof, t) * r0 * lerp(A.s, B.s, t);
+  const ux = L > 1e-3 ? dx / L : 1, uy = L > 1e-3 ? dy / L : 0, nx = -uy, ny = ux;
+  const sol: P2[] = [], sag: P2[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, cx = A.x + dx * t, cy = A.y + dy * t, r = rAt(t);
+    sol.push({ x: cx + nx * r, y: cy + ny * r }); sag.push({ x: cx - nx * r, y: cy - ny * r });
+  }
+  const kap1: P2[] = [], kap0: P2[] = [];
+  const rB = rAt(1), rA = rAt(0), a0 = Math.atan2(ny, nx);
+  for (let i = 1; i < 10; i++) { const t = a0 - (Math.PI * i) / 10; kap1.push({ x: B.x + Math.cos(t) * rB, y: B.y + Math.sin(t) * rB }); }
+  for (let i = 1; i < 10; i++) { const t = a0 + Math.PI - (Math.PI * i) / 10; kap0.push({ x: A.x + Math.cos(t) * rA, y: A.y + Math.sin(t) * rA }); }
+  return { pts: [...sol, ...kap1, ...[...sag].reverse(), ...kap0], sol, sag, n: { x: nx, y: ny } };
+};
+/** Işığın tersindeki kenar çizgisini kalınlaştır (elle çizilmiş mürekkep hissi) */
+export const vurguKenar = (c: Ctx, u: ReturnType<typeof uzuv>, p3: V3, s: number) => {
+  const a = proj(c.k, p3), b = proj(c.k, add(p3, scl(c.isik, 0.1)));
+  const lx = b.x - a.x, ly = b.y - a.y;
+  const kenar = u.n.x * lx + u.n.y * ly < 0 ? u.sol : u.sag;
+  return <path d={egri(kenar)} fill="none" stroke={MUR} strokeWidth={cizgi(c, s, 1.05)} strokeLinecap="round" />;
+};
+/** Kapalı şeklin gölge tarafındaki dış hattını kalınlaştır */
+export function Vurgu({ c, pts, p3, s, kat = 1 }: { c: Ctx; pts: P2[]; p3: V3; s: number; kat?: number }) {
+  const a = proj(c.k, p3), b = proj(c.k, add(p3, scl(c.isik, 0.1)));
+  let lx = b.x - a.x, ly = b.y - a.y;
+  const l = Math.hypot(lx, ly) || 1; lx /= l; ly /= l;
+  let mx = 0, my = 0; for (const q of pts) { mx += q.x; my += q.y; } mx /= pts.length; my /= pts.length;
+  const parcalar: P2[][] = []; let cur: P2[] = [];
+  for (let i = 0; i <= pts.length; i++) {
+    const q = pts[i % pts.length];
+    const nx = q.x - mx, ny = q.y - my, nl = Math.hypot(nx, ny) || 1;
+    if ((nx * lx + ny * ly) / nl < -0.25) cur.push(q); else { if (cur.length > 2) parcalar.push(cur); cur = []; }
+  }
+  if (cur.length > 2) parcalar.push(cur);
+  return <g>{parcalar.map((p, i) => <path key={i} d={egri(p)} fill="none" stroke={MUR} strokeWidth={cizgi(c, s, kat)} strokeLinecap="round" />)}</g>;
+}
+
 // ---------- Baş: 7/24'ün her açıdan dönen başı (duygu, dudak, göz, saç) ----------
 export const BAS_OLCEK = 1.28; // çizgi dizisi oranı: baş gerçekten biraz büyük
 export type BasDurum = { emotion?: Emotion; viseme?: Viseme | null; kapali?: number; lookX?: number; lookY?: number };

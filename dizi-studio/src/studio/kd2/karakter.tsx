@@ -1,10 +1,10 @@
 // Kırmızı Düğme · kd2 karakterleri: aynı görünmez 3D iskelet, karaktere göre beden + giysi + aksesuar.
 // Kurye, Influencer, Göbekli Adam, Kolonya Teyze. Baş: 7/24 Bas25D (erkek / ek ayarlarıyla).
 import React from "react";
-import { V3, Kamera, add, sub, scl, dot, norm, clamp, mAp, mT, proj, kameraya, zarf, yumusat, yol, egri, lerp } from "./uc";
+import { V3, Kamera, add, sub, scl, dot, norm, clamp, mAp, mT, proj, kameraya, zarf, yumusat, yol, egri, lerp, duzKamera } from "./uc";
 import {
   Poz, iskelet, IskeletGeo, Ctx, Palet, Parca, Sekil, Birlesik, halka, gorunurYay, uzvaHalka, kap, cizgi, id, MUR, Lp,
-  El2, Ayakkabi, AyakTip, BasMontaj, BasDurum, BAS_OLCEK,
+  El2, Ayakkabi, AyakTip, BasMontaj, BasDurum, BAS_OLCEK, uzuv, vurguKenar, Vurgu, PROFIL,
 } from "./kurye";
 import type { BasEk } from "../rig/head25d";
 import type { Look } from "../rig/types";
@@ -99,8 +99,9 @@ export const TASARIM: Record<string, Tasarim> = {
 export const olcekKamera = (k: Kamera, kok: V3, s: number): Kamera => (s === 1 ? k : { ...k, poz: add(kok, scl(sub(k.poz, kok), 1 / s)) });
 
 export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }: { T: Tasarim; P: Poz; k: Kamera; isik: V3; bas?: BasDurum; uid?: string; kalin?: number }) {
-  const k = olcekKamera(k0, P.kok, T.olcek);
   const J = iskelet(P, T.geo);
+  // 2D çizim: karakter kendi göğüs noktasının ölçeğinde düz (paralel) çizilir; perspektif bozulması yok
+  const k = duzKamera(olcekKamera(k0, P.kok, T.olcek), J.gog.p);
   const c: Ctx = { k, isik: norm(isik), uid, n: { i: 0 }, kalin, r: T.p };
   const z = (p: V3) => proj(k, p).z;
   const orta = (a: V3, b: V3) => add(scl(a, 0.5), scl(b, 0.5));
@@ -118,11 +119,16 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
     const ust = add(b.kalca, scl(norm(sub(b.kalca, b.diz)), 0.03));
     const baldir = add(b.diz, scl(sub(b.ayak, b.diz), 0.33));
     const ayakUst = add(b.ayak, [0, 0.035, 0]);
+    const [b0, b1, b2] = T.bac.b;
+    const uyl = uzuv(c, ust, b.diz, T.bac.u[0], PROFIL.uyluk.map(([t, r]) => [t, t >= 1 ? T.bac.u[1] / T.bac.u[0] : r]) as typeof PROFIL.uyluk);
+    const inc = uzuv(c, b.diz, ayakUst, b1, b2 < b1 ? [[0, b0 / b1], [0.3, 1], [0.8, (b2 / b1) * 1.04], [1, b2 / b1]] : [[0, b0 / b1], [1, b2 / b1]]);
+    const sB0 = proj(k, b.diz).s;
     const pr: Parca[] = [
-      { pts: kap(c, ust, T.bac.u[0], b.diz, T.bac.u[1]), renk: etek ? T.altRenk : bacRenk, golge: etek ? T.altG : bacG, p3: orta(b.kalca, b.diz) },
-      { pts: kap(c, b.diz, T.bac.b[0], baldir, T.bac.b[1]), renk: bacRenk, golge: bacG, p3: b.diz },
-      { pts: kap(c, baldir, T.bac.b[1], ayakUst, T.bac.b[2]), renk: bacRenk, golge: bacG, p3: orta(b.diz, b.ayak) },
+      { pts: uyl.pts, renk: etek ? T.altRenk : bacRenk, golge: etek ? T.altG : bacG, p3: orta(b.kalca, b.diz) },
+      { pts: inc.pts, renk: bacRenk, golge: bacG, p3: orta(b.diz, b.ayak) },
     ];
+    void baldir;
+    const vurgu = <>{!etek && vurguKenar(c, uyl, orta(b.kalca, b.diz), sB0)}{vurguKenar(c, inc, orta(b.diz, b.ayak), sB0)}</>;
     // eşofman yan şeridi / jean dış dikişi
     let ic: React.ReactNode = null;
     if (T.alt === "esofman" || T.alt === "jean") {
@@ -130,14 +136,33 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       const hat = [b.kalca, b.diz, b.ayak].map((p, i) => add(p, scl(yan, [T.bac.u[0], T.bac.b[0], T.bac.b[2]][i] * 0.97)));
       if (dot(yan, cam(b.diz)) > 0.05) ic = <path d={egri(hat.map((p) => proj(k, p)))} fill="none" stroke={T.alt === "esofman" ? T.altSerit : T.altG} strokeWidth={T.alt === "esofman" ? 0.014 * sG : cizgi(c, sG, 0.5)} strokeLinecap="round" />;
     }
-    if (T.alt === "jean") pr[2].cocuk = null;
-    return { b, d: z(orta(b.kalca, b.ayak)), pr, ic };
+    return { b, d: z(orta(b.kalca, b.ayak)), pr, ic: <>{ic}{vurgu}</> };
   }).sort((a, b) => b.d - a.d);
   const sBac = proj(k, J.pel.p).s;
+  // çizilmiş gölge: üst giysinin eteği pantolona gölge düşürür (anime boyaması)
+  let etekGolge: React.ReactNode = null;
+  if (!etek) {
+    const h0 = T.govde[0];
+    const hr = halka(fr(h0.f), [0, h0.y, h0.zo ?? 0.004], h0.rx, h0.rz, 26, h0.arka ?? 1);
+    const yay = gorunurYay(c, hr.pts, hr.nr, 0.0);
+    if (yay.length > 2) {
+      const dy = 0.045 * sBac;
+      const bant = [...yay, ...[...yay].reverse().map((p) => ({ x: p.x, y: p.y + dy * (0.6 + 0.4 * Math.sin((p.x / sBac) * 9)) }))];
+      const gid = id(c, "eg");
+      const bacakYol = [kalcaP, ...bacaklar[0].pr, ...bacaklar[1].pr].map((p) => yol(p.pts)).join(" ");
+      etekGolge = (
+        <g>
+          <clipPath id={gid}><path d={bacakYol} /></clipPath>
+          <path d={yol(bant)} fill={T.altG} opacity={0.9} clipPath={`url(#${gid})`} />
+        </g>
+      );
+    }
+  }
   parcalar.push({ d: z(J.pel.p) + 0.3, el: (
     <g key="bacak">
       <Birlesik c={c} parcalar={bacaklar[0].pr} s={sBac} ic={bacaklar[0].ic} />
       <Birlesik c={c} parcalar={etek ? bacaklar[1].pr : [kalcaP, ...bacaklar[1].pr]} s={sBac} ic={bacaklar[1].ic} />
+      {etekGolge}
     </g>
   ) });
   for (const b of [J.bacL, J.bacR]) parcalar.push({ d: z(Lp(b.ayakR, [0, -0.05, 0.06])) + 0.12, el: <Ayakkabi key={`a${b.s}`} c={c} f={b.ayakR} t={b.s === 1 ? T.ayakL : T.ayakR} /> });
@@ -280,6 +305,7 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       <Sekil c={c} pts={govde} renk={T.ustRenk} golge={T.ustG} p3={J.gog.p} kontur={0} golgeKat={0.9} />
       <g clipPath={`url(#${govdeId})`}>{detay}</g>
       <path d={yol(govde)} fill="none" stroke={MUR} strokeWidth={cizgi(c, sG, 1)} strokeLinejoin="round" />
+      <Vurgu c={c} pts={govde} p3={J.gog.p} s={sG} />
     </g>
   ) });
 
@@ -309,9 +335,12 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       onKolCocuk = bandYay.length > 1 ? <path d={egri(bandYay)} fill="none" stroke="#dbe4e7" strokeWidth={0.018 * sU} /> : null;
     }
     const mansetRenk = T.ust === "mont" ? T.ust2 : T.ust === "sweat" ? T.ust2 : T.ust === "hirka" ? T.ustG : T.p.ten;
+    const uK = uzuv(c, kolBas, kl.dirsek, T.kol.u[0], PROFIL.ustKol.map(([t, r]) => [t, t >= 1 ? T.kol.u[1] / T.kol.u[0] : r]) as typeof PROFIL.ustKol);
+    const oK = uzuv(c, kl.dirsek, mansetA, T.kol.o[0], PROFIL.onKol.map(([t, r]) => [t, t >= 1 ? T.kol.o[1] / T.kol.o[0] : r]) as typeof PROFIL.onKol);
+    kirislar.push(<g key="vk">{vurguKenar(c, uK, orta(kl.omuz, kl.dirsek), sU)}{vurguKenar(c, oK, orta(kl.dirsek, kl.bilek), sU)}</g>);
     const kolP: Parca[] = [
-      { pts: kap(c, kolBas, T.kol.u[0], kl.dirsek, T.kol.u[1]), renk: kumas, golge: kumasG, p3: orta(kl.omuz, kl.dirsek) },
-      { pts: kap(c, kl.dirsek, T.kol.o[0], mansetA, T.kol.o[1]), renk: kumas, golge: kumasG, p3: orta(kl.dirsek, kl.bilek), cocuk: onKolCocuk },
+      { pts: uK.pts, renk: kumas, golge: kumasG, p3: orta(kl.omuz, kl.dirsek) },
+      { pts: oK.pts, renk: kumas, golge: kumasG, p3: orta(kl.dirsek, kl.bilek), cocuk: onKolCocuk },
       { pts: kap(c, mansetA, T.kol.o[1] * 1.02, kl.bilek, T.kol.o[1] * 0.93), renk: ciplak ? T.p.ten : mansetRenk, golge: ciplak ? T.p.tenG : T.ust === "mont" ? T.ust2G : T.ustG, p3: kl.bilek },
     ];
     // Kol gövdenin önüne/arkasına uzanmışsa (gövde genişliği içinde) kamera hangi taraftaysa ona göre gizlenir;

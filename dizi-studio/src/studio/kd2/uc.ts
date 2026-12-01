@@ -57,7 +57,7 @@ export const cerceve = (yEks: V3, zEks: V3): M3 => {
 };
 export const sutun = (m: M3, i: number): V3 => [m[i], m[3 + i], m[6 + i]];
 
-export type Kamera = { poz: V3; sag: V3; yuk: V3; ileri: V3; f: number; cx: number; cy: number };
+export type Kamera = { poz: V3; sag: V3; yuk: V3; ileri: V3; f: number; cx: number; cy: number; ref?: { p: V3; x: number; y: number; s: number } };
 export const kamera = (poz: V3, hedef: V3, fovDeg: number, W: number, H: number, roll = 0): Kamera => {
   const ileri = norm(sub(hedef, poz));
   let sag = norm(cross(ileri, [0, 1, 0]));
@@ -74,10 +74,20 @@ export const kamera = (poz: V3, hedef: V3, fovDeg: number, W: number, H: number,
 export const proj = (k: Kamera, p: V3): Pr => {
   const d = sub(p, k.poz);
   const z = Math.max(0.05, dot(d, k.ileri));
+  if (k.ref) {
+    // düz (2D) çizim: karakter perspektifle bozulmaz; yalnız konumu perspektiften gelir
+    const q = sub(p, k.ref.p);
+    return { x: k.ref.x + dot(q, k.sag) * k.ref.s, y: k.ref.y - dot(q, k.yuk) * k.ref.s, z, s: k.ref.s };
+  }
   const s = k.f / z;
   return { x: k.cx + dot(d, k.sag) * s, y: k.cy - dot(d, k.yuk) * s, z, s };
 };
-export const kameraya = (k: Kamera, p: V3): V3 => norm(sub(k.poz, p));
+/** Karakteri düz çizmek için: verilen noktanın ölçeğinde paralel izdüşüm */
+export const duzKamera = (k: Kamera, p: V3): Kamera => {
+  const r = proj({ ...k, ref: undefined }, p);
+  return { ...k, ref: { p, x: r.x, y: r.y, s: r.s } };
+};
+export const kameraya = (k: Kamera, p: V3): V3 => (k.ref ? scl(k.ileri, -1) : norm(sub(k.poz, p)));
 
 /** Dışbükey zarf (Andrew). */
 export const zarf = (pts: P2[]): P2[] => {
