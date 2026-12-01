@@ -99,6 +99,6 @@ Herkes teyzeye bakar. Orta → yakına itme; yüz sakin. Hırkasının kırmız�
 ---
 
 ## Ses bütçesi (kuru hesap)
-- Yeni replik ve anlatım: 31 satır, ≈ 1.150 harf → ElevenLabs v4 ile ≈ 1.150-1.400 kredi (yeniden çekim payı dahil ~1.600).
+- Yeni replik ve anlatım: 26 satır, 687 harf → ElevenLabs v4 ile ≈ 700-900 kredi (yeniden çekim payı dahil ~1.000).
 - Yeni efektler (TV karlanması, kanepe gıcırtısı, minibüs kapısı, motor/çarpma, ring ışık devrilmesi, derz çatlaması, düğme dalgası; ≈ 12 adet) ≈ 350 kredi. Bir kısmı ücretsiz kayıtlardan (BigSoundBank CC0) karşılanabilir.
-- B1'e harcanan ≈ 1.430 → toplam ≈ 3.400 / 4.000 sınır.
+- B1'e harcanan ≈ 1.430 → toplam ≈ 2.800 / 4.000 sınır.
