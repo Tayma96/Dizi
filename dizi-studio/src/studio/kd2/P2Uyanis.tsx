@@ -20,10 +20,38 @@ const agiz = (env: number, f: number, sert = false): Viseme | null => {
   return env > 0.55 ? v : env > 0.25 ? (v === "A" ? "E" : v) : "I";
 };
 /** anahtar pozlar arası yumuşak geçiş */
-const gec = (f: number, kl: [number, Poz][]): Poz => {
+const gec1 = (f: number, kl: [number, Poz][]): Poz => {
   if (f <= kl[0][0]) return kl[0][1];
   for (let i = 1; i < kl.length; i++) if (f < kl[i][0]) return pozKar(kl[i - 1][1], kl[i][1], yumus5((f - kl[i - 1][0]) / (kl[i][0] - kl[i - 1][0])));
   return kl[kl.length - 1][1];
+};
+/** Gerçek insan gibi: hareket kalçadan başlar; göğüs, baş, omuz, dirsek ve el sırayla gecikir (eklemler aynı anda oynamaz) */
+const gec = (f: number, kl: [number, Poz][]): Poz => {
+  const at = (d: number) => gec1(f - d, kl);
+  const P = at(0), g = at(2), b = at(4), ku = at(3), ka = at(5), e = at(8), bc = at(1), dz = at(3);
+  const kol = (k: "kolL" | "kolR") => ({ ...ku[k], dirsek: ka[k].dirsek, burgu: ka[k].burgu, bilek: e[k].bilek, kivrim: e[k].kivrim });
+  return {
+    ...P, gogusEg: g.gogusEg, gogusBur: g.gogusBur, basYaw: b.basYaw, basEg: b.basEg, basYan: b.basYan,
+    kolL: kol("kolL"), kolR: kol("kolR"), elL: e.elL, elR: e.elR,
+    bacL: { ...bc.bacL, diz: dz.bacL.diz, bilek: dz.bacL.bilek }, bacR: { ...bc.bacR, diz: dz.bacR.diz, bilek: dz.bacR.bilek },
+  };
+};
+/** canlılık: nefes, başın ve ellerin küçük kıpırtıları (her karakter kendi ritminde) */
+const nz = (f: number, t: number) => Math.sin(f * 0.021 + t) * 0.6 + Math.sin(f * 0.047 + t * 2.3) * 0.3 + Math.sin(f * 0.11 + t * 4.1) * 0.1;
+const canlandir = (k: Kar, f: number, t: number): Kar => {
+  const P = { ...k.P, kolL: { ...k.P.kolL }, kolR: { ...k.P.kolR } };
+  const uyanik = k.kapali < 0.5 ? 1 : 0.35;
+  P.gogusEg += 0.014 * Math.sin(f / (uyanik > 0.5 ? 13 : 22) + t);
+  P.basYaw += 0.03 * uyanik * nz(f, t); P.basEg += 0.018 * uyanik * nz(f, t + 3); P.basYan += 0.012 * nz(f, t + 5);
+  P.kolL.kivrim += 0.06 * nz(f, t + 7); P.kolR.kivrim += 0.06 * nz(f, t + 9);
+  P.kolL.dirsek += 0.025 * nz(f, t + 11); P.kolR.dirsek += 0.025 * nz(f, t + 13);
+  let kapali = k.kapali, lookX = k.lookX ?? 0;
+  if (k.kapali < 0.5) {
+    const kirp = (f + Math.floor(t * 37)) % 83; // gelişigüzel göz kırpma
+    if (kirp < 4) kapali = Math.max(kapali, kirp < 2 ? 1 : 0.5);
+    lookX += 0.18 * Math.sign(Math.sin(Math.floor((f + t * 50) / 23) * 1.7)); // küçük göz kaymaları
+  }
+  return { ...k, P, kapali, lookX };
 };
 const sal = (f: number, a: number, h: number, faz = 0) => a * Math.sin(f * h + faz);
 
@@ -174,17 +202,19 @@ const nokta = (id: Kim, f: number, ne: "bas" | "gog" | "pel" | "ortaBas"): V3 =>
 const kadraj = (h: V3, az: number, yk: number, d: number, fov: number, dh: V3 = [0, 0, 0], roll = 0): [V3, V3, number, number] =>
   [add(h, [Math.sin(az) * Math.cos(yk) * d, Math.sin(yk) * d, -Math.cos(az) * Math.cos(yk) * d]), add(h, dh), fov, roll];
 const DORT: Kim[] = ["gobekli", "teyze", "influencer", "kurye"];
+// 2D sinema dili: her çekimde kamera ve arka plan sabit; yalnız yavaş yaklaşma (odak) ve sarsıntı. Tepeden/döndürülmüş açı yok.
+const yaklas = (f: number, a: number, b: number, fov0: number, fov1: number) => lerp(fov0, fov1, yumus5((f - a) / (b - a)));
+const GENEL: [V3, V3] = [[0.0, 3.0, -1.6], [0.0, 0.1, 4.1]];
 const CEKIMLER: Cekim[] = [
   { a: 0, b: 90, kim: DORT, guvenlik: true, kam: () => [[3.55, 3.3, -1.7], [0, 0.0, 4.2], 66] },
-  { a: 90, b: 135, kim: DORT, kam: (f) => kadraj([0.4, 0.1, 4.05], 0.12 + (f - 90) * 0.0008, 0.7, 6.1, 50) },
-  // yatanlara tepeden: baş kadrajın üstünde (kamera dönük), beden çapraz
-  { a: 135, b: 255, kim: ["gobekli"], kam: (f) => kadraj(scl(add(nokta("gobekli", 135, "gog"), nokta("gobekli", 135, "bas")), 0.5), 0.1, 1.12, 1.55 - (f - 135) * 0.0008, 32, [0, 0, 0], 1.95) },
-  { a: 255, b: 345, kim: ["influencer"], kam: (f) => kadraj(nokta("influencer", 255, "ortaBas"), -0.12, 1.15, 1.05 - yumus5((f - 255) / 90) * 0.12, 30, [0, 0, 0], 0.18) },
-  { a: 345, b: 435, kim: ["kurye"], kam: (f) => kadraj(nokta("kurye", 345, "ortaBas"), 0.05, 1.0, 1.65 - (f - 345) * 0.0012, 30, [0, 0, 0], -1.85) },
-  { a: 435, b: 507, kim: ["influencer"], kam: (f) => { const s = sars(f, 441, 0.03); return kadraj(add(nokta("influencer", 470, "ortaBas"), [s * Math.sin(f * 2.1), s * Math.cos(f * 2.7), 0]), -0.3, 0.75, 1.5, 32); } },
-  { a: 507, b: 552, kim: DORT, kam: (f) => { const s = sars(f, 509, 0.05); return kadraj(add([0.4, 0.2, 4.05], [s * Math.sin(f * 2.3), s * Math.cos(f * 1.9), 0]), 0.14, 0.66, 6.0, 50); } },
-  { a: 552, b: 603, kim: ["kurye"], kam: (f) => kadraj(add(scl(add(nokta("kurye", f, "gog"), nokta("kurye", 560, "gog")), 0.5), el(f, 0.02)), 0.3, 0.26, 2.5, 34, [0, 0.05, 0]) },
-  { a: 603, b: 728, kim: ["gobekli"], kam: (f) => kadraj(nokta("gobekli", 603, "pel"), -0.75, 0.42, 2.5, 34, [0.15, 0.15, 0]) },
+  { a: 90, b: 135, kim: DORT, kam: (f) => [GENEL[0], GENEL[1], yaklas(f, 90, 135, 62, 59)] },
+  { a: 135, b: 255, kim: ["gobekli"], kam: (f) => { const h = scl(add(nokta("gobekli", 135, "bas"), nokta("gobekli", 135, "gog")), 0.5); return [add(h, [0, 0.42, -1.45]), add(h, [0, 0.02, 0]), yaklas(f, 135, 255, 38, 33)]; } },
+  { a: 255, b: 345, kim: ["influencer"], kam: (f) => { const h = scl(add(nokta("influencer", 255, "bas"), nokta("influencer", 255, "gog")), 0.5); return [add(h, [-1.3, 0.4, 0.05]), add(h, [0, 0.02, 0]), yaklas(f, 255, 345, 36, 31)]; } },
+  { a: 345, b: 435, kim: ["kurye"], kam: (f) => { const h = scl(add(nokta("kurye", 345, "bas"), nokta("kurye", 345, "gog")), 0.5); return [add(h, [0, 0.4, -1.4]), add(h, [0, 0.02, 0]), yaklas(f, 345, 435, 36, 31)]; } },
+  { a: 435, b: 507, kim: ["influencer"], kam: (f) => { const h = nokta("influencer", 435, "gog"); const s = sars(f, 441, 0.03); return [add(h, [-1.7, 0.55 + s * Math.sin(f * 2.3), 0.1 + s * Math.cos(f * 1.7)]), add(h, [0, 0.25, 0.0]), 38]; } },
+  { a: 507, b: 552, kim: DORT, kam: (f) => { const s = sars(f, 509, 0.05); return [add(GENEL[0], [s * Math.sin(f * 2.3), s * Math.cos(f * 1.9), 0]), GENEL[1], 59]; } },
+  { a: 552, b: 603, kim: ["kurye"], kam: (f) => { const h = nokta("kurye", 560, "gog"); return [add(h, [0.55, 0.15, -2.2]), add(h, [-0.25, 0.0, 0]), yaklas(f, 552, 603, 40, 37)]; } },
+  { a: 603, b: 728, kim: ["gobekli"], kam: (f) => { const h = nokta("gobekli", 603, "pel"); return [add(h, [0.25, 0.55, -2.6]), add(h, [0.25, 0.25, 0]), yaklas(f, 603, 728, 42, 38)]; } },
 ];
 
 const KAR_FN = { gobekli, influencer, kurye, teyze };
@@ -194,7 +224,7 @@ function Sahne({ f, ck }: { f: number; ck: Cekim }) {
   const k: Kamera = kamera(p, h, fov, 1080, 1920, roll ?? 0);
   const ff = ck.guvenlik ? f - (f % 2) : f; // kayıt görüntüsü 15 fps'te takılır
   const list = ck.kim.map((id, i) => {
-    const d = KAR_FN[id](ff);
+    const d = canlandir(KAR_FN[id](ff), ff, i * 1.37 + id.length);
     const T = TASARIM[id];
     const z = (() => { const q = d.P.kok; return (q[0] - k.poz[0]) * k.ileri[0] + (0.2 - k.poz[1]) * k.ileri[1] + (q[2] - k.poz[2]) * k.ileri[2]; })();
     return { z, el: <Karakter key={id} T={T} P={d.P} k={k} isik={ODA_ISIK} uid={`p2${id}${i}`} bas={{ emotion: d.emo, kapali: d.kapali, viseme: d.vis, lookX: d.lookX, lookY: d.lookY }} /> };
