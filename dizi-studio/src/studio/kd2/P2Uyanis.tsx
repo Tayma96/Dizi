@@ -275,3 +275,17 @@ export const KD2P2Kareler: React.FC<{ kareler?: number[] }> = ({ kareler = [40, 
     </div>
   </AbsoluteFill>
 );
+
+/** 2D sinema dili örneği: sabit kameralar, yatay bakış (tepeden/döndürülmüş açı yok), oda sabit arka plan */
+export const KD2P2Ornek2D: React.FC = () => {
+  const genel: Cekim = { a: 0, b: 1, kim: DORT, kam: () => [[0.0, 3.0, -1.6], [0.0, 0.1, 4.1], 62] };
+  const gobek: Cekim = { a: 0, b: 1, kim: ["gobekli"], kam: () => { const h = nokta("gobekli", 160, "bas"); return [add(h, [-0.12, 0.3, -1.35]), add(h, [-0.12, 0.02, 0]), 36]; } };
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <div style={{ display: "flex" }}>
+        <svg width={540} height={960} viewBox="0 0 1080 1920"><Sahne f={160} ck={genel} /></svg>
+        <svg width={540} height={960} viewBox="0 0 1080 1920"><Sahne f={230} ck={gobek} /></svg>
+      </div>
+    </AbsoluteFill>
+  );
+};
