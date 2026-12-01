@@ -193,6 +193,15 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M 6 -74 q 5 -8 0 -16" stroke="#ffffff" strokeWidth={2.5} opacity={0.18} fill="none" strokeLinecap="round" />
       </g>
     );
+  if (n === "pano")  // B11 P2: doktorun dosya panosu (kıskaçlı, hasta formu); orijin = kavrama (sol alt köşe)
+    return (
+      <g transform={`${tr} rotate(-8)`}>
+        <rect x={-10} y={-150} width={120} height={160} rx={8} fill="#8a6a4a" stroke={O} strokeWidth={4} />
+        <rect x={2} y={-136} width={96} height={136} fill="#fbfbf6" stroke="#b8b8b0" strokeWidth={2} />
+        {[-110, -96, -82, -60, -46, -32, -18].map((y, i) => <path key={i} d={`M 12 ${y} H ${i === 3 ? 60 : 88}`} stroke="#8a8a9a" strokeWidth={3} />)}
+        <rect x={30} y={-158} width={40} height={22} rx={5} fill="#c8ccd0" stroke={O} strokeWidth={3} />
+      </g>
+    );
   if (n === "maske")  // B11 P1: elde oksijen maskesi (şeffaf yeşilimsi), altında rezervuar torbası, boğumlu hortum; orijin = kavrama (maskenin kenarı)
     return (
       <g transform={tr}>
