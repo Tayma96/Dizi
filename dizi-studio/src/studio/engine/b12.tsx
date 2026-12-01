@@ -1566,6 +1566,273 @@ const PerdeEtek: React.FC<{ p: Prm; tg: number }> = ({ tg }) => (
   </>
 );
 
+
+/* ================================================================== B11 P4: gece koridoru (FPS, perspektif izdüşüm), hemşire masası, seçim kartı */
+type V3 = [number, number, number];
+const KOR = { W: 1.3, ZEM: 1.6, TAV: -1.1, SON: 34 };   // yarı genişlik, göz->zemin, göz->tavan (m), koridor sonu
+const LAMBALAR: [number, boolean][] = [[1.5, true], [5.5, false], [9.5, true], [13.5, true], [17.5, false], [21.5, false], [25.5, true], [29.5, false]];
+type KapiT = { z: number; sag: boolean; tip: "oda" | "wc" | "hasta" | "cikis"; no?: string };
+const KAPILAR: KapiT[] = [
+  { z: 2.4, sag: true, tip: "oda", no: "308" }, { z: 4.6, sag: false, tip: "oda", no: "307" }, { z: 7.2, sag: true, tip: "oda", no: "306" },
+  { z: 16.4, sag: true, tip: "oda", no: "304" }, { z: 22.4, sag: true, tip: "wc" }, { z: 22.4, sag: false, tip: "hasta", no: "312" }, { z: 27.5, sag: true, tip: "oda", no: "302" }, { z: 30.2, sag: false, tip: "oda", no: "313" },
+];
+const karis = (a: number[], b: number[], u: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(",")})`;
+
+
+/** FPS: dikey bir direği/tırabzanı kavrayan el (bilek ekranın altından gelir). x,y: kavrama merkezi; s: ölçek; sol: sol el */
+const FpsKavra: React.FC<{ x: number; y: number; s?: number; sol?: boolean; ten?: string; kol?: string; yatay?: boolean }> = ({ x, y, s = 1, sol, ten = "#f0c8a8", kol = "#9cc4dc", yatay }) => {
+  const g = "#d8a888", ON = "#2b1d1a";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${(sol ? -1 : 1) * s} ${s}) rotate(${yatay ? -90 : 0})`}>
+      {/* önlük kolu + bilek (ekranın altına doğru) */}
+      <path d="M 40 70 Q 120 260 200 520 L 330 470 Q 240 230 120 30 Z" fill={kol} stroke={ON} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M 30 40 Q 70 130 110 210 L 160 190 Q 120 110 90 20 Z" fill={ten} stroke={ON} strokeWidth={5} />
+      {/* el sırtı (direğin sağında) */}
+      <path d="M 14 -70 Q 70 -82 104 -40 Q 120 10 100 60 Q 60 92 18 76 Z" fill={ten} stroke={ON} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M 40 -40 Q 70 -20 80 20 M 30 -10 Q 52 10 58 44" stroke={g} strokeWidth={4} fill="none" opacity={0.7} />
+      {/* direğin önünden dolanan parmaklar (dört boğum, üst üste), uçları direğin solunda */}
+      {[-58, -26, 6, 36].map((yy, i) => (
+        <g key={i}>
+          <path d={`M 22 ${yy} Q -6 ${yy - 4} -34 ${yy + 2} Q -46 ${yy + 14} -34 ${yy + 27} Q -6 ${yy + 30} 22 ${yy + 27} Z`} fill={ten} stroke={ON} strokeWidth={4.5} strokeLinejoin="round" />
+          <path d={`M -2 ${yy + 4} Q -6 ${yy + 14} -2 ${yy + 24}`} stroke={g} strokeWidth={3} fill="none" />
+          <path d={`M -36 ${yy + 8} Q -40 ${yy + 14} -36 ${yy + 21}`} stroke="#f6d8c8" strokeWidth={4} fill="none" />
+        </g>
+      ))}
+      {/* başparmak: direğin önünden çapraz */}
+      <path d="M 40 -78 Q 6 -100 -24 -92 Q -36 -84 -26 -72 Q 4 -70 30 -54 Z" fill={ten} stroke={ON} strokeWidth={4.5} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number }> = ({ p, tg0, f }) => {
+  const don = (p.dondur ?? 999) as number;
+  const tg = Math.min(tg0, don);
+  const cz = kf1(p.kz, tg, 0), yaw = (kf1(p.yaw, tg, 0) * Math.PI) / 180, cx = kf1(p.kx, tg, 0.15);
+  const faz = (cz / 0.62) * Math.PI * 2;
+  const bas = kf1(p.basDon, tg, 0);   // baş dönmesi (0..1)
+  const bobY = 0.03 * Math.sin(faz) + 0.02 * bas * Math.sin(tg * 2.1);
+  const bobX = 0.018 * Math.sin(faz / 2) + 0.05 * bas * Math.sin(tg * 1.3);
+  const F = 860;
+  const ca = Math.cos(yaw), sa = Math.sin(yaw);
+  const kam = (X: number, Y: number, Z: number): V3 => { const dx = X - cx - bobX, dz = Z - cz; return [dx * ca - dz * sa, Y - bobY, dx * sa + dz * ca]; };
+  const yansit = (v: V3): [number, number] => [540 + (v[0] * F) / v[2], 900 + (v[1] * F) / v[2]];
+  const NEAR = 0.12;
+  const poly = (pts: V3[]): string | null => {
+    const c = pts.map((q) => kam(q[0], q[1], q[2]));
+    const out: V3[] = [];
+    for (let i = 0; i < c.length; i++) {
+      const A = c[i], B = c[(i + 1) % c.length];
+      const ai = A[2] >= NEAR, bi = B[2] >= NEAR;
+      if (ai) out.push(A);
+      if (ai !== bi) { const u = (NEAR - A[2]) / (B[2] - A[2]); out.push([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, NEAR]); }
+    }
+    if (out.length < 3) return null;
+    return "M " + out.map((v) => yansit(v).map((n) => n.toFixed(1)).join(" ")).join(" L ") + " Z";
+  };
+  const nok = (X: number, Y: number, Z: number) => { const v = kam(X, Y, Z); return v[2] > NEAR ? { p: yansit(v), s: F / v[2] } : null; };
+  const isik = (z: number) => { let s = 0.05; for (const [lz, on] of LAMBALAR) if (on) s += 0.95 * Math.exp(-((z - lz) ** 2) / 9); return Math.min(1, s); };
+  const sis = (z: number) => 1 - Math.exp(-Math.max(0, z - cz) / 11);
+  const renk = (base: number[], z: number, sicak = 0) => { const l = isik(z); const lit = base.map((v, i) => v * (0.14 + 0.78 * l) * (i === 2 ? 1.06 : 0.97) + (i === 0 ? 30 : i === 1 ? 12 : -8) * sicak); return karis(lit, [5, 8, 11], sis(z)); };
+  const { W, ZEM, TAV } = KOR;
+  const segs: React.ReactNode[] = [];
+  const z0 = Math.floor(cz) - 3;
+  for (let z = KOR.SON; z >= z0; z -= 1) {
+    const a = z, b = z + 1, zm = z + 0.5;
+    const sicak = zm > 11.5 && zm < 15.5 ? Math.exp(-((zm - 13.5) ** 2) / 2) : 0;
+    const items: [V3[], string][] = [
+      [[[-W, ZEM, a], [W, ZEM, a], [W, ZEM, b], [-W, ZEM, b]], renk([118, 124, 122], zm, sicak)],
+      [[[-W, TAV, a], [W, TAV, a], [W, TAV, b], [-W, TAV, b]], renk([96, 102, 106], zm)],
+      [[[-W, TAV, a], [-W, ZEM, a], [-W, ZEM, b], [-W, TAV, b]], renk([158, 176, 166], zm, sicak)],
+      [[[W, TAV, a], [W, ZEM, a], [W, ZEM, b], [W, TAV, b]], renk([150, 170, 160], zm)],
+      [[[-W, ZEM - 0.12, a], [-W, ZEM, a], [-W, ZEM, b], [-W, ZEM - 0.12, b]], renk([90, 96, 98], zm)],
+      [[[W, ZEM - 0.12, a], [W, ZEM, a], [W, ZEM, b], [W, ZEM - 0.12, b]], renk([90, 96, 98], zm)],
+    ];
+    segs.push(<g key={z}>{items.map(([pts, c], i) => { const d = poly(pts); return d ? <path key={i} d={d} fill={c} stroke={c} strokeWidth={1.2} /> : null; })}</g>);
+  }
+  // uzak duvar (koridor sonu) + yeşil ÇIKIŞ levhası
+  const son = poly([[-W, TAV, KOR.SON + 1], [W, TAV, KOR.SON + 1], [W, ZEM, KOR.SON + 1], [-W, ZEM, KOR.SON + 1]]);
+  const cik = nok(0, TAV + 0.35, KOR.SON + 0.9);
+  // tavan lambaları (yanan/sönük) + zemin yansımaları
+  const lambalar = LAMBALAR.map(([lz, on], i) => {
+    const d = poly([[-0.35, TAV + 0.01, lz - 0.6], [0.35, TAV + 0.01, lz - 0.6], [0.35, TAV + 0.01, lz + 0.6], [-0.35, TAV + 0.01, lz + 0.6]]);
+    const yer = nok(0, ZEM, lz);
+    const tit = on && i === 3 ? 0.85 + 0.15 * Math.sin(f * 0.7) * Math.sin(f * 0.23) : 1;
+    return (
+      <g key={i}>
+        {d ? <path d={d} fill={on ? "#e8f2ec" : "#3a4246"} opacity={on ? 0.9 * tit : 1} /> : null}
+        {on && yer ? <ellipse cx={yer.p[0]} cy={yer.p[1]} rx={0.5 * yer.s} ry={0.9 * yer.s * 0.18 + 2} fill="#e8f6ee" opacity={0.18 * tit} filter="url(#p4bl)" /> : null}
+      </g>
+    );
+  });
+  // tırabzanlar
+  const tirab = (sag: boolean) => {
+    const X = sag ? W - 0.04 : -W + 0.04;
+    const kap = KAPILAR.filter((k) => k.sag === sag).map((k) => [k.z - 0.15, k.z + (k.tip === "wc" ? 0.95 : 1.15) + 0.55]);
+    const parcalar: string[][] = [[]];
+    for (let z = Math.max(cz + 0.2, z0); z <= KOR.SON; z += 0.25) {
+      const icinde = kap.some(([a2, b2]) => z > a2 && z < b2) || (!sag && z > 11.9 && z < 15.1);
+      if (icinde) { if (parcalar[parcalar.length - 1].length) parcalar.push([]); continue; }
+      const n = nok(X, ZEM - 0.88, z); if (n) parcalar[parcalar.length - 1].push(`${n.p[0].toFixed(1)},${n.p[1].toFixed(1)}`);
+    }
+    return <g>{parcalar.filter((q) => q.length > 1).map((q, i) => <polyline key={i} points={q.join(" ")} fill="none" stroke="#8a969a" strokeWidth={10} strokeLinecap="round" opacity={0.85} />)}</g>;
+  };
+  // kapılar
+  const kirmizi = kf1(p.cagriLamba, tg, 0) > 0.5 && Math.floor(tg0 * 2.4) % 2 === 0;
+  const kapilar = KAPILAR.slice().sort((A, B) => B.z - A.z).map((k, i) => {
+    const X = k.sag ? W - 0.005 : -W + 0.005, w = k.tip === "wc" ? 0.95 : 1.15, H = 2.1;
+    const kp = poly([[X, ZEM - H, k.z], [X, ZEM, k.z], [X, ZEM, k.z + w], [X, ZEM - H, k.z + w]]);
+    const ks = poly([[X, ZEM - H - 0.06, k.z - 0.06], [X, ZEM, k.z - 0.06], [X, ZEM, k.z + w + 0.06], [X, ZEM - H - 0.06, k.z + w + 0.06]]);
+    const cam = poly([[X, ZEM - 1.75, k.z + w * 0.3], [X, ZEM - 1.25, k.z + w * 0.3], [X, ZEM - 1.25, k.z + w * 0.55], [X, ZEM - 1.75, k.z + w * 0.55]]);
+    const isim = k.tip !== "wc" ? poly([[X, ZEM - 1.62, k.z + w + 0.12], [X, ZEM - 1.46, k.z + w + 0.12], [X, ZEM - 1.46, k.z + w + 0.42], [X, ZEM - 1.62, k.z + w + 0.42]]) : null;
+    const kol = nok(X - (k.sag ? 0.05 : -0.05), ZEM - 1.0, k.z + (k.sag ? 0.12 : w - 0.12));
+    const alt = k.tip === "wc" ? poly([[X, ZEM - 0.02, k.z], [X, ZEM, k.z], [X, ZEM, k.z + w], [X, ZEM - 0.02, k.z + w]]) : null;
+    const alti = k.tip === "wc" ? poly([[X, ZEM, k.z + 0.05], [X - (k.sag ? 0.6 : -0.6), ZEM, k.z - 0.1], [X - (k.sag ? 0.6 : -0.6), ZEM, k.z + w + 0.1], [X, ZEM, k.z + w - 0.05]]) : null;
+    const tabela = k.tip === "wc" ? nok(X - (k.sag ? 0.02 : -0.02), ZEM - 2.32, k.z + w / 2) : null;
+    const lamba = k.tip === "hasta" ? nok(X - (k.sag ? 0.03 : -0.03), ZEM - 2.3, k.z + w / 2) : null;
+    const zm = k.z + w / 2;
+    return (
+      <g key={i}>
+        {ks ? <path d={ks} fill={renk([110, 118, 120], zm)} /> : null}
+        {kp ? <path d={kp} fill={renk(k.tip === "wc" ? [150, 140, 120] : [128, 146, 156], zm)} /> : null}
+        {cam ? <path d={cam} fill={k.tip === "hasta" ? "#05080a" : renk([40, 52, 60], zm)} /> : null}
+        {isim ? <path d={isim} fill={renk([220, 224, 220], zm)} /> : null}
+        {kol ? <g><circle cx={kol.p[0]} cy={kol.p[1]} r={Math.max(2, 0.05 * kol.s)} fill={renk([200, 204, 206], zm)} /><rect x={kol.p[0] - 0.09 * kol.s * (k.sag ? 1 : 0)} y={kol.p[1] - 0.015 * kol.s} width={0.09 * kol.s} height={0.03 * kol.s} fill={renk([200, 204, 206], zm)} transform={`rotate(${kf1(p.wcKol, tg0, 0) * 22 * (k.tip === "wc" ? 1 : 0)} ${kol.p[0]} ${kol.p[1]})`} /></g> : null}
+        {alti ? <path d={alti} fill="#ffd890" opacity={0.18} filter="url(#p4bl)" /> : null}
+        {alt ? <path d={alt} fill="#ffe2a0" opacity={0.95} /> : null}
+        {tabela ? <g transform={`translate(${tabela.p[0]} ${tabela.p[1]}) scale(${tabela.s / 900})`}><rect x={-160} y={-70} width={320} height={140} rx={14} fill="#1c3a8a" /><text x={0} y={26} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={84} fill="#fff">WC</text></g> : null}
+        {lamba ? <g><circle cx={lamba.p[0]} cy={lamba.p[1]} r={Math.max(3, 0.09 * lamba.s)} fill={kirmizi ? "#ff2a2a" : "#4a1414"} />{kirmizi ? <circle cx={lamba.p[0]} cy={lamba.p[1]} r={0.6 * lamba.s} fill="#ff2020" opacity={0.25} filter="url(#p4bl)" /> : null}</g> : null}
+        {kirmizi && lamba ? <path d={kp ?? ""} fill="#ff2020" opacity={0.08} /> : null}
+      </g>
+    );
+  });
+  // hemşire masası (sol nişte): tezgâh kutusu + sıcak lamba
+  const masa = (() => {
+    const z1 = 12.2, z2 = 14.8, X0 = -W, X1 = -W + 0.55, Ust = ZEM - 1.05;
+    const on = poly([[X1, Ust, z1], [X1, ZEM, z1], [X1, ZEM, z2], [X1, Ust, z2]]);
+    const ust = poly([[X0, Ust, z1], [X1, Ust, z1], [X1, Ust, z2], [X0, Ust, z2]]);
+    const yan = poly([[X0, Ust, z1], [X1, Ust, z1], [X1, ZEM, z1], [X0, ZEM, z1]]);
+    const lp = nok(-W + 0.25, Ust - 0.45, 13.4);
+    const kisi = nok(-W + 0.2, Ust - 0.35, 13.6);
+    const varMi = kf1(p.hemsireVar, tg, 1) > 0.5;
+    return (
+      <g>
+        {lp ? <ellipse cx={lp.p[0]} cy={lp.p[1]} rx={0.8 * lp.s} ry={0.6 * lp.s} fill="#ffb060" opacity={0.12} filter="url(#p4bl)" /> : null}
+        {yan ? <path d={yan} fill={renk([96, 84, 74], 12.2, 0.6)} stroke="#1a1410" strokeWidth={3} /> : null}
+        {on ? <path d={on} fill={renk([112, 98, 86], 13.5, 0.6)} stroke="#1a1410" strokeWidth={3} /> : null}
+        {[0.25, 0.5, 0.75].map((u, i) => { const d2 = poly([[X1 + 0.002, Ust + 0.08, z1 + (z2 - z1) * u], [X1 + 0.002, ZEM - 0.08, z1 + (z2 - z1) * u], [X1 + 0.002, ZEM - 0.08, z1 + (z2 - z1) * u + 0.02], [X1 + 0.002, Ust + 0.08, z1 + (z2 - z1) * u + 0.02]]); return d2 ? <path key={i} d={d2} fill="#1a1410" opacity={0.35} /> : null; })}
+        {ust ? <path d={ust} fill={renk([176, 170, 158], 13.5, 0.7)} stroke="#1a1410" strokeWidth={3} /> : null}
+        {(() => { const kg = poly([[X1 - 0.3, Ust - 0.001, 13.0], [X1 - 0.08, Ust - 0.001, 13.0], [X1 - 0.08, Ust - 0.001, 13.4], [X1 - 0.3, Ust - 0.001, 13.4]]); return kg ? <path d={kg} fill="#e8e6dc" opacity={0.8} /> : null; })()}
+        {varMi && kisi ? <g><ellipse cx={kisi.p[0]} cy={kisi.p[1]} rx={0.16 * kisi.s} ry={0.2 * kisi.s} fill="#2a1c16" /><path d={`M ${kisi.p[0] - 0.24 * kisi.s} ${kisi.p[1] + 0.5 * kisi.s} Q ${kisi.p[0]} ${kisi.p[1] + 0.12 * kisi.s} ${kisi.p[0] + 0.24 * kisi.s} ${kisi.p[1] + 0.5 * kisi.s} Z`} fill="#7a2a3c" /></g> : null}
+        {lp ? <circle cx={lp.p[0]} cy={lp.p[1]} r={Math.max(2, 0.06 * lp.s)} fill="#ffd8a0" /> : null}
+      </g>
+    );
+  })();
+  // ıslak zemin levhası (sağda) + temizlik arabası (solda)
+  const levha = nok(0.75, ZEM - 0.32, 8.2);
+  const araba = nok(-0.85, ZEM - 0.45, 17.2);
+  // Ece'nin gövdesi (FPS): serum askısı (sağ), eli askıda; baş dönmesinde sol el tırabzana; sonda sol el kapı koluna uzanır
+  const ritim = Math.sin(faz) * 8, rx2 = Math.sin(faz / 2) * 10;
+  const rail = kf1(p.tirabzanEl, tg, 0);
+  const railN = nok(-W + 0.04, ZEM - 0.88, cz + 0.62);
+  const railP = railN ? [railN.p[0] - 0 , railN.p[1] + 300 * 0, Math.max(0.6, railN.s / 900)] as number[] : null;
+  const uzan = kf(p.kolaUzan, tg, [0, 160, 2100]);
+  const wcEl = kf1(p.wcEl, tg, 0);
+  const wcP = nok(W - 0.07, ZEM - 1.0, 22.52);
+  const asKay = kf1(p.askiKay, tg, 0);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: bas > 0.05 ? `blur(${(bas * 3.5 * (0.6 + 0.4 * Math.sin(tg * 2.3))).toFixed(2)}px)` : undefined }}>
+      <svg viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible" }}>
+        <defs><filter id="p4bl"><feGaussianBlur stdDeviation="18" /></filter><filter id="p4bl2"><feGaussianBlur stdDeviation="6" /></filter></defs>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#06090a" />
+        {son ? <path d={son} fill="#0a0e10" /> : null}
+        {cik ? <g transform={`translate(${cik.p[0]} ${cik.p[1]}) scale(${cik.s / 900})`}><rect x={-200} y={-60} width={400} height={120} rx={10} fill="#1a8a3a" /><text x={0} y={22} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={66} fill="#e8ffe8">ÇIKIŞ</text><ellipse cx={0} cy={0} rx={420} ry={240} fill="#3aff6a" opacity={0.12} /></g> : null}
+        {segs}
+        {lambalar}
+        {kapilar}
+        {masa}
+        {tirab(false)}{tirab(true)}
+        {levha ? <g transform={`translate(${levha.p[0]} ${levha.p[1]}) scale(${levha.s / 900})`}><path d="M -110 280 L -60 -260 L 60 -260 L 110 280 Z" fill="#f2c820" stroke="#3a3010" strokeWidth={10} /><path d="M -50 -120 L 50 -120 L 0 -40 Z" fill="#1a1a1a" /><rect x={-70} y={20} width={140} height={16} fill="#1a1a1a" /><rect x={-70} y={60} width={140} height={16} fill="#1a1a1a" /></g> : null}
+        {araba ? <g transform={`translate(${araba.p[0]} ${araba.p[1]}) scale(${araba.s / 900})`}><rect x={-260} y={-260} width={520} height={520} rx={16} fill="#5a6470" /><rect x={-200} y={-200} width={170} height={200} rx={10} fill="#2a6ac8" /><rect x={40} y={-320} width={30} height={480} fill="#c8ccd0" /><circle cx={-200} cy={280} r={30} fill="#1a1a1a" /><circle cx={200} cy={280} r={30} fill="#1a1a1a" /></g> : null}
+        {/* zeminde parlak cila yansıması (lamba bantları) */}
+        {LAMBALAR.filter(([, on]) => on).map(([lz], i) => { const a2 = nok(0, ZEM, lz - 1.2), b2 = nok(0, ZEM, lz + 1.2); return a2 && b2 ? <path key={i} d={`M ${a2.p[0] - 0.25 * a2.s} ${a2.p[1]} L ${a2.p[0] + 0.25 * a2.s} ${a2.p[1]} L ${b2.p[0] + 0.25 * b2.s} ${b2.p[1]} L ${b2.p[0] - 0.25 * b2.s} ${b2.p[1]} Z`} fill="#dff2ea" opacity={0.1} filter="url(#p4bl2)" /> : null; })}
+      </svg>
+      {/* ön plan: Ece'nin bedeni */}
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <g transform={`translate(${rx2 + 60 * asKay} ${ritim * 0.6}) rotate(${-3 + rx2 * 0.1} 860 1920)`} opacity={1 - asKay}>
+          <rect x={846} y={-40} width={18} height={1980} fill="#9aa2a8" />
+          <rect x={852} y={-40} width={4} height={1980} fill="#e8eef0" opacity={0.6} />
+          <path d="M 790 40 L 930 40 L 920 300 Q 860 330 800 300 Z" fill="#e8f4fa" fillOpacity={0.55} stroke="#8ab0c8" strokeWidth={5} />
+          <rect x={815} y={150} width={90} height={110} fill="#c8e4f4" opacity={0.5} />
+          <path d="M 860 330 Q 800 900 700 1720" stroke="#e8f2f6" strokeWidth={5} fill="none" opacity={0.55} />
+          <FpsKavra x={855} y={1480} s={1.25} />
+          <rect x={936} y={1660} width={74} height={22} rx={8} fill="#f6f6f2" stroke="#2b1d1a" strokeWidth={3} transform="rotate(-62 973 1671)" />
+        </g>
+        {rail > 0.01 && railP ? <g opacity={cl(rail * 2)} transform={`translate(${-200 * (1 - rail)} ${120 * (1 - rail)})`}><FpsKavra x={railP[0]} y={railP[1]} s={Math.min(1.4, railP[2])} sol yatay /></g> : null}
+        {uzan[0] > 0.01 ? <g opacity={cl(uzan[0] * 3)}><path d={`M 120 2000 Q ${(120 + uzan[1]) / 2 - 40} ${(2000 + uzan[2]) / 2 + 60} ${uzan[1] - 60} ${uzan[2] + 70} L ${uzan[1] + 10} ${uzan[2] + 90} Q ${(120 + uzan[1]) / 2 + 60} ${(2000 + uzan[2]) / 2 + 120} 260 2040 Z`} fill="#9cc4dc" stroke="#2b1d1a" strokeWidth={6} /><El H={[uzan[1], uzan[2]]} ang={Math.atan2(uzan[2] - 2000, uzan[1] - 120)} w={112} ten="#f0c8a8" poz="acik" oje="#e8b4a4" /></g> : null}
+        {wcEl > 0.01 && wcP ? <g opacity={cl(wcEl * 3)} transform={`translate(${160 * (1 - wcEl)} ${200 * (1 - wcEl)}) rotate(${kf1(p.wcKol, tg0, 0) * 18} ${wcP.p[0]} ${wcP.p[1]})`}><FpsKavra x={wcP.p[0] + 10} y={wcP.p[1] + 8} s={Math.min(1.5, wcP.s / 700)} yatay /></g> : null}
+      </svg>
+    </div>
+  );
+};
+
+/** hemşire masası (Ece'nin gözünden, sola dönük): tezgâh, sıcak masa lambası, çay, bulmaca, çağrı paneli; hemşire oturur, konuşur, alarma koşar */
+const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, C }) => {
+  const al = kf1(p.panelAlarm, tg, 0) > 0.5 && Math.floor(tg * 3) % 2 === 0;
+  return (
+    <>
+      <SVG>
+        <defs><radialGradient id="p4lamba" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#ffcf8a" stopOpacity={0.75} /><stop offset="1" stopColor="#ffcf8a" stopOpacity={0} /></radialGradient><filter id="p4mbl"><feGaussianBlur stdDeviation="20" /></filter></defs>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#1e2628" />
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#ffb060" opacity={0.05} />
+        {/* arka duvar: dolaplar, dosyalar, saat, çağrı paneli */}
+        <rect x={-200} y={180} width={560} height={420} rx={10} fill="#3a4448" stroke="#2a3236" strokeWidth={6} />
+        {new Array(8).fill(0).map((_, i) => <rect key={i} x={-180 + i * 66} y={220} width={50} height={160} rx={4} fill={["#c84a3a", "#3a6ac8", "#e8c84a", "#5aa86a"][i % 4]} opacity={0.75} />)}
+        <rect x={-190} y={400} width={540} height={14} fill="#2a3236" />
+        <circle cx={760} cy={300} r={80} fill="#e8ecee" stroke="#4a5458" strokeWidth={8} />
+        <path d="M 760 300 L 760 250 M 760 300 L 800 312" stroke="#1a1a1a" strokeWidth={7} strokeLinecap="round" />
+        <g transform="translate(520 420)">
+          <rect x={0} y={0} width={460} height={260} rx={12} fill="#14181a" stroke="#4a5458" strokeWidth={6} />
+          <text x={20} y={40} fontFamily="Arial" fontWeight={900} fontSize={30} fill="#8ac8a8">HASTA ÇAĞRI</text>
+          {new Array(12).fill(0).map((_, i) => { const x = 20 + (i % 4) * 110, y = 70 + Math.floor(i / 4) * 60; const yan = al && i === 6; return <g key={i}><rect x={x} y={y} width={96} height={46} rx={6} fill={yan ? "#ffd23a" : "#24302c"} /><text x={x + 48} y={y + 32} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={24} fill={yan ? "#1a1a1a" : "#6a8a7a"}>{300 + i + 1}</text></g>; })}
+          {al ? <rect x={-40} y={-40} width={540} height={340} fill="#ffd23a" opacity={0.08} filter="url(#p4mbl)" /> : null}
+        </g>
+        {/* masa lambası (sıcak) */}
+        <path d="M 60 1180 L 120 900 L 200 900" stroke="#3a3a3a" strokeWidth={14} fill="none" />
+        <path d="M 150 860 L 260 860 L 300 960 L 110 960 Z" fill="#2a2a2a" />
+        <ellipse cx={205} cy={1180} rx={300} ry={220} fill="url(#p4lamba)" opacity={0.55} />
+      </SVG>
+      {C.hem ? kar(C.hem) : null}
+      <SVG>
+        {/* tezgâh (ön): üst tabla + ön yüz */}
+        <rect x={-600} y={1300} width={2280} height={60} fill="#c8a880" stroke="#6a5038" strokeWidth={5} />
+        <rect x={-600} y={1360} width={2280} height={1000} fill="#8a6a4e" />
+        {new Array(9).fill(0).map((_, i) => <rect key={i} x={-560 + i * 260} y={1400} width={8} height={900} fill="#6a5038" opacity={0.6} />)}
+        {/* tezgâhta: çay bardağı (buharı inceldi), açık bulmaca, kalem */}
+        <Esya n="cay" x={160} y={1300} s={1.7} />
+        <g transform="translate(420 1286) rotate(-6)"><rect x={-110} y={-40} width={220} height={70} fill="#ecebe4" stroke="#8a8a80" strokeWidth={3} />{new Array(5).fill(0).map((_, i) => <rect key={i} x={-90 + i * 36} y={-28} width={26} height={22} fill="none" stroke="#5a5a50" strokeWidth={2} />)}<rect x={-20} y={-30} width={120} height={6} fill="#3a5aa8" transform="rotate(20)" /></g>
+        <ellipse cx={205} cy={1300} rx={330} ry={60} fill="#ffcf8a" opacity={0.25} filter="url(#p4mbl)" />
+        {/* Ece'nin eli tezgâhın kenarında */}
+        <FpsKavra x={880} y={1312} s={1.15} yatay />
+      </SVG>
+      <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a80" opacity={0.32} /></SVG>
+    </>
+  );
+};
+
+/** seçim kartı: donmuş, solmuş karenin üstünde */
+const SecimKarti: React.FC<{ a: number }> = ({ a }) => (
+  <AbsoluteFill style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", opacity: a }}>
+    <AbsoluteFill style={{ backgroundColor: "#000", opacity: 0.55 }} />
+    <div style={{ position: "relative", fontFamily: "Georgia, serif", fontWeight: 900, fontSize: 84, color: "#f4ead8", textAlign: "center", lineHeight: 1.1, letterSpacing: 2, padding: "0 60px", transform: `translateY(${(1 - a) * 24}px)` }}>GİRSİN Mİ,<br />GİRMESİN Mİ?</div>
+    <div style={{ position: "relative", display: "flex", gap: 60, marginTop: 70, fontFamily: "Arial, sans-serif", fontWeight: 900, fontSize: 56 }}>
+      <div style={{ padding: "22px 40px", border: "5px solid #ff5a5a", borderRadius: 20, color: "#ffdada", background: "rgba(120,10,10,0.35)" }}>A · Girsin</div>
+      <div style={{ padding: "22px 40px", border: "5px solid #8ab4ff", borderRadius: 20, color: "#dde8ff", background: "rgba(10,30,100,0.35)" }}>B · Girmesin</div>
+    </div>
+    <div style={{ position: "relative", marginTop: 70, fontFamily: "Arial, sans-serif", fontWeight: 800, fontSize: 44, color: "#ffffff" }}>Yorumlara A ya da B yaz</div>
+    <div style={{ position: "relative", marginTop: 22, fontFamily: "Arial, sans-serif", fontWeight: 700, fontSize: 36, color: "#ffd166" }}>Seçimin 12. Bölümü belirleyecek</div>
+  </AbsoluteFill>
+);
+
 /* ------------------------------------------------------------------ ana bileşen */
 const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const f = useCurrentFrame();
@@ -1623,12 +1890,14 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "perdeEtek") sahne = <PerdeEtek p={p} tg={tg} />;
   else if (view === "perdeSon") sahne = <PerdeSon p={p} tg={tg} />;
   else if (view === "tepki") sahne = <UyanisOda p={p} tg={tg} f={f} C={C} />;
+  else if (view === "koridor") sahne = <KoridorFPS p={p} tg0={tg} f={f} />;
+  else if (view === "masa") sahne = <HemsireMasa p={p} tg={tg} f={f} C={C} />;
   else if (view === "kapanis") sahne = <Kapanis p={p} tg={tg} f={f} C={C} K={K} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ filter: kf1(p.bulanik, tg, 0) > 0.2 ? `blur(${kf1(p.bulanik, tg, 0).toFixed(1)}px)` : undefined, transformOrigin: "540px 960px", transform: kf1(p.supur, tg, 0) > 0.001 ? `scaleX(${(1 + kf1(p.supur, tg, 0)).toFixed(3)})` : undefined }}>
+      <AbsoluteFill style={{ filter: [kf1(p.bulanik, tg, 0) > 0.2 ? `blur(${kf1(p.bulanik, tg, 0).toFixed(1)}px)` : "", kf1(p.solgun4, tg, 0) > 0.01 ? `saturate(${(1 - 0.85 * kf1(p.solgun4, tg, 0)).toFixed(3)}) brightness(${(1 - 0.25 * kf1(p.solgun4, tg, 0)).toFixed(3)})` : ""].join(" ").trim() || undefined, transformOrigin: "540px 960px", transform: kf1(p.supur, tg, 0) > 0.001 ? `scaleX(${(1 + kf1(p.supur, tg, 0)).toFixed(3)})` : undefined }}>
         <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{sahne}</AbsoluteFill>
       </AbsoluteFill>
       {p.kapak3 ? <GozKapak ap={kf1(p.kapak3, tg, 1)} /> : null}
@@ -1642,6 +1911,7 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
       ) : null}
       {beyaz > 0.01 ? <AbsoluteFill style={{ backgroundColor: "#f4faff", opacity: beyaz }} /> : null}
       {kf1(p.karart, tg, 0) > 0.01 ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: kf1(p.karart, tg, 0) }} /> : null}
+      {p.kart !== undefined && tg >= p.kart ? <SecimKarti a={cl((tg - p.kart) / 0.7)} /> : null}
     </AbsoluteFill>
   );
 };

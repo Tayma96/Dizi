@@ -1,0 +1,101 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-12-p4-ses",
+ "episodeNo": 11,
+ "title": "B11 P4 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "hemsire724",
+     "emotion": "notr",
+     "text": "Daha iyi misin?",
+     "tags": "[gentle, quiet, tired night-shift nurse, caring]"
+    },
+    {
+     "type": "line",
+     "who": "hemsire724",
+     "emotion": "notr",
+     "text": "Daha iyi misin?",
+     "tags": "[soft, warm, low voice at night]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet... sanırım.",
+     "tags": "[weak, unsure, sleepy, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet... sanırım.",
+     "tags": "[hesitant, tired, barely audible]"
+    },
+    {
+     "type": "line",
+     "who": "hemsire724",
+     "emotion": "notr",
+     "text": "Lavabo ilerde, sağda. Yer ıslak, dikkat et.",
+     "tags": "[kind, quick, already distracted by an alarm]"
+    },
+    {
+     "type": "line",
+     "who": "hemsire724",
+     "emotion": "notr",
+     "text": "Lavabo ilerde, sağda. Yer ıslak, dikkat et.",
+     "tags": "[friendly, hurried, glancing away]"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "notr",
+     "text": "Yardım edin!",
+     "tags": "[very old frail woman, desperate scream from behind a door, cracking voice]"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "notr",
+     "text": "Yardım edin!",
+     "tags": "[elderly woman, terrified, raw shout, voice breaking]"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "notr",
+     "text": "Yardım edin...",
+     "tags": "[very old woman, weak, exhausted, pleading whisper]"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "notr",
+     "text": "Yardım edin...",
+     "tags": "[elderly frail woman, faint, fading cry]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet... sanırım.",
+     "tags": "[tired, hoarse but clear, quiet, slight pause after evet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet... sanırım.",
+     "tags": "[weak voice, unsure, clearly articulated]"
+    }
+   ]
+  }
+ ]
+}

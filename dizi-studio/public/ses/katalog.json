@@ -720,6 +720,27 @@
   "loop": false,
   "desc": "ElevenLabs SFX: young woman waking from a nightmare with a short sharp terrified scream and a gasp"
  },
+ "efekt/b12p4_cagri": {
+  "file": "ses/efekt/b12p4_cagri.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: hospital nurse call bell ringing repeatedly at an empty nurse station down the corridor, two-tone chime"
+ },
+ "efekt/b12p4_koridor": {
+  "file": "ses/efekt/b12p4_koridor.mp3",
+  "category": "efekt",
+  "duration": 10.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: empty hospital corridor at night, distant ventilator hiss and faint monitor beeps far away, one muffled old cough behind a door, low air conditioning hum"
+ },
+ "efekt/b12p4_yuruyus": {
+  "file": "ses/efekt/b12p4_yuruyus.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: slow footsteps in hospital slippers on a polished floor while pushing an IV pole whose small wheel squeaks softly"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",

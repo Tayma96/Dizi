@@ -170,6 +170,15 @@
    "speed": 1.0
   }
  },
+ "hemsire724": {
+  "voice_id": "KAGDtM2gzDrjWlUp2KNe",
+  "sahip": "7f35952ff6adb1e792e6ad411cd630c23cf8e2146efbe0c2644470474205983d",
+  "ad": "Deniz - Soft, Friendly",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "hostes": {
   "voice_id": "58oUR7g9xaf9pbxNCyws",
   "sahip": "e25a99a6ed848b49574b1a87268be51ed4b0f96d5a1409af430322581e123dac",
@@ -372,6 +381,15 @@
   "voice_id": "Q2IX97JeHBY3vNGzgM5s",
   "sahip": "a28ab06fdab535f13936bb656cf22f7710ef9ccc6e8ae33601d46c244cbcdf36",
   "ad": "Cavit (TV sunucu)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "yasli724": {
+  "voice_id": "gyxPK6bLXQAkBSCeAKvk",
+  "sahip": "ad50827bd49bc3cf8315f998cdbf2e71885fde967ff265f582df732f3eef6d71",
+  "ad": "Sultan - Theatrical",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0
