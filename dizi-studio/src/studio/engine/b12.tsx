@@ -18,6 +18,7 @@ import { Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
 import { Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
+import { Toynakli, KeciYuz } from "./b12c";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -1123,6 +1124,46 @@ const Kapanis: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCi
   );
 };
 
+
+/** B11 P3 tasarım sayfası: rüya yaratığı (mod 0 tam boy, 1 jumpscare yakın, 2 perde arkası) */
+const Tasarim: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const mod = basamak<number>(p.tasMod, tg, 0);
+  const toy = (x: number, y: number, s: number) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M -46 -64 Q -52 -20 -50 0 L -6 0 Q -4 -30 -8 -64 Z M 2 -64 Q 0 -30 4 0 L 46 0 Q 50 -24 42 -64 Z" fill="#1c1416" stroke="#140c0e" strokeWidth={5} /></g>;
+  if (mod === 1) {
+    return (
+      <SVG>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#06080a" />
+        <ellipse cx={540} cy={900} rx={900} ry={900} fill="#1a3a26" opacity={0.35} />
+        <g transform="translate(540 820) rotate(-10) scale(2.1)"><KeciYuz agiz={kf1(p.tasAgiz, tg, 1)} t={tg} id="tsy" /></g>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#7aff9a" opacity={0.05} />
+      </SVG>
+    );
+  }
+  if (mod === 2) {
+    const kab = 0.5 + 0.5 * Math.sin(tg * 2);
+    return (
+      <SVG>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#0e1416" />
+        <rect x={-600} y={1500} width={2280} height={900} fill="#1a2224" />
+        <PerdePanel x0={-200} x1={1280} y0={0} y1={1560} renk="#3f6e6c" />
+        <path d={`M 380 ${700 - 40 * kab} Q 540 ${560 - 60 * kab} 700 ${700 - 40 * kab} Q 760 1000 720 1200 L 360 1200 Q 320 1000 380 ${700 - 40 * kab} Z`} fill="#6a9e9c" opacity={0.55} />
+        <path d={`M 400 ${720 - 40 * kab} Q 540 ${600 - 60 * kab} 680 ${720 - 40 * kab}`} stroke="#9ad0cc" strokeWidth={10} fill="none" opacity={0.6} />
+        {toy(440, 1600, 1.3)}{toy(640, 1590, 1.3)}
+        <rect x={-600} y={1560} width={2280} height={60} fill="#7aff9a" opacity={0.05} />
+      </SVG>
+    );
+  }
+  return (
+    <SVG>
+      <rect x={-600} y={-400} width={2280} height={2720} fill="#0c1012" />
+      <rect x={-600} y={1600} width={2280} height={800} fill="#1a2022" />
+      <ellipse cx={200} cy={900} rx={700} ry={900} fill="#2a5a3a" opacity={0.25} />
+      <g transform="translate(540 1800) scale(1.05)"><Toynakli agiz={kf1(p.tasAgiz, tg, 0)} kafaAci={-38} t={tg} id="tst" /></g>
+      <rect x={-600} y={-400} width={2280} height={2720} fill="#7aff9a" opacity={0.04} />
+    </SVG>
+  );
+};
+
 /* ------------------------------------------------------------------ ana bileşen */
 const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const f = useCurrentFrame();
@@ -1171,6 +1212,7 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "gozMakro") sahne = <GozMakro p={p} tg={tg} />;
   else if (view === "muayene") sahne = <Muayene p={p} tg={tg} f={f} C={C} K={K} />;
   else if (view === "perdeOnu") sahne = <PerdeOnu p={p} tg={tg} C={C} />;
+  else if (view === "tasarim") sahne = <Tasarim p={p} tg={tg} />;
   else if (view === "kapanis") sahne = <Kapanis p={p} tg={tg} f={f} C={C} K={K} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
