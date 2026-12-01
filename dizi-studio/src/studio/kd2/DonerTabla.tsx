@@ -4,9 +4,8 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { V3, add, scl, kamera, proj, yol, lerp, clamp, yumus5, ara, norm, Kamera } from "./uc";
 import { yayEase } from "../engine/canli";
-import { Kurye, ZeminGolge, POZ0, Poz, poz, pozKar } from "./kurye";
-import { castById } from "../cast";
-const LOOK = castById("kd_kurye_oda");
+import { ZeminGolge, POZ0, Poz, poz, pozKar } from "./kurye";
+import { Karakter, TASARIM, Tasarim, olcekKamera } from "./karakter";
 
 const ISIK: V3 = norm([-0.55, 0.75, 0.55]);
 const YURU_YAW = -0.5;
@@ -157,28 +156,35 @@ export const KDDonerTabla: React.FC = () => {
         <defs><linearGradient id="ufukSis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6dfd4" /><stop offset="1" stopColor="#e6dfd4" stopOpacity={0} /></linearGradient></defs>
         <Zemin k={k} kok={P.kok} />
         <ZeminGolge P={P} k={k} />
-        <Kurye P={P} k={k} isik={ISIK} look={LOOK} bas={{ kapali: P.kirp, lookX: P.gozX, lookY: P.gozY, viseme: fk >= 262 && fk < 266 ? "E" : fk >= 266 && fk < 272 ? "U" : fk >= 272 && fk < 276 ? "E" : null }} />
+        <Karakter T={TASARIM.kurye} P={P} k={k} isik={ISIK} bas={{ kapali: P.kirp, lookX: P.gozX, lookY: P.gozY, viseme: fk >= 262 && fk < 266 ? "E" : fk >= 266 && fk < 272 ? "U" : fk >= 272 && fk < 276 ? "E" : null }} />
       </svg>
     </AbsoluteFill>
   );
 };
 
-/** Kontrol sayfası: 8 yön. */
-export const KDDonusSayfa: React.FC = () => {
-  const yonler = [0, 0.785, 1.571, 2.356, 3.1416, 3.927, 4.712, 5.498];
+/** Kadro sayfası: 4 karakter × 4 açı (önden, 3/4, yandan, arkadan 3/4). */
+const KADRO_POZ: Record<string, (P: Poz) => Poz> = {
+  kurye: (P) => P,
+  influencer: (P) => poz({ kolL: { on: 0.1, yan: 0.06, dirsek: 0.4 }, kolR: { on: 0.12, yan: 0.05, dirsek: 0.45 }, bacL: { yan: 0.02 }, bacR: { yan: 0.0, diz: 0.08 } }, P),
+  gobekli: (P) => poz({ kolL: { yan: 0.26, dirsek: 0.3 }, kolR: { yan: 0.24, dirsek: 0.32 }, bacL: { yan: 0.09 }, bacR: { yan: 0.09 }, belEg: -0.06 }, P),
+  teyze: (P) => poz({ kolL: { on: 0.3, yan: 0.1, ic: 0.55, dirsek: 1.45, burgu: 0.2, kivrim: 0.6 }, kolR: { on: 0.1, yan: 0.08, dirsek: 0.5 }, bacL: { yan: 0.02 }, bacR: { yan: 0.02 } }, P),
+};
+export const KDDonusSayfa: React.FC<{ ids?: string[]; acilar?: number[] }> = ({ ids = ["kurye", "influencer", "gobekli", "teyze"], acilar = [0, 0.75, 1.571, 3.6] }) => {
+  const W = 360, H = 640;
   return (
     <AbsoluteFill style={{ background: "#ece6dc" }}>
-      <svg width={2160} height={1920} viewBox="0 0 2160 1920">
-        {yonler.map((y, i) => {
-          const k = kamera([0, 1.38, 4.4], [0, 0.93, 0], 30, 540, 960);
-          const P = { ...POZ0, yaw: y };
+      <svg width={W * acilar.length} height={H * ids.length} viewBox={`0 0 ${W * acilar.length} ${H * ids.length}`}>
+        {ids.map((idd, r) => acilar.map((y, i) => {
+          const T: Tasarim = TASARIM[idd];
+          const k = kamera([0, 1.3, 4.3], [0, 0.9, 0], 30, W, H);
+          const P = KADRO_POZ[idd]({ ...POZ0, yaw: y });
           return (
-            <g key={i} transform={`translate(${(i % 4) * 540} ${Math.floor(i / 4) * 960})`}>
-              <ZeminGolge P={P} k={k} />
-              <Kurye P={P} k={k} isik={ISIK} look={LOOK} uid={`d${i}`} />
+            <g key={`${r}-${i}`} transform={`translate(${i * W} ${r * H})`}>
+              <ZeminGolge P={P} k={olcekKamera(k, P.kok, T.olcek)} />
+              <Karakter T={T} P={P} k={k} isik={ISIK} uid={`d${r}${i}`} />
             </g>
           );
-        })}
+        }))}
       </svg>
     </AbsoluteFill>
   );
