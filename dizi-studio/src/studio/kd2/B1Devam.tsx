@@ -182,16 +182,18 @@ function odaKurye(f: number): Kar {
     emo = "kararli"; vis = ag(f, "final_01");
     if (f > F(167.4)) P = AYAKTA([-0.95, 0, 4.7], PI / 2 - 0.35);
   }
-  if (f >= F(171.0)) { // gömülen kaideyi izler → tok seste irkilir (sol kolu yarım, kıza doğru) → başı duvarları, tavanı dolaşır
-    const yer: V3 = [-0.95, 0, 4.7];
-    const g = (yaw: number, o: Parameters<typeof poz>[0]) => poz(o, AYAKTA(yer, yaw));
-    const kalk = { kolL: { on: 0.55, yan: 0.3, ic: 0.2, dirsek: 1.2, kivrim: 0.5 }, kolR: { on: 0.5, yan: 0.35, ic: 0.3, dirsek: 1.35, kivrim: 0.5 } };
-    const bak = (yaw: number, eg: number) => g(1.3, { ...kalk, belEg: -0.06, basEg: eg, basYaw: yaw });
-    P = gec(f, [[F(171.0), AYAKTA(yer, PI / 2 - 0.35)], [F(171.9), g(1.45, { kolL: { on: 0.35, yan: 0.2, dirsek: 0.6 }, basEg: 0.4, basYaw: 0.4 })], [F(174.8), g(1.45, { kolL: { on: 0.3, yan: 0.2, dirsek: 0.55 }, basEg: 0.55, basYaw: 0.45, belEg: 0.05 })], [F(175.25), g(1.45, { kolL: { on: 0.3, yan: 0.2, dirsek: 0.55 }, basEg: 0.55, basYaw: 0.45, belEg: 0.05 })], [F(175.45), g(1.35, { ...kalk, belEg: -0.12, basEg: -0.05 })], [F(176.8), bak(-0.6, -0.3)], [F(178.4), bak(0.5, -0.15)], [F(180.0), bak(0.0, -0.45)], [F(181.0), bak(0.05, -0.45)], [F(181.8), bak(-0.35, -0.05)], [F(183.0), bak(-0.3, 0.0)]]);
+  if (f >= F(171.0)) { // kaide gömülürken yarım adım geri çekilir (kızın arkasından açılır) → izler → tok seste irkilir → başı duvarları, tavanı dolaşır
+    const yer0: V3 = [-0.95, 0, 4.7];
+    const g = (yaw: number, o: Parameters<typeof poz>[0]) => poz(o, AYAKTA(KURYE_SON, yaw));
+    const kalk = { kolL: { on: 0.3, yan: 0.45, ic: 0.1, dirsek: 0.75, kivrim: 0.4 }, kolR: { on: 0.25, yan: 0.5, ic: 0.1, dirsek: 0.7, kivrim: 0.4 } };
+    const bak = (yaw: number, eg: number) => g(1.45, { ...kalk, belEg: -0.06, basEg: eg, basYaw: yaw });
+    const izle = { kolL: { on: 0.3, yan: 0.2, dirsek: 0.55 }, basEg: 0.55, basYaw: 0.45, belEg: 0.05 };
+    const orta: V3 = scl(add(yer0, KURYE_SON), 0.5);
+    P = gec(f, [[F(171.0), AYAKTA(yer0, PI / 2 - 0.35)], [F(171.35), poz({ bacL: { on: 0.45, diz: 0.75, bilek: 0.2 }, belEg: -0.06, basEg: 0.3, basYaw: 0.4 }, AYAKTA(orta, 1.38))], [F(171.8), g(1.45, { kolL: { on: 0.35, yan: 0.2, dirsek: 0.6 }, basEg: 0.4, basYaw: 0.4 })], [F(174.8), g(1.45, izle)], [F(175.25), g(1.45, izle)], [F(175.45), g(1.45, { ...kalk, belEg: -0.12, basEg: -0.05 })], [F(176.8), bak(-0.6, -0.3)], [F(178.4), bak(0.5, -0.15)], [F(180.0), bak(0.0, -0.45)], [F(181.0), bak(0.05, -0.45)], [F(181.8), bak(-0.35, -0.05)], [F(183.0), bak(-0.3, 0.0)]]);
     emo = f < F(175.3) ? "korkmus" : "dehset";
   }
   if (f >= F(183.0)) {
-    const d = poz({ kolL: { on: 0.55, yan: 0.3, ic: 0.2, dirsek: 1.2, kivrim: 0.5 }, kolR: { on: 0.5, yan: 0.35, ic: 0.3, dirsek: 1.35, kivrim: 0.5 }, belEg: -0.06, basYaw: -0.3 }, AYAKTA([-0.95, 0, 4.7], 1.3));
+    const d = poz({ kolL: { on: 0.3, yan: 0.45, ic: 0.1, dirsek: 0.75, kivrim: 0.4 }, kolR: { on: 0.25, yan: 0.5, ic: 0.1, dirsek: 0.7, kivrim: 0.4 }, belEg: -0.06, basYaw: -0.3 }, AYAKTA(KURYE_SON, 1.45));
     P = gec(f, [[F(185.15), d], [F(185.45), poz({ basEg: -0.35 }, d)], [F(186.05), poz({ basEg: -0.35 }, d)], [F(186.35), poz({ basEg: 0.25, belEg: 0.08 }, d)]]);
     emo = "dehset";
   }
@@ -256,6 +258,8 @@ const GOB_BAS = poz({ yatX: -0.5, kolR: { on: -0.5, yan: 0.75, dirsek: 0.06, kiv
 const GOB_EL = eklem(GOB_BAS, "gobekli", (J) => J.kolR.bilek);
 // kız: dehşetle geri adım atar, arka topuğu bir zemin düğmesine gelir
 const KIZ_K0: V3 = [-0.42, 0, 3.8], KIZ_Y = PI / 2 + 0.6;
+/** kurye: kaide gömülürken yarım adım geri çekilir (kızla üst üste binmesin diye; zemin düğmelerinden ≥0,65 m) */
+const KURYE_SON: V3 = [-1.39, 0, 4.93];
 const KIZ_ILERI: V3 = [Math.sin(KIZ_Y), 0, Math.cos(KIZ_Y)];
 const KIZ_ADIM_Y = KIZ_Y - 0.6; // geri çekilirken kuryeden uzağa, yana döner
 const kizAdim = (kok: V3) => poz({
@@ -814,12 +818,12 @@ const DORT = ["gobekli", "teyze", "influencer", "kurye"] as const;
 // ---- final kameraları (görüntü yönetmeni). Hepsi sabit; yalnız yavaş fov itmesi. 180°: kız–kurye ekseninde GENEL tarafı korunur
 // (kız tekleri +x'ten önden çekilir, kurye bilerek kadraj dışında kalır: iki kişi ters tarafta görünmez).
 const GENIS_A = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.55, 4.2], fov, 1080, 1920); // basış sonrası geniş (göbekli kadraj içinde)
-const KAIDE_ALT = kamera([0.15, 0.5, 2.0], [-0.2, 0.45, 4.2], 44, 1080, 1920); // kaide yer hizasından: yere gömülüşü
+const KAIDE_ALT = kamera([0.5, 0.7, 1.2], [-0.4, 0.7, 4.2], 46, 1080, 1920); // kaide yer hizasından: yere gömülüşü; kız ve kurye arkada izler
 const GENIS_B = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.75, 4.2], fov, 1080, 1920); // düğme dalgası: geri çekilme (kopuş)
-const UST_ACI = (fov: number) => kamera([0.75, 3.4, 0.6], [0.45, 0.1, 4.3], fov, 1080, 1920); // tavandan: dört küçük insan, düğme denizi (çaresizlik)
-const KIZ_TEK = kamera([1.7, 1.45, 3.75], [-0.75, 0.8, 3.8], 48, 1080, 1920); // kız tek, boydan, önden: geri adım + yere düşen ördek
+const UST_ACI = (fov: number) => kamera([0.05, 3.45, -1.8], [0.05, 0, 4.6], fov, 1080, 1920); // tavan köşesinden üst açı: dört küçük insan, düğme denizi (çaresizlik)
+const KIZ_TEK = kamera([2.2, 2.9, 3.8], [-0.75, 0.5, 3.8], 46, 1080, 1920); // kız tek, boydan, önden, yüksekten (oda onu izliyor): arkası seyrek zemin, başın yanında düğme yok; ördek önüne düşer
 const TOPUK = kamera(add(KIZ_DUGME.c, [-0.55, 0.38, -1.2]), add(KIZ_DUGME.c, [0, 0.16, 0]), 40, 1080, 1920);
-const KIZ_ALT = (fov: number) => kamera([0.5, 0.5, 3.7], [-0.45, 2.2, 3.65], fov, 1080, 1920); // alttan: yukarı bakan yüz + tavanda açılan bölme
+const KIZ_ALT = (fov: number) => kamera([0.5, 0.5, 3.7], [-0.45, 1.9, 3.65], fov, 1080, 1920); // alttan: yukarı bakan yüz + tavanda açılan bölme
 const GOB_ORTA = kamera([-1.19, 1.5, 2.16], [1.75, 0.6, 3.45], 54, 1080, 1920); // göbekli orta: arkadaki duvar bölmesi + terliğin yayı + yer
 const GOB_YAKIN = kamera([-0.41, 0.3, 2.05], [1.37, 0.45, 3.34], 42, 1080, 1920); // replik: alçak, terlik ön planda
 const KUBBE_POV = (fov: number) => kamera([1.3, 0.84, 5.3], [-3.75, 3.5, 9.75], fov, 1080, 1920); // teyzenin bakış çizgisi: köşedeki kubbe
@@ -970,19 +974,19 @@ const CEKIM: Cekim[] = [
   // F2 kız koşup basar: genel → düğme yakın
   { a: F(167.4), b: F(169.4), ciz: (f) => odaSahne(GENEL(50), f, [...DORT]) },
   { a: F(169.4), b: F(170.6), ciz: (f) => <DugmeYakin f={f} parmak={clamp((f - F(169.4)) / 22, 0, 1)} basildi={f >= F(170.2) ? 1 : 0} /> },
-  // F3 basış sonrası geniş: elini çeker, kaide yavaşça gömülmeye başlar (hafif itme: gerilim)
-  { a: F(170.6), b: F(173.4), ciz: (f) => odaSahne(GENIS_A(yakla(f, F(170.6), F(173.4), 56, 52)), f, [...DORT]) },
-  // F4 kaide yer hizasından: üst yüzü zemine oturur (174,9 darbe); tok seste kesme
-  { a: F(173.4), b: F(175.25), ciz: (f) => odaSahne(KAIDE_ALT, f, [...DORT]) },
+  // F3 basış sonrası geniş: elini çeker, kaide gömülmeye başlar, kurye yarım adım geri (hafif itme: gerilim)
+  { a: F(170.6), b: F(172), ciz: (f) => odaSahne(GENIS_A(yakla(f, F(170.6), F(172), 55, 53)), f, [...DORT]) },
+  // F4 kaide yer hizasından: yavaşça gömülür, üst yüzü zemine oturur (174,9 darbe); tok seste kesme
+  { a: F(172), b: F(175.25), ciz: (f) => odaSahne(KAIDE_ALT, f, [...DORT]) },
   // F5a tok ses → düğmeler yükselir: geniş, yavaş geri çekilme (kopuş)
   { a: F(175.25), b: F(178), ciz: (f) => odaSahne(GENIS_B(yakla(f, F(175.25), F(178), 54, 62)), f, [...DORT]) },
   // F5b alarm, kırmızı nabız: tavandan üst açı, dört küçük insan (çaresizlik)
-  { a: F(178), b: F(181), ciz: (f) => odaSahne(UST_ACI(yakla(f, F(178), F(181), 64, 58)), f, [...DORT]) },
+  { a: F(178), b: F(181), ciz: (f) => odaSahne(UST_ACI(yakla(f, F(178), F(181), 60, 56)), f, [...DORT]) },
   // F6 tepkiler 4 × 0,7 (ölçek değişir: yakın / orta / yakın / orta)
-  { a: F(181), b: F(181.7), ciz: (f) => odaSahne(tekliOn("kurye", F(181.35), -0.4, 0.1, 2.2, 30, "ortaBas", [0, -0.12, 0]), f, ["kurye"]) },
-  { a: F(181.7), b: F(182.4), ciz: (f) => odaSahne(tekliOn("influencer", F(182.05), 0.3, 0.35, 3.0, 34, "ortaBas", [0, -0.3, 0]), f, ["influencer"]) },
-  { a: F(182.4), b: F(183.1), ciz: (f) => odaSahne(tekliOn("gobekli", F(182.75), -0.4, 0.35, 1.8, 32, "ortaBas", [0, -0.12, 0]), f, ["gobekli"]) },
-  { a: F(183.1), b: F(183.8), ciz: (f) => odaSahne(tekliOn("teyze", F(183.45), -0.2, 0.3, 2.4, 32, "ortaBas", [0, -0.15, 0]), f, ["teyze"]) },
+  { a: F(181), b: F(181.7), ciz: (f) => odaSahne(tekliOn("kurye", F(181.35), -0.2, 0.25, 2.2, 30, "ortaBas", [0, -0.12, 0]), f, ["kurye"]) },
+  { a: F(181.7), b: F(182.4), ciz: (f) => odaSahne(tekliOn("influencer", F(182.05), 0.7, 0.4, 3.0, 34, "ortaBas", [0, -0.3, 0]), f, ["influencer"]) },
+  { a: F(182.4), b: F(183.1), ciz: (f) => odaSahne(tekliOn("gobekli", F(182.75), 0.1, 0.3, 2.5, 34, "ortaBas"), f, ["gobekli"]) },
+  { a: F(183.1), b: F(183.8), ciz: (f) => odaSahne(tekliOn("teyze", F(183.45), 0.1, 0.35, 2.4, 32, "ortaBas", [0, -0.15, 0]), f, ["teyze"]) },
   // F7a kız geri adım atar (boydan) → topuk insert → alttan: tavanda bölme, ördek → boydan: ördek önüne düşer
   { a: F(183.8), b: F(184.4), ciz: (f) => odaSahne(KIZ_TEK, f, ["influencer"]) },
   { a: F(184.4), b: F(185.05), ciz: (f) => odaSahne(TOPUK, f, ["influencer"]) },
@@ -993,7 +997,7 @@ const CEKIM: Cekim[] = [
   // F8 göbekli: "Bu benim terliğim." (alçak, yakın; terlik ön planda)
   { a: F(189), b: F(191.8), ciz: (f) => odaSahne(GOB_YAKIN, f, ["gobekli"]) },
   // F9 teyze: tepki vermeyen tek kişi, yavaş itme; sonunda gözü köşedeki kameraya
-  { a: F(191.8), b: F(195.4), ciz: (f) => odaSahne(tekliOn("teyze", F(193), 0.1, 0.35, yakla(f, F(191.8), F(195.4), 1.9, 1.35), 30, "bas", [0, -0.12, 0]), f, ["teyze"]) },
+  { a: F(191.8), b: F(195.4), ciz: (f) => odaSahne(tekliOn("teyze", F(193), 0, 0.3, yakla(f, F(191.8), F(195.4), 1.9, 1.35), 30, "bas", [0, -0.12, 0]), f, ["teyze"]) },
   // F9b teyzenin bakış çizgisi: köşedeki kubbe, uzun odak, yavaş itme
   { a: F(195.4), b: F(197), ciz: (f) => odaSahne(KUBBE_POV(yakla(f, F(195.4), F(197), 15, 11)), f, []) },
   // F10 bitiş kartı
