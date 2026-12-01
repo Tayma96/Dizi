@@ -438,10 +438,10 @@ function Dugme({ k, h, c, bas, yan, sayi, yansima = false }: { k: Kamera; h: Hx;
     const y = yuzler.filter((q) => q.gd).sort((p, q) => { const vp = n3(kamYon(p.md)), vq = n3(kamYon(q.md)); return d3(q.nn, vq) - d3(p.nn, vp); })[0];
     if (y && H > 0.04) led = { o: add(y.md, scl(y.nn, 0.003)), R: x3(N, y.nn), U: N, w: 0.14, hh: Hv * 0.66 };
   } else if (H > 0.02) led = { o: Q(0, -0.085, H + 0.002), R: x3(B, N), U: B, w: 0.13, hh: 0.046 };
-  const parilti = halka(zemin ? 0.44 : 0.36, 0.002, 18);
+  const parilti = halka(zemin ? 0.27 : 0.23, 0.002, 18);
   return (
     <g>
-      {isik > 0 && <Duz k={k} pts={parilti} renk="url(#fkParilti)" kontur={0} op={isik * (0.5 + 0.5 * yan)} />}
+      {isik > 0 && <Duz k={k} pts={parilti} renk="url(#fkParilti)" kontur={0} op={isik * (0.4 + 0.2 * yan)} />}
       {c < 1 && <Duz k={k} pts={hx(1.08 * Math.min(1, c * 4), 0.0005)} renk="#170d10" kontur={1.2} />}
       {yuzler.filter((q) => q.gd).map((q, i) => <Duz key={`d${i}`} k={k} pts={q.dik} renk={tonla(q.nn)} kontur={1.3} />)}
       {yuzler.filter((q) => q.gp).map((q, i) => <Duz key={`p${i}`} k={k} pts={q.pa} renk={tonla(q.np)} kontur={1.1} />)}
@@ -574,7 +574,6 @@ const ODA_YUZ: [V3[], string][] = [
   [[[-4, 0, -2], [-4, 0, 10], [-4, 3.6, 10], [-4, 3.6, -2]], "#eaebf0"],
   [[[-4, 0, -2], [4, 0, -2], [4, 0, 10], [-4, 0, 10]], "url(#fkZemin)"],
 ];
-const TAVAN_ISIK = [[-1.6, 1.2], [1.6, 1.2], [-1.6, 5.2], [1.6, 5.2], [-1.6, 8.6], [1.6, 8.6]];
 function FinalKatman({ k, f }: { k: Kamera; f: number }) {
   const dn = donusum(f);
   if (dn <= 0) return null;
@@ -590,9 +589,9 @@ function FinalKatman({ k, f }: { k: Kamera; f: number }) {
       <defs>
         <linearGradient id="fkYans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff2a3a" stopOpacity={0.7} /><stop offset="0.45" stopColor="#ff3a4a" stopOpacity={0.28} /><stop offset="1" stopColor="#ff3a4a" stopOpacity={0} /></linearGradient>
         <linearGradient id="fkBeyaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.85} /><stop offset="1" stopColor="#ffffff" stopOpacity={0} /></linearGradient>
-        <radialGradient id="fkParilti"><stop offset="0" stopColor="#ff2638" stopOpacity={0.6} /><stop offset="0.35" stopColor="#ff3346" stopOpacity={0.32} /><stop offset="0.7" stopColor="#ff4a5a" stopOpacity={0.1} /><stop offset="1" stopColor="#ff4a5a" stopOpacity={0} /></radialGradient>
+        <radialGradient id="fkParilti"><stop offset="0" stopColor="#ff2638" stopOpacity={0.3} /><stop offset="0.35" stopColor="#ff3346" stopOpacity={0.12} /><stop offset="0.7" stopColor="#ff4a5a" stopOpacity={0.03} /><stop offset="1" stopColor="#ff4a5a" stopOpacity={0} /></radialGradient>
         <linearGradient id="fkKapak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d01925" /><stop offset="0.45" stopColor="#b0121c" /><stop offset="1" stopColor="#7e0b12" /></linearGradient>
-        <linearGradient id="fkZemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ece2e7" /><stop offset="0.45" stopColor="#f5f2f4" /><stop offset="1" stopColor="#fbfbfc" /></linearGradient>
+        <linearGradient id="fkZemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ebe8ea" /><stop offset="0.45" stopColor="#f5f4f5" /><stop offset="1" stopColor="#fbfbfc" /></linearGradient>
       </defs>
       {/* parlak beyaz yüzeyler; tavan ışıkları ve güvenlik kameraları yeniden üste */}
       <g opacity={dn}>{ODA_YUZ.map(([q, r], i) => <Duz key={`y${i}`} k={k} pts={q} renk={r} kontur={0} />)}</g>
@@ -603,26 +602,11 @@ function FinalKatman({ k, f }: { k: Kamera; f: number }) {
         <path d={derz0} stroke="#ffffff" strokeWidth={2.6} fill="none" opacity={0.5} />
         <path d={derz0} stroke="#5e5358" strokeWidth={1.15} fill="none" opacity={0.6} strokeLinecap="round" />
       </g>
-      {/* parlak zemin: tavan ışıklarının ayna görüntüsü + duvar düğmelerinin zemine düşen kırmızı yansıması */}
-      <g opacity={dn}>
-        {TAVAN_ISIK.map(([x, z], i) => {
-          const q: V3[] = [[x - 0.6, -3.6, z - 0.45], [x + 0.6, -3.6, z - 0.45], [x + 0.6, -3.6, z + 0.45], [x - 0.6, -3.6, z + 0.45]];
-          // parlak zeminde bulanık, aşağı uzayan dikey ışık izi
-          const pq = q.map((v) => proj(k, v)); if (pq.some((v) => v.z < 0.3)) return null;
-          const xs = pq.map((v) => v.x), ys = pq.map((v) => v.y), bx = Math.min(...xs), bw = Math.max(...xs) - bx, by = Math.min(...ys), bh = Math.max(...ys) - by;
-          return <g key={`py${i}`}><rect x={bx + bw * 0.22} y={by} width={bw * 0.56} height={bh * 2.6 + 6} fill="url(#fkBeyaz)" opacity={0.42} /><rect x={bx + bw * 0.38} y={by + bh * 0.1} width={bw * 0.24} height={bh * 1.4 + 3} fill="url(#fkBeyaz)" opacity={0.55} /></g>;
-        })}
-        {DUGMELER.filter((h) => h.yuz !== "zemin" && h.yuz !== "tavan" && h.c[1] < 1.6).map((h) => {
-          const c = cikis(h, f); if (c < 0.9) return null;
-          const m: V3 = [h.c[0], -h.c[1], h.c[2]];
-          return <Duz key={`wy${h.sira}`} k={k} pts={cokgen({ ...h, c: m }, 0.34, 0, 14, 0).map((q) => [q[0], q[1] * 1.6 + m[1] * -0.6, q[2]] as V3)} renk="url(#fkParilti)" kontur={0} op={0.45 * parla(h, f)} />;
-        })}
-      </g>
       {/* kırmızı ışık şeritleri: geniş hale + kırmızı gövde + açık çekirdek */}
       <g opacity={dn}>
         {SERITLER.map((q, i) => (
           <g key={`s${i}`}>
-            <Duz k={k} pts={S(q, i === 0 ? 1.5 : 4.5, i === 0 ? 5 : 1.35)} renk="url(#fkParilti)" kontur={0} />
+            <Duz k={k} pts={S(q, i === 0 ? 1.2 : 2.2, i === 0 ? 2.5 : 1.15)} renk="url(#fkParilti)" kontur={0} />
             <Duz k={k} pts={q} renk="#ff3b4b" kontur={1} />
             <Duz k={k} pts={S(q, i === 0 ? 0.92 : 0.35, i === 0 ? 0.35 : 0.9)} renk="#ffdfe2" kontur={0} />
           </g>
@@ -640,8 +624,8 @@ const KirmiziTon = ({ f }: { f: number }) => {
   if (dn <= 0) return null;
   return (
     <g style={{ mixBlendMode: "multiply" }}>
-      <defs><radialGradient id="fkVinyet" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#ec9eac" stopOpacity={0.45} /></radialGradient></defs>
-      <rect width={1080} height={1920} fill="#ffd3da" opacity={0.2 * dn} />
+      <defs><radialGradient id="fkVinyet" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#c9c3c6" stopOpacity={0.3} /></radialGradient></defs>
+      <rect width={1080} height={1920} fill="#ffd3da" opacity={0.05 * dn} />
       <rect width={1080} height={1920} fill="url(#fkVinyet)" opacity={dn} />
     </g>
   );
@@ -650,7 +634,7 @@ const KirmiziTon = ({ f }: { f: number }) => {
 const zeminDugmeler = (k: Kamera, f: number): Oge[] => donusum(f) <= 0 ? [] : ZEMIN_D.map((h0) => {
   const h = DUGMELER.find((d) => d.yuz === "zemin" && uz2(d.c, h0.c) < 1e-6)!;
   const ort = { k, h, c: cikis(h, f), bas: basim(h, f), yan: parla(h, f), sayi: sayac(h, f) };
-  return { z: proj(k, h.c).z, el: <g key={`z${h.sira}`}><Dugme {...ort} yansima /><Dugme {...ort} /></g> };
+  return { z: proj(k, h.c).z, el: <g key={`z${h.sira}`}><Dugme {...ort} /></g> };
 });
 /** basılınca açılan bölmelerden gelen eşyalar (karakterlerle derinliğe göre sıralanır) */
 const finalNesneler = (k: Kamera, f: number): Oge[] => {
@@ -825,8 +809,14 @@ const KIZ_TEK = kamera([2.2, 2.9, 3.8], [-0.75, 0.5, 3.8], 46, 1080, 1920); // k
 const TOPUK = kamera(add(KIZ_DUGME.c, [-0.55, 0.38, -1.2]), add(KIZ_DUGME.c, [0, 0.16, 0]), 40, 1080, 1920);
 const KIZ_ALT = (fov: number) => kamera([0.5, 0.5, 3.7], [-0.45, 1.9, 3.65], fov, 1080, 1920); // alttan: yukarı bakan yüz + tavanda açılan bölme
 const GOB_ORTA = kamera([-1.19, 1.5, 2.16], [1.75, 0.6, 3.45], 54, 1080, 1920); // göbekli orta: arkadaki duvar bölmesi + terliğin yayı + yer
-const GOB_YAKIN = kamera([-0.41, 0.3, 2.05], [1.37, 0.45, 3.34], 42, 1080, 1920); // replik: alçak, terlik ön planda
-const KUBBE_POV = (fov: number) => kamera([1.3, 0.84, 5.3], [-3.75, 3.5, 9.75], fov, 1080, 1920); // teyzenin bakış çizgisi: köşedeki kubbe
+const GOB_YAKIN = kamera([-0.25, 1.2, 1.57], [1.37, 0.3, 3.34], 44, 1080, 1920); // replik: yakın, sol önden, hafif yukarıdan (başın arkası seyrek zemin, duvar düğmesi kulağa denk gelmez); terlik altta kadraj içinde
+const KUBBE: V3 = [-3.75, 3.55, 9.75];
+const KUBBE_POV = (fov: number) => kamera([1.3, 0.84, 5.3], add(KUBBE, [0, -0.38, 0]), fov, 1080, 1920); // teyzenin bakış çizgisi: köşe + iki duvar + tavan düğmeleri, kubbe üst üçte birde
+/** kubbe LED'inin yavaş nabız halesi (yalnız bu çekimde ışık vurgusu; kubbe çizimi Oda.tsx'te) */
+const KubbeIsik = ({ k, f }: { k: Kamera; f: number }) => {
+  const p = proj(k, KUBBE); const r = 0.13 * p.s; const n = 0.35 + 0.65 * Math.max(0, Math.sin((f - F(195.4)) * 0.19));
+  return <g><defs><radialGradient id="kubbeHale"><stop offset="0" stopColor="#ff3a3a" stopOpacity={0.85 * n} /><stop offset="0.35" stopColor="#ff2a2a" stopOpacity={0.3 * n} /><stop offset="1" stopColor="#ff2a2a" stopOpacity={0} /></radialGradient></defs><circle cx={p.x + r * 0.55} cy={p.y + r * 0.2} r={r * 0.9} fill="url(#kubbeHale)" /></g>;
+};
 const GENEL = (fov = 52) => kamera([0.0, 2.6, -1.4], [0.0, 0.5, 4.2], fov, 1080, 1920);
 const tekli = (id: "gobekli" | "teyze" | "influencer" | "kurye", fRef: number, az: number, yk: number, d: number, fov: number, ne: "bas" | "gog" | "ortaBas" = "ortaBas", dh: V3 = [0, 0, 0]) =>
   kadraj(noktaP(ODA_FN[id](fRef).P, id, ne), az, yk, d, fov, dh);
@@ -999,7 +989,7 @@ const CEKIM: Cekim[] = [
   // F9 teyze: tepki vermeyen tek kişi, yavaş itme; sonunda gözü köşedeki kameraya
   { a: F(191.8), b: F(195.4), ciz: (f) => odaSahne(tekliOn("teyze", F(193), 0, 0.3, yakla(f, F(191.8), F(195.4), 1.9, 1.35), 30, "bas", [0, -0.12, 0]), f, ["teyze"]) },
   // F9b teyzenin bakış çizgisi: köşedeki kubbe, uzun odak, yavaş itme
-  { a: F(195.4), b: F(197), ciz: (f) => odaSahne(KUBBE_POV(yakla(f, F(195.4), F(197), 15, 11)), f, []) },
+  { a: F(195.4), b: F(197), ciz: (f) => ((k) => odaSahne(k, f, [], [], <KubbeIsik k={k} f={f} />))(KUBBE_POV(yakla(f, F(195.4), F(197), 26, 19))) },
   // F10 bitiş kartı
   { a: F(197), b: F(201), ciz: (f) => <BitisKarti f={f} /> },
 ];
