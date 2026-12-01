@@ -478,3 +478,6 @@ Parça 1 bu, yine her detayı düşün, doğaçlamalar serbest, ince ince her an
 2. Parçaya geçelim, ece gözlerini açar ambulanstaki o çalışanı mert olarak görür ve korkup tekrar bayılır. 
 Hastaneye gelirler apar topar muayeneye alır doktor bakar. Kızınızda görünür bir rahatsızlık yok ani şoktan kaynaklı bir baygınlık der. Bir süre gözetim altında tutalım kontrollerine devam edelim der.
 Senarist yardımcısı yardım et.
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 3 (kullanıcının metni AYNEN, 1 Aralık 2026)
+Harmanalyalım biraz, ece gözetim odasında gözlerini fps olarak açar bakar annesi yanındaki koltukta elini tutarak ecenin uyuyakalmış, ece annesine seslenir uykulu yorgun sesle, bu sırada kalp ritmi cihazını bip sesi duyuluyordur, bir anda ritim durur, ece makinaya bakar, noluyor der, annesine seslenir annesi uyanmaz, ece bağırır  kimse yok mu diye, oda 2 hastalıktır ece pencere yarafında yatıyordur, yan tarafındaki yatak normalde boştur, perde çekilidir, ece kimse yok mu diye haykırdıktan sonra perdenin altında toynaklar görünür, tak tak basıyordur, perdenin arkasında hareket ederken perdeye de dokunduğundan perde kabartmalı şekilde hareket eder, ece nefes nefese kalır, perde bir anda açılır ve jumpscare yer, çığlık atarak ece uyanır, meğerse rüyaymış annesi bişey yok kızım burdayım tamam der
