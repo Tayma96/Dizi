@@ -24,17 +24,29 @@ const smooth = (a: number, b: number, v: number) => {
 const norm180 = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
 
 /* ---------------- kafa geometrisi (rig önden yüz yolu ile uyumlu) ---------------- */
+// kd2 (opt-in): erkek çene/saç ayarı; Bas25D her çizimde ayarlar (eşzamanlı render)
+let ERKEK = 0;
 const TOP = 86, CHIN = 312, CX = 200;
-const ringA = (y: number) => (y < 150 ? 86 * Math.sqrt(Math.max(0, 1 - ((150 - y) / 64) ** 2)) : y <= 240 ? 86 : 86 * Math.max(0, 1 - ((y - 240) / 72) ** 2) ** 0.9);
+const ringA = (y: number) => {
+  if (y < 150) return 86 * Math.sqrt(Math.max(0, 1 - ((150 - y) / 64) ** 2));
+  if (y <= 240) return 86;
+  const t = (y - 240) / 72;
+  const kiz = 86 * Math.max(0, 1 - t ** 2) ** 0.9;
+  if (!ERKEK) return kiz;
+  const erk = 88 * Math.sqrt(Math.max(0, 1 - t ** 5)) * (1 - 0.34 * t ** 2);
+  return kiz + (erk - kiz) * ERKEK;
+};
 const ringC = (y: number) => (y < 150 ? 100 * Math.sqrt(Math.max(0, 1 - ((150 - y) / 64) ** 2)) : y <= 240 ? 100 : 100 * Math.max(0, 1 - ((y - 240) / 72) ** 2) ** 0.6);
 const ringZ = (y: number) => (y <= 240 ? -12 : -12 + 34 * ((y - 240) / 72));
 // saç hacmi (dış halka): tepede y=78'e kadar çıkar
-const hairA = (y: number) => (y < 150 ? 93 * Math.sqrt(Math.max(0, 1 - ((150 - y) / 72) ** 2)) : ringA(y) + 7);
-const hairC = (y: number) => (y < 150 ? 109 * Math.sqrt(Math.max(0, 1 - ((150 - y) / 72) ** 2)) : ringC(y) + 9);
+const hairA = (y: number) => (y < 150 ? (93 - 4 * ERKEK) * Math.sqrt(Math.max(0, 1 - ((150 - y) / 72) ** 2)) : ringA(y) + 7 - 4 * ERKEK);
+const hairC = (y: number) => (y < 150 ? (109 - 4 * ERKEK) * Math.sqrt(Math.max(0, 1 - ((150 - y) / 72) ** 2)) : ringC(y) + 9 - 5 * ERKEK);
 /** saç çizgisi: önde alında 118, şakakta 190, arkada ensede 290 */
 export const hairlineY = (lam: number) => {
   const u = Math.abs(norm180(lam));
-  return u <= 90 ? 118 + 72 * (u / 90) ** 1.6 : 200 + 118 * ((u - 90) / 90) ** 0.35;
+  if (u <= 90) return 118 + 72 * (u / 90) ** 1.6 - 6 * ERKEK * Math.sin((u / 90) * Math.PI) ** 2;
+  const kiz = 200 + 118 * ((u - 90) / 90) ** 0.35;
+  return kiz + (186 + 76 * ((u - 90) / 90) ** 0.3 - kiz) * ERKEK; // erkek: kulak üstünden enseye kısa kesim
 };
 
 type P = { X: number; Z: number; nz: number };
@@ -84,10 +96,13 @@ export type Bas25DProps = {
   katman?: "arka" | "on";
   /** 7/24 B5 (opt-in): şok gözü 0..1 (göz akı büyür, bebek küçülür) */
   sok?: number;
+  /** kd2 (opt-in) 0..1: erkek yüz (geniş, köşeli çene; kalın düz kaş; allıksız; kısa yanlar + önde yukarı-yana taranmış tutamlar) */
+  erkek?: number;
 };
 
 /** Her açıdan baş: boyun dahil (gövdeden önce değil, gövdeden SONRA çizilir). */
-export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", lookX = 0, lookY = 0, kapali = 0, pale = 0, viseme = null, dagin = 0, kuyrukSal = 0, kuyrukIleri = 0, isik = 1, kenar = 0, uid, katman = "on", sok = 0 }) => {
+export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", lookX = 0, lookY = 0, kapali = 0, pale = 0, viseme = null, dagin = 0, kuyrukSal = 0, kuyrukIleri = 0, isik = 1, kenar = 0, uid, katman = "on", sok = 0, erkek = 0 }) => {
+  ERKEK = erkek;
   const phi = aci;
   const f = phi * D2R;
   const face = EMOTION_FACE[emotion];
@@ -158,8 +173,8 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
   const brL = feat(-LAM_EYE, 160), brR = feat(LAM_EYE, 160);
   const mouth = feat(0, 274);
   const chL = feat(-LAM_CHEEK, 238), chR = feat(LAM_CHEEK, 238);
-  const eyeOpen = face.eyeOpen * (1 - kapali);
-  const blushAmt = (look.blush === false ? 0 : 1) * face.blush * (1 - pale);
+  const eyeOpen = face.eyeOpen * (1 - kapali) * (1 - 0.12 * erkek);
+  const blushAmt = (look.blush === false ? 0 : 1) * face.blush * (1 - pale) * (1 - erkek);
   const browColor = look.hair.color;
   // burun: önden rig çizgisi; yandan 3B çıkıntı
   const prof = smooth(0.22, 0.6, Math.abs(Math.sin(f)));
@@ -276,8 +291,15 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
         {skinD ? <path d={skinD} fill="#2a1a14" opacity={0.22 * back * back} /> : null}
         <rect x={CX + shadeSide * 40 - (shadeSide < 0 ? 140 : 0)} y={60} width={140} height={280} fill="#000" opacity={0.07} />
         {/* saç akışı */}
-        {strands.map((d, i) => <path key={i} d={d} stroke={hairS} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.75} />)}
-        {hairlineD ? <path d={hairlineD} stroke={OUT} strokeWidth={3.2} fill="none" strokeLinejoin="round" opacity={0.9} /> : null}
+        {strands.map((d, i) => <path key={i} d={d} stroke={hairS} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.75 - 0.5 * erkek} />)}
+        {/* kd2 erkek: kısa kesimin yumuşak geçişi (saç çizgisi sert kesik gibi durmasın) */}
+        {erkek > 0 && hairlineD ? (
+          <g opacity={erkek}>
+            <path d={hairlineD} stroke={hairC1} strokeWidth={16} fill="none" strokeLinejoin="round" opacity={0.18} />
+            <path d={hairlineD} stroke={hairC1} strokeWidth={8} fill="none" strokeLinejoin="round" opacity={0.3} />
+          </g>
+        ) : null}
+        {hairlineD ? <path d={hairlineD} stroke={OUT} strokeWidth={3.2} fill="none" strokeLinejoin="round" opacity={0.9 - 0.55 * erkek} /> : null}
         {/* yüz öğeleri */}
         <g opacity={chL.a * blushAmt}><ellipse cx={chL.X} cy={238} rx={19 * chL.sx} ry={10} fill="#ef8f8a" /></g>
         <g opacity={chR.a * blushAmt}><ellipse cx={chR.X} cy={238} rx={19 * chR.sx} ry={10} fill="#ef8f8a" /></g>
@@ -303,7 +325,7 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
           const B = b as typeof brL;
           return B.a > 0 ? (
             <g key={i} opacity={B.a}>
-              <Brow cx={B.X} cy={160} inner={face.browInner} outer={face.browOuter} lift={face.browLift} color={browColor} thick={6.5} squeeze={Math.max(0.15, B.sx)} flip={fl as boolean} />
+              <Brow cx={B.X} cy={160 + 4 * erkek} inner={face.browInner * (1 - 0.3 * erkek)} outer={face.browOuter * (1 - 0.3 * erkek)} lift={face.browLift} color={browColor} thick={6.5 + 3.5 * erkek} squeeze={Math.max(0.15, B.sx)} flip={fl as boolean} />
             </g>
           ) : null;
         })}
@@ -327,6 +349,27 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
       {/* dış kontur + mavi kenar ışığı */}
       <path d={silD} fill="none" stroke="#8aa8d8" strokeWidth={10} opacity={0.45 * kenar} clipPath={`url(#${clipId})`} />
       <path d={silD} fill="none" stroke={OUT} strokeWidth={4.5} strokeLinejoin="round" />
+      {erkek > 0 ? (() => {
+        // önde yukarı ve sağa taranmış kısa tutamlar (3B: saç yüzeyinden dışarı taşar, profilde silüeti bozar)
+        const kilit = [[-54, 10, 12], [-34, 17, 17], [-13, 22, 20], [8, 21, 19], [29, 16, 15], [50, 10, 11]].map(([l0, h, o]) => {
+          const yb = hairlineY(l0) - 2;
+          const P1 = proj(l0 - 11, hairA(yb), hairC(yb), ringZ(yb), phi), P2 = proj(l0 + 11, hairA(yb), hairC(yb), ringZ(yb), phi);
+          const yt = Math.max(84, yb - 26 - h);
+          const T = proj(l0 + 16, hairA(yt) + o, hairC(yt) + o, ringZ(yt), phi);
+          const M = proj(l0 + 4, hairA(yb - 14) + o * 0.6, hairC(yb - 14) + o * 0.6, ringZ(yb), phi);
+          return { l0, nz: (P1.nz + P2.nz) / 2, d: `M ${CX + P1.X} ${yb + 3} Q ${CX + M.X - 4} ${yb - 16} ${CX + T.X} ${yt} Q ${CX + M.X + 6} ${yb - 8} ${CX + P2.X} ${yb + 2} Z`, cizgi: `M ${CX + (P1.X + P2.X) / 2} ${yb - 2} Q ${CX + M.X} ${yb - 14} ${CX + T.X - 3} ${yt + 6}` };
+        }).filter((k) => k.nz > -0.25).sort((a, b) => a.nz - b.nz);
+        return (
+          <g opacity={erkek}>
+            {kilit.map((k) => (
+              <g key={k.l0}>
+                <path d={k.d} fill={hairC1} stroke={OUT} strokeWidth={3.6} strokeLinejoin="round" />
+                <path d={k.cizgi} fill="none" stroke={hairS} strokeWidth={3.2} strokeLinecap="round" opacity={0.8} />
+              </g>
+            ))}
+          </g>
+        );
+      })() : null}
       {ears.map((e, i) => (e.vis && !e.behind ? <EarG key={i} e={e} /> : null))}
       {/* kuyruk önde (arkadan bakışta) + toka */}
       {tail && tail.front ? TailG : null}

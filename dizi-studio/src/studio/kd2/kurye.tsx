@@ -199,7 +199,7 @@ function BasMontaj({ c, J, look, d }: { c: Ctx; J: Iskelet; look: Look; d: BasDu
   const bas = clamp(1 - Math.abs(camH[1]) * 0.18, 0.85, 1);
   return (
     <g transform={`translate(${c0.x.toFixed(1)} ${c0.y.toFixed(1)}) rotate(${roll.toFixed(2)}) scale(${sc.toFixed(4)} ${(sc * bas).toFixed(4)}) translate(-200 -192)`}>
-      <Bas25D look={look} aci={aci} emotion={d.emotion ?? "notr"} viseme={d.viseme ?? null} kapali={d.kapali ?? 0} lookX={d.lookX ?? 0} lookY={d.lookY ?? 0} isik={1} uid={`${c.uid}-bas`} />
+      <Bas25D look={{ ...look, yakisikli: true }} erkek={1} aci={aci} emotion={d.emotion ?? "notr"} viseme={d.viseme ?? null} kapali={d.kapali ?? 0} lookX={d.lookX ?? 0} lookY={d.lookY ?? 0} isik={1} uid={`${c.uid}-bas`} />
     </g>
   );
 }

@@ -2,7 +2,7 @@
 // Karakter "ikişerli" (saniyede 15 poz), kamera her karede: çizgi dizisi hissi.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { V3, add, scl, kamera, proj, yol, lerp, clamp, yumus5, geriTasma, ara, norm, Kamera } from "./uc";
+import { V3, add, scl, kamera, proj, yol, lerp, clamp, yumus5, ara, norm, Kamera } from "./uc";
 import { yayEase } from "../engine/canli";
 import { Kurye, ZeminGolge, POZ0, Poz, poz, pozKar } from "./kurye";
 import { castById } from "../cast";
@@ -42,7 +42,7 @@ const yuruMesafe = (f: number) => {
   const t0 = 140, t1 = 222;
   if (f <= t0) return 0;
   const T = Math.min(f, t1) - t0;
-  const hiz = (x: number) => HIZ * clamp(x / 12, 0, 1) * clamp((t1 - t0 - x) / 10 + 0.15, 0.15, 1);
+  const hiz = (x: number) => HIZ * yumus5(clamp(x / 26, 0, 1)) * (0.08 + 0.92 * yumus5(clamp((t1 - t0 - x) / 22, 0, 1)));
   let d = 0;
   for (let x = 0; x < T; x++) d += hiz(x);
   return d;
@@ -57,24 +57,24 @@ function sahne(f: number, fk: number): { P: Poz; k: Kamera } {
   if (f < 140) {
     // doğal bekleme: nefes, ağırlık aktarma, etrafa bakınma (kamera etrafında döner)
     P = durus(f, 0, kok);
-    const agirlik = yayEase(ara(f, 52, 74), 0.1, 0.12);
+    const agirlik = yayEase(ara(f, 48, 82), 0.03, 0.04);
     P.kalcaYan = lerp(0.03, -0.028, agirlik);
     P.belYan = lerp(-0.035, 0.03, agirlik);
     P.bacL = { ...P.bacL, yan: lerp(0.06, 0.015, agirlik), diz: lerp(0.02, 0.09, agirlik), bilek: lerp(0, -0.08, agirlik) };
     P.bacR = { ...P.bacR, yan: lerp(0.01, 0.06, agirlik), diz: lerp(0.08, 0.02, agirlik), bilek: lerp(-0.08, 0, agirlik) };
-    const b1 = yayEase(ara(f, 14, 30), 0.1, 0.1), b2 = yayEase(ara(f, 58, 72), 0.1, 0.1), b3 = yayEase(ara(f, 104, 118), 0.12, 0.12);
+    const b1 = yayEase(ara(f, 12, 36), 0.03, 0.04), b2 = yayEase(ara(f, 54, 80), 0.03, 0.04), b3 = yayEase(ara(f, 100, 124), 0.03, 0.04);
     P.basYaw = 0.42 * b1 - 0.66 * b2 + 0.24 * b3 - 0.0;
     P.basEg = 0.05 - 0.06 * b1 + 0.05 * b2 - 0.06 * b3;
     P.basYan = 0.04 * b1 - 0.07 * b2 + 0.03 * b3;
     P.gogusBur = 0.08 * b1 - 0.12 * b2 + 0.04 * b3;
     // gözler başın önünden gider
-    const g1 = yumus5(ara(f, 10, 16)), g2 = yumus5(ara(f, 54, 60)), g3 = yumus5(ara(f, 100, 106));
-    P.gozX = 0.7 * g1 - 1.4 * g2 + 0.7 * g3 - 0.25 * yumus5(ara(f, 120, 126));
+    const g1 = yumus5(ara(f, 8, 18)), g2 = yumus5(ara(f, 50, 61)), g3 = yumus5(ara(f, 96, 107));
+    P.gozX = 0.7 * g1 - 1.4 * g2 + 0.7 * g3 - 0.25 * yumus5(ara(f, 118, 128));
     P.kirp = (f >= 56 && f < 60) || (f >= 102 && f < 106) ? 1 : 0;
     P.kolL = { ...P.kolL, kivrim: 0.45 + 0.08 * Math.sin(f / 23) };
   } else if (f < 222) {
-    const faz = ((f - 140) / PER) * Math.PI * 2;
-    const w = yumus5(ara(f, 140, 152));
+    const faz = (yuruMesafe(f) / (HIZ * PER)) * Math.PI * 2; // adım, kat edilen yola bağlı: ayak kaymaz
+    const w = yumus5(ara(f, 136, 160));
     const a = durus(f, 0, kok);
     a.basYaw = 0.0;
     const b = yuru(faz, kok);
@@ -83,12 +83,12 @@ function sahne(f: number, fk: number): { P: Poz; k: Kamera } {
     P.kirp = f >= 186 && f < 190 ? 1 : 0;
   } else {
     // duruş + kameraya dönüş + "dur" eli
-    const faz = ((222 - 140) / PER) * Math.PI * 2;
+    const faz = (yuruMesafe(222) / (HIZ * PER)) * Math.PI * 2;
     const b = yuru(faz, kok);
     b.yaw = YURU_YAW;
     const a = durus(f, 0.04, kok);
-    P = pozKar(b, a, geriTasma(ara(f, 222, 236), 1.4));
-    const e = geriTasma(ara(f, 252, 262), 2.2);
+    P = pozKar(b, a, yumus5(ara(f, 216, 242)));
+    const e = yayEase(ara(f, 248, 268), 0.04, 0.05);
     const dur = poz({
       kolR: { on: 1.45, yan: -0.1, ic: 0.2, dirsek: 0.1, kivrim: 0.08 },
       elR: { w: 1, parmak: [0.1, 1, 0.08], avuc: [-0.08, -0.06, 1] },
@@ -149,7 +149,7 @@ function Zemin({ k, kok }: { k: Kamera; kok: V3 }) {
 
 export const KDDonerTabla: React.FC = () => {
   const fk = useCurrentFrame();
-  const f = fk - (fk % 2);
+  const f = fk; // her kare (akıcı)
   const { P, k } = sahne(f, fk);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#efebe4 0%, #e4ddd2 60%)" }}>
