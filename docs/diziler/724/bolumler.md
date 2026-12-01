@@ -481,3 +481,8 @@ Senarist yardımcısı yardım et.
 
 ## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 3 (kullanıcının metni AYNEN, 1 Aralık 2026)
 Harmanalyalım biraz, ece gözetim odasında gözlerini fps olarak açar bakar annesi yanındaki koltukta elini tutarak ecenin uyuyakalmış, ece annesine seslenir uykulu yorgun sesle, bu sırada kalp ritmi cihazını bip sesi duyuluyordur, bir anda ritim durur, ece makinaya bakar, noluyor der, annesine seslenir annesi uyanmaz, ece bağırır  kimse yok mu diye, oda 2 hastalıktır ece pencere yarafında yatıyordur, yan tarafındaki yatak normalde boştur, perde çekilidir, ece kimse yok mu diye haykırdıktan sonra perdenin altında toynaklar görünür, tak tak basıyordur, perdenin arkasında hareket ederken perdeye de dokunduğundan perde kabartmalı şekilde hareket eder, ece nefes nefese kalır, perde bir anda açılır ve jumpscare yer, çığlık atarak ece uyanır, meğerse rüyaymış annesi bişey yok kızım burdayım tamam der
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 4 — +1 dk (kullanıcının metni AYNEN, 1 Aralık 2026)
+Bunlar kötü, 11. Bölüm çok kısa ona 1 dk daha eklicez, ece lavaboya gitmek için kalksın, koridorda fps şekilde yürüyelim, hastane koridoru ürkütücü olmalı, solda hemşire masası, o ilk parçadaki hemşire daha iyi misin diye sorsun, ece evet sanırım desin, lavabonun kapısının karşısındaki kapı baska bir hastanın odası olsun, içeriden yardım edin diye bağırış gelsin, orda sorabiliriz aslında girsin mi girmesin mi? Diye 
+
+Senarist yardımcısı yardım et doğaçlama serbest napalım?
