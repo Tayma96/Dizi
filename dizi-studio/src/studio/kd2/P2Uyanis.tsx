@@ -208,9 +208,9 @@ const GENEL: [V3, V3] = [[0.0, 3.0, -1.6], [0.0, 0.1, 4.1]];
 const CEKIMLER: Cekim[] = [
   { a: 0, b: 90, kim: DORT, guvenlik: true, kam: () => [[3.55, 3.3, -1.7], [0, 0.0, 4.2], 66] },
   { a: 90, b: 135, kim: DORT, kam: (f) => [GENEL[0], GENEL[1], yaklas(f, 90, 135, 62, 59)] },
-  { a: 135, b: 255, kim: ["gobekli"], kam: (f) => { const h = scl(add(nokta("gobekli", 135, "bas"), nokta("gobekli", 135, "gog")), 0.5); return [add(h, [0, 0.42, -1.45]), add(h, [0, 0.02, 0]), yaklas(f, 135, 255, 38, 33)]; } },
-  { a: 255, b: 345, kim: ["influencer"], kam: (f) => { const h = scl(add(nokta("influencer", 255, "bas"), nokta("influencer", 255, "gog")), 0.5); return [add(h, [-1.3, 0.4, 0.05]), add(h, [0, 0.02, 0]), yaklas(f, 255, 345, 36, 31)]; } },
-  { a: 345, b: 435, kim: ["kurye"], kam: (f) => { const h = scl(add(nokta("kurye", 345, "bas"), nokta("kurye", 345, "gog")), 0.5); return [add(h, [0, 0.4, -1.4]), add(h, [0, 0.02, 0]), yaklas(f, 345, 435, 36, 31)]; } },
+  { a: 135, b: 255, kim: ["gobekli"], kam: (f) => { const h = scl(add(nokta("gobekli", 135, "bas"), nokta("gobekli", 135, "gog")), 0.5); return [add(h, [0.1, 0.95, -1.4]), add(h, [0, 0.0, 0]), yaklas(f, 135, 255, 44, 38)]; } },
+  { a: 255, b: 345, kim: ["influencer"], kam: (f) => { const h = scl(add(nokta("influencer", 255, "bas"), nokta("influencer", 255, "gog")), 0.5); return [add(h, [-1.25, 0.9, 0.12]), add(h, [0, 0.0, 0]), yaklas(f, 255, 345, 42, 36)]; } },
+  { a: 345, b: 435, kim: ["kurye"], kam: (f) => { const h = scl(add(nokta("kurye", 345, "bas"), nokta("kurye", 345, "gog")), 0.5); return [add(h, [-0.1, 0.9, -1.35]), add(h, [0, 0.0, 0]), yaklas(f, 345, 435, 42, 36)]; } },
   { a: 435, b: 507, kim: ["influencer"], kam: (f) => { const h = nokta("influencer", 435, "gog"); const s = sars(f, 441, 0.03); return [add(h, [-1.7, 0.55 + s * Math.sin(f * 2.3), 0.1 + s * Math.cos(f * 1.7)]), add(h, [0, 0.25, 0.0]), 38]; } },
   { a: 507, b: 552, kim: DORT, kam: (f) => { const s = sars(f, 509, 0.05); return [add(GENEL[0], [s * Math.sin(f * 2.3), s * Math.cos(f * 1.9), 0]), GENEL[1], 59]; } },
   { a: 552, b: 603, kim: ["kurye"], kam: (f) => { const h = nokta("kurye", 560, "gog"); return [add(h, [0.55, 0.15, -2.2]), add(h, [-0.25, 0.0, 0]), yaklas(f, 552, 603, 40, 37)]; } },
