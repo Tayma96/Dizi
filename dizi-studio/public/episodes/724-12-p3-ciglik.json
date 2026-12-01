@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-12-p3-ciglik",
+ "episodeNo": 11,
+ "title": "B11 P3 çığlık",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Aaaaaaah!",
+     "tags": "[screams in sheer terror, piercing, voice cracking]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Aaaah! Aaah... hhh...",
+     "tags": "[terrified scream that breaks into gasping for air]"
+    }
+   ]
+  }
+ ]
+}
