@@ -314,7 +314,13 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       { pts: kap(c, kl.dirsek, T.kol.o[0], mansetA, T.kol.o[1]), renk: kumas, golge: kumasG, p3: orta(kl.dirsek, kl.bilek), cocuk: onKolCocuk },
       { pts: kap(c, mansetA, T.kol.o[1] * 1.02, kl.bilek, T.kol.o[1] * 0.93), renk: ciplak ? T.p.ten : mansetRenk, golge: ciplak ? T.p.tenG : T.ust === "mont" ? T.ust2G : T.ustG, p3: kl.bilek },
     ];
-    const arka = z(kl.omuz) - z(J.gog.p) > 0.03 && z(kl.bilek) > z(J.gog.p) - 0.1;
+    // Kol gövdenin önüne/arkasına uzanmışsa (gövde genişliği içinde) kamera hangi taraftaysa ona göre gizlenir;
+    // yandaysa omzun göğse göre derinliği belirler (uzak omuz → arkada)
+    const ileriG = mAp(J.gog.R, [0, 0, 1]), yanG = mAp(J.gog.R, [1, 0, 0]);
+    const camZ = dot(cam(J.gog.p), ileriG);
+    const govdeIci = (p: V3) => { const d = sub(p, J.gog.p); return Math.abs(dot(d, yanG)) < T.govde[2].rx * 0.92 ? dot(d, ileriG) : 0; };
+    const onArka = [orta(kl.dirsek, kl.bilek), Lp(kl.el, [0, -0.05, 0])].map(govdeIci).find((v) => Math.abs(v) > 0.06) ?? 0;
+    const arka = onArka !== 0 ? onArka * camZ < 0 : z(kl.omuz) - z(J.gog.p) > 0.03 && z(kl.bilek) > z(J.gog.p) - 0.1;
     const dKol = arka ? z(J.pel.p) + 0.32 : Math.min(z(J.gog.p) - 0.05, z(orta(kl.omuz, kl.bilek)));
     const bolge = kap(c, kl.omuz, 0.11, add(kl.omuz, scl(sub(kl.dirsek, kl.omuz), 0.42)), 0.1);
     const bid = id(c, "ob");

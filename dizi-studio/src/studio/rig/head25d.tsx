@@ -339,8 +339,8 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
           const xs = tp.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
           return (
             <g>
-              <ellipse cx={(x0 + x1) / 2} cy={102} rx={((x1 - x0) / 2) * 0.55} ry={13} fill={skin} opacity={0.4} />
-              {[-24, -6, 12, 30].map((l, i) => { const a = surfP(l, 112, phi, 4), b = surfP(l + 10, 150, phi, 4); return a.nz > 0 ? <path key={i} d={`M ${CX + a.X} 112 Q ${CX + (a.X + b.X) / 2 + 6} 128 ${CX + b.X} 150`} stroke={hairC1} strokeWidth={6} fill="none" strokeLinecap="round" /> : null; })}
+              <ellipse cx={(x0 + x1) / 2} cy={104} rx={((x1 - x0) / 2) * 0.4} ry={10} fill={skin} opacity={0.22} />
+              {[-14, 16].map((l, i) => { const a = surfP(l, 112, phi, 4), b = surfP(l + 10, 150, phi, 4); return a.nz > 0 ? <path key={i} d={`M ${CX + a.X} 112 Q ${CX + (a.X + b.X) / 2 + 6} 128 ${CX + b.X} 150`} stroke={hairC1} strokeWidth={4.5} fill="none" strokeLinecap="round" /> : null; })}
               <path d={`M ${(x0 + x1) / 2 - 18} 96 q 10 -4 22 0`} stroke="#fff" strokeWidth={3} opacity={0.35} fill="none" strokeLinecap="round" />
             </g>
           );
@@ -367,7 +367,7 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
             if (Math.abs(jl) > 44 && jy < 262) continue;
             const p = surfP(jl, jy, phi);
             if (p.nz < 0.1) continue;
-            nk.push(<circle key={i++} cx={CX + p.X} cy={jy} r={1.7} fill={OUT} opacity={0.32 * (ek.sakalNokta ?? 0) * Math.min(1, p.nz * 3)} />);
+            nk.push(<circle key={i++} cx={CX + p.X} cy={jy} r={1.7} fill={OUT} opacity={0.2 * (ek.sakalNokta ?? 0) * Math.min(1, p.nz * 3)} />);
           }
           return <g>{nk}</g>;
         })() : null}
@@ -429,7 +429,7 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
           </g>
         );
       }) : null}
-      {erkek > 0 ? (() => {
+      {erkek > 0 && ek.sac !== "yagli" ? (() => {
         // önde yukarı ve sağa taranmış kısa tutamlar (3B: saç yüzeyinden dışarı taşar, profilde silüeti bozar)
         const kilit = [[-54, 10, 12], [-34, 17, 17], [-13, 22, 20], [8, 21, 19], [29, 16, 15], [50, 10, 11]].map(([l0, h, o]) => {
           const yb = hairlineY(l0) - 2;
