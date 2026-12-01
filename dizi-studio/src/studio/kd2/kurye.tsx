@@ -15,6 +15,8 @@ export type Bacak = { on: number; yan: number; diz: number; bilek: number };
 export type El = { w: number; parmak: V3; avuc: V3 }; // karakter uzayında; w>0 ise el yönü buna çekilir
 export type Poz = {
   kok: V3; yaw: number; kalcaY: number; kalcaBur: number; kalcaYan: number;
+  /** bütün bedenin eğilmesi: yatX = -π/2 sırtüstü yatış, 0 dik; yatY = uzun eksen çevresinde yuvarlanma (yan yatış) */
+  yatX: number; yatY: number;
   belEg: number; belBur: number; belYan: number; gogusEg: number; gogusBur: number;
   basYaw: number; basEg: number; basYan: number;
   kolL: Kol; kolR: Kol; bacL: Bacak; bacR: Bacak; elL: El; elR: El;
@@ -25,7 +27,7 @@ const kol0: Kol = { on: 0.06, yan: 0.1, dirsek: 0.28, burgu: 0.25, bilek: 0.1, k
 const bac0: Bacak = { on: 0, yan: 0.03, diz: 0.03, bilek: -0.03 };
 const el0: El = { w: 0, parmak: [0, -1, 0], avuc: [0, 0, 1] };
 export const POZ0: Poz = {
-  kok: [0, 0, 0], yaw: 0, kalcaY: 0.94, kalcaBur: 0, kalcaYan: 0,
+  kok: [0, 0, 0], yaw: 0, kalcaY: 0.94, yatX: 0, yatY: 0, kalcaBur: 0, kalcaYan: 0,
   belEg: 0.02, belBur: 0, belYan: 0, gogusEg: 0.02, gogusBur: 0,
   basYaw: 0, basEg: 0.04, basYan: 0,
   kolL: { ...kol0 }, kolR: { ...kol0 }, bacL: { ...bac0 }, bacR: { ...bac0 }, elL: { ...el0 }, elR: { ...el0 },
@@ -55,7 +57,7 @@ export type IskeletGeo = { omuzX: number; omuzY: number; kalcaX: number };
 export const GEO0: IskeletGeo = { omuzX: 0.162, omuzY: 0.098, kalcaX: 0.093 };
 export function iskelet(P: Poz, G: IskeletGeo = GEO0) {
   const R0 = rotY(P.yaw);
-  const pel: Fr = { p: add(P.kok, [0, P.kalcaY, 0]), R: mMulN(R0, rotY(P.kalcaBur), rotZ(P.kalcaYan)) };
+  const pel: Fr = { p: add(P.kok, [0, P.kalcaY, 0]), R: mMulN(R0, rotX(P.yatX), rotY(P.yatY), rotY(P.kalcaBur), rotZ(P.kalcaYan)) };
   const bel: Fr = { p: Lp(pel, [0, 0.15, 0]), R: mMulN(pel.R, rotY(P.belBur), rotX(P.belEg), rotZ(P.belYan)) };
   const gog: Fr = { p: Lp(bel, [0, 0.18, 0]), R: mMulN(bel.R, rotY(P.gogusBur), rotX(P.gogusEg)) };
   const boyun: Fr = { p: Lp(gog, [0, 0.15, -0.012]), R: mMulN(gog.R, rotY(P.basYaw * 0.3), rotX(P.basEg * 0.35)) };

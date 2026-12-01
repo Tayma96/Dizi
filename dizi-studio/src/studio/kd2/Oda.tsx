@@ -18,7 +18,7 @@ export const odaKam = (k: Kamera): Kam => {
 };
 
 // Oda ışığı: kaynağı görünmeyen, yukarıdan ve her yerden gelen soğuk beyaz → yumuşak, tepeden gölge
-const ODA_ISIK: V3 = norm([0.15, 1, 0.35]);
+export const ODA_ISIK: V3 = norm([0.15, 1, 0.35]);
 
 type Yer = { id: string; kok: V3; yaw: number; pz?: (P: Poz) => Poz };
 export const YERLESIM: Yer[] = [
@@ -30,7 +30,7 @@ export const YERLESIM: Yer[] = [
 
 // ---------- Çizgi film odası: düz renkli yüzeyler, köşelerde mürekkep çizgisi, konturlu kaide ----------
 const ODA = { x0: -4, x1: 4, y1: 3.6, z0: -2, z1: 10 };
-const KAIDE = { x: 0, z: 4.2, h: 1.0, r: 0.3 };
+export const KAIDE = { x: 0, z: 4.2, h: 1.0, r: 0.3 };
 const MUREKKEP = "#2b2228";
 const kamUzay = (k: Kamera, p: V3): V3 => {
   const d: V3 = [p[0] - k.poz[0], p[1] - k.poz[1], p[2] - k.poz[2]];
@@ -52,7 +52,7 @@ const duzlem = (k: Kamera, pts: V3[], kapali = true): string => {
   return "M" + out.map((q) => `${(k.cx + (q[0] * k.f) / q[2]).toFixed(1)} ${(k.cy - (q[1] * k.f) / q[2]).toFixed(1)}`).join("L") + (kapali ? "Z" : "");
 };
 
-function OdaArka({ k }: { k: Kamera }) {
+export function OdaArka({ k }: { k: Kamera }) {
   const { x0, x1, y1, z0, z1 } = ODA;
   const yuz: [string, V3[], string][] = [
     ["zemin", [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], "#e4eaee"],
@@ -73,7 +73,7 @@ function OdaArka({ k }: { k: Kamera }) {
   );
 }
 
-function Kaide({ k, uid }: { k: Kamera; uid: string }) {
+export function Kaide({ k, uid }: { k: Kamera; uid: string }) {
   const { x, z, h, r } = KAIDE;
   const halkaP = (y: number, rr: number) => Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return proj(k, [x + Math.cos(t) * rr, y, z + Math.sin(t) * rr]); });
   const yolE = (pts: { x: number; y: number }[]) => "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z";

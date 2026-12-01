@@ -362,8 +362,10 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
     parcalar.push({ d: elYon || z(elMer) < z(kl.bilek) - 0.02 ? dKol - 0.0005 : dKol + 0.0005, el: <El2 key={`el${kl.s}`} c={c} k={kl} /> });
     // El çantası: ön kolun dirseğe yakın kısmından sarkar
     if (T.canta && T.canta.kol === kl.s) {
-      const as = add(kl.dirsek, scl(sub(kl.bilek, kl.dirsek), 0.3));
-      const R0 = J.R0;
+      // yatarken çanta göğse sarılı (yer çekimiyle sarkmaz)
+      const yatik = P.yatX < -0.6;
+      const as = yatik ? Lp(J.gog, [0, 0.12, 0.2]) : add(kl.dirsek, scl(sub(kl.bilek, kl.dirsek), 0.3));
+      const R0 = yatik ? J.gog.R : J.R0;
       const W = (v: V3) => add(as, mAp(R0, v));
       const kutu: V3[] = [];
       for (const x of [-0.15, 0.15]) for (const y of [-0.1, -0.34]) for (const zz of [-0.055, 0.055]) kutu.push([x * (y < -0.2 ? 1.06 : 0.94), y, zz]);
@@ -416,12 +418,10 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       const w = 0.03 * A.s * clamp((camH[2] - 0.1) * 3, 0, 1); // yandan bakınca incelir (saydamlık yok)
       const tut = yumusat([{ x: A.x - w, y: A.y }, { x: B.x - w * 0.9, y: B.y }, { x: E.x - w * 0.4, y: E.y }, { x: E.x + w * 0.4, y: E.y + w * 0.2 }, { x: B.x + w * 0.9, y: B.y }, { x: A.x + w, y: A.y }], 2);
       const tid = id(c, "tt");
-      const ucY = lerp(B.y, E.y, 0.45);
       parcalar.push({ d: dBas + 0.0005, el: w < 1 ? null : (
         <g key={`tt${s}`}>
           <clipPath id={tid}><path d={yol(tut)} /></clipPath>
           <path d={yol(tut)} fill={T.uzunSac.renk} />
-          {T.uzunSac.uc && <rect x={E.x - 4 * w} y={ucY} width={8 * w} height={Math.abs(E.y - ucY) + 2 * w} fill={T.uzunSac.uc} clipPath={`url(#${tid})`} />}
           <path d={egri([A, B, E])} fill="none" stroke={T.uzunSac.g} strokeWidth={cizgi(c, sG, 0.6)} clipPath={`url(#${tid})`} />
           <path d={yol(tut)} fill="none" stroke={MUR} strokeWidth={cizgi(c, sG, 0.9)} strokeLinejoin="round" />
         </g>
