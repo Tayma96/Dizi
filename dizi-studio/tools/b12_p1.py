@@ -149,7 +149,7 @@ SALON_P = {"cayBirak": TB, "cayYer": list(CAY_YER), "cayEl": [0.37, 756, 1400], 
 
 # ================= ODA
 ECE_Y0 = (1450, 1830, 1000)
-ECE_O = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "onKol": False, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]],
+ECE_O = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "onKol": False, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]],
          "yer": [[0, *ECE_Y0], [6.75, *ECE_Y0], [7.15, 1440, 1832, 1000]],
          "yat": [[0, -90], [6.85, -90], [7.2, -71], [7.45, -79], [7.7, -77], [9.35, -77], [9.45, -75], [9.6, -78], [9.75, -76], [9.9, -77.5], [10.05, -77]],
          "goz": [[0, 1]], "solgun": [[0, 0.6]], "sacDalga": [[0, 0.2], [6.9, 0.2], [7.25, 0.42], [7.8, 0.25]], "duygu": [[0, "baygin"]], "nefes": [[0, 0.15]],
@@ -208,7 +208,7 @@ EA_BOYUN = dunya(EA_Y, EA_YAT, (-28, -655))
 EL_TUT = (842, 1338)                              # annenin kaldırıp tuttuğu el (dünya)
 el_tut_rel = goreli(EA_Y, EA_YAT, EL_TUT)
 el_eg = goreli(EA_Y, EA_YAT, (850, 1300))        # anne alnını ellerine yaslarken el biraz kalkar
-ECE_A = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, *EA_Y]], "yat": [[0, EA_YAT]],
+ECE_A = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, *EA_Y]], "yat": [[0, EA_YAT]],
          "goz": [[0, 1]], "solgun": [[0, 0.55], [26.5, 0.4]], "sacDalga": [[0, 0.25]], "duygu": [[0, "baygin"]],
          "oksijen": [[0, 0], [25.02, 0], [25.06, 1]], "nefes": [[0, 0.15], [25.1, 0.15], [25.6, 1.0]],
          "elL": [[0, *el_tut_rel]], "elPozL": [[0, "acik"]],
@@ -246,7 +246,7 @@ ANNE_A = {"id": "anne724", "yay": 1, "dogalKol": True, "oje": "#e8b8a0",
           "tilt": [[0, -8], [24.3, -4], [26.6, -14]]}
 
 # ================= AMBULANS ÜST AÇI
-ECE_Z = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, 540, 2700, 2600]],
+ECE_Z = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 540, 2700, 2600]],
          "goz": [[0, 1], [28.0, 1], [28.05, 0.93], [28.12, 1], [28.62, 1], [28.66, 0.9], [28.72, 0.97], [28.78, 0.92], [28.86, 1], [29.3, 1], [29.33, 0.9], [29.4, 1], [29.55, 0.92], [29.62, 1]],
          "duygu": [[0, "baygin"], [28.55, "aci"]], "solgun": [[0, 0.4]], "sacDalga": [[0, 0.25]], "oksijen": [[0, 1]], "nefes": [[0, 1.2], [28.5, 2.0]],
          "maskeBugu": BUGU, "tilt": [[0, -3], [28.6, -1], [29.2, -4]], "bak": [[0, 0, 0, 0], [28.6, -0.15, 0, -0.06], [29.3, 0.1, 0, 0.05]]}

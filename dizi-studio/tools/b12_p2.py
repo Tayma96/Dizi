@@ -122,14 +122,14 @@ KALP = [R3(0.45 + i * 0.5) for i in range(9)] + [R3(4.6 + i * 0.38) for i in ran
 
 # ================= ÜST AÇI (Ece'nin yüzü)
 BUGU = [[0, 0.2], [0.1, 0.6], [0.4, 0.1], [4.6, 0.2], [4.7, 1.0], [5.95, 1.0], [6.0, 0.4]]
-ECE_Z = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, 540, 2700, 2600]],
+ECE_Z = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 540, 2700, 2600]],
          "goz": [[0, 1], [0.06, 1], [0.16, 0], [4.6, 0]], "gozSok": [[0, 0], [0.12, 0.45], [4.6, 0.5], [4.68, 0.62]],
          "duygu": [[0, "korkmus"], [4.62, "korkmus"]], "solgun": [[0, 0.45]], "sacDalga": [[0, 0.25]], "oksijen": [[0, 1]], "nefes": [[0, 2.6], [4.6, 3.2]],
          "maskeBugu": BUGU, "bak": [[0, 0, -0.4, 0], [0.2, 0.2, -0.6, 0.05], [4.6, 0.3, -0.7, 0.1], [5.3, -0.2, -0.7, -0.05], [5.8, 0.25, -0.65, 0.08]],
          "tilt": [[0, -3], [4.62, -6], [4.8, 2], [5.0, -5], [5.2, 3], [5.5, -4], [5.9, 1]], "kirpmaz": [[0, 99]]}
 YUZ_P = {"tutun": [[0, 0], [4.7, 0], [4.85, 1], [5.95, 1], [6.0, 0]]}
 # koridorda sedyede (gözler kapalı)
-ECE_K = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, 540, 2700, 2600]], "goz": [[0, 1]], "duygu": [[0, "baygin"]],
+ECE_K = {"id": "ece_badi_guzel", "yay": 1, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 540, 2700, 2600]], "goz": [[0, 1]], "duygu": [[0, "baygin"]],
          "solgun": [[0, 0.5]], "sacDalga": [[0, 0.25]], "oksijen": [[0, 1]], "nefes": [[0, 1.2]],
          "maskeBugu": [[12.8, 0], [13.0, 0.8], [13.6, 0], [14.0, 0.6]], "tilt": [[0, -2], [13.5, 2]]}
 BANT = []
@@ -164,7 +164,7 @@ EA_BOYUN = dunya(EA_Y, EA_YAT, (-28, -655))
 EA_OMUZ = dunya(EA_Y, EA_YAT, (75, -585))
 EL_TUT = (842, 1338)
 el_tut_rel = goreli(EA_Y, EA_YAT, EL_TUT)
-ECE_A = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, *EA_Y]], "yat": [[0, EA_YAT]],
+ECE_A = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, *EA_Y]], "yat": [[0, EA_YAT]],
          "goz": [[0, 1]], "solgun": [[0, 0.55]], "sacDalga": [[0, 0.25]], "duygu": [[0, "baygin"]], "oksijen": [[0, 1]], "nefes": [[0, 1.0]],
          "maskeBugu": [[7.2, 0.5], [7.6, 0], [8.6, 0.6], [9.4, 0], [10.2, 0.5]], "elL": [[0, *el_tut_rel]], "elPozL": [[0, "acik"]],
          "tilt": [[0, 22], [7.25, 22], [7.55, 38], [7.75, 32], [7.95, 35]]}
@@ -205,7 +205,7 @@ EM_YAT = -82
 STET = dunya(EM_Y, EM_YAT, (10, -540))
 MANSON = dunya(EM_Y, EM_YAT, (-112, -585))
 OKS = dunya(EM_Y, EM_YAT, (-150, -425))
-ECE_M = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, *EM_Y]], "yat": [[0, EM_YAT]],
+ECE_M = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, *EM_Y]], "yat": [[0, EM_YAT]],
          "goz": [[0, 1]], "solgun": [[0, 0.45]], "sacDalga": [[0, 0.25]], "duygu": [[0, "baygin"]], "oksijen": [[0, 1]], "nefes": [[0, 1.0]],
          "maskeBugu": [[16.6, 0.4], [17.0, 0], [17.9, 0.6], [18.4, 0.2]], "elL": [[0, -150, -430]], "elPozL": [[0, "acik"]], "tilt": [[0, 22]]}
 DOK_Y = (790, 1830, 1150)
@@ -241,7 +241,7 @@ ANNE_P = {"id": "anne724", "yay": 1, "dogalKol": True, "elGoreli": True, "onKol"
 PON_P = {"perdeAc": [[18.4, 0], [18.8, 1]]}
 
 # ================= KAPANIŞ
-ECE_KP = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yer": [[0, 470, 1440, 600]], "yat": [[0, -82]],
+ECE_KP = {"id": "ece_badi_guzel", "yay": 1, "elGoreli": True, "dogalKol": True, "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yer": [[0, 470, 1440, 600]], "yat": [[0, -82]],
           "goz": [[0, 1]], "duygu": [[0, "baygin"]], "oksijen": [[0, 1]], "nefes": [[0, 1.0]], "elL": [[0, -150, -430]], "tilt": [[0, 22]]}
 SAG_K = {"id": "saglikci112", "yay": 1, "dogalKol": True, "elGoreli": True, "onKol": True, "yer": [[0, 760, 1750, 895], [27.2, 760, 1750, 895], [28.0, 900, 1760, 900], [29.45, 900, 1760, 900], [30, 1180, 1770, 905]],
          "yuru": [[27.2, 28.0], [29.45, 30]],
