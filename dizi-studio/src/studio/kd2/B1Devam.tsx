@@ -1139,8 +1139,6 @@ export const KD2B1Kareler: React.FC<{ bas?: number; adet?: number; secim?: numbe
   );
 };
 void olcekKamera;
-/** görüntü yönetmeni kontrol aracı (kadraj ölçümü) */
-export const _DOP = { ODA_FN, DUGMELER, TERLIK_YER, ORDEK_YER };
 
 // ================================================================= SIKI KURGU (yalnız oda; kd_b1_kesim.py)
 import KESIM from "./kesim.json";
