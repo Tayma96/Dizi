@@ -1,0 +1,73 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-12-p1-ses",
+ "episodeNo": 11,
+ "title": "B11 P1 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "dehset",
+     "text": "Eceee!",
+     "tags": "[panicked shout, running, terrified]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "dehset",
+     "text": "Eceee!",
+     "tags": "[screaming her daughter's name, frantic]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "agliyor",
+     "text": "Ece kızım! Eceee! Ne oldu?!",
+     "tags": "[hysterical, crying, panicked]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "agliyor",
+     "text": "Ece kızım! Eceee! Ne oldu?!",
+     "tags": "[sobbing, desperate, shaking voice]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "agliyor",
+     "text": "Alo, 112! Kızım bayıldı... Yardım edin!",
+     "tags": "[panicked, crying, desperate, on the phone]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "agliyor",
+     "text": "Alo, 112! Kızım bayıldı... Yardım edin!",
+     "tags": "[breathless, sobbing, urgent]"
+    },
+    {
+     "type": "line",
+     "who": "saglikci112",
+     "emotion": "notr",
+     "text": "Nabız var, oksijen veriyorum.",
+     "tags": "[calm, professional, focused]"
+    },
+    {
+     "type": "line",
+     "who": "saglikci112",
+     "emotion": "notr",
+     "text": "Nabız var, oksijen veriyorum.",
+     "tags": "[steady, reassuring]"
+    }
+   ]
+  }
+ ]
+}

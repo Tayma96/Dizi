@@ -387,3 +387,102 @@ Notlar: B9 doğaçlama izni var (25 Kasım: "doğaçlama serbest", görüntü y�
 > Ece depo kapısında hala yaslanıyordur fps kamerasıyla mert ve kızın yerdeki o hallerine bakarken arkalarında rafın arasından aslan geçmiştir.
 
 Bağlam: Sarıyer aslanı (22 Kasım 2026, Uskumruköy; termal kameralardan kayboldu; dişi aslan olduğu söylendi). Replikler: Ece "Bu ses...?", Ece "Sen konuşmayı haberlerden mi öğrendin lan?", Yaratık (spiker sesi) "Bu arada aranan aslan da yanımda. O da kapıyı açmanızı rica ediyor.", Ece "He amına koyim, bi bu eksikti! Barkodu okutulmamış twerkçü!" (okunuş: twörkçü). Doğaçlama: TV bülten metni, Ece'nin kıskançlık "Hıh"ı, Mert'in kıza ilgisi (su şişesi vb.).
+
+## Bölüm 10, Parça 1 (kullanıcının metni AYNEN, 29 Kasım 2026)
+> Ece: "sen... sen nesin?" Der elife.
+> Elif:"merakını gidereyim tatlım"der. O esnada belden yuksrı tek kadraj solo çekim eliftedir kamera, elif şekil değiştirir gibi yavaş yavaş gözlerinin maviliği siyaha dönüşür gözünğn beyazıda kaybolur ve gözleri simsiyah olur. Sarı saçları bembeyaz olur, cildi ceset gibi bembeyaz ve çürümeye başlamıştır, yani elif bir hayalettir. Bunu iyi yansıt güzel bir görsel şölen istiyorum, en sonda da kamera ayaklarına yönelir ve elif havalanıyordur ayakları yerden kesilir.
+>
+> Ece:"bismillahh" "eüzübillahimine şeytani rac.." derken nir gürültü kopar raflardski şeyler havaya ıçuyordur ışıklar pırpır ediyordur.
+>
+> Tam o sırada marketin  kapısı  açılır o açılma zil sesi gelir. Sessizlik olur Elifte ecede dönüp kapıya bakar. Mertinde göz bebekleri kapıya kayar(bu ince detay)
+>
+> Kapıda o çizdiğimiz güvercin vardır yerde çıplak ayaklarıyla şap şap yürüyordur. Yaklaşınca kasaya doğru kanat çırpıp ıçıp kadaya konar, konduktan sonra  attığım ses kaydındaki 6 saniyelik videodaki ses çıkar, seste "burdan çıkmak istiyor musun" der ama dediği anlaşılmaz meme bu şekilde zaten o yüzden alt yazıyıda anlamsız şeyler yaz anlaşılmıyor gibi, 6 saniyelik videonun sesini ayır sesini kullancaz sadece, ardından ece anlamaz dediğini "ne?" Der.
+> Güvercin kasadan aşağı iner kanatlarıyla kendini yavaşlatarak sonra 11 saniyelik videodaki sesi al onu kullan, tam 7-8. Saniyesindeyken sesi kes çünkğ tam o saniyede ece "lan... siktir git!" Diyerek tekmeyi koyar kuşa ve kuş fırlar kapıya doğru kanatlarını çırpar ve 3 saniyelik videodaki repliği söyler.
+>
+> Doğaçlama serbest, görüntü yönetmeni derinlikleri, detsyları, kamera açılarını herşeyi profesyonel gibi detaylıca işleyip yapsın, kusursuz bir video bekliyorum.
+
+Notlar: B10 doğaçlama izni (senarist yardımcısı + görüntü yönetmeni). Güvercin sesleri kullanıcının kendi ürettiği videolardan: `public/voice/724-10-p1/guv_6.wav` (5,6 sn: "Bu gonu..." anlaşılmaz), `guv_11.wav` (10,7 sn: "Diyorum ki, bugün buradan çıkmak istiyorsan bana kulak ver."; "bana" 7,14'te başlar → kesme orada), `guv_3.wav` (2,6 sn: "Orospu çocuğu", bozuk telaffuz). Güvercin boyu 45 cm. Elif = hayalet (para avcısı kılığı düşer).
+- **Kullanıcı eki (29 Kasım):** güvercinin çıkış repliği (guv_3, "orospu çocuğu") altyazıda belli edilmez → "Hırrbö gugu gurrl!". Kuş çıktıktan sonra Ece söylenerek: "Ne söylediğini kendi bile anlamıyor... Göt!" (A_13).
+
+## Bölüm 10, Parça 2 (kullanıcının metni AYNEN, 29 Kasım 2026)
+> 2. Parça, hayaletin ani hareketiyle tekrar odak toplanır ve hayalet sahnesi aşırı korkutucu olmalı, çok fazla mizah yüzünden ciddiyet kaçtı. O kadar korkunç olsun ki uykuları kaçsın istiyorum.
+>
+> Ardından ecenin eli deponun kapısının koluna gider, hayalet tiz bir ses çıkarır, mert'i ensesinden ısırmıştı mert zombi gibi olmuştu göz bebeği eceye kitlenir mertin. Mert tam hamle yapıp eceye atılacakken ece depo kapısını açar. Depodaki canavar mertin kafasını ısırıp koparır, ısırma anını güzel çek ama koparma anını gölgesini göster, gölgesinden anlasın herkes, kopardıktan sonra ecenin yüzüne kan sıçtasın, ece şoktan donup kalsın. Mertin başsız ceseti yere serilsin, canavar üstüne basıp elifin yanına gelip elifi boğazından yakalasın, elif cebinden organ olan altın bri kalp çıkarıp "tamam al tamamm.." diye bağırsın. Canavar kalbi alırken dikkati dağılsın ve hayalet canavarın elinden kurtulup tavana doğru havanıp tabanın içinden geçip kaçsın.
+>
+> Canavar,  yine o kibar spiker ses tonuyla "anlaşmamızın karşılığı olarak ödemen" deyip bir çanta dolusu para bıraksın ecenin önüne ve depoya geri dönüp kapıyı kapatsın.
+> Ece şok içinde mertin cesetini görünce bir anda öğürerek kussun .
+> Böyle vahşet sahneleri insta ve tiktokta ceza yiyebilir o yüzden gölgede yaşanacak.
+
+Notlar: ton TAM KORKU (mizah yok). Vahşet (ısırma sonrası koparma, kan) gölgede/siluette; kan yalnız Ece'nin yüzüne sıçrama. "tabanın içinden" = tavanın içinden (Elif tavandan geçerek kaçar). Elif'in kalbi: altın, organ biçiminde.
+
+## Bölüm 10, Parça 3 (kullanıcının metni AYNEN, 30 Kasım 2026)
+> Ece yerde diz çökmüş beklerken depo kapısı açılır, 6 tane bahçe cin cücesi girer markete ve cesedi depoya götürür.
+
+## Bölüm 10, Parça 4 (kullanıcının metni AYNEN, 30 Kasım 2026)
+> Sanırım deliriyorum der ece ayağa kalkarak,
+> Saat 7:30 olur, sabri gelir. Günaydın kızım der.
+> "Mert...?" Der sabri.
+> "Adam öldüü amına koyım" der ece.
+> Sabri "gerisini ben hallederim git dinlen" deyip parayı uzatır, ecenin elinde o canavardan aldığı para çantasıda vardır. Sabriden aldığı 1 deste parayıda çantaya atar. Marketten çıkmaya yakın ece kameraya bakar:"Artık takip edip beğencen mi şu hesabı!" Der seyirciye kızmış şekilde.
+
+## Bölüm 11, Parça 1 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Kamera masadaki çalar saate odaklıdır 18:00 alarm çalar
+Ece gözünde göz bandı, rastgele saate vurup alarmı susturmaya çalışır.
+Kamera eceyi yatağın üstünden çeker 
+Ecenin yorganı göğsüne kadar çekilidir, elleri yorganın dışındadır, yorgan dağılmıştır üstünde bi bacak yorganın dışında biri içindedir, yerde o para çantası içi boş duruyordur tüm para ecenin yatağının üstündedir paranın içinde yüzüyor gibi hayal kurmuş gece ve tüm parayı üstüne boca etmiş, 2-3 balya da masanın üstünde var.
+
+Ece uykudan uyanır kollarını gerer yanlara doğru esneyerek sabah mı oldu ya der
+Annesi o an salondan doğru bağırır odaya girmeden hee sabah oldu  ama amerikada der
+Hadi kalk yemeğini ye der eceye
+
+Ece doğrulur üstünde şort ve badi vardır, seksapakite kat
+
+Kamera salona gider annesi sofrayı kurmuş ve masaya oturmuştur, ece odadan çıkıp masaya gelir, günaydın sultanım der annesini öpüp ve masaya oturur.
+
+Yemeğe başlarlar annesi sorar nasıl geçti iş?
+Ece bi an flashback olur mertin kafasının kopup kanı yüzüne sıçradığı o an aklında canlanır, 
+"Çok güzeldi anne ölüyorlar işim için o derece" der baygın bi sesle.
+Anne:"müdürünün numarasını ver bana" der.
+Ece:"niye napcan kii" der.
+Anne:"ne demek napcan gecenin köründe çalışıp bok gibi parayla geliyorsun eve" der kızgın şekilde.
+Üzgün bir ses tonuyla:"orospu mu olcan kızım sen başımıza" der.
+Ece şaşkın:" anneeeğğ" der.
+Annesi:"yeminle bacağına sıçarım yaz su numarayı kağıda"der.
+Ece:"tamam anne tamam için rahat etsin"der.
+
+Annesi sonra masanın altından bir kutu çıkarıp eceye uzatır; "sivilcen için bir şeyler aldım sana kullan bunları"der.
+
+Ece:"yüce  haşmetlum çok yaşa" der gururlu ve mutlu şekilde. Kutuyu alır ece.  Odasına gider, masasında büyük bir ayna vardır karşına oturur.
+
+## Bölüm 11, Parça 2 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Ece aynanın karşısındadır. Zoom yapar kamera yüzüne aynaya doğru.
+"Bi iyileşmedin nalet sivilce" der.(nalet der)
+Sağ baş parmağı ve sol baş parmağıyla sivilceyi hafifçe sıkar, sivilcenin ucu beyazlaşır ama patlamaz.
+"Bugün senle vedalaşıyoruz yiğidim" deyip parmaklarını birleştirip iyice sıkar ve sivilcenin içindeki o irin iltahap kameraya doğru fışkırır, sarı beyaz şekilde kameranın ekranından akar, ece kamerayı(aslında aynayı) ıslak mendille irin akarken siler.
+"Yırtıllll" der. Kutuyu açıp kremi sürer üstüne.
+
+## Bölüm 10,5 (dosyalar 724-11-*), Parça 3 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Parça 3: ece saçlarını açar,  makyaj yapar yavaş ve detaylı tasarla buraları, 
+Ece aşırı güzel bir kadın haline gelmeli bu bölümde,
+Tam herşey hazır makyaj bittiğinde 4 numaralı bakışı atsın aynaya dudağını öpücük verir gibi büzüp  sonra gülüp sağ elinin işaret parmağını dişine getirsin manken kızlar böyle gülüp tırnağını ısırır gibi cilveli poz verir ya öyle.
+Tam onu yaparken aynada arkasında mertin başsız bedeni belirsin, kolunun altında da mertin kopmuş başı, "beni neden öldürdün ece.." desin ve bitsin. Bitiş ekranı bölüm 10,5 olarak görünsğn bu 11. Bölüm değil 10,5 olcak.
+Ek (kullanıcı): "Makyaj yaparken sivilceside artık fondoten mi sürüyo ne sürüyorsa görünmesin en son."
+Kararlar: 4 numaralı bakış = yan, süzen bakış (baş yana, gözler yarı kapalı, tek kaş kalkık); bitiş kartı = 7/24 + BÖLÜM 10,5.
+
+## Bölüm 11, Parça 1 (kullanıcının metni AYNEN, 30 Kasım 2026)
+Bölüm 11 e başkayalım.
+Annesinden baslar kamera ecenin cığlığı gelir başlar başlamaz, kanca yapcaz bunu, annesi panik olur çay bardağını masaya fırlatır gibi bırakıp sandalyeden fırlayıp ecenin odasına koşaraj eceeee diye bağırır. Odaya girer bakarki ece yerde baygındır, çömelir ecenin başını dizine alır ece kızım eceee noldu diye panik halinde bağırır 112'yi ambulansı arar yardım edin der. Kamera ambulansa gelir sirenler yanıyordur  ambulansın içinde ece vardır ağzına oksijen veriyorlardır, 
+Parça 1 bu, yine her detayı düşün, doğaçlamalar serbest, ince ince her animasyonu her detayı derinliği düşüne düşüne yap
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 2 (kullanıcının metni AYNEN, 30 Kasım 2026)
+2. Parçaya geçelim, ece gözlerini açar ambulanstaki o çalışanı mert olarak görür ve korkup tekrar bayılır. 
+Hastaneye gelirler apar topar muayeneye alır doktor bakar. Kızınızda görünür bir rahatsızlık yok ani şoktan kaynaklı bir baygınlık der. Bir süre gözetim altında tutalım kontrollerine devam edelim der.
+Senarist yardımcısı yardım et.
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 3 (kullanıcının metni AYNEN, 1 Aralık 2026)
+Harmanalyalım biraz, ece gözetim odasında gözlerini fps olarak açar bakar annesi yanındaki koltukta elini tutarak ecenin uyuyakalmış, ece annesine seslenir uykulu yorgun sesle, bu sırada kalp ritmi cihazını bip sesi duyuluyordur, bir anda ritim durur, ece makinaya bakar, noluyor der, annesine seslenir annesi uyanmaz, ece bağırır  kimse yok mu diye, oda 2 hastalıktır ece pencere yarafında yatıyordur, yan tarafındaki yatak normalde boştur, perde çekilidir, ece kimse yok mu diye haykırdıktan sonra perdenin altında toynaklar görünür, tak tak basıyordur, perdenin arkasında hareket ederken perdeye de dokunduğundan perde kabartmalı şekilde hareket eder, ece nefes nefese kalır, perde bir anda açılır ve jumpscare yer, çığlık atarak ece uyanır, meğerse rüyaymış annesi bişey yok kızım burdayım tamam der
+
+## Bölüm 11 (yeni; dosyalar 724-12-*), Parça 4 — +1 dk (kullanıcının metni AYNEN, 1 Aralık 2026)
+Bunlar kötü, 11. Bölüm çok kısa ona 1 dk daha eklicez, ece lavaboya gitmek için kalksın, koridorda fps şekilde yürüyelim, hastane koridoru ürkütücü olmalı, solda hemşire masası, o ilk parçadaki hemşire daha iyi misin diye sorsun, ece evet sanırım desin, lavabonun kapısının karşısındaki kapı baska bir hastanın odası olsun, içeriden yardım edin diye bağırış gelsin, orda sorabiliriz aslında girsin mi girmesin mi? Diye 
+
+Senarist yardımcısı yardım et doğaçlama serbest napalım?

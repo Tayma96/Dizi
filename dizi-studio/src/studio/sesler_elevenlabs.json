@@ -89,6 +89,15 @@
    "speed": 1.0
   }
  },
+ "doktor724": {
+  "voice_id": "oppP7By4ZUSatPEc3enA",
+  "sahip": "b4fbc86f1607d0b08604cc2240313059e6e030add1e1232e310ee755f9f705f3",
+  "ad": "Gulce - Calm, Natural and Steady",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "ece724": {
   "voice_id": "o9DOmAyPjfFu8AfoFAnM",
   "sahip": "7c072be0a20904bf77404e14d233998a8923689f4d44a1034075b033b49c53fd",
@@ -156,6 +165,15 @@
   "voice_id": "j9K9HnBcmgA6xNWqjlX0",
   "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
   "ad": "Emin (epic)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "hemsire724": {
+  "voice_id": "KAGDtM2gzDrjWlUp2KNe",
+  "sahip": "7f35952ff6adb1e792e6ad411cd630c23cf8e2146efbe0c2644470474205983d",
+  "ad": "Deniz - Soft, Friendly",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0
@@ -305,6 +323,15 @@
    "speed": 1.0
   }
  },
+ "saglikci112": {
+  "voice_id": "9IVUOktoy2pc7WdsXQgd",
+  "sahip": "bfb1031b470e9c806e7dd6cf5d6733f467ddc616ed59af772d13e2b7f763057d",
+  "ad": "Ahmet Akyalcin",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "sarhos724": {
   "voice_id": "Dzgub2SzfGvifooR4JMV",
   "sahip": "f0d1207528476696cf00d74c0cf6c00aea0c404cca67943deb3ddc8dd37973a6",
@@ -341,24 +368,6 @@
    "speed": 1.0
   }
  },
- "yerli_kadin": {
-  "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
-  "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",
-  "ad": "i50A6Mcx7A7vVwCVZVeZ",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
- "zeynep_dd": {
-  "voice_id": "8eSMFxjAUgbRqmAkLPBt",
-  "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
-  "ad": "8eSMFxjAUgbRqmAkLPBt",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
  "yaratik724": {
   "voice_id": "j9K9HnBcmgA6xNWqjlX0",
   "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
@@ -372,6 +381,33 @@
   "voice_id": "Q2IX97JeHBY3vNGzgM5s",
   "sahip": "a28ab06fdab535f13936bb656cf22f7710ef9ccc6e8ae33601d46c244cbcdf36",
   "ad": "Cavit (TV sunucu)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "yasli724": {
+  "voice_id": "gyxPK6bLXQAkBSCeAKvk",
+  "sahip": "ad50827bd49bc3cf8315f998cdbf2e71885fde967ff265f582df732f3eef6d71",
+  "ad": "Sultan - Theatrical",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "yerli_kadin": {
+  "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
+  "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",
+  "ad": "i50A6Mcx7A7vVwCVZVeZ",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "zeynep_dd": {
+  "voice_id": "8eSMFxjAUgbRqmAkLPBt",
+  "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
+  "ad": "8eSMFxjAUgbRqmAkLPBt",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0

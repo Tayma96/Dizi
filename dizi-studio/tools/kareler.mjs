@@ -38,6 +38,7 @@ for (const [i, s] of secs.entries()) {
 }
 await browser.close({ silent: true });
 const rows = Math.ceil(files.length / sutun);
-execSync(`ffmpeg -v error -y -framerate 1 -i ${tmp}/%03d.png -vf "tile=${Math.min(sutun, files.length)}x${rows}:color=black" -frames:v 1 ${out}`);
+// PIL ile döşe (ffmpeg tile bazen ilk kareleri düşürüyordu)
+execSync(`python3 -c "import sys;from PIL import Image;fs=sys.argv[3:];c=int(sys.argv[2]);ims=[Image.open(f).convert('RGB') for f in fs];w=max(i.width for i in ims);h=max(i.height for i in ims);n=min(c,len(ims));r=(len(ims)+c-1)//c;T=Image.new('RGB',(w*n,h*r));[T.paste(im,((k%c)*w,(k//c)*h)) for k,im in enumerate(ims)];T.save(sys.argv[1])" ${out} ${sutun} ${files.join(" ")}`);
 fs.rmSync(tmp, { recursive: true });
 console.log("tamam", out, comp.durationInFrames / comp.fps, "sn");

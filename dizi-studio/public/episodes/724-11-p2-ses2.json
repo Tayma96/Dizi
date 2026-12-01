@@ -1,0 +1,45 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p2-ses2",
+ "episodeNo": 11,
+ "title": "B11 P2 v2 replikler",
+ "scenes": [
+  {
+   "id": "H",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Yırtıllll!",
+     "tags": "[fierce, battle cry, through gritted teeth, intense]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Yırtıllll!",
+     "tags": "[aggressive, victorious shout, determined]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Hhhnnngh...",
+     "tags": "[straining hard, holding breath, effort grunt]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Ohh...",
+     "tags": "[relieved sigh, satisfied]"
+    }
+   ]
+  }
+ ]
+}

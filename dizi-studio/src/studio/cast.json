@@ -2174,5 +2174,225 @@
   },
   "blush": false,
   "korkunc": true
+ },
+ {
+  "id": "ece_badi",
+  "name": "Ece",
+  "role": "7/24 B11: Ece yatak odasında, siyah askılı badi + pembe saten şort, dağınık TOPUZ, sivilceli (uyanış)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "bun",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sivilce": true
+ },
+ {
+  "id": "ece_badi_guzel",
+  "name": "Ece",
+  "role": "7/24 B10,5: Ece güzelleşmiş: açık dalgalı DOĞAL saç (kullanıcı onaylı ilk hali), badi + saten şort; makyaj hafif (pose.mk)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sivilce": true,
+  "sacToka": "#f6f4ee"
+ },
+ {
+  "id": "saglikci112",
+  "name": "Sağlıkçı",
+  "role": "7/24 B11: 112 sağlık görevlisi, lacivert üniforma, reflektörlü şerit",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#e8bd98",
+  "skinShade": "#d2a07c",
+  "iris": "#3a2a20",
+  "hair": {
+   "style": "shortMale",
+   "color": "#2a1f1a",
+   "shade": "#4a3a30"
+  },
+  "outfit": {
+   "type": "shirt",
+   "top": "#1f3050",
+   "topShade": "#16233c",
+   "bottom": "#1a2438",
+   "shoes": "#1a1a1a"
+  },
+  "blush": false,
+  "refleks": true
+ },
+ {
+  "id": "doktor724",
+  "name": "Doktor",
+  "role": "7/24 B11: acil servis doktoru, ~45, kadın, nöbet yorgunu, sakin; başında okuma gözlüğü, yeşil forma + beyaz önlük, steteskop",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#ecc3a0",
+  "skinShade": "#d4a67f",
+  "iris": "#3e2a1e",
+  "hair": {
+   "style": "bun",
+   "color": "#3b2c26",
+   "shade": "#7c6e68"
+  },
+  "outfit": {
+   "type": "labcoat",
+   "top": "#f4f4f0",
+   "topShade": "#d8dad4",
+   "bottom": "#3d7a64",
+   "shoes": "#e8ece8",
+   "accent": "#4a8a70"
+  },
+  "gozAlti": true,
+  "gozlukBasta": "#2a2a30",
+  "isimlik": "DOKTOR",
+  "blush": false,
+  "earrings": "#c8c8c8"
+ },
+ {
+  "id": "hemsire724",
+  "name": "Hemşire",
+  "role": "7/24 B11: acil servis hemşiresi, genç, bordo forma, kısa saç",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f2cdb0",
+  "skinShade": "#dcb090",
+  "iris": "#4a3020",
+  "hair": {
+   "style": "bob",
+   "color": "#2a1c16",
+   "shade": "#4a3428"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#7a2a3c",
+   "topShade": "#5a1a2a",
+   "bottom": "#7a2a3c",
+   "shoes": "#f2f2f2"
+  },
+  "blush": false
+ },
+ {
+  "id": "mert_pov724",
+  "name": "Mert",
+  "role": "7/24 B11 P2: Ece'nin halüsinasyonu (yalnız POV): Mert'in yüzü ve saçı, sağlıkçı üniforması",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#f0c8a4",
+  "skinShade": "#d8ac84",
+  "iris": "#3f8fd8",
+  "hair": {
+   "style": "daginik",
+   "color": "#7a5434",
+   "shade": "#5a3a22"
+  },
+  "outfit": {
+   "type": "shirt",
+   "top": "#1f3050",
+   "topShade": "#16233c",
+   "bottom": "#1a2438",
+   "shoes": "#1a1a1a"
+  },
+  "blush": false,
+  "refleks": true
+ },
+ {
+  "id": "ece_hasta724",
+  "name": "Ece",
+  "role": "7/24 B11 P3: Ece gözetim odasında: hasta önlüğü (benekli açık mavi), bileklik, kolunda serum; açık saç",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sivilce": true,
+  "sacToka": "#f6f4ee",
+  "hastaOnlugu": "#b9cfe2",
+  "bileklik": true
+ },
+ {
+  "id": "yasli724",
+  "name": "Yaşlı hasta",
+  "role": "7/24 B11 P4: karşı odadaki yaşlı hasta (yalnız ses)",
+  "voice": "yasli_kadin",
+  "gender": "f",
+  "age": "old",
+  "build": "normal",
+  "skin": "#eec4a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2e1e",
+  "hair": {
+   "style": "bob",
+   "color": "#4a3022",
+   "shade": "#6a4a36"
+  },
+  "outfit": {
+   "type": "cardigan",
+   "top": "#8a4a5a",
+   "topShade": "#6a3444",
+   "bottom": "#5a4a48",
+   "shoes": "#6a4a3a",
+   "accent": "#e8dcc8"
+  },
+  "earrings": "#d8b860",
+  "blush": false,
+  "mole": true
  }
 ]

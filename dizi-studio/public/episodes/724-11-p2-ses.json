@@ -1,0 +1,66 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p2-ses",
+ "episodeNo": 11,
+ "title": "B11 P2 replikler",
+ "scenes": [
+  {
+   "id": "D",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "uzgun",
+     "text": "Bi iyileşmedin nalet sivilce.",
+     "tags": "[annoyed, muttering]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "uzgun",
+     "text": "Bi iyileşmedin nalet sivilce.",
+     "tags": "[annoyed, muttering]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "kararli",
+     "text": "Bugün senle vedalaşıyoruz yiğidim.",
+     "tags": "[determined, dramatic]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "kararli",
+     "text": "Bugün senle vedalaşıyoruz yiğidim.",
+     "tags": "[determined, dramatic]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Yırtıllll!",
+     "tags": "[triumphant, relieved]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "mutlu",
+     "text": "Yırtıllll!",
+     "tags": "[triumphant, relieved]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "igrenmis",
+     "text": "Iyyy!",
+     "tags": "[disgusted]"
+    }
+   ]
+  }
+ ]
+}

@@ -42,6 +42,8 @@ export type Outfit =
   | "yerli"
   /** Kırmızı Düğme: beyaz atlet (kolsuz, fitilli) */
   | "atlet"
+  /** 7/24 B11: siyah askılı badi (kum saati beden) + saten şort (dantel paçalı); kollar ve bacaklar çıplak */
+  | "badi"
   /** Kırmızı Düğme: kurye montu (dik yaka, reflektör şeritler, göğüste uydurma logo) */
   | "kurye"
   /** Kırmızı Düğme: tek parça beyaz tulum (fermuar, kırmızı fermuar çekeceği) */
@@ -157,13 +159,21 @@ export type Look = {
     accent?: string;
   };
   glasses?: string;
+  /** B11 P3: hasta önlüğü (renk): bol, kısa kollu, benekli, boyunda bağcık; altındaki giysiyi örter */
+  hastaOnlugu?: string;
+  /** B11: başın üstüne itilmiş okuma gözlüğü (çerçeve rengi) */
+  gozlukBasta?: string;
   /** korkunç yüz: çökük göz çukurları, kanlı gözler, iğne ucu göz bebekleri, dikişli yara, çatlak dudak, sivri dişler */
   korkunc?: boolean;
   earrings?: string;
+  /** B10,5: saç tokası rengi (sağ taraf kulak arkasına alınmış + toka) */
+  sacToka?: string;
   blush?: boolean;
   mole?: boolean;
   /** kaşta yara izi */
   scar?: boolean;
+  /** B11: sağlık görevlisi üniforması (göğüste reflektörlü şerit + 112 arması) */
+  refleks?: boolean;
   /** sağ bilekte hasta bilekliği */
   bileklik?: boolean;
   /** yüzde kan (0-1): alında yarık, yanaktan süzülen kan */
@@ -305,6 +315,23 @@ export type Pose = {
   sendeleK?: number;
   /** diz çökme 0..1 (önden: sol diz yerde, sağ ayak basılı, diz yukarıda); geçiş için ara değerler */
   diz?: number;
+  /** 7/24 B11: şirin göz bandı (pembe, kedi kulaklı, işlemeli uykulu gözler + fiyonk). 1 = gözlerde, 2 = alnına itilmiş, arası kayar */
+  gozBandi?: number;
+  /** 7/24 B11 P2: sivilce sıkma: sik 0..1, beyaz 0..1, bitti 0/1; başparmaklar görünürlüğü 0..1 */
+  sivSik?: number;
+  /** B10,5 makyaj 0..1: [fondöten, kaş, far, eyeliner, rimel, allık, aydınlatıcı, ruj, parlatıcı] */
+  mk?: number[];
+  /** B10,5: öpücük dudağı (>0.5 büzük) */
+  opucuk?: number;
+  /** B10,5: saç dalgalanması 0..1 (kenarlar zamanla dalgalanır, uçlar bukle) */
+  sacDalga?: number;
+  /** B11: oksijen maskesi 0..1 */
+  oksijen?: number;
+  /** B11: maske buğusu 0..1 (verilirse nefes fazı yerine bu kullanılır) */
+  maskeBugu?: number;
+  sivBeyaz?: number;
+  sivBitti?: number;
+  basParmak?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
   onluk?: number;
   /** bacakları çizme (yatakta, battaniye altında) */
@@ -382,4 +409,12 @@ export type Pose = {
   sacEk?: number;
   /** 7/24 B8 p2 (opt-in): taklit suratı 0..1 (seyirciyi taklit: gözler şaşı, kaşlar ters, burun kıvrık, dudak çarpık) */
   taklit?: number;
+  /** 7/24 B10 (opt-in): hayalete dönüşüm aşamaları 0..1: goz (bebek irisi yutar, siyah göz akına sızar, parlama söner),
+   *  sac (beyazlar; renk karakter() içinde look'tan), ten (ceset beyazı, çürüme lekeleri, göz çukurları, boyunda damarlar),
+   *  dudak (griye döner, çatlar), kolye (altın pul pul dökülür, paslı zincir), yuz (saç telleri su altındaymış gibi yukarı süzülür) */
+  hayalet?: { goz: number; sac: number; ten: number; dudak: number; kolye: number; yuz: number };
+  /** 7/24 B10 P2 (opt-in): yüze sıçramış kan 0..1 (sağ yanak-alın, damlalar + akıntı) */
+  kanSicra?: number;
+  /** 7/24 B10 P2 (opt-in): zombi ısırığı 0..1 (boyunda iki sıra diş izi, boyundan yüze yayılan kararmış damarlar) */
+  isirik?: number;
 };

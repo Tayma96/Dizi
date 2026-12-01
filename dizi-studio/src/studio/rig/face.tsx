@@ -65,10 +65,15 @@ export const Eye: React.FC<{
   parilti?: number;
   /** 7/24 B9: boş bakış 0..1 (büyülenmiş): iris grileşir, bebek iğne ucu, parlama söner, kapak ağırlaşır */
   bos?: number;
-}> = ({ cx, cy, look, lookX: lookX0, lookY: lookY0, open: open00, smile, pupil, flip, squeeze = 1, uid, sok = 0, parilti = 0, bos = 0 }) => {
+  /** 7/24 B10: hayalet gözü 0..1: 0-0.5 bebek büyüyüp irisi yutar; 0.5-1 siyah göz akına kenarlardan mürekkep gibi sızar; sonda parlama söner */
+  kara?: number;
+}> = ({ cx, cy, look, lookX: lookX0, lookY: lookY0, open: open00, smile, pupil, flip, squeeze = 1, uid, sok = 0, parilti = 0, bos = 0, kara = 0 }) => {
+  const kA = Math.min(1, Math.max(0, kara * 2)), kB = Math.min(1, Math.max(0, kara * 2 - 1));
+  const kSon = kara > 0.86 ? Math.min(1, (kara - 0.86) / 0.12) : 0;
   const open0 = open00 * (1 - 0.18 * bos);
   const lookX = lookX0 * (1 - bos), lookY = lookY0 * (1 - bos) + 0.15 * bos;
-  const open = sok > 0 ? open0 + (1.42 - open0) * sok : open0;
+  // B11: şok gözü açıklığı ÇARPIMSAL (göz kırpma her durumda çalışır: kullanıcı kuralı ~4 sn'de bir)
+  const open = sok > 0 ? open0 * (1 + 0.42 * sok) : open0;
   const w = 22 * squeeze;
   const h = 15;
   const clipId = `eye-${uid}`;
@@ -100,9 +105,27 @@ export const Eye: React.FC<{
       <g clipPath={`url(#${clipId})`}>
         <circle cx={ix} cy={iy} r={11.5 - 7.6 * sok + 2.5 * parilti} fill={look.iris} />
         {bos > 0.01 ? <circle cx={ix} cy={iy} r={11.5 - 7.6 * sok} fill="#9aa0a6" opacity={0.75 * bos} /> : null}
-        <circle cx={ix} cy={iy} r={(6 * pupil * (1 - sok) + 2.1 * sok + 1.6 * parilti) * (1 - 0.72 * bos)} fill="#120c0a" />
-        <circle cx={ix + 4} cy={iy - 4} r={3.2 + 2 * parilti} fill="#fff" opacity={(1 - sok) * (1 - bos)} />
-        <circle cx={ix - 4} cy={iy + 4} r={1.4 + 1.4 * parilti} fill="#fff" opacity={0.8 * (1 - sok) * (1 - bos)} />
+        <circle cx={ix} cy={iy} r={(6 * pupil * (1 - sok) + 2.1 * sok + 1.6 * parilti) * (1 - 0.72 * bos) + kA * 6.5} fill="#120c0a" />
+        {kara > 0.01 ? (
+          <g>
+            {/* göz akına sızan mürekkep: kenarlardan içeri (radyal), damar gibi kollar */}
+            <defs>
+              <radialGradient id={`${clipId}k`} gradientUnits="userSpaceOnUse" cx={ix} cy={iy} r={w + 8}>
+                <stop offset={Math.max(0, 1 - kB * 1.15)} stopColor="#07060a" stopOpacity={0} />
+                <stop offset={Math.min(1, Math.max(0.02, 1 - kB * 1.15) + 0.16)} stopColor="#07060a" stopOpacity={0.96} />
+                <stop offset="1" stopColor="#07060a" stopOpacity={1} />
+              </radialGradient>
+            </defs>
+            {kB > 0.01 ? <path d={shape} fill={`url(#${clipId}k)`} /> : null}
+            {kB > 0.01 ? [0, 1, 2, 3, 4].map((i) => {
+              const a = (i / 5) * Math.PI * 2 + 0.4, L = (w + 6) * (1 - 0.55 * kB);
+              return <path key={i} d={`M ${ix + Math.cos(a) * (w + 6)} ${iy + Math.sin(a) * (h + 6)} Q ${ix + Math.cos(a + 0.3) * L * 0.8} ${iy + Math.sin(a + 0.3) * L * 0.6} ${ix + Math.cos(a) * L * 0.45} ${iy + Math.sin(a) * L * 0.4}`} stroke="#07060a" strokeWidth={2.4 + 2 * kB} fill="none" opacity={Math.min(1, kB * 2.2)} />;
+            }) : null}
+            {kSon >= 1 ? <path d={shape} fill="#050407" /> : null}
+          </g>
+        ) : null}
+        <circle cx={ix + 4} cy={iy - 4} r={3.2 + 2 * parilti + 1.2 * kA} fill="#fff" opacity={(1 - sok) * (1 - bos) * (1 - kSon)} />
+        <circle cx={ix - 4} cy={iy + 4} r={1.4 + 1.4 * parilti} fill="#fff" opacity={0.8 * (1 - sok) * (1 - bos) * (1 - kA)} />
         {parilti > 0.01 ? (
           <g opacity={parilti}>
             {/* irisin alt yarısında pembe ışıltı + yıldızcık (anime âşık gözü) */}
@@ -176,7 +199,41 @@ export const Brow: React.FC<{
 };
 
 /** Mouth: viseme (talking) or resting shape. */
-export const Mouth: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean }> = ({
+/** B10,5: rujlu dudak katmanı (ağız çiziminin altında): kapalı/dinlenik = dolgun üst (kupid yayı) + alt dudak; açık = halka; "o" = büzülmüş öpücük */
+const Dudak: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; ruj: number; parlak: number }> = ({ viseme, rest, cx, cy, ruj, parlak }) => {
+  const R = "#c8485a";   // doğal gül ruj
+  const acik = viseme && viseme !== "X" && viseme !== "M";
+  if (rest === "o" && !acik) return (
+    <g opacity={ruj}><ellipse cx={cx} cy={cy + 2} rx={13} ry={11} fill={R} /><ellipse cx={cx} cy={cy + 2} rx={5} ry={4} fill="#6a0e1a" /><ellipse cx={cx - 4} cy={cy + 7} rx={4} ry={2} fill="#ffffff" opacity={0.8 * parlak} /></g>
+  );
+  if (acik) {
+    const w = viseme === "O" || viseme === "U" ? 12 : 19, h = viseme === "A" ? 20 : viseme === "O" ? 15 : 10;
+    return <ellipse cx={cx} cy={cy + h * 0.45} rx={w + 5} ry={h * 0.6 + 6} fill="none" stroke={R} strokeWidth={7} opacity={ruj} />;
+  }
+  // B10,5 (kullanıcı: ağır makyaj kötü): yalnız hafif renk; ağız şekli değişmez (ince alt dudak gölgesi + minik parlaklık)
+  return (
+    <g opacity={ruj}>
+      <path d={`M ${cx - 15} ${cy + 3} Q ${cx} ${cy + 10} ${cx + 15} ${cy + 3} Q ${cx} ${cy + 6} ${cx - 15} ${cy + 3} Z`} fill="#e07a86" opacity={0.75} />
+      <ellipse cx={cx - 2} cy={cy + 6} rx={4} ry={1.4} fill="#ffffff" opacity={0.6 * parlak} />
+    </g>
+  );
+};
+export const Mouth: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean; ruj?: number; parlak?: number; opucuk?: boolean }> = (p) => (
+  <g>
+    {p.opucuk ? (
+      // öpücük: büzülmüş dolgun dudak (koyu ağız açıklığı YOK), ortada ince kıvrım, parlak nokta
+      <g>
+        <path d={`M ${p.cx - 13} ${p.cy + 1} Q ${p.cx - 12} ${p.cy - 9} ${p.cx} ${p.cy - 7} Q ${p.cx + 12} ${p.cy - 9} ${p.cx + 13} ${p.cy + 1} Q ${p.cx + 11} ${p.cy + 13} ${p.cx} ${p.cy + 13} Q ${p.cx - 11} ${p.cy + 13} ${p.cx - 13} ${p.cy + 1} Z`} fill={(p.ruj ?? 0) > 0.3 ? "#c8485a" : "#d87878"} stroke={OUT} strokeWidth={3} />
+        <path d={`M ${p.cx - 7} ${p.cy + 2} Q ${p.cx} ${p.cy + 5} ${p.cx + 7} ${p.cy + 2}`} stroke={OUT} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+        <ellipse cx={p.cx - 4} cy={p.cy + 8} rx={3.5} ry={1.8} fill="#ffffff" opacity={0.8} />
+      </g>
+    ) : <>
+      {(p.ruj ?? 0) > 0.01 ? <Dudak viseme={p.viseme} rest={p.rest} cx={p.cx} cy={p.cy} ruj={p.ruj ?? 0} parlak={p.parlak ?? 0} /> : null}
+      <MouthIc {...p} />
+    </>}
+  </g>
+);
+const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: number; cy: number; amp?: number; scream?: boolean }> = ({
   viseme,
   rest,
   cx,

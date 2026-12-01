@@ -1,0 +1,80 @@
+{
+ "K_01": {
+  "key": "d710bd5eef0a",
+  "file": "voice/724-11-p3-ses2/K_01.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Aaaaaaahhh!",
+  "duration": 3.5,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Aaaaaaahhh!",
+    "start": 1.953,
+    "end": 3.313
+   }
+  ],
+  "mouth": [
+   {
+    "t": 1.953,
+    "v": "A"
+   },
+   {
+    "t": 2.873,
+    "v": "L"
+   },
+   {
+    "t": 3.153,
+    "v": "X"
+   },
+   {
+    "t": 3.313,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 21
+ },
+ "K_02": {
+  "key": "e0bc99271de2",
+  "file": "voice/724-11-p3-ses2/K_02.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Aaaaaaaaahhhh!",
+  "duration": 1.881,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Aaaaaaaaahhhh!",
+    "start": 0.16,
+    "end": 1.84
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.16,
+    "v": "A"
+   },
+   {
+    "t": 1.1,
+    "v": "L"
+   },
+   {
+    "t": 1.52,
+    "v": "X"
+   },
+   {
+    "t": 1.84,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 16
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-10-p1-ses",
+ "episodeNo": 10,
+ "title": "Bölüm 10 · Parça 1 (replik çekimleri, her replik 2 çekim)",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Sen... sen nesin?",
+     "tags": "[trembling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Sen... sen nesin?",
+     "tags": "[trembling]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "sehvetli",
+     "text": "Merakını gidereyim, tatlım.",
+     "tags": "[eerie]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "sehvetli",
+     "text": "Merakını gidereyim, tatlım.",
+     "tags": "[eerie]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Bismillah!",
+     "tags": "[gasping]",
+     "okunus": "Bismillaaah!"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Bismillah!",
+     "tags": "[gasping]",
+     "okunus": "Bismillaaah!"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Eûzübillâhimineşşeytânirrac...",
+     "tags": "[praying fast]",
+     "okunus": "Eüzübillahimineşşeytanirrac"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "korkmus",
+     "text": "Eûzübillâhimineşşeytânirrac...",
+     "tags": "[praying fast]",
+     "okunus": "Eüzübillahimineşşeytanirrac"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne?",
+     "tags": "[confused]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne?",
+     "tags": "[confused]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Lan... siktir git!",
+     "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Lan... siktir git!",
+     "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "alayci",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[muttering, out of breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "alayci",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[muttering, out of breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[stressed, upset, shaky breath]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Ne söylediğini kendi bile anlamıyor... Göt!",
+     "tags": "[stressed, upset, shaky breath]"
+    }
+   ]
+  }
+ ]
+}

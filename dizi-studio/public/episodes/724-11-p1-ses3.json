@@ -1,0 +1,38 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p1-ses3",
+ "episodeNo": 11,
+ "title": "B11 P1 ek çekim v4",
+ "scenes": [
+  {
+   "id": "G",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orrospu mu olcan kızım sen başımıza?",
+     "tags": "[sad]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "O-ros-pu mu olcan kızım sen başımıza?",
+     "tags": "[sad]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orospu mu olcan kızım sen başımıza?",
+     "tags": "[disappointed, firm]"
+    }
+   ]
+  }
+ ]
+}

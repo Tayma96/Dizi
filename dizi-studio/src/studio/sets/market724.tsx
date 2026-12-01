@@ -88,6 +88,96 @@ const Sokak: React.FC<{ id: string; x: number; y: number; w: number; h: number; 
   );
 };
 
+/** B10 P4: SABAH sokağı (gece Sokak'ın gündüz hâli): güneş alan karşı cephe, açık fırın, yarı kalkık kepenk, gece yağmurundan ıslak asfalt
+ *  (gök yansıyan su birikintileri), sönük sokak lambası, arada geçen araba. Kapı görünümünde camın ardı (Market724BG dis=). */
+export const SokakSabah: React.FC<{ id: string; x: number; y: number; w: number; h: number; ufuk: number; frame: number }> = ({ id, x, y, w, h, ufuk, frame }) => {
+  const lampX = x + w * 0.78;
+  const yolY = ufuk + (y + h - ufuk) * 0.35;
+  const cy = ufuk - y;
+  // geçen araba: ~7 sn'de bir, 1,3 sn'de soldan sağa
+  const per = 210, gec = 40, fz = (frame + 60) % per;
+  const arabaX = fz < gec ? x - 420 + (fz / gec) * (w + 840) : null;
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stopColor="#f0dcb4" /><stop offset="1" stopColor="#d8c098" /></linearGradient>
+        <linearGradient id={`${id}y`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6a7078" /><stop offset="1" stopColor="#4a5058" /></linearGradient>
+        <linearGradient id={`${id}p`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bcd8f0" /><stop offset="1" stopColor="#e8eef0" /></linearGradient>
+        <clipPath id={`${id}k`}><rect x={x} y={y} width={w} height={h} /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}k)`}>
+        {/* karşı cephe: sabah güneşinde sıcak bej taş; üst kat pencereleri gök yansıtır */}
+        <rect x={x} y={y} width={w} height={cy} fill={`url(#${id}c)`} />
+        {[0, 1, 2, 3].map((i) => {
+          const wx = x + w * (0.06 + i * 0.25), wy = y + cy * 0.08, ww = w * 0.12, wh = cy * 0.3;
+          return (
+            <g key={i}>
+              <rect x={wx - 6} y={wy - 8} width={ww + 12} height={wh + 16} fill="#c4aa80" />
+              <rect x={wx} y={wy} width={ww} height={wh} fill={`url(#${id}p)`} stroke="#6a5a44" strokeWidth={3} />
+              <path d={`M ${wx + ww / 2} ${wy} v ${wh} M ${wx} ${wy + wh * 0.45} h ${ww}`} stroke="#6a5a44" strokeWidth={3} />
+              {i === 1 ? <path d={`M ${wx + 3} ${wy + 3} q ${ww * 0.25} ${wh * 0.5} 0 ${wh - 6} Z`} fill="#e8d8d0" opacity={0.9} /> : null}
+              {i === 3 ? <rect x={wx + 4} y={wy + wh * 0.5} width={ww - 8} height={wh * 0.18} fill="#5a8a48" /> : null}
+              <path d={`M ${wx + ww * 0.15} ${wy + wh * 0.1} l ${ww * 0.3} ${wh * 0.5}`} stroke="#ffffff" strokeWidth={5} opacity={0.5} />
+              <rect x={wx - 10} y={wy + wh + 8} width={ww + 20} height={8} fill="#a89070" />
+            </g>
+          );
+        })}
+        {/* kat silmesi */}
+        <rect x={x} y={y + cy * 0.47} width={w} height={10} fill="#b49a74" />
+        {/* yarı kalkık kepenk (dükkân açılıyor) */}
+        <rect x={x + w * 0.04} y={y + cy * 0.56} width={w * 0.36} height={cy * 0.44} fill="#3a3028" />
+        <rect x={x + w * 0.04} y={y + cy * 0.56} width={w * 0.36} height={cy * 0.2} fill="#8a9096" />
+        {new Array(5).fill(0).map((_, i) => <path key={i} d={`M ${x + w * 0.04} ${y + cy * (0.58 + i * 0.035)} h ${w * 0.36}`} stroke="#6a7076" strokeWidth={3} />)}
+        <rect x={x + w * 0.04} y={y + cy * 0.75} width={w * 0.36} height={7} fill="#4a5056" />
+        {/* açık fırın: sıcak iç ışık, tezgâhta simit/poğaça tepsileri, kırmızı tente */}
+        <rect x={x + w * 0.46} y={y + cy * 0.6} width={w * 0.46} height={cy * 0.4} fill="#e8b468" />
+        <rect x={x + w * 0.46} y={y + cy * 0.6} width={w * 0.46} height={cy * 0.4} fill="#fff0c8" opacity={0.35} />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <rect x={x + w * (0.5 + i * 0.135)} y={y + cy * 0.84} width={w * 0.11} height={cy * 0.05} fill="#8a5a30" />
+            {[0, 1, 2].map((j) => <ellipse key={j} cx={x + w * (0.52 + i * 0.135 + j * 0.032)} cy={y + cy * 0.835} rx={w * 0.014} ry={cy * 0.022} fill={i === 1 ? "#c88a40" : "#d8a050"} stroke="#7a4a20" strokeWidth={1.5} />)}
+          </g>
+        ))}
+        <path d={`M ${x + w * 0.44} ${y + cy * 0.6} L ${x + w * 0.94} ${y + cy * 0.6} L ${x + w * 0.96} ${y + cy * 0.68} L ${x + w * 0.42} ${y + cy * 0.68} Z`} fill="#c8342a" />
+        {new Array(7).fill(0).map((_, i) => <path key={i} d={`M ${x + w * (0.45 + i * 0.075)} ${y + cy * 0.6} l ${-w * 0.004} ${cy * 0.08}`} stroke="#f4ece0" strokeWidth={w * 0.03} opacity={0.85} />)}
+        <rect x={x + w * 0.56} y={y + cy * 0.5} width={w * 0.26} height={cy * 0.075} rx={4} fill="#5a2a18" />
+        <text x={x + w * 0.69} y={y + cy * 0.556} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={cy * 0.052} fill="#f4d890">FIRIN</text>
+        {/* fırından çıkan buğu */}
+        {[0, 1].map((i) => { const u = ((frame * 0.6 + i * 45) % 90) / 90; return <ellipse key={i} cx={x + w * (0.62 + i * 0.1) + 12 * Math.sin(u * 6)} cy={y + cy * (0.62 - u * 0.12)} rx={w * 0.03 * (0.6 + u)} ry={cy * 0.03 * (0.6 + u)} fill="#ffffff" opacity={0.25 * (1 - u)} />; })}
+        {/* bizim binanın gölgesi cephenin altına çapraz düşer (güneş alçak, soldan) */}
+        <path d={`M ${x} ${y + cy * 0.72} L ${x + w} ${y + cy * 0.88} L ${x + w} ${ufuk} L ${x} ${ufuk} Z`} fill="#2a3448" opacity={0.18} />
+        {/* kaldırım + bordür */}
+        <rect x={x} y={ufuk} width={w} height={yolY - ufuk} fill="#b2b4ae" />
+        {new Array(8).fill(0).map((_, i) => <path key={i} d={`M ${x + i * w / 7} ${ufuk} l ${-w * 0.03} ${yolY - ufuk}`} stroke="#9a9c96" strokeWidth={2} />)}
+        <rect x={x} y={yolY - 6} width={w} height={8} fill="#d8d8d0" />
+        {/* ıslak asfalt: gök ve cephe yansıması, birikinti */}
+        <rect x={x} y={yolY} width={w} height={y + h - yolY} fill={`url(#${id}y)`} />
+        <rect x={x} y={yolY + 4} width={w} height={(y + h - yolY) * 0.35} fill="#e8d4b0" opacity={0.12} />
+        <ellipse cx={x + w * 0.3} cy={yolY + (y + h - yolY) * 0.55} rx={w * 0.18} ry={(y + h - yolY) * 0.14} fill="#a8c4dc" opacity={0.55} />
+        <ellipse cx={x + w * 0.72} cy={yolY + (y + h - yolY) * 0.75} rx={w * 0.12} ry={(y + h - yolY) * 0.1} fill="#a8c4dc" opacity={0.45} />
+        <path d={`M ${x + w * 0.2} ${yolY + (y + h - yolY) * 0.55} h ${w * 0.15}`} stroke="#ffffff" strokeWidth={3} opacity={0.6} />
+        {/* yol çizgisi */}
+        {[0, 1, 2].map((i) => <rect key={i} x={x + w * (0.05 + i * 0.38)} y={yolY + (y + h - yolY) * 0.88} width={w * 0.18} height={5} fill="#e8e4d8" opacity={0.7} />)}
+        {/* geçen araba (gövde + camlar + tekerler, hafif hareket bulanıklığı) */}
+        {arabaX !== null ? (
+          <g transform={`translate(${arabaX} ${yolY + (y + h - yolY) * 0.62})`} opacity={0.95}>
+            <path d="M 0 0 L 20 -46 Q 40 -78 110 -80 L 230 -80 Q 290 -76 320 -40 L 380 -32 Q 400 -28 400 -6 L 400 8 L 0 8 Z" fill="#3a6a9a" stroke="#1a2a3a" strokeWidth={4} />
+            <path d="M 50 -44 Q 66 -70 112 -72 L 160 -72 L 160 -44 Z M 172 -72 L 226 -72 Q 270 -68 296 -44 L 172 -44 Z" fill="#cfe2f0" opacity={0.85} />
+            {[80, 320].map((c) => <g key={c}><circle cx={c} cy={10} r={26} fill="#1a1a1a" /><circle cx={c} cy={10} r={11} fill="#9a9a9a" /></g>)}
+            <path d="M -60 -30 h 50 M -80 -10 h 70" stroke="#ffffff" strokeWidth={4} opacity={0.35} />
+          </g>
+        ) : null}
+        {/* sönük sokak lambası */}
+        <rect x={lampX - 5} y={y} width={10} height={yolY - 4 - y} fill="#3a3e44" />
+        <rect x={lampX - 26} y={y} width={52} height={16} rx={4} fill="#4a4e54" />
+        <rect x={lampX + 5} y={y + cy * 0.3} width={5} height={cy * 0.6} fill="#ffe8c0" opacity={0.6} />
+        {/* gelen sabah ışığı (camın ardında sıcak parlama) */}
+        <rect x={x} y={y} width={w} height={h} fill="#fff0d0" opacity={0.1} />
+      </g>
+    </g>
+  );
+};
+
 /** Islak ayak izi (tek). Zeminde perspektifle: s = ölçek, ang = yürüyüş yönü (radyan, ekranda), sag = sağ ayak. */
 const Iz: React.FC<{ x: number; y: number; s: number; ang: number; sag: boolean; a: number; squash?: number }> = ({ x, y, s, ang, sag, a, squash = 0.42 }) => {
   if (a <= 0) return null;
@@ -324,6 +414,17 @@ const GenelFG: React.FC<MarketProps> = () => (
 /* =================================== KAPI =================================== */
 // Kasanın yanından kapıya bakış. Duvar düzlemi: tavan y=380, zemin y=1250 (3 m → 290 px/m). Kaçış noktası (540, 786).
 const KVY = 786, KFL = 1250, KS = 290;
+/** ekmek reyonu (kapı görünümü, sol, camın önünde): B10 P4'te camın ardındakilerin üstüne yeniden çizilir */
+export const EkmekReyonu: React.FC = () => (
+  <g>
+    <path d="M 0 840 L 240 860 L 250 1330 L 0 1350 Z" fill="#b07838" stroke="#5a3a18" strokeWidth={6} />
+    {[990, 1150].map((y) => <path key={y} d={`M 0 ${y} L 246 ${y + 8}`} stroke="#5a3a18" strokeWidth={10} />)}
+    {[0, 1, 2].map((i) => [960, 1120, 1290].map((y) => <ellipse key={`${i}${y}`} cx={50 + i * 72} cy={y - 18} rx={32} ry={20} fill="#f2d49a" stroke="#9a6a2a" strokeWidth={3} />))}
+    <rect x={10} y={866} width={220} height={40} fill="#f8f4e8" stroke="#5a3a18" strokeWidth={3} />
+    <text x={120} y={896} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#5a3a18">TAZE EKMEK</text>
+  </g>
+);
+
 const KapiBG: React.FC<MarketProps> = ({ frame, doorOpen, saat, iz, turb, dis, kepenkKatman, yagmur }) => {
   const fl = flicker(frame, turb);
   const op = Math.max(0, Math.min(1, doorOpen));
@@ -388,12 +489,7 @@ const KapiBG: React.FC<MarketProps> = ({ frame, doorOpen, saat, iz, turb, dis, k
       {/* ters neon (sağ cam) */}
       <rect x={850} y={560} width={200} height={60} rx={12} fill="#ff4a8a" opacity={0.12} />
       <text x={950} y={604} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={40} fill="#ff6aa0" transform="scale(-1 1) translate(-1900 0)">AÇIK 7/24</text>
-      {/* ekmek reyonu (sol, camın önünde) */}
-      <path d="M 0 840 L 240 860 L 250 1330 L 0 1350 Z" fill="#b07838" stroke="#5a3a18" strokeWidth={6} />
-      {[990, 1150].map((y) => <path key={y} d={`M 0 ${y} L 246 ${y + 8}`} stroke="#5a3a18" strokeWidth={10} />)}
-      {[0, 1, 2].map((i) => [960, 1120, 1290].map((y) => <ellipse key={`${i}${y}`} cx={50 + i * 72} cy={y - 18} rx={32} ry={20} fill="#f2d49a" stroke="#9a6a2a" strokeWidth={3} />))}
-      <rect x={10} y={866} width={220} height={40} fill="#f8f4e8" stroke="#5a3a18" strokeWidth={3} />
-      <text x={120} y={896} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#5a3a18">TAZE EKMEK</text>
+      <EkmekReyonu />
       {/* zemin */}
       <rect y={KFL} width={W} height={H - KFL} fill="url(#k724zem)" />
       {[-6, -4, -2, 0, 2, 4, 6].map((k) => <path key={k} d={`M ${540 + k * 90} ${KFL} L ${540 + k * 90 + ((540 + k * 90 - 540) * (H - KFL)) / (KFL - KVY)} ${H}`} stroke="#b2b8b4" strokeWidth={3} />)}

@@ -1,0 +1,159 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-10-p2-ses",
+ "episodeNo": 10,
+ "title": "Bölüm 10 · Parça 2 (replik çekimleri)",
+ "scenes": [
+  {
+   "id": "B",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "panik",
+     "text": "Tamam, al! Tamaam..!",
+     "tags": "[strangled scream, choking]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "panik",
+     "text": "Tamam, al! Tamaam..!",
+     "tags": "[strangled scream, choking]"
+    },
+    {
+     "type": "line",
+     "who": "yaratik724b",
+     "emotion": "sakin",
+     "text": "Anlaşmamızın karşılığı olarak ödemen.",
+     "tags": "[polite]"
+    },
+    {
+     "type": "line",
+     "who": "yaratik724b",
+     "emotion": "sakin",
+     "text": "Anlaşmamızın karşılığı olarak ödemen.",
+     "tags": "[polite]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğh... Öğğhh...",
+     "tags": "[retching, gagging]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğh... Öğğhh...",
+     "tags": "[retching, gagging]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "fisilti",
+     "text": "Mert... Mert, çık oradan!",
+     "tags": "[trembling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "fisilti",
+     "text": "Mert... Mert, çık oradan!",
+     "tags": "[trembling]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "sehvetli",
+     "text": "Onu çoktan aldım tatlım.",
+     "tags": "[eerie]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "sehvetli",
+     "text": "Onu çoktan aldım tatlım.",
+     "tags": "[eerie]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "panik",
+     "text": "Mert, aloo benim Ece. Meeğğrtt.",
+     "tags": "[desperate]",
+     "okunus": "Mert, aloo, benim Ece! Meeeert!"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "panik",
+     "text": "Mert, aloo benim Ece. Meeğğrtt.",
+     "tags": "[desperate]",
+     "okunus": "Mert, aloo, benim Ece! Meeeert!"
+    },
+    {
+     "type": "line",
+     "who": "mert724",
+     "emotion": "notr",
+     "text": "E... ce...",
+     "tags": "[hoarse, gurgling]"
+    },
+    {
+     "type": "line",
+     "who": "mert724",
+     "emotion": "notr",
+     "text": "E... ce...",
+     "tags": "[hoarse, gurgling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "bagiriyor",
+     "text": "Al onu!",
+     "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "bagiriyor",
+     "text": "Al onu!",
+     "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "alayci",
+     "text": "Sıra sende.",
+     "tags": "[giggling]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "alayci",
+     "text": "Sıra sende.",
+     "tags": "[giggling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "agliyor",
+     "text": "Mert...",
+     "tags": "[sobbing]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "agliyor",
+     "text": "Mert...",
+     "tags": "[sobbing]"
+    }
+   ]
+  }
+ ]
+}

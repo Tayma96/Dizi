@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p3-ses2",
+ "episodeNo": 11,
+ "title": "B10,5 P3 çığlık",
+ "scenes": [
+  {
+   "id": "K",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "dehset",
+     "text": "Aaaaaaahhh!",
+     "tags": "[terrified, bloodcurdling scream, horror]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "dehset",
+     "text": "Aaaaaaaaahhhh!",
+     "tags": "[screaming in pure terror]"
+    }
+   ]
+  }
+ ]
+}

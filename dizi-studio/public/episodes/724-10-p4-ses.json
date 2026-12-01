@@ -1,0 +1,101 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-10-p4-ses",
+ "episodeNo": 10,
+ "title": "Bölüm 10 · Parça 4 (replik çekimleri)",
+ "scenes": [
+  {
+   "id": "D",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Sanırım deliriyorum.",
+     "tags": "[exhausted, shaky]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "yorgun",
+     "text": "Sanırım deliriyorum.",
+     "tags": "[exhausted, shaky]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "mutlu",
+     "text": "Günaydın kızım.",
+     "tags": "[cheerful]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "mutlu",
+     "text": "Günaydın kızım.",
+     "tags": "[cheerful]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "sakin",
+     "text": "Mert...?",
+     "tags": "[quietly, suspicious]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "sakin",
+     "text": "Mert...?",
+     "tags": "[quietly, suspicious]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "agliyor",
+     "text": "Adam öldüü amına koyım.",
+     "tags": "[exhausted, voice breaking]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "agliyor",
+     "text": "Adam öldüü amına koyım.",
+     "tags": "[exhausted, voice breaking]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "sakin",
+     "text": "Gerisini ben hallederim, git dinlen.",
+     "tags": "[calm, knowing]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "sakin",
+     "text": "Gerisini ben hallederim, git dinlen.",
+     "tags": "[calm, knowing]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Artık takip edip beğencen mi şu hesabı!",
+     "tags": "[annoyed, scolding the audience]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "ofkeli",
+     "text": "Artık takip edip beğencen mi şu hesabı!",
+     "tags": "[annoyed, scolding the audience]"
+    }
+   ]
+  }
+ ]
+}

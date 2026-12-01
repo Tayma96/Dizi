@@ -22,11 +22,31 @@ import { Banyo724BG, Banyo724FG } from "../sets/banyo724";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
 import { kfYay, yaySim } from "./canli";
-import { ik, Kol, type V2 } from "./Inserts13";
+import { El, ik, Kol, type V2 } from "./Inserts13";
 import { Insert11, type Insert11Kind } from "./Inserts11";
 import { Insert14, type Insert14Kind } from "./Inserts14";
 import { Insert15, type Insert15Kind } from "./Inserts15";
 import { Insert17, INSERT17_KINDS, type Insert17Kind } from "./Inserts17";
+
+// hasta önlüğü kısa kolu: omuzdan üst kolun ~%40'ına, hafif genişleyen düz kesimli (yuvarlak top değil)
+const OnlukKol: React.FC<{ S: number[]; E: number[]; w: number; renk: string; O: string }> = ({ S, E, w, renk, O }) => {
+  const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1;
+  const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, k = 0.42;
+  const B = [S[0] + dx * k, S[1] + dy * k];
+  const a = w * 0.88, b = w * 0.96, c = a * 1.3;
+  const P = (p: number[], m: number, q = 0) => `${p[0] + nx * m + ux * q} ${p[1] + ny * m + uy * q}`;
+  // kök yuvarlak ve çizgisiz: gövdedeki önlükle birleşir; yalnız yanlar ve etek çizgili
+  const d = `M ${P(S, a)} L ${P(B, b)} L ${P(B, -b)} L ${P(S, -a)} C ${P(S, -a, -c)} ${P(S, a, -c)} ${P(S, a)} Z`;
+  return (
+    <g>
+      <path d={d} fill={renk} />
+      <path d={`M ${P(S, a)} L ${P(B, b)} L ${P(B, -b)} L ${P(S, -a)}`} fill="none" stroke={O} strokeWidth={w * 0.16} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M ${P(B, b * 0.85, -w * 0.22)} L ${P(B, -b * 0.85, -w * 0.22)}`} stroke={O} strokeOpacity={0.3} strokeWidth={w * 0.07} />
+      <circle cx={S[0] + dx * 0.2 + nx * a * 0.35} cy={S[1] + dy * 0.2 + ny * a * 0.35} r={w * 0.07} fill="#4a6a8a" opacity={0.55} />
+      <circle cx={S[0] + dx * 0.32 - nx * a * 0.4} cy={S[1] + dy * 0.32 - ny * a * 0.4} r={w * 0.07} fill="#4a6a8a" opacity={0.55} />
+    </g>
+  );
+};
 
 export type Insert16Kind = "b7_banyo";
 export const INSERT16_KINDS: Insert16Kind[] = ["b7_banyo"];
@@ -81,7 +101,7 @@ const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string }> = ({ S, E, H, w, renk, manset, el }) => {
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje }) => {
   // kontrol noktası: eğri dirsekten geçsin (Q eğrisi orta noktası = E)
   const C: V2 = [2 * E[0] - (S[0] + H[0]) / 2, 2 * E[1] - (S[1] + H[1]) / 2];
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} Q ${C[0].toFixed(1)} ${C[1].toFixed(1)} ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
@@ -92,7 +112,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      <circle cx={H[0]} cy={H[1]} r={w * 0.95} fill={el} stroke={O} strokeWidth={w * 0.18} />
+      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} oje={oje} />
     </g>
   );
 };
@@ -100,6 +120,140 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
 /* ------------------------------------------------------------------ eşyalar (el ölçeğinde, s = karakter ölçeği) */
 export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: number }> = ({ n, x, y, s, a = 0 }) => {
   const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)})`;
+  if (n === "paraCanta" || n === "paraCantaAcik") {
+    // B10 P4: canavarın siyah para çantası, SAPINDAN elde (orijin = kavrama noktası); sap tek parça halka. Rig birimi (~0,5 m en)
+    const acik = n === "paraCantaAcik";
+    return (
+      <g transform={`${tr} scale(0.8)`}>
+        <path d="M -74 70 Q -70 -8 0 -8 Q 70 -8 74 70" stroke="#0a0806" strokeWidth={17} fill="none" strokeLinecap="round" />
+        <path d="M -74 70 Q -70 -8 0 -8 Q 70 -8 74 70" stroke="#2e2822" strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d="M -66 58 Q -60 4 0 3" stroke="#5a5048" strokeWidth={3} fill="none" opacity={0.7} />
+        <path d="M -150 92 Q -150 58 -112 56 L 112 56 Q 150 58 150 92 L 158 228 Q 158 250 132 252 L -132 252 Q -158 250 -158 228 Z" fill="#221d19" stroke="#060504" strokeWidth={6} strokeLinejoin="round" />
+        <path d="M -150 92 Q -140 70 -112 70 L -100 248 L -132 248 Q -152 246 -152 226 Z" fill="#171310" />
+        <path d="M 150 92 Q 140 70 112 70 L 100 248 L 132 248 Q 152 246 152 226 Z" fill="#171310" />
+        <path d="M -118 64 Q -40 52 100 66" stroke="#4a4038" strokeWidth={5} fill="none" opacity={0.8} />
+        <path d="M -96 150 Q 0 140 96 150" stroke="#3a322c" strokeWidth={4} fill="none" />
+        {[-74, 74].map((x) => <rect key={x} x={x - 9} y={56} width={18} height={26} rx={3} fill="#6a5e50" stroke="#060504" strokeWidth={3} />)}
+        {acik ? (
+          <g>
+            <path d="M -110 60 Q 0 44 110 60 L 104 86 Q 0 74 -104 86 Z" fill="#0a0806" stroke="#060504" strokeWidth={4} />
+            {[-70, -24, 22, 68].map((dx, i) => <rect key={i} x={dx - 20} y={54 - (i % 2) * 6} width={40} height={24} fill="#3a9058" stroke="#1a4a2a" strokeWidth={3} transform={`rotate(${(i - 1.5) * 5} ${dx} 66)`} />)}
+            <path d="M -110 60 Q 0 44 110 60" stroke="#8a8070" strokeWidth={4} strokeDasharray="6 4" fill="none" />
+          </g>
+        ) : (
+          <path d="M -112 58 Q 0 48 112 58" stroke="#8a8070" strokeWidth={4} strokeDasharray="6 4" fill="none" />
+        )}
+        <rect x={98} y={50} width={14} height={22} rx={3} fill="#b8b0a0" stroke="#060504" strokeWidth={2} />
+        <rect x={-62} y={170} width={124} height={34} rx={3} fill="#e8e0c0" stroke="#5a5040" strokeWidth={3} />
+        <text x={0} y={196} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={26} fill="#1a1a1a">50.000</text>
+        <path d="M -140 236 Q 0 246 140 236" stroke="#000" strokeWidth={6} opacity={0.35} fill="none" />
+      </g>
+    );
+  }
+  if (n === "hediyeKutu")  // B11: annenin kutusu (kraft, pembe kurdele); sağ elde, iki elin ortasında durur (90 birim sola)
+    return (
+      <g transform={`${tr} translate(-95 10) scale(0.8)`}>
+        <rect x={-120} y={-80} width={240} height={160} rx={8} fill="#c8a070" stroke={O} strokeWidth={5} />
+        <path d="M -120 0 H 120 M 0 -80 V 80" stroke="#ff7fa6" strokeWidth={16} />
+        <path d="M 0 -4 q -40 -34 -46 -6 q 6 24 46 6 Z M 0 -4 q 40 -34 46 -6 q -6 24 -46 6 Z" fill="#ff8fb3" stroke={O} strokeWidth={3} />
+        <circle cx={0} cy={-2} r={9} fill="#ff5f8f" stroke={O} strokeWidth={3} />
+        <rect x={30} y={36} width={78} height={30} rx={4} fill="#fffaf0" stroke={O} strokeWidth={2} />
+      </g>
+    );
+  if (n === "gozBandiEl")  // B11: elden sarkan pembe kedi göz bandı (lastiğinden tutulur)
+    return (
+      <g transform={`${tr} rotate(12)`}>
+        <path d="M 0 0 Q -6 30 -4 52" stroke="#ff8fb3" strokeWidth={6} fill="none" />
+        <g transform="translate(-4 90)">
+          <path d="M -70 0 Q -72 -34 -36 -36 Q -18 -38 0 -28 Q 18 -38 36 -36 Q 72 -34 70 0 Q 72 34 36 34 Q 18 36 0 24 Q -18 36 -36 34 Q -72 34 -70 0 Z" fill="#ffb3cc" stroke={O} strokeWidth={4} />
+          <path d="M -54 -28 L -42 -60 L -28 -32 Z M 54 -28 L 42 -60 L 28 -32 Z" fill="#ffb3cc" stroke={O} strokeWidth={3} />
+          <path d="M -46 2 q 14 10 28 0 M 18 2 q 14 10 28 0" stroke="#6a2a50" strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M 0 -8 q -5 -6 -9 -2 q -2 4 9 11 q 11 -7 9 -11 q -4 -4 -9 2 Z" fill="#ff5f8f" />
+        </g>
+      </g>
+    );
+  if (n === "kremTup")  // B11 P2: akne kremi tüpü (orijin = kavrama), ucu yukarı-içe
+    return (
+      <g transform={`${tr} rotate(-30)`}>
+        <path d="M -18 40 L -18 -50 Q -18 -60 -8 -64 L 8 -64 Q 18 -60 18 -50 L 18 40 Z" fill="#f4f0e8" stroke={O} strokeWidth={3} />
+        <rect x={-16} y={-30} width={32} height={40} fill="#7ac0a8" />
+        <rect x={-9} y={-84} width={18} height={22} rx={3} fill="#3a9a7a" stroke={O} strokeWidth={2.5} />
+        <path d="M -20 40 L 20 40 L 16 54 L -16 54 Z" fill="#e8e0d0" stroke={O} strokeWidth={2.5} />
+      </g>
+    );
+  // B10,5 makyaj aletleri: orijin = kavrama; uç YUKARI (yerel -y)
+  if (n === "toka")
+    return (<g transform={tr}><ellipse cx={0} cy={-18} rx={34} ry={22} fill="none" stroke="#ff8fb3" strokeWidth={18} />{new Array(10).fill(0).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 34} cy={-18 + Math.sin(a) * 22} r={7} fill="#ffb3cc" stroke={O} strokeWidth={1.5} />; })}</g>);
+  if (n === "sunger")
+    return (<g transform={tr}><path d="M 0 -150 Q 46 -96 44 -40 Q 40 0 0 4 Q -40 0 -44 -40 Q -46 -96 0 -150 Z" fill="#ff9fbf" stroke={O} strokeWidth={4} /><path d="M 0 -150 Q 30 -120 34 -96 Q 10 -104 -2 -100 Q -14 -126 0 -150 Z" fill="#e8b88e" /><ellipse cx={-14} cy={-60} rx={8} ry={20} fill="#ffffff" opacity={0.35} /></g>);
+  if (n === "pudraFirca" || n === "farFirca") {
+    const b = n === "pudraFirca";
+    return (<g transform={tr}><rect x={-7} y={-90} width={14} height={110} rx={6} fill="#2a2030" stroke={O} strokeWidth={3} /><rect x={-9} y={-112} width={18} height={26} fill="#d8c090" stroke={O} strokeWidth={2.5} />
+      <path d={b ? "M -9 -112 Q -40 -150 -30 -190 Q 0 -214 30 -190 Q 40 -150 9 -112 Z" : "M -8 -112 Q -16 -136 -8 -158 Q 0 -166 8 -158 Q 16 -136 8 -112 Z"} fill={b ? "#6a4a3a" : "#c88a9a"} stroke={O} strokeWidth={3} />
+      <path d={b ? "M -26 -186 Q 0 -206 26 -186" : "M -6 -156 Q 0 -162 6 -156"} stroke={b ? "#f2d8c8" : "#ffd0dc"} strokeWidth={b ? 8 : 4} fill="none" opacity={0.8} /></g>);
+  }
+  if (n === "eyeliner" || n === "kasKalemi")
+    return (<g transform={tr}><path d={`M -7 20 L -7 -110 L 0 ${n === "eyeliner" ? -138 : -128} L 7 -110 L 7 20 Z`} fill={n === "eyeliner" ? "#1a1418" : "#8a5a3a"} stroke={O} strokeWidth={3} /><path d={`M -2 -120 L 0 ${n === "eyeliner" ? -138 : -128} L 2 -120 Z`} fill={n === "eyeliner" ? "#000" : "#3a2418"} /><rect x={-8} y={-20} width={16} height={6} fill="#d8c090" /></g>);
+  if (n === "rimel")
+    return (<g transform={tr}><rect x={-8} y={-60} width={16} height={80} rx={6} fill="#1a1418" stroke={O} strokeWidth={3} /><rect x={-2} y={-104} width={4} height={46} fill="#8a8a90" /><g>{new Array(9).fill(0).map((_, i) => <path key={i} d={`M -9 ${-104 - i * 4} L 9 ${-106 - i * 4}`} stroke="#140c10" strokeWidth={3} />)}</g></g>);
+  if (n === "ruj")
+    return (<g transform={tr}><rect x={-12} y={-50} width={24} height={70} rx={3} fill="#d8b050" stroke={O} strokeWidth={3} /><rect x={-10} y={-62} width={20} height={14} fill="#c8a040" stroke={O} strokeWidth={2} /><path d="M -8 -62 L -8 -84 L 8 -96 L 8 -62 Z" fill="#c41e3a" stroke={O} strokeWidth={2.5} /><path d="M -4 -66 L -4 -84" stroke="#ff6a80" strokeWidth={2} /></g>);
+  if (n === "cay")  // B11: ince belli cam çay bardağı (tavşan kanı çay, cam kenarı, parlama, ince buhar)
+    return (
+      <g transform={tr}>
+        <path d="M -17 -64 Q -19 -44 -9 -30 Q -17 -14 -14 4 L 14 4 Q 17 -14 9 -30 Q 19 -44 17 -64 Z" fill="#ffffff" fillOpacity={0.28} />
+        <path d="M -16 -54 Q -17 -42 -8 -30 Q -15 -14 -12 0 L 12 0 Q 15 -14 8 -30 Q 17 -42 16 -54 Z" fill="#a8341a" fillOpacity={0.9} />
+        <ellipse cx={0} cy={-54} rx={16} ry={3.5} fill="#c8542a" />
+        <path d="M -17 -64 Q -19 -44 -9 -30 Q -17 -14 -14 4 L 14 4 Q 17 -14 9 -30 Q 19 -44 17 -64" fill="none" stroke="#6a5a58" strokeWidth={2.4} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-64} rx={17} ry={4} fill="none" stroke="#8a7a78" strokeWidth={2} />
+        <path d="M -12 -58 Q -14 -44 -6 -33" stroke="#ffffff" strokeWidth={3} opacity={0.7} fill="none" strokeLinecap="round" />
+        <path d="M -9 -20 Q -11 -10 -9 -2" stroke="#ffffff" strokeWidth={2.5} opacity={0.55} fill="none" strokeLinecap="round" />
+        <rect x={-15} y={2} width={30} height={5} rx={2} fill="#d8d0cc" stroke="#6a5a58" strokeWidth={1.5} />
+        <path d="M -4 -72 q -6 -10 0 -20 q 6 -10 0 -20" stroke="#ffffff" strokeWidth={3} opacity={0.22} fill="none" strokeLinecap="round" />
+        <path d="M 6 -74 q 5 -8 0 -16" stroke="#ffffff" strokeWidth={2.5} opacity={0.18} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  if (n === "pano")  // B11 P2: doktorun dosya panosu (kıskaçlı, hasta formu); orijin = kavrama (sol alt köşe)
+    return (
+      <g transform={`${tr} rotate(-8)`}>
+        <rect x={-10} y={-150} width={120} height={160} rx={8} fill="#8a6a4a" stroke={O} strokeWidth={4} />
+        <rect x={2} y={-136} width={96} height={136} fill="#fbfbf6" stroke="#b8b8b0" strokeWidth={2} />
+        {[-110, -96, -82, -60, -46, -32, -18].map((y, i) => <path key={i} d={`M 12 ${y} H ${i === 3 ? 60 : 88}`} stroke="#8a8a9a" strokeWidth={3} />)}
+        <rect x={30} y={-158} width={40} height={22} rx={5} fill="#c8ccd0" stroke={O} strokeWidth={3} />
+      </g>
+    );
+  if (n === "maske")  // B11 P1: elde oksijen maskesi (şeffaf yeşilimsi), altında rezervuar torbası, boğumlu hortum; orijin = kavrama (maskenin kenarı)
+    return (
+      <g transform={tr}>
+        <path d="M 6 30 Q 30 70 22 120 Q 16 150 36 170" stroke="#3e7a6a" strokeWidth={13} fill="none" strokeLinecap="round" />
+        <path d="M 6 30 Q 30 70 22 120 Q 16 150 36 170" stroke="#d4eee4" strokeWidth={9} fill="none" strokeDasharray="2.5 5" strokeLinecap="round" />
+        <path d="M -30 36 Q -40 70 -26 96 Q -4 108 14 92 Q 22 64 8 36 Z" fill="#d8f0e4" fillOpacity={0.55} stroke="#5a9a86" strokeWidth={3} />
+        <path d="M 0 -58 Q 40 -54 50 -16 Q 48 26 0 40 Q -48 26 -50 -16 Q -40 -54 0 -58 Z" fill="#bfe6d6" fillOpacity={0.5} stroke="#3e7a6a" strokeWidth={4.5} />
+        <path d="M 0 -50 Q 32 -46 42 -16 Q 40 18 0 30 Q -40 18 -42 -16 Q -32 -46 0 -50 Z" fill="none" stroke="#e8fff6" strokeWidth={2.5} opacity={0.7} />
+        <path d="M -24 -36 Q -32 -14 -20 12" stroke="#ffffff" strokeWidth={5} opacity={0.75} fill="none" strokeLinecap="round" />
+        <rect x={-12} y={30} width={24} height={16} rx={5} fill="#8fc4b0" stroke="#3e7a6a" strokeWidth={3} />
+        <path d="M -50 -16 Q -90 -40 -120 -20" stroke="#eef2f0" strokeWidth={5} fill="none" />
+      </g>
+    );
+  if (n === "telefon")  // B11: akıllı telefon (ekran ışıklı)
+    return (<g transform={tr}><rect x={-24} y={-96} width={48} height={92} rx={8} fill="#1a1c22" stroke={O} strokeWidth={3} /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#8ab8e8" /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#ffffff" opacity={0.25} /></g>);
+  if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
+    return (
+      <g transform={tr}>
+        <rect x={-6} y={-10} width={12} height={70} rx={5} fill="#c8ccd0" stroke={O} strokeWidth={2.5} />
+        <path d="M -14 -10 L -14 -54 M -5 -10 L -5 -58 M 5 -10 L 5 -58 M 14 -10 L 14 -54" stroke="#c8ccd0" strokeWidth={5} strokeLinecap="round" />
+        <path d="M -16 -12 Q 0 -2 16 -12" stroke={O} strokeWidth={2.5} fill="none" />
+        <ellipse cx={0} cy={-58} rx={16} ry={12} fill="#c88a40" stroke={O} strokeWidth={2.5} />
+      </g>
+    );
+  if (n === "deste")  // B10 P4: bantlı deste (orijin = kavrayan el, destenin ortası)
+    return (
+      <g transform={tr}>
+        {[10, 5, 0].map((dy, i) => <rect key={i} x={-56 + i * 2} y={-30 + dy} width={112} height={50} rx={3} fill={i === 2 ? "#4aa468" : "#3a8a56"} stroke="#1a4a2a" strokeWidth={3} />)}
+        <rect x={-14} y={-31} width={28} height={52} fill="#e8e0c0" stroke="#5a5040" strokeWidth={2.5} />
+        <ellipse cx={-34} cy={-5} rx={13} ry={11} fill="none" stroke="#1a4a2a" strokeWidth={2.5} opacity={0.6} />
+      </g>
+    );
   if (n === "su" || n === "suAcik" || n === "suYarim")  // B9 P2: pet su şişesi (el ortasından kavrar); suAcik: kapaksız; suYarim: yarıya inmiş
     return (
       <g transform={tr}>
@@ -283,9 +437,30 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
 
 /* ------------------------------------------------------------------ bir karakter (rig + IK kollar + eşyalar) */
 export type KarCiz = { govde: React.ReactNode; on: React.ReactNode };
+const hexRgb = (h: string): number[] => { const x = h.replace("#", ""); const v = x.length === 3 ? x.split("").map((c) => c + c).join("") : x; return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+/** iki rengi karıştır (B10 hayalet dönüşümü) */
+export const renkKar = (a: string, b: string, k: number): string => {
+  if (k <= 0.001) return a;
+  const A = hexRgb(a), B = hexRgb(b), u = Math.min(1, k);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, "0")).join("");
+};
 export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, fps: number, t0f: number): KarCiz | null => {
   if (!q) return null;
-  const look = castById(id);
+  let look = castById(id);
+  // 7/24 B10: hayalete dönüşüm [t, göz, saç, ten, dudak, kolye, yüzen saç, elbise] (opt-in)
+  const hy = q.hayalet ? kfDuz(q.hayalet, tg, [0, 0, 0, 0, 0, 0, 0]) : null;
+  if (hy && hy.some((v) => v > 0.001)) {
+    const [hg, hs, ht, hd, hk, , he] = hy;
+    look = {
+      ...look, iris: renkKar(look.iris, "#0a080c", Math.min(1, hg * 2)), skin: renkKar(look.skin, "#dfe5e8", ht), skinShade: renkKar(look.skinShade, "#aab6c0", ht), blush: ht > 0.4 ? false : look.blush,
+      hair: { ...look.hair, color: renkKar(look.hair.color, "#f3f4f2", hs), shade: renkKar(look.hair.shade, "#c9ced4", hs) },
+      outfit: { ...look.outfit, top: renkKar(look.outfit.top, "#6e5a62", he ?? 0), topShade: renkKar(look.outfit.topShade, "#4e4048", he ?? 0), bottom: look.outfit.type === "dress" ? renkKar(look.outfit.bottom, "#dfe5e8", ht) : look.outfit.bottom },
+      makyaj: look.makyaj ? { ...look.makyaj, ruj: look.makyaj.ruj ? renkKar(look.makyaj.ruj, "#80848a", hd) : look.makyaj.ruj, far: look.makyaj.far ? renkKar(look.makyaj.far, "#3a3848", ht) : look.makyaj.far } : look.makyaj,
+      kolye: look.kolye ? renkKar(look.kolye, "#8a8a5a", Math.min(1, hk * 1.4)) : look.kolye,
+    };
+  }
+  // B11 P2: iris rengi geçersiz kılma (POV'da ışıkla maviye dönen gözler): iris [[t, renk|null]]
+  if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
@@ -324,7 +499,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
-        body: aralik(q.yuru, tg) ? "walk" : undefined, tears: q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
+        body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
         gesture: q.jest ? (basamak<string | null>(q.jest, tg, null) ?? undefined) as never : undefined,
         sweat: aralik(q.ter, tg) || undefined, pale: q.solgun ? kfD1(q.solgun, tg, 0) || undefined : undefined,
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,
@@ -335,20 +510,26 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined,
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
+        hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );
   // IK kollar (ekran/dünya koordinatında): omuz rig (200 ± 72·wx, 352)
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
-  const renk = look.outfit.top, manset = look.outfit.topShade;
+  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet";   // kolsuz: IK kol ten rengi
+  const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
-    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK) * S];
+    const dzv = q.diz ? kfD1(q.diz, tg, 0) : 0;   // B10 P2: diz çökme (gövde 185 birim iner; >1: iki diz yerde, +230)
+    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * Math.max(0, Math.min(1, dzv)) + 95 * Math.max(0, Math.min(1, dzv - 1))) * S];
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
+    const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "acik");
+    const ayn = side === "R";
     let H: V2;
     if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
@@ -368,15 +549,18 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
           E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
         }
         r = { E, H: [hx, hy] };
-        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
-        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
-        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} />);
+        kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
     } else {
@@ -386,9 +570,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       H = [omuz[0] + sgn * Math.sin(up) * (L1 + L2) * 0.9, omuz[1] + Math.cos(up) * (L1 + L2) * 0.9];
     }
     // çorap bilekten (lastikten) tutulur, aşağı sarkar; kot belinden tutulur
-    const dy = tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
+    const dy = tut?.startsWith("paraCanta") ? -4 * S : tut === "deste" ? 6 * S : tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
-    if (tut) kollar.push(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim") ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
+    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay") ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
   sideDraw("L");
   sideDraw("R");

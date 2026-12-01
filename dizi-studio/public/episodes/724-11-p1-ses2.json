@@ -1,0 +1,29 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-11-p1-ses2",
+ "episodeNo": 11,
+ "title": "B11 P1 ek çekim",
+ "scenes": [
+  {
+   "id": "F",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orospu mu olcan kızım sen başımıza?"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "uzgun",
+     "text": "Orospu mu olcan kızım sen başımıza?"
+    }
+   ]
+  }
+ ]
+}

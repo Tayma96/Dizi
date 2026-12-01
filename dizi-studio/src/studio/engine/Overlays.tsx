@@ -25,17 +25,26 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
   const time = (frame - vStart) / fps;
   // chunk into groups of max 6 words; show the chunk containing the current word
   // satır başına en fazla 37 karakter (mobil okunabilirlik)
+  // cumleBol (opt-in): parçalar noktalama (. , ! ? …) sonrasında biter; cümle ortasından bölünmez (satır sınırı 40)
+  const cumleBol = (beat as { cumleBol?: boolean }).cumleBol;
+  const sinir = cumleBol ? 40 : 37;
   const chunks: (typeof words)[] = [];
   let cur: typeof words = [];
   for (const w of words) {
     const len = cur.reduce((n, x) => n + x.w.length + 1, 0) + w.w.length;
-    if (cur.length && len > 37) {
+    if (cur.length && len > sinir) {
       chunks.push(cur);
       cur = [];
     }
     cur.push(w);
+    if (cumleBol && /[.,!?…]$/.test(w.w) && cur.length >= 2) {
+      chunks.push(cur);
+      cur = [];
+    }
   }
   if (cur.length) chunks.push(cur);
+  // sozBekle (opt-in): sesin başındaki nefes/hıçkırık boyunca altyazı gösterilmez, ilk kelimeyle gelir
+  if ((beat as { sozBekle?: boolean }).sozBekle && words.length && time < words[0].start - 0.1) return null;
   let ci = chunks.findIndex((c) => time < c[c.length - 1].end + 0.05);
   if (ci < 0) ci = chunks.length - 1;
   const chunk = chunks[ci];
@@ -126,8 +135,15 @@ export const PhoneMessage: React.FC<{ from: string; text: string; dur: number; s
 };
 
 /* ---------------- Bölüm sonu kartı ---------------- */
-export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string }> = ({ series, episodeNo, text, sub }) => {
+export const EndCard: React.FC<{ series: string; episodeNo: number; text?: string; sub?: string; sade?: boolean; no?: string; yazisiz?: boolean }> = ({ series, episodeNo, text, sub, sade, no, yazisiz }) => {
   const frame = useCurrentFrame();
+  if (sade)  // yalnız kullanıcının yazısı (ör. "Bölüm 11 yarın" + "Takip edin lütfen")
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090c", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#f4ead8", textAlign: "center", width: 940, textShadow: "0 0 40px rgba(255,190,120,0.35)", opacity: interpolate(frame, [4, 16], [0, 1], clamp), translate: `0px ${interpolate(frame, [4, 16], [24, 0], clamp)}px` }}>{text}</div>
+        {sub ? <div style={{ marginTop: 56, fontFamily: SANS, fontWeight: 800, fontSize: 52, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 48px", borderRadius: 60, opacity: interpolate(frame, [18, 30], [0, 1], clamp) }}>{sub}</div> : null}
+      </AbsoluteFill>
+    );
   const words = series.toLocaleUpperCase("tr-TR").split(" ");
   return (
     <AbsoluteFill style={{ backgroundColor: "#07090c", justifyContent: "center", alignItems: "center" }}>
@@ -139,11 +155,11 @@ export const EndCard: React.FC<{ series: string; episodeNo: number; text?: strin
         ))}
       </div>
       <div style={{ marginTop: 44, fontFamily: SANS, fontWeight: 900, fontSize: 44, letterSpacing: 14, color: "#ff6b6b", opacity: interpolate(frame, [30, 45], [0, 1], clamp) }}>
-        BÖLÜM {episodeNo}
+        BÖLÜM {no ?? episodeNo}
       </div>
-      <div style={{ marginTop: 70, fontFamily: SANS, fontWeight: 800, fontSize: 46, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 44px", borderRadius: 60, opacity: interpolate(frame, [50, 65], [0, 1], clamp) }}>
+      {yazisiz ? null : <div style={{ marginTop: 70, fontFamily: SANS, fontWeight: 800, fontSize: 46, color: "#fff", border: "3px solid rgba(255,255,255,0.5)", padding: "18px 44px", borderRadius: 60, opacity: interpolate(frame, [50, 65], [0, 1], clamp) }}>
         {text ?? "Devamı yarın · Takip et"}
-      </div>
+      </div>}
       {sub ? <div style={{ marginTop: 26, fontFamily: SANS, fontWeight: 800, fontSize: 36, color: "#bbb", opacity: interpolate(frame, [60, 75], [0, 1], clamp) }}>{sub}</div> : null}
     </AbsoluteFill>
   );
