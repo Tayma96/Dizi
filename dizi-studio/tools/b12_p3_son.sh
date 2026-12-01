@@ -4,8 +4,8 @@
 set -euo pipefail
 GIR=${1:-out/724-12-p3.mp4}
 CIK=${2:-../bolumler/724-12-p3.mp4}
-A=16.75   # T_K2
-B=30.4    # T_UY
+A=18.55   # T_K2 (rüyanın gerçekçi + tepki bölümü)
+B=32.75   # T_UY
 EN="enable='between(t,$A,$B)'"
 VF="lenscorrection=k1=-0.07:k2=-0.015:$EN,rgbashift=rh=3:bh=-3:gv=1:$EN,noise=alls=9:allf=t:$EN,eq=contrast=1.06:gamma=0.97:$EN"
 # iki geçişli loudnorm: önce ölç

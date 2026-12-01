@@ -1520,7 +1520,7 @@ const UyanisOda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, Kar
       {C.ece ? C.ece.on : null}
       {p.serumUc ? (() => { const [ux, uy] = kf(p.serumUc, tg, [700, 1200]); return <SVG><path d={`M 930 470 Q ${(930 + ux) / 2 + 40} ${(470 + uy) / 2 + 120} ${ux} ${uy}`} stroke="#e8f2f6" strokeWidth={4} fill="none" opacity={0.8} /><rect x={ux - 14} y={uy - 10} width={28} height={20} rx={4} fill="#f4f2ec" opacity={0.9} /></SVG>; })() : null}
       {/* annenin eli Ece'nin uzak omzunda (kolu Ece'nin sırtından dolanır), parmaklar hafifçe okşar */}
-      {kf1(p.anneEl, tg, 0) > 0.01 ? <SVG><g opacity={cl(kf1(p.anneEl, tg, 0) * 2)}><El H={[612 + 3 * Math.sin(tg * 3), 978 + 3 * Math.sin(tg * 2.4)]} ang={2.05} w={21} ten="#eec4a2" poz="acik" oje="#e8b8a0" /></g></SVG> : null}
+      {kf1(p.anneEl, tg, 0) > 0.01 ? <SVG><g opacity={cl(kf1(p.anneEl, tg, 0) * 2)}><El H={[521 + 3 * Math.sin(tg * 3), 968 + 3 * Math.sin(tg * 2.4)]} ang={1.9} w={21} ten="#eec4a2" poz="acik" oje="#e8b8a0" /></g></SVG> : null}
       {perdeYakin ? null : null}
       <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a90" opacity={0.48} /></SVG>
       <SVG blend="screen"><ellipse cx={120} cy={300} rx={700} ry={700} fill="#3aff6a" opacity={0.04 + 0.04 * yesil} filter="url(#b3ubl)" /></SVG>

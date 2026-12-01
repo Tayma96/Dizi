@@ -33,9 +33,19 @@ const OnlukKol: React.FC<{ S: number[]; E: number[]; w: number; renk: string; O:
   const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1;
   const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, k = 0.42;
   const B = [S[0] + dx * k, S[1] + dy * k];
-  const a = w * 0.85, b = w * 0.95, g = w * 0.15;
-  const d = `M ${S[0] - ux * w * 0.5 + nx * a} ${S[1] - uy * w * 0.5 + ny * a} L ${B[0] + nx * b} ${B[1] + ny * b} L ${B[0] - nx * b} ${B[1] - ny * b} L ${S[0] - ux * w * 0.5 - nx * a} ${S[1] - uy * w * 0.5 - ny * a} Z`;
-  return (<g><path d={d} fill={renk} stroke={O} strokeWidth={w * 0.16} strokeLinejoin="round" /><path d={`M ${B[0] + nx * b - ux * g} ${B[1] + ny * b - uy * g} L ${B[0] - nx * b - ux * g} ${B[1] - ny * b - uy * g}`} stroke={O} strokeOpacity={0.35} strokeWidth={w * 0.08} /></g>);
+  const a = w * 0.88, b = w * 0.96, c = a * 1.3;
+  const P = (p: number[], m: number, q = 0) => `${p[0] + nx * m + ux * q} ${p[1] + ny * m + uy * q}`;
+  // kök yuvarlak ve çizgisiz: gövdedeki önlükle birleşir; yalnız yanlar ve etek çizgili
+  const d = `M ${P(S, a)} L ${P(B, b)} L ${P(B, -b)} L ${P(S, -a)} C ${P(S, -a, -c)} ${P(S, a, -c)} ${P(S, a)} Z`;
+  return (
+    <g>
+      <path d={d} fill={renk} />
+      <path d={`M ${P(S, a)} L ${P(B, b)} L ${P(B, -b)} L ${P(S, -a)}`} fill="none" stroke={O} strokeWidth={w * 0.16} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M ${P(B, b * 0.85, -w * 0.22)} L ${P(B, -b * 0.85, -w * 0.22)}`} stroke={O} strokeOpacity={0.3} strokeWidth={w * 0.07} />
+      <circle cx={S[0] + dx * 0.2 + nx * a * 0.35} cy={S[1] + dy * 0.2 + ny * a * 0.35} r={w * 0.07} fill="#4a6a8a" opacity={0.55} />
+      <circle cx={S[0] + dx * 0.32 - nx * a * 0.4} cy={S[1] + dy * 0.32 - ny * a * 0.4} r={w * 0.07} fill="#4a6a8a" opacity={0.55} />
+    </g>
+  );
 };
 
 export type Insert16Kind = "b7_banyo";
