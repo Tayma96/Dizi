@@ -177,30 +177,60 @@
    "v": 0
   },
   {
-   "d": "ses/efekt/el_kitin_catirti.mp3",
-   "t": 67.8,
-   "v": -4,
-   "kes": 2.5,
+   "d": "ses/efekt/kd_hidrolik.wav",
+   "t": 66.3,
+   "v": -6
+  },
+  {
+   "d": "ses/efekt/darbe.mp3",
+   "t": 70.2,
+   "v": -14,
+   "kes": 0.5
+  },
+  {
+   "d": "ses/kd/klik-C-kapsul.wav",
+   "t": 70.55,
+   "v": -1,
    "eko": true
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 71.3,
+   "t": 70.7,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 71.65,
+   "t": 71.05,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 71.95,
+   "t": 71.35,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 72.2,
+   "t": 71.6,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 71.8,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 71.98,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.14,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.28,
    "v": -8
   },
   {
@@ -210,67 +240,47 @@
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 72.58,
+   "t": 72.52,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 72.74,
+   "t": 72.63,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 72.88,
+   "t": 72.73,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.0,
+   "t": 72.83,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.12,
+   "t": 72.92,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.23,
+   "t": 73.01,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.33,
+   "t": 73.1,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.43,
+   "t": 73.18,
    "v": -8
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.52,
-   "v": -8
-  },
-  {
-   "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.61,
-   "v": -8
-  },
-  {
-   "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.7,
-   "v": -8
-  },
-  {
-   "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.78,
-   "v": -8
-  },
-  {
-   "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 73.86,
+   "t": 73.26,
    "v": -8
   },
   {
@@ -288,7 +298,7 @@
    "d": "ses/efekt/kd_bolme_acilis.mp3",
    "t": 80.38,
    "v": -5,
-   "kes": 1.0
+   "kes": 0.6
   },
   {
    "d": "ses/efekt/el_whoosh_kay.mp3",
@@ -298,7 +308,7 @@
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 81.02,
+   "t": 80.8,
    "v": -10
   },
   {
@@ -326,7 +336,7 @@
    "d": "ses/efekt/kd_bolme_acilis.mp3",
    "t": 82.98,
    "v": -5,
-   "kes": 1.0
+   "kes": 0.6
   },
   {
    "d": "ses/efekt/el_whoosh_kay.mp3",
@@ -342,7 +352,7 @@
   },
   {
    "d": "ses/efekt/el_kalem_tik.mp3",
-   "t": 84.0,
+   "t": 83.42,
    "v": -10
   },
   {

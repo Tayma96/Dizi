@@ -91,9 +91,14 @@ export function OdaArka({ k }: { k: Kamera }) {
   );
 }
 
-export function Kaide({ k, uid }: { k: Kamera; uid: string }) {
-  const { x, z, h, r } = KAIDE;
-  const halkaP = (y: number, rr: number) => Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return proj(k, [x + Math.cos(t) * rr, y, z + Math.sin(t) * rr]); });
+export function Kaide({ k, uid, batma = 0 }: { k: Kamera; uid: string; batma?: number }) {
+  const { x, z, h: h0, r } = KAIDE;
+  const halka0 = (y: number, rr: number) => Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return proj(k, [x + Math.cos(t) * rr, y, z + Math.sin(t) * rr]); });
+  // gömülme: gövde yerin altına iner; zeminde kapanan dairesel derz kalır
+  const kuyu = batma > 0 ? <path d={"M" + halka0(0.002, r + 0.025).map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z"} fill={batma >= h0 + 0.08 ? "none" : "#1a1214"} stroke={MUREKKEP} strokeWidth={2} opacity={batma >= h0 + 0.08 ? 0.45 : 1} /> : null;
+  if (h0 + 0.07 - batma <= 0.01) return kuyu;
+  const h = h0 - batma;
+  const halkaP = (y: number, rr: number) => halka0(Math.max(0, y), rr);
   const yolE = (pts: { x: number; y: number }[]) => "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z";
   const alt = halkaP(0, r), ust = halkaP(h, r);
   // silindir gövdesi: iki elipsin dışbükey zarfı
@@ -107,10 +112,12 @@ export function Kaide({ k, uid }: { k: Kamera; uid: string }) {
   const cid = `${uid}-kaide`;
   const lcdM: V3 = [x, 0.6, z - r];
   const lcdGor = proj(k, lcdM).z < proj(k, [x, 0.6, z]).z;
-  const lcd = [[-0.09, 0.64], [0.09, 0.64], [0.09, 0.56], [-0.09, 0.56]].map(([dx, y]) => proj(k, [x + dx, y, z - r - 0.004]));
+  const lcd = [[-0.09, 0.64], [0.09, 0.64], [0.09, 0.56], [-0.09, 0.56]].map(([dx, y]) => proj(k, [x + dx, Math.max(0, y - batma), z - r - 0.004]));
+  const lcdVar = 0.56 - batma > 0.005;
   const bm = proj(k, [x, h + 0.07, z]);
   return (
     <g>
+      {kuyu}
       <path d={yol(govde)} fill="#f8fafb" />
       <clipPath id={cid}><path d={yol(govde)} /></clipPath>
       <rect x={gx0 + (gx1 - gx0) * 0.66} y={-5000} width={gx1 - gx0} height={10000} fill="#e1e8ed" clipPath={`url(#${cid})`} />
@@ -119,8 +126,8 @@ export function Kaide({ k, uid }: { k: Kamera; uid: string }) {
       <path d={yol(buton)} fill="#c8141e" stroke={MUREKKEP} strokeWidth={w * 0.8} strokeLinejoin="round" />
       <path d={yolE(b1)} fill="#ea2a33" stroke={MUREKKEP} strokeWidth={w * 0.7} />
       <ellipse cx={bm.x - 0.05 * s} cy={bm.y - 0.006 * s} rx={0.035 * s} ry={0.01 * s} fill="#fff" opacity={0.75} />
-      {lcdGor && <path d={yolE(lcd)} fill="#1b1d22" stroke={MUREKKEP} strokeWidth={w * 0.6} />}
-      {lcdGor && <text x={(lcd[0].x + lcd[1].x) / 2} y={(lcd[0].y + lcd[3].y) / 2 + 0.024 * s} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={0.066 * s} fill="#ff3a3a">001</text>}
+      {lcdGor && lcdVar && <path d={yolE(lcd)} fill="#1b1d22" stroke={MUREKKEP} strokeWidth={w * 0.6} />}
+      {lcdGor && lcdVar && <text x={(lcd[0].x + lcd[1].x) / 2} y={(lcd[0].y + lcd[3].y) / 2 + 0.024 * s} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={0.066 * s} fill="#ff3a3a">001</text>}
     </g>
   );
 }
