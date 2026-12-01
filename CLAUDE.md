@@ -21,6 +21,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 - **7/24 Bölüm 9 ses onayı (kullanıcı, 25 Kasım 2026):** B9 parçaları için de kalıcı onay ("Evet, B9 için kalıcı"); kuru çalıştırma, parça başına ~1.000 kredi tavanı ve bildirim aynen geçerli.
 - **ElevenLabs kredisi asla aşılmaz.** Önce kuru çalıştırma + maliyet, kullanıcı onayı, sonra `--onayla`. Önce hesap1 (~6 bin), sonra hesap2 (~60 bin). Ayrıntı: `.claude/skills/elevenlabs-seslendirme/SKILL.md`
 
+**Kullanıcı kararı (1 Aralık 2026): her düzeltmede render videosu gönderilmez** (token); kontrol küçük kare/kontak sayfasıyla yapılır, video yalnız kullanıcı isteyince veya bir aşama bitince.
+
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
 ## Ekip (ajanlar: `.claude/agents/`)

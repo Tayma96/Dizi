@@ -339,6 +339,12 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
           <path d={`M ${CX + noseFront.X + 2} 214 Q ${CX + noseFront.X - 4 - Math.sin(f) * 8} 236 ${CX + noseFront.X + 4} 244`} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinecap="round" opacity={(1 - prof) * smooth(0, 0.3, noseFront.nz)} />
         ) : null}
       </g>
+      {/* kd2 erkek: burun kanadı yanında çok hafif çizgiler (gerçekçi yüz) */}
+      {erkek > 0 ? [-1, 1].map((sd) => {
+        const a = feat(sd * 10, 236), m = feat(sd * 15, 245), e = feat(sd * 18, 257);
+        const g = Math.min(a.a, m.a, e.a);
+        return g > 0 ? <path key={`bk${sd}`} d={`M ${a.X} 236 Q ${m.X} 245 ${e.X} 257`} stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.2 * g * erkek} /> : null;
+      }) : null}
       {/* burun profili: silüetin dışına taşar */}
       {noseVis && prof > 0.01 ? (
         <g opacity={prof}>

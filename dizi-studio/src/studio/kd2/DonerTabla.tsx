@@ -90,8 +90,8 @@ function sahne(f: number, fk: number): { P: Poz; k: Kamera } {
     P = pozKar(b, a, yumus5(ara(f, 216, 242)));
     const e = yayEase(ara(f, 248, 268), 0.04, 0.05);
     const dur = poz({
-      kolR: { on: 1.45, yan: -0.1, ic: 0.2, dirsek: 0.1, kivrim: 0.08 },
-      elR: { w: 1, parmak: [0.1, 1, 0.08], avuc: [-0.08, -0.06, 1] },
+      kolR: { on: 0.85, yan: 0.05, ic: 0.32, dirsek: 1.15, kivrim: 0.06 },
+      elR: { w: 1, parmak: [0.12, 1, 0.12], avuc: [-0.1, -0.12, 1] },
       belEg: -0.06, basYan: 0.07, basEg: -0.03, kas: 0.006, gogusBur: -0.12,
     }, P);
     P = pozKar(P, dur, e);

@@ -204,7 +204,7 @@ function BasMontaj({ c, J, look, d }: { c: Ctx; J: Iskelet; look: Look; d: BasDu
   const bas = clamp(1 - Math.abs(camH[1]) * 0.18, 0.85, 1);
   return (
     <g transform={`translate(${c0.x.toFixed(1)} ${c0.y.toFixed(1)}) rotate(${roll.toFixed(2)}) scale(${sc.toFixed(4)} ${(sc * bas).toFixed(4)}) translate(-200 -192)`}>
-      <Bas25D look={{ ...look, yakisikli: true }} erkek={1} aci={aci} emotion={d.emotion ?? "notr"} viseme={d.viseme ?? null} kapali={d.kapali ?? 0} lookX={d.lookX ?? 0} lookY={d.lookY ?? 0} isik={1} uid={`${c.uid}-bas`} />
+      <Bas25D look={look} erkek={1} aci={aci} emotion={d.emotion ?? "notr"} viseme={d.viseme ?? null} kapali={d.kapali ?? 0} lookX={d.lookX ?? 0} lookY={d.lookY ?? 0} isik={1} uid={`${c.uid}-bas`} />
     </g>
   );
 }
@@ -416,7 +416,8 @@ export function Kurye({ P, k, isik, look, bas = {}, uid = "ky", kalin = 1 }: { P
     parcalar.push({ d: dKol, el: <Birlesik key={`kol${kl.s}`} c={c} parcalar={sirali} s={sU} ic={<>{kirislar}</>} maske={omuzMaske} /> });
     const elMer = Lp(kl.el, [0, -0.06, 0]);
     // el, manşetin arkasından çıkar (kolla aynı katman); kameraya doğru uzanmışsa kolun önünde
-    parcalar.push({ d: z(elMer) < z(kl.bilek) - 0.02 ? dKol - 0.0005 : dKol + 0.0005, el: <El2 key={`el${kl.s}`} c={c} k={kl} /> });
+    const elYon = P[kl.s === 1 ? "elL" : "elR"].w > 0.5;
+    parcalar.push({ d: elYon || z(elMer) < z(kl.bilek) - 0.02 ? dKol - 0.0005 : dKol + 0.0005, el: <El2 key={`el${kl.s}`} c={c} k={kl} /> });
   }
 
   // Baş (gövdeden sonra) + yakanın ön yarısı
