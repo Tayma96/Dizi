@@ -22,11 +22,27 @@ export type Tasarim = {
   p: Palet;
   canta?: { renk: string; g: string; koyu: string; kol: 1 | -1 };
   uzunSac?: { renk: string; g: string; uc?: string };
+  sirtCanta?: { renk: string; g: string; yazi?: string };
 };
 
 const look = (idd: string) => castById(idd) as unknown as Look;
 
 export const TASARIM: Record<string, Tasarim> = {
+  maskeli: {
+    id: "maskeli", look: look("kd_maskeli"), erkek: 1, olcek: 1.04, ek: { maske: "#c9966e", sac: "yagli" },
+    geo: { omuzX: 0.17, omuzY: 0.096, kalcaX: 0.095 },
+    govde: [
+      { f: "pel", y: -0.07, rx: 0.18, rz: 0.13 }, { f: "bel", y: 0, rx: 0.178, rz: 0.13 }, { f: "gog", y: 0, rx: 0.19, rz: 0.135 },
+      { f: "gog", y: 0.08, rx: 0.19, rz: 0.13 }, { f: "gog", y: 0.135, rx: 0.13, rz: 0.095 }, { f: "gog", y: 0.158, rx: 0.085, rz: 0.072 },
+    ],
+    omuzR: 0.068, ust: "sweat", ustRenk: "#1c1d22", ustG: "#101114", ust2: "#26272d", ust2G: "#16171b",
+    kol: { u: [0.066, 0.058], o: [0.057, 0.05] },
+    alt: "pantolon", altRenk: "#22242a", altG: "#141518",
+    bac: { u: [0.084, 0.06], b: [0.058, 0.06, 0.05] },
+    ayakL: { tip: "spor", renk: "#151517", g: "#0a0a0b", taban: "#2a2a2e", tabanG: "#1a1a1c" },
+    ayakR: { tip: "spor", renk: "#151517", g: "#0a0a0b", taban: "#2a2a2e", tabanG: "#1a1a1c" },
+    p: { ten: "#3a3b42", tenG: "#26272c", tenK: "#18181c" },
+  },
   kurye: {
     id: "kurye", look: look("kd_kurye_oda"), erkek: 1, olcek: 1,
     geo: { omuzX: 0.162, omuzY: 0.098, kalcaX: 0.093 },
@@ -42,6 +58,7 @@ export const TASARIM: Record<string, Tasarim> = {
     ayakR: { tip: "spor", renk: "#22252a", g: "#131518", taban: "#ebe7df", tabanG: "#b8b2a7" },
     p: { ten: "#e6b48c", tenG: "#cc9870", tenK: "#a8744f" },
   },
+  kuryeKask: null as unknown as Tasarim,
   influencer: {
     id: "influencer", look: look("kd_influencer_oda"), erkek: 0, olcek: 0.94,
     ek: { sac: "perdeli", ruj: "#d8708a", far: "#c9a0d8", kupe: { tip: "halka", renk: "#f2c94c" }, toka: "#ff4a8a" },
@@ -94,6 +111,8 @@ export const TASARIM: Record<string, Tasarim> = {
     canta: { renk: "#8a4a32", g: "#6a3424", koyu: "#3a1a10", kol: 1 },
   },
 };
+
+TASARIM.kuryeKask = { ...TASARIM.kurye, id: "kuryeKask", ek: { kask: { renk: "#17191d", serit: "#f2c230" } }, sirtCanta: { renk: "#1fb3a8", g: "#13807a", yazi: "VINN!" } };
 
 /** Ölçek: sahneyi kök çevresinde küçültmek = kamerayı uzaklaştırmak (izdüşüm aynı). */
 export const olcekKamera = (k: Kamera, kok: V3, s: number): Kamera => (s === 1 ? k : { ...k, poz: add(kok, scl(sub(k.poz, kok), 1 / s)) });
@@ -308,6 +327,23 @@ export function Karakter({ T, P, k: k0, isik, bas = {}, uid = "kr", kalin = 1 }:
       <Vurgu c={c} pts={govde} p3={J.gog.p} s={sG} />
     </g>
   ) });
+
+  // ---------- Sırt çantası (teslimat kutusu) ----------
+  if (T.sirtCanta) {
+    const W = (v: V3) => Lp(J.gog, v);
+    const pts: V3[] = [];
+    for (const x of [-0.21, 0.21]) for (const y of [-0.25, 0.2]) for (const zz of [-0.13, -0.47]) pts.push([x, y, zz]);
+    const kp = yumusat(zarf(pts.map((v) => proj(k, W(v)))), 1);
+    const arkaGor = dot(mAp(J.gog.R, [0, 0, -1]), cam(J.gog.p)) > 0.2;
+    const ym = proj(k, W([0, -0.02, -0.475]));
+    const dC = z(W([0, 0, -0.3]));
+    parcalar.push({ d: arkaGor ? z(J.gog.p) - 0.02 : dC + 0.05, el: (
+      <g key="sc">
+        <Sekil c={c} pts={kp} renk={T.sirtCanta.renk} golge={T.sirtCanta.g} p3={W([0, 0, -0.3])} />
+        {arkaGor && T.sirtCanta.yazi && <text x={ym.x} y={ym.y} fontFamily="Arial Black, Arial" fontWeight={900} fontSize={0.1 * ym.s} fill="#ffe14a" stroke={MUR} strokeWidth={0.008 * ym.s} textAnchor="middle">{T.sirtCanta.yazi}</text>}
+      </g>
+    ) });
+  }
 
   // ---------- Kollar ----------
   for (const kl of [J.kolL, J.kolR]) {

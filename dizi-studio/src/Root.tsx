@@ -25,6 +25,7 @@ import { KdP2Devam } from "./studio/kd/P2Devam";
 import { KDDonerTabla, KDDonusSayfa } from "./studio/kd2/DonerTabla";
 import { KD2Oda, KD2OdaSayfa } from "./studio/kd2/Oda";
 import { KD2P2Uyanis, KD2P2Kareler, KD2P2Ornek2D } from "./studio/kd2/P2Uyanis";
+import { KD2B1Devam, KD2B1Kareler } from "./studio/kd2/B1Devam";
 import { KdDugmeOrnek, KdKanca, KdLogoKare } from "./studio/engine/KirmiziDugme";
 
 export const RemotionRoot: React.FC = () => {
@@ -80,6 +81,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="KD2P2Uyanis" component={KD2P2Uyanis} durationInFrames={728} fps={30} width={1080} height={1920} />
         <Composition id="KD2P2Kareler" component={KD2P2Kareler} durationInFrames={1} fps={30} width={1800} height={1280} />
         <Composition id="KD2P2Ornek2D" component={KD2P2Ornek2D} durationInFrames={1} fps={30} width={1080} height={960} />
+        <Composition id="KD2B1Devam" component={KD2B1Devam} durationInFrames={6030} fps={30} width={1080} height={1920} />
+        <Composition id="KD2B1Kareler" component={KD2B1Kareler} durationInFrames={1} fps={30} width={1800} height={2560} />
         <Composition id="KDLogo" component={KdLogoKare} durationInFrames={1} fps={30} width={1080} height={1920} />
       </Folder>
       <Folder name="Gec-Kaldim-Kizim">

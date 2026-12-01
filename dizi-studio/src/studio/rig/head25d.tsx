@@ -111,6 +111,10 @@ export type BasEk = {
   ruj?: string; far?: string;
   sakalNokta?: number; gidi?: number; kilo?: number; gozAlti?: boolean;
   toka?: string;
+  /** kar maskesi: göz bandı ten rengi; ağız, burun, kaş, kulak gizli */
+  maske?: string;
+  /** motor kaskı: kabuk rengi, vizör (yüz görünür) */
+  kask?: { renk: string; serit: string; vizorAcik?: number };
 };
 
 /** Her açıdan baş: boyun dahil (gövdeden önce değil, gövdeden SONRA çizilir). */
@@ -371,6 +375,11 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
           }
           return <g>{nk}</g>;
         })() : null}
+        {ek.maske && (eyeL.a > 0 || eyeR.a > 0) ? (() => {
+          const xs = [eyeL, eyeR].filter((E) => E.a > 0).map((E) => E.X);
+          const x0 = Math.min(...xs) - 34 * Math.max(0.3, Math.min(eyeL.sx, eyeR.sx) || 0.3), x1 = Math.max(...xs) + 34 * Math.max(0.3, Math.min(eyeL.sx, eyeR.sx) || 0.3);
+          return <rect x={x0} y={180} width={x1 - x0} height={38} rx={16} fill={ek.maske} stroke={OUT} strokeWidth={3} />;
+        })() : null}
         {[[eyeL, false], [eyeR, true]].map(([e, fl], i) => {
           const E = e as typeof eyeL;
           return E.a > 0 ? (
@@ -381,20 +390,20 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
         })}
         {[[brL, false], [brR, true]].map(([b, fl], i) => {
           const B = b as typeof brL;
-          return B.a > 0 ? (
+          return B.a > 0 && !ek.maske ? (
             <g key={i} opacity={B.a}>
               <Brow cx={B.X} cy={160 + 4 * erkek} inner={face.browInner * (1 - 0.3 * erkek)} outer={face.browOuter * (1 - 0.3 * erkek)} lift={face.browLift} color={browColor} thick={6.5 + 3.5 * erkek} squeeze={Math.max(0.15, B.sx)} flip={fl as boolean} />
             </g>
           ) : null;
         })}
         {ek.ruj && mouth.a > 0 ? <ellipse cx={mouth.X} cy={275} rx={15 * Math.max(0.15, mouth.sx)} ry={5.5} fill={ek.ruj} opacity={0.85 * mouth.a} /> : null}
-        {mouth.a > 0 ? (
+        {mouth.a > 0 && !ek.maske ? (
           <g opacity={mouth.a} transform={`translate(${mouth.X} 0) scale(${Math.max(0.15, mouth.sx)} 1)`}>
             <Mouth viseme={viseme} rest={face.mouth} cx={0} cy={274} amp={1.1} />
           </g>
         ) : null}
         {/* burun: önden çizgi */}
-        {noseVis && noseFront.nz > 0 ? (
+        {noseVis && noseFront.nz > 0 && !ek.maske ? (
           <path d={`M ${CX + noseFront.X + 2} 214 Q ${CX + noseFront.X - 4 - Math.sin(f) * 8} 236 ${CX + noseFront.X + 4} 244`} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinecap="round" opacity={(1 - prof) * smooth(0, 0.3, noseFront.nz)} />
         ) : null}
       </g>
@@ -405,7 +414,7 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
         return g > 0 ? <path key={`bk${sd}`} d={`M ${a.X} 236 Q ${m.X} 245 ${e.X} 257`} stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.2 * g * erkek} /> : null;
       }) : null}
       {/* burun profili: silüetin dışına taşar */}
-      {noseVis && prof > 0.01 ? (
+      {noseVis && prof > 0.01 && !ek.maske ? (
         <g opacity={prof}>
           <path d={`M ${CX + nB.X} 206 L ${CX + nT.X} 238 Q ${CX + nT.X + (nN.X - nT.X) * 0.2} 247 ${CX + nN.X} 248 L ${CX + nW.X} 242 Z`} fill={skin} />
           <path d={`M ${CX + nB.X} 206 L ${CX + nT.X} 238 Q ${CX + nT.X + (nN.X - nT.X) * 0.2} 247 ${CX + nN.X} 248`} fill="none" stroke={OUT} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
@@ -478,6 +487,22 @@ export const Bas25D: React.FC<Bas25DProps> = ({ look, aci, emotion = "notr", loo
         const p = proj(sd * 44, hairA(122) + 2, hairC(122) + 2, ringZ(122), phi);
         return p.nz > 0.05 ? <path key={`tk${sd}`} d={`M ${CX + p.X} 128 c -9 -7 -11 -15 -4 -18 c 3 -1 4 1 4 3 c 0 -2 1 -4 4 -3 c 7 3 5 11 -4 18 z`} fill={ek.toka} stroke={OUT} strokeWidth={2.5} transform={`rotate(${sd * 18} ${CX + p.X} 120)`} /> : null;
       }) : null}
+      {ek.kask ? (() => {
+        const vis = eyeL.a > 0 || eyeR.a > 0;
+        const xs = [eyeL, eyeR].filter((E) => E.a > 0).map((E) => E.X);
+        const sxm = Math.max(0.25, Math.min(...[eyeL, eyeR].filter((E) => E.a > 0).map((E) => E.sx), 1));
+        const vx0 = vis ? Math.min(...xs) - 40 * sxm : 0, vx1 = vis ? Math.max(...xs) + 40 * sxm : 0;
+        const kab = `M ${CX - 122} 196 A 122 132 0 1 1 ${CX + 122} 196 L ${CX + 112} 300 Q ${CX} 332 ${CX - 112} 300 Z`;
+        const viz = vis ? ` M ${vx0} 166 L ${vx1} 166 Q ${vx1 + 6} 210 ${vx1 - 4} 262 L ${vx0 + 4} 262 Q ${vx0 - 6} 210 ${vx0} 166 Z` : "";
+        return (
+          <g>
+            <path d={kab + viz} fill={ek.kask.renk} fillRule="evenodd" stroke={OUT} strokeWidth={5} />
+            <path d={`M ${CX - 118} 150 Q ${CX} 60 ${CX + 118} 150`} fill="none" stroke={ek.kask.serit} strokeWidth={10} opacity={0.95} />
+            {vis && <path d={viz.replace(" M", "M")} fill="#0e141c" opacity={0.42 * (1 - (ek.kask.vizorAcik ?? 0))} stroke={OUT} strokeWidth={4} />}
+            {vis && <path d={`M ${vx0 + 10} 175 L ${vx0 + 34} 175 L ${vx0 + 4} 250 Z`} fill="#ffffff" opacity={0.25} />}
+          </g>
+        );
+      })() : null}
       {/* kuyruk önde (arkadan bakışta) + toka */}
       {tail && tail.front ? TailG : null}
       {tail && tail.rVis ? <ellipse cx={tail.root.X} cy={tail.root.Y + 4} rx={15} ry={9} fill={look.outfit.accent ?? "#e05a6a"} stroke={OUT} strokeWidth={3} /> : null}
