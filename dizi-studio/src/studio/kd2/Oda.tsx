@@ -62,12 +62,22 @@ export function OdaArka({ k }: { k: Kamera }) {
     ["sol", [[x0, 0, z0], [x0, 0, z1], [x0, y1, z1], [x0, y1, z0]], "#eaeff2"],
     ["sag", [[x1, 0, z0], [x1, 0, z1], [x1, y1, z1], [x1, y1, z0]], "#e8edf1"],
   ];
+  return (
+    <g>
+      {yuz.map(([ad, pts, renk]) => { const d = duzlem(k, pts); return d ? <path key={ad} d={d} fill={renk} /> : null; })}
+      <OdaUstKatman k={k} />
+    </g>
+  );
+}
+
+/** odanın yüzeylerin üstündeki ayrıntıları: köşe mürekkep çizgileri, tavan ışık panelleri, güvenlik kameraları (final katmanı da yeniden çizer) */
+export function OdaUstKatman({ k }: { k: Kamera }) {
+  const { x0, x1, y1, z0, z1 } = ODA;
   const kose: [V3, V3][] = [];
   for (const x of [x0, x1]) for (const y of [0, y1]) kose.push([[x, y, z0], [x, y, z1]]);
   for (const z of [z0, z1]) { for (const y of [0, y1]) kose.push([[x0, y, z], [x1, y, z]]); for (const x of [x0, x1]) kose.push([[x, 0, z], [x, y1, z]]); }
   return (
     <g>
-      {yuz.map(([ad, pts, renk]) => { const d = duzlem(k, pts); return d ? <path key={ad} d={d} fill={renk} /> : null; })}
       {kose.map(([a, b], i) => { const d = duzlem(k, [a, b], false); return d ? <path key={i} d={d} stroke={MUREKKEP} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} /> : null; })}
       {/* tavanda gömme ışık panelleri (kaynağı belirsiz ışığın tek ipucu) */}
       {[[-1.6, 1.2], [1.6, 1.2], [-1.6, 5.2], [1.6, 5.2], [-1.6, 8.6], [1.6, 8.6]].map(([x, z], i) => {
@@ -95,7 +105,17 @@ export function Kaide({ k, uid, batma = 0 }: { k: Kamera; uid: string; batma?: n
   const { x, z, h: h0, r } = KAIDE;
   const halka0 = (y: number, rr: number) => Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return proj(k, [x + Math.cos(t) * rr, y, z + Math.sin(t) * rr]); });
   // gömülme: gövde yerin altına iner; zeminde kapanan dairesel derz kalır
-  const kuyu = batma > 0 ? <path d={"M" + halka0(0.002, r + 0.025).map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z"} fill={batma >= h0 + 0.08 ? "none" : "#1a1214"} stroke={MUREKKEP} strokeWidth={2} opacity={batma >= h0 + 0.08 ? 0.45 : 1} /> : null;
+  const yolH = (pts: { x: number; y: number }[]) => "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z";
+  const kapandi = batma >= h0 + 0.08;
+  const kuyu = batma > 0 ? (
+    <g>
+      {/* zeminde dairesel kapak çerçevesi; kaide inerken içi karanlık kuyu, inince kapak kapanır (ince çift derz kalır) */}
+      <path d={yolH(halka0(0.002, r + 0.06))} fill="#eef1f3" stroke={MUREKKEP} strokeWidth={kapandi ? 1.4 : 2} opacity={kapandi ? 0.55 : 1} />
+      {!kapandi && <path d={yolH(halka0(0.002, r + 0.025))} fill="#140d0f" stroke={MUREKKEP} strokeWidth={2} />}
+      {!kapandi && <path d={yolH(halka0(-0.06, r + 0.02))} fill="none" stroke="#3a2a2f" strokeWidth={1.5} opacity={0.8} />}
+      {kapandi && <path d={yolH(halka0(0.002, r + 0.025))} fill="none" stroke={MUREKKEP} strokeWidth={1.1} opacity={0.45} />}
+    </g>
+  ) : null;
   if (h0 + 0.07 - batma <= 0.01) return kuyu;
   const h = h0 - batma;
   const halkaP = (y: number, rr: number) => halka0(Math.max(0, y), rr);

@@ -4,7 +4,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { V3, Kamera, kamera, lerp, clamp, yumus5, add, sub, scl, proj } from "./uc";
 import { Karakter, TASARIM, olcekKamera } from "./karakter";
-import { OdaArka, Kaide, ODA_ISIK } from "./Oda";
+import { OdaArka, OdaUstKatman, Kaide, ODA_ISIK } from "./Oda";
 import { SalonArka, MarketArka, Minibus, CaddeArka, YayinArka, Duz, Kutu, MUR } from "./setler";
 import { PI, Kar, sal, gec, canlandir, konus, AYAKTA, YERDE_OTUR, DIZ_COK, OTUR, YURU, poz, noktaP, kadraj, yereKoy, KALKIS_ARA, iskelet } from "./anim";
 import type { Poz } from "./kurye";
@@ -48,11 +48,16 @@ function odaGobekli(f: number): Kar {
   if (f >= F(42.2)) { emo = "saskin"; vis = ag(f, "sive_02", "gobek_04", "final_03", "final_05"); P.basYaw = 0.3; }
   if (f >= F(57.8)) { emo = "uzgun"; }
   if (f >= F(162)) emo = "ofkeli";
-  if (f >= F(172.5)) emo = "sok";
+  if (f >= F(171.0)) { // öne eğilip gömülen kaideyi izler → tok seste geriye irkilir, elleri havada → başı düğmeleri dolaşır
+    const geri = { belEg: -0.18, kolL: { on: 0.5, yan: 0.5, dirsek: 0.9 }, kolR: { on: 0.45, yan: 0.45, dirsek: 0.9 } };
+    const bak = (yaw: number, eg: number) => poz({ ...geri, belEg: -0.12, basYaw: yaw, basEg: eg }, otur);
+    P = gec(f, [[F(171.0), otur], [F(171.9), poz({ belEg: 0.15, basEg: 0.25, basYaw: 0.1 }, otur)], [F(175.25), poz({ belEg: 0.18, basEg: 0.3, basYaw: 0.1 }, otur)], [F(175.45), poz({ ...geri, basEg: -0.1 }, otur)], [F(176.9), bak(0.6, -0.25)], [F(178.6), bak(-0.5, -0.35)], [F(180.3), bak(0.15, -0.45)], [F(182.4), bak(0.1, -0.45)], [F(183.1), bak(-0.35, 0.0)], [F(185.2), bak(-0.3, 0.05)], [F(186.4), otur]]);
+    emo = f < F(175.3) ? "korkmus" : "sok";
+  }
   if (f >= F(186.6)) { // geriye yaslanır, eli yerdeki düğmeye gelir → arkasındaki duvarda bölme açılır → terlik ayağının dibine
     const irk = poz({ kolR: { on: 0.15, yan: 0.45, dirsek: 0.7 }, basYaw: 0.75, belEg: 0.05 }, otur);
     const bak = poz({ belEg: 0.2, basEg: 0.25, kolR: { on: 0.9, dirsek: 0.4 } }, otur);
-    P = gec(f, [[F(186.9), otur], [F(187.35), GOB_BAS], [F(187.95), GOB_BAS], [F(188.2), irk], [F(188.65), bak]]);
+    P = gec(f, [[F(186.9), otur], [F(187.35), GOB_BAS], [F(187.95), GOB_BAS], [F(188.2), irk], [F(188.65), bak], [F(190.7), bak], [F(191.4), poz({ belEg: 0.08, basEg: -0.02, basYaw: 0.15, kolR: { on: 0.9, dirsek: 0.4 } }, otur)]]);
     emo = f < F(187.7) ? "korkmus" : "saskin";
   }
   return kar(P, emo, vis);
@@ -81,7 +86,11 @@ function odaTeyze(f: number): Kar {
   if (f >= F(53)) { P = gec(f, [[F(53), canta(AYAKTA([0.55, 0, 3.6], PI + 0.9))], [F(54.4), otur]]); emo = "notr"; vis = ag(f, "oda_07", "teyze_01", "teyze_02", "final_04"); }
   if (f >= F(155)) { const uz = poz({ kolR: { on: 1.0, yan: 0.1, ic: 0.3, dirsek: 0.4 } }, otur); P = gec(f, [[F(154.8), otur], [F(155.6), uz], [F(157), otur]]); }
   if (f >= F(165)) { emo = "soguk"; lookX = 0.6; }
-  if (f >= F(172.5)) { emo = "notr"; lookX = -0.3; } // tepki vermeyen tek kişi
+  if (f >= F(172.5)) { // tepki vermeyen tek kişi: başı kıpırdamaz, yalnız gözleri yükselen düğmeleri sakin sakin izler
+    emo = "notr";
+    const g = (a: number, b: number, x0: number, x1: number) => lerp(x0, x1, yumus5(clamp((f - F(a)) / (F(b) - F(a)), 0, 1)));
+    lookX = f < F(178.5) ? g(176.0, 178.5, -0.3, 0.25) : g(179.5, 181.5, 0.25, -0.3);
+  }
   let lookY = 0;
   if (f >= F(194.1)) { // sakin sakin köşedeki kameraya bakar
     const yuk = poz({ basEg: -0.3, basYaw: 0.3 }, P);
@@ -121,8 +130,22 @@ function odaKiz(f: number): Kar {
     emo = f < F(170.1) ? "kararli" : "korkmus";
   }
   let lookY = 0;
-  if (f >= F(172.5)) { // geri adım → topuğu zemindeki düğmeye basar → tavanda bölme açılır → ördek düşer
-    const dur = AYAKTA(KIZ_K0, KIZ_Y);
+  if (f >= F(170.9)) { // basar → elini çeker, kaidenin gömülüşünü izler → tok seste irkilir → başı düğmeleri dolaşır → ayaklarının dibine bakar
+    const kos = AYAKTA(KIZ_K0, PI / 2 + 0.3);
+    const bas = poz({ kolR: { on: 1.25, yan: -0.05, dirsek: 0.15, kivrim: 0.2 }, belEg: 0.3, basEg: 0.2 }, kos);
+    const govde = (o: Parameters<typeof poz>[0]) => poz(o, AYAKTA(KIZ_K0, 1.75));
+    const gogus = { kolL: { on: 0.9, yan: 0.25, ic: 0.6, dirsek: 1.9, kivrim: 0.6 }, kolR: { on: 0.95, yan: 0.25, ic: 0.6, dirsek: 1.95, kivrim: 0.6 } };
+    const cekil = govde({ kolR: { on: 0.55, yan: 0.15, ic: 0.5, dirsek: 1.7, kivrim: 0.5 }, kolL: { on: 0.3, yan: 0.15, ic: 0.4, dirsek: 1.1 }, belEg: -0.06, basEg: 0.4, basYaw: -0.35 });
+    const cekil2 = govde({ ...cekil, belEg: 0.04, basEg: 0.55, basYaw: -0.4 });
+    const irkil = govde({ ...gogus, belEg: -0.12, basEg: -0.05, basYaw: 0 });
+    const bak = (yaw: number, eg: number) => govde({ ...gogus, belEg: -0.08, basEg: eg, basYaw: yaw });
+    P = gec(f, [[F(170.9), bas], [F(171.6), cekil], [F(174.6), cekil2], [F(175.25), cekil2], [F(175.45), irkil], [F(176.6), bak(0.6, -0.2)], [F(177.9), bak(-0.65, -0.1)], [F(179.3), bak(0.1, -0.5)], [F(180.9), bak(0.05, -0.5)], [F(182.0), bak(-0.3, 0.35)], [F(183.5), bak(-0.25, 0.3)], [F(183.95), poz(gogus, AYAKTA(KIZ_K0, KIZ_Y))]]);
+    emo = f < F(175.3) ? "korkmus" : "dehset";
+    lookY = f < F(175.3) ? 0.45 : f < F(176.4) ? 0 : f < F(178.9) ? -0.25 : f < F(181.5) ? -0.6 : 0.4;
+    lookX = 0;
+  }
+  if (f >= F(183.95)) { // geri adım → topuğu zemindeki düğmeye basar → tavanda bölme açılır → ördek düşer
+    const dur = poz({ kolL: { on: 0.9, yan: 0.25, ic: 0.6, dirsek: 1.9, kivrim: 0.6 }, kolR: { on: 0.95, yan: 0.25, ic: 0.6, dirsek: 1.95, kivrim: 0.6 } }, AYAKTA(KIZ_K0, KIZ_Y));
     const yukari = poz({ basEg: -0.4, belEg: -0.1 }, KIZ_ADIM);
     const kaldir = poz({ bacR: { on: -0.1, diz: 1.0, bilek: 0.45 }, basEg: -0.4, belEg: -0.05 }, KIZ_ADIM);
     const irk = poz({ basEg: 0.35, belEg: 0.12, kolL: { on: 0.9, yan: 0.3, dirsek: 1.7 }, kolR: { on: 0.85, yan: 0.3, dirsek: 1.8 } }, AYAKTA(KIZ_ADIM_KOK, KIZ_ADIM_Y));
@@ -159,8 +182,16 @@ function odaKurye(f: number): Kar {
     emo = "kararli"; vis = ag(f, "final_01");
     if (f > F(167.4)) P = AYAKTA([-0.95, 0, 4.7], PI / 2 - 0.35);
   }
-  if (f >= F(172.5)) {
-    const d = AYAKTA([-0.95, 0, 4.7], PI / 2 - 1.0);
+  if (f >= F(171.0)) { // gömülen kaideyi izler → tok seste irkilir (sol kolu yarım, kıza doğru) → başı duvarları, tavanı dolaşır
+    const yer: V3 = [-0.95, 0, 4.7];
+    const g = (yaw: number, o: Parameters<typeof poz>[0]) => poz(o, AYAKTA(yer, yaw));
+    const kalk = { kolL: { on: 0.55, yan: 0.3, ic: 0.2, dirsek: 1.2, kivrim: 0.5 }, kolR: { on: 0.5, yan: 0.35, ic: 0.3, dirsek: 1.35, kivrim: 0.5 } };
+    const bak = (yaw: number, eg: number) => g(1.3, { ...kalk, belEg: -0.06, basEg: eg, basYaw: yaw });
+    P = gec(f, [[F(171.0), AYAKTA(yer, PI / 2 - 0.35)], [F(171.9), g(1.45, { kolL: { on: 0.35, yan: 0.2, dirsek: 0.6 }, basEg: 0.4, basYaw: 0.4 })], [F(174.8), g(1.45, { kolL: { on: 0.3, yan: 0.2, dirsek: 0.55 }, basEg: 0.55, basYaw: 0.45, belEg: 0.05 })], [F(175.25), g(1.45, { kolL: { on: 0.3, yan: 0.2, dirsek: 0.55 }, basEg: 0.55, basYaw: 0.45, belEg: 0.05 })], [F(175.45), g(1.35, { ...kalk, belEg: -0.12, basEg: -0.05 })], [F(176.8), bak(-0.6, -0.3)], [F(178.4), bak(0.5, -0.15)], [F(180.0), bak(0.0, -0.45)], [F(181.0), bak(0.05, -0.45)], [F(181.8), bak(-0.35, -0.05)], [F(183.0), bak(-0.3, 0.0)]]);
+    emo = f < F(175.3) ? "korkmus" : "dehset";
+  }
+  if (f >= F(183.0)) {
+    const d = poz({ kolL: { on: 0.55, yan: 0.3, ic: 0.2, dirsek: 1.2, kivrim: 0.5 }, kolR: { on: 0.5, yan: 0.35, ic: 0.3, dirsek: 1.35, kivrim: 0.5 }, belEg: -0.06, basYaw: -0.3 }, AYAKTA([-0.95, 0, 4.7], 1.3));
     P = gec(f, [[F(185.15), d], [F(185.45), poz({ basEg: -0.35 }, d)], [F(186.05), poz({ basEg: -0.35 }, d)], [F(186.35), poz({ basEg: 0.25, belEg: 0.08 }, d)]]);
     emo = "dehset";
   }
@@ -294,124 +325,328 @@ const bolmeAcik = (h: Hx, f: number) =>
   h === ORDEK_BOLME ? rampa(f, 185.1, 185.2) * (1 - rampa(f, 185.42, 185.55))
   : h === TERLIK_BOLME ? rampa(f, 187.7, 187.8) * (1 - rampa(f, 188.02, 188.15)) : 0;
 
-const ISIK_Y: V3 = [0.35, 0.85, -0.4];
-const tonla = (nn: V3) => { const d = nn[0] * ISIK_Y[0] + nn[1] * ISIK_Y[1] + nn[2] * ISIK_Y[2]; return d > 0.55 ? "#fbfcfd" : d > 0.15 ? "#e6ebef" : d > -0.2 ? "#d3dbe1" : "#c2ccd4"; };
-/** yerleşik düğme: altıgen taban (pahlı) + kırmızı kapak + halka + sayaç */
-function Dugme({ k, h, c, bas, yan, sayi }: { k: Kamera; h: Hx; c: number; bas: number; yan: number; sayi: number }) {
+// ---- final görsel tasarım (2D: mürekkep kontur + düz/cel renk). Referans: parlak beyaz oda, kırmızı ışık, parlak zemin.
+const d3 = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const x3 = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const n3 = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+type P2 = { x: number; y: number };
+/** dışbükey zarf (silindir kapağın yan yüzü için) */
+const zarfL = (pts: P2[]): P2[] => {
+  const p = [...pts].sort((a, b) => a.x - b.x || a.y - b.y);
+  if (p.length < 3) return p;
+  const cr = (o: P2, a: P2, b: P2) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lo: P2[] = [], up: P2[] = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const yolP = (pts: P2[]) => (pts.length < 2 ? "" : "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L") + "Z");
+const ISIK_Y: V3 = n3([0.35, 0.85, -0.4]);
+const tonla = (nn: V3) => { const d = d3(nn, ISIK_Y); return d > 0.6 ? "#fbfcfd" : d > 0.3 ? "#f0f3f5" : d > 0.0 ? "#e2e7eb" : d > -0.35 ? "#d3dae0" : "#c4cdd5"; };
+/** düğme ışığının nefesi (yanıp sönmez; hafifçe soluk alır) */
+const parla = (h: Hx, f: number) => 0.8 + 0.2 * Math.cos((f + h.sira * 7) * 0.12);
+
+// 7 parçalı LED rakamlar (a,b,c,d,e,f,g)
+const SEG7 = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f];
+const SEG_P: [number, number][][] = (() => {
+  const w = 0.62, t = 0.16, g = 0.025;
+  const yat = (x0: number, x1: number, y: number): [number, number][] => [[x0 + g, y], [x0 + g + t / 2, y - t / 2], [x1 - g - t / 2, y - t / 2], [x1 - g, y], [x1 - g - t / 2, y + t / 2], [x0 + g + t / 2, y + t / 2]];
+  const dik = (x: number, y0: number, y1: number): [number, number][] => [[x, y0 + g], [x + t / 2, y0 + g + t / 2], [x + t / 2, y1 - g - t / 2], [x, y1 - g], [x - t / 2, y1 - g - t / 2], [x - t / 2, y0 + g + t / 2]];
+  const L = t / 2, R = w - t / 2, T = t / 2, M = 0.5, B = 1 - t / 2;
+  return [yat(L, R, T), dik(R, T, M), dik(R, M, B), yat(L, R, B), dik(L, M, B), dik(L, T, M), yat(L, R, M)];
+})();
+/** 3D'de LED sayaç: merkez o, sağ R, yukarı U (birim), genişlik w, yükseklik hh (metre). yanik: 0 sönük, 1 yanık */
+function Led({ k, o, R, U, w, hh, sayi, yanik, kontur = 1 }: { k: Kamera; o: V3; R: V3; U: V3; w: number; hh: number; sayi: number; yanik: number; kontur?: number }) {
+  const P = (x: number, y: number) => proj(k, add(add(o, scl(R, x)), scl(U, y)));
+  const kose = [P(-w / 2, hh / 2), P(w / 2, hh / 2), P(w / 2, -hh / 2), P(-w / 2, -hh / 2)];
+  const ekH = Math.hypot(kose[3].x - kose[0].x, kose[3].y - kose[0].y);
+  if (ekH < 1.2) return null;
+  const ekran = <path d={yolP(kose)} fill="#111215" stroke={MUR} strokeWidth={kontur} strokeLinejoin="round" />;
+  if (ekH < 6) {
+    const a = P(-w * 0.32, 0), b = P(w * 0.32, 0);
+    return <g>{ekran}{yanik > 0 && <path d={`M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`} stroke="#ff2f3c" strokeWidth={Math.max(0.8, ekH * 0.42)} strokeDasharray={`${(Math.hypot(b.x - a.x, b.y - a.y) / 3.6).toFixed(1)} ${(Math.hypot(b.x - a.x, b.y - a.y) / 9).toFixed(1)}`} opacity={yanik} />}</g>;
+  }
+  const dh = hh * 0.72, sx = 1.3, ara = dh * 0.86 * sx, s = String(Math.max(0, Math.min(999, sayi))).padStart(3, "0");
+  let on = "", off = "";
+  for (let i = 0; i < 3; i++) {
+    const bits = SEG7[+s[i]], cx = (i - 1) * ara;
+    SEG_P.forEach((poly, j) => {
+      const d = yolP(poly.map(([px, py]) => P(cx + (px - 0.31 + (0.5 - py) * 0.1) * dh * sx, (0.5 - py) * dh)));
+      if ((bits >> j) & 1) on += d; else off += d;
+    });
+  }
+  return (
+    <g>
+      {ekran}
+      <path d={off} fill="#3b0c12" />
+      {yanik > 0 && <path d={on} fill="#ff2e3b" stroke="#ff4652" strokeOpacity={0.45} strokeWidth={Math.max(0.6, ekH * 0.07)} opacity={yanik} />}
+      {yanik > 0 && ekH > 14 && <path d={on} fill="#ffb0b5" opacity={0.35 * yanik} transform={`translate(0 ${(-ekH * 0.01).toFixed(1)})`} />}
+    </g>
+  );
+}
+
+/** yerleşik düğme: pahlı beyaz altıgen taban + kırmızı silindir kapak + kapağı saran parlayan halka + kendi LED sayacı.
+ *  zeminde sayaç tabanın kameraya bakan yan yüzünde; duvar/tavanda kapağın altında (plaka üstünde). yansima: parlak zemindeki ayna görüntüsü */
+function Dugme({ k, h, c, bas, yan, sayi, yansima = false }: { k: Kamera; h: Hx; c: number; bas: number; yan: number; sayi: number; yansima?: boolean }) {
   const pz = proj(k, h.c);
   if (pz.z < 0.25 || c <= 0) return null;
   const zemin = h.yuz === "zemin";
-  const R0 = 0.19, R1 = 0.165, H = (zemin ? 0.1 : 0.07) * c;
-  const kapU = zemin ? 0 : 0.045, kapR = 0.085;
-  const alt = cokgen(h, R0, 0.001), ust = cokgen(h, R1, H);
+  if (yansima && !zemin) return null;
+  const sg = yansima ? -1 : 1;
+  // yerel çerçeve: A (yan), B (plakanın "yukarısı"), N (yüzey normali)
+  const A = h.eu, B = h.ev, N = h.n; // tavanda B kameraya yakın taraf: kapak üstte, sayaç altta görünür
+  const Q = (a: number, b: number, dn: number): V3 => add(add(add(h.c, scl(A, a)), scl(B, b)), scl(N, dn * sg));
   const kamYon = (q: V3) => sub(k.poz, q);
-  const yanlar = alt.map((a, i) => {
-    const b = alt[(i + 1) % 6], c2 = ust[(i + 1) % 6], d = ust[i];
-    const m = scl(add(a, c2), 0.5), nn = sub(scl(add(a, b), 0.5), h.c);
-    const nl = Math.hypot(...nn); const nN: V3 = [nn[0] / nl, nn[1] / nl, nn[2] / nl];
-    const v = kamYon(m); const gor = nN[0] * v[0] + nN[1] * v[1] + nN[2] * v[2] > 0;
-    return { pts: [a, b, c2, d], gor, nN, m };
+  const ra = zemin ? 0.2 : 0.18, rb = 0.2, a0 = zemin ? PI / 6 : 0;
+  const Hv = (zemin ? 0.07 : 0.03) * c, H = (zemin ? 0.096 : 0.05) * c, pah = zemin ? 0.84 : 0.88;
+  const hx = (s: number, dn: number) => Array.from({ length: 6 }, (_, i) => { const t = a0 + (i * PI) / 3; return Q(Math.cos(t) * ra * s, Math.sin(t) * rb * s, dn); });
+  const alt = hx(1, 0.001), orta = hx(1, Hv), ust = hx(pah, H);
+  const isik = clamp((c - 0.86) / 0.14, 0, 1); // yükselme bitince ışıklar yanar
+  const yuzler = alt.map((_, i) => {
+    const j = (i + 1) % 6;
+    const nn = n3(sub(scl(add(alt[i], alt[j]), 0.5), Q(0, 0, 0.001)));
+    const np = n3(add(scl(nn, 0.5), scl(N, 0.86 * sg)));
+    const dik = [alt[i], alt[j], orta[j], orta[i]], pa = [orta[i], orta[j], ust[j], ust[i]];
+    const md = scl(add(add(dik[0], dik[1]), add(dik[2], dik[3])), 0.25), mp = scl(add(add(pa[0], pa[1]), add(pa[2], pa[3])), 0.25);
+    return { dik, pa, nn, np, md, gd: d3(nn, kamYon(md)) > 0, gp: d3(np, kamYon(mp)) > 0 };
   });
-  // sayaç: zeminde kameraya en çok bakan yan yüzde; duvar/tavanda ön yüzde kapağın altında
-  const lcdPts: V3[] = (() => {
-    if (zemin) {
-      const y = yanlar.filter((q) => q.gor).sort((p, q) => { const vp = kamYon(p.m), vq = kamYon(q.m); return (q.nN[0] * vq[0] + q.nN[2] * vq[2]) / Math.hypot(vq[0], vq[2]) - (p.nN[0] * vp[0] + p.nN[2] * vp[2]) / Math.hypot(vp[0], vp[2]); })[0];
-      if (!y) return [];
-      const [a, b, c2, d] = y.pts; const L = (t: number, s: number) => add(add(add(scl(a, (1 - t) * (1 - s)), scl(b, t * (1 - s))), scl(c2, t * s)), scl(d, (1 - t) * s));
-      return [L(0.12, 0.22), L(0.88, 0.22), L(0.88, 0.8), L(0.12, 0.8)].map((q) => add(q, scl(y.nN, 0.003)));
-    }
-    return [hp(h, -0.095, -0.06, H + 0.002), hp(h, 0.095, -0.06, H + 0.002), hp(h, 0.095, -0.125, H + 0.002), hp(h, -0.095, -0.125, H + 0.002)];
-  })();
-  const lp = lcdPts.map((q) => proj(k, q));
-  const lcdH = lp.length ? Math.hypot(lp[3].x - lp[0].x, lp[3].y - lp[0].y) : 0;
-  const lcdW = lp.length ? Math.hypot(lp[1].x - lp[0].x, lp[1].y - lp[0].y) : 0;
-  const kapUst = H + lerp(0.04, 0.006, bas);
-  const kap = (dn: number, r: number) => cokgen(h, r, dn, 18, 0, 0, kapU);
-  const lp0 = lp.length ? { x: (lp[0].x + lp[1].x + lp[2].x + lp[3].x) / 4, y: (lp[0].y + lp[1].y + lp[2].y + lp[3].y) / 4 } : null;
-  let aci = lp.length ? (Math.atan2(lp[1].y - lp[0].y, lp[1].x - lp[0].x) * 180) / PI : 0;
-  if (aci > 90) aci -= 180; else if (aci < -90) aci += 180;
+  const kapB = zemin ? 0 : 0.05, kapR = zemin ? 0.09 : 0.08;
+  const halka = (r: number, dn: number, n = 22) => Array.from({ length: n }, (_, i) => { const t = (i / n) * PI * 2; return Q(Math.cos(t) * r, kapB + Math.sin(t) * r, dn); });
+  const kapUst = H + lerp(zemin ? 0.044 : 0.034, 0.008, bas) * c;
+  const pp = (l: V3[]) => l.map((q) => proj(k, q));
+  const kapYan = zarfL([...pp(halka(kapR, H + 0.001)), ...pp(halka(kapR * 0.97, kapUst))]);
+  const sonuk = isik < 1;
+  if (yansima) {
+    // parlak zeminde ayna görüntüsü: yan yüzler + kapak + aşağı uzanan kırmızı ışık izi
+    const w = n3([k.sag[0], 0, k.sag[2]]);
+    const iz = [add(h.c, scl(w, -0.1)), add(h.c, scl(w, 0.1)), add(add(h.c, scl(w, 0.05)), [0, -0.75, 0]), add(add(h.c, scl(w, -0.05)), [0, -0.75, 0])];
+    return (
+      <g opacity={0.38 * c}>
+        {yuzler.filter((q) => q.gd).map((q, i) => <Duz key={i} k={k} pts={q.dik} renk={tonla(q.nn)} kontur={0} />)}
+        <path d={yolP(kapYan)} fill="#c0141f" />
+        {isik > 0 && <Duz k={k} pts={iz} renk="url(#fkYans)" kontur={0} op={isik * (0.8 + 0.6 * yan)} />}
+      </g>
+    );
+  }
+  // sayaç yerleşimi
+  let led: { o: V3; R: V3; U: V3; w: number; hh: number } | null = null;
+  if (zemin) {
+    const y = yuzler.filter((q) => q.gd).sort((p, q) => { const vp = n3(kamYon(p.md)), vq = n3(kamYon(q.md)); return d3(q.nn, vq) - d3(p.nn, vp); })[0];
+    if (y && H > 0.04) led = { o: add(y.md, scl(y.nn, 0.003)), R: x3(N, y.nn), U: N, w: 0.14, hh: Hv * 0.66 };
+  } else if (H > 0.02) led = { o: Q(0, -0.085, H + 0.002), R: x3(B, N), U: B, w: 0.13, hh: 0.046 };
+  const parilti = halka(zemin ? 0.44 : 0.36, 0.002, 18);
   return (
     <g>
-      <Duz k={k} pts={cokgen(h, 0.34, 0.001, 18, 0)} renk="#ff2a3a" kontur={0} op={0.1 * yan * c} />
-      {c < 1 && <Duz k={k} pts={cokgen(h, R0 + 0.015, 0.001)} renk="#140c0e" kontur={1.2} />}
-      {yanlar.filter((q) => q.gor).map((q, i) => <Duz key={i} k={k} pts={q.pts} renk={tonla(q.nN)} kontur={1.3} />)}
-      <Duz k={k} pts={ust} renk="#f7f9fa" kontur={1.5} />
-      {c > 0.85 && <Duz k={k} pts={kap(H + 0.001, 0.118)} renk="#ff3442" kontur={0} op={0.45 + 0.35 * yan} />}
-      {[H + 0.002, lerp(H, kapUst, 0.4), lerp(H, kapUst, 0.75)].map((dn, i) => <Duz key={`k${i}`} k={k} pts={kap(dn, kapR)} renk="#93101a" kontur={0} />)}
-      <Duz k={k} pts={kap(kapUst, kapR)} renk={c < 0.85 ? "#7a1016" : bas > 0.5 ? "#b0121c" : "#e3212b"} kontur={1.4} />
-      <Duz k={k} pts={cokgen(h, 0.024, kapUst + 0.001, 10, 0, -0.028, kapU + 0.028)} renk="#ffffff" kontur={0} op={(0.3 + 0.35 * yan) * (1 - bas) * c} />
-      {lp.length === 4 && lcdH > 2 && <path d={`M${lp.map((q) => `${q.x} ${q.y}`).join("L")}Z`} fill="#141518" stroke={MUR} strokeWidth={1} />}
-      {lp0 && lcdH > 6 && c > 0.9 && (
-        <text x={lp0.x} y={lp0.y} transform={`rotate(${aci} ${lp0.x} ${lp0.y})`} textAnchor="middle" dominantBaseline="central" fontFamily="monospace" fontWeight={700} fontSize={lcdH * 0.82} textLength={lcdW * 0.84} lengthAdjust="spacingAndGlyphs" fill="#ff3a3a">{String(sayi).padStart(3, "0")}</text>
-      )}
+      {isik > 0 && <Duz k={k} pts={parilti} renk="url(#fkParilti)" kontur={0} op={isik * (0.5 + 0.5 * yan)} />}
+      {c < 1 && <Duz k={k} pts={hx(1.08 * Math.min(1, c * 4), 0.0005)} renk="#170d10" kontur={1.2} />}
+      {yuzler.filter((q) => q.gd).map((q, i) => <Duz key={`d${i}`} k={k} pts={q.dik} renk={tonla(q.nn)} kontur={1.3} />)}
+      {yuzler.filter((q) => q.gp).map((q, i) => <Duz key={`p${i}`} k={k} pts={q.pa} renk={tonla(q.np)} kontur={1.1} />)}
+      <Duz k={k} pts={ust} renk={tonla(N)} kontur={1.4} />
+      {/* kapağı saran ışık halkası: dışta kırmızı, içte açık pembe-beyaz */}
+      {isik > 0 && <Duz k={k} pts={halka(0.126, H + 0.001)} renk="#ff3346" kontur={0} op={isik * (0.55 + 0.4 * yan)} />}
+      {isik > 0 && <Duz k={k} pts={halka(0.108, H + 0.0015)} renk="#ffe3e6" kontur={0} op={isik * (0.55 + 0.45 * yan)} />}
+      <Duz k={k} pts={halka(0.128, H + 0.0012)} renk="none" kontur={0.9} op={0.6} />
+      <path d={yolP(kapYan)} fill={sonuk ? "#6e0f15" : "url(#fkKapak)"} stroke={MUR} strokeWidth={1.4} strokeLinejoin="round" />
+      <Duz k={k} pts={halka(kapR * 0.97, kapUst)} renk={sonuk ? "#7f1219" : bas > 0.5 ? "#b3121c" : "#e3202b"} kontur={1.3} />
+      {!sonuk && <Duz k={k} pts={halka(kapR * 0.74, kapUst + 0.0005, 18)} renk={bas > 0.5 ? "#c21822" : "#ef3540"} kontur={0} />}
+      {!sonuk && <Duz k={k} pts={Array.from({ length: 10 }, (_, i) => { const t = (i / 10) * PI * 2; return Q(-0.03 + Math.cos(t) * 0.026, kapB + 0.028 + Math.sin(t) * 0.012, kapUst + 0.001); })} renk="#ffffff" kontur={0} op={0.7 * (1 - bas)} />}
+      {led && <Led k={k} {...led} sayi={sayi} yanik={isik > 0.9 ? 1 : 0} />}
     </g>
   );
 }
+/** altıgen gizli bölme: kapak altı yaprak gibi kenarlara çekilir (iris), içi derin ve karanlık, dipte kırmızı lamba */
 function Bolme({ k, h, a }: { k: Kamera; h: Hx; a: number }) {
   if (a <= 0 || proj(k, h.c).z < 0.25) return null;
+  const r = 0.24, der = 0.2;
+  const delik = cokgen(h, r, 0.003), dip = cokgen(h, r * 0.86, -der);
+  const cid = `bolme-${h.yuz}-${Math.round(h.c[0] * 100)}-${Math.round(h.c[2] * 100)}`;
+  const kamYon = (q: V3) => sub(k.poz, q);
+  const icYuz = delik.map((p, i) => {
+    const j = (i + 1) % 6, q = [delik[i], delik[j], dip[j], dip[i]];
+    const nIc = n3(sub(h.c, scl(add(delik[i], delik[j]), 0.5)));
+    return { q, gor: d3(nIc, kamYon(scl(add(q[0], q[2]), 0.5))) > 0, ton: i % 2 ? "#2c2427" : "#3b3135" };
+  });
+  const yaprak = delik.map((_, i) => {
+    const j = (i + 1) % 6, m = scl(add(delik[i], delik[j]), 0.5), dir = n3(sub(m, add(h.c, scl(h.n, 0.003))));
+    const kay = scl(dir, a * r * 1.05);
+    return [add(h.c, add(scl(h.n, 0.004), kay)), add(delik[i], kay), add(delik[j], kay)].map((q) => add(q, scl(h.n, 0.001)));
+  });
+  const dp = delik.map((q) => proj(k, q));
   return (
     <g>
-      <Duz k={k} pts={cokgen(h, 0.26 * a, 0.003)} renk="#3b0d13" kontur={1.8} />
-      <Duz k={k} pts={cokgen(h, 0.21 * a, 0.004)} renk="#060203" kontur={0} />
-      <Duz k={k} pts={cokgen(h, 0.07 * a, 0.005, 12, 0)} renk="#ff2a2a" kontur={0} op={0.3} />
+      <clipPath id={cid}><path d={yolP(dp)} /></clipPath>
+      <Duz k={k} pts={cokgen(h, r * 1.12, 0.002)} renk="#dfe4e8" kontur={1.4} />
+      <g clipPath={`url(#${cid})`}>
+        <path d={yolP(dp)} fill="#0c0708" />
+        {icYuz.filter((q) => q.gor).map((q, i) => <Duz key={i} k={k} pts={q.q} renk={q.ton} kontur={1} />)}
+        <Duz k={k} pts={dip} renk="#120a0c" kontur={1} />
+        <Duz k={k} pts={cokgen(h, 0.06, -der + 0.002, 12, 0)} renk="#ff2a36" kontur={0.8} op={0.9} />
+        <Duz k={k} pts={cokgen(h, 0.16, -der + 0.001, 12, 0)} renk="url(#fkParilti)" kontur={0} op={0.9} />
+        {yaprak.map((q, i) => <Duz key={`y${i}`} k={k} pts={q} renk={i % 2 ? "#e9edf0" : "#f4f6f8"} kontur={1.1} />)}
+      </g>
+      <path d={yolP(dp)} fill="none" stroke={MUR} strokeWidth={1.6} strokeLinejoin="round" />
     </g>
   );
 }
-// büyük çokgen panel derzleri (duvar, tavan) ve kare zemin fayansları
-const PANEL_DERZ: [V3, V3][] = (() => {
-  const out: [V3, V3][] = [];
-  for (const yuz of ["arka", "on", "sol", "sag", "tavan"] as Yuz[]) {
-    const Y = YUZLER[yuz], du = 1.9, dv = yuz === "tavan" ? 2.0 : 1.25;
-    const nu = Math.ceil((Y.u[1] - Y.u[0]) / du), nv = Math.ceil((Y.v[1] - Y.v[0] + 0.6) / dv);
-    const P = (i: number, j: number): V3 => {
-      const u = Y.u[0] - 0.2 + i * du, v = Y.v[0] - 0.3 + j * dv;
-      const ic = i > 0 && i < nu && j > 0 && j < nv;
-      const jit = ic ? 0.45 : 0;
-      return Y.yer(u + (hash([u, v, 1]) - 0.5) * jit, v + (hash([v, u, 2]) - 0.5) * jit * 0.6);
-    };
-    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
-      if (i < nu) out.push([P(i, j), P(i + 1, j)]);
-      if (j < nv) out.push([P(i, j), P(i, j + 1)]);
-      if (i < nu && j < nv && hash([i, j, yuz.length]) > 0.55) out.push(hash([j, i, 3]) > 0.5 ? [P(i, j), P(i + 1, j + 1)] : [P(i + 1, j), P(i, j + 1)]);
+// büyük düzensiz çokgen panel derzleri (duvar, tavan) ve kare zemin fayansları — [a, b, tür] (0: duvar/tavan, 1: zemin)
+const DERZ_ALAN: Record<"arka" | "on" | "sol" | "sag" | "tavan", { yer: (u: number, v: number) => V3; u: [number, number]; v: [number, number] }> = {
+  arka: { yer: (u, v) => [u, v, 9.998], u: [-4, 4], v: [0, 3.6] },
+  on: { yer: (u, v) => [-u, v, -1.998], u: [-4, 4], v: [0, 3.6] },
+  sol: { yer: (u, v) => [3.998, v, u], u: [-2, 10], v: [0, 3.6] },
+  sag: { yer: (u, v) => [-3.998, v, -u], u: [-10, 2], v: [0, 3.6] },
+  tavan: { yer: (u, v) => [u, 3.598, -v], u: [-4, 4], v: [-10, 2] },
+};
+/** doğru parçasını dikdörtgene kırp (Liang–Barsky) */
+const kirp = (a: [number, number], b: [number, number], u: [number, number], v: [number, number]): [[number, number], [number, number]] | null => {
+  let t0 = 0, t1 = 1; const dx = b[0] - a[0], dy = b[1] - a[1];
+  for (const [p, q] of [[-dx, a[0] - u[0]], [dx, u[1] - a[0]], [-dy, a[1] - v[0]], [dy, v[1] - a[1]]] as [number, number][]) {
+    if (p === 0) { if (q < 0) return null; continue; }
+    const r = q / p;
+    if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [[a[0] + dx * t0, a[1] + dy * t0], [a[0] + dx * t1, a[1] + dy * t1]];
+};
+const PANEL_DERZ: [V3, V3, number][] = (() => {
+  const out: [V3, V3, number][] = [];
+  const ekle = (yuz: keyof typeof DERZ_ALAN, a: [number, number], b: [number, number]) => {
+    const Y = DERZ_ALAN[yuz], k2 = kirp(a, b, Y.u, Y.v);
+    if (k2) out.push([Y.yer(...k2[0]), Y.yer(...k2[1]), 0]);
+  };
+  // duvarlar: geniş dikey paneller, her sütunda farklı yükseklikte eğik yatay derz, bazen çapraz bölünme; altta süpürgelik derzi
+  for (const yuz of ["arka", "on", "sol", "sag"] as const) {
+    const Y = DERZ_ALAN[yuz];
+    let u = Y.u[0], i = 0;
+    ekle(yuz, [Y.u[0], 0.16], [Y.u[1], 0.16]);
+    while (u < Y.u[1] - 0.3) {
+      const r1 = hash([u, i, yuz.length]), r2 = hash([i, u, 7]), r3 = hash([u + 3, i * 2, 11]);
+      const u2 = Math.min(Y.u[1], u + 1.55 + r1 * 0.7);
+      const egik = (r2 - 0.5) * 0.3;
+      if (u2 < Y.u[1] - 0.05) ekle(yuz, [u2 + egik * 0.3, 0.16], [u2 - egik * 0.3, 3.6]);
+      const vh = 1.05 + r2 * 1.1;
+      ekle(yuz, [u, vh + egik], [u2, vh - egik]);
+      if (r3 > 0.45) ekle(yuz, [u, vh + egik + 0.9 + r3 * 0.5], [u2, Math.min(3.5, vh + 1.1 + (r1 - 0.5) * 0.6)]);
+      if (r3 < 0.35) ekle(yuz, [u, 0.16], [u2, vh - egik]);
+      u = u2; i++;
     }
   }
-  for (let x = -3.0; x <= 3.01; x += 1.0) out.push([[x, 0.002, -1.95], [x, 0.002, 9.95]]);
-  for (let z = -1.5; z <= 9.6; z += 1.0) out.push([[-3.95, 0.002, z], [3.95, 0.002, z]]);
+  // tavan: büyük, boyuna uzamış altıgen paneller (ortak köşeler aynı titreşimle)
+  {
+    const R = 1.45, sv = 1.25, yuz = "tavan" as const, seen = new Set<string>();
+    const kose = (x: number, y: number): [number, number] => [x + (hash([x, y, 5]) - 0.5) * 0.35, y + (hash([y, x, 9]) - 0.5) * 0.35];
+    for (let j = -6; j <= 6; j++) for (let i = -3; i <= 3; i++) {
+      const cx = i * R * Math.sqrt(3) + (Math.abs(j) % 2 ? (R * Math.sqrt(3)) / 2 : 0), cy = -4 + j * R * 1.5 * sv;
+      const vs = Array.from({ length: 6 }, (_, q) => { const t = PI / 6 + (q * PI) / 3; const x = Math.round((cx + Math.cos(t) * R) * 100) / 100, y = Math.round((cy + Math.sin(t) * R * sv) * 100) / 100; return [x, y] as [number, number]; });
+      for (let q = 0; q < 6; q++) {
+        const a = vs[q], b = vs[(q + 1) % 6], key = [a, b].map((p) => p.join(",")).sort().join("|");
+        if (seen.has(key)) continue; seen.add(key);
+        ekle(yuz, kose(...a), kose(...b));
+      }
+    }
+  }
+  // zemin: kare fayanslar
+  for (let x = -3.75; x <= 3.76; x += 1.25) out.push([[x, 0.002, -1.95], [x, 0.002, 9.95], 1]);
+  for (let z = -1.5; z <= 9.6; z += 1.25) out.push([[-3.95, 0.002, z], [3.95, 0.002, z], 1]);
   return out;
 })();
+/** doğru parçası → ekran yolu (yakın düzleme kırpılmış) */
+const segD = (k: Kamera, a: V3, b: V3) => {
+  const N = 0.15, za = d3(sub(a, k.poz), k.ileri), zb = d3(sub(b, k.poz), k.ileri);
+  if (za < N && zb < N) return "";
+  if (za < N) a = add(a, scl(sub(b, a), (N - za) / (zb - za)));
+  else if (zb < N) b = add(b, scl(sub(a, b), (N - zb) / (za - zb)));
+  const p = proj(k, a), q = proj(k, b);
+  return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+};
+// köşelerde kırmızı ışık şeritleri (dört köşe, tavana yakın) ve arka duvarda tavan hizasında yatay şerit
+const SERITLER: V3[][] = [
+  [[-0.55, 3.44, 9.99], [0.55, 3.44, 9.99], [0.55, 3.37, 9.99], [-0.55, 3.37, 9.99]],
+  ...[1.6, 6.2, 9.1].flatMap((z) => [3.99, -3.99].map((x) => [[x, 3.36, z], [x, 3.36, z + 0.14], [x, 2.62, z + 0.14], [x, 2.62, z]] as V3[])),
+];
+const ODA_YUZ: [V3[], string][] = [
+  [[[-4, 3.6, -2], [4, 3.6, -2], [4, 3.6, 10], [-4, 3.6, 10]], "#eff0f4"],
+  [[[-4, 0, 10], [4, 0, 10], [4, 3.6, 10], [-4, 3.6, 10]], "#f2f2f5"],
+  [[[-4, 0, -2], [4, 0, -2], [4, 3.6, -2], [-4, 3.6, -2]], "#f0f0f3"],
+  [[[4, 0, -2], [4, 0, 10], [4, 3.6, 10], [4, 3.6, -2]], "#e7e8ed"],
+  [[[-4, 0, -2], [-4, 0, 10], [-4, 3.6, 10], [-4, 3.6, -2]], "#eaebf0"],
+  [[[-4, 0, -2], [4, 0, -2], [4, 0, 10], [-4, 0, 10]], "url(#fkZemin)"],
+];
+const TAVAN_ISIK = [[-1.6, 1.2], [1.6, 1.2], [-1.6, 5.2], [1.6, 5.2], [-1.6, 8.6], [1.6, 8.6]];
 function FinalKatman({ k, f }: { k: Kamera; f: number }) {
   const dn = donusum(f);
   if (dn <= 0) return null;
-  const kirmizi = f > F(177) ? (1 - rampa(f, 184, 185.2)) * (0.1 + 0.09 * Math.max(0, Math.sin(f * 0.21))) : 0;
-  const yan = (h: Hx) => 0.55 + 0.45 * Math.max(0, Math.cos((f + h.sira * 7) * 0.3));
+  const kirmizi = f > F(177) ? (1 - rampa(f, 184, 185.2)) * (0.06 + 0.06 * Math.max(0, Math.sin(f * 0.21))) : 0;
+  const derz0 = PANEL_DERZ.filter((s) => s[2] === 0).map(([a, b]) => segD(k, a, b)).join("");
+  const derz1 = PANEL_DERZ.filter((s) => s[2] === 1).map(([a, b]) => segD(k, a, b)).join("");
+  const S = (q: V3[], s1: number, s2: number): V3[] => {
+    const c = scl(add(add(q[0], q[1]), add(q[2], q[3])), 0.25), e1 = scl(sub(q[1], q[0]), 0.5), e2 = scl(sub(q[3], q[0]), 0.5);
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => add(add(c, scl(e1, a * s1)), scl(e2, b * s2)));
+  };
   return (
     <g>
       <defs>
-        <linearGradient id="fkYans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff2a3a" stopOpacity={0.55} /><stop offset="1" stopColor="#ff2a3a" stopOpacity={0} /></linearGradient>
-        <linearGradient id="fkBeyaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.7} /><stop offset="1" stopColor="#ffffff" stopOpacity={0} /></linearGradient>
+        <linearGradient id="fkYans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff2a3a" stopOpacity={0.7} /><stop offset="0.45" stopColor="#ff3a4a" stopOpacity={0.28} /><stop offset="1" stopColor="#ff3a4a" stopOpacity={0} /></linearGradient>
+        <linearGradient id="fkBeyaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.85} /><stop offset="1" stopColor="#ffffff" stopOpacity={0} /></linearGradient>
+        <radialGradient id="fkParilti"><stop offset="0" stopColor="#ff2638" stopOpacity={0.6} /><stop offset="0.35" stopColor="#ff3346" stopOpacity={0.32} /><stop offset="0.7" stopColor="#ff4a5a" stopOpacity={0.1} /><stop offset="1" stopColor="#ff4a5a" stopOpacity={0} /></radialGradient>
+        <linearGradient id="fkKapak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d01925" /><stop offset="0.45" stopColor="#b0121c" /><stop offset="1" stopColor="#7e0b12" /></linearGradient>
+        <linearGradient id="fkZemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ece2e7" /><stop offset="0.45" stopColor="#f5f2f4" /><stop offset="1" stopColor="#fbfbfc" /></linearGradient>
       </defs>
-      <g opacity={0.5 * dn}>{PANEL_DERZ.map(([a, b], i) => <Duz key={i} k={k} pts={[a, b]} renk="none" kontur={1.3} />)}</g>
-      {/* parlak zemin: tavan ışıklarının ve düğmelerin yansıması */}
+      {/* parlak beyaz yüzeyler; tavan ışıkları ve güvenlik kameraları yeniden üste */}
+      <g opacity={dn}>{ODA_YUZ.map(([q, r], i) => <Duz key={`y${i}`} k={k} pts={q} renk={r} kontur={0} />)}</g>
+      <OdaUstKatman k={k} />
+      {/* panel derzleri: duvar/tavan ince koyu çizgi, zemin fayans arası açık gri */}
       <g opacity={dn}>
-        {PANEL.map(([x, z], i) => { const p = proj(k, [x, -3.6, z]); if (p.z < 0.3) return null; return <rect key={`py${i}`} x={p.x - 0.5 * p.s} y={p.y - 0.2 * p.s} width={1.0 * p.s} height={0.9 * p.s} fill="url(#fkBeyaz)" opacity={0.35} />; })}
-        {ZEMIN_D.map((h, i) => { const c = cikis(h, f); const p = proj(k, h.c); if (c <= 0 || p.z < 0.3) return null; return <rect key={`ry${i}`} x={p.x - 0.07 * p.s} y={p.y + 0.02 * p.s} width={0.14 * p.s} height={0.55 * p.s} fill="url(#fkYans)" opacity={c * (0.6 + 0.4 * yan(h))} />; })}
+        <path d={derz1} stroke="#a3979e" strokeWidth={1.4} fill="none" opacity={0.55} />
+        <path d={derz0} stroke="#ffffff" strokeWidth={2.6} fill="none" opacity={0.5} />
+        <path d={derz0} stroke="#5e5358" strokeWidth={1.15} fill="none" opacity={0.6} strokeLinecap="round" />
       </g>
-      {/* kırmızı ışık şeritleri */}
+      {/* parlak zemin: tavan ışıklarının ayna görüntüsü + duvar düğmelerinin zemine düşen kırmızı yansıması */}
       <g opacity={dn}>
-        {([[[-0.5, 3.42, 9.99], [0.5, 3.42, 9.99], [0.5, 3.36, 9.99], [-0.5, 3.36, 9.99]], [[3.99, 3.3, 1.6], [3.99, 3.3, 1.75], [3.99, 2.6, 1.75], [3.99, 2.6, 1.6]], [[-3.99, 3.3, 1.6], [-3.99, 3.3, 1.75], [-3.99, 2.6, 1.75], [-3.99, 2.6, 1.6]], [[3.99, 3.3, 6.2], [3.99, 3.3, 6.35], [3.99, 2.6, 6.35], [3.99, 2.6, 6.2]], [[-3.99, 3.3, 6.2], [-3.99, 3.3, 6.35], [-3.99, 2.6, 6.35], [-3.99, 2.6, 6.2]]] as V3[][]).map((q, i) => <g key={`s${i}`}><Duz k={k} pts={q} renk="#ff3a48" kontur={0} /><Duz k={k} pts={q} renk="none" kontur={0} /></g>)}
+        {TAVAN_ISIK.map(([x, z], i) => {
+          const q: V3[] = [[x - 0.6, -3.6, z - 0.45], [x + 0.6, -3.6, z - 0.45], [x + 0.6, -3.6, z + 0.45], [x - 0.6, -3.6, z + 0.45]];
+          // parlak zeminde bulanık, aşağı uzayan dikey ışık izi
+          const pq = q.map((v) => proj(k, v)); if (pq.some((v) => v.z < 0.3)) return null;
+          const xs = pq.map((v) => v.x), ys = pq.map((v) => v.y), bx = Math.min(...xs), bw = Math.max(...xs) - bx, by = Math.min(...ys), bh = Math.max(...ys) - by;
+          return <g key={`py${i}`}><rect x={bx + bw * 0.22} y={by} width={bw * 0.56} height={bh * 2.6 + 6} fill="url(#fkBeyaz)" opacity={0.42} /><rect x={bx + bw * 0.38} y={by + bh * 0.1} width={bw * 0.24} height={bh * 1.4 + 3} fill="url(#fkBeyaz)" opacity={0.55} /></g>;
+        })}
+        {DUGMELER.filter((h) => h.yuz !== "zemin" && h.yuz !== "tavan" && h.c[1] < 1.6).map((h) => {
+          const c = cikis(h, f); if (c < 0.9) return null;
+          const m: V3 = [h.c[0], -h.c[1], h.c[2]];
+          return <Duz key={`wy${h.sira}`} k={k} pts={cokgen({ ...h, c: m }, 0.34, 0, 14, 0).map((q) => [q[0], q[1] * 1.6 + m[1] * -0.6, q[2]] as V3)} renk="url(#fkParilti)" kontur={0} op={0.45 * parla(h, f)} />;
+        })}
       </g>
-      {DUGMELER.filter((h) => h.yuz !== "zemin").map((h) => <Dugme key={`d${h.sira}`} k={k} h={h} c={cikis(h, f)} bas={basim(h, f)} yan={yan(h)} sayi={sayac(h, f)} />)}
+      {/* kırmızı ışık şeritleri: geniş hale + kırmızı gövde + açık çekirdek */}
+      <g opacity={dn}>
+        {SERITLER.map((q, i) => (
+          <g key={`s${i}`}>
+            <Duz k={k} pts={S(q, i === 0 ? 1.5 : 4.5, i === 0 ? 5 : 1.35)} renk="url(#fkParilti)" kontur={0} />
+            <Duz k={k} pts={q} renk="#ff3b4b" kontur={1} />
+            <Duz k={k} pts={S(q, i === 0 ? 0.92 : 0.35, i === 0 ? 0.35 : 0.9)} renk="#ffdfe2" kontur={0} />
+          </g>
+        ))}
+      </g>
+      {DUGMELER.filter((h) => h.yuz !== "zemin").map((h) => <Dugme key={`d${h.sira}`} k={k} h={h} c={cikis(h, f)} bas={basim(h, f)} yan={parla(h, f)} sayi={sayac(h, f)} />)}
       {[ORDEK_BOLME, TERLIK_BOLME].map((h, i) => <Bolme key={`b${i}`} k={k} h={h} a={bolmeAcik(h, f)} />)}
       {kirmizi > 0 && <rect width={1080} height={1920} fill="#ff1a2a" opacity={kirmizi} style={{ mixBlendMode: "multiply" }} />}
     </g>
   );
 }
-/** dönüşümden sonra odanın kırmızı ışık tonu (karakterlerin de üstüne) */
-const KirmiziTon = ({ f }: { f: number }) => { const dn = donusum(f); return dn > 0 ? <rect width={1080} height={1920} fill="#ffc9d0" opacity={0.32 * dn} style={{ mixBlendMode: "multiply" }} /> : null; };
-/** zemin düğmeleri (karakterlerle derinliğe göre sıralanır) */
+/** dönüşümden sonra odanın kırmızı ışık tonu (karakterlerin de üstüne): hafif pembe + kenarlarda koyulaşan kırmızı */
+const KirmiziTon = ({ f }: { f: number }) => {
+  const dn = donusum(f);
+  if (dn <= 0) return null;
+  return (
+    <g style={{ mixBlendMode: "multiply" }}>
+      <defs><radialGradient id="fkVinyet" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#ec9eac" stopOpacity={0.45} /></radialGradient></defs>
+      <rect width={1080} height={1920} fill="#ffd3da" opacity={0.2 * dn} />
+      <rect width={1080} height={1920} fill="url(#fkVinyet)" opacity={dn} />
+    </g>
+  );
+};
+/** zemin düğmeleri (karakterlerle derinliğe göre sıralanır); her birinin parlak zeminde ayna görüntüsü */
 const zeminDugmeler = (k: Kamera, f: number): Oge[] => donusum(f) <= 0 ? [] : ZEMIN_D.map((h0) => {
   const h = DUGMELER.find((d) => d.yuz === "zemin" && uz2(d.c, h0.c) < 1e-6)!;
-  return { z: proj(k, h.c).z, el: <Dugme key={`z${h.sira}`} k={k} h={h} c={cikis(h, f)} bas={basim(h, f)} yan={0.55 + 0.45 * Math.max(0, Math.cos((f + h.sira * 7) * 0.3))} sayi={sayac(h, f)} /> };
+  const ort = { k, h, c: cikis(h, f), bas: basim(h, f), yan: parla(h, f), sayi: sayac(h, f) };
+  return { z: proj(k, h.c).z, el: <g key={`z${h.sira}`}><Dugme {...ort} yansima /><Dugme {...ort} /></g> };
 });
 /** basılınca açılan bölmelerden gelen eşyalar (karakterlerle derinliğe göre sıralanır) */
 const finalNesneler = (k: Kamera, f: number): Oge[] => {
@@ -426,15 +661,26 @@ const finalNesneler = (k: Kamera, f: number): Oge[] => {
     const pos: V3 = [ORDEK_YER[0] + dx * 0.6, y, ORDEK_YER[2] - dx * 0.4];
     const p = proj(k, pos);
     if (p.z > 0.25) {
-      const r = 0.085 * p.s;
+      const r = 0.085 * p.s, ns = { vectorEffect: "non-scaling-stroke" as const, stroke: MUR, strokeLinejoin: "round" as const };
+      const g0 = proj(k, [pos[0], 0.003, pos[2]]), yuk = clamp((pos[1] - ORDEK_YER[1]) / 2.5, 0, 1);
       l.push({ z: p.z, el: (
-        <g key="ordek" transform={`translate(${p.x} ${p.y}) rotate(${don % 360})`}>
-          <ellipse cx={0} cy={r * 0.25} rx={r * 1.15} ry={r * 0.75} fill="#ffd23a" stroke={MUR} strokeWidth={2.2} />
-          <path d={`M${-r * 1.1} ${r * 0.05} q ${-r * 0.35} ${-r * 0.4} ${-r * 0.2} ${-r * 0.55}`} fill="none" stroke={MUR} strokeWidth={2} />
-          <circle cx={r * 0.55} cy={-r * 0.55} r={r * 0.55} fill="#ffd23a" stroke={MUR} strokeWidth={2.2} />
-          <path d={`M${r * 1.0} ${-r * 0.6} l${r * 0.5} ${r * 0.08} l${-r * 0.5} ${r * 0.2}Z`} fill="#ff8a2a" stroke={MUR} strokeWidth={1.5} />
-          <circle cx={r * 0.68} cy={-r * 0.72} r={r * 0.09} fill={MUR} />
-          <ellipse cx={-r * 0.1} cy={r * 0.2} rx={r * 0.5} ry={r * 0.28} fill="#f0b81f" />
+        <g key="ordek">
+          {/* zemindeki temas gölgesi: yükseldikçe küçülür, solar */}
+          <ellipse cx={g0.x} cy={lerp(Math.min(g0.y, p.y + r * 0.85), g0.y, yuk)} rx={0.11 * g0.s * (1 - 0.5 * yuk)} ry={0.035 * g0.s * (1 - 0.5 * yuk)} fill="#5a2a36" opacity={0.28 * (1 - 0.8 * yuk)} />
+          <g transform={`translate(${p.x} ${p.y}) rotate(${don % 360}) scale(${r})`}>
+            {/* lastik ördek: kalkık kuyruklu gövde, alt gölge, kanat, baş, iki parçalı gaga */}
+            <path d="M -1.25 -0.15 C -1.2 -0.55 -0.95 -0.62 -0.8 -0.3 C -0.5 -0.05 0.1 -0.1 0.55 -0.12 C 1.15 -0.1 1.25 0.55 0.75 0.78 C 0.2 1.0 -0.75 0.95 -1.05 0.6 C -1.3 0.35 -1.3 0.1 -1.25 -0.15 Z" fill="#ffd23a" strokeWidth={2.2} {...ns} />
+            <path d="M -1.05 0.45 C -0.6 0.85 0.4 0.9 0.95 0.45 C 0.8 0.75 0.2 0.95 -0.3 0.92 C -0.7 0.88 -0.95 0.7 -1.05 0.45 Z" fill="#e8a81a" />
+            <ellipse cx={-0.25} cy={-0.02} rx={0.32} ry={0.06} fill="#fff6c8" opacity={0.6} />
+            <path d="M -0.55 0.1 C -0.3 -0.05 0.25 0.0 0.35 0.25 C 0.2 0.5 -0.25 0.5 -0.5 0.35 C -0.62 0.27 -0.62 0.17 -0.55 0.1 Z" fill="#f7c228" strokeWidth={1.4} {...ns} />
+            <path d="M -0.35 0.22 Q -0.05 0.2 0.15 0.32 M -0.4 0.32 Q -0.15 0.33 0.05 0.42" fill="none" strokeWidth={1} {...ns} />
+            <circle cx={0.5} cy={-0.62} r={0.5} fill="#ffd83f" strokeWidth={2.2} {...ns} />
+            <ellipse cx={0.32} cy={-0.86} rx={0.16} ry={0.08} fill="#ffffff" opacity={0.7} transform="rotate(-20 0.32 -0.86)" />
+            <path d="M 0.92 -0.5 C 1.1 -0.48 1.32 -0.46 1.38 -0.42 C 1.2 -0.33 1.0 -0.37 0.9 -0.44 Z" fill="#e2650f" strokeWidth={1.3} {...ns} />
+            <path d="M 0.88 -0.62 C 1.15 -0.73 1.45 -0.66 1.5 -0.55 C 1.35 -0.49 1.1 -0.49 0.92 -0.5 Z" fill="#ff8c22" strokeWidth={1.5} {...ns} />
+            <ellipse cx={0.67} cy={-0.76} rx={0.075} ry={0.1} fill={MUR} />
+            <circle cx={0.69} cy={-0.8} r={0.028} fill="#ffffff" />
+          </g>
         </g>
       ) });
     }
@@ -449,11 +695,22 @@ const finalNesneler = (k: Kamera, f: number): Oge[] => {
       const p3: V3 = [lerp(a[0], kay[0], u), lerp(a[1], kay[1], u) + Math.sin(u * PI) * 0.85, lerp(a[2], kay[2], u)];
       const p = proj(k, p3);
       if (p.z > 0.25) {
-        const r = 0.13 * p.s;
+        const r = 0.13 * p.s / 1.15, don = Math.cos(u * PI * 3.2), alt = don < 0; // havada takla: bazen tabanı görünür
+        const ns = { vectorEffect: "non-scaling-stroke" as const, stroke: MUR, strokeLinejoin: "round" as const };
+        const sil = "M -1.15 0 C -1.15 -0.32 -0.85 -0.42 -0.4 -0.38 C 0.2 -0.34 0.75 -0.5 1.05 -0.32 C 1.25 -0.2 1.25 0.2 1.05 0.32 C 0.75 0.5 0.2 0.34 -0.4 0.38 C -0.85 0.42 -1.15 0.32 -1.15 0 Z";
         l.push({ z: p.z, el: (
-          <g key="terlik" transform={`translate(${p.x} ${p.y}) rotate(${u * 560})`}>
-            <ellipse rx={r * 1.15} ry={r * 0.4} fill="#3a8ad8" stroke={MUR} strokeWidth={2.2} />
-            <path d={`M${-r * 0.15} ${-r * 0.3} q ${r * 0.45} ${-r * 0.5} ${r * 0.9} 0`} fill="none" stroke="#2a64a0" strokeWidth={r * 0.3} strokeLinecap="round" />
+          <g key="terlik" transform={`translate(${p.x} ${p.y}) rotate(${u * 560}) scale(${r} ${r * Math.max(0.45, Math.abs(don))})`}>
+            <path d={sil} transform="translate(0 0.16)" fill="#1b4a7e" strokeWidth={2} {...ns} />
+            <path d={sil} fill={alt ? "#1f5690" : "#3a8ad8"} strokeWidth={2.2} {...ns} />
+            {alt ? (
+              <path d="M -0.85 -0.2 L -0.85 0.2 M -0.45 -0.28 L -0.45 0.28 M -0.05 -0.3 L -0.05 0.3 M 0.35 -0.34 L 0.35 0.34 M 0.75 -0.34 L 0.75 0.34" fill="none" stroke="#163c66" strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
+            ) : (
+              <g>
+                <path d="M -0.95 0 C -0.95 -0.22 -0.7 -0.28 -0.35 -0.26 C 0.2 -0.24 0.7 -0.36 0.92 -0.22 C 1.06 -0.12 1.06 0.12 0.92 0.22 C 0.7 0.36 0.2 0.24 -0.35 0.26 C -0.7 0.28 -0.95 0.22 -0.95 0 Z" fill="#4d9be2" />
+                <path d="M 0.12 -0.44 C 0.32 -0.56 0.6 -0.56 0.72 -0.42 L 0.72 0.42 C 0.6 0.56 0.32 0.56 0.12 0.44 Z" fill="#2a64a0" strokeWidth={1.8} {...ns} />
+                <path d="M 0.42 -0.5 L 0.42 0.5" fill="none" stroke="#d6e8f8" strokeWidth={0.09} strokeLinecap="round" />
+              </g>
+            )}
           </g>
         ) });
       }
@@ -463,17 +720,23 @@ const finalNesneler = (k: Kamera, f: number): Oge[] => {
       const th = 0.9 + 0.5 * s;
       const ax: V3 = [Math.cos(th), 0, Math.sin(th)], ay: V3 = [-Math.sin(th), 0, Math.cos(th)];
       const P2 = (x: number, w: number, y = 0): V3 => add(add(add(c, scl(ax, x)), scl(ay, w)), [0, y, 0]);
-      const taban: V3[] = [];
-      for (let i = 0; i <= 12; i++) { const a2 = (i / 12) * PI; taban.push(P2(0.13 + Math.sin(a2) * 0.0, 0, 0)); }
-      const tabanYol: V3[] = Array.from({ length: 20 }, (_, i) => { const a2 = (i / 20) * PI * 2; const gen = Math.cos(a2) > 0 ? 0.055 : 0.045; return P2(Math.cos(a2) * 0.14, Math.sin(a2) * gen, 0.0); });
-      const ust: V3[] = tabanYol.map((q) => add(q, [0, 0.022, 0]));
-      const bant: V3[] = [P2(0.0, -0.052, 0.022), P2(0.06, -0.05, 0.022), P2(0.06, 0.05, 0.022), P2(0.0, 0.052, 0.022), P2(0.0, 0.05, 0.05), P2(0.06, 0.0, 0.06), P2(0.0, -0.05, 0.05)];
+      // yerde terlik: ayak biçimli taban (burun geniş, topuk dar), kalınlık, iç taban, kemerli bant + açık şerit, temas gölgesi
+      const ana = (yy: number, s1 = 1): V3[] => Array.from({ length: 24 }, (_, i) => { const a2 = (i / 24) * PI * 2, x = Math.cos(a2); const sn = Math.sin(a2), gen = 0.046 + 0.01 * x - 0.005 * Math.sin(a2 * 2) ** 2; return P2(Math.sign(x) * Math.abs(x) ** 0.75 * 0.14 * s1, Math.sign(sn) * Math.abs(sn) ** 0.6 * gen * s1, yy); });
+      const golge = ana(0.001, 1.08).map((q) => add(q, [0.012, 0, 0.01]));
+      const tabanYol = ana(0.0), ust = ana(0.02), ic = ana(0.0205, 0.82);
+      const bantOn: V3[] = [P2(0.03, -0.056, 0.02), P2(0.03, -0.04, 0.05), P2(0.03, 0.04, 0.05), P2(0.03, 0.056, 0.02)];
+      const bantArka: V3[] = [P2(0.088, -0.058, 0.02), P2(0.088, -0.042, 0.052), P2(0.088, 0.042, 0.052), P2(0.088, 0.058, 0.02)];
+      const serit: V3[] = [P2(0.059, -0.057, 0.021), P2(0.059, -0.041, 0.053), P2(0.059, 0.041, 0.053), P2(0.059, 0.057, 0.021)];
       const p = proj(k, c);
+      const sp = serit.map((q) => proj(k, q));
       if (p.z > 0.25) l.push({ z: p.z, el: (
         <g key="terlik">
-          <Duz k={k} pts={tabanYol} renk="#1f5c99" kontur={2} />
+          <Duz k={k} pts={golge} renk="#5a2a36" kontur={0} op={0.22} />
+          <Duz k={k} pts={tabanYol} renk="#1b4a7e" kontur={2} />
           <Duz k={k} pts={ust} renk="#3a8ad8" kontur={2} />
-          <Duz k={k} pts={bant} renk="#2a64a0" kontur={2} />
+          <Duz k={k} pts={ic} renk="#4d9be2" kontur={0} />
+          <Duz k={k} pts={[...bantOn, ...[...bantArka].reverse()]} renk="#2a64a0" kontur={2} />
+          <path d={`M${sp.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("L")}`} fill="none" stroke="#d6e8f8" strokeWidth={Math.max(1.2, 0.007 * p.s)} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       ) });
     }
@@ -548,9 +811,18 @@ const odaSahne = (k: Kamera, f: number, kimler: ("gobekli" | "teyze" | "influenc
   );
 };
 const DORT = ["gobekli", "teyze", "influencer", "kurye"] as const;
-const KIZ_ORTA = kamera([1.8, 1.3, 6.3], [-0.7, 1.8, 4.0], 68, 1080, 1920);
+// ---- final kameraları (görüntü yönetmeni). Hepsi sabit; yalnız yavaş fov itmesi. 180°: kız–kurye ekseninde GENEL tarafı korunur
+// (kız tekleri +x'ten önden çekilir, kurye bilerek kadraj dışında kalır: iki kişi ters tarafta görünmez).
+const GENIS_A = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.55, 4.2], fov, 1080, 1920); // basış sonrası geniş (göbekli kadraj içinde)
+const KAIDE_ALT = kamera([0.15, 0.5, 2.0], [-0.2, 0.45, 4.2], 44, 1080, 1920); // kaide yer hizasından: yere gömülüşü
+const GENIS_B = (fov: number) => kamera([0.25, 2.5, -1.4], [0.15, 0.75, 4.2], fov, 1080, 1920); // düğme dalgası: geri çekilme (kopuş)
+const UST_ACI = (fov: number) => kamera([0.75, 3.4, 0.6], [0.45, 0.1, 4.3], fov, 1080, 1920); // tavandan: dört küçük insan, düğme denizi (çaresizlik)
+const KIZ_TEK = kamera([1.7, 1.45, 3.75], [-0.75, 0.8, 3.8], 48, 1080, 1920); // kız tek, boydan, önden: geri adım + yere düşen ördek
 const TOPUK = kamera(add(KIZ_DUGME.c, [-0.55, 0.38, -1.2]), add(KIZ_DUGME.c, [0, 0.16, 0]), 40, 1080, 1920);
-const GOB_ORTA = kamera([-0.85, 1.2, 2.3], [2.3, 0.6, 3.4], 64, 1080, 1920);
+const KIZ_ALT = (fov: number) => kamera([0.5, 0.5, 3.7], [-0.45, 2.2, 3.65], fov, 1080, 1920); // alttan: yukarı bakan yüz + tavanda açılan bölme
+const GOB_ORTA = kamera([-1.19, 1.5, 2.16], [1.75, 0.6, 3.45], 54, 1080, 1920); // göbekli orta: arkadaki duvar bölmesi + terliğin yayı + yer
+const GOB_YAKIN = kamera([-0.41, 0.3, 2.05], [1.37, 0.45, 3.34], 42, 1080, 1920); // replik: alçak, terlik ön planda
+const KUBBE_POV = (fov: number) => kamera([1.3, 0.84, 5.3], [-3.75, 3.5, 9.75], fov, 1080, 1920); // teyzenin bakış çizgisi: köşedeki kubbe
 const GENEL = (fov = 52) => kamera([0.0, 2.6, -1.4], [0.0, 0.5, 4.2], fov, 1080, 1920);
 const tekli = (id: "gobekli" | "teyze" | "influencer" | "kurye", fRef: number, az: number, yk: number, d: number, fov: number, ne: "bas" | "gog" | "ortaBas" = "ortaBas", dh: V3 = [0, 0, 0]) =>
   kadraj(noktaP(ODA_FN[id](fRef).P, id, ne), az, yk, d, fov, dh);
@@ -698,25 +970,32 @@ const CEKIM: Cekim[] = [
   // F2 kız koşup basar: genel → düğme yakın
   { a: F(167.4), b: F(169.4), ciz: (f) => odaSahne(GENEL(50), f, [...DORT]) },
   { a: F(169.4), b: F(170.6), ciz: (f) => <DugmeYakin f={f} parmak={clamp((f - F(169.4)) / 22, 0, 1)} basildi={f >= F(170.2) ? 1 : 0} /> },
-  // F3-F5 sessizlik → derzler → düğme dalgası (genel)
-  { a: F(170.6), b: F(181), ciz: (f) => odaSahne(GENEL(yakla(f, F(170.6), F(181), 50, 60)), f, [...DORT]) },
-  // F6 tepkiler 4 × 0,75
-  { a: F(181), b: F(181.75), ciz: (f) => odaSahne(tekli("kurye", F(181), 2.4, 0.1, 1.2, 30, "bas"), f, ["kurye"]) },
-  { a: F(181.75), b: F(182.5), ciz: (f) => odaSahne(tekli("influencer", F(182), -0.4, 0.1, 1.1, 30, "bas"), f, ["influencer"]) },
-  { a: F(182.5), b: F(183.25), ciz: (f) => odaSahne(tekli("gobekli", F(182.6), -0.7, 0.1, 1.1, 30, "bas"), f, ["gobekli"]) },
-  { a: F(183.25), b: F(184), ciz: (f) => odaSahne(tekli("teyze", F(183.4), -1.3, 0.05, 1.1, 30, "bas"), f, ["teyze"]) },
-  // F7a kız geri adım atar → topuğu zemindeki düğmeye → tavanda bölme → ördek
-  { a: F(184), b: F(184.45), ciz: (f) => odaSahne(KIZ_ORTA, f, ["influencer", "kurye"]) },
-  { a: F(184.45), b: F(185.05), ciz: (f) => odaSahne(TOPUK, f, ["influencer"]) },
-  { a: F(185.05), b: F(186.6), ciz: (f) => odaSahne(KIZ_ORTA, f, ["influencer", "kurye"]) },
-  // F7b göbekli geriye yaslanır → eli düğmeye → arkasındaki duvarda bölme → terlik
+  // F3 basış sonrası geniş: elini çeker, kaide yavaşça gömülmeye başlar (hafif itme: gerilim)
+  { a: F(170.6), b: F(173.4), ciz: (f) => odaSahne(GENIS_A(yakla(f, F(170.6), F(173.4), 56, 52)), f, [...DORT]) },
+  // F4 kaide yer hizasından: üst yüzü zemine oturur (174,9 darbe); tok seste kesme
+  { a: F(173.4), b: F(175.25), ciz: (f) => odaSahne(KAIDE_ALT, f, [...DORT]) },
+  // F5a tok ses → düğmeler yükselir: geniş, yavaş geri çekilme (kopuş)
+  { a: F(175.25), b: F(178), ciz: (f) => odaSahne(GENIS_B(yakla(f, F(175.25), F(178), 54, 62)), f, [...DORT]) },
+  // F5b alarm, kırmızı nabız: tavandan üst açı, dört küçük insan (çaresizlik)
+  { a: F(178), b: F(181), ciz: (f) => odaSahne(UST_ACI(yakla(f, F(178), F(181), 64, 58)), f, [...DORT]) },
+  // F6 tepkiler 4 × 0,7 (ölçek değişir: yakın / orta / yakın / orta)
+  { a: F(181), b: F(181.7), ciz: (f) => odaSahne(tekliOn("kurye", F(181.35), -0.4, 0.1, 2.2, 30, "ortaBas", [0, -0.12, 0]), f, ["kurye"]) },
+  { a: F(181.7), b: F(182.4), ciz: (f) => odaSahne(tekliOn("influencer", F(182.05), 0.3, 0.35, 3.0, 34, "ortaBas", [0, -0.3, 0]), f, ["influencer"]) },
+  { a: F(182.4), b: F(183.1), ciz: (f) => odaSahne(tekliOn("gobekli", F(182.75), -0.4, 0.35, 1.8, 32, "ortaBas", [0, -0.12, 0]), f, ["gobekli"]) },
+  { a: F(183.1), b: F(183.8), ciz: (f) => odaSahne(tekliOn("teyze", F(183.45), -0.2, 0.3, 2.4, 32, "ortaBas", [0, -0.15, 0]), f, ["teyze"]) },
+  // F7a kız geri adım atar (boydan) → topuk insert → alttan: tavanda bölme, ördek → boydan: ördek önüne düşer
+  { a: F(183.8), b: F(184.4), ciz: (f) => odaSahne(KIZ_TEK, f, ["influencer"]) },
+  { a: F(184.4), b: F(185.05), ciz: (f) => odaSahne(TOPUK, f, ["influencer"]) },
+  { a: F(185.05), b: F(185.75), ciz: (f) => odaSahne(KIZ_ALT(yakla(f, F(185.05), F(185.75), 66, 64)), f, ["influencer"]) },
+  { a: F(185.75), b: F(186.6), ciz: (f) => odaSahne(KIZ_TEK, f, ["influencer"]) },
+  // F7b göbekli geriye yaslanır → eli düğmeye → arkasındaki duvarda bölme → terlik omzunun üstünden ayağının dibine
   { a: F(186.6), b: F(189), ciz: (f) => odaSahne(GOB_ORTA, f, ["gobekli"]) },
-  // F8 göbekli: "Bu benim terliğim."
-  { a: F(189), b: F(191.8), ciz: (f) => odaSahne(tekliOn("gobekli", F(190), 0.35, 0.5, 2.1, 42, "ortaBas", [0, -0.5, 0]), f, ["gobekli"]) },
+  // F8 göbekli: "Bu benim terliğim." (alçak, yakın; terlik ön planda)
+  { a: F(189), b: F(191.8), ciz: (f) => odaSahne(GOB_YAKIN, f, ["gobekli"]) },
   // F9 teyze: tepki vermeyen tek kişi, yavaş itme; sonunda gözü köşedeki kameraya
-  { a: F(191.8), b: F(195.4), ciz: (f) => odaSahne(tekliOn("teyze", F(193), -0.5, 0.1, yakla(f, F(191.8), F(195.4), 1.7, 1.15), 30, "bas"), f, ["teyze"]) },
-  // F9b köşedeki kamera kubbesi: kırmızı ışık
-  { a: F(195.4), b: F(197), ciz: (f) => odaSahne(kamera([-1.5, 1.7, 6.5], [-3.75, 3.4, 9.75], yakla(f, F(195.4), F(197), 34, 26), 1080, 1920), f, []) },
+  { a: F(191.8), b: F(195.4), ciz: (f) => odaSahne(tekliOn("teyze", F(193), 0.1, 0.35, yakla(f, F(191.8), F(195.4), 1.9, 1.35), 30, "bas", [0, -0.12, 0]), f, ["teyze"]) },
+  // F9b teyzenin bakış çizgisi: köşedeki kubbe, uzun odak, yavaş itme
+  { a: F(195.4), b: F(197), ciz: (f) => odaSahne(KUBBE_POV(yakla(f, F(195.4), F(197), 15, 11)), f, []) },
   // F10 bitiş kartı
   { a: F(197), b: F(201), ciz: (f) => <BitisKarti f={f} /> },
 ];
@@ -866,6 +1145,8 @@ export const KD2B1Kareler: React.FC<{ bas?: number; adet?: number; secim?: numbe
   );
 };
 void olcekKamera;
+/** görüntü yönetmeni kontrol aracı (kadraj ölçümü) */
+export const _DOP = { ODA_FN, DUGMELER, TERLIK_YER, ORDEK_YER };
 
 // ================================================================= SIKI KURGU (yalnız oda; kd_b1_kesim.py)
 import KESIM from "./kesim.json";
