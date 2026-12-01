@@ -116,3 +116,22 @@ export const noktaP = (P: Poz, id: string, ne: "bas" | "gog" | "pel" | "ortaBas"
 /** hedefe göre sabit kamera (az: 0 = güneyden) */
 export const kadraj = (h: V3, az: number, yk: number, d: number, fov: number, dh: V3 = [0, 0, 0]): Kamera =>
   kamera(add(h, [Math.sin(az) * Math.cos(yk) * d, Math.sin(yk) * d, -Math.cos(az) * Math.cos(yk) * d]), add(h, dh), fov, 1080, 1920);
+
+/** Zemin kuralı: bedenin en alçak noktası (taban, diz, kalça, baş) tam yere değsin: süzülme/gömülme ve "takla" yok */
+export const yereKoy = (P: Poz, id: string): Poz => {
+  const T = TASARIM[id];
+  const J = iskelet(P, T.geo);
+  const yuk = (p: V3) => p[1];
+  const adaylar = [
+    yuk(J.bacL.ayak) - 0.085, yuk(J.bacR.ayak) - 0.085, yuk(J.bacL.diz) - 0.06, yuk(J.bacR.diz) - 0.06,
+    yuk(J.pel.p) - 0.11, yuk(J.bas.p) - 0.12, yuk(J.gog.p) - 0.13,
+  ];
+  const enAlt = Math.min(...adaylar);
+  return { ...P, kalcaY: P.kalcaY - enAlt };
+};
+/** yerden kalkarken ara poz: dizleri çek, öne eğil, ellerle yere destek (ayaklar yerde) */
+export const KALKIS_ARA = (kok: V3, yaw: number) => poz({
+  kok, yaw, yatX: -0.05, kalcaY: 0.2, belEg: 0.5, basEg: 0.2,
+  kolL: { on: 1.0, yan: 0.25, dirsek: 0.2, bilek: 0.6, kivrim: 0.2 }, kolR: { on: 0.95, yan: 0.25, dirsek: 0.2, bilek: 0.6, kivrim: 0.2 },
+  bacL: { on: 1.9, diz: 2.4, bilek: -0.5, yan: 0.15 }, bacR: { on: 1.7, diz: 2.3, bilek: -0.5, yan: 0.18 },
+});

@@ -1,7 +1,7 @@
 """B1 sıkı kurgu: eski devam zaman çizelgesinden kesitler (EDL) → yeni ses kurgusu JSON + kesit listesi (src/studio/kd2/kesim.json)."""
 import json, os
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))
-KESIT = [(0, 5.0), (7.0, 13.4), (13.4, 17.0), (17.0, 21.4), (21.4, 26.0), (26.0, 32.0), (32.0, 35.8), (35.8, 42.2), (42.2, 45.0), (45.0, 47.5), (48.0, 55.1), (157.0, 170.6), (170.6, 201.0)]
+KESIT = [(0, 5.0), (7.0, 13.4), (13.4, 17.0), (17.0, 21.4), (21.4, 26.0), (26.0, 32.0), (32.0, 35.8), (35.8, 42.2), (42.2, 45.0), (45.0, 47.5), (48.0, 55.1), (157.3, 170.6), (170.6, 201.0)]
 K = json.load(open("public/episodes/kd-b1-kurgu.json", encoding="utf-8"))
 yeni, t = [], 0.0
 harita = []

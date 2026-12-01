@@ -6,7 +6,7 @@ import { V3, Kamera, kamera, lerp, clamp, yumus5, add, proj } from "./uc";
 import { Karakter, TASARIM, olcekKamera } from "./karakter";
 import { OdaArka, Kaide, ODA_ISIK } from "./Oda";
 import { SalonArka, MarketArka, Minibus, CaddeArka, YayinArka, Duz, Kutu, MUR } from "./setler";
-import { PI, Kar, sal, gec, canlandir, konus, AYAKTA, YERDE_OTUR, DIZ_COK, OTUR, YURU, poz, noktaP, kadraj } from "./anim";
+import { PI, Kar, sal, gec, canlandir, konus, AYAKTA, YERDE_OTUR, DIZ_COK, OTUR, YURU, poz, noktaP, kadraj, yereKoy, KALKIS_ARA } from "./anim";
 import type { Poz } from "./kurye";
 import KURGU from "../../../public/episodes/kd-b1-kurgu.json";
 
@@ -34,7 +34,7 @@ function odaGobekli(f: number): Kar {
   let P = gec(f, [[0, yat], [40, poz({ yatX: -PI / 2 + 0.35, kolL: { on: 0.7, yan: 0.5 }, kolR: { on: 0.7, yan: 0.4 } }, yat)], [95, otur]]);
   let emo: Kar["emo"] = "korkmus", vis = null as Kar["vis"];
   if (f >= F(17)) { // C3: başını ovuşturur
-    const ov = poz({ kolR: { on: 1.6, yan: 0.5, ic: 0.3, dirsek: 2.2, kivrim: 0.4 }, basEg: 0.15, basYan: 0.1 }, otur);
+    const ov = poz({ kolR: { on: 2.1, yan: 0.75, ic: -0.2, dirsek: 1.75, kivrim: 0.4 }, basEg: 0.12, basYan: -0.12 }, otur);
     P = gec(f, [[F(16.8), otur], [F(17.6), ov], [F(21), ov], [F(21.6), otur]]);
     if (f > F(17.6) && f < F(21)) P.kolR.dirsek += sal(f, 0.12, 0.7);
     emo = "aci"; vis = ag(f, "c_03");
@@ -42,7 +42,7 @@ function odaGobekli(f: number): Kar {
   if (f >= F(37)) { // kolonyayı alır, koklar
     const al = poz({ kolL: { on: 1.0, yan: 0.3, ic: 0.4, dirsek: 1.0 }, basYaw: 0.3 }, otur);
     const kokla = poz({ kolL: { on: 1.3, yan: 0.4, ic: 0.6, dirsek: 2.1 }, basEg: 0.1 }, otur);
-    P = gec(f, [[F(37.5), otur], [F(38.6), al], [F(39.2), kokla], [F(41.8), kokla], [F(42.4), otur]]);
+    P = gec(f, [[F(37.5), otur], [F(38.4), al], [F(38.9), kokla], [F(39.7), kokla], [F(40.2), al], [F(41.6), otur]]);
     emo = "yorgun"; vis = ag(f, "oda_05");
   }
   if (f >= F(42.2)) { emo = "saskin"; vis = ag(f, "sive_02", "gobek_04", "final_03", "final_05"); P.basYaw = 0.3; }
@@ -56,7 +56,7 @@ function odaTeyze(f: number): Kar {
   const yat = poz({ kok: [1.2, 0, 5.4], yaw: -PI / 2, yatX: -PI / 2, yatY: -PI / 2, kalcaY: 0.17, kolL: { on: 0.8, yan: 0.1, ic: 1.1, dirsek: 1.6 }, kolR: { on: 0.7, yan: 0.1, ic: 1.2, dirsek: 1.5 }, bacL: { on: 0.5, diz: 0.9 }, bacR: { on: 0.35, diz: 0.8, yan: 0.06 } });
   const ayak = AYAKTA(YER.teyze, YON.teyze);
   const canta = (P: Poz) => poz({ kolL: { on: 0.3, yan: 0.1, ic: 0.55, dirsek: 1.45, burgu: 0.2, kivrim: 0.6 } }, P);
-  let P = gec(f, [[0, yat], [30, poz({ yatX: -1.15, yatY: -1.0, kalcaY: 0.17, kolR: { on: 0.2, yan: 0.5, ic: 0, dirsek: 0.3 } }, yat)], [62, poz({ yatX: -0.3, yatY: 0, yaw: -PI / 2, kalcaY: 0.14, bacL: { on: 1.3, diz: 1.9, yan: 0.3 }, bacR: { on: 1.1, diz: 2.0, yan: 0.35 } }, yat)], [95, DIZ_COK(YER.teyze, -PI / 2)], [128, AYAKTA(YER.teyze, -PI / 2)], [150, canta(ayak)]]);
+  let P = gec(f, [[0, yat], [30, poz({ yatX: -1.15, yatY: -1.0, kalcaY: 0.17, kolR: { on: 0.2, yan: 0.5, ic: 0, dirsek: 0.3 } }, yat)], [62, poz({ yatX: -0.3, yatY: 0, yaw: -PI / 2, kalcaY: 0.14, bacL: { on: 1.3, diz: 1.9, yan: 0.3 }, bacR: { on: 1.1, diz: 2.0, yan: 0.35 } }, yat)], [80, KALKIS_ARA(YER.teyze, -PI / 2)], [100, DIZ_COK(YER.teyze, -PI / 2)], [128, AYAKTA(YER.teyze, -PI / 2)], [150, canta(ayak)]]);
   let emo: Kar["emo"] = "notr", vis = null as Kar["vis"], lookX = 0;
   // kolonya: göbekliye uzanır
   const yanGob = canta(AYAKTA([1.75, 0, 3.75], -PI / 2 - 0.9));
@@ -83,7 +83,7 @@ function odaKiz(f: number): Kar {
   const yarim = poz({ kok: [-1.05, 0, 2.7], yaw: PI / 2, yatX: -PI / 2 + 0.9, kalcaY: 0.12, basEg: 0.1, kolL: { on: -0.5, yan: 0.3, dirsek: 0.25 }, kolR: { on: -0.45, yan: 0.3, dirsek: 0.2 }, bacL: { on: 0.9, diz: 0.2 }, bacR: { on: 1.05, diz: 1.0 } });
   const ayak = AYAKTA(YER.kiz, YON.kiz);
   const savun = poz({ kolL: { on: 0.9, yan: 0.1, ic: 0.9, dirsek: 1.9, kivrim: 0.7 }, kolR: { on: 0.85, yan: 0.1, ic: 0.9, dirsek: 1.9, kivrim: 0.7 }, belEg: -0.05 }, ayak);
-  let P = gec(f, [[0, yarim], [26, DIZ_COK([-0.95, 0, 2.7], PI / 2)], [56, AYAKTA([-1.0, 0, 2.7], PI / 2)], [80, savun], [F(4), poz({ kok: [-1.3, 0, 2.45] }, savun)]]);
+  let P = gec(f, [[0, yarim], [24, KALKIS_ARA([-1.0, 0, 2.7], PI / 2)], [46, DIZ_COK([-1.0, 0, 2.75], PI / 2)], [70, AYAKTA([-1.05, 0, 2.8], PI / 2)], [92, savun], [F(4.6), poz({ kok: [-1.2, 0, 2.9] }, savun)]]);
   let emo: Kar["emo"] = "korkmus", vis = null as Kar["vis"], lookX = sal(f, 0.4, 0.13);
   if (f >= F(13.3)) { emo = "ofkeli"; vis = ag(f, "c_02"); const bag = poz({ kolL: { on: 0.6, yan: 0.35, dirsek: 0.6 }, kolR: { on: 0.7, yan: 0.4, dirsek: 0.5 }, basEg: -0.1 }, ayak); P = gec(f, [[F(13.3), savun], [F(13.8), bag], [F(16.8), bag]]); }
   if (f >= F(32)) { // cep yoklama: elleri kalçada, sweat cebinde
@@ -148,8 +148,9 @@ const ODA_FN = { gobekli: odaGobekli, teyze: odaTeyze, influencer: odaKiz, kurye
 
 // ================================================================= ÇİZİM yardımcıları
 type Oge = { z: number; el: React.ReactNode };
-const karOge = (k: Kamera, id: Id, kr: Kar, uid: string, t = 0, filtre?: string): Oge => {
-  const c = canlandir(kr, uid.length * 31 + t, uid.length * 1.7);
+const karOge = (k: Kamera, id: Id, kr: Kar, uid: string, t = 0, filtre?: string, zemin = true): Oge => {
+  const c0 = canlandir(kr, uid.length * 31 + t, uid.length * 1.7);
+  const c = zemin && kr.P.kok[1] === 0 ? { ...c0, P: yereKoy(c0.P, id) } : c0;
   const T = TASARIM[id];
   const zz = proj(k, [kr.P.kok[0], 0.9, kr.P.kok[2]]).z;
   const el = <Karakter key={uid} T={T} P={c.P} k={k} isik={ISIK} uid={uid} bas={{ emotion: c.emo, kapali: c.kapali, viseme: c.vis, lookX: c.lookX, lookY: c.lookY }} />;
@@ -400,8 +401,8 @@ const CEKIM: Cekim[] = [
   { a: F(13.4), b: F(17), ciz: (f) => odaSahne(tekliOn("influencer", F(14), -0.35, 0.1, 1.7, 32), f, ["influencer"]) },
   { a: F(17), b: F(21.4), ciz: (f) => odaSahne(tekliOn("gobekli", F(18), 0.35, 0.22, 1.7, 32), f, ["gobekli"]) },
   // D5-D6 kurye duvara (orta-genel, sabit)
-  { a: F(21.4), b: F(26), ciz: (f) => odaSahne(kamera([-1.2, 1.6, 2.3], [-3.0, 1.0, 4.9], 44, 1080, 1920), f, ["kurye"]) },
-  { a: F(26), b: F(32), ciz: (f) => odaSahne(kamera([-2.4, 1.55, 3.2], [-3.75, 1.25, 4.6], 40, 1080, 1920), f, ["kurye"]) },
+  { a: F(21.4), b: F(26), ciz: (f) => odaSahne(kamera([-0.3, 1.55, 2.0], [-2.55, 0.95, 5.0], 50, 1080, 1920), f, ["kurye"]) },
+  { a: F(26), b: F(32), ciz: (f) => odaSahne(kamera([-3.2, 1.5, 3.15], [-3.6, 1.35, 4.65], 44, 1080, 1920), f, ["kurye"]) },
   // D7 kız cepler
   { a: F(32), b: F(35.8), ciz: (f) => odaSahne(tekliOn("influencer", F(33), -0.3, 0.1, 2.2, 34), f, ["influencer"]) },
   // D8 teyze kolonya → göbekli (ikili)
