@@ -28,13 +28,13 @@
       {
        "name": "efekt/b12p2_ekg",
        "at": 0.0,
-       "volume": 0.45,
+       "volume": 0.32,
        "sure": 10.6
       },
       {
        "name": "efekt/b12p2_su_alti",
        "at": 0.0,
-       "volume": 0.5,
+       "volume": 0.28,
        "sure": 7.3,
        "zarf": [
         [
@@ -58,13 +58,13 @@
       {
        "name": "efekt/b12p2_kalp",
        "at": 0.4,
-       "volume": 0.7,
+       "volume": 0.5,
        "sure": 6.9
       },
       {
        "name": "efekt/b12p2_maske_nefes",
        "at": 0.4,
-       "volume": 0.4,
+       "volume": 0.28,
        "sure": 6.8
       },
       {
@@ -124,7 +124,7 @@
       {
        "name": "efekt/b12s_siren_ic",
        "at": 7.2,
-       "volume": 0.4,
+       "volume": 0.28,
        "sure": 3.9
       },
       {

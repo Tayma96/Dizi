@@ -265,15 +265,15 @@ def E(t, isim, vol=0.5, **kw):
     return {"name": isim if "/" in isim else f"efekt/{isim}", "at": R3(t), "volume": vol, **kw}
 
 
-SFX = [E(0, "b12p2_ekg", 0.45, sure=10.6),
-       E(0, "b12p2_su_alti", 0.5, sure=7.3, zarf=[[0, 0.3], [0.4, 1], [7.0, 1], [7.3, 0.4]]),
-       E(0.4, "b12p2_kalp", 0.7, sure=6.9),
-       E(0.4, "b12p2_maske_nefes", 0.4, sure=6.8),
+SFX = [E(0, "b12p2_ekg", 0.32, sure=10.6),
+       E(0, "b12p2_su_alti", 0.28, sure=7.3, zarf=[[0, 0.3], [0.4, 1], [7.0, 1], [7.3, 0.4]]),
+       E(0.4, "b12p2_kalp", 0.5, sure=6.9),
+       E(0.4, "b12p2_maske_nefes", 0.28, sure=6.8),
        E(0.4, "muzik/b10p2_drone_alt", 0.22, sure=10.0, zarf=[[0, 0], [1.0, 1], [8.5, 1], [10.0, 0]]),
        E(2.5, "b12p2_vin", 0.25), E(3.33, "b12p2_kirp", 0.3),
        E(4.05, "b12p2_eldiven", 0.35), E(4.45, "b12p2_maske_tik", 0.45),
        E(4.62, "b12p2_maske_ciglik", 0.85),
-       E(7.2, "b12s_siren_ic", 0.4, sure=3.9), E(7.2, "el_araba_ici", 0.3, sure=3.3),
+       E(7.2, "b12s_siren_ic", 0.28, sure=3.9), E(7.2, "el_araba_ici", 0.3, sure=3.3),
        E(8.98, "b12p2_vurus", 0.6), E(9.2, "b12p2_vurus", 0.55),
        E(10.4, "b12p2_siren_dur", 0.55), E(10.4, "ortam/sehir_gece", 0.18, sure=1.5),
        E(10.95, "b12p2_fren", 0.35), E(11.2, "asansor_kapi", 0.35), E(11.3, "b12p2_klak", 0.5), E(11.72, "b12p2_klak", 0.6),
