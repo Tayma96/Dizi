@@ -1,0 +1,417 @@
+{
+ "i_02": {
+  "key": "b509f09e6523",
+  "file": "voice/724-12-p3-ses/A_01.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Anne...",
+  "duration": 2.403,
+  "asrScore": 0.667,
+  "heard": "Anne.. Anne..",
+  "words": [
+   {
+    "w": "Anne...",
+    "start": 1.491,
+    "end": 2.371
+   }
+  ],
+  "mouth": [
+   {
+    "t": 1.411,
+    "v": "X"
+   },
+   {
+    "t": 1.491,
+    "v": "A"
+   },
+   {
+    "t": 1.611,
+    "v": "L"
+   },
+   {
+    "t": 1.851,
+    "v": "E"
+   },
+   {
+    "t": 1.971,
+    "v": "X"
+   },
+   {
+    "t": 2.371,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 22
+ },
+ "i_04": {
+  "key": "e7986e1d57a5",
+  "file": "voice/724-12-p3-ses/A_04.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Noluyor?",
+  "duration": 1.384,
+  "asrScore": 0.667,
+  "heard": "Ne oldu ya?",
+  "words": [
+   {
+    "w": "Noluyor?",
+    "start": 0.363,
+    "end": 1.336
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.363,
+    "v": "L"
+   },
+   {
+    "t": 0.376,
+    "v": "O"
+   },
+   {
+    "t": 0.496,
+    "v": "L"
+   },
+   {
+    "t": 0.616,
+    "v": "U"
+   },
+   {
+    "t": 0.696,
+    "v": "I"
+   },
+   {
+    "t": 0.776,
+    "v": "O"
+   },
+   {
+    "t": 0.896,
+    "v": "L"
+   },
+   {
+    "t": 1.016,
+    "v": "X"
+   },
+   {
+    "t": 1.336,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 12
+ },
+ "i_06": {
+  "key": "215a85bc2f2f",
+  "file": "voice/724-12-p3-ses/A_05.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Anne! Anne!",
+  "duration": 1.881,
+  "asrScore": 1.0,
+  "heard": "Anne! Anne!",
+  "words": [
+   {
+    "w": "Anne!",
+    "start": 0.16,
+    "end": 0.88
+   },
+   {
+    "w": "Anne!",
+    "start": 1.12,
+    "end": 1.84
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.16,
+    "v": "A"
+   },
+   {
+    "t": 0.28,
+    "v": "L"
+   },
+   {
+    "t": 0.52,
+    "v": "E"
+   },
+   {
+    "t": 0.64,
+    "v": "X"
+   },
+   {
+    "t": 1.12,
+    "v": "A"
+   },
+   {
+    "t": 1.24,
+    "v": "L"
+   },
+   {
+    "t": 1.48,
+    "v": "E"
+   },
+   {
+    "t": 1.6,
+    "v": "X"
+   },
+   {
+    "t": 1.84,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 20
+ },
+ "i_08": {
+  "key": "a31f209cac3c",
+  "file": "voice/724-12-p3-ses/A_08.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Kimse yok mu?!",
+  "duration": 1.567,
+  "asrScore": 1.0,
+  "heard": "Kimse yok mu?",
+  "words": [
+   {
+    "w": "Kimse",
+    "start": 0.084,
+    "end": 0.484
+   },
+   {
+    "w": "yok",
+    "start": 0.524,
+    "end": 0.724
+   },
+   {
+    "w": "mu?!",
+    "start": 0.804,
+    "end": 1.524
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.084,
+    "v": "L"
+   },
+   {
+    "t": 0.164,
+    "v": "I"
+   },
+   {
+    "t": 0.244,
+    "v": "M"
+   },
+   {
+    "t": 0.324,
+    "v": "L"
+   },
+   {
+    "t": 0.404,
+    "v": "E"
+   },
+   {
+    "t": 0.524,
+    "v": "I"
+   },
+   {
+    "t": 0.564,
+    "v": "O"
+   },
+   {
+    "t": 0.644,
+    "v": "L"
+   },
+   {
+    "t": 0.724,
+    "v": "X"
+   },
+   {
+    "t": 0.804,
+    "v": "M"
+   },
+   {
+    "t": 1.044,
+    "v": "U"
+   },
+   {
+    "t": 1.344,
+    "v": "X"
+   },
+   {
+    "t": 1.524,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 24
+ },
+ "i_13": {
+  "key": "fb29beb60344",
+  "file": "voice/724-12-p3-ses/A_10.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Bir şey yok kızım, buradayım, tamam.",
+  "duration": 2.534,
+  "asrScore": 1.0,
+  "heard": "Bir şey yok kızım, buradayım, tamam?",
+  "words": [
+   {
+    "w": "Bir",
+    "start": 0.026,
+    "end": 0.186
+   },
+   {
+    "w": "şey",
+    "start": 0.239,
+    "end": 0.346
+   },
+   {
+    "w": "yok",
+    "start": 0.426,
+    "end": 0.586
+   },
+   {
+    "w": "kızım,",
+    "start": 0.666,
+    "end": 1.146
+   },
+   {
+    "w": "buradayım,",
+    "start": 1.306,
+    "end": 1.906
+   },
+   {
+    "w": "tamam.",
+    "start": 2.026,
+    "end": 2.586
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.026,
+    "v": "M"
+   },
+   {
+    "t": 0.106,
+    "v": "I"
+   },
+   {
+    "t": 0.146,
+    "v": "L"
+   },
+   {
+    "t": 0.293,
+    "v": "E"
+   },
+   {
+    "t": 0.319,
+    "v": "I"
+   },
+   {
+    "t": 0.506,
+    "v": "O"
+   },
+   {
+    "t": 0.546,
+    "v": "L"
+   },
+   {
+    "t": 0.746,
+    "v": "I"
+   },
+   {
+    "t": 0.786,
+    "v": "L"
+   },
+   {
+    "t": 0.826,
+    "v": "I"
+   },
+   {
+    "t": 0.906,
+    "v": "M"
+   },
+   {
+    "t": 0.986,
+    "v": "X"
+   },
+   {
+    "t": 1.306,
+    "v": "M"
+   },
+   {
+    "t": 1.333,
+    "v": "U"
+   },
+   {
+    "t": 1.359,
+    "v": "L"
+   },
+   {
+    "t": 1.386,
+    "v": "A"
+   },
+   {
+    "t": 1.446,
+    "v": "L"
+   },
+   {
+    "t": 1.506,
+    "v": "A"
+   },
+   {
+    "t": 1.566,
+    "v": "I"
+   },
+   {
+    "t": 1.706,
+    "v": "M"
+   },
+   {
+    "t": 1.786,
+    "v": "X"
+   },
+   {
+    "t": 2.026,
+    "v": "L"
+   },
+   {
+    "t": 2.079,
+    "v": "A"
+   },
+   {
+    "t": 2.133,
+    "v": "M"
+   },
+   {
+    "t": 2.186,
+    "v": "A"
+   },
+   {
+    "t": 2.266,
+    "v": "M"
+   },
+   {
+    "t": 2.346,
+    "v": "X"
+   },
+   {
+    "t": 2.586,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 28
+ }
+}

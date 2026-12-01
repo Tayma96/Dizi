@@ -692,6 +692,34 @@
   "loop": false,
   "desc": "ElevenLabs SFX: turkish ambulance siren wailing, passing by fast at night on a wet street, doppler"
  },
+ "efekt/b12p3_jump": {
+  "file": "ses/efekt/b12p3_jump.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: horror jumpscare: fabric curtain violently ripped open, then a deafening inhuman screeching roar with a distorted low boom"
+ },
+ "efekt/b12p3_nefes": {
+  "file": "ses/efekt/b12p3_nefes.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: young woman panicked rapid shallow breathing, terrified, close to microphone"
+ },
+ "efekt/b12p3_toynak": {
+  "file": "ses/efekt/b12p3_toynak.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: slow heavy cloven hooves stepping on a hospital linoleum floor, two hollow keratin taps, quiet night room"
+ },
+ "efekt/b12p3_uyan": {
+  "file": "ses/efekt/b12p3_uyan.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: young woman waking from a nightmare with a short sharp terrified scream and a gasp"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",

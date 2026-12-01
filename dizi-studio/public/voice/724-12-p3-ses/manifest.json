@@ -6,8 +6,8 @@
   "emotion": "notr",
   "text": "Anne...",
   "duration": 2.403,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.667,
+  "heard": "Anne.. Anne..",
   "words": [
    {
     "w": "Anne...",
@@ -53,8 +53,8 @@
   "emotion": "notr",
   "text": "Anne...",
   "duration": 1.254,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.571,
+  "heard": "O ne?",
   "words": [
    {
     "w": "Anne...",
@@ -96,8 +96,8 @@
   "emotion": "notr",
   "text": "Noluyor?",
   "duration": 1.202,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.667,
+  "heard": "Ne oldu ya?",
   "words": [
    {
     "w": "Noluyor?",
@@ -155,8 +155,8 @@
   "emotion": "notr",
   "text": "Noluyor?",
   "duration": 1.384,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.667,
+  "heard": "Ne oldu ya?",
   "words": [
    {
     "w": "Noluyor?",
@@ -214,8 +214,8 @@
   "emotion": "notr",
   "text": "Anne! Anne!",
   "duration": 1.881,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Anne! Anne!",
   "words": [
    {
     "w": "Anne!",
@@ -278,8 +278,8 @@
   "emotion": "notr",
   "text": "Anne! Anne!",
   "duration": 1.907,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Anne! Anne!",
   "words": [
    {
     "w": "Anne!",
@@ -342,8 +342,8 @@
   "emotion": "notr",
   "text": "Kimse yok mu?!",
   "duration": 1.437,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Kimse yok mu?",
   "words": [
    {
     "w": "Kimse",
@@ -427,8 +427,8 @@
   "emotion": "notr",
   "text": "Kimse yok mu?!",
   "duration": 1.567,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Kimse yok mu?",
   "words": [
    {
     "w": "Kimse",
@@ -512,8 +512,8 @@
   "emotion": "notr",
   "text": "Bir şey yok kızım, buradayım, tamam.",
   "duration": 2.795,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Bir şey yok kızım, buradayım. Tamam?",
   "words": [
    {
     "w": "Bir",
@@ -680,8 +680,8 @@
   "emotion": "notr",
   "text": "Bir şey yok kızım, buradayım, tamam.",
   "duration": 2.534,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Bir şey yok kızım, buradayım, tamam?",
   "words": [
    {
     "w": "Bir",

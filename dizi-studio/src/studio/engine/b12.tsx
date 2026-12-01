@@ -12,11 +12,11 @@
  *  bipler: EKG bip zamanları (sahne sn) -> monitör çizgisi + yeşil yüz ışığı aynı listeden
  * ===================================================================================== */
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Esya, karakter, type KarCiz } from "./Inserts16";
 import { Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
-import { Kol } from "./Inserts13";
+import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 
@@ -1164,6 +1164,197 @@ const Tasarim: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   );
 };
 
+
+/* ================================================================== B11 P3: gözetim odası (rüya) */
+/** 2D gözetim odası duvarları/eşyaları (gece): pencere (solda, panjur, sokak ışığı), uzak duvarda kapı, sağda monitör ve çekili perde */
+const GozetimOda: React.FC<{ p: Prm; tg: number; f: number; pov?: boolean }> = ({ p, tg, f, pov }) => {
+  const bip = (p.bipler3 ?? []) as number[];
+  const [d0, d1] = (p.ritimDur ?? [999, 999]) as number[];
+  const durdu = tg >= d0 && tg < d1;
+  // EKG: atımlar sağdan sola akar; ritim durunca düz çizgi
+  const ekg = (() => { const pts: string[] = []; for (let i = 0; i <= 50; i++) { const x = i * 4.6; const tt = tg - (50 - i) * 0.03; let y = 0; if (!(tt >= d0 && tt < d1)) { const { d } = bipFaz(bip, tt); y = d < 0.04 ? -34 * Math.sin((d / 0.04) * Math.PI) : d < 0.08 ? 14 * Math.sin(((d - 0.04) / 0.04) * Math.PI) : 0; } pts.push(`${x},${y.toFixed(1)}`); } return pts.join(" "); })();
+  const nab = durdu ? "--" : `${64 + Math.floor((tg * 0.5) % 3)}`;
+  const kir = durdu && Math.floor(tg * 2) % 2 === 0;
+  return (
+    <>
+      <rect x={-600} y={-400} width={2280} height={2720} fill="#141c20" />
+      <rect x={-600} y={-400} width={2280} height={420} fill="#10171a" />
+      <rect x={-600} y={1480} width={2280} height={900} fill="#1a2224" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M ${-600 + i * 380} 1480 L ${-900 + i * 520} 2320`} stroke="#222c2e" strokeWidth={4} />)}
+      {/* pencere: panjur aralarından soğuk sokak ışığı */}
+      <rect x={-520} y={260} width={560} height={760} fill="#0a1420" stroke="#3a4448" strokeWidth={14} />
+      {new Array(17).fill(0).map((_, i) => <g key={i}><rect x={-512} y={270 + i * 44} width={544} height={26} fill="#2a3440" /><rect x={-512} y={296 + i * 44} width={544} height={6} fill="#8ab4e8" opacity={0.35 + 0.1 * Math.sin(i * 1.7 + tg * 0.3)} /></g>)}
+      <path d="M 40 300 L 900 1400 L 900 1700 L 40 1000 Z" fill="#6a9ad8" opacity={0.05} />
+      {/* uzak duvarda kapı: koridordan sızan ince ışık */}
+      <rect x={560} y={560} width={300} height={920} fill="#232c30" stroke="#38444a" strokeWidth={10} />
+      <rect x={566} y={1474} width={288} height={8} fill="#f2e6c0" opacity={0.55} />
+      <rect x={640} y={640} width={140} height={200} fill="#1a2428" stroke="#38444a" strokeWidth={6} />
+      <circle cx={830} cy={1040} r={14} fill="#8a9296" />
+      {/* monitör (sağ duvar kolu) */}
+      <g transform="translate(980 520)">
+        <rect x={-20} y={170} width={40} height={200} fill="#2a3236" />
+        <rect x={0} y={0} width={280} height={190} rx={14} fill="#101418" stroke="#4a5458" strokeWidth={8} />
+        <rect x={12} y={12} width={256} height={166} rx={6} fill={kir ? "#2a0606" : "#03120a"} />
+        <polyline points={ekg} transform="translate(20 90)" fill="none" stroke={durdu ? "#ff4a4a" : "#4aff7a"} strokeWidth={4} />
+        <text x={250} y={160} textAnchor="end" fontFamily="Arial" fontWeight={900} fontSize={40} fill={durdu ? "#ff5a5a" : "#4aff7a"}>{nab}</text>
+        <ellipse cx={140} cy={95} rx={340} ry={300} fill={durdu ? "#ff2020" : "#3aff6a"} opacity={durdu ? (kir ? 0.08 : 0.02) : 0.05} />
+      </g>
+      {/* yan yatağı gizleyen perde (sağ), altında karanlık aralık */}
+      <PerdePanel x0={1180} x1={1720} y0={60} y1={1580} renk="#2f5552" />
+      <rect x={1150} y={1590} width={600} height={90} fill="#0a0e10" opacity={0.8} />
+      {pov ? null : null}
+    </>
+  );
+};
+
+/** Ece'nin gözünden 2D: tavandan aşağı, uyuyan anne, monitör, perde; göz kapakları + bulanıklık */
+const Pov2d: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
+  const ap = kf1(p.kapak3, tg, 1);
+  const bl = kf1(p.bulan3, tg, 0);
+  const yT = 960 - 1150 * ap, yB = 960 + 1150 * ap;
+  const [sx, sy] = kf(p.sarsEl, tg, [0, 0]);   // Ece'nin anneyi sarsan eli (omuz noktası)
+  const sk = kf1(p.sarsVar, tg, 0);
+  const sar = sk * 16 * Math.sin(tg * 22);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : undefined }}>
+        <SVG>
+          <GozetimOda p={p} tg={tg} f={f} pov />
+          {/* refakatçi koltuğu */}
+          <path d="M 60 1260 Q 60 1180 140 1180 L 520 1180 Q 600 1180 600 1260 L 600 1900 L 60 1900 Z" fill="#4a4e54" stroke="#2a2e32" strokeWidth={8} />
+          <rect x={20} y={1380} width={90} height={520} rx={30} fill="#3e4248" />
+          <rect x={550} y={1380} width={90} height={520} rx={30} fill="#3e4248" />
+        </SVG>
+        {C.anne ? kar(C.anne) : null}
+        <SVG>
+          {/* yatağın kenarı + battaniye (alt ön plan): annenin gövdesi bu hattın altında kalır */}
+          <path d="M -700 1660 Q 200 1600 900 1630 Q 1300 1645 1760 1700 L 1760 2420 L -700 2420 Z" fill="#b8c2c8" stroke="#7a868c" strokeWidth={6} />
+          <path d="M -700 1700 Q 300 1650 1700 1760" stroke="#98a4aa" strokeWidth={8} fill="none" />
+          <path d="M 300 2400 Q 520 1900 900 1760 Q 1300 1700 1760 1760 L 1760 2420 Z" fill="#c8d0d6" stroke="#8a949a" strokeWidth={6} />
+          <path d="M 640 2000 Q 980 1860 1500 1880" stroke="#a8b2b8" strokeWidth={8} fill="none" />
+          {/* annenin eli battaniyenin üstünde, örtünün altındaki Ece'nin elini tutar (küçük, doğal ölçek) */}
+          <path d="M 520 1720 q 70 -30 150 6 q -40 40 -150 26 Z" fill="#aab4ba" />
+          <path d="M 380 1690 L 470 1676 L 486 1716 L 392 1734 Z" fill="#8a4a5a" stroke="#2b1d1a" strokeWidth={4} />
+          <g transform={`translate(${sar * 0.6} ${sar * 0.2})`}><El H={[540, 1702]} ang={-8} w={70} ten="#e8bc98" poz="tut" oje="#e8b8a0" /></g>
+        </SVG>
+        <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a8a" opacity={0.55} /></SVG>
+      </div>
+      {/* göz kapakları */}
+      <SVG>
+        <defs><filter id="b12p3kb"><feGaussianBlur stdDeviation="34" /></filter></defs>
+        <g filter="url(#b12p3kb)">
+          <path d={`M -700 -500 L 1780 -500 L 1780 ${960 + 400 * (1 - ap)} Q 540 ${2 * yT - 960} -700 ${960 + 400 * (1 - ap)} Z`} fill="#050304" />
+          <path d={`M -700 2420 L 1780 2420 L 1780 ${960 - 400 * (1 - ap)} Q 540 ${2 * yB - 960} -700 ${960 - 400 * (1 - ap)} Z`} fill="#050304" />
+        </g>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#000" opacity={cl(1 - ap * 4)} />
+      </SVG>
+    </>
+  );
+};
+
+/** fotoğraf gerçekliğinde perde: toynaklar (tak tak), perdeyi içeriden iten kafa+omuz kabarması (nefesle) */
+const FotoPerde: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
+  const src = staticFile("foto/b12p3/k2.png");
+  const kab = kf1(p.kabar, tg, 0);
+  const [kx, ky] = kf(p.kabarYer, tg, [540, 760]);
+  const nf = 0.5 + 0.5 * Math.sin(tg * 3.1);
+  const b = kab * (0.75 + 0.25 * nf);
+  const tak = (p.taklar ?? []) as number[][];   // [t, 0=sol|1=sağ]
+  const ac = (yon: number) => { let a = 0; for (const [t, y] of tak) { if (y !== yon) continue; const u = tg - t; if (u >= 0 && u < 0.34) a = u < 0.14 ? -7 * (u / 0.14) : -7 * (1 - (u - 0.14) / 0.2); } return a; };
+  const isik = kf1(p.fotoIsik, tg, 1);
+  const T = [[455, 1250, 600, 1470, 470, 1466], [712, 1270, 865, 1515, 730, 1510]];   // [x0,y0,x1,y1, toeX,toeY]
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `brightness(${isik.toFixed(3)}) contrast(1.08) saturate(0.92)` }}>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <defs>
+          <radialGradient id="b12p3m" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
+          <mask id="b12p3mask"><ellipse cx={kx} cy={ky} rx={150} ry={185} fill="url(#b12p3m)" /><ellipse cx={kx} cy={ky + 300} rx={330} ry={170} fill="url(#b12p3m)" /></mask>
+          <radialGradient id="b12p3h" cx="0.38" cy="0.32" r="0.6"><stop offset="0" stopColor="#d8fff0" stopOpacity={0.55} /><stop offset="1" stopColor="#d8fff0" stopOpacity={0} /></radialGradient>
+          <radialGradient id="b12p3s" cx="0.65" cy="0.75" r="0.55"><stop offset="0.3" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.6} /></radialGradient>
+          <filter id="b12p3bulge" x={0} y={0} width={1080} height={1920} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+            <feFlood floodColor="rgb(128,128,128)" result="n" />
+            <feImage href={staticFile("foto/b12p3/bump.png")} x={kx - 300} y={ky - 250} width={600} height={820} preserveAspectRatio="none" result="m" />
+            <feMerge result="map"><feMergeNode in="n" /><feMergeNode in="m" /></feMerge>
+            <feDisplacementMap in="SourceGraphic" in2="map" scale={-120 * b} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          {T.map((r, i) => <clipPath key={i} id={`b12p3t${i}`}><rect x={r[0]} y={r[1]} width={r[2] - r[0]} height={r[3] - r[1]} /></clipPath>)}
+        </defs>
+        <image href={src} x={0} y={0} width={1080} height={1920} preserveAspectRatio="none" />
+        {/* toynaklar: topuk kalkar, sivri uç yerde kalır, sonra sert iner */}
+        {T.map((r, i) => { const a = ac(i); return a ? <g key={i} clipPath={`url(#b12p3t${i})`}><rect x={r[0]} y={r[1]} width={r[2] - r[0]} height={r[3] - r[1]} fill="#0c0f10" /><image href={src} x={0} y={0} width={1080} height={1920} preserveAspectRatio="none" transform={`rotate(${i ? -a : a} ${r[4]} ${r[5]})`} /></g> : null; })}
+        {/* kabarma: perde dokusu içeriden itilir (kabartma haritasıyla yer değiştirme + ışık/gölge haritası) */}
+        {b > 0.01 ? (
+          <g>
+            <g filter="url(#b12p3bulge)"><image href={src} x={0} y={0} width={1080} height={1920} preserveAspectRatio="none" /></g>
+            <image href={staticFile("foto/b12p3/golge.png")} x={kx - 300} y={ky - 250} width={600} height={820} opacity={cl(b * 1.1)} preserveAspectRatio="none" />
+          </g>
+        ) : null}
+        {/* nefes alınca görüntü hafif kararır-açılır (pozlama), kenar karanlık */}
+        <rect x={0} y={0} width={1080} height={1920} fill="url(#b12p3v)" />
+        <defs><radialGradient id="b12p3v" cx="0.5" cy="0.48" r="0.72"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.7} /></radialGradient></defs>
+      </svg>
+    </div>
+  );
+};
+
+/** jumpscare: fotoğraf gerçekliğinde yüz kameraya çarpar (büyüyerek gelir, bulanık, beyaz patlama, sert sarsıntı) */
+const FotoJump: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
+  const t0 = (p.jumpT ?? 0) as number;
+  const u = tg - t0;
+  const gel = cl(u / 0.12);
+  const s = 1.9 - 0.75 * (1 - Math.pow(1 - gel, 3)) + 0.06 * cl((u - 0.12) / 0.6);
+  const blur = (1 - gel) * 14 + 2;
+  const fl = u < 0.07 ? 1 - u / 0.07 : 0;
+  const sx = (1 - cl(u / 0.7)) * 40 * Math.sin(f * 2.7), sy = (1 - cl(u / 0.7)) * 34 * Math.sin(f * 3.3 + 1);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "540px 760px", transform: `translate(${sx}px, ${sy}px) scale(${s})`, filter: `blur(${blur.toFixed(1)}px) contrast(1.15) brightness(${(1 + 0.5 * fl).toFixed(2)})` }}>
+        <Img src={staticFile("foto/b12p3/k4.png")} style={{ width: 1080, height: 1920 }} />
+      </div>
+      <AbsoluteFill style={{ backgroundColor: "#ffffff", opacity: 0.85 * fl }} />
+    </>
+  );
+};
+
+/** uyanış (2D, üçüncü şahıs): yatakta doğrulan Ece (belden aşağısı örtü/yatak arkasında), irkilip uyanan ve sarılan anne; yan perde kapalı */
+const Uyanis: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
+  const anneArka = tg >= (p.anneArka ?? 99);   // anne yatağın yanına geçince yatağın arkasında kalır, kolları Ece'nin önünde
+  const yatakOn = (
+    <SVG>
+      {/* örtü (bel hizasından) + yatağın ön yüzü ve ayakları */}
+      <path d="M 250 1330 Q 640 1290 1030 1330 L 1050 1560 Q 640 1600 230 1560 Z" fill="#c8d0d6" stroke="#8a949a" strokeWidth={6} />
+      {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${340 + i * 190} 1345 q 24 90 -10 200`} stroke="#a8b2b8" strokeWidth={6} fill="none" />)}
+      <path d="M 230 1560 L 1050 1560 L 1050 1640 L 230 1640 Z" fill="#7a8288" stroke="#4a5258" strokeWidth={5} />
+      <path d="M 270 1640 L 270 1800 M 1010 1640 L 1010 1800" stroke="#5a6268" strokeWidth={18} />
+      <rect x={230} y={1600} width={820} height={14} fill="#9aa2a8" />
+      {/* yatağın altı: koyu gölge (yatağın arkası görünmez) */}
+      <rect x={282} y={1640} width={716} height={260} fill="#0c1012" />
+      <rect x={-600} y={1880} width={2280} height={500} fill="#1a2224" opacity={0} />
+    </SVG>
+  );
+  return (
+    <>
+      <SVG>
+        <GozetimOda p={p} tg={tg} f={f} />
+        {/* Ece'nin yatağının hemen yanındaki çekili perde (yakın) */}
+        <PerdePanel x0={1080} x1={1560} y0={40} y1={1660} renk="#2f5552" />
+        <rect x={1050} y={1670} width={540} height={70} fill="#0a0e10" opacity={0.85} />
+        {/* yatak başlığı ve yastık */}
+        <rect x={250} y={900} width={800} height={50} rx={18} fill="#8a9298" stroke="#5a6268" strokeWidth={6} />
+        <rect x={250} y={950} width={800} height={400} fill="#dfe5ea" />
+        <path d="M 380 1000 Q 640 960 900 1000 Q 920 1100 900 1180 Q 640 1210 380 1180 Q 360 1100 380 1000 Z" fill="#f4f6f8" stroke="#b8c2cc" strokeWidth={5} />
+        {/* refakatçi koltuğu (solda, önde) */}
+        <path d="M -200 1380 Q -200 1300 -120 1300 L 200 1300 Q 260 1300 260 1380 L 260 1900 L -200 1900 Z" fill="#4a4e54" stroke="#2a2e32" strokeWidth={8} />
+      </SVG>
+      {anneArka && C.anne ? C.anne.govde : null}
+      {C.ece ? kar(C.ece) : null}
+      {yatakOn}
+      {C.anne ? (anneArka ? C.anne.on : kar(C.anne)) : null}
+      <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a8a" opacity={0.42} /></SVG>
+    </>
+  );
+};
+
 /* ------------------------------------------------------------------ ana bileşen */
 const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const f = useCurrentFrame();
@@ -1213,6 +1404,10 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "muayene") sahne = <Muayene p={p} tg={tg} f={f} C={C} K={K} />;
   else if (view === "perdeOnu") sahne = <PerdeOnu p={p} tg={tg} C={C} />;
   else if (view === "tasarim") sahne = <Tasarim p={p} tg={tg} />;
+  else if (view === "pov2d") sahne = <Pov2d p={p} tg={tg} f={f} C={C} />;
+  else if (view === "foto") sahne = <FotoPerde p={p} tg={tg} f={f} />;
+  else if (view === "jump") sahne = <FotoJump p={p} tg={tg} f={f} />;
+  else if (view === "uyanis") sahne = <Uyanis p={p} tg={tg} f={f} C={C} />;
   else if (view === "kapanis") sahne = <Kapanis p={p} tg={tg} f={f} C={C} K={K} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
