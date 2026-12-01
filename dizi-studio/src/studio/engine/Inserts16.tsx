@@ -28,6 +28,16 @@ import { Insert14, type Insert14Kind } from "./Inserts14";
 import { Insert15, type Insert15Kind } from "./Inserts15";
 import { Insert17, INSERT17_KINDS, type Insert17Kind } from "./Inserts17";
 
+// hasta önlüğü kısa kolu: omuzdan üst kolun ~%40'ına, hafif genişleyen düz kesimli (yuvarlak top değil)
+const OnlukKol: React.FC<{ S: number[]; E: number[]; w: number; renk: string; O: string }> = ({ S, E, w, renk, O }) => {
+  const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1;
+  const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, k = 0.42;
+  const B = [S[0] + dx * k, S[1] + dy * k];
+  const a = w * 0.85, b = w * 0.95, g = w * 0.15;
+  const d = `M ${S[0] - ux * w * 0.5 + nx * a} ${S[1] - uy * w * 0.5 + ny * a} L ${B[0] + nx * b} ${B[1] + ny * b} L ${B[0] - nx * b} ${B[1] - ny * b} L ${S[0] - ux * w * 0.5 - nx * a} ${S[1] - uy * w * 0.5 - ny * a} Z`;
+  return (<g><path d={d} fill={renk} stroke={O} strokeWidth={w * 0.16} strokeLinejoin="round" /><path d={`M ${B[0] + nx * b - ux * g} ${B[1] + ny * b - uy * g} L ${B[0] - nx * b - ux * g} ${B[1] - ny * b - uy * g}`} stroke={O} strokeOpacity={0.35} strokeWidth={w * 0.08} /></g>);
+};
+
 export type Insert16Kind = "b7_banyo";
 export const INSERT16_KINDS: Insert16Kind[] = ["b7_banyo"];
 
@@ -530,17 +540,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
-        if (look.hastaOnlugu) { const e0 = E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
         kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
-        if (look.hastaOnlugu) { const e0 = r.E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
         kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
-        if (look.hastaOnlugu) { const e0 = r.E; const sx2 = omuz[0] + (e0[0] - omuz[0]) * 0.3, sy2 = omuz[1] + (e0[1] - omuz[1]) * 0.3; kollar.push(<g key={`ol${side}`}><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={O} strokeWidth={w * 2.7} strokeLinecap="round" /><path d={`M ${omuz[0]} ${omuz[1]} L ${sx2} ${sy2}`} stroke={look.hastaOnlugu} strokeWidth={w * 2.35} strokeLinecap="round" /></g>); }
+        if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
     } else {
