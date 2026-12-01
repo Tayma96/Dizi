@@ -110,7 +110,7 @@ UZAN = [[0, 0, 200, 2000], [36.8, 0, 200, 2000], [37.2, 1, 360, 1640], [38.2, 1,
 # ================= HEMŞİRE: koridorda masanın arkasında görünür (başı eğik, bulmaca), Ece yaklaşınca başını kaldırır; masada konuşur, alarma koşar
 HEMK = {"id": "hemsire724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True,
         # bulmaca çözüyor (kalem elinde, küçük yazı hareketi) -> teker gıcırtısını duyar: önce gözleri, sonra başı kalkar; kaygılı bakar, dikleşir
-        "duygu": [[0, "okuma"], [14.8, "notr"], [15.3, "saskin"], [15.75, "uzgun"]], "goz": [[0, 0.35], [14.8, 0.35], [15.0, 0]],
+        "duygu": [[0, "notr"], [15.3, "saskin"], [15.75, "uzgun"]], "goz": [[0, 0.35], [14.8, 0.35], [15.0, 0]],
         "gozSok": [[0, 0], [15.25, 0], [15.35, 0.35], [15.8, 0.1]],
         "bak": [[0, -0.1, 0.75, -0.05], [14.8, -0.1, 0.75, -0.05], [15.0, -0.45, 0.35, -0.1], [15.35, -0.65, 0.05, -0.48], [16.6, -0.6, 0.0, -0.45]],
         "tilt": [[0, 9], [14.9, 9], [15.4, 2], [16.2, 4]], "egil": [[0, 6], [15.2, 6], [15.6, 0]],
