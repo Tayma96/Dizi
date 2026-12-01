@@ -56,7 +56,7 @@ function odaTeyze(f: number): Kar {
   const yat = poz({ kok: [1.2, 0, 5.4], yaw: -PI / 2, yatX: -PI / 2, yatY: -PI / 2, kalcaY: 0.17, kolL: { on: 0.8, yan: 0.1, ic: 1.1, dirsek: 1.6 }, kolR: { on: 0.7, yan: 0.1, ic: 1.2, dirsek: 1.5 }, bacL: { on: 0.5, diz: 0.9 }, bacR: { on: 0.35, diz: 0.8, yan: 0.06 } });
   const ayak = AYAKTA(YER.teyze, YON.teyze);
   const canta = (P: Poz) => poz({ kolL: { on: 0.3, yan: 0.1, ic: 0.55, dirsek: 1.45, burgu: 0.2, kivrim: 0.6 } }, P);
-  let P = gec(f, [[0, yat], [45, poz({ yatX: -0.4, yatY: -0.3, kalcaY: 0.15 }, yat)], [90, DIZ_COK(YER.teyze, YON.teyze)], [140, canta(ayak)]]);
+  let P = gec(f, [[0, yat], [30, poz({ yatX: -1.15, yatY: -1.0, kalcaY: 0.17, kolR: { on: 0.2, yan: 0.5, ic: 0, dirsek: 0.3 } }, yat)], [62, poz({ yatX: -0.3, yatY: 0, yaw: -PI / 2, kalcaY: 0.14, bacL: { on: 1.3, diz: 1.9, yan: 0.3 }, bacR: { on: 1.1, diz: 2.0, yan: 0.35 } }, yat)], [95, DIZ_COK(YER.teyze, -PI / 2)], [128, AYAKTA(YER.teyze, -PI / 2)], [150, canta(ayak)]]);
   let emo: Kar["emo"] = "notr", vis = null as Kar["vis"], lookX = 0;
   // kolonya: göbekliye uzanır
   const yanGob = canta(AYAKTA([1.75, 0, 3.75], -PI / 2 - 0.9));
@@ -80,10 +80,10 @@ function odaTeyze(f: number): Kar {
   return kar(P, emo, vis, 0, lookX);
 }
 function odaKiz(f: number): Kar {
-  const yarim = poz({ kok: [-1.05, 0, 2.7], yaw: PI, yatX: -PI / 2 + 0.9, kalcaY: 0.12, basEg: 0.1, kolL: { on: -0.5, yan: 0.3, dirsek: 0.25 }, kolR: { on: -0.45, yan: 0.3, dirsek: 0.2 }, bacL: { on: 0.9, diz: 0.2 }, bacR: { on: 1.05, diz: 1.0 } });
+  const yarim = poz({ kok: [-1.05, 0, 2.7], yaw: PI / 2, yatX: -PI / 2 + 0.9, kalcaY: 0.12, basEg: 0.1, kolL: { on: -0.5, yan: 0.3, dirsek: 0.25 }, kolR: { on: -0.45, yan: 0.3, dirsek: 0.2 }, bacL: { on: 0.9, diz: 0.2 }, bacR: { on: 1.05, diz: 1.0 } });
   const ayak = AYAKTA(YER.kiz, YON.kiz);
   const savun = poz({ kolL: { on: 0.9, yan: 0.1, ic: 0.9, dirsek: 1.9, kivrim: 0.7 }, kolR: { on: 0.85, yan: 0.1, ic: 0.9, dirsek: 1.9, kivrim: 0.7 }, belEg: -0.05 }, ayak);
-  let P = gec(f, [[0, yarim], [30, DIZ_COK([-1.1, 0, 2.75], YON.kiz)], [62, savun], [F(4), poz({ kok: [-1.3, 0, 2.45] }, savun)]]);
+  let P = gec(f, [[0, yarim], [26, DIZ_COK([-0.95, 0, 2.7], PI / 2)], [56, AYAKTA([-1.0, 0, 2.7], PI / 2)], [80, savun], [F(4), poz({ kok: [-1.3, 0, 2.45] }, savun)]]);
   let emo: Kar["emo"] = "korkmus", vis = null as Kar["vis"], lookX = sal(f, 0.4, 0.13);
   if (f >= F(13.3)) { emo = "ofkeli"; vis = ag(f, "c_02"); const bag = poz({ kolL: { on: 0.6, yan: 0.35, dirsek: 0.6 }, kolR: { on: 0.7, yan: 0.4, dirsek: 0.5 }, basEg: -0.1 }, ayak); P = gec(f, [[F(13.3), savun], [F(13.8), bag], [F(16.8), bag]]); }
   if (f >= F(32)) { // cep yoklama: elleri kalçada, sweat cebinde
@@ -122,8 +122,8 @@ function odaKurye(f: number): Kar {
   // D5-D6: kalkar, duvara topallar, yumruklar
   if (f >= F(21.4)) {
     const duvar: V3 = [-3.6, 0, 4.6];
-    const w = (() => { const p = (f - F(21.6)) / (F(25.6) - F(21.6)); return p >= 0 && p <= 1 ? YURU(p * 7, [lerp(-1.72, -3.5, p), 0, lerp(5.2, 4.6, p)], -PI / 2 - 0.1) : null; })();
-    if (f < F(21.6)) P = DIZ_COK(YER.kurye, -PI / 2);
+    const w = (() => { const p = (f - F(21.6)) / (F(25.6) - F(21.6)); return p >= 0 && p <= 1 ? YURU(p * 7, [lerp(-1.72, -3.5, p), 0, lerp(5.2, 4.6, p)], lerp(YON.kurye, -PI / 2 - 0.1 + 2 * PI * 0, Math.min(1, p * 3)) - (p * 3 < 1 ? 0 : 0)) : null; })();
+    if (f < F(21.6)) P = gec(f, [[F(21.4), otur], [F(21.6), DIZ_COK(YER.kurye, YON.kurye)]]);
     else if (w) { P = poz({ kolR: { on: -0.4, yan: 0.45, ic: -0.6, dirsek: 1.7 } }, w); P.kalcaYan = 0.06 * Math.sin((f - F(21.6)) * 0.28); }
     else {
       const dur = AYAKTA(duvar, -PI / 2);
@@ -323,6 +323,12 @@ const DORT = ["gobekli", "teyze", "influencer", "kurye"] as const;
 const GENEL = (fov = 52) => kamera([0.0, 2.6, -1.4], [0.0, 0.5, 4.2], fov, 1080, 1920);
 const tekli = (id: "gobekli" | "teyze" | "influencer" | "kurye", fRef: number, az: number, yk: number, d: number, fov: number, ne: "bas" | "gog" | "ortaBas" = "ortaBas", dh: V3 = [0, 0, 0]) =>
   kadraj(noktaP(ODA_FN[id](fRef).P, id, ne), az, yk, d, fov, dh);
+/** konuşanı önden (yüzü görünür) çek: karakterin bakış yönüne göre, sapma ile 3/4 */
+const tekliOn = (id: "gobekli" | "teyze" | "influencer" | "kurye", fRef: number, sapma: number, yk: number, d: number, fov: number, ne: "bas" | "gog" | "ortaBas" = "ortaBas", dh: V3 = [0, 0, 0]) => {
+  const P = ODA_FN[id](fRef).P;
+  const bak = P.yaw + (P.yatX < -0.8 ? 0 : 0);
+  return kadraj(noktaP(P, id, ne), PI - bak + sapma, yk, d, fov, dh);
+};
 const yakla = (f: number, a: number, b: number, x0: number, x1: number) => lerp(x0, x1, yumus5((f - a) / (b - a)));
 
 // ---- salon / market / cadde / yayın kişileri
@@ -390,18 +396,18 @@ const CEKIM: Cekim[] = [
   // D1 kalkış (genel)
   { a: 0, b: F(7), ciz: (f) => odaSahne(GENEL(54), f, [...DORT]) },
   // D2-D4 tekliler
-  { a: F(7), b: F(13.4), ciz: (f) => odaSahne(tekli("kurye", F(8), 0.3, 0.22, 1.9, 32), f, ["kurye"]) },
-  { a: F(13.4), b: F(17), ciz: (f) => odaSahne(tekli("influencer", F(14), -0.5, 0.12, 1.7, 32), f, ["influencer"]) },
-  { a: F(17), b: F(21.4), ciz: (f) => odaSahne(tekli("gobekli", F(18), -0.75, 0.25, 1.7, 32), f, ["gobekli"]) },
+  { a: F(7), b: F(13.4), ciz: (f) => odaSahne(tekliOn("kurye", F(8), 0.35, 0.2, 1.8, 32), f, ["kurye"]) },
+  { a: F(13.4), b: F(17), ciz: (f) => odaSahne(tekliOn("influencer", F(14), -0.35, 0.1, 1.7, 32), f, ["influencer"]) },
+  { a: F(17), b: F(21.4), ciz: (f) => odaSahne(tekliOn("gobekli", F(18), 0.35, 0.22, 1.7, 32), f, ["gobekli"]) },
   // D5-D6 kurye duvara (orta-genel, sabit)
   { a: F(21.4), b: F(26), ciz: (f) => odaSahne(kamera([-1.2, 1.6, 2.3], [-3.0, 1.0, 4.9], 44, 1080, 1920), f, ["kurye"]) },
   { a: F(26), b: F(32), ciz: (f) => odaSahne(kamera([-2.4, 1.55, 3.2], [-3.75, 1.25, 4.6], 40, 1080, 1920), f, ["kurye"]) },
   // D7 kız cepler
-  { a: F(32), b: F(35.8), ciz: (f) => odaSahne(tekli("influencer", F(33), -0.3, 0.1, 2.3, 34), f, ["influencer"]) },
+  { a: F(32), b: F(35.8), ciz: (f) => odaSahne(tekliOn("influencer", F(33), -0.3, 0.1, 2.2, 34), f, ["influencer"]) },
   // D8 teyze kolonya → göbekli (ikili)
   { a: F(35.8), b: F(42.2), ciz: (f) => odaSahne(kamera([0.35, 1.3, 1.6], [1.55, 0.75, 3.6], 42, 1080, 1920), f, ["gobekli", "teyze"]) },
   // D9 göbekli görür (yer hizası)
-  { a: F(42.2), b: F(45), ciz: (f) => odaSahne(tekli("gobekli", F(43), -0.9, 0.08, 1.4, 30, "bas"), f, ["gobekli"]) },
+  { a: F(42.2), b: F(45), ciz: (f) => odaSahne(tekliOn("gobekli", F(43), 0.3, 0.08, 1.4, 30, "bas"), f, ["gobekli"]) },
   // D10 düğme yakın
   { a: F(45), b: F(48), ciz: (f) => <DugmeYakin f={f} /> },
   // D11 kız uzanır, teyze yakalar (ikili, kaide arkadan)
@@ -454,10 +460,10 @@ const CEKIM: Cekim[] = [
   { a: F(148), b: F(149.6), ciz: (f) => odaSahne(GENEL(48), f, [...DORT]) },
   { a: F(149.6), b: F(157), ciz: (f) => odaSahne(tekli("teyze", F(151), -1.3, 0.12, yakla(f, F(149.6), F(157), 1.9, 1.1), 30, "ortaBas"), f, ["teyze"]) },
   // F1 tartışma (tekliler)
-  { a: F(157), b: F(160), ciz: (f) => odaSahne(tekli("kurye", F(158.6), 0.7, 0.12, 2.0, 32), f, ["kurye"]) },
-  { a: F(160), b: F(162.4), ciz: (f) => odaSahne(tekli("influencer", F(160.5), -0.4, 0.1, 1.5, 30, "bas"), f, ["influencer"]) },
-  { a: F(162.4), b: F(165.2), ciz: (f) => odaSahne(tekli("gobekli", F(163), -0.7, 0.18, 1.5, 30, "bas"), f, ["gobekli"]) },
-  { a: F(165.2), b: F(167.4), ciz: (f) => odaSahne(tekli("teyze", F(165.6), -1.3, 0.1, 1.2, 30, "bas"), f, ["teyze"]) },
+  { a: F(157), b: F(160), ciz: (f) => odaSahne(tekliOn("kurye", F(158.6), 0.3, 0.12, 2.0, 32), f, ["kurye"]) },
+  { a: F(160), b: F(162.4), ciz: (f) => odaSahne(tekliOn("influencer", F(160.5), -0.3, 0.1, 1.5, 30, "bas"), f, ["influencer"]) },
+  { a: F(162.4), b: F(165.2), ciz: (f) => odaSahne(tekliOn("gobekli", F(163), 0.3, 0.18, 1.5, 30, "bas"), f, ["gobekli"]) },
+  { a: F(165.2), b: F(167.4), ciz: (f) => odaSahne(tekliOn("teyze", F(165.6), -0.3, 0.1, 1.3, 30, "bas"), f, ["teyze"]) },
   // F2 kız koşup basar: genel → düğme yakın
   { a: F(167.4), b: F(169.4), ciz: (f) => odaSahne(GENEL(50), f, [...DORT]) },
   { a: F(169.4), b: F(170.6), ciz: (f) => <DugmeYakin f={f} parmak={clamp((f - F(169.4)) / 22, 0, 1)} basildi={f >= F(170.2) ? 1 : 0} /> },
@@ -471,7 +477,7 @@ const CEKIM: Cekim[] = [
   // F7 bölmeler açılır, nesneler fırlar (genel)
   { a: F(184), b: F(189), ciz: (f) => odaSahne(GENEL(60), f, [...DORT]) },
   // F8 göbekli: terlik
-  { a: F(189), b: F(191.8), ciz: (f) => odaSahne(tekli("gobekli", F(190), -0.75, 0.55, 2.0, 34, "ortaBas", [0, -0.35, 0]), f, ["gobekli"]) },
+  { a: F(189), b: F(191.8), ciz: (f) => odaSahne(tekliOn("gobekli", F(190), 0.35, 0.5, 2.0, 34, "ortaBas", [0, -0.35, 0]), f, ["gobekli"]) },
   // F9 kof duvardaki bölme (kurye tarafı, yavaş itme)
   { a: F(191.8), b: F(197), ciz: (f) => odaSahne(kamera([-1.4, 1.4, 3.4], [-3.98, 1.3, 4.6], yakla(f, F(191.8), F(197), 46, 30), 1080, 1920), f, ["kurye"]) },
   // F10 bitiş kartı
@@ -623,3 +629,26 @@ export const KD2B1Kareler: React.FC<{ bas?: number; adet?: number; secim?: numbe
   );
 };
 void olcekKamera;
+
+// ================================================================= SIKI KURGU (yalnız oda; kd_b1_kesim.py)
+import KESIM from "./kesim.json";
+export const B1_KESIM_KARE = Math.round(KESIM.sure * 30);
+export const KD2B1Kesim: React.FC = () => {
+  const fn = useCurrentFrame();
+  let t = fn / 30, eski = KESIM.kesit[KESIM.kesit.length - 1][1];
+  for (const [a, b] of KESIM.kesit) { if (t < b - a) { eski = a + t; break; } t -= b - a; }
+  const f = Math.round(eski * 30);
+  const ck = CEKIM.find((c) => f >= c.a && f < c.b) ?? CEKIM[CEKIM.length - 1];
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="tvMavi"><feColorMatrix type="matrix" values="0.75 0 0.1 0 0  0 0.85 0.15 0 0.02  0.05 0.1 1.05 0 0.06  0 0 0 1 0" /></filter>
+          <filter id="sodyum"><feColorMatrix type="matrix" values="1.05 0.1 0 0 0.04  0.05 0.85 0 0 0.01  0 0 0.6 0 0  0 0 0 1 0" /></filter>
+          <filter id="siluet"><feColorMatrix type="matrix" values="0.08 0 0 0 0.01  0 0.08 0 0 0.01  0 0 0.1 0 0.02  0 0 0 1 0" /></filter>
+        </defs>
+        {ck.ciz(f, f - ck.a)}
+      </svg>
+    </AbsoluteFill>
+  );
+};

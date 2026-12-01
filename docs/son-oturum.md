@@ -87,3 +87,4 @@
 - kd2 motoru (`dizi-studio/src/studio/kd2/`): görünmez 3D iskelet + 2D çizgi film çizimi, 7/24 başı (Bas25D, opt-in `erkek`/`ek`), 4 karakter + maskeli + kasklı kurye, beyaz oda ve flashback mekânları; 2D sinema dili (sabit kamera, kesme).
 - Kullanıcı kararları: anime görünüm yok; 3D film hissi yok (sabit kamera, düz arka plan); her düzeltmede video gönderilmez; Mixamo yok ("mevcut sistemle").
 - **B1 hazır:** `bolumler/kd-01.mp4` (3:51) + 4 parça. Ayrıntı `docs/diziler/dugme/bolumler.md` sonu. Kullanıcı geri bildirimi bekleniyor.
+- **Kırmızı Düğme B1 durumu (1 Aralık akşam):** kd2 sürümü kullanıcı tarafından REDDEDİLDİ (ağız, takla, motor geri, yayın gerçekçi değil, boş tasarım). Yeniden yapılanma yarım: yalnız oda, ~2:07, kod hazır ama render/denetim yapılmadı. Ayrıntı ve sıradaki adımlar: `docs/diziler/dugme/bolumler.md` sonu. **Ders:** hareket her zaman video şeridiyle denetlenir; tek kare yetmez. Kullanıcı 7/24'e geçti.

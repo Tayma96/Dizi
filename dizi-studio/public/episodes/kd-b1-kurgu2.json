@@ -1,0 +1,344 @@
+{
+ "aciklama": "B1 sıkı kurgu (yalnız oda): kd_b1_kesim.py ile kd-b1-kurgu.json'dan türetildi",
+ "sure": 96.6,
+ "ses": [
+  {
+   "d": "ses/efekt/kd_oda_tonu.mp3",
+   "t": 0,
+   "v": -27,
+   "dongu": 96.6
+  },
+  {
+   "d": "ses/efekt/kd_nefes_mont.mp3",
+   "t": 0.3,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/ayak_sesleri.mp3",
+   "t": 1.8,
+   "v": -14,
+   "kes": 3.0
+  },
+  {
+   "d": "voice/kd-b1-p2b/c_01.mp3",
+   "t": 5.2,
+   "v": -1,
+   "ad": "c_01"
+  },
+  {
+   "d": "voice/kd-b1-p2b/c_02.mp3",
+   "t": 11.5,
+   "v": 0,
+   "ad": "c_02"
+  },
+  {
+   "d": "voice/kd-b1-p2b/c_03.mp3",
+   "t": 15.0,
+   "v": -1,
+   "ad": "c_03"
+  },
+  {
+   "d": "ses/efekt/ayak_sesleri.mp3",
+   "t": 19.6,
+   "v": -15,
+   "kes": 2.2
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_01.mp3",
+   "t": 21.2,
+   "v": 0,
+   "ad": "oda_01",
+   "eko": true
+  },
+  {
+   "d": "ses/efekt/el_kapi_yumruk.mp3",
+   "t": 24.6,
+   "v": -4,
+   "kes": 0.5
+  },
+  {
+   "d": "ses/efekt/el_tezgah_carpma.mp3",
+   "t": 25.6,
+   "v": -6,
+   "kes": 0.6,
+   "eko": true
+  },
+  {
+   "d": "ses/efekt/el_kapi_yumruk.mp3",
+   "t": 26.5,
+   "v": -5,
+   "kes": 0.5
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_02.mp3",
+   "t": 27.3,
+   "v": -2,
+   "ad": "oda_02"
+  },
+  {
+   "d": "ses/efekt/el_kumas_burus.mp3",
+   "t": 30.0,
+   "v": -10,
+   "kes": 1.2
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_03.mp3",
+   "t": 30.4,
+   "v": -2,
+   "ad": "oda_03"
+  },
+  {
+   "d": "ses/efekt/el_krem_tup.mp3",
+   "t": 34.2,
+   "v": -8,
+   "kes": 0.7
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_04.mp3",
+   "t": 35.0,
+   "v": -1,
+   "ad": "oda_04"
+  },
+  {
+   "d": "ses/efekt/el_koklama.mp3",
+   "t": 37.4,
+   "v": -10,
+   "kes": 0.8
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_05.mp3",
+   "t": 38.3,
+   "v": -1,
+   "ad": "oda_05"
+  },
+  {
+   "d": "voice/kd-gobek-sive/sive_02.mp3",
+   "t": 40.5,
+   "v": -1,
+   "ad": "sive_02"
+  },
+  {
+   "d": "ses/efekt/el_kalp_yavas.mp3",
+   "t": 43.0,
+   "v": -8,
+   "kes": 3.0
+  },
+  {
+   "d": "ses/efekt/el_irkilme.mp3",
+   "t": 46.7,
+   "v": -10,
+   "kes": 0.6
+  },
+  {
+   "d": "voice/kd-b1-yeni/oda_06.mp3",
+   "t": 47.3,
+   "v": -1,
+   "ad": "oda_06"
+  },
+  {
+   "d": "ses/efekt/el_kumas_burus.mp3",
+   "t": 50.7,
+   "v": -12,
+   "kes": 1.0
+  },
+  {
+   "d": "voice/kd-b1-yeni/final_01.mp3",
+   "t": 53.1,
+   "v": -1,
+   "ad": "final_01"
+  },
+  {
+   "d": "voice/kd-b1-yeni/final_02.mp3",
+   "t": 56.0,
+   "v": -1,
+   "ad": "final_02"
+  },
+  {
+   "d": "voice/kd-b1-yeni/final_03.mp3",
+   "t": 58.2,
+   "v": -1,
+   "ad": "final_03"
+  },
+  {
+   "d": "voice/kd-b1-yeni/final_04.mp3",
+   "t": 61.0,
+   "v": -1,
+   "ad": "final_04"
+  },
+  {
+   "d": "ses/efekt/el_kalp_yavas.mp3",
+   "t": 63.2,
+   "v": -6,
+   "kes": 2.6
+  },
+  {
+   "d": "ses/kd/klik-A-tok.wav",
+   "t": 65.8,
+   "v": 0
+  },
+  {
+   "d": "ses/efekt/el_kitin_catirti.mp3",
+   "t": 68.1,
+   "v": -4,
+   "kes": 2.5,
+   "eko": true
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 71.6,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 71.95,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.25,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.5,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.7,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 72.88,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.04,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.18,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.3,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.42,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.53,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.63,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.73,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.82,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 73.91,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 74.0,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 74.08,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/el_kalem_tik.mp3",
+   "t": 74.16,
+   "v": -8
+  },
+  {
+   "d": "ses/efekt/kd_ikaz_alarm.mp3",
+   "t": 72.6,
+   "v": -10,
+   "kes": 7.0
+  },
+  {
+   "d": "ses/efekt/kd_bolme_acilis.mp3",
+   "t": 79.6,
+   "v": -4,
+   "kes": 2.0
+  },
+  {
+   "d": "ses/efekt/el_whoosh_kay.mp3",
+   "t": 80.4,
+   "v": -8,
+   "kes": 0.8
+  },
+  {
+   "d": "ses/efekt/el_kart_pop.mp3",
+   "t": 81.2,
+   "v": -8,
+   "kes": 0.6
+  },
+  {
+   "d": "ses/efekt/el_terlik_surume.mp3",
+   "t": 83.8,
+   "v": -6,
+   "kes": 0.6
+  },
+  {
+   "d": "voice/kd-b1-yeni/final_05.mp3",
+   "t": 84.9,
+   "v": -1,
+   "ad": "final_05"
+  },
+  {
+   "d": "ses/efekt/kd_bolme_acilis.mp3",
+   "t": 87.6,
+   "v": -6,
+   "kes": 2.0
+  },
+  {
+   "d": "ses/efekt/el_catal_tik.mp3",
+   "t": 89.2,
+   "v": -10
+  },
+  {
+   "d": "ses/efekt/el_catal_tik.mp3",
+   "t": 90.1,
+   "v": -10
+  },
+  {
+   "d": "ses/efekt/el_catal_tik.mp3",
+   "t": 91.0,
+   "v": -10
+  },
+  {
+   "d": "ses/efekt/el_catal_tik.mp3",
+   "t": 91.7,
+   "v": -10
+  },
+  {
+   "d": "ses/kd/klik-A-tok.wav",
+   "t": 93.0,
+   "v": 0
+  }
+ ]
+}
