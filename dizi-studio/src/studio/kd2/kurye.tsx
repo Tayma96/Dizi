@@ -4,7 +4,7 @@
 import React from "react";
 import {
   V3, M3, P2, Pr, Kamera, add, sub, scl, dot, norm, cross, lerp, clamp, mAp, mMulN, mT, rotX, rotY, rotZ,
-  cerceve, sutun, proj, kameraya, zarf, yumusat, kapsul, yol, egri, merkez, yaricap,
+  cerceve, sutun, proj, kameraya, zarf, yumusat, kapsul, yol, egri, yaricap,
 } from "./uc";
 import { Bas25D } from "../rig/head25d";
 import { OUT } from "../rig/face";
@@ -39,7 +39,8 @@ const kar = (a: any, b: any, t: number): any => {
   return o;
 };
 export const pozKar = (a: Poz, b: Poz, t: number): Poz => kar(a, b, t);
-export const poz = (d: Partial<Poz> & { kolL?: Partial<Kol>; kolR?: Partial<Kol>; bacL?: Partial<Bacak>; bacR?: Partial<Bacak>; elL?: Partial<El>; elR?: Partial<El> }, temel: Poz = POZ0): Poz => ({
+type PozGirdi = Partial<Omit<Poz, "kolL" | "kolR" | "bacL" | "bacR" | "elL" | "elR">> & { kolL?: Partial<Kol>; kolR?: Partial<Kol>; bacL?: Partial<Bacak>; bacR?: Partial<Bacak>; elL?: Partial<El>; elR?: Partial<El> };
+export const poz = (d: PozGirdi, temel: Poz = POZ0): Poz => ({
   ...temel, ...d,
   kolL: { ...temel.kolL, ...(d.kolL || {}) }, kolR: { ...temel.kolR, ...(d.kolR || {}) },
   bacL: { ...temel.bacL, ...(d.bacL || {}) }, bacR: { ...temel.bacR, ...(d.bacR || {}) },
@@ -173,11 +174,15 @@ const kap = (c: Ctx, a: V3, ra: number, b: V3, rb: number, n = 14) => {
 
 // ---------- Birleşik kontur: parçalar tek gövde gibi (eklem yerinde dikiş/boru izi yok) ----------
 type Parca = { pts: P2[]; renk: string; golge: string; p3: V3; kat?: number; cocuk?: React.ReactNode };
-function Birlesik({ c, parcalar, s, ic }: { c: Ctx; parcalar: Parca[]; s: number; ic?: React.ReactNode }) {
+function Birlesik({ c, parcalar, s, ic, maske }: { c: Ctx; parcalar: Parca[]; s: number; ic?: React.ReactNode; maske?: React.ReactNode }) {
   const w = cizgi(c, s);
+  const mid = maske ? id(c, "m") : "";
   return (
     <g>
-      {parcalar.map((p, i) => <path key={`o${i}`} d={yol(p.pts)} fill={MUR} stroke={MUR} strokeWidth={w * 2} strokeLinejoin="round" />)}
+      {maske ? <mask id={mid} maskUnits="userSpaceOnUse" x={-2000} y={-2000} width={6000} height={6000}><rect x={-2000} y={-2000} width={6000} height={6000} fill="#fff" />{maske}</mask> : null}
+      <g mask={maske ? `url(#${mid})` : undefined}>
+        {parcalar.map((p, i) => <path key={`o${i}`} d={yol(p.pts)} fill={MUR} stroke={MUR} strokeWidth={w * 2} strokeLinejoin="round" />)}
+      </g>
       {parcalar.map((p, i) => <Sekil key={`f${i}`} c={c} pts={p.pts} renk={p.renk} golge={p.golge} p3={p.p3} kontur={0} golgeKat={p.kat ?? 1} cocuk={p.cocuk} />)}
       {ic}
     </g>
@@ -393,13 +398,25 @@ export function Kurye({ P, k, isik, look, bas = {}, uid = "ky", kalin = 1 }: { P
         cocuk: bandYay.length > 1 ? <path d={egri(bandYay)} fill="none" stroke={RENK.serit} strokeWidth={0.018 * sU} /> : null },
       { pts: kap(c, mansetA, 0.047, kl.bilek, 0.043), renk: RENK.omuz, golge: RENK.omuzG, p3: kl.bilek },
     ];
-    const dKol = z(orta(kl.omuz, kl.bilek)) - 0.07;
+    // Kol gövdenin önünde mi arkasında mı: omzun göğüse göre derinliği (uzak omuz → arkada), el göğsün önüne uzanmışsa önde
+    const arka = z(kl.omuz) - z(J.gog.p) > 0.03 && z(kl.bilek) > z(J.gog.p) - 0.1;
+    const dKol = arka ? z(J.pel.p) + 0.32 : Math.min(z(J.gog.p) - 0.05, z(orta(kl.omuz, kl.bilek)));
+    // Önde çizilen kolun omuz bölgesindeki iç konturu gövdeyle kaynaşsın (ekleme gibi durmasın)
+    const bolge = kap(c, kl.omuz, 0.11, add(kl.omuz, scl(sub(kl.dirsek, kl.omuz), 0.42)), 0.1);
+    const bid = id(c, "ob");
+    const omuzMaske = arka ? undefined : (
+      <>
+        <clipPath id={bid}><path d={yol(bolge)} /></clipPath>
+        <path d={yol(govde)} fill="#000" clipPath={`url(#${bid})`} />
+      </>
+    );
     // ön kol kameraya uzanıyorsa üst kolun önünde: sıralı
     const dU = z(orta(kl.omuz, kl.dirsek)), dF = z(orta(kl.dirsek, kl.bilek));
     const sirali = dF < dU - 0.05 ? kolP : [kolP[1], kolP[2], kolP[0]];
-    parcalar.push({ d: dKol, el: <Birlesik key={`kol${kl.s}`} c={c} parcalar={sirali} s={sU} ic={<>{kirislar}</>} /> });
+    parcalar.push({ d: dKol, el: <Birlesik key={`kol${kl.s}`} c={c} parcalar={sirali} s={sU} ic={<>{kirislar}</>} maske={omuzMaske} /> });
     const elMer = Lp(kl.el, [0, -0.06, 0]);
-    parcalar.push({ d: z(elMer) - 0.06 + (z(elMer) > z(kl.bilek) ? 0.04 : 0), el: <El2 key={`el${kl.s}`} c={c} k={kl} /> });
+    // el, manşetin arkasından çıkar (kolla aynı katman); kameraya doğru uzanmışsa kolun önünde
+    parcalar.push({ d: z(elMer) < z(kl.bilek) - 0.02 ? dKol - 0.0005 : dKol + 0.0005, el: <El2 key={`el${kl.s}`} c={c} k={kl} /> });
   }
 
   // Baş (gövdeden sonra) + yakanın ön yarısı

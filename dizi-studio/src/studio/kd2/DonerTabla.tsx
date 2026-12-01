@@ -30,7 +30,7 @@ const yuru = (p: number, kok: V3): Poz => {
   return poz({
     kok, yaw: YURU_YAW, kalcaY: 0.932 - 0.03 * s * s, kalcaBur: -0.12 * s, belBur: 0.2 * s, belEg: 0.07, gogusEg: 0.02,
     basYaw: -0.06 * s, basEg: 0.02,
-    kolL: { on: -0.34 * s, yan: 0.12, dirsek: 0.3 + 0.32 * Math.max(0, -Math.sin(p - 0.45)), kivrim: 0.5 }, kolR: { on: 0.34 * s, yan: 0.12, dirsek: 0.3 + 0.32 * Math.max(0, Math.sin(p - 0.45)), kivrim: 0.55 },
+    kolL: { on: -0.27 * s, yan: 0.12, dirsek: 0.24 + 0.18 * Math.max(0, -Math.sin(p - 0.45)), bilek: 0.18, kivrim: 0.5 }, kolR: { on: 0.27 * s, yan: 0.12, dirsek: 0.24 + 0.18 * Math.max(0, Math.sin(p - 0.45)), bilek: 0.18, kivrim: 0.55 },
     bacL: bac(p), bacR: bac(p + Math.PI),
   });
 };
