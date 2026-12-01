@@ -1,0 +1,87 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-12-p3-ses",
+ "episodeNo": 11,
+ "title": "B11 P3 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne...",
+     "tags": "[waking up, very weak, sleepy, hoarse whisper]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne...",
+     "tags": "[drowsy, tired, barely awake, soft]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Noluyor?",
+     "tags": "[confused, frightened whisper, breath catching]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Noluyor?",
+     "tags": "[scared, shaky, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne! Anne!",
+     "tags": "[panicking, shaking her, voice rising]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne! Anne!",
+     "tags": "[terrified, urgent, crying out]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Kimse yok mu?!",
+     "tags": "[screaming for help, desperate, voice cracking]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Kimse yok mu?!",
+     "tags": "[shouting at the top of her lungs, terrified]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Bir şey yok kızım, buradayım, tamam.",
+     "tags": "[soothing, gentle, half-asleep, holding her daughter]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Bir şey yok kızım, buradayım, tamam.",
+     "tags": "[calm, tender whisper, reassuring]"
+    }
+   ]
+  }
+ ]
+}
