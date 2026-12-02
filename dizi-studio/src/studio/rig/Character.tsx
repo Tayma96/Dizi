@@ -136,13 +136,18 @@ const Crop: React.FC<{ look: Look }> = ({ look }) => {
       <path d="M 150 470 Q 160 500 152 530 M 250 470 Q 240 500 248 530" stroke={sh} strokeWidth={4} fill="none" opacity={0.5} />
       {/* crop üst */}
       <path d="M 132 340 Q 200 322 268 340 Q 290 372 280 462 Q 262 478 200 482 Q 138 478 120 462 Q 110 372 132 340 Z" fill={ust} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-      <path d="M 131 341 Q 200 322 269 341 Q 278 352 272 366 L 254 372 Q 244 396 224 394 Q 210 392 200 404 Q 190 392 176 394 Q 156 396 146 372 L 128 366 Q 122 352 131 341 Z" fill={skin} />
-      <path d="M 146 372 Q 156 396 176 394 Q 190 392 200 404 Q 210 392 224 394 Q 244 396 254 372" fill="none" stroke={OUT} strokeWidth={3.5} />
-      <path d="M 164 360 Q 200 378 236 360" stroke={sh} strokeWidth={4} fill="none" opacity={0.5} />
-      <path d="M 150 372 L 158 332 M 250 372 L 242 332" stroke={ust} strokeWidth={6} strokeLinecap="round" />
+      {/* derin kalp yaka: göğüs üstü ten, ortada dekolte çizgisi */}
+      <path d="M 131 341 Q 200 322 269 341 Q 278 352 272 366 L 256 374 Q 250 406 228 410 Q 210 412 200 426 Q 190 412 172 410 Q 150 406 144 374 L 128 366 Q 122 352 131 341 Z" fill={skin} />
+      <path d="M 144 374 Q 150 406 172 410 Q 190 412 200 426 Q 210 412 228 410 Q 250 406 256 374" fill="none" stroke={OUT} strokeWidth={3.5} />
+      <path d="M 200 398 Q 197 410 200 424" stroke={sh} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path d="M 178 396 Q 188 404 196 400 M 222 396 Q 212 404 204 400" stroke={sh} strokeWidth={3.5} fill="none" opacity={0.7} strokeLinecap="round" />
+      <path d="M 164 360 Q 200 376 236 360" stroke={sh} strokeWidth={4} fill="none" opacity={0.45} />
+      <path d="M 146 374 L 158 332 M 254 374 L 242 332" stroke={ust} strokeWidth={6} strokeLinecap="round" />
       <path d="M 124 458 Q 200 474 276 458" stroke={ustG} strokeWidth={5} fill="none" />
       <path d="M 254 384 Q 272 430 264 466" stroke={ustG} strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
-      <path d="M 160 416 Q 170 408 184 416" stroke="#ffffff" strokeWidth={5} fill="none" opacity={0.4} strokeLinecap="round" />
+      {/* göğüs hatları: alt kontur gölgesi + kumaşta yuvarlak parlaklık */}
+      <path d="M 146 438 Q 170 456 196 442 M 204 442 Q 230 456 254 438" stroke="#000" strokeWidth={3.5} fill="none" opacity={0.28} strokeLinecap="round" />
+      <path d="M 158 424 Q 166 414 180 418 M 220 418 Q 234 414 242 424" stroke="#ffffff" strokeWidth={5} fill="none" opacity={0.55} strokeLinecap="round" />
       {alt === "sort" ? (
         <g>
           <path d="M 146 524 Q 200 534 254 524 Q 276 570 284 640 Q 248 652 206 646 L 200 628 L 194 646 Q 152 652 116 640 Q 124 570 146 524 Z" fill={altR} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
