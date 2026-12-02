@@ -790,6 +790,34 @@
   "loop": false,
   "desc": "ElevenLabs SFX: five hurried footsteps of leather dress shoes running away on a tiled bathroom floor"
  },
+ "efekt/b13_sic1": {
+  "file": "ses/efekt/b13_sic1.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Realistic close-up recording of a person with severe diarrhea on a toilet: long loud wet farts, bubbling, sputtering, liquid splashing, squelching, multiple explosive bursts, no music"
+ },
+ "efekt/b13_sic2": {
+  "file": "ses/efekt/b13_sic2.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Gross wet explosive fart, long and juicy with crackling bubbles, then splattering liquid diarrhea hitting a hard tiled floor, echoey public restroom, very loud and close"
+ },
+ "efekt/b13_sic3": {
+  "file": "ses/efekt/b13_sic3.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Comedic extremely wet sloppy farts, rapid sputtering brrrt sounds with liquid gurgling and splats, intense and long, bathroom acoustics"
+ },
+ "efekt/b13_sic4": {
+  "file": "ses/efekt/b13_sic4.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Deep loud wet fart rumbling then a gushing liquid splatter and dripping on bathroom floor tiles, disgusting, realistic foley"
+ },
  "efekt/b13_surunen_adim": {
   "file": "ses/efekt/b13_surunen_adim.mp3",
   "category": "efekt",
