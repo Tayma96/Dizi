@@ -82,7 +82,7 @@ ANNE_ODA = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGorel
             "egil": [[0, 0], [6.85, 0], [TOKAT, -4], [TOKAT + 0.3, 0]],
             "goz": [[0, 0], [8.9, 0], [8.98, 1], [9.1, 0]], "nefes": [[0, 0.8]]}
 
-ECE_ODA = {"id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "konus": konus("ece_sivil"),
+ECE_ODA = {"id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "konus": konus("ece_sivil"),
            "sacGuc": [[0, 1.4]], "sacSert": 50, "sacSonum": 5.5, "sacDalga": [[0, 0.2], [4.05, 0.2], [4.25, 1.0], [4.9, 0.3], [TOKAT, 0.3], [TOKAT + 0.05, 1.0], [TOKAT + 0.6, 0.2]],
            "yer": [[0, 540, 1840, 1500], [TOKAT, 540, 1840, 1500], [TOKAT + 0.05, 548, 1852, 1500], [TOKAT + 0.3, 542, 1842, 1500], [10.0, 540, 1840, 1500], [11.2, 536, 1846, 1500]],
            "duygu": [[0, "supheli"], [1.6, "yorgun"], [3.7, "alayci"], [TOKAT + 0.02, "sok"], [TOKAT + 0.35, "uzgun"]],
@@ -126,7 +126,7 @@ BERKAY_SALON = {"id": "oyuncu724", "gor": C_MASA - 0.01, "yay": 1, "dogalKol": T
                 "elL": [[0, -126, -404], [KAY0 - 0.25, -110, -410], [KAY0, -160, -410], [KAY1, -236, -414], [KAY1 + 0.35, -126, -404]],
                 "elR": [[0, 126, -404], [KAY0 - 0.25, 60, -410], [KAY1 + 0.35, 126, -404]],
                 "elPozL": [[0, "acik"]], "elPozR": [[0, "acik"]], "nefes": [[0, 0.8]]}
-ECE_SALON = {"id": "ece_crop_etek", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "sacGuc": [[0, 1.2]],
+ECE_SALON = {"id": "ece_crop_etek", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "sacGuc": [[0, 1.2]],
              "yer": [[0, 165, 1640, 1180], [ECE_GIR, 165, 1640, 1180], [28.2, 560, 1640, 1220]], "yuru": [[ECE_GIR, 28.2]],
              "duygu": [[0, "notr"], [28.3, "supheli"], [C_YAKIN, "supheli"], [33.9, "saskin"]],
              "bak": [[0, 0.2, 0, 0], [28.3, 0.22, 0.04, 0], [KAY0, -0.12, 0.2, 0], [C_YAKIN, -0.1, 0.2, 0], [33.85, -0.3, 0.05, 0]],

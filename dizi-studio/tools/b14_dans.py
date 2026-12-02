@@ -264,7 +264,7 @@ if MP:
                     v += 360
                 liste[j][k] = round(p + max(-36, min(36, v - p)), 2)
 
-ECE = {"id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 1]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3,
+ECE = {"id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3,
        "sacGuc": 2.4, "sacSert": 38, "sacSonum": 4.5, "sacDalga": [[0, 0.5]],   # momentumlu saç: gevşek yay, geç gelir, sallanıp oturur
        "yer": YER, "bacakRot": BACAK, "egil": EGIL, "tilt": TILT, "omuzDus": OMUZ, "bak": BAK, "elL": ELL, "elR": ELR, "elPozL": POZL, "elPozR": POZR, "ezil": EZ,
        "duygu": [[0, "mutlu"], [1.3, "gulen"], [1.9, "mutlu"], [3.95, "gulen"], [4.5, "mutlu"]],

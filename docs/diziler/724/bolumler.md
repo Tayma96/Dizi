@@ -553,3 +553,12 @@ Ece"tamammm tamamm" der.
 Kamera salona gelir. Zil çalar, anne kapıyı açar, berkay eve gelmiştir. Merhabalaar der berkay, annesi avukat bey? Der. "Ben Berkay, meslektaşız Hakkı bey ile cenaze işlemleri için bir kaç prosedürü halletmesi gerekti ben geldim." Der ben geldim derken kameraya bakıp göz kırpar.
 
 Annesi buyur eder,  masaya geçerler, ecede o an gelir, berkay elindeki devir belgelerini ve vasiyeti uzatır, sabrinin vesikalık fotosuda vardır.  Annesi belgeleri incelerken bir an şok olur "sabri?" Der.
+
+### Bölüm 13, Parça 3 — kullanıcı metni (2 Aralık 2026, aynen)
+Berkay devir işlemleri için imzanızı atın lütfen der
+Ecede arkadan uzanıp imzayı atar, hayırlı olsun der berkay ve kalkıp yavaşça çıkar,
+Kamera 7/24 ün kapısına gelir, ece ve anneside kapıya gelir ece tedirgin girer içeri, annesi demek artık burası bizim der
+Ece:"evette sen niye sabri abiyi görünce şok oldun?"
+Anne:"şey kızım... baban.. o sen çocukken bizi bırakıp giden adam, baban o" der.
+Ece şok.
+(Kullanıcı ayrıca: "şu ruju sürme artık eceye kaldır o rujlu yerleri" -> Ece'de ruj yok, P1/P2 dahil.)
