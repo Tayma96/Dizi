@@ -2499,7 +2499,7 @@
  },
  {
   "id": "oyuncu724_k1",
-  "name": "Lacivert takım",
+  "name": "Lacivert triko + bej chino",
   "role": "7/24: kullanıcının kendisi",
   "voice": "erkek",
   "gender": "m",
@@ -2520,25 +2520,23 @@
   "agirKapak": false,
   "alinBen": true,
   "outfit": {
-   "type": "suit",
-   "top": "#1e2a44",
-   "topShade": "#141c30",
-   "bottom": "#1e2a44",
-   "shoes": "#3a2418"
+   "type": "sweater",
+   "top": "#1f2b45",
+   "topShade": "#151e32",
+   "bottom": "#c9b48c",
+   "shoes": "#5a3620",
+   "accent": "#f2f0ea"
   },
   "blush": false,
   "sakalRenk": "#5c4030",
   "dolgunDudak": true,
-  "saat": "#2a2a2a",
+  "saat": "#3a2418",
   "yakisikli": true,
-  "gercekci": true,
-  "icGomlek": "#151517",
-  "zincir": "#d8dce0",
-  "cepMendil": "#c8c8cc"
+  "gercekci": true
  },
  {
   "id": "oyuncu724_k2",
-  "name": "Antrasit takım",
+  "name": "Deve tüyü hırka + siyah tişört",
   "role": "7/24: kullanıcının kendisi",
   "voice": "erkek",
   "gender": "m",
@@ -2559,61 +2557,24 @@
   "agirKapak": false,
   "alinBen": true,
   "outfit": {
-   "type": "suit",
-   "top": "#3a3c42",
-   "topShade": "#2a2c30",
-   "bottom": "#3a3c42",
-   "shoes": "#121212"
-  },
-  "blush": false,
-  "sakalRenk": "#5c4030",
-  "dolgunDudak": true,
-  "saat": "#2a2a2a",
-  "yakisikli": true,
-  "gercekci": true,
-  "icGomlek": "#f2f0ea",
-  "zincir": "#d8dce0"
- },
- {
-  "id": "oyuncu724_k3",
-  "name": "Deve tüyü kaban",
-  "role": "7/24: kullanıcının kendisi",
-  "voice": "erkek",
-  "gender": "m",
-  "age": "adult",
-  "build": "normal",
-  "skin": "#efc6a2",
-  "skinShade": "#d8a884",
-  "iris": "#4a2c1a",
-  "hair": {
-   "style": "kabarik",
-   "color": "#34261d",
-   "shade": "#22170f"
-  },
-  "facialHair": "kisaSakal",
-  "sakalYogun": 1.15,
-  "yuzSekli": "net",
-  "kalinKas": true,
-  "agirKapak": false,
-  "alinBen": true,
-  "outfit": {
-   "type": "coat",
+   "type": "cardigan",
    "top": "#b08a5e",
    "topShade": "#8a6a44",
-   "bottom": "#1c1c1e",
-   "shoes": "#3a2418",
+   "bottom": "#2a3448",
+   "shoes": "#5a3620",
    "accent": "#151517"
   },
   "blush": false,
   "sakalRenk": "#5c4030",
   "dolgunDudak": true,
-  "saat": "#2a2a2a",
+  "saat": "#3a2418",
   "yakisikli": true,
-  "gercekci": true
+  "gercekci": true,
+  "zincir": "#d8dce0"
  },
  {
-  "id": "oyuncu724_k4",
-  "name": "Siyah gömlek + zincir",
+  "id": "oyuncu724_k3",
+  "name": "Açık mavi oxford gömlek",
   "role": "7/24: kullanıcının kendisi",
   "voice": "erkek",
   "gender": "m",
@@ -2635,17 +2596,53 @@
   "alinBen": true,
   "outfit": {
    "type": "shirt",
-   "top": "#151517",
-   "topShade": "#0a0a0c",
-   "bottom": "#2a2a30",
-   "shoes": "#121212"
+   "top": "#a9c4df",
+   "topShade": "#86a4c4",
+   "bottom": "#c9b48c",
+   "shoes": "#3a2418"
   },
   "blush": false,
   "sakalRenk": "#5c4030",
   "dolgunDudak": true,
-  "saat": "#2a2a2a",
+  "saat": "#3a2418",
   "yakisikli": true,
   "gercekci": true,
-  "zincir": "#d8dce0"
+  "gozlukStil": "aviator"
+ },
+ {
+  "id": "oyuncu724_k4",
+  "name": "Krem triko + koyu kot",
+  "role": "7/24: kullanıcının kendisi",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#efc6a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2c1a",
+  "hair": {
+   "style": "kabarik",
+   "color": "#34261d",
+   "shade": "#22170f"
+  },
+  "facialHair": "kisaSakal",
+  "sakalYogun": 1.15,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "agirKapak": false,
+  "alinBen": true,
+  "outfit": {
+   "type": "sweater",
+   "top": "#e8e0cf",
+   "topShade": "#cfc4ae",
+   "bottom": "#2a3448",
+   "shoes": "#5a3620"
+  },
+  "blush": false,
+  "sakalRenk": "#5c4030",
+  "dolgunDudak": true,
+  "saat": "#3a2418",
+  "yakisikli": true,
+  "gercekci": true
  }
 ]
