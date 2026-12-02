@@ -541,3 +541,15 @@ O nasıl gülüş at ağazlı der ece ve yataktan kalkar, kızgın bir suratı v
 13. Bölümde ece manifest dinleyerek ayna karşısında dans ediyor (şarkıyı kullanıcı yayında ekler). Dans: referans "snap dance" (karma sürüm onaylandı: "Tamam bu oldu").
 "en son kapı açılır, ece paniklemiştir sonuçta kendi kendine dans ederken birine yakalanmış, kapıdaki annesidir, annesi soğuk bir ifadeyle napıyon mal. Der.
 "Ne kadar ayıp sultanım dans ediyorum katıl bana" der. Katıl bana derken atacağım yeni videodaki hareketi yapar atıcam."
+
+### Bölüm 13, Parça 2 — kullanıcı metni (2 Aralık 2026, aynen)
+Anne yanına yaklaşır, "topla şu odanıda hazırlan. Avukat gelecek." Der.
+
+Ece:"divalar ayak işi yapmaz tatlım." Der, böbürlenerek.
+
+Annesi kafasına tokat atar alttan üste doğru, "ben güzel diva döverim ama" der.
+
+Ece"tamammm tamamm" der.
+Kamera salona gelir. Zil çalar, anne kapıyı açar, berkay eve gelmiştir. Merhabalaar der berkay, annesi avukat bey? Der. "Ben Berkay, meslektaşız Hakkı bey ile cenaze işlemleri için bir kaç prosedürü halletmesi gerekti ben geldim." Der ben geldim derken kameraya bakıp göz kırpar.
+
+Annesi buyur eder,  masaya geçerler, ecede o an gelir, berkay elindeki devir belgelerini ve vasiyeti uzatır, sabrinin vesikalık fotosuda vardır.  Annesi belgeleri incelerken bir an şok olur "sabri?" Der.

@@ -391,7 +391,7 @@ if __name__ == "__main__":
         if a0 in bas:
             r, w, lb = bas[a0]
             T = TAKE[r]
-            bb = {"type": "line", "who": w, "text": T["text"], "emotion": "notr", "gapAfter": round((b0 - a0) - VF - float(T["duration"]), 4), "ekle": ek_, "label": lb, "sozBekle": True, "cumleBol": True}
+            bb = {"type": "line", "who": w, "text": T["text"], "emotion": "notr", "gapAfter": round((b0 - a0) - float(T["duration"]), 4), "ekle": ek_, "label": lb, "sozBekle": True, "cumleBol": True}
             man[f"i_{j + 1:02d}"] = T
         else:
             bb = {"type": "insert", "dur": R3(b0 - a0), **ek_}

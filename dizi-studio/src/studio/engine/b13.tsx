@@ -15,6 +15,7 @@ import { karakter, type KarCiz } from "./Inserts16";
 import { sstep } from "./bocek";
 import { kfYay } from "./canli";
 import { Insert21, KoridorFPS, korKam, Monitor3, PerdePanel } from "./b12";
+import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -841,7 +842,7 @@ const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; anne: KarCiz
           <path d={`M ${KX0} ${KY1} L ${KX1 - kw} ${KY1} L ${KX1 - kw + 260 * ka} 1920 L ${KX0 - 180 * ka} 1920 Z`} fill="url(#b13kis)" opacity={0.75 * ka} />
         </SVG>
       ) : null}
-      {anne && ka > 0.05 ? <div style={{ position: "absolute", inset: 0, clipPath: `polygon(${KX0}px ${KY0}px, ${KX1 + 20}px ${KY0}px, ${KX1 + 20}px 1920px, ${KX0 - 200}px 1920px)` }}>{kar(anne)}</div> : null}
+      {anne && ka > 0.05 && tg < (p.anneOda ?? 999) ? <div style={{ position: "absolute", inset: 0, clipPath: `polygon(${KX0}px ${KY0}px, ${KX1 + 20}px ${KY0}px, ${KX1 + 20}px 1920px, ${KX0 - 200}px 1920px)` }}>{kar(anne)}</div> : null}
       {ka > 0.001 ? (
         <SVG>
           {/* kapı kanadı: odaya doğru döner, yakın kenarı perspektifle uzar; kolu yakın kenarda */}
@@ -854,6 +855,7 @@ const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; anne: KarCiz
       )}
       {/* zemin gölgesi */}
       <SVG><ellipse cx={540} cy={1838} rx={190} ry={26} fill="#000" opacity={0.18} /></SVG>
+      {anne && tg >= (p.anneOda ?? 999) ? kar(anne) : null}
       {kar(ece)}
       {/* ayna: kenarlarda ince altın çerçeve + camda çapraz parlama (kamera aynanın yerinde) */}
       <SVG>
@@ -861,6 +863,115 @@ const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; anne: KarCiz
         <path d="M 34 34 V 1886 H 1046 V 34 Z" fill="none" stroke="#7a5a30" strokeWidth={4} />
         <path d="M 640 0 L 760 0 L 220 1920 L 100 1920 Z" fill="#ffffff" opacity={0.07} />
         <path d="M 820 0 L 850 0 L 310 1920 L 280 1920 Z" fill="#ffffff" opacity={0.05} />
+      </SVG>
+    </>
+  );
+};
+
+/* ---------- B13 P2: SALON (akşam): solda Ece'nin oda kapısı, sağda antreye geçit; masa (FG) ve iki sandalye; kayan belgeler */
+const Salon13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
+  const [bx, by, ba] = kf(p.belgeYer, tg, [740, 1566, -6]);          // masadaki belge destesi (klasörden anneye kayar)
+  const bGor = tg >= (p.belgeVar ?? 999) && tg < (p.belgeAl ?? 999);
+  const sand = (p.sandalye ?? []) as number[];
+  return (
+    <>
+      <SVG>
+        <Ev724SalonBG frame={f} odaKapi={kf1(p.salonKapi, tg, 0)} saat={[19, 40]} />
+        {sand.map((x, i) => (
+          <g key={i} transform={`translate(${x} -120)`}>
+            <path d="M -120 1560 L -110 1140 Q 0 1110 110 1140 L 120 1560" fill="none" stroke="#7a5034" strokeWidth={26} strokeLinejoin="round" />
+            <path d="M -110 1140 Q 0 1110 110 1140" stroke="#9a6a44" strokeWidth={10} fill="none" />
+            {[1220, 1300].map((y) => <path key={y} d={`M -112 ${y} Q 0 ${y - 22} 112 ${y}`} stroke="#7a5034" strokeWidth={16} fill="none" />)}
+          </g>
+        ))}
+      </SVG>
+      {["ece", "anne", "berkay"].map((k) => C[k] ? <React.Fragment key={k}>{C[k]!.govde}{C[k]!.on}</React.Fragment> : null)}
+      {tg >= (p.belgeAl ?? 999) && p.kagitEl ? (() => { const [kx, ky, kr] = kf(p.kagitEl, tg, [330, 1320, -4]); return (
+        <SVG><g transform={`translate(${kx} ${ky}) rotate(${kr + (p.titrek ? kf1(p.titrek, tg, 0) * 0.8 * Math.sin(tg * 39) : 0)})`}>
+          <rect x={-104} y={-136} width={200} height={262} fill="#f6f3ea" stroke="#8a8478" strokeWidth={4} transform="rotate(5)" />
+          <rect x={-100} y={-130} width={200} height={262} fill="#ffffff" stroke="#8a8478" strokeWidth={4} />
+          {new Array(7).fill(0).map((_, i) => <rect key={i} x={-74} y={-96 + i * 30} width={140 - (i % 3) * 26} height={8} fill="#d8d4cc" opacity={0.55} />)}
+          <rect x={-56} y={-90} width={46} height={56} fill="#c8d4dc" opacity={0.45} />
+        </g></SVG>); })() : null}
+      <SVG>
+        <Ev724SalonFG frame={f} tabak2={false} zeytin={0} tabak1={false} caylar={false} sade />
+        {/* annenin çay bardağı (misafire konmuş) + Berkay'ın deri klasörü */}
+        <g transform="translate(250 1560)"><path d="M -14 -40 Q -6 -20 -12 0 L 12 0 Q 6 -20 14 -40 Z" fill="#b8401a" opacity={0.85} stroke="#7a2a10" strokeWidth={3} /><ellipse cx={0} cy={6} rx={22} ry={6} fill="#e8e4da" stroke="#9a9488" strokeWidth={2} /></g>
+        {tg >= (p.klasorVar ?? 999) ? <g transform="translate(860 1572) rotate(-4)"><rect x={-90} y={-22} width={180} height={34} rx={6} fill="#5a3420" stroke={O} strokeWidth={4} /><rect x={-80} y={-30} width={160} height={10} fill="#f4efe4" stroke="#9a9488" strokeWidth={2} /><circle cx={70} cy={-5} r={6} fill="#c8a860" stroke={O} strokeWidth={2} /></g> : null}
+        {bGor ? <g transform={`translate(${bx} ${by}) rotate(${ba})`}>
+          <rect x={-74} y={-20} width={148} height={30} fill="#fbf8f0" stroke="#8a8478" strokeWidth={3} transform="rotate(4)" />
+          <rect x={-74} y={-24} width={148} height={30} fill="#ffffff" stroke="#8a8478" strokeWidth={3} />
+          <rect x={30} y={-34} width={30} height={22} fill="#b8d0e0" stroke={O} strokeWidth={2.5} />
+          <path d="M 44 -36 v 8" stroke="#9aa0a8" strokeWidth={3} />
+        </g> : null}
+      </SVG>
+    </>
+  );
+};
+
+/* ---------- B13 P2: ANTRE (akşam): zil, anne kapıyı açar; sahanlıkta Berkay (kanat karakterlerin önünde) */
+const Antre13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
+  const op = kf1(p.kapi, tg, 0);
+  return (
+    <>
+      <SVG><Ev724BG frame={f} doorOpen={op} zincir={false} kanatOnde /></SVG>
+      {C.berkay ? <div style={{ position: "absolute", inset: 0, clipPath: tg < (p.berkayIceri ?? 999) ? "polygon(380px 440px, 720px 440px, 760px 1920px, 340px 1920px)" : undefined }}>{kar(C.berkay)}</div> : null}
+      <SVG><Ev724FG frame={f} doorOpen={op} zincir={false} kanatOnde gece /></SVG>
+      {kar(C.anne)}
+    </>
+  );
+};
+
+/* ---------- B13 P2: BELGE yakın planı (kuşbakışı masa): vasiyetname + devir sözleşmesi, ataşta Sabri'nin vesikalığı; annenin elleri */
+const Belge13: React.FC<{ p: Prm; tg: number; sabri: KarCiz | null }> = ({ p, tg, sabri }) => {
+  const tit = kf1(p.titrek, tg, 0);
+  const dx = tit * 2.2 * Math.sin(tg * 41), dy = tit * 1.6 * Math.sin(tg * 37 + 1);
+  const ten = "#e8b898";
+  return (
+    <>
+      <SVG>
+        <rect width={1080} height={1920} fill="#f2ece0" />
+        {new Array(16).fill(0).map((_, i) => <rect key={i} x={i * 74} y={0} width={37} height={1920} fill="#c8483a" opacity={0.08} />)}
+        <g transform={`translate(${dx} ${dy}) rotate(-3 540 960)`}>
+          {/* alttaki: devir sözleşmesi (kayık) */}
+          <g transform="rotate(7 560 1000)">
+            <rect x={170} y={430} width={760} height={1060} fill="#fbf9f2" stroke="#a8a290" strokeWidth={4} />
+            <text x={550} y={540} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={50} fill="#2a2420">DEVİR SÖZLEŞMESİ</text>
+            {new Array(9).fill(0).map((_, i) => <rect key={i} x={230} y={600 + i * 46} width={600 - (i % 3) * 70} height={12} fill="#b8b2a4" />)}
+          </g>
+          {/* üstteki: vasiyetname */}
+          <rect x={150} y={520} width={780} height={1100} fill="#ffffff" stroke="#9a9484" strokeWidth={4} />
+          <text x={540} y={640} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={66} fill="#1e1a16">VASİYETNAME</text>
+          <path d="M 300 668 H 780" stroke="#1e1a16" strokeWidth={3} />
+          <text x={210} y={760} fontFamily="Georgia, serif" fontSize={40} fill="#2a2420">Vasiyet eden: <tspan fontWeight={700}>SABRİ</tspan> ...</text>
+          <text x={210} y={830} fontFamily="Georgia, serif" fontSize={36} fill="#3a342c">7/24 Market işletmesi ve tüm</text>
+          <text x={210} y={880} fontFamily="Georgia, serif" fontSize={36} fill="#3a342c">hakları ECE adına devredilir.</text>
+          {new Array(8).fill(0).map((_, i) => <rect key={i} x={210} y={940 + i * 50} width={640 - (i % 4) * 90} height={12} fill="#c4beb0" />)}
+          {/* noter mührü + imza */}
+          <circle cx={760} cy={1460} r={78} fill="none" stroke="#3a5aa8" strokeWidth={6} opacity={0.75} />
+          <circle cx={760} cy={1460} r={58} fill="none" stroke="#3a5aa8" strokeWidth={3} opacity={0.7} />
+          <text x={760} y={1472} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={30} fill="#3a5aa8" opacity={0.75}>NOTER</text>
+          <path d="M 240 1470 q 30 -50 60 0 t 60 -10 q 20 -30 50 10" stroke="#1e2a6a" strokeWidth={4} fill="none" />
+          {/* ataş + vesikalık (Sabri): açık mavi fon, gerçek karakterin büstü */}
+          <g transform="rotate(5 700 820)">
+            <rect x={590} y={700} width={230} height={290} fill="#fff" stroke="#8a8478" strokeWidth={3} />
+            <rect x={604} y={714} width={202} height={262} fill="#b9d3e6" />
+          </g>
+        </g>
+      </SVG>
+      {sabri ? <div style={{ position: "absolute", inset: 0, transform: `translate(${dx}px, ${dy}px) rotate(2deg)`, transformOrigin: "700px 845px", clipPath: "polygon(604px 714px, 806px 714px, 806px 976px, 604px 976px)" }}>{kar(sabri)}</div> : null}
+      <SVG>
+        <g transform={`translate(${dx} ${dy}) rotate(-3 540 960)`}>
+          <path d="M 700 690 q -18 -40 4 -60 q 22 -16 34 8 l 0 120" stroke="#9aa0a8" strokeWidth={7} fill="none" strokeLinecap="round" />
+          {/* annenin elleri (alt köşeler): hırka kolu + parmaklar kağıdı tutar */}
+          {[-1, 1].map((sd) => (
+            <g key={sd} transform={`translate(${sd < 0 ? 158 : 922} 1250) rotate(${sd < 0 ? -18 : -18}) scale(${sd} 1)`}>
+              <path d="M -170 420 L -60 60 L 60 110 L -20 420 Z" fill="#7a3a4a" stroke={O} strokeWidth={5} />
+              <path d="M -60 60 Q -40 -10 10 -30 Q 50 -40 70 -10 Q 80 30 60 110 Z" fill={ten} stroke={O} strokeWidth={5} />
+              {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${6 + i * 6} ${-28 + i * 12} q 34 -8 52 6`} stroke={O} strokeWidth={4} fill="none" />)}
+            </g>
+          ))}
+        </g>
       </SVG>
     </>
   );
@@ -1117,6 +1228,11 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "zemin") sahne = <Zemin p={p} tg={tg} />;
   else if (view === "ayna") sahne = <Ayna p={p} tg={tg} f={f} ece={ece} />;
   else if (view === "tel") sahne = <Tel p={p} tg={tg} />;
+  else if (view === "salon13" || view === "antre13") {
+    const C: Record<string, KarCiz | null> = { ece: tg >= (p.eceSalon ?? -99) ? ece : null };
+    for (const k of ["anne", "berkay"]) if (K[k] && tg >= ((K[k] as Prm).gor ?? -99)) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);
+    sahne = view === "salon13" ? <Salon13 p={p} tg={tg} f={f} C={C} /> : <Antre13 p={p} tg={tg} f={f} C={C} />;
+  } else if (view === "belge13") sahne = <Belge13 p={p} tg={tg} sabri={K.sabri ? karakter((K.sabri as Prm).id, K.sabri as Prm, tg, f, fps, t0f) : null} />;
   else if (view === "dans") sahne = <DansOdasi p={p} tg={tg} ece={ece} anne={K.anne ? karakter((K.anne as Prm).id, K.anne as Prm, tg, f, fps, t0f) : null} />;
   else if (view.startsWith("oda") || view === "kavga") {
     const C: Record<string, KarCiz | null> = { ece };
