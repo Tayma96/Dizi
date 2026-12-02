@@ -28,7 +28,9 @@ def sst(a, b, t):
 KALCA = [(0.0, -10, "Y"), (0.35, 16, "Y"), (0.55, -18, "S"), (0.75, 18, "S"), (0.95, -6, "Y"), (1.1, -22, "S"), (1.35, -14, "Y"),
          (1.65, -10, "Y"), (1.95, 4, "Y"), (2.2, 12, "Y"), (2.45, 0, "Y"), (2.68, -24, "S"), (3.16, 26, "S"), (3.55, -26, "S"),
          (3.92, 10, "Y"), (4.1, -8, "S"), (4.45, 12, "Y"), (4.83, -14, "S"), (5.25, 14, "S"), (5.67, -12, "S"), (6.0, 0, "Y")]
-SERT = [t for t, _, k in KALCA if k == "S"] + [1.42, 1.62, 1.82]
+# havadaki el: 4 belirgin vuruş, içten dışa (kullanıcı: "soldan sağa yani içten dışa vurmalı 4 kere belirgin şekilde"); atımlarda
+KOLVUR = [round(3.16 + k * P, 3) for k in (-1, 0, 1, 2)]      # 2.742, 3.16, 3.578, 3.997
+SERT = [t for t, _, k in KALCA if k == "S"] + [1.42, 1.62, 1.82] + [v for v in KOLVUR if v not in (3.16,)]
 
 
 def kalca(t):
@@ -56,12 +58,12 @@ SEG = [(0.00, BEL_L, (150, -790), "tut", "acik"),        # el yüz yanında sall
        (1.30, (-30, -560), (30, -560), "acik", "acik"),   # öne uzanır, önde (göğüs hizasında) şaklatır
        (1.90, (-150, -650), (150, -650), "acik", "acik"),  # jazz hands (yükselir)
        (2.50, BEL_L, (150, -700), "tut", "acik"),         # hazırlık: kol kalkmaya başlar
-       (2.62, BEL_L, (95, -862), "tut", "isaret"),        # SERT: kol dimdik yukarı
-       (3.72, BEL_L, (150, -640), "tut", "acik"),         # kol iner
-       (3.95, (-150, -830), (150, -830), "acik", "acik"),  # eller başın yanında, baş geride
+       (2.62, BEL_L, (236, -800), "tut", "isaret"),       # SERT: kol yukarı; 4 vuruş kol() içinde (çıkış dış konumdan)
+       (4.05, BEL_L, (150, -640), "tut", "acik"),         # 4. vuruştan sonra kol iner
+       (4.16, (-150, -830), (150, -830), "acik", "acik"),  # eller başın yanında, baş geride
        (4.48, (-110, -600), (110, -600), "acik", "acik"),  # göğüste gevşek bilek çırpma
        (5.78, BEL_L, BEL_R, "tut", "tut")]
-GECIS = {2.62: 0.07}
+GECIS = {2.62: 0.07, 4.05: 0.16}
 ALKIS = [1.42, 1.62, 1.82]                                  # şaklatma anları (vuruş + yarım vuruş)                                       # sert geçişler
 
 
@@ -100,9 +102,21 @@ def kol(t):
         Rr[1] -= 110 * up
         L[1] += 9 * math.sin(t * 2 * math.pi * 12)
         Rr[1] += 9 * math.sin(t * 2 * math.pi * 12 + 1)
-    elif s == 2.62:                                        # kalkık kol: sert vuruşlarda kalçayla birlikte sıçrar
-        Rr[0] += 26 * math.sin((t - 2.62) * 2 * math.pi / (2 * P)) + 14 * d
-        Rr[1] += 18 * d
+    elif s == 2.62:                                        # kalkık kol: içte (başın üstü) bekler, vuruşta 0,06 sn'de dışa çapraz fırlar
+        ICI, DIS = (76, -868), (262, -772)
+        dis = 0.0
+        for h in KOLVUR:
+            if h - 0.06 <= t < h:
+                dis = max(dis, sst(h - 0.06, h, t))
+            elif h <= t < h + 0.13:
+                dis = 1.0                                          # vuruşta tutar (net okunur)
+            elif h + 0.13 <= t < h + 0.34:
+                dis = max(dis, 1 - sst(h + 0.13, h + 0.34, t))   # yumuşakça içe döner
+        geri = math.exp(-max(0.0, t - max([h for h in KOLVUR if h <= t] or [-9])) / 0.05) if t >= KOLVUR[0] else 0
+        Rr = [ICI[0] + (DIS[0] - ICI[0]) * dis + 10 * geri, ICI[1] + (DIS[1] - ICI[1]) * dis + 6 * geri]   # vuruşta küçük sekme
+        if t < 2.69:                                       # kalkış: önceki pozdan sert ama kesintisiz
+            u = sst(2.62, 2.69, t)
+            Rr = [150 + (Rr[0] - 150) * u, -700 + (Rr[1] + 700) * u]
     elif s == 3.95:
         L[0] -= 12 * math.sin(t * 2 * math.pi * 8)
         Rr[0] += 12 * math.sin(t * 2 * math.pi * 8)
