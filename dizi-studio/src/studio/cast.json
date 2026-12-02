@@ -2498,5 +2498,143 @@
   "saat": "#3a2418",
   "yakisikli": true,
   "gercekci": true
+ },
+ {
+  "id": "ece_badi_b13",
+  "name": "Ece",
+  "role": "7/24 B13: ece_badi_guzel, sivilce YOK (kullanıcı)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sacToka": "#f6f4ee"
+ },
+ {
+  "id": "ece_sik",
+  "name": "Ece",
+  "role": "7/24 B13 P2: Ece hazırlanmış: pudra pembe askılı saten elbise, altın kemer, açık dalgalı saç, altın küpe; sivilce YOK; makyaj mk B",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "elbiseSik",
+   "top": "#e6a9b6",
+   "topShade": "#c98898",
+   "bottom": "#e6a9b6",
+   "shoes": "#e2bfa8",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_crop_etek",
+  "name": "Ece",
+  "role": "7/24 B13 aday: beyaz crop üst + siyah pileli mini etek, altın kemer",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "crop",
+   "alt": "etek",
+   "top": "#fbf7f2",
+   "topShade": "#e2dad0",
+   "bottom": "#1e1c24",
+   "shoes": "#1e1c24",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_crop_sort",
+  "name": "Ece",
+  "role": "7/24 B13 aday: pembe crop üst + yüksek bel açık kot şort",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "crop",
+   "alt": "sort",
+   "top": "#f2a0b8",
+   "topShade": "#d8849c",
+   "bottom": "#8fb0d8",
+   "shoes": "#f6f6f6",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_mini",
+  "name": "Ece",
+  "role": "7/24 B13 aday: kırmızı-bordo saten mini elbise",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "elbiseSik",
+   "mini": true,
+   "top": "#9a1e34",
+   "topShade": "#761428",
+   "bottom": "#9a1e34",
+   "shoes": "#1e1c24",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
  }
 ]

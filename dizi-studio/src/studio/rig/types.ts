@@ -46,6 +46,10 @@ export type Outfit =
   | "atlet"
   /** 7/24 B11: siyah askılı badi (kum saati beden) + saten şort (dantel paçalı); kollar ve bacaklar çıplak */
   | "badi"
+  /** 7/24 B13: şık askılı elbise: kalp yaka, oturan beden, ince kemer, dizüstü kloş saten etek; kollar ve bacaklar çıplak */
+  | "elbiseSik"
+  /** 7/24 B13: kombin: crop üst (göbek açık) + alt: outfit.alt = "etek" (pileli mini etek) | "sort" (yüksek bel kot şort, kesik paça) */
+  | "crop"
   /** Kırmızı Düğme: kurye montu (dik yaka, reflektör şeritler, göğüste uydurma logo) */
   | "kurye"
   /** Kırmızı Düğme: tek parça beyaz tulum (fermuar, kırmızı fermuar çekeceği) */

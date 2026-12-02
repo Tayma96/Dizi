@@ -530,7 +530,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   // IK kollar (ekran/dünya koordinatında): omuz rig (200 ± 72·wx, 352)
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
-  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet";   // kolsuz: IK kol ten rengi
+  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet" || look.outfit.type === "elbiseSik" || look.outfit.type === "crop";   // kolsuz: IK kol ten rengi
   const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
