@@ -19,6 +19,7 @@ import { Insert16, INSERT16_KINDS, type Insert16Kind } from "./Inserts16";
 import { Insert18, INSERT18_KINDS, type Insert18Kind } from "./Inserts18";
 import { Insert20, INSERT20_KINDS, type Insert20Kind } from "./b11ev";
 import { Insert21, INSERT21_KINDS, type Insert21Kind } from "./b12";
+import { Insert22, INSERT22_KINDS, type Insert22Kind } from "./b13";
 import { Insert19, INSERT19_KINDS, type Insert19Kind } from "./Inserts19";
 import { Insert17, INSERT17_KINDS, type Insert17Kind } from "./Inserts17";
 
@@ -592,8 +593,8 @@ const UcakCarpma: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-export type Insert3Kind = Insert21Kind | Insert20Kind | Insert19Kind | Insert18Kind | Insert17Kind | Insert16Kind | Insert15Kind | Insert14Kind | Insert13Kind | Insert12Kind | Insert11Kind | Insert10Kind | Insert4Kind | Insert5Kind | Insert6Kind | Insert7Kind | Insert8Kind | Insert9Kind | "kahve_yudum" | "kahve_titresim" | "notlar" | "ucak_dis" | "kemer_isareti" | "pencere_motor" | "kol_dayama" | "emir_kumda" | "sopa_murettebat" | "sopa_emir" | "emir_goz" | "emir_parmak" | "tasima" | "sargi_yakin" | "pov_acilis" | "pov_kadin" | "ucak_carpma";
-export const INSERT3_KINDS: Insert3Kind[] = [...INSERT21_KINDS, ...INSERT20_KINDS, ...INSERT19_KINDS, ...INSERT18_KINDS, ...INSERT17_KINDS, ...INSERT16_KINDS, ...INSERT15_KINDS, ...INSERT14_KINDS, ...INSERT13_KINDS, ...INSERT12_KINDS, ...INSERT11_KINDS, ...INSERT10_KINDS, ...INSERT4_KINDS, ...INSERT5_KINDS, ...INSERT6_KINDS, ...INSERT7_KINDS, ...INSERT8_KINDS, ...INSERT9_KINDS, "kahve_yudum", "kahve_titresim", "notlar", "ucak_dis", "kemer_isareti", "pencere_motor", "kol_dayama", "emir_kumda", "sopa_murettebat", "sopa_emir", "emir_goz", "emir_parmak", "tasima", "sargi_yakin", "pov_acilis", "pov_kadin", "ucak_carpma"];
+export type Insert3Kind = Insert22Kind | Insert21Kind | Insert20Kind | Insert19Kind | Insert18Kind | Insert17Kind | Insert16Kind | Insert15Kind | Insert14Kind | Insert13Kind | Insert12Kind | Insert11Kind | Insert10Kind | Insert4Kind | Insert5Kind | Insert6Kind | Insert7Kind | Insert8Kind | Insert9Kind | "kahve_yudum" | "kahve_titresim" | "notlar" | "ucak_dis" | "kemer_isareti" | "pencere_motor" | "kol_dayama" | "emir_kumda" | "sopa_murettebat" | "sopa_emir" | "emir_goz" | "emir_parmak" | "tasima" | "sargi_yakin" | "pov_acilis" | "pov_kadin" | "ucak_carpma";
+export const INSERT3_KINDS: Insert3Kind[] = [...INSERT22_KINDS, ...INSERT21_KINDS, ...INSERT20_KINDS, ...INSERT19_KINDS, ...INSERT18_KINDS, ...INSERT17_KINDS, ...INSERT16_KINDS, ...INSERT15_KINDS, ...INSERT14_KINDS, ...INSERT13_KINDS, ...INSERT12_KINDS, ...INSERT11_KINDS, ...INSERT10_KINDS, ...INSERT4_KINDS, ...INSERT5_KINDS, ...INSERT6_KINDS, ...INSERT7_KINDS, ...INSERT8_KINDS, ...INSERT9_KINDS, "kahve_yudum", "kahve_titresim", "notlar", "ucak_dis", "kemer_isareti", "pencere_motor", "kol_dayama", "emir_kumda", "sopa_murettebat", "sopa_emir", "emir_goz", "emir_parmak", "tasima", "sargi_yakin", "pov_acilis", "pov_kadin", "ucak_carpma"];
 
 export const Insert3: React.FC<{ kind: Insert3Kind; dur: number; text?: string[] }> = ({ kind, dur, text }) => {
   switch (kind) {
@@ -627,6 +628,7 @@ export const Insert3: React.FC<{ kind: Insert3Kind; dur: number; text?: string[]
     case "b8_market": return <Insert18 kind={kind} dur={dur} text={text} />;
     case "b11_ev": return <Insert20 kind={kind} dur={dur} text={text} />;
     case "b12_acil": return <Insert21 kind={kind} dur={dur} text={text} />;
+    case "b13_wc": return <Insert22 kind={kind} dur={dur} text={text} />;
     case "b8_fps": return <Insert19 kind={kind} dur={dur} text={text} />;
     case "p2_kasa": case "p2_kapi": case "p2_kepenk": case "p2_koridor": case "p2_fisilti": case "p2_kulaklik": return <Insert12 kind={kind} dur={dur} text={text} />;
     case "omuz_el": case "donusum_yuz": case "donusum_govde": case "bocek_dev": case "bocek_yakin": case "ece_yakin": case "ece_sirt": case "sabri_omuz": case "bocek_golge": case "bocek_kukreme": return <Insert11 kind={kind} dur={dur} text={text} />;

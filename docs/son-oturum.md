@@ -88,3 +88,10 @@
 - Kullanıcı kararları: anime görünüm yok; 3D film hissi yok (sabit kamera, düz arka plan); her düzeltmede video gönderilmez; Mixamo yok ("mevcut sistemle").
 - **B1 hazır:** `bolumler/kd-01.mp4` (3:51) + 4 parça. Ayrıntı `docs/diziler/dugme/bolumler.md` sonu. Kullanıcı geri bildirimi bekleniyor.
 - **Kırmızı Düğme B1 durumu (1 Aralık akşam):** kd2 sürümü kullanıcı tarafından REDDEDİLDİ (ağız, takla, motor geri, yayın gerçekçi değil, boş tasarım). Yeniden yapılanma yarım: yalnız oda, ~2:07, kod hazır ama render/denetim yapılmadı. Ayrıntı ve sıradaki adımlar: `docs/diziler/dugme/bolumler.md` sonu. **Ders:** hareket her zaman video şeridiyle denetlenir; tek kare yetmez. Kullanıcı 7/24'e geçti.
+
+## 2 Aralık 2026: 7/24 Bölüm 12 (final; dosyalar 724-13-*) başladı
+- B11 oyu: ağırlıkla B · GİRMESİN. Doğaçlama serbest; kullanıcı replikleri komiklik için değiştirilebilir. Kredi: parça ≤1.000; hesap 300'e düşene kadar onay sorulmaz (CLAUDE.md).
+- P1 (WC sahnesi) metin: `docs/diziler/724/bolumler.md` "Bölüm 12, Parça 1"; çekim metni `docs/diziler/724/b12-p1-senarist.md`.
+- Sesler: `public/voice/724-13-p1-ses/` (Ece; 265 kr) + efektler `efekt/b13_*` (90 kr). Kalan ~3.441.
+- Motor: `engine/b13.tsx` (Insert22 "b13_wc": acil=B11 son FPS karesi + damga, koridorOn=2D koridor (KoridorFPS govdeYok), wc, kabin, alt). b12.tsx'te KoridorFPS export + govdeYok.
+- Üretici: `tools/b13_p1.py` → `public/episodes/724-13-p1.json`. Render: out/724-13-p1-ham.mp4 → −14 LUFS → bolumler/724-13-p1.mp4.

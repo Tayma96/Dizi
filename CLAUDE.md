@@ -25,7 +25,7 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 - **7/24 Bölüm 9 ses onayı (kullanıcı, 25 Kasım 2026):** B9 parçaları için de kalıcı onay ("Evet, B9 için kalıcı"); kuru çalıştırma, parça başına ~1.000 kredi tavanı ve bildirim aynen geçerli.
 - **7/24 Bölüm 11 (yeni, 30 Kasım 2026) ses onayı:** kullanıcı "1000 k üst limit olsun her parça için, kaliteden taviz yok". Parça başına en fazla 1.000 kredi; kuru çalıştırma ve harcama bildirimi geçerli.
 - **7/24 Bölüm 11 Parça 3 (1 Aralık 2026):** kullanıcı "aşırı gerçekçi, gerçek film sansınlar" dedi; rüya sahnesi MELEZ yapılır: ElevenLabs ile fotoğraf gerçekliğinde birkaç kare (AI görsel) + kodla canlandırma (gerçekçi göğüs kamerası efektleri); uyanış 2D. Bu parça için kredi tavanı **1500** (kullanıcı onayı). AI video yok (5 sn ≥5.000 kredi). Kuru tahmin + bildirim geçerli.
-- **7/24 Bölüm 12 (final, 2 Aralık 2026) ses tavanı:** parça başına en fazla 1.000 kredi; kuru çalıştırma ve harcama bildirimi geçerli.
+- **7/24 Bölüm 12 (final, 2 Aralık 2026) ses tavanı:** parça başına en fazla 1.000 kredi; kuru çalıştırma ve harcama bildirimi geçerli. **Kalıcı onay (kullanıcı, 2 Aralık 2026): "Üret sorma bana, kredi 300'e düşene kadar onay alma."** Hesapta 300 kredi kalana dek onay sorulmadan üretilir (kuru tahmin + bildirim sürer); 300'e inince durulup sorulur.
 - **ElevenLabs kredisi asla aşılmaz.** Önce kuru çalıştırma + maliyet, kullanıcı onayı, sonra `--onayla`. Önce hesap1 (~6 bin), sonra hesap2 (~60 bin). Ayrıntı: `.claude/skills/elevenlabs-seslendirme/SKILL.md`
 
 **Kullanıcı kararı (1 Aralık 2026): her düzeltmede render videosu gönderilmez** (token); kontrol küçük kare/kontak sayfasıyla yapılır, video yalnız kullanıcı isteyince veya bir aşama bitince.

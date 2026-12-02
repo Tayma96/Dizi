@@ -741,6 +741,34 @@
   "loop": false,
   "desc": "ElevenLabs SFX: slow footsteps in hospital slippers on a polished floor while pushing an IV pole whose small wheel squeaks softly"
  },
+ "efekt/b13_islak": {
+  "file": "ses/efekt/b13_islak.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Long wet sputtering fart sequence with liquid splatter hitting a tiled bathroom floor, gross comedic, small tiled hospital restroom reverb"
+ },
+ "efekt/b13_kemer": {
+  "file": "ses/efekt/b13_kemer.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Slow metal belt buckle unbuckling then a trouser zipper going down, then trousers dropping to ankles, quiet tiled restroom"
+ },
+ "efekt/b13_surunen_adim": {
+  "file": "ses/efekt/b13_surunen_adim.mp3",
+  "category": "efekt",
+  "duration": 4.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Slow uneven footsteps of old leather shoes on bathroom tiles: one step taps, the other foot drags and scrapes, eerie, quiet restroom reverb"
+ },
+ "efekt/b13_tiz_osuruk": {
+  "file": "ses/efekt/b13_tiz_osuruk.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: A tiny short high-pitched squeaky fart, comedic, in a quiet tiled bathroom stall, close"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",
