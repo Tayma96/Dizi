@@ -135,7 +135,7 @@ ECE_IC = {"dirsekDisR": [[0, 0], [15.9, 0], [16.2, 1], [ss("E3") - 0.3, 1], [ss(
           "omuzDus": [[0, 0], [ss("E3") + 0.6, -0.8], [ss("E3") + 1.1, 0], [BABAN_O, 0], [BABAN_O + 0.15, -1.0]],
           "bacakRot": [[0, 0, 0], [15.9, -2.5, 3.5], [BABAN_O, -2.5, 3.5], [BABAN_O + 0.2, 0, 0]],
           "nefes": [[0, 1.4], [16.0, 1.0], [BABAN_O + 0.1, 0.1]], "kirpmaz": [[BABAN_O, 99]]}
-ANNE_IC = {"dirsekDisL": [[0, 0], [15.8, 0], [16.1, 1], [ve("E3"), 1], [ve("E3") + 0.15, 0]], "dirsekDisR": [[0, 0], [15.8, 0], [16.1, 1], [ss("A6") + 2.1, 1], [ss("A6") + 2.3, 0], [ss("A6") + 5.0, 0], [ss("A6") + 5.2, 1]], "dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
+ANNE_IC = {"dirsekDisL": [[0, 0], [15.8, 0], [16.1, 1], [ve("E3"), 1], [ve("E3") + 0.15, 0]], "dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
            "yer": [[0, 550, 1262, 640], [14.0, 550, 1262, 640], [15.8, 790, 1860, 1160]], "yuru": [[14.0, 15.8]],
            "duygu": [[0, "dusunceli"], [ss("A5") - 0.2, "dusunceli"], [ss("E3") + 2.6, "uzgun"]],
            "bak": [[0, 0.0, 0.0, 0], [15.8, -0.25, -0.2, 0], [16.6, 0.25, -0.22, 0], [17.4, -0.05, -0.05, 0], [ss("E3") + 0.5, -0.28, 0.02, 0],

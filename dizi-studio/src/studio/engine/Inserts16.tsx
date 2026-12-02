@@ -606,7 +606,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         }
         // B13: dirsek dışa (q.dirsekDisL/R 0..1): gerçek "ele bel" (dirsek gövdeden açılır)
         const ddk = side === "L" ? q.dirsekDisL : q.dirsekDisR;
-        if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 74 * S * k, E[1] - 26 * S * k]; }
+        if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 32 * S * k, E[1] - 8 * S * k]; }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
