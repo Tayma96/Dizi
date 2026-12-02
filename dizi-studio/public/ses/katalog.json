@@ -748,12 +748,33 @@
   "loop": false,
   "desc": "ElevenLabs SFX: Long wet sputtering fart sequence with liquid splatter hitting a tiled bathroom floor, gross comedic, small tiled hospital restroom reverb"
  },
+ "efekt/b13_kapi_carp": {
+  "file": "ses/efekt/b13_kapi_carp.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: heavy public restroom door slamming shut hard, loud bang with short reverb in tiled bathroom"
+ },
+ "efekt/b13_kapi_gicirti": {
+  "file": "ses/efekt/b13_kapi_gicirti.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: slow long creaking hinge of a heavy public restroom door opening slowly, tiled room echo, then soft spring close click"
+ },
  "efekt/b13_kemer": {
   "file": "ses/efekt/b13_kemer.mp3",
   "category": "efekt",
   "duration": 2.5,
   "loop": false,
   "desc": "ElevenLabs SFX: Slow metal belt buckle unbuckling then a trouser zipper going down, then trousers dropping to ankles, quiet tiled restroom"
+ },
+ "efekt/b13_kosar_adim": {
+  "file": "ses/efekt/b13_kosar_adim.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: five hurried footsteps of leather dress shoes running away on a tiled bathroom floor"
  },
  "efekt/b13_surunen_adim": {
   "file": "ses/efekt/b13_surunen_adim.mp3",

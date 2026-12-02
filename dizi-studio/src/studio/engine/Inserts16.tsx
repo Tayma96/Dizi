@@ -461,6 +461,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   }
   // B11 P2: iris rengi geçersiz kılma (POV'da ışıkla maviye dönen gözler): iris [[t, renk|null]]
   if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
+  // B12 P1: ayakkabı/terlik geçersiz kılma (q.terlik = renk)
+  if (q.terlik) look = { ...look, terlik: q.terlik as string };
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
@@ -499,7 +501,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
-        body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
+        hideLegs: q.bacakYok ? aralik(q.bacakYok, tg) || undefined : undefined, body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
         gesture: q.jest ? (basamak<string | null>(q.jest, tg, null) ?? undefined) as never : undefined,
         sweat: aralik(q.ter, tg) || undefined, pale: q.solgun ? kfD1(q.solgun, tg, 0) || undefined : undefined,
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,

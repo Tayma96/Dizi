@@ -1,5 +1,5 @@
 {
- "i_03": {
+ "i_02": {
   "key": "7ea030682332",
   "file": "voice/724-13-p1-ses/A_01.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -250,7 +250,7 @@
   "hesap": "proxy",
   "kredi": 29
  },
- "i_04": {
+ "i_05": {
   "key": "220895f7d0d4",
   "file": "voice/724-12-p4-ses/A_10.mp3",
   "voice": "elevenlabs:Sultan - Theatrical",
@@ -326,7 +326,7 @@
   "hesap": "proxy",
   "kredi": 22
  },
- "i_05": {
+ "i_07": {
   "key": "501a2f7993c8",
   "file": "voice/724-13-p1-ses/A_04.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -478,7 +478,7 @@
   "hesap": "proxy",
   "kredi": 18
  },
- "i_09": {
+ "i_11": {
   "key": "462ac1f61626",
   "file": "voice/724-13-p1-ses/A_05.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -529,7 +529,7 @@
   "hesap": "proxy",
   "kredi": 8
  },
- "i_10": {
+ "i_13": {
   "key": "a7daa687bb48",
   "file": "voice/724-13-p1-ses/A_06.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -576,7 +576,7 @@
   "hesap": "proxy",
   "kredi": 11
  },
- "i_14": {
+ "i_20": {
   "key": "69a4d950cdb5",
   "file": "voice/724-13-p1-ses/A_07.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -783,7 +783,7 @@
   "hesap": "proxy",
   "kredi": 24
  },
- "i_18": {
+ "i_24": {
   "key": "de5bf01dedcf",
   "file": "voice/724-13-p1-ses/A_09.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -855,7 +855,7 @@
   "hesap": "proxy",
   "kredi": 14
  },
- "i_22": {
+ "i_28": {
   "key": "b3b71fc88b50",
   "file": "voice/724-13-p1-ses/A_10.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -894,7 +894,7 @@
   "hesap": "proxy",
   "kredi": 12
  },
- "i_23": {
+ "i_31": {
   "key": "dc489b2b4a4f",
   "file": "voice/724-13-p1-ses/A_11.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -933,13 +933,13 @@
   "hesap": "proxy",
   "kredi": 12
  },
- "i_27": {
+ "i_36": {
   "key": "05fc262faca3",
-  "file": "voice/724-13-p1-ses/A_14.mp3",
+  "file": "voice/724-13-p1-ses/A_14a.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
   "emotion": "notr",
-  "text": "Pislik be! Pislik! Pislik! Elini de yıkamadı!",
-  "duration": 3.971,
+  "text": "Pislik be! Pislik! Pislik!",
+  "duration": 2.821,
   "asrScore": 1.0,
   "heard": "Pislik be, pislik, pislik, elini de yıkamadı.",
   "words": [
@@ -962,21 +962,6 @@
     "w": "Pislik!",
     "start": 1.92,
     "end": 2.68
-   },
-   {
-    "w": "Elini",
-    "start": 2.88,
-    "end": 3.12
-   },
-   {
-    "w": "de",
-    "start": 3.16,
-    "end": 3.2
-   },
-   {
-    "w": "yıkamadı!",
-    "start": 3.28,
-    "end": 4.0
    }
   ],
   "mouth": [
@@ -1065,67 +1050,104 @@
     "v": "X"
    },
    {
-    "t": 2.88,
+    "t": 2.7,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 27
+ },
+ "i_38": {
+  "key": "05fc262faca3",
+  "file": "voice/724-13-p1-ses/A_14b.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Elini de yıkamadı!",
+  "duration": 1.149,
+  "asrScore": 1.0,
+  "heard": "Pislik be, pislik, pislik, elini de yıkamadı.",
+  "words": [
+   {
+    "w": "Elini",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "w": "de",
+    "start": 0.36,
+    "end": 0.4
+   },
+   {
+    "w": "yıkamadı!",
+    "start": 0.48,
+    "end": 1.2
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.08,
     "v": "E"
    },
    {
-    "t": 2.96,
+    "t": 0.16,
     "v": "L"
    },
    {
-    "t": 2.987,
+    "t": 0.187,
     "v": "I"
    },
    {
-    "t": 3.013,
+    "t": 0.213,
     "v": "L"
    },
    {
-    "t": 3.04,
+    "t": 0.24,
     "v": "I"
    },
    {
-    "t": 3.16,
+    "t": 0.36,
     "v": "L"
    },
    {
-    "t": 3.18,
+    "t": 0.38,
     "v": "E"
    },
    {
-    "t": 3.28,
+    "t": 0.48,
     "v": "I"
    },
    {
-    "t": 3.4,
+    "t": 0.6,
     "v": "L"
    },
    {
-    "t": 3.44,
+    "t": 0.64,
     "v": "A"
    },
    {
-    "t": 3.48,
+    "t": 0.68,
     "v": "M"
    },
    {
-    "t": 3.52,
+    "t": 0.72,
     "v": "A"
    },
    {
-    "t": 3.6,
+    "t": 0.8,
     "v": "L"
    },
    {
-    "t": 3.68,
+    "t": 0.88,
     "v": "I"
    },
    {
-    "t": 3.76,
+    "t": 0.96,
     "v": "X"
    },
    {
-    "t": 4.0,
+    "t": 1.2,
     "v": "X"
    }
   ],

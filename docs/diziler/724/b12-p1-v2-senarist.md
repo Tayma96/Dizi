@@ -129,3 +129,58 @@ Sorular:
 2. "LÜTFEN ELLERİNİZİ YIKAYINIZ" tabelası ve lavaboda "musluk açılacak mı?" bekleme anı onaylanıyor mu?
 3. Adamın kunduralarında çözük bağcık yeterli mi, yoksa sonraki parçalarda tanınması için daha ayırt edici bir işaret mi (ör. hastane bilekliği) istersiniz? [ONAY, ileriye bağlanır]
 4. Süre ~57 sn; 55'e kırpılsın mı?
+
+---
+
+## Uygulama notu (görüntü yönetmeni, 2 Aralık 2026)
+
+Süre 57,45 sn. Kapanış A uygulandı. Tabela ve musluk bekleme anı da uygulandı. Adamın işareti çözük bağcık. Ece'nin yanağındaki kırmızı nokta (B11 sivilcesi) korundu.
+
+**Yapılanlar:**
+- **Kurgu:** acil+damga → koridor MS → 312 INSERT → koridor 3/4 (kibar ret) → WC WS → kabin MS/MCU dönüşümlü, 6 TABAN POV ile. Aynı ölçek art arda gelmiyor.
+- **312 insert (yeni, 2D):** aralık kapının içinde monitörün yeşil ışığı titriyor. Kırmızı çağrı lambası yanıp sönüyor, ışığı duvara ve zemine yansıyor. "312" levhası var. Yavaş itme.
+- **WC WS:**
+  - Kamera tabeladan kabinlere kayıyor.
+  - Lavabolar, sabunluk, kâğıt havlu ve çöp kovası eklendi.
+  - Tabela okunur büyüklükte: "UYARI / LÜTFEN ELLERİNİZİ YIKAYINIZ" [D].
+  - Sağ musluk ~1,1 sn'de bir damlıyor, lavaboda halka oluşuyor.
+  - Teker eşiğe takılıyor, askı sarsılıp torba sallanıyor. Ece askıyı geri çekip iki eliyle kaldırarak içeri taşıyor, sonra kapı kapanıyor ve kilit DOLU'ya dönüyor.
+  - Askı artık gövdeye yakın; kolun omuzdan kopması giderildi.
+- **Kabin:**
+  - Ece gerçekten oturuyor. Klozet oturağı kalçanın iki yanında, dizler, baldırlar ve terlikler kadrajda. Yeni `Bacaklar` katmanıyla dizler göğse yumuşak geçişle çekiliyor.
+  - Tutunma barı oturma yüksekliğine indi. Acil ipi kısaltılıp tutamak eklendi (önceki hâli kırmızı ok gibi okunuyordu).
+  - Ikınma 3 kademe: nefes tutma, göz kısma ve bar, kızarma. Hortum titriyor.
+  - Osuruktan sonra donma var, gözler kapıya kayıyor. "Hı-hı" yumrukla, "Kapı." MCU'da.
+  - Gıcırtı aynı MCU'da kesmesiz geliyor; korku yüzü kademeli kuruluyor.
+- **TABAN POV baştan çizildi:**
+  - Kapı boşluğu kadrajın ~%10'u. Dışarısı aydınlık, içeri ışık sızıyor.
+  - Dış kapı açılınca ışık üçgeni giriyor, sonra kayboluyor.
+  - Adımlar: kunduralar profilden yürüyor (sağ ayak sürünüyor), lavabolara gidip duruyor, geri dönüyor ve eşiğe kayarak kameraya dönüyor.
+  - Kunduralar eski ve aşınmış; sağdaki bağcık çözük, ucu fayansta.
+  - Çorapsız, soluk bilekler var. Bacak gölgeleri terliklere uzanıyor.
+  - Sessizlikte bağcık geri kayıyor, sağ burun 5° dönüyor.
+  - Pantolon bileklere iniyor, toka parlıyor. Sekerek geri adım atıyor, çömelince ışık kısılıp gölge koyulaşıyor.
+  - İki küçük damla düşüyor; biri terliğin yanına.
+  - Ön planda Ece'nin bacakları arkadan aydınlatılmış flu siluet [D].
+  - Kapının iç yüzünde sürgü ve çizikler var.
+- **Mimik ve oyunculuk:**
+  - Gözlerini devirme, "hadi ya" eli, cevap bekleyen kaş.
+  - "Yok... yapmaz..." yarım gülüş ve baş sallama. Ses dizisinde kademeler: gülüş donar, gözler kapanır, önlüğün yakası burna çekilir, baş fayansa yaslanır (torba sallanır), yüz solar.
+  - İğrenme ve öğürmede gövde iki kez öne itiliyor, el ağızda, yutkunuyor, gözler ıslak parlıyor (`parilti`).
+  - Mavi gözyaşı akıntıları ve yanak balonu kaldırıldı.
+  - Musluk beklenirken tek göz açık [D]. Kapı çarpınca irkiliyor.
+  - "Pislik"lerde kol yatay uzanıp çıkışı işaret ediyor; üç vuruş, her biri daha sönük.
+  - "Elini de yıkamadı!" lavaboya dönük söyleniyor, ardından kameraya suçlayıcı sessiz bakış.
+- **Ortam katmanı:** her mekânda ışıkta toz zerreleri, acil ipi ve kâğıt hafifçe salınıyor. Adam kapıdayken floresan ve oda tonu −6 dB, yalnız damla duyuluyor.
+- **Ses:**
+  - "Pislik be! Pislik! Pislik!" ve "Elini de yıkamadı!" aynı kayıttan 2,8 sn'deki doğal boşlukta bölündü (kredi yok).
+  - Yeni efektler (ElevenLabs): `b13_kapi_gicirti` (3 sn), `b13_kapi_carp` (1,2 sn), `b13_kosar_adim` (1,5 sn).
+  - Teker, damla ve sürgü için kütüphanedeki sesler kullanıldı.
+
+**Kredi:** 3 efekt, tahmini 83 kredi. Araç "proxy" hesabında 0 gösterdi; parça toplamı en fazla ~438/1.000.
+
+**Kalan sorunlar:**
+- Sürgüye giden el MCU'da kadraj dışında kalacağı için "göğüste önlüğü kavrama" olarak oynandı.
+- Ses kaynağının stereo kaydırması yok; motor sfx'te pan desteklemiyor.
+- Dizler göğüste pozu (MS, 43,5-46,4) okunuyor ama biraz kutu gibi.
+- Ön plan bacak siluetleri bilinçli olarak kadraj kenarında kesiliyor.
