@@ -539,7 +539,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}
           {odak > 0.01 ? arka.map((c) => c.n) : null}
           {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
-          <SVG><Market724YanTezgah sars={sars} frame={f} /></SVG>
+          <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} /></SVG>
           {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
           <SVG><SuruklemeIzi p={p} tg={tg} /><YerSaat p={p} tg={tg} /><GuvercinGolge p={p} tg={tg} /><CesetW p={p} tg={tg} /><CantaW p={p} tg={tg} /></SVG>
           {on.map((c) => c.n)}
@@ -591,7 +591,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {sabri ? sabri.govde : null}
         {ece && p.eceArkada ? ece.govde : null}
         {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
-        <SVG><Market724YanTezgah sars={sars} frame={f} /></SVG>
+        <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} /></SVG>
         {p.reyon ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: `blur(${kf1(p.reyonBlur, tg, 4).toFixed(1)}px)` }}><SVG><Market724YanReyon raflar={p.reyon} /></SVG></div> : null}
         {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
         {sabri ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-600px -400px, 1680px -400px, 1680px ${ustY + 4}px, -600px ${ustY + 4}px)` }}>{sabri.on}</div> : null}

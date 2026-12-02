@@ -132,8 +132,8 @@ ebak(ece, EB, ANNE_GIT + 0.3, (0.42, 0.0, 0.4))            # annenin arkasından
 ebak(ece, EB, ANNE_GIT + 2.6, (-0.24, -0.18, -0.42))       # yalnız: depoya döner
 # eller: zarfı SOL eliyle alır (cüce solunda), mektup sol elinde; 34,5'te katlar, sağ eline geçirir, aşağıda tutar
 H.anahtar(ece, "elR", 0, *H.GEVSEK_R); H.anahtar(ece, "elL", 0, *H.GEVSEK_L)
-H.jest(ece, "elR", 0.2, H.GEVSEK_R, (40, -600), sure=0.3)                     # "Hassiktir": eli göğsüne
-H.jest(ece, "elR", 1.6, (40, -600), H.GEVSEK_R, sure=0.4)
+H.anahtar(ece, "elR", 0, 35, -565)                                            # P3 sonundan: eli göğsünde
+H.jest(ece, "elR", 1.6, (35, -565), H.GEVSEK_R, sure=0.4)
 H.jest(ece, "elL", ZARF_AL - 0.45, H.GEVSEK_L, (-178, -360), sure=0.32)       # cüceye eğilip uzanır
 H.jest(ece, "elL", ZARF_AL + 0.15, (-178, -360), (-95, -560), sure=0.4)       # zarfı göğüs önüne alır
 H.jest(ece, "elR", 14.25, H.GEVSEK_R, (30, -585), sure=0.35)                  # mührü kırar, açar (iki el), sağ el iner
@@ -158,7 +158,7 @@ H.jest(ece, "elR", ss("B1") - 0.2, H.BEL_R, (125, -450), sure=0.3)
 ece["tutL"] = [[0, None], [ZARF_AL, "zarf"], [14.55, "mektupAcik"], [ss("E2") + 0.7, None]]
 ece["tutR"] = [[0, None], [ss("E2") + 0.7, "zarf"]]
 ece["elPozL"] = [[0, "acik"], [ZARF_AL - 0.08, "tut"], [ss("E2") + 0.75, "acik"], [ss("E4") + 0.55, "avucIc"], [ss("E4") + 3.2, "acik"]]
-ece["elPozR"] = [[0, "acik"], [0.3, "sirt"], [1.7, "acik"], [ss("E2") + 0.65, "tut"]]
+ece["elPozR"] = [[0, "tut"], [1.7, "acik"], [ss("E2") + 0.65, "tut"]]
 ece["egil"] = [[0, 0], [CUCE_DUR - 0.4, 0], [CUCE_DUR, 3], [ZARF_AL - 0.5, 3], [ZARF_AL - 0.15, 7], [ZARF_AL + 0.3, 7], [ZARF_AL + 0.7, 0],
                [ss("A6") + 3.2, 0], [ss("A6") + 3.45, -6], [ss("A6") + 4.4, -6], [ss("A6") + 4.8, 0]]       # cüceye eğilir; bileği çekilince geriye direnir
 ece["tilt"] = [[0, 0], [CUCE_DUR - 0.5, 0], [CUCE_DUR, -5], [ZARF_AL + 0.6, -5], [ZARF_AL + 1.0, 0],
@@ -386,7 +386,7 @@ ORTAK_M = {"kurgu": [[0, "mektup13"]], "cam": {"mektup13": mcam}, "titre": {"mek
 
 CIZIR = [[ws("S1", 18) - 0.1, ws("S1", 18) + 0.45], [ws("S1", 34) - 0.05, ws("S1", 34) + 0.3]]
 ORTAK_Y = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": YK,
-           "kar": {"yan": {"ece": ece, "anne": anne, "berkay": berkay}}, "cuceler": [CUCE],
+           "kar": {"yan": {"ece": ece, "anne": anne, "berkay": berkay}}, "cuceler": [CUCE], "sabriEsya": 1,
            "depo": [[0, 0], [DEPO_AC0, 0], [DEPO_AC0 + 0.5, 0.05], [DEPO_AC1, 0.42], [13.4, 0.42], [CUCE_ICERI + 0.4, 0.14], [DEPO_TIK - 0.25, 0.14], [DEPO_TIK, 0]],
            "depoIcKara": [[0, 1]], "depoKol": [[0, 0], [KOL_IN + 0.2, 0], [KOL_IN + 1.0, 1], [KOL_IN + 1.45, 1], [KOL_IN + 1.6, 0]],
            "saat": [[0, "20:51"]], "flor": [[0, 1]], "cizir": CIZIR,

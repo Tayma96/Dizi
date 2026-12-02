@@ -657,7 +657,33 @@ export const Market724YanDetay: React.FC<{ frame: number; fl?: number; gun?: num
 };
 
 /* ------------------------------------------------------------------ tezgâh (Sabri'nin önünde, Ece'nin arkasında) */
-export const Market724YanTezgah: React.FC<{ sars?: number; frame: number }> = ({ sars = 0, frame }) => {
+/** B13 P3/P4: Sabri'nin tezgâhta kalan eşyaları: katlanmış gri hırkası (bir kolu tezgâhın önünden sarkar) + yarım ince belli çay bardağı (tabaklı).
+ *  Dünya konumu sabit (tezgâhın sağ ucu, depo kapısının önü); çizim derinlikle ölçeklenir. */
+const SabriEsya: React.FC = () => {
+  const H = 0.95;
+  const [bx, by] = yanP(1.08, H, 0.32);
+  const m = Math.abs(yanP(1.08, H + 0.5, 0.32)[1] - yanP(1.08, H - 0.5, 0.32)[1]);   // px / m
+  const g = (v: number) => v * m;
+  return (
+    <g>
+      {/* hırka: tablada gelişigüzel katlı yün (yumuşak kenar, örgü fitilleri, düğme pervazı); bir kolu tezgâhın önünden sarkar */}
+      <path d={plW([[0.42, H + 0.03, 0.13], [0.6, H + 0.045, 0.1], [0.92, H + 0.035, 0.11], [0.95, H + 0.04, 0.3], [0.93, H + 0.03, 0.5], [0.66, H + 0.045, 0.53], [0.44, H + 0.03, 0.5], [0.41, H + 0.04, 0.3]])} fill="#7c7a73" stroke="#2a2826" strokeWidth={3} strokeLinejoin="round" />
+      <path d={plW([[0.42, H + 0.03, 0.13], [0.6, H + 0.045, 0.1], [0.92, H + 0.035, 0.11], [0.92, H + 0.002, 0.11], [0.6, H + 0.002, 0.1], [0.42, H + 0.002, 0.13]])} fill="#5e5c56" stroke="#2a2826" strokeWidth={2} strokeLinejoin="round" />
+      {[0.5, 0.58, 0.66, 0.74, 0.82, 0.88].map((X, i) => <path key={i} d={line([X, H + 0.042, 0.14], [X + 0.01, H + 0.042, 0.48])} stroke="#686660" strokeWidth={2} />)}
+      <path d={line([0.44, H + 0.044, 0.32], [0.92, H + 0.044, 0.31])} stroke="#55534e" strokeWidth={5} />
+      {[0.52, 0.64, 0.76, 0.88].map((X, i) => { const [x, y] = yanP(X, H + 0.047, 0.315); return <circle key={`d${i}`} cx={x} cy={y} r={Math.max(2, g(0.008))} fill="#3a2a1e" stroke="#1a120c" strokeWidth={1} />; })}
+      <path d={plW([[0.6, H + 0.035, 0.11], [0.75, H + 0.035, 0.11], [0.78, H + 0.025, -0.03], [0.785, H - 0.1, -0.045], [0.775, H - 0.24, -0.05], [0.66, H - 0.26, -0.05], [0.655, H - 0.1, -0.045], [0.635, H + 0.015, -0.03]])} fill="#76746d" stroke="#2a2826" strokeWidth={3} strokeLinejoin="round" />
+      {[H - 0.2, H - 0.225, H - 0.25].map((Y, i) => <path key={`m${i}`} d={line([0.663, Y, -0.051], [0.777, Y + 0.005, -0.051])} stroke="#55534e" strokeWidth={2} />)}
+      {/* çay: tabak + ince belli bardak, yarısı demli çay, kaşık */}
+      <ellipse cx={bx} cy={by} rx={g(0.055)} ry={g(0.016)} fill="#f4f2ec" stroke="#5a4a40" strokeWidth={2} />
+      <path d={`M ${bx - g(0.024)} ${by - g(0.004)} Q ${bx - g(0.03)} ${by - g(0.04)} ${bx - g(0.017)} ${by - g(0.055)} Q ${bx - g(0.03)} ${by - g(0.075)} ${bx - g(0.03)} ${by - g(0.1)} L ${bx + g(0.03)} ${by - g(0.1)} Q ${bx + g(0.03)} ${by - g(0.075)} ${bx + g(0.017)} ${by - g(0.055)} Q ${bx + g(0.03)} ${by - g(0.04)} ${bx + g(0.024)} ${by - g(0.004)} Z`} fill="#e8f0f2" opacity={0.55} stroke="#6a7478" strokeWidth={2} />
+      <path d={`M ${bx - g(0.023)} ${by - g(0.006)} Q ${bx - g(0.028)} ${by - g(0.04)} ${bx - g(0.017)} ${by - g(0.055)} Q ${bx - g(0.024)} ${by - g(0.062)} ${bx - g(0.026)} ${by - g(0.068)} L ${bx + g(0.026)} ${by - g(0.068)} Q ${bx + g(0.024)} ${by - g(0.062)} ${bx + g(0.017)} ${by - g(0.055)} Q ${bx + g(0.028)} ${by - g(0.04)} ${bx + g(0.023)} ${by - g(0.006)} Z`} fill="#a8401c" opacity={0.85} />
+      <path d={`M ${bx + g(0.008)} ${by - g(0.1)} L ${bx + g(0.02)} ${by - g(0.02)}`} stroke="#c8ccd0" strokeWidth={Math.max(1.5, g(0.004))} />
+      <path d={`M ${bx - g(0.02)} ${by - g(0.095)} L ${bx - g(0.012)} ${by - g(0.02)}`} stroke="#ffffff" strokeWidth={Math.max(1.5, g(0.004))} opacity={0.6} />
+    </g>
+  );
+};
+export const Market724YanTezgah: React.FC<{ sars?: number; frame: number; sabri?: boolean }> = ({ sars = 0, frame, sabri = false }) => {
   const sx = sars > 0 ? (random(`yt${frame}`) - 0.5) * 10 * sars : 0;
   const sy = sars > 0 ? (random(`yty${frame}`) - 0.5) * 6 * sars : 0;
   const X1 = -2.2, X2 = 1.35, Z1 = 0, Z2 = 0.65, H = 0.95;
@@ -686,6 +712,7 @@ export const Market724YanTezgah: React.FC<{ sars?: number; frame: number }> = ({
       {/* sakız standı (Ece'nin solunda) */}
       <path d={qZ(0.08, -0.95, -0.62, H, H + 0.24)} fill="#e8e8e0" stroke="#5a4a40" strokeWidth={3} />
       {[0, 1, 2].map((i) => <path key={i} d={qZ(0.079, -0.92 + i * 0.1, -0.84 + i * 0.1, H + 0.02, H + 0.21)} fill={PAKET[i + 1]} />)}
+      {sabri ? <SabriEsya /> : null}
     </g>
   );
 };

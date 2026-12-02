@@ -912,8 +912,9 @@ const Salon13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCi
         {bGor ? <g transform={`translate(${bx} ${by}) rotate(${ba})`}>
           <rect x={-74} y={-20} width={148} height={30} fill="#fbf8f0" stroke="#8a8478" strokeWidth={3} transform="rotate(4)" />
           <rect x={-74} y={-24} width={148} height={30} fill="#ffffff" stroke="#8a8478" strokeWidth={3} />
-          <rect x={30} y={-34} width={30} height={22} fill="#b8d0e0" stroke={O} strokeWidth={2.5} />
-          <path d="M 44 -36 v 8" stroke="#9aa0a8" strokeWidth={3} />
+          {/* vesikalık (B13 P3: p.fotoTers anında anne yüzüstü çevirir: arkası beyaz) */}
+          <rect x={30} y={-34} width={30} height={22} fill={tg >= (p.fotoTers ?? 999) ? "#efe9dc" : "#b8d0e0"} stroke={O} strokeWidth={2.5} />
+          {tg < (p.fotoTers ?? 999) ? <path d="M 44 -36 v 8" stroke="#9aa0a8" strokeWidth={3} /> : null}
         </g> : null}
       </SVG>
     </>
@@ -1049,7 +1050,7 @@ const MarketDis13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
   const op = kf1(p.mkapi, tg, 0);
   return (
     <>
-      <SVG><Market724DisBG frame={f} doorOpen={op} flor={1} sensor={op > 0.05} /><Market724DisZemin flor={1} op={op} /></SVG>
+      <SVG><Market724DisBG frame={f} doorOpen={op} flor={kf1(p.disFlor, tg, 1)} sensor={op > 0.05} /><Market724DisZemin flor={kf1(p.disFlor, tg, 1)} op={op} /></SVG>
       {["anne", "ece"].map((k) => (C[k] ? <React.Fragment key={k}>{kar(C[k])}</React.Fragment> : null))}
     </>
   );
