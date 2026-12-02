@@ -104,7 +104,7 @@ def disYer(X, Z, boy=1.0):
 
 
 ECE_DIS = {"dogal": 1, "id": "ece_crop_etek", "mk": MK, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "konus": [],
-           "yer": [[C_DIS, *disYer(-2.2, 4.3)], [10.4, *disYer(0.3, 4.3)], [12.0, *disYer(0.3, 4.3)], [13.2, *disYer(0.45, 5.0)]],
+           "yer": [[C_DIS, *disYer(-0.35, 4.3)], [10.4, *disYer(0.3, 4.3)], [12.0, *disYer(0.3, 4.3)], [13.2, *disYer(0.45, 5.0)]],
            "yuru": [[C_DIS, 10.4], [12.0, 13.2]],
            "duygu": [[0, "supheli"], [10.5, "korkmus"]],
            "bak": [[0, 0.2, 0, 0], [10.4, 0.0, -0.1, 0], [10.7, 0.0, -0.35, 0], [11.4, 0.05, 0.0, 0], [11.7, -0.2, 0.05, 0], [12.0, 0.0, 0.0, 0]],
@@ -113,8 +113,8 @@ ECE_DIS = {"dogal": 1, "id": "ece_crop_etek", "mk": MK, "yay": 1, "dogalKol": Tr
            "elPozL": [[0, "tut"], [10.8, "acik"]], "elPozR": [[0, "acik"]],
            "omuzDus": [[0, 0], [10.7, -0.8], [11.6, -0.4]], "nefes": [[0, 1.0], [10.6, 2.0]], "kolSabit": False}
 ANNE_DIS = {"dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0",
-            "yer": [[C_DIS, *disYer(-3.0, 4.5)], [10.6, *disYer(-0.6, 4.5)], [12.6, *disYer(-0.6, 4.5)], [13.3, *disYer(-0.1, 4.7)]],
-            "yuru": [[C_DIS, 10.6], [12.6, 13.3]],
+            "yer": [[C_DIS, *disYer(-1.3, 4.5)], [10.6, *disYer(-0.6, 4.5)], [12.3, *disYer(-0.6, 4.5)], [13.4, *disYer(-0.1, 4.7)]],
+            "yuru": [[C_DIS, 10.6], [12.3, 13.4]],
             "duygu": [[0, "dusunceli"]], "bak": [[0, 0.25, 0, 0], [10.6, 0.05, -0.3, 0], [11.6, 0.25, 0.0, 0]],
             "elL": [[0, -128, -436]], "elR": [[0, 128, -436]], "elPozL": [[0, "acik"]], "elPozR": [[0, "acik"]], "nefes": [[0, 0.8]]}
 

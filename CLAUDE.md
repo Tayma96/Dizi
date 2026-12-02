@@ -39,6 +39,11 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
+## Görüntü kalitesi (her parçada zorunlu, alt ajan çalıştırılmasa da)
+- **`docs/goruntu-kalite-rehberi.md` okunur, §8 kontrol listesi render'dan önce uygulanır.** Alt ajanın B8–B12 kalitesinin kaynağı buradadır (kurallar + kullanıcı düzeltmeleri).
+- Yeni üreteçler **`dizi-studio/tools/hareket.py`** kullanır: `karakter()` (doğal duruş açık), `yuru()` (adım hızına göre süre), `jest()` (hazırlık+aşma), `don()` (önce göz sonra baş), `dinle()` (dinleyen tepkisi), `kes()/it()` (hareketli kamera), `hiz_kontrol()` (ayak kayması uyarısı).
+- Kullanıcı bir hatayı düzelttiğinde kural rehbere eklenir (kalıcı olsun diye).
+
 ## Ekip (ajanlar: `.claude/agents/`)
 **Her parça (30 sn) için iş akışı (kullanıcı kararı):**
 1. `senarist-yardimcisi`: senaryoya uygun doğaçlama, geçiş ve kanca fikirleri verir.
