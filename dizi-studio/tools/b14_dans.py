@@ -320,8 +320,10 @@ for i, b in enumerate(KB[1:], 1):
     m = b - P / 2                                          # iki vuruşun ortası: içe kıvrık
     for tt, hx, hy in ((m - 0.06, -96, -601), (m, -92, -606), (b - 0.07, -93, -605), (b, -98, -598), (b + 0.08, -96, -600)):
         ECE["kolAciL"].append([R3(tt), *_kolL(hx, hy)])
-    # kullanıcı videosu: elin sırtı görünür, parmaklar bitişik ve İÇE (gövde ortasına) bakar; bilekten 30° yelpaze: -30° (yukarı-içe) <-> 0° (içe)
-    ECE["elAciL"] += [[R3(m - 0.07), -3], [R3(m), -30], [R3(b - 0.06), -28], [R3(b), 0], [R3(b + 0.08), -3]]
+# kullanıcı: "parmaklar dimdik karşıya, avuç tamamen sola bakıyor, saat 10 ile 2 arasında git gel": dik el, başparmak üstte;
+# yukarıdan bakışta ±60° (10 <-> 2). Vuruşta bir uçta, iki vuruşun ortasında öbür uçta (kosinüs: uçlarda yavaşlar).
+ECE["elAciL"] = [[0, 0]]
+ECE["elYawL"] = [[R3(KATIL + 0.06 + k / 30), round(-60 * math.cos(math.pi * (KATIL + 0.06 + k / 30 - KB[0]) / P), 1)] for k in range(int((SON - KATIL) * 30) + 1)]
 for i, b in enumerate(KB):
     yon = 1 if (i // 2) % 2 == 0 else -1                   # iki vuruşta bir adım: sağ, sağ, sol, sol...
     if i % 2 == 0:
