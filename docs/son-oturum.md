@@ -104,4 +104,4 @@
 - `tools/poz_aktar.py`: iskelet → rig (kalça kayması, gövde eğimi, baş eğimi/dönüşü, bacak açısı, kol açıları + izdüşüm oranı). Ekran düzleminde kopya: ekranın solundaki kol = elL.
 - Motor: `q.kolAciL/kolAciR` = [t, üstkol açısı, oran, önkol açısı, oran] (IK yok, dirsek gerçek yerinde). `b14_dans.py` DANS_MP=1 (varsayılan) ile kullanır.
 - Rig düzeltmeleri: büyük baş yüzünden yukarı kalkan kol dışa açılır (bas_payi); dirsek göbeği keserse el yerinde kalır, dirsek dışa kırılır; açı hızı kare başına ≤36°.
-- Çıktı: `bolumler/724-14-dans-mp.mp4` (sessiz). Kalan rig sınırları: gövde dönüşü, diz bükme, bilek/parmak, saçın yüze düşmesi.
+- Çıktı: `bolumler/724-14-dans-mp.mp4` (tam MP, DANS_MP=tam; kullanıcı beğenmedi). **Karma (varsayılan, DANS_MP=karma): alt beden (kalça kayması, zıplama, bacak) MP, üst beden (kollar, alkış, baş, gövde) elle yapılan sürüm; gövde yeni kalçaya karşı eğilir** → `bolumler/724-14-dans-karma.mp4`. Kalan rig sınırları: gövde dönüşü, diz bükme, bilek/parmak, saçın yüze düşmesi.

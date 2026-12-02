@@ -114,10 +114,26 @@ def kol(t):
     return [round(v, 1) for v in L], [round(v, 1) for v in Rr], a[3], a[4]
 
 
+# ---------------- KARMA (kullanıcı: "bunun belden altını, öncekinin belden üstünü al"): kalça kayması, zıplama ve bacaklar
+# MediaPipe iskeletinden; kollar, eller, alkış, baş ve gövde elle yapılan sürümden (gövde yeni kalçaya karşı eğilir).
+KARMA = os.environ.get("DANS_MP", "karma") == "karma"
+if KARMA:
+    import sys
+    sys.path.insert(0, os.path.join(K, "tools"))
+    from poz_aktar import aktar, oku
+    MK = aktar(oku(os.path.join(K, "public/dans/snap_ref1.json")))
+
+    def mk(ad, t):
+        T = MK["t"]
+        if t >= T[-1]:
+            return MK[ad][-1] * (1 - sst(T[-1], T[-1] + 0.3, t))      # referans bitince yumuşakça ortaya döner
+        j = max(0, min(len(T) - 2, next((i for i in range(len(T)) if T[i] > t), len(T)) - 1))
+        u = (t - T[j]) / max(1e-6, T[j + 1] - T[j])
+        return MK[ad][j] + (MK[ad][j + 1] - MK[ad][j]) * max(0, min(1, u))
 YER, EGIL, TILT, OMUZ, BAK, ELL, ELR, EZ, POZL, POZR, BACAK = [], [], [], [], [], [], [], [], [], [], []
 for n in range(int(SON * FPS) + 1):
     t = n / FPS
-    hx = kalca(t)
+    hx = kalca(t) if not KARMA else 2.4 * 1.5 * mk("hx", t)     # px; çizgide okunsun diye abartılı
     d = darbe(t)
     # hafif yaylanma her vuruşta (yumuşak), sert vuruşta derin çökme
     ritim = 0
@@ -127,12 +143,17 @@ for n in range(int(SON * FPS) + 1):
             ritim = max(ritim, math.exp(-(t - b) / 0.1))
     one = sst(1.25, 1.4, t) * (1 - sst(1.85, 2.0, t))      # öne uzanma
     y = 1840 + 5 * ritim + 12 * d + 60 * one
+    if KARMA:
+        y = 1840 + 0.8 * 1.5 * mk("dy", t) + 6 * d + 60 * one      # zıplama referanstan, vuruş çökmesi hafif
     YER.append([R3(t), round(540 + hx, 1), round(y, 1), round(1500 + 90 * one)])
     # ağırlık aktarımı: kalça kayarken ayaklar yerde kalır (bacaklar kalçadan döner), yük almayan bacak dışa açılır
     a = math.degrees(math.atan2(hx / 1.5, 350))
     serbestL = 4 * sst(4, 18, hx)                          # yük sağdaysa sol bacak serbest
     serbestR = -4 * sst(4, 18, -hx)
-    BACAK.append([R3(t), round(a + serbestL, 2), round(a + serbestR, 2)])
+    if KARMA:
+        BACAK.append([R3(t), round(mk("bL", t), 2), round(mk("bR", t), 2)])
+    else:
+        BACAK.append([R3(t), round(a + serbestL, 2), round(a + serbestR, 2)])
     # gövde kalçaya karşı eğilir: kalça sola giderken omuzlar sağa (egil + = saat yönü)
     eg = 0.24 * hx
     if 1.0 <= t < 1.4:
@@ -194,7 +215,7 @@ def bas_payi(yan, a1, r1, a2, r2, bas=(0, -772), R=112):
 
 
 # ---------------- MediaPipe aktarımı (kullanıcı: "MediaPipe ile yap"): gövde/baş/bacak/kol referans iskeletten, kare kare
-MP = os.environ.get("DANS_MP", "1") == "1"
+MP = os.environ.get("DANS_MP", "karma") == "tam"
 if MP:
     import sys
     sys.path.insert(0, os.path.join(K, "tools"))
