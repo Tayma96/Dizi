@@ -39,6 +39,14 @@
 - 180° kuralı: aynı sahnede karakterlerin sağ/sol konumu değişmez.
 - Altyazı bandı (y 1050–1260 ekran) yüzü kapatmaz; yüz kadrajın üst-orta bölgesindedir.
 
+## 4b. Coğrafya ve kamera sınırı (B13 görüntü yönetmeni)
+- **Kadrajda dekor dışı siyah yok.** Kamera dekorun kenarını aşmaz (`b13_wc`'de motor `kadrajSinir` ile otomatik; titreme payı dahil). Yeni görünüm yazılırken aynı kural uygulanır.
+- **Bir mekân, bir kat planı.** Her mekânın kapıları, tezgâhı, depo/çıkışı tek bir planda sabittir; her çekimde karakterlerin bakış ve yürüyüş yönü bu plana uyar (depo arkadaysa başlar arkaya döner, giriş sağdaysa sesle sağa bakılır, çıkan kişi gerçek kapıdan çıkar). Aynı mekânı iki ayrı çizimle (ör. eski "kapı" ve "kasa" açıları) karıştırma.
+- **Market içi = yan dünyası** (`market724yan`, Inserts18 `yan`): karakterler metre cinsinden dünya konumunda (`yerW`), kamera çekim başına gerçek konum/hedef/odak (`yanKam`). Kadraj `hareket.yan_cek()` ile kurulur; boy, derinlik, üst üste binme ve 180° kendiliğinden doğru olur. Kat planı: `tools/b14_p4.py` başlığı.
+- **Kameranın içinden geçtiği kişi yok:** kameranın önünde/arkasında kalan karakter `gizle` ile kaldırılır (insert çekimi, POV).
+- **Film ölçekleri (büyük başlı çizgi):** rig ölçeği boy 800, dizden yukarı 1200, orta 1700, yakın 2500, çok yakın 3400 (`hareket.OLCEK_RIG`). Tekte öbür kişi ya tamamen içeride (kirli tek) ya tamamen dışarıda; yüzü kenarda yarım kalmaz.
+- **Yürüyen kişi duranın içinden geçmez:** yol ara noktayla (arkasından/önünden) dolanır.
+
 ## 5. Uzuvlar, eşyalar, temas
 - Kol omuza, el bileğe kopuksuz bağlanır. Kollar çaprazlanmaz (kol koruması açık).
 - Kadraj kenarında uzuv yarım girmez: ya tam girer ya eklem hizasından kesilir.
@@ -46,6 +54,8 @@
 - **Eşyalar yere ve masaya basar.** Sandalye bacakları zemine değer (salon: zemin y≈1610, sandalye `translate(x 80)`). Hiçbir eşya havada asılı kalmaz.
 - Oturan karakterin kalçası, sandalyesi ve dizleri aynı perspektiftedir. Masada oturanların dizleri masanın üstünden görünmez (salon: oturan `y≈1985`).
 - Büyük başlı çizgi oranları yüzünden yukarı kalkan kol yüzün üstünden geçmez; dışa açılır.
+- **Omuz hizasında açık avuç = el sallama.** Soru/açıklama jesti göğüs-bel hizasında, avuç yukarı (`avucIc`) yapılır; yanağa giden el `sirt` (el sırtı) pozundadır. Eğilen kişide el hedefleri gövdeyle döner (`elEgil`).
+- **İki karakter arası temas** (bilek tutma, el tutma, saç düzeltme) `hareket.yan_el_hedef()` ile hesaplanır: el gerçekten öbür kişinin bileğine/eline oturur.
 
 ## 6. Karakter görünümü ve süreklilik
 - **Ece (B13 sonrası):**
@@ -66,6 +76,7 @@
   - Ses −14 LUFS.
 
 ## 7b. Ses seçimi (kullanıcı, 2 Aralık 2026)
+- (B13) Aynı darbeye üst üste katman koyma (whoosh + iki tokat yerine tek gerçek tokat). Korku vuruşu yerine sessizlik: ortam çekilir, küçük gerçek ses (kâğıt hışırtısı, kompresörün durması) duyulur.
 - **Efektlerde ElevenLabs öncelikli.** Kütüphanedeki ElevenLabs dışı sesler (sentez/CC0) az kullanılır; bazıları kötü duyuluyor. Kullanılırsa kısa, küçük ve yerinde olur (uzun döngüler, tiz sentez efektleri yok).
 - Yeni efekt gerekiyorsa `tools/elevenlabs.py efekt` ile kuru tahmin + üretim (bölüm kredi onayı içinde).
 
@@ -81,6 +92,8 @@ Her çekimin **başı, ortası ve sonu** küçük kontakta (`tools/kareler.mjs`)
 5. 1,2 sn'den uzun hareketsizlik var mı? Dinleyen tepki veriyor mu?
 6. Aynı ölçek art arda geliyor mu, kamera ölü mü?
 7. Görünüm doğru mu (sivilce, ruj, kostüm sürekliliği)?
-8. Altyazı yüzü kapatıyor mu, yazı telefonda okunur mu (≥44 px, ≥1,5 sn)?
+8. Altyazı yüzü kapatıyor mu, yazı telefonda okunur mu (≥44 px, ≥1,5 sn)? Ekrandaki belge/mektup ≥56 px, okunan satır soluk değil.
+9. Kadrajda dekor dışı siyah boşluk var mı? Kadraj kenarında yarım yüz var mı?
+10. Bakış ve yürüyüş yönü mekânın kat planına uyuyor mu (sesin geldiği yere bakılıyor mu, çıkan kişi kapıdan mı çıkıyor)?
 
 Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilmez; kontak sayfası yeterlidir (kullanıcı kararı).
