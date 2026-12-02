@@ -293,7 +293,7 @@ def ek(liste, *kareler):
 son = lambda L: L[-1][1:]
 ek(ELL, (FARK + 0.08, *son(ELL)), (FARK + 0.2, -62, -612), (E1 - 0.1, -58, -606), (E1 + 0.15, -40, -640), (E1 + 1.1, -40, -640), (E1 + 1.35, -180, -640), (KATIL - 0.05, -180, -640))
 ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472))
-POZL.extend([[R3(FARK + 0.08), "acik"], [R3(E1 + 0.15), "tut"], [R3(E1 + 1.2), "acik"]])
+POZL.extend([[R3(FARK + 0.08), "acik"], [R3(E1 + 0.15), "tut"], [R3(E1 + 1.2), "acik"], [R3(KATIL + 0.06), "sirt"]])
 POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL + 0.06), "sirt"]])
 # ---- "KATIL BANA" hareketi (kullanıcının 2. referansı; kamera boy çekim): sol el (ekranın sağı) yüzde, yan açık el burnun üstünde,
 # baş hafif önde; sağ el (ekranın solu) karın hizasında öne uzanmış, her vuruşta yelpaze gibi bir sağa bir sola; ayaklar iki vuruşta bir yana adım.
@@ -308,26 +308,26 @@ ECE["elOlcekR"] = [[0, 1.55]]
 # arada bilekten içe kıvrılır (yelpaze). elAciL: el yönü (180 = dışarı), elOlcekL: okunurluk için büyük el.
 # Kullanıcı: "kol çok uzun, el daha ileri itsin, kol kısa görünsün, el bir tık büyük" -> kameraya doğru kısaltılmış kol (FK):
 # üst kol öne-aşağı kısa, önkol öne-dışa kısa; el göğsün önünde, büyük. [t, üstkol açısı, oran, önkol açısı, oran]
-def _kolL(hx, hy, a1=122, r1=0.42):
+def _kolL(hx, hy, a1=100, r1=0.55):
     ex, ey = -72 + math.cos(math.radians(a1)) * 140 * r1, -628 + math.sin(math.radians(a1)) * 140 * r1
     return [a1, r1, round(math.degrees(math.atan2(hy - ey, hx - ex)), 1), round(math.hypot(hx - ex, hy - ey) / 124, 3)]
 
 
-ECE["kolAciL"] = [[R3(KATIL + 0.06), *_kolL(-150, -604)]]
-ECE["elAciL"] = [[0, 0], [KATIL + 0.03, 0], [KATIL + 0.1, 202]]
+ECE["kolAciL"] = [[R3(KATIL + 0.06), *_kolL(-96, -600)]]
+ECE["elAciL"] = [[0, 0], [KATIL + 0.03, 0], [KATIL + 0.1, -10]]
 ECE["elOlcekL"] = [[0, 1], [KATIL + 0.03, 1], [KATIL + 0.1, 1.7]]
 for i, b in enumerate(KB[1:], 1):
     m = b - P / 2                                          # iki vuruşun ortası: içe kıvrık
-    for tt, hx, hy in ((m - 0.06, -149, -605), (m, -140, -610), (b - 0.07, -142, -609), (b, -152, -603), (b + 0.08, -150, -604)):
+    for tt, hx, hy in ((m - 0.06, -96, -601), (m, -92, -606), (b - 0.07, -93, -605), (b, -98, -598), (b + 0.08, -96, -600)):
         ECE["kolAciL"].append([R3(tt), *_kolL(hx, hy)])
-    # kullanıcı: "el 30 derece açıyla sağa sola": bilekten 200° <-> 230°, avuç açık kalır
-    ECE["elAciL"] += [[R3(m - 0.07), 202], [R3(m), 230], [R3(b - 0.06), 228], [R3(b), 200], [R3(b + 0.08), 202]]
+    # kullanıcı videosu: elin sırtı görünür, parmaklar bitişik ve İÇE (gövde ortasına) bakar; bilekten 30° yelpaze: -30° (yukarı-içe) <-> 0° (içe)
+    ECE["elAciL"] += [[R3(m - 0.07), -3], [R3(m), -30], [R3(b - 0.06), -28], [R3(b), 0], [R3(b + 0.08), -3]]
 for i, b in enumerate(KB):
     yon = 1 if (i // 2) % 2 == 0 else -1                   # iki vuruşta bir adım: sağ, sağ, sol, sol...
     if i % 2 == 0:
         ek(YER, (b - 0.02, YER[-1][1], 1840, 1500), (b + 0.1, round((YER[-1][1] + 540 + 30 * yon) / 2, 1), 1830, 1500), (b + 0.2, 540 + 30 * yon, 1840, 1500))
         ek(BACAK, (b, 0, 0), (b + 0.1, 3 * yon, 3 * yon - 5 * yon), (b + 0.22, 0, 0))
-ek(BAK, (KATIL, 0.18, 0.02, 0), (KATIL + 0.15, 0.1, 0.16, 0))
+ek(BAK, (KATIL, 0.18, 0.02, 0), (KATIL + 0.2, 0.0, 0.1, 0))   # baş düz, bakış hafif aşağı
 ek(TILT, (KATIL + 0.15, 3), *[(b + 0.1, 3 + (2.5 if i % 2 else -2.5)) for i, b in enumerate(KB)])
 ek(EGIL, (KATIL + 0.15, 2.5), *[(b + 0.15, (1.5 if (i // 2) % 2 == 0 else -1.5) + 2.5) for i, b in enumerate(KB)])
 ek(YER, (FARK + 0.1, 540, 1840, 1500), (FARK + 0.2, 540, 1830, 1500), (FARK + 0.45, 540, 1840, 1500), (E1, 540, 1840, 1500))
@@ -339,8 +339,8 @@ ek(OMUZ, (FARK + 0.1, 0), (FARK + 0.25, -1.3), (E1 - 0.2, -1.1), (E1 + 0.2, 0))
 ek(EZ, (FARK, 0), (SON, 0))
 for _L in (YER, BACAK, EGIL, TILT, BAK, OMUZ, EZ, ELL, ELR):
     _L.sort(key=lambda r: r[0])
-ECE["duygu"] += [[5.9, "mutlu"], [FARK + 0.12, "sok"], [FARK + 0.6, "korkmus"], [E1 - 0.05, "alayci"], [KATIL, "gulen"]]
-ECE["gozKis"] = ECE["gozKis"] + [[KATIL - 0.05, 0, 0], [KATIL + 0.1, 0.4, 0.4]]
+ECE["duygu"] += [[5.9, "mutlu"], [FARK + 0.12, "sok"], [FARK + 0.6, "korkmus"], [E1 - 0.05, "alayci"], [KATIL, "notr"]]   # kullanıcı videosu: sakin, umursamaz yüz (iğrenme YOK), göz kapakları yarı kapalı
+ECE["gozKis"] = ECE["gozKis"] + [[KATIL - 0.05, 0, 0], [KATIL + 0.12, 0.5, 0.5]]
 ECE["gozSok"] = [[0, 0], [FARK + 0.1, 0], [FARK + 0.25, 1], [E1 - 0.2, 0.8], [E1 + 0.1, 0]]
 ECE["agzi"] = ECE["agzi"] + [[FARK + 0.14, FARK + 0.5]]
 ECE["nefes"] = [[0, 1.6], [FARK + 0.15, 0.2], [E1 - 0.5, 1.2]]
