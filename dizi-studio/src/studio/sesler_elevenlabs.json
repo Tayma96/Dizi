@@ -35,6 +35,15 @@
    "speed": 1.0
   }
  },
+ "avukat724": {
+  "voice_id": "imU2phn7AzLSx8JkICus",
+  "sahip": "2172fa7ce34875d7785d696969da1406d38ce67ef9676b31dab01262202a0d31",
+  "ad": "Fatih - Warm Turkish Audiobook",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "ayla": {
   "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
   "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",

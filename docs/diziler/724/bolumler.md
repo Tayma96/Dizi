@@ -506,3 +506,23 @@ Sıçan kisi koşarak lavabodan çıkar,
 Doğaçlama serbest, aşırı detay ekle, hatasız yap.
 (Ek: "Benim replikleri daha komik yapabileceğini düşünüyorsan onlara da dokunabilirsin")
 Çekim metni: `b12-p1-senarist.md` (v2).
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 2 (kullanıcının metni AYNEN, 2 Aralık 2026)
+Ece kapıyı açıp bokun üstüne basmamaya gayret ederek çıksın, gözetim odasına geri gitsin, annesi " ece telefonun çaldı kızım sabri abi yazıyordu açmadım haberin olsun," der.
+Ece siktir et anne der.
+Uykusu gelmiştir uyur, sabah olunca doktor odaya girer kontrol için, hastamız bugün nasılmış der serumu vs kontrol eder kağıda bişeyler yazar, o esnada gayet iyiyim bir şeyim yok der ece
+Telefonuna bakar bir yandan 3 cevapsız arama vardır, tıklar sabri abi 3 kere aramıştır en son 03:00 de aramış, 
+"Gece gece be abi" diye söylenir ece sonra bi anda bilinmeyen numara arar,
+Ece açar açar telefonu ve hoperlörü açar
+A-Ece Hanımla mı görüşüyorum, 
+E- evet siz kimsiniz
+A-ece hanım ben Avukat Haydar, Sabri beyin avukatıyım
+E- sabri abinin avukatı mı? Der sasırır
+A- Sabri beyi kaybettik ece hanım, vasiyeti olarak Market'i size devretmek istediğini belirtmişti. Müsaitseniz yüz yüze görüşelim.
+E- ne, kayıpmı ettiniz? O.. olur hastanedeyim,
+Der kapatır telefonu.
+Anne noluyo kız der
+Müdürüm ölmüş der ece şaşkın şekilde
+Anne : mekanı cennet olsun der üzgünce peşine hemen bi heycanla marketimiz mi oldu? Der bozuntuya vermeden ğzülmüş gibi yapar sonra
+
+Senarist yard. Ve görüntü yönetmeni ortak çalışın, doğaçlama serbest, gereksiz token harcamayın hızlı bitirin,

@@ -2394,5 +2394,32 @@
   "earrings": "#d8b860",
   "blush": false,
   "mole": true
+ },
+ {
+  "id": "avukat724",
+  "name": "Avukat Haydar",
+  "role": "7/24 B12: Sabri'nin avukatı (yalnız telefonda sesi)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#c8916a",
+  "skinShade": "#ae7852",
+  "iris": "#6a8a4a",
+  "hair": {
+   "style": "buzz",
+   "color": "#2a1e18",
+   "shade": "#4a3a30"
+  },
+  "facialHair": "beard",
+  "outfit": {
+   "type": "tshirt",
+   "top": "#4a5638",
+   "topShade": "#3a442c",
+   "bottom": "#2a2a2e",
+   "shoes": "#3a2a1e"
+  },
+  "blush": false,
+  "scar": true
  }
 ]
