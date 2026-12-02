@@ -536,6 +536,16 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
       if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
+      // KOL KORUMASI (7/24 B12, varsayılan açık; q.kolSerbest ile kapanır): kollar çaprazlanmaz (X) ve kürek gibi gerilmez.
+      //  1) el gövde ortasını en fazla ~70 rig birimi geçer (göğse/ağza dokunma serbest, karşı omza uzanan X kol yok)
+      //  2) el omuzdan kolun ~%92'sinden uzağa gidemez (tam gergin, düz çubuk kol yok; hedef omuza doğru çekilir)
+      if (!q.kolSerbest) {
+        const orta = rot([x, y - parmak - 600 * S], [piv[0], piv[1] - parmak], egil)[0];
+        const gec = 70 * S;
+        if (side === "L") hx = Math.min(hx, orta + gec); else hx = Math.max(hx, orta - gec);
+        const dx0 = hx - omuz[0], dy0 = hy - omuz[1], d0 = Math.hypot(dx0, dy0), dMax = (L1 + L2) * 0.92;
+        if (d0 > dMax) { hx = omuz[0] + (dx0 * dMax) / d0; hy = omuz[1] + (dy0 * dMax) / d0; }
+      }
       let r: { E: V2; H: V2 };
       const uzak = Math.hypot(hx - omuz[0], hy - omuz[1]);
       if (q.onKol && uzak < (L1 + L2) * 0.84) {
