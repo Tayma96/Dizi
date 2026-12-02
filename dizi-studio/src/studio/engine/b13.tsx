@@ -788,7 +788,7 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         <rect x={350} y={1630} width={22} height={200} fill="#4a5258" /><rect x={908} y={1630} width={22} height={200} fill="#4a5258" />
         {tyOn > 0.5 ? <TelKucuk x={tx} y={ty} s={0.62} rot={trot} yat mod={tm} hop={hop} tg={tg} /> : null}
       </SVG>
-      {yatak && C.ece ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-3000px -3000px, 4000px -3000px, 4000px ${yorganY - 12}px, -3000px ${yorganY - 12}px)` }}>{C.ece.on}</div> : null}
+      {yatak && C.ece ? C.ece.on : null}
       {!yatak ? <><SVG>{D ? <Direk {...D} /> : null}</SVG>{kar(C.ece ?? null)}</> : null}
       {yatak ? <SVG><path d={`M 1100 876 Q 1000 ${1120} ${kf1(p.hortumX, tg, 820)} ${kf1(p.hortumY, tg, 1210)}`} stroke="#eef6fa" strokeWidth={5} fill="none" opacity={0.8} /></SVG> : null}
       {C.dok ? <>{C.dok.govde}<SVG>{pano}</SVG>{C.dok.on}</> : null}
