@@ -279,9 +279,13 @@ if MP:
 DANS_SON = SON
 KAPI_TIK, KAPI_AC0, KAPI_AC1 = 4.6, 4.75, 5.55
 FARK = 6.4                                    # Ece anneyi aynada görür
-A1, A1D = 6.95, 1.0                            # anne: "Napıyon mal." (süre sesle güncellenir)
-E1, E1D = 8.6, 3.0                             # Ece: "Ne kadar ayıp sultanım, dans ediyorum, katıl bana!"
-KATIL = E1 + 2.0                               # "katıl bana" (yeni hareket kullanıcının videosundan gelecek)
+VF = 2 / 30                                    # replik vuruşu başlar, ses 2 kare sonra (motor düzeni)
+MS = json.load(open(f"{K}/public/voice/724-14-ses/manifest.json"))
+TAKE = {"A": dict(MS["A_02"]), "E": dict(MS["A_04"])}   # A_01 Whisper'da "maf" -> A_02; Ece A_04 (A_03'ün başında 1 sn gülüş, tempo)
+A1, A1D = 6.95, float(TAKE["A"]["duration"])    # anne: "Napıyon mal."
+E1 = round(A1 + A1D + 0.22, 3)                  # Ece: "Ne kadar ayıp sultanım, dans ediyorum, katıl bana!"
+E1D = float(TAKE["E"]["duration"])
+KATIL = round(E1 + [w["start"] for w in TAKE["E"]["words"] if w["w"].startswith("katıl")][0] - 0.06, 3)
 KATIL_SUR = 6 * P                              # "katıl bana" hareketi: 6 vuruş (~2,5 sn), şarkının atım ızgarasında
 SON = round(max(E1 + E1D + 0.6, KATIL + KATIL_SUR + 0.3), 2)
 
@@ -352,6 +356,8 @@ ANNE = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": 
         "elR": [[KAPI_AC0, -40, -560], [KAPI_AC1, 92, -552]], "elPozR": [[0, "tut"]],
         "goz": [[0, 0], [A1 - 0.32, 0], [A1 - 0.24, 1], [A1 - 0.12, 0]],
         "tilt": [[0, 0], [A1 - 0.1, 0], [A1 + 0.15, -3]], "nefes": [[0, 0.8]]}
+ECE["konus"] = [{"t": R3(E1), "cues": TAKE["E"]["mouth"]}]
+ANNE["konus"] = [{"t": R3(A1), "cues": TAKE["A"]["mouth"]}]
 CAM = [[0, 540, 1060, 1.42], [KAPI_TIK, 540, 1056, 1.44], [FARK - 0.1, 606, 1030, 1.27], [E1 - 0.2, 606, 1030, 1.27], [E1 + 0.4, 590, 1010, 1.33], [KATIL - 0.3, 586, 1006, 1.35], [KATIL + 0.05, 560, 1110, 1.1], [SON, 560, 1108, 1.12]]
 VUR = [round(3.16 + k * P, 3) for k in range(-8, 7) if 0 <= 3.16 + k * P <= DANS_SON]
 ORTAK = {"kurgu": [[0, "dans"]], "cam": {"dans": CAM}, "titre": {"dans": 0.6}, "kar": {"dans": {"ece": ECE, "anne": ANNE}}, "vurus": VUR,
@@ -362,7 +368,7 @@ def E_(t, isim, vol=0.5):
     return {"name": isim if "/" in isim else f"efekt/{isim}", "at": R3(t), "volume": vol}
 
 
-SFX = [E_(KAPI_TIK, "b10p2_mandal_tik", 0.35), E_(KAPI_AC0, "b13_kapi_gicirti", 0.28), E_(FARK + 0.14, "b8y3_nefes_korku", 0.45)]
+SFX = [E_(KAPI_TIK, "b10p2_mandal_tik", 0.35), E_(KAPI_AC0, "b13_kapi_gicirti", 0.28)]   # Ece'nin nefes/inilti efekti kaldırıldı (kullanıcı)
 
 
 def ins(t0, dur):
@@ -370,9 +376,30 @@ def ins(t0, dur):
 
 
 if __name__ == "__main__":
-    bt = ins(0.0, SON)
-    bt["sfx"] = SFX
-    sah = {"id": "i", "set": "market_kapi", "time": "gece", "title": "Dans", "transition": "kesme", "cast": {}, "music": {"name": "yok"}, "beats": [bt]}
-    ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 13, "title": "Bölüm 13 · Dans (deneme)", "endCard": False, "scenes": [sah]}
-    json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print(f"{SON} sn; sert vuruşlar {SERT}")
+    import sfx_bol
+    VD = f"{K}/public/voice/{EP}"
+    os.makedirs(VD, exist_ok=True)
+    REP = [("A", A1, "anne724", "ANNE"), ("E", E1, "ece_sivil", "ECE")]
+    bas = {round(round((t - VF) * 30) / 30, 4): (r, w, lb) for r, t, w, lb in REP}
+    sin = sorted(set([0.0, SON] + list(bas)))
+    bl = list(zip(sin[:-1], sin[1:]))
+    BOLUK = sfx_bol.bol(SFX, bl, K)
+    beats, man = [], {}
+    for j, (a0, b0) in enumerate(bl):
+        ek_ = ins(a0, R3(b0 - a0))
+        ek_.pop("type"); ek_.pop("dur")
+        if a0 in bas:
+            r, w, lb = bas[a0]
+            T = TAKE[r]
+            bb = {"type": "line", "who": w, "text": T["text"], "emotion": "notr", "gapAfter": round((b0 - a0) - VF - float(T["duration"]), 4), "ekle": ek_, "label": lb, "sozBekle": True, "cumleBol": True}
+            man[f"i_{j + 1:02d}"] = T
+        else:
+            bb = {"type": "insert", "dur": R3(b0 - a0), **ek_}
+        if BOLUK[j]:
+            bb["sfx"] = BOLUK[j]
+        beats.append(bb)
+    json.dump(man, open(f"{VD}/manifest.json", "w"), ensure_ascii=False, indent=1)
+    sah = {"id": "i", "set": "market_kapi", "time": "gece", "title": "Dans", "transition": "kesme", "cast": {}, "music": {"name": "yok"}, "beats": beats}
+    ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 13, "title": "Bölüm 13 · Dans", "endCard": False, "scenes": [sah]}
+    json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, indent=1)
+    print(f"{SON} sn; anne {A1}-{R3(A1 + A1D)}; ece {E1}-{R3(E1 + E1D)}; katıl {KATIL}; vuruş {len(beats)}")
