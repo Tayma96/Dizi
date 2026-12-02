@@ -779,6 +779,56 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
     </>
   );
 };
+/* ---------- B13: DANS (kamera = ayna): Ece'nin odası, gün batımı ışığı; kadrajın kenarlarında ayna çerçevesi ve cam parlaması */
+const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, tg, ece }) => {
+  const nab = (p.vurus ?? []) as number[];
+  let atim = 0;
+  for (const t of nab) if (tg >= t && tg < t + 0.4) atim = Math.max(atim, Math.exp(-(tg - t) / 0.12));
+  return (
+    <>
+      <SVG>
+        <defs>
+          <linearGradient id="b13dduv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e9d6c6" /><stop offset="1" stopColor="#d9bfae" /></linearGradient>
+          <linearGradient id="b13dgun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffd9a0" stopOpacity={0.55} /><stop offset="1" stopColor="#ffb070" stopOpacity={0} /></linearGradient>
+          <filter id="b13dbl"><feGaussianBlur stdDeviation="14" /></filter>
+        </defs>
+        <rect x={-300} y={-300} width={1680} height={2600} fill="url(#b13dduv)" />
+        {/* pencere (solda) + tül perde, içeri vuran gün batımı */}
+        <rect x={-120} y={260} width={330} height={760} fill="#ffcf94" stroke="#f2efe8" strokeWidth={18} />
+        <path d="M 45 260 V 1020 M -120 640 H 210" stroke="#f2efe8" strokeWidth={10} />
+        <path d="M -140 240 Q -60 640 -100 1060 L 40 1060 Q 70 640 0 240 Z" fill="#fff6ee" opacity={0.6} />
+        <path d="M 210 260 L 1180 1500 L 1180 1900 L 400 1900 Z" fill="url(#b13dgun)" />
+        {/* duvarda yıldız ışıklı zincir (fairy lights) + poster + raf */}
+        <path d="M 260 200 Q 520 290 800 210 Q 980 170 1180 240" stroke="#6a5a4a" strokeWidth={2.5} fill="none" />
+        {Array.from({ length: 12 }, (_, i) => { const u = i / 11; const x = 260 + 920 * u; const y = 200 + Math.sin(u * Math.PI * 2) * 34 + 40 * u; const parla = 0.6 + 0.4 * Math.sin(tg * 3 + i); return <g key={i}><circle cx={x} cy={y + 8} r={7} fill="#fff1b8" opacity={parla} /><circle cx={x} cy={y + 8} r={20} fill="#ffe08a" opacity={0.18 * parla} filter="url(#b13dbl)" /></g>; })}
+        <rect x={760} y={360} width={250} height={330} fill="#f4ecde" stroke="#2b1d1a" strokeWidth={6} />
+        <rect x={782} y={382} width={206} height={240} fill="#c86a7a" />
+        <circle cx={885} cy={490} r={70} fill="#f4c27a" />
+        <text x={885} y={660} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={30} fill="#2b1d1a">GOOD VIBES</text>
+        <rect x={300} y={720} width={300} height={18} fill="#a8785a" />
+        <rect x={322} y={660} width={40} height={60} fill="#7ab088" /><rect x={378} y={640} width={34} height={80} fill="#e8d6a8" /><circle cx={470} cy={690} r={30} fill="#5a8a5a" />
+        {/* yatak ucu (sağ alt) + zemin */}
+        <rect x={-300} y={1640} width={1680} height={700} fill="#b8927a" />
+        <path d="M 760 1360 L 1380 1360 L 1380 1700 L 760 1700 Z" fill="#f2e8f0" stroke="#2b1d1a" strokeWidth={6} />
+        <path d="M 760 1440 Q 1060 1480 1380 1440" stroke="#d8c8d8" strokeWidth={8} fill="none" />
+        <rect x={-300} y={1640} width={1680} height={30} fill="#000" opacity={0.08} />
+        {/* komodinde telefon: müzik çalıyor (ekranda dalga) */}
+        <rect x={60} y={1380} width={220} height={260} fill="#c9a888" stroke="#2b1d1a" strokeWidth={6} />
+        <g transform="translate(170 1368) rotate(-8)"><rect x={-34} y={-14} width={68} height={22} rx={6} fill="#151517" /><rect x={-28} y={-10} width={56} height={14} rx={4} fill={`rgb(${120 + 100 * atim},${80 + 60 * atim},${200})`} /></g>
+      </SVG>
+      {/* zemin gölgesi */}
+      <SVG><ellipse cx={540} cy={1838} rx={190} ry={26} fill="#000" opacity={0.18} /></SVG>
+      {kar(ece)}
+      {/* ayna: kenarlarda ince altın çerçeve + camda çapraz parlama (kamera aynanın yerinde) */}
+      <SVG>
+        <path d="M 0 0 H 1080 V 1920 H 0 Z M 34 34 V 1886 H 1046 V 34 Z" fill="#c8a870" fillRule="evenodd" />
+        <path d="M 34 34 V 1886 H 1046 V 34 Z" fill="none" stroke="#7a5a30" strokeWidth={4} />
+        <path d="M 640 0 L 760 0 L 220 1920 L 100 1920 Z" fill="#ffffff" opacity={0.07} />
+        <path d="M 820 0 L 850 0 L 310 1920 L 280 1920 Z" fill="#ffffff" opacity={0.05} />
+      </SVG>
+    </>
+  );
+};
 /* ---------- gözetim odası: pencere (gece mavi -> sabah altın), monitör, serum, perde, refakatçi koltuğu, komodin */
 const ODA_YATAK = { x0: 380, x1: 900 };
 const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null>; D: DirekCiz | null; K: Prm }> = ({ p, tg, C, D, K }) => {
@@ -1031,6 +1081,7 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "zemin") sahne = <Zemin p={p} tg={tg} />;
   else if (view === "ayna") sahne = <Ayna p={p} tg={tg} f={f} ece={ece} />;
   else if (view === "tel") sahne = <Tel p={p} tg={tg} />;
+  else if (view === "dans") sahne = <DansOdasi p={p} tg={tg} ece={ece} />;
   else if (view.startsWith("oda") || view === "kavga") {
     const C: Record<string, KarCiz | null> = { ece };
     for (const k of ["anne", "dok", "elif"]) if (K[k]) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);
