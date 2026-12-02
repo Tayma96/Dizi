@@ -492,3 +492,17 @@ Senarist yardımcısı yardım et doğaçlama serbest napalım?
 - Doğaçlama: serbest (kullanıcının metni ve replikleri aynen; her doğaçlama bildirilir).
 - B11 seçim kartının (girsin mi / girmesin mi) sonucu: kullanıcı yazacak.
 - Ses tavanı: parça başına 1.000 kredi.
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 1 (kullanıcının metni AYNEN, 2 Aralık 2026)
+0-5 saniye dediğin gibi olsun o 2 bölümü sevdim,
+Ece "yok yok ben almıyım sağ ol" deyip lavaboya girer.  Çoklu tuvalettir 2 kabinli ve ortak lavabolu,  serum şişesini sokar önce sonra oturur, belden yukarısını görürüz içerde ıkınırken yüzünü, sonra lavaboya başka biri daha girer eceden tiz bir osuruk çıkar sıktığı için utanır hıhı yapar,
+O içeri giren yavaş yavaş ecenin lavabosunun önüne gelip durur, 
+"Ee ebenin ağı artık burda da mı rahat yok" der.
+Kapının önündeki kemer ve fermuarıını açma sesi gelir, 1 adım uzaklaşır, sonra bol ossuruklu böyle ıslak osuruklu şekilde sıçar yere, bi iki parça sulu ecenin ayaklarına yakın sıçrar, 
+Ece aşırı tiksinir ığğğğhhh der
+Sıçan kisi koşarak lavabodan çıkar,
+"Pislik be pislik pislik, elinide yıkamadı"
+
+Doğaçlama serbest, aşırı detay ekle, hatasız yap.
+(Ek: "Benim replikleri daha komik yapabileceğini düşünüyorsan onlara da dokunabilirsin")
+Çekim metni: `b12-p1-senarist.md` (v2).
