@@ -85,6 +85,20 @@
      "type": "line",
      "who": "ece_sivil",
      "emotion": "notr",
+     "text": "Öğğh!",
+     "tags": "[gagging, about to vomit]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğğh!",
+     "tags": "[retching, nauseous]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
      "text": "Pislik be! Pislik! Pislik! Elini de yıkamadı!",
      "tags": "[disgusted shouting]"
     },

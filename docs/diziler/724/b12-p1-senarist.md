@@ -11,7 +11,7 @@ Başlangıç: B11 P4 sonu. ~03:45; Ece lavabo kapısında, eli 312'nin koluna do
 - Kabin içi: kapı arkasında askı kancası, duvarda tutunma barı, kırmızı acil çekme ipi (dokunulmaz, sadece dekor), küçük çöp kovası.
 - Ayna var ama **ayna anı yok** (B10,5 tekrarı olmasın).
 
-## Akış (~42 sn)
+## Akış (~43 sn)
 | sn | Görünüm | Ne olur |
 |---|---|---|
 | 0.0–2.0 | koridor, B11 son karesi | Donmuş kare çözülür, renk geri gelir. Damga: "SİZ SEÇTİNİZ: GİRMESİN". Ece elini sıcak sobaya değmiş gibi geri çeker. [D] |
@@ -26,8 +26,9 @@ Başlangıç: B11 P4 sonu. ~03:45; Ece lavabo kapısında, eli 312'nin koluna do
 | 28.5–32.5 | kabin içi, Ece yüzü (kamera yüzde kalır; eylem SESLE) | Bol, ıslak, uzun bir osuruk dizisi ve yere düşüş sesleri [K]. Ece'nin yüzü: önce inanmama, sonra dehşet; önlüğünün yakasını burnuna çeker [D]. |
 | 32.5–34.0 | alt boşluk | Bir iki **sulu kahverengi damla** boşluktan içeri sıçrar, Ece'nin terliklerinin hemen önüne düşer [K, küçük ve stilize]. Ece iki ayağını birden havaya kaldırır, dizlerini göğsüne çeker [D]. |
 | 34.0–35.5 | kabin içi | Ece: **"Iğğğğhhh!"** [K] |
-| 35.5–38.0 | alt boşluk | Pantolon hızla çekilir, kemer şıngırtısı; kunduralar koşar adım çıkar (bu kez sürünme yok) [K]. Lavabonun musluğu AÇILMAZ; dış kapı çarpar. |
-| 38.0–41.0 | kabin içi | Ece (ayakları hâlâ havada): **"Pislik be! Pislik! Pislik! Elini de yıkamadı!"** [K, noktalama/vurgu ayarı] KESME. |
+| 35.0–37.5 | kabin içi, Ece yüzü | [K] Koku gelir: Ece'nin midesi bulanır. Eli ağzına gider, yanakları şişer, gövdesi öne kasılır: **"Öğğh!"** (öğürme, kusacak gibi). Bir kez daha öğürür, yutkunur, gözleri sulanır; kusmaz [D]. Serum hortumu sallanır. |
+| 37.5–39.5 | alt boşluk | Pantolon hızla çekilir, kemer şıngırtısı; kunduralar koşar adım çıkar (bu kez sürünme yok) [K]. Lavabonun musluğu AÇILMAZ; dış kapı çarpar. |
+| 39.5–42.5 | kabin içi | Ece (ayakları hâlâ havada, sesi midesi bulanık): **"Pislik be! Pislik! Pislik! Elini de yıkamadı!"** [K, noktalama/vurgu ayarı] KESME. |
 
 ## Kullanıcı replikleri: değişiklik
 - "yok yok ben almıyım sağ ol" → aynı kaldı (yalnız noktalama).
