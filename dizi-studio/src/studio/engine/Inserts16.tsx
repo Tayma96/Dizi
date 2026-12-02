@@ -101,7 +101,7 @@ const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje }) => {
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string; elAci?: number; elOlcek?: number }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje, elAci, elOlcek = 1 }) => {
   // kontrol noktası: eğri dirsekten geçsin (Q eğrisi orta noktası = E)
   const C: V2 = [2 * E[0] - (S[0] + H[0]) / 2, 2 * E[1] - (S[1] + H[1]) / 2];
   const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} Q ${C[0].toFixed(1)} ${C[1].toFixed(1)} ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
@@ -112,7 +112,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} oje={oje} />
+      <El H={H} ang={elAci !== undefined ? (elAci * Math.PI) / 180 : ang} w={w * 0.82 * elOlcek} ten={el} poz={poz} ayna={ayna} oje={oje} />
     </g>
   );
 };
@@ -540,7 +540,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       const u1 = (a1 * Math.PI) / 180, u2 = (a2 * Math.PI) / 180;
       const E: V2 = [omuz[0] + Math.cos(u1) * L1 * r1, omuz[1] + Math.sin(u1) * L1 * r1];
       H = [E[0] + Math.cos(u2) * L2 * r2, E[1] + Math.sin(u2) * L2 * r2];
-      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+      // B13: elAciL/R = el yönü (derece, bilekte kırılma), elOlcekL/R = el büyüklüğü (büyük başlı çizgide yüzü kapatan el)
+      const eA = side === "L" ? q.elAciL : q.elAciR, eO = side === "L" ? q.elOlcekL : q.elOlcekR;
+      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA ? kf1(eA, tg, 0) : undefined} elOlcek={eO ? kf1(eO, tg, 1) : 1} />);
     } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
       if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir

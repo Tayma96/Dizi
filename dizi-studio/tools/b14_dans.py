@@ -294,15 +294,34 @@ son = lambda L: L[-1][1:]
 ek(ELL, (FARK + 0.08, *son(ELL)), (FARK + 0.2, -62, -612), (E1 - 0.1, -58, -606), (E1 + 0.15, -40, -640), (E1 + 1.1, -40, -640), (E1 + 1.35, -180, -640), (KATIL - 0.05, -180, -640))
 ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472))
 POZL.extend([[R3(FARK + 0.08), "acik"], [R3(E1 + 0.15), "tut"], [R3(E1 + 1.2), "acik"]])
-POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL + 0.06), "yan"]])
+POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL + 0.06), "sirt"]])
 # ---- "KATIL BANA" hareketi (kullanıcının 2. referansı; kamera boy çekim): sol el (ekranın sağı) yüzde, yan açık el burnun üstünde,
 # baş hafif önde; sağ el (ekranın solu) karın hizasında öne uzanmış, her vuruşta yelpaze gibi bir sağa bir sola; ayaklar iki vuruşta bir yana adım.
 KB = [round(3.16 + k * P, 3) for k in range(0, 60) if KATIL - 0.05 <= 3.16 + k * P <= KATIL + KATIL_SUR + 0.01]
-ek(ELR, (KATIL + 0.12, 4, -712), (SON, 4, -712))
-ek(ELL, (KATIL + 0.12, -40, -468))
+ek(ELR, (KATIL + 0.06, 55, -736), (SON, 55, -736))
+# sol el (fotoğraf): elin sırtı kameraya, parmaklar yatay (ekranın soluna), burun+ağız kapalı; bilek sağ yanakta, önkol aşağı-dışa
+ECE["kolAciAra"] = [[KATIL + 0.06, 99]]
+ECE["kolAciR"] = [[0, 22, 0.3, -112, 1.0]]
+ECE["elAciR"] = [[0, 170]]
+ECE["elOlcekR"] = [[0, 1.55]]
+# sağ el (ekranın solu; kullanıcının videosu): göğüs hizasında öne-dışa uzanmış, avuç yukarı açık, parmaklar dışarı; her vuruşta açılır,
+# arada bilekten içe kıvrılır (yelpaze). elAciL: el yönü (180 = dışarı), elOlcekL: okunurluk için büyük el.
+# Kullanıcı: "kol çok uzun, el daha ileri itsin, kol kısa görünsün, el bir tık büyük" -> kameraya doğru kısaltılmış kol (FK):
+# üst kol öne-aşağı kısa, önkol öne-dışa kısa; el göğsün önünde, büyük. [t, üstkol açısı, oran, önkol açısı, oran]
+def _kolL(hx, hy, a1=122, r1=0.42):
+    ex, ey = -72 + math.cos(math.radians(a1)) * 140 * r1, -628 + math.sin(math.radians(a1)) * 140 * r1
+    return [a1, r1, round(math.degrees(math.atan2(hy - ey, hx - ex)), 1), round(math.hypot(hx - ex, hy - ey) / 124, 3)]
+
+
+ECE["kolAciL"] = [[R3(KATIL + 0.06), *_kolL(-150, -604)]]
+ECE["elAciL"] = [[0, 0], [KATIL + 0.03, 0], [KATIL + 0.1, 202]]
+ECE["elOlcekL"] = [[0, 1], [KATIL + 0.03, 1], [KATIL + 0.1, 1.7]]
 for i, b in enumerate(KB[1:], 1):
-    x = -112 if i % 2 else 8                               # yelpaze: vuruşta yana varır, arada geçer
-    ek(ELL, (b - 0.16, -52 + (x + 52) * 0.15, -470), (b, x, -462 - (6 if i % 2 else 0)), (b + 0.08, x + (6 if x > -52 else -6), -464))
+    m = b - P / 2                                          # iki vuruşun ortası: içe kıvrık
+    for tt, hx, hy in ((m - 0.06, -149, -605), (m, -140, -610), (b - 0.07, -142, -609), (b, -152, -603), (b + 0.08, -150, -604)):
+        ECE["kolAciL"].append([R3(tt), *_kolL(hx, hy)])
+    # kullanıcı: "el 30 derece açıyla sağa sola": bilekten 200° <-> 230°, avuç açık kalır
+    ECE["elAciL"] += [[R3(m - 0.07), 202], [R3(m), 230], [R3(b - 0.06), 228], [R3(b), 200], [R3(b + 0.08), 202]]
 for i, b in enumerate(KB):
     yon = 1 if (i // 2) % 2 == 0 else -1                   # iki vuruşta bir adım: sağ, sağ, sol, sol...
     if i % 2 == 0:

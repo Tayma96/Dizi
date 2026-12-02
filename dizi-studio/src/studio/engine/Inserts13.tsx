@@ -231,6 +231,17 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
           <path d={`M ${-w * 0.5} ${w * 1.2} L ${-w * 0.5} ${w * 1.45} M ${0} ${w * 1.25} L 0 ${w * 1.5} M ${w * 0.42} ${w * 1.22} L ${w * 0.42} ${w * 1.46}`} stroke={OUT} strokeWidth={sw * 0.6} opacity={0.5} />
           {bas(false)}
         </g>
+      ) : poz === "sirt" ? (
+        /* B13: elin sırtı (ağzı/burnu kapatan düz el): dört bitişik uzun parmak, yuvarlak avuç sırtı, küçük tırnaklar, boğum çizgileri */
+        <g>
+          {parmak(-w * 0.58, w * 1.0, w * 1.45, 2, 0.46, 0.7)}
+          {parmak(-w * 0.19, w * 1.06, w * 1.78, 0, 0.47, 0.7)}
+          {parmak(w * 0.21, w * 1.06, w * 1.86, 0, 0.47, 0.7)}
+          {parmak(w * 0.6, w * 1.0, w * 1.62, -1, 0.46, 0.7)}
+          <path d={`M ${-w * 0.7} ${-w * 0.45} C ${-w * 0.95} ${w * 0.2} ${-w * 0.92} ${w * 0.85} ${-w * 0.8} ${w * 1.18} Q 0 ${w * 1.32} ${w * 0.82} ${w * 1.18} C ${w * 0.95} ${w * 0.85} ${w * 0.95} ${w * 0.2} ${w * 0.72} ${-w * 0.45} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+          {[-0.58, -0.19, 0.21, 0.6].map((x, i) => <path key={i} d={`M ${w * (x - 0.13)} ${w * 1.2} Q ${w * x} ${w * 1.1} ${w * (x + 0.13)} ${w * 1.2}`} stroke={OUT} strokeWidth={sw * 0.5} fill="none" opacity={0.4} />)}
+          {[-0.58, -0.19, 0.21, 0.6].map((x, i) => <path key={`b${i}`} d={`M ${w * (x - 0.1)} ${w * 1.95} Q ${w * x} ${w * 1.9} ${w * (x + 0.1)} ${w * 1.95}`} stroke={OUT} strokeWidth={sw * 0.45} fill="none" opacity={0.3} />)}
+        </g>
       ) : poz === "yan" ? (
         /* B13: açık el yandan (bıçak gibi): parmaklar bitişik, avuç ince, başparmak öne kıvrık */
         <g>
