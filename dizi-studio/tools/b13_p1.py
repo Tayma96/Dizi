@@ -277,7 +277,7 @@ ORTAK = {"kurgu": KUR, "acil": AC, "kor": KOR, "k312": K312, "damga": 0.0, "damg
          "titre": {"koridorOn": 1.4, "wc": 1.2, "kabin": 1.0, "kabinY": 0.9, "alt": 0.5, "k312": 1.2},
          "wcKapi": [[0, 0.04], [12.5, 0.04], [12.75, 1.0], [14.05, 1.0], [14.4, 0.0]], "wcIc": 13.72, "wcDolu": 14.55,
          "ayakL": AL, "ayakR": AR, "surt": SURT, "bagcik": BAGCIK, "burun": BURUN, "pantolon": PANT, "comel": COMEL, "isikKapi": ISIK,
-         "terlik": TERLIK, "damla": DAMLA, "patla": [38.25, 39.15, 40.8, 41.75, 42.55, 42.85, 43.35], "kaka": [[0, 0], [38.3, 0], [43.4, 1]], "gren": [[0, 0.06]],
+         "terlik": TERLIK, "damla": DAMLA, "patla": [38.25, 38.75, 40.75, 41.2, 42.5, 42.95], "kaka": [[0, 0], [38.3, 0], [43.4, 1]], "gren": [[0, 0.06]],
          "kar": {"koridorOn": {"ece": ECE_K}, "wc": {"ece": ECE_W}, "kabin": {"ece": ece_c}, "kabinY": {"ece": ece_c}}}
 
 
@@ -303,9 +303,10 @@ SFX = [E(0, "ortam/hastane", 0.05, sure=T_WC), E(0, "b12p4_koridor", 0.4, sure=9
        E(23.0, "b13_surunen_adim", 0.7, sure=2.75, zarf=[[0, 0.9], [1.6, 0.75], [2.4, 0.4], [2.75, 0]]),
        E(26.1, "b13_surunen_adim", 0.85, kirp=0.4, sure=1.45, zarf=[[0, 0.5], [0.6, 1], [1.2, 1], [1.45, 0]]),
        E(33.3, "b13_kemer", 0.85),
-       E(37.95, "b13_islak3g", 1.0, sure=1.4, zarf=[[0, 1], [1.1, 1], [1.4, 0]]),
-       E(38.95, "b13_islak2g", 1.0, sure=4.9, zarf=[[0, 0.75], [1.95, 0.6], [2.05, 1.0], [2.2, 0.6], [4.5, 0.6], [4.9, 0]]),
-       E(40.0, "b13_islak", 0.5, sure=3.3, zarf=[[0, 0.8], [3.0, 0.8], [3.3, 0]]),
+       E(38.15, "b13_sic2", 1.0),                       # kullanıcı seçimi (C): patlayıcı ıslak patlama + fayansa sıçrama
+       E(40.65, "b13_sic2a", 1.0),                      # ikinci patlama (biraz kalın)
+       E(42.4, "b13_sic2b", 0.95),                      # üçüncü (biraz ince)
+       E(38.7, "b13_islak2g", 0.4, sure=4.6, zarf=[[0, 0], [0.4, 1], [4.2, 1], [4.6, 0]]),   # aralarda süren ıslak fokurtu (alttan)
        E(DAMLA + 0.3, "b12s_damla", 0.55), E(DAMLA + 0.42, "b12s_damla", 0.45), E(T_A4 + 0.65, "b12s_lastik", 0.2),
        E(49.3, "b13_kemer", 0.55, kirp=0.0, sure=0.85), E(49.8, "b13_kosar_adim", 0.75), E(51.35, "b13_kapi_carp", 0.75)]
 # musluk damlası: WC boyunca ~1,15 sn'de bir (sessizliklerde duyulur; konuşmada kısık)
