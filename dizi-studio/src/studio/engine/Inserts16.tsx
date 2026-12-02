@@ -493,7 +493,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const ez = q.ezil ? kfDuz(q.ezil, tg, [0])[0] : 0;
   const ezY = 1 - ez, ezX = 1 / Math.max(0.5, ezY);
   // saç takibi: baş (yatay konum + eğilme + yatma) hareket edince saç geriden gelir, sallanıp durur
-  const sacEk = yay ? yaySim((tt) => kf(q.yer, tt, [540])[0] / S * 0.35 + kf(q.egil, tt, [0])[0] * 2.2 + kf(q.tilt, tt, [0])[0] * 1.6 + kf(q.bak, tt, [0, 0, 0])[2] * 40, tg) * -1.2 : 0;
+  const sacEk = yay ? yaySim((tt) => kf(q.yer, tt, [540])[0] / S * 0.35 + kf(q.egil, tt, [0])[0] * 2.2 + kf(q.tilt, tt, [0])[0] * 1.6 + kf(q.bak, tt, [0, 0, 0])[2] * 40, tg, q.sacSert ?? 70, q.sacSonum ?? 7) * -1.2 * (q.sacGuc ?? 1) : 0;   // B13: sacGuc/sacSert/sacSonum: dansta momentumlu saç
   const tf = [egil ? `rotate(${egil}deg)` : "", ez ? `scale(${ezX.toFixed(4)}, ${ezY.toFixed(4)})` : ""].join(" ").trim() || undefined;
   const govde = (
     <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
@@ -507,7 +507,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,
         omuzDus: q.omuzDus ? kfD1(q.omuzDus, tg, 0) || undefined : undefined, taklit: q.taklit ? kfD1(q.taklit, tg, 0) || undefined : undefined,
         parilti: q.parilti ? (kfDuz(q.parilti, tg, [0, 0]) as [number, number]) : undefined, gozKis: q.gozKis ? (kfDuz(q.gozKis, tg, [0, 0]) as [number, number]) : undefined,
-        sacEk: sacEk ? Math.max(-40, Math.min(40, sacEk)) : undefined,
+        sacEk: sacEk ? Math.max(-40 * (q.sacGuc ?? 1), Math.min(40 * (q.sacGuc ?? 1), sacEk)) : undefined,
         yerOtur: q.yerOtur ? kfD1(q.yerOtur, tg, 0) || undefined : undefined,
         bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined,
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,

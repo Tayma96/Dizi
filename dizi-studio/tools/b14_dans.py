@@ -139,6 +139,11 @@ for n in range(int(SON * FPS) + 1):
         eg += -4 * math.sin((t - 1.0) / 0.4 * math.pi)     # kırbaç: gövde sola savrulur
     EGIL.append([R3(t), round(eg, 2)])
     tl = -0.18 * hx + 4 * math.sin(2 * math.pi * t / (2 * P)) + (-12 if 3.97 <= t < 4.45 else 0) + (6 if 1.3 <= t < 1.85 else 0)
+    # baş kırbacı: hızlı bir yana savrulur, geri gelir (saç momentumla peşinden)
+    for k0, gen in ((1.02, -22), (4.0, 18)):
+        if k0 <= t < k0 + 0.42:
+            u = (t - k0) / 0.42
+            tl += gen * math.sin(u * math.pi) * (1 - 0.3 * u)
     TILT.append([R3(t), round(tl, 2)])
     OMUZ.append([R3(t), round(-0.5 * ritim - 0.9 * d, 3)])
     EZ.append([R3(t), round(0.02 * ritim + 0.05 * d, 4)])
@@ -153,6 +158,7 @@ for n in range(int(SON * FPS) + 1):
         POZR.append([R3(t), pr])
 
 ECE = {"id": "ece_badi_guzel", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3,
+       "sacGuc": 2.4, "sacSert": 38, "sacSonum": 4.5, "sacDalga": [[0, 0.5]],   # momentumlu saç: gevşek yay, geç gelir, sallanıp oturur
        "yer": YER, "bacakRot": BACAK, "egil": EGIL, "tilt": TILT, "omuzDus": OMUZ, "bak": BAK, "elL": ELL, "elR": ELR, "elPozL": POZL, "elPozR": POZR, "ezil": EZ,
        "duygu": [[0, "mutlu"], [1.3, "gulen"], [1.9, "mutlu"], [3.95, "gulen"], [4.5, "mutlu"]],
        "agzi": [[0.0, 0.3], [2.0, 2.45], [4.0, 4.35]], "nefes": [[0, 1.6]],
