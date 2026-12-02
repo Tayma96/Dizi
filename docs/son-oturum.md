@@ -98,3 +98,10 @@
 - **B12 bitti (2 Aralık 2026, kullanıcı: "3 parça hâlinde tam bitmiş hâli"):** bolumler/724-13-p1.mp4 (57,7 sn, WC), 724-13-p2.mp4 (78,1 sn, oda/sabah/avukat), 724-13-p3.mp4 (42,1 sn, Elif kavgası). Toplam 2:58. Üreticiler tools/b13_p1.py, b13_p2.py, b13_p3.py; motor engine/b13.tsx; Inserts16'da kol koruması, yamuk, tokatIz, burunTers; Character'da sivBitti=2 (soluk iz). Parça 4 yapılmadı (kullanıcı: gerek yok). Kalan kredi ~2.070.
 - **Kullanıcının kendisi oyuncu oldu (2 Aralık 2026): adı BERKAY;** cast `oyuncu724` (+ `oyuncu724_gozluksuz`). Özel rig parçaları (opt-in): saç `kabarik`, sakal `kisaSakal` (+sakalRenk/sakalYogun), yuzSekli `net`, kalinKas, dolgunDudak, alinBen (küçük, ten rengine yakın), gercekci gölgelendirme, gözlük `gozlukStil: aviator` (gozlukCam/gozlukCerceve), takım için icGomlek/zincir/cepMendil. Kombin (kullanıcı seçimi): deve tüyü hırka + siyah tişört, bej chino, kahverengi ayakkabı, kahve degrade camlı vintage aviator, kol saati. Görsel: docs/diziler/724/raporlar/oyuncu-son.png. Bekleyen: karakter adı/rolü, ses, hangi sahne.
 - Berkay'ın sesi: kullanıcının kendi sesi (IVC, iki kayıt, otomatik studyo işlemi). Yeni bölümde (B13) girecek; rolü kullanıcı yazacak.
+
+## B13 dans: MediaPipe aktarımı (2 Aralık 2026)
+- `dizi-studio/tools/poz_cikar.py` (MediaPipe 1.2.3, venv `/opt/mp`, model `/opt/mp/model/pose_full.task`; libegl1/libgles2/libgl1 gerekir) → `public/dans/snap_ref1.json`, `snap_ref2.json`.
+- `tools/poz_aktar.py`: iskelet → rig (kalça kayması, gövde eğimi, baş eğimi/dönüşü, bacak açısı, kol açıları + izdüşüm oranı). Ekran düzleminde kopya: ekranın solundaki kol = elL.
+- Motor: `q.kolAciL/kolAciR` = [t, üstkol açısı, oran, önkol açısı, oran] (IK yok, dirsek gerçek yerinde). `b14_dans.py` DANS_MP=1 (varsayılan) ile kullanır.
+- Rig düzeltmeleri: büyük baş yüzünden yukarı kalkan kol dışa açılır (bas_payi); dirsek göbeği keserse el yerinde kalır, dirsek dışa kırılır; açı hızı kare başına ≤36°.
+- Çıktı: `bolumler/724-14-dans-mp.mp4` (sessiz). Kalan rig sınırları: gövde dönüşü, diz bükme, bilek/parmak, saçın yüze düşmesi.

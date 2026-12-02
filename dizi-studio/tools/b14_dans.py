@@ -157,12 +157,86 @@ for n in range(int(SON * FPS) + 1):
     if not POZR or POZR[-1][1] != pr:
         POZR.append([R3(t), pr])
 
+def _segd(px, py, ax, ay, bx, by):
+    vx, vy = bx - ax, by - ay
+    u = max(0, min(1, ((px - ax) * vx + (py - ay) * vy) / max(1e-6, vx * vx + vy * vy)))
+    return math.hypot(ax + u * vx - px, ay + u * vy - py)
+
+
+def bas_payi(yan, a1, r1, a2, r2, bas=(0, -772), R=112):
+    """Çizgi karakterin başı gerçek insandan büyük: yukarı kalkan kol yüzün üstünden geçmesin, kol omuzdan dışa açılır."""
+    ox, oy = (-72 if yan == "L" else 72), -628
+    yon = -1 if yan == "L" else 1
+    for _ in range(40):
+        ex, ey = ox + math.cos(math.radians(a1)) * 140 * r1, oy + math.sin(math.radians(a1)) * 140 * r1
+        hx, hy = ex + math.cos(math.radians(a2)) * 124 * r2, ey + math.sin(math.radians(a2)) * 124 * r2
+        if min(_segd(*bas, ox, oy, ex, ey), _segd(*bas, ex, ey, hx, hy)) >= R:
+            break
+        a1 += 2 * yon
+        a2 += 2 * yon
+    # dar omuzlu rigde dirsek göbeğin üstüne geçmesin: el gerçek yerinde kalır, dirsek dışa kırılır (ele bel)
+    ex = ox + math.cos(math.radians(a1)) * 140 * r1
+    ey = oy + math.sin(math.radians(a1)) * 140 * r1
+    if ey > oy and (ex > -78 if yan == "L" else ex < 78):
+        hx = ex + math.cos(math.radians(a2)) * 124 * r2
+        hy = ey + math.sin(math.radians(a2)) * 124 * r2
+        d = max(30.0, min(262.0, math.hypot(hx - ox, hy - oy)))
+        ah = math.atan2(hy - oy, hx - ox)
+        al = math.acos(max(-1, min(1, (140 ** 2 + d * d - 124 ** 2) / (2 * 140 * d))))
+        c = [ah + al, ah - al]
+        ac = min(c, key=lambda u: math.cos(u)) if yan == "L" else max(c, key=lambda u: math.cos(u))
+        ex, ey = ox + 140 * math.cos(ac), oy + 140 * math.sin(ac)
+        hx, hy = ox + d * math.cos(ah), oy + d * math.sin(ah)
+        a1 = math.degrees(ac)
+        a2 = math.degrees(math.atan2(hy - ey, hx - ex))
+        return a1, a2, 1.0, 1.0
+    return a1, a2, r1, r2
+
+
+# ---------------- MediaPipe aktarımı (kullanıcı: "MediaPipe ile yap"): gövde/baş/bacak/kol referans iskeletten, kare kare
+MP = os.environ.get("DANS_MP", "1") == "1"
+if MP:
+    import sys
+    sys.path.insert(0, os.path.join(K, "tools"))
+    from poz_aktar import aktar, oku
+    M = aktar(oku(os.path.join(K, "public/dans/snap_ref1.json")))
+    SON = round(M["t"][-1], 2)
+    GX = 2.4                                   # kalça salınımı çizgi stilde okunsun diye abartılır
+    YER, EGIL, TILT, BAK, BACAK, KOLL, KOLR, OMUZ = [], [], [], [], [], [], [], []
+    for i, t in enumerate(M["t"]):
+        eg = 1.0 * M["egil"][i]
+        hxr = GX * M["hx"][i]
+        one = M["one"][i]
+        S_ = 1.5
+        YER.append([R3(t), round(540 + (hxr - 470 * math.sin(math.radians(eg))) * S_, 1), round(1840 + 0.8 * M["dy"][i] * S_ + 60 * one, 1), round(1500 + 90 * one)])
+        EGIL.append([R3(t), round(eg, 2)])
+        TILT.append([R3(t), round(M["tilt"][i] - 2.6, 2)])
+        BAK.append([R3(t), round(max(-0.3, min(0.3, 1.6 * M["bakx"][i])), 3), round(0.05 - 1.5 * (M["baky"][i] + 0.07), 3), round(-0.004 * hxr, 3)])
+        BACAK.append([R3(t), round(M["bL"][i], 2), round(M["bR"][i], 2)])
+        for yan, liste in (("L", KOLL), ("R", KOLR)):
+            a1, r1, a2, r2 = (M[k + yan][i] for k in ("a1", "r1", "a2", "r2"))
+            a1, a2, r1, r2 = bas_payi(yan, a1, r1, a2, r2)
+            liste.append([R3(t), round(a1, 2), round(r1, 3), round(a2, 2), round(r2, 3)])
+        OMUZ.append([R3(t), round(-3 * M["omuz"][i], 3)])
+    # açı sürekliliği: 360 sarması açılır, kare başına en fazla 36° (vuruş 2 karede biter, mod geçişi sıçramaz)
+    for liste in (KOLL, KOLR):
+        for k in (1, 3):
+            for j in range(1, len(liste)):
+                v, p = liste[j][k], liste[j - 1][k]
+                while v - p > 180:
+                    v -= 360
+                while v - p < -180:
+                    v += 360
+                liste[j][k] = round(p + max(-36, min(36, v - p)), 2)
+
 ECE = {"id": "ece_badi_guzel", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3,
        "sacGuc": 2.4, "sacSert": 38, "sacSonum": 4.5, "sacDalga": [[0, 0.5]],   # momentumlu saç: gevşek yay, geç gelir, sallanıp oturur
        "yer": YER, "bacakRot": BACAK, "egil": EGIL, "tilt": TILT, "omuzDus": OMUZ, "bak": BAK, "elL": ELL, "elR": ELR, "elPozL": POZL, "elPozR": POZR, "ezil": EZ,
        "duygu": [[0, "mutlu"], [1.3, "gulen"], [1.9, "mutlu"], [3.95, "gulen"], [4.5, "mutlu"]],
        "agzi": [[0.0, 0.3], [2.0, 2.45], [4.0, 4.35]], "nefes": [[0, 1.6]],
        "gozKis": [[0, 0, 0], [1.3, 0.35, 0.35], [1.85, 0, 0], [3.97, 0.45, 0.45], [4.45, 0, 0]]}
+if MP:
+    ECE.update({"yer": YER, "egil": EGIL, "tilt": TILT, "bak": BAK, "bacakRot": BACAK, "kolAciL": KOLL, "kolAciR": KOLR, "omuzDus": OMUZ})
 CAM = [[0, 540, 1060, 1.42], [SON, 540, 1050, 1.48]]
 VUR = [round(3.16 + k * P, 3) for k in range(-8, 7) if 0 <= 3.16 + k * P <= SON]
 ORTAK = {"kurgu": [[0, "dans"]], "cam": {"dans": CAM}, "titre": {"dans": 0.6}, "kar": {"dans": {"ece": ECE}}, "vurus": VUR, "gren": [[0, 0.04]]}

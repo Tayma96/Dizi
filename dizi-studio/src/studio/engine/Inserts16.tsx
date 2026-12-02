@@ -533,7 +533,15 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "acik");
     const ayn = side === "R";
     let H: V2;
-    if (ozel) {
+    const kAci = side === "L" ? q.kolAciL : q.kolAciR;
+    if (kAci && aralik(q.kolAciAra ?? [[-99, 99]], tg)) {
+      // B13 (MediaPipe): referans iskeletten kol açıları (ekran düzlemi, derece) + izdüşüm oranı; IK yok, dirsek gerçek yerinde
+      const [a1, r1, a2, r2] = kfDuz(kAci, tg, [90, 1, 90, 1]);
+      const u1 = (a1 * Math.PI) / 180, u2 = (a2 * Math.PI) / 180;
+      const E: V2 = [omuz[0] + Math.cos(u1) * L1 * r1, omuz[1] + Math.sin(u1) * L1 * r1];
+      H = [E[0] + Math.cos(u2) * L2 * r2, E[1] + Math.sin(u2) * L2 * r2];
+      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+    } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
       if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
       // KOL KORUMASI (7/24 B12, varsayılan açık; q.kolSerbest ile kapanır): kollar çaprazlanmaz (X) ve kürek gibi gerilmez.
