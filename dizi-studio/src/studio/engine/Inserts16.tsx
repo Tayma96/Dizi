@@ -640,6 +640,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       </g>,
     );
   }
+  // 7/24 B12 P3: tokat izi (q.tokatIz 0..1): ekranın solundaki yanakta kızarıklık + parmak izleri
+  const tiz = kfD1(q.tokatIz, tg, 0);
+  if (tiz > 0.02) {
+    const [fx, fy] = rot([left + 200 * S, top - parmak + 215 * S], [piv[0], piv[1] - parmak], egil);
+    damlaOnce.push(
+      <g key="tokatIz" opacity={tiz}>
+        <ellipse cx={fx - 58 * S} cy={fy + 26 * S} rx={30 * S} ry={24 * S} fill="#e0403a" opacity={0.42} />
+        {[-14, -4, 6, 16].map((d, i) => <path key={i} d={`M ${fx - 78 * S} ${fy + (10 + d) * S} Q ${fx - 58 * S} ${fy + (4 + d) * S} ${fx - 36 * S} ${fy + (12 + d) * S}`} stroke="#c8282a" strokeWidth={5 * S} opacity={0.45} fill="none" strokeLinecap="round" />)}
+      </g>,
+    );
+  }
   const isl = kf1(q.islak, tg, 0);
   const damla: React.ReactNode[] = [];
   if (isl > 0.02) {
