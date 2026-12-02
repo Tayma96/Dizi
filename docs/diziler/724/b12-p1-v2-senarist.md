@@ -184,3 +184,8 @@ Süre 57,45 sn. Kapanış A uygulandı. Tabela ve musluk bekleme anı da uygulan
 - Ses kaynağının stereo kaydırması yok; motor sfx'te pan desteklemiyor.
 - Dizler göğüste pozu (MS, 43,5-46,4) okunuyor ama biraz kutu gibi.
 - Ön plan bacak siluetleri bilinçli olarak kadraj kenarında kesiliyor.
+
+## Kullanıcı düzeltmesi (2 Aralık 2026, ana oturum)
+- "Ece niye sürekli gülüyor": "yorgun/saskin/notr" ifadelerinin ağzı (line) hafif gülümseme çiziyor; Ece'nin bütün ifadeleri gülmeyen ağızlılarla değiştirildi (soguk, sok, uzgun, korkmus, supheli, kararli...).
+- "Sıçma sahnesi hiç hissettirmiyor, ıslak ıslak cayır cayır": yeni ElevenLabs efektleri `b13_islak2`, `b13_islak3` (+7 dB kopyaları `...g`), eski `b13_islak` alttan katman; konuşmada kısılır. Görüntü: 7 patlama anı (p.patla) → kamera sarsıntısı (kabin + kapı altı), kunduralar titrer/topuk kalkar, ışık kısılır, her patlamada sıçrayan sulu parçalar fayansa yapışır, birikinti büyür ve adam gidince yerde kalır. Kapı altına ek kesme (40,6-41,7).
+- "Ece'nin tepkisi kötü, öğğk yapıp duruyor, gerçekte biri olsa söver bağırır": öğürme (Öğğh) çıkarıldı. Yeni doğaçlama replikler [D]: "Ne yapıyorsun lan?! Yapma!" (ilk patlama), "Hayvan herif! Kapının önüne sıçılır mı?!" (damlalar tam "mı?!"da terliklere sıçrar), "Git lan! Defol! Defol git!" (adam bunun üzerine kaçar). Ece kapıya el kaldırır, parmak sallar, yumruk sallar. Kredi: 137 (kalan ~3.209).

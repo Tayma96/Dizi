@@ -748,6 +748,20 @@
   "loop": false,
   "desc": "ElevenLabs SFX: Long wet sputtering fart sequence with liquid splatter hitting a tiled bathroom floor, gross comedic, small tiled hospital restroom reverb"
  },
+ "efekt/b13_islak2": {
+  "file": "ses/efekt/b13_islak2.mp3",
+  "category": "efekt",
+  "duration": 7.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Extremely loud, long, violent, wet diarrhea fart sequence: bubbling, sputtering, juicy squelching bursts one after another, liquid splattering hard onto a tiled bathroom floor, gross comedy, close and echoing in a small hospital restroom"
+ },
+ "efekt/b13_islak3": {
+  "file": "ses/efekt/b13_islak3.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Huge wet sloppy fart blasts with splashing liquid poop hitting tiles, several powerful sputtering bursts with short pauses between them, disgusting comedic, bathroom reverb"
+ },
  "efekt/b13_kapi_carp": {
   "file": "ses/efekt/b13_kapi_carp.mp3",
   "category": "efekt",

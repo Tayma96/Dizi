@@ -28,6 +28,8 @@ const kf = (k: KF | undefined, t: number, def: number[]): number[] => {
 const kf1 = (k: KF | undefined, t: number, d: number) => kf(k, t, [d])[0];
 const basamak = <T,>(k: [number, T][] | undefined, t: number, def: T): T => { let v = def; for (const [a, x] of k ?? []) if (t >= a) v = x; return v; };
 const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+/** sıçma patlamaları (p.patla: [sn...]): 0..1, her patlamada keskin yükselip ~0,25 sn'de söner */
+const patlaG = (p: Prm, tg: number): number => { let v = 0; for (const t of (p.patla ?? []) as number[]) { if (tg >= t && tg < t + 1.2) v = Math.max(v, Math.exp(-(tg - t) / 0.22)); } return v; };
 const camT = (cx: number, cy: number, z: number, sx = 0, sy = 0, r = 0) => `translate(${540 + sx}px, ${960 + sy}px) rotate(${r}deg) scale(${z}) translate(${-cx}px, ${-cy}px)`;
 const kar = (k: KarCiz | null) => (k ? <>{k.govde}{k.on}</> : null);
 const O = "#2b1d1a";
@@ -433,11 +435,14 @@ const Kundura: React.FC<{ a: Ayak; sag: boolean; pan: number; comel: number; bag
 };
 const AltBosluk: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const ay = (k: KF | undefined): Ayak => { const [x, s, kk, yon] = kf(k, tg, [-700, 0.6, 0, 1]); return { x, s, k: kk, yon }; };
-  const A = ay(p.ayakL), B = ay(p.ayakR);
+  const pg = patlaG(p, tg);
+  const A0 = ay(p.ayakL), B0 = ay(p.ayakR);
+  const A = { ...A0, x: A0.x + 7 * pg * Math.sin(tg * 97), k: A0.k + 0.16 * pg }, B = { ...B0, x: B0.x + 7 * pg * Math.sin(tg * 89 + 1), k: B0.k + 0.16 * pg };
+  const kaka = kf1(p.kaka, tg, 0);
   const pan = kf1(p.pantolon, tg, 0), comel = kf1(p.comel, tg, 0), terlik = kf1(p.terlik, tg, 0);
   const isik = kf1(p.isikKapi, tg, 0), bag = kf1(p.bagcik, tg, 0), burun = kf1(p.burun, tg, 0), surt = kf1(p.surt, tg, 0);
   const tit = 0.97 + 0.03 * Math.sin(tg * 50) * Math.sin(tg * 7.3);
-  const dis = (1 - 0.3 * comel) * tit;                                  // dış zeminin aydınlığı (çömelince gölge alçalır, ışık kısılır)
+  const dis = (1 - 0.3 * comel - 0.12 * pg) * tit;                                  // dış zeminin aydınlığı (çömelince gölge alçalır, ışık kısılır)
   const gorunur = (a: Ayak) => a.x > -400 && a.x < 1480;
   const yakin = (a: Ayak) => (gorunur(a) ? cl((a.s - 0.5) / 0.5) : 0);
   const dam = p.damla as number | undefined;
@@ -475,7 +480,25 @@ const AltBosluk: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
           {/* dış kapı açılınca koridor ışığı (soldan üçgen) */}
           {isik > 0.01 ? <path d={`M -200 ${GY0} L ${-200 + 1500 * isik} ${GY0} L ${200 + 900 * isik} ${GY1} L -200 ${GY1} Z`} fill="#fff6e4" opacity={0.55 * isik} /> : null}
           <rect x={-200} y={GY0} width={1480} height={GY1 - GY0} fill="#000" opacity={0.3 * comel} />
+          {kaka > 0.01 ? (
+            <g>
+              <ellipse cx={530} cy={858} rx={60 + 250 * kaka} ry={8 + 20 * kaka} fill="#46280f" opacity={0.94} />
+              <ellipse cx={500} cy={852} rx={30 + 150 * kaka} ry={4 + 9 * kaka} fill="#6e4520" opacity={0.85} />
+              <ellipse cx={470} cy={848} rx={14 + 60 * kaka} ry={2 + 4 * kaka} fill="#f2e6c8" opacity={0.3} />
+            </g>
+          ) : null}
           {[A, B].map((a, i) => (gorunur(a) ? <Kundura key={i} a={a} sag={i === 1} pan={pan} comel={comel} bag={bag} burun={burun} surt={surt} tg={tg} /> : null))}
+          {/* her patlamada sıçrayan sulu parçalar: kunduraların arasından yanlara ve öne yaylanır, fayansa yapışır (kalıcı) */}
+          {((p.patla ?? []) as number[]).map((t, j) => tg < t ? null : Array.from({ length: 8 }, (_, i) => {
+            const r1 = random(`kk${j}-${i}`), r2 = random(`ky${j}-${i}`);
+            const x1 = 540 + (r1 - 0.5) * 2 * (160 + 220 * r2), y1 = 836 + 46 * r2;
+            const u = cl((tg - t - 0.02 * i) / 0.26);
+            if (u <= 0) return null;
+            const x = 540 + (x1 - 540) * u, y = 846 + (y1 - 846) * u - (80 + 70 * r2) * Math.sin(Math.PI * u);
+            return u < 1
+              ? <ellipse key={`p${j}-${i}`} cx={x} cy={y} rx={6 + 5 * r2} ry={5 + 3 * r2} fill="#5a3616" stroke="#2a1608" strokeWidth={1.5} />
+              : <ellipse key={`p${j}-${i}`} cx={x1} cy={y1} rx={9 + 10 * r2} ry={3 + 2.5 * r2} fill="#4e2e12" opacity={0.92} />;
+          }))}
           {/* kemer tokası: bileklerdeki yığının önünde; metal parlar, fayansa değer */}
           {kemerU > 0 ? (
             <g transform={`translate(${mx + 30} ${sy - 36 + 28 * kemerU}) rotate(${-14 + 10 * kemerU}) scale(1.15)`}>
@@ -595,7 +618,8 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   }
   const [cx, cy, z] = kf(p.cam?.[view], tg, [540, 960, 1]);
   const tA = p.titre?.[view] ?? 1.5;
-  const sx = tA * Math.sin(tg * 1.7), sy = tA * Math.sin(tg * 1.3 + 1);
+  const pg = view === "alt" || view === "kabin" || view === "kabinY" ? patlaG(p, tg) : 0;
+  const sx = tA * Math.sin(tg * 1.7) + 9 * pg * Math.sin(f * 2.3), sy = tA * Math.sin(tg * 1.3 + 1) + 7 * pg * Math.sin(f * 1.9 + 1);
   const K = (p.kar?.[view] ?? {}) as Prm;
   let eceQ = K.ece as Prm | undefined;
   if (eceQ && view === "koridorOn" && eceQ.yerW) {
