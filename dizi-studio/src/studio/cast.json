@@ -2424,8 +2424,8 @@
  },
  {
   "id": "oyuncu724",
-  "name": "Oyuncu (kullanıcı)",
-  "role": "7/24: kullanıcının kendisi (deve tüyü hırka, bej chino, kahve aviator)",
+  "name": "Berkay",
+  "role": "7/24: Berkay (kullanıcının kendisi; deve tüyü hırka, bej chino, kahve aviator)",
   "voice": "erkek",
   "gender": "m",
   "age": "adult",
@@ -2464,8 +2464,8 @@
  },
  {
   "id": "oyuncu724_gozluksuz",
-  "name": "Oyuncu (gözlüksüz)",
-  "role": "7/24: kullanıcının kendisi (deve tüyü hırka, bej chino, kahve aviator)",
+  "name": "Berkay (gözlüksüz)",
+  "role": "7/24: Berkay, gözlüksüz",
   "voice": "erkek",
   "gender": "m",
   "age": "adult",
