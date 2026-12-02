@@ -1033,7 +1033,14 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         ) : null}
         {t === "suit" ? (
           <g>
-            <path d="M 172 330 L 200 420 L 228 330 Z" fill="#f4f2ec" stroke={OUT} strokeWidth={3} />
+            <path d="M 172 330 L 200 420 L 228 330 Z" fill={look.icGomlek ?? "#f4f2ec"} stroke={OUT} strokeWidth={3} />
+            {look.icGomlek ? <g>
+              {/* açık yaka: iç gömleğin yaka uçları + boyunda ince gümüş zincir */}
+              <path d="M 178 330 L 192 366 L 184 372 L 170 336 Z M 222 330 L 208 366 L 216 372 L 230 336 Z" fill={look.icGomlek} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+              <path d="M 186 334 L 200 380 L 214 334" fill="none" stroke="#f0c8a8" strokeWidth={0} />
+            </g> : null}
+            {look.zincir ? <path d="M 182 336 Q 200 372 218 336" stroke={look.zincir} strokeWidth={2.6} fill="none" strokeDasharray="3 2" /> : null}
+            {look.cepMendil ? <path d="M 226 420 L 252 418 L 248 408 L 240 412 L 234 404 Z" fill={look.cepMendil} stroke={OUT} strokeWidth={2} /> : null}
             {out.accent ? <path d="M 194 340 L 206 340 L 210 352 L 204 418 L 200 426 L 196 418 L 190 352 Z" fill={out.accent} stroke={OUT} strokeWidth={3} /> : null}
             <path d="M 160 334 L 200 450 L 186 360 Z M 240 334 L 200 450 L 214 360 Z" fill={out.topShade} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
             <circle cx={206} cy={500} r={5} fill={OUT} />

@@ -181,6 +181,12 @@ export type Look = {
   gozlukCam?: string;
   /** ince gerçekçi gölgelendirme (elmacık, burun yanı, göz kapağı kıvrımı, ince göz altı, alın parlaması) */
   gercekci?: boolean;
+  /** takımın içindeki gömlek rengi (verilirse kravatsız açık yaka) */
+  icGomlek?: string;
+  /** boyunda ince zincir rengi */
+  zincir?: string;
+  /** ceket cebinde mendil rengi */
+  cepMendil?: string;
   /** B11 P3: hasta önlüğü (renk): bol, kısa kollu, benekli, boyunda bağcık; altındaki giysiyi örter */
   hastaOnlugu?: string;
   /** B11: başın üstüne itilmiş okuma gözlüğü (çerçeve rengi) */
