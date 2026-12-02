@@ -102,7 +102,7 @@ AC.update({"kurgu": [[0, "koridor"]], "dondur": 999, "t0": B,
            "kx": [[0, 0.45]], "karart": [[0, 0]], "gren": [[0, 0.07]]})
 
 # ================= KORİDOR: Ece kameraya ("Siz dediniz ha"), sonra 3/4 sola (312'ye): kibar ret
-ECE_K = {"id": "ece_hasta724", "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "boy": 1.0, "konus": konus(["E1", "E2"]),
+ECE_K = {"id": "ece_hasta724", "sivBitti": [[0, 2]], "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "boy": 1.0, "konus": konus(["E1", "E2"]),
          "yerW": [[T_KOR, 0.02, 17.6], [10.15, 0.02, 17.6], [10.6, 0.1, 17.68], [10.9, 0.45, 18.0]], "yuru": [[10.2, 11.0]],
          "direk": [[0, -300, 0, 0, 0], [10.1, -300, 0, 0, 0], [10.35, -300, 0, 0, 0.6], [10.9, -300, 0, 0, 0.2]], "direkEl": "L",
          "duygu": [[T_KOR, "korkmus"], [2.6, "supheli"], [5.0, "supheli"], [7.7, "supheli"], [8.4, "kararli"], [10.35, "soguk"]],
@@ -123,7 +123,7 @@ KOR_CAM = [[T_KOR, 540, 1180, 1.45], [T_312, 535, 1170, 1.52], [T_KOR2, 470, 115
 K312 = {"kz": [[T_312, 16.75], [T_KOR2, 16.95]], "yaw": [[0, -58]], "kx": [[0, 0.35]], "govdeYok": 1, "cagriLamba": [[0, 1]], "hemsireVar": [[0, 0]], "dondur": 999}
 
 # ================= WC WS: lavabolar + tabela (soldan), kamera Ece'yle sağa kayar; teker eşiğe takılır, iki elle kaldırır; kapı kapanır, DOLU
-ECE_W = {"id": "ece_hasta724", "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True,
+ECE_W = {"id": "ece_hasta724", "sivBitti": [[0, 2]], "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True,
          "yer": [[T_WC, -430, 1800, 1050], [12.45, 520, 1790, 1040], [13.4, 520, 1790, 1040], [14.05, 820, 1700, 960]], "yuru": [[T_WC, 12.45], [13.4, 14.05]],
          "direk": [[T_WC, 220, 0, 0, 0], [12.45, 220, 0, 0, 0.4], [12.72, 262, 0, 0, 0], [12.78, 262, 0, -8, 1], [12.9, 255, 0, -2, 0.7],
                    [13.12, 170, 0, 0, 0.4], [13.32, 175, 120, 0, 0.6], [13.7, 205, 125, 0, 0.3], [13.95, 215, 0, 0, 0.5], [14.4, 215, 0, 0, 0]], "direkEl": "R",
@@ -136,7 +136,7 @@ WC_CAM = [[T_WC, -120, 1090, 1.0], [11.75, -110, 1090, 1.0], [12.75, 560, 1070, 
 
 # ================= KABİN: tek oyuncu, tek zaman çizgisi; MS (kabin) ve MCU (kabinY) aynı oyunu farklı ölçekte görür
 HUP = 0.25                         # dizler göğüse: T_A4 içinde (terlikler kalkarken)
-ece_c = {"id": "ece_hasta724", "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "otur": [[0, 999]], "bacakYok": [[0, 999]],
+ece_c = {"id": "ece_hasta724", "sivBitti": [[0, 2]], "terlik": "#a8cfe6", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "otur": [[0, 999]], "bacakYok": [[0, 999]],
          "yer": [[0, 540, 1950, 1350], [T_KAB, 540, 1950, 1350], [14.98, 540, 2000, 1350],
                  # ilk patlama: irkilir; "Defol git": öne doğru kalkar gibi
                  [38.2, 540, 2000, 1350], [38.3, 540, 1980, 1350], [38.6, 540, 2000, 1350],

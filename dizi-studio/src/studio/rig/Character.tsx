@@ -1252,6 +1252,13 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             const sik = pose.sivSik ?? 0, bey = pose.sivBeyaz ?? 0, bit = pose.sivBitti ?? 0;
             const sx = 252 + dx, sy = 240;
             const ger = 1 + 0.35 * sik;   // sıkınca yukarı doğru şişer
+            // B12: bitti = 2 -> 1-2 gün önce patlatılmış, kremli, üstüne fondöten: yalnız ufak, soluk pembe iz
+            if (bit > 1.5) return (
+              <g>
+                <ellipse cx={sx} cy={sy} rx={9} ry={7} fill="#e8a092" opacity={0.28} />
+                <circle cx={sx + 1} cy={sy + 1} r={2.4} fill="#c98478" opacity={0.45} />
+              </g>
+            );
             return bit > 0.5 ? (
               <g>
                 <ellipse cx={sx} cy={sy} rx={19} ry={15} fill="#e85a54" opacity={0.6} />

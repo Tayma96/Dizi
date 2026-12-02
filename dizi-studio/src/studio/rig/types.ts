@@ -330,6 +330,7 @@ export type Pose = {
   /** B11: maske buğusu 0..1 (verilirse nefes fazı yerine bu kullanılır) */
   maskeBugu?: number;
   sivBeyaz?: number;
+  /** 1: patlamış kırmızı iz; 2: (B12) birkaç gün sonra, fondötenli ufak soluk iz */
   sivBitti?: number;
   basParmak?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
