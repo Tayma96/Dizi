@@ -1134,7 +1134,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   // --- head ---
   const old = look.age === "old";
   const facePath = look.yuzSekli === "net"
-    ? "M 112 150 Q 112 222 128 256 Q 156 300 190 320 Q 200 326 210 320 Q 244 300 272 256 Q 288 222 288 150 Q 282 89 200 89 Q 118 89 112 150 Z"
+    ? "M 112 150 Q 111 230 126 264 Q 150 304 188 320 Q 200 324 212 320 Q 250 304 274 264 Q 289 230 288 150 Q 282 89 200 89 Q 118 89 112 150 Z"
     : look.yuzSekli === "dolgun"
     ? "M 110 150 Q 106 238 120 276 Q 140 316 182 328 Q 200 332 218 328 Q 260 316 280 276 Q 294 238 290 150 Q 284 88 200 88 Q 116 88 110 150 Z"
     : kilo > 0
@@ -1201,7 +1201,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {look.facialHair === "kisaSakal" ? (() => {
         const yg = look.sakalYogun ?? 0.75;
         const c = look.sakalRenk ?? look.hair.color;
-        const dis = look.yuzSekli === "net" ? `M ${114 + dx} 210 Q ${116 + dx} 242 ${132 + dx} 264 Q ${160 + dx} 304 ${200 + dx} 322 Q ${240 + dx} 304 ${268 + dx} 264 Q ${284 + dx} 242 ${286 + dx} 210` : `M ${113 + dx} 214 Q ${113 + dx} 266 ${132 + dx} 292 Q ${156 + dx} 322 ${200 + dx} 330 Q ${244 + dx} 322 ${268 + dx} 292 Q ${288 + dx} 262 ${288 + dx} 196`;
+        const dis = look.yuzSekli === "net" ? `M ${114 + dx} 211 Q ${115 + dx} 248 ${130 + dx} 270 Q ${156 + dx} 308 ${200 + dx} 322 Q ${244 + dx} 308 ${270 + dx} 270 Q ${285 + dx} 248 ${286 + dx} 211` : `M ${113 + dx} 214 Q ${113 + dx} 266 ${132 + dx} 292 Q ${156 + dx} 322 ${200 + dx} 330 Q ${244 + dx} 322 ${268 + dx} 292 Q ${288 + dx} 262 ${288 + dx} 196`;
         const ic = `Q ${288 + dx} 214 ${282 + dx} 214 Q ${272 + dx} 246 ${252 + dx} 268 Q ${240 + dx} 278 ${234 + dx} 286 Q ${220 + dx} 298 ${200 + dx} 300 Q ${180 + dx} 298 ${166 + dx} 286 Q ${160 + dx} 278 ${148 + dx} 268 Q ${128 + dx} 246 ${118 + dx} 214 Z`;
         const tel: React.ReactNode[] = [];
         for (let i = 0; i < 70; i++) {
@@ -1210,7 +1210,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           const r1 = 0.82 + 0.16 * v;
           const x = 200 - Math.cos(ang) * 84 * r1;
           const yy = 226 + Math.sin(ang) * 98 * r1;
-          const yariGen = look.yuzSekli === "net" ? 86 - Math.max(0, yy - 236) * 1.05 : 90 - Math.max(0, yy - 270) * 0.9;
+          const yariGen = look.yuzSekli === "net" ? 88 - Math.max(0, yy - 246) * 0.95 : 90 - Math.max(0, yy - 270) * 0.9;
           if (Math.abs(x - 200) > yariGen - 5 || yy > 318) continue;
           if (yy < 226 || (Math.abs(x - 200) < 64 && yy < 300) || (Math.abs(x - 200) < 34 + (yy - 226) * 0.6 && yy < 298)) continue;
           tel.push(<path key={i} d={`M ${x + dx} ${yy} l ${(x - 200) * 0.03} 5`} stroke={OUT} strokeWidth={1.6} opacity={0.35 * yg} strokeLinecap="round" />);
