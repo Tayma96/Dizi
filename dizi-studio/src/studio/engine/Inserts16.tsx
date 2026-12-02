@@ -301,6 +301,19 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <rect x={-22} y={-38} width={30} height={12} rx={2} fill="#2f6fd0" stroke={O} strokeWidth={2} />
       </g>
     );
+  if (n === "zarf" || n === "mektupAcik")  // B13 P4: Sabri'nin zarfı (kırmızı mühürlü) / açılmış mektup (el yazısı satırlar)
+    return (
+      <g transform={tr}>
+        {n === "zarf" ? <>
+          <path d="M -42 -52 H 42 V -2 H -42 Z" fill="#f4eddc" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M -42 -52 L 0 -24 L 42 -52" stroke={O} strokeWidth={2.5} fill="none" />
+          <circle cx={0} cy={-24} r={7} fill="#a82218" stroke={O} strokeWidth={2} />
+        </> : <>
+          <path d="M -40 -96 H 40 V 4 H -40 Z" fill="#fbf7ea" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+          {[-80, -66, -52, -38, -24, -10].map((y, i) => <path key={i} d={`M -30 ${y} q 8 -4 16 0 t 16 0 t 16 0 t ${i % 2 ? 6 : 14} 0`} stroke="#2a3a7a" strokeWidth={2.2} fill="none" />)}
+        </>}
+      </g>
+    );
   if (n === "kart" || n === "kartKirik")  // B9: kredi kartı (kirik: bir köşesi ısırılmış, diş izi)
     return (
       <g transform={tr}>

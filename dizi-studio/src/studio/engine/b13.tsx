@@ -18,6 +18,7 @@ import { Insert21, KoridorFPS, korKam, Monitor3, PerdePanel } from "./b12";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { Market724BG, Market724FG } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
+import { Cuce, type CuceKol } from "./cuce724";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -1047,14 +1048,75 @@ const MarketDis13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
 };
 
 /* ---------- B13 P3: 7/24 MARKET İÇ ("kapi" açısı: kasanın yanından kapıya); kapıdan giren Ece ve annesi */
-const MarketIc13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
+const MarketIc13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null>; K?: Prm }> = ({ p, tg, f, C, K }) => {
   const op = kf1(p.mkapi, tg, 0);
   return (
     <>
       <SVG><Market724BG view="kapi" frame={f} doorOpen={op} saat={(p.saat as string) ?? "20:47"} iz={0} turb={kf1(p.turb, tg, 0)} /></SVG>
+      {C.berkay ? <div style={{ opacity: 0.92 }}>{kar(C.berkay)}</div> : null}
       {["anne", "ece"].map((k) => (C[k] ? <React.Fragment key={k}>{kar(C[k])}</React.Fragment> : null))}
+      {K && K.cuce ? <CuceCiz c={K.cuce as Prm} tg={tg} /> : null}
       <SVG><Market724FG view="kapi" frame={f} doorOpen={op} saat="" iz={0} turb={0} /></SVG>
     </>
+  );
+};
+
+/* ---------- B13 P4: MARKET KASA açısı (kapı tarafından kasaya; sağ arkada DEPO kapısı) + bahçe cücesi */
+const CuceCiz: React.FC<{ c: Prm; tg: number }> = ({ c, tg }) => {
+  const [x, y, sz] = kf(c.yer, tg, [1000, 1345, 900]);
+  if (tg < (c.gor ?? -99) || tg >= (c.bit ?? 999)) return null;
+  const S = sz / 1000;
+  const kollar = (c.kol ?? [[0, "yan"]]) as [number, string][];
+  let i = 0;
+  for (let j = 0; j < kollar.length; j++) if (kollar[j][0] <= tg) i = j;
+  const k0 = (i > 0 ? kollar[i - 1][1] : kollar[0][1]) as CuceKol, k1 = kollar[i][1] as CuceKol;
+  const kolK = i > 0 ? cl((tg - kollar[i][0]) / 0.22) : 1;
+  const yur = ((c.yuru ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b);
+  return (
+    <SVG><g transform={`translate(${x} ${y}) scale(${S * (c.yon ?? 1)} ${S})`}>
+      <Cuce v={c.v ?? 0} t={tg} adim={tg * 11} hiz={yur ? 1 : 0} kafa={kf1(c.kafa, tg, 0)} kol={k0} kol2={k1} kolK={kolK} egil={kf1(c.egil, tg, 0)} />
+    </g></SVG>
+  );
+};
+const MarketKasa13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null>; K: Prm }> = ({ p, tg, f, C, K }) => (
+  <>
+    <SVG><Market724BG view="kasa" frame={f} doorOpen={0} saat={(p.saat as string) ?? "20:51"} iz={0} turb={kf1(p.turb, tg, 0)} depoAcik={kf1(p.depo, tg, 0)} /></SVG>
+    {K.cuce ? <CuceCiz c={K.cuce as Prm} tg={tg} /> : null}
+    {["anne", "ece"].map((k) => (C[k] ? <React.Fragment key={k}>{kar(C[k])}</React.Fragment> : null))}
+    <SVG><Market724FG view="kasa" frame={f} doorOpen={0} saat="" iz={0} turb={0} /></SVG>
+  </>
+);
+
+/* ---------- B13 P4: MEKTUP yakın planı: Sabri'nin el yazısı; satırlar ses ilerledikçe vurgulanır; Ece'nin parmakları kenarlarda */
+const Mektup13: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const sat = (p.satirlar ?? []) as [number, string][];
+  const tit = 1.2 * Math.sin(tg * 23) + 0.8 * Math.sin(tg * 31);
+  return (
+    <SVG>
+      <rect width={1080} height={1920} fill="#1c1e24" />
+      <ellipse cx={540} cy={900} rx={760} ry={980} fill="#e8f0ff" opacity={0.07} />
+      <g transform={`translate(0 ${tit}) rotate(-1.5 540 960)`}>
+        <rect x={110} y={260} width={860} height={1380} fill="#fbf6e6" stroke="#8a8270" strokeWidth={4} />
+        {new Array(22).fill(0).map((_, i) => <path key={i} d={`M 150 ${430 + i * 56} H 930`} stroke="#c8d4e8" strokeWidth={2} />)}
+        <path d="M 200 260 V 1640" stroke="#e8a0a0" strokeWidth={2} />
+        <text x={230} y={400} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={54} fill="#1e2a6a">Ece kızım,</text>
+        {sat.map(([t, yazi], i) => {
+          const g = cl((tg - t) / 0.35);
+          const aktif = tg >= t && (i === sat.length - 1 || tg < sat[i + 1][0]);
+          return <text key={i} x={230} y={478 + i * 112} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={44} fill={aktif ? "#10184a" : "#3a4478"} opacity={0.25 + 0.75 * g}>{yazi}</text>;
+        })}
+        <text x={620} y={1560} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={50} fill="#1e2a6a">— Baban, Sabri</text>
+      </g>
+      {/* Ece'nin parmakları (pembe oje) kâğıdın iki kenarında */}
+      {[-1, 1].map((sd) => (
+        <g key={sd} transform={`translate(${sd < 0 ? 96 : 984} ${1180 + tit}) scale(${sd < 0 ? 1 : -1} 1)`}>
+          <path d="M -120 60 Q -40 40 20 30 Q 44 26 46 44 Q 44 60 20 66 L -120 110 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
+          <path d="M -120 0 Q -30 -6 26 -10 Q 50 -10 50 8 Q 48 24 24 26 L -120 40 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
+          <ellipse cx={40} cy={0} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
+          <ellipse cx={36} cy={46} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
+        </g>
+      ))}
+    </SVG>
   );
 };
 /* ---------- gözetim odası: pencere (gece mavi -> sabah altın), monitör, serum, perde, refakatçi koltuğu, komodin */
@@ -1310,10 +1372,16 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "ayna") sahne = <Ayna p={p} tg={tg} f={f} ece={ece} />;
   else if (view === "tel") sahne = <Tel p={p} tg={tg} />;
   else if (view === "imza13") sahne = <Imza13 p={p} tg={tg} />;
-  else if (view === "marketDis13" || view === "marketIc13") {
+  else if (view === "mektup13") sahne = <Mektup13 p={p} tg={tg} />;
+  else if (view === "marketKasa13") {
     const C: Record<string, KarCiz | null> = { ece };
     if (K.anne) C.anne = karakter((K.anne as Prm).id, K.anne as Prm, tg, f, fps, t0f);
-    sahne = view === "marketDis13" ? <MarketDis13 p={p} tg={tg} f={f} C={C} /> : <MarketIc13 p={p} tg={tg} f={f} C={C} />;
+    sahne = <MarketKasa13 p={p} tg={tg} f={f} C={C} K={K} />;
+  } else if (view === "marketDis13" || view === "marketIc13") {
+    const C: Record<string, KarCiz | null> = { ece };
+    if (K.anne) C.anne = karakter((K.anne as Prm).id, K.anne as Prm, tg, f, fps, t0f);
+    if (K.berkay && tg >= ((K.berkay as Prm).gor ?? -99) && tg < ((K.berkay as Prm).bit ?? 999)) C.berkay = karakter((K.berkay as Prm).id, K.berkay as Prm, tg, f, fps, t0f);
+    sahne = view === "marketDis13" ? <MarketDis13 p={p} tg={tg} f={f} C={C} /> : <MarketIc13 p={p} tg={tg} f={f} C={C} K={K} />;
   } else if (view === "salon13" || view === "antre13") {
     const C: Record<string, KarCiz | null> = { ece: tg >= (p.eceSalon ?? -99) ? ece : null };
     for (const k of ["anne", "berkay"]) if (K[k] && tg >= ((K[k] as Prm).gor ?? -99)) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);

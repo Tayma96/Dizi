@@ -18,7 +18,7 @@ export const CUCE_RENK: { kulah: string; kulahK: string; tunik: string; tunikK: 
 ];
 const TEN = "#f0c8a8", SAKAL = "#f4f2ec", SAKALK = "#d8d4cc", CIZME = "#3a2a22";
 
-export type CuceKol = "yan" | "yukari" | "sus" | "uzan";
+export type CuceKol = "yan" | "yukari" | "sus" | "uzan" | "mektup" | "parmak";
 export const Cuce: React.FC<{ v: number; t: number; adim?: number; hiz?: number; kafa?: number; kol?: CuceKol; kol2?: CuceKol; kolK?: number; egil?: number }> = ({
   v, t, adim = 0, hiz = 0, kafa = 0, kol = "yan", kol2, kolK = 0, egil = 0,
 }) => {
@@ -33,6 +33,8 @@ export const Cuce: React.FC<{ v: number; t: number; adim?: number; hiz?: number;
     yukari: [[-40, -262], [40, -262]],
     sus: [[-62, -86], [4, -150]],
     uzan: [[-56, -40], [56, -40]],
+    mektup: [[-62, -86], [84, -132]],     // B13: sağ kol öne-yana uzanır, elde zarf
+    parmak: [[-62, -86], [58, -236]],     // B13: sağ kol kalkar, orta parmak (donuk gülümseme değişmez)
   };
   const h = [0, 1].map((i) => [H[kol][i][0] + (H[k1][i][0] - H[kol][i][0]) * e, H[kol][i][1] + (H[k1][i][1] - H[kol][i][1]) * e]);
   const bacak = (s: number) => {
@@ -59,6 +61,20 @@ export const Cuce: React.FC<{ v: number; t: number; adim?: number; hiz?: number;
         <circle cx={hx} cy={hy} r={13} fill={TEN} stroke={O} strokeWidth={SW} />
         {sus ? <path d={`M ${hx} ${hy - 8} L ${hx} ${hy - 40}`} stroke={O} strokeWidth={12} strokeLinecap="round" /> : null}
         {sus ? <path d={`M ${hx} ${hy - 8} L ${hx} ${hy - 40}`} stroke={TEN} strokeWidth={6} strokeLinecap="round" /> : null}
+        {i === 1 && (kol === "mektup" || k1 === "mektup") && (k1 === "mektup" ? e > 0.4 : e < 0.6) ? (
+          <g transform={`translate(${hx + 4} ${hy - 6}) rotate(-12)`}>
+            <rect x={-6} y={-30} width={62} height={42} rx={3} fill="#f6f0e2" stroke={O} strokeWidth={3} />
+            <path d="M -6 -30 L 25 -6 L 56 -30" stroke={O} strokeWidth={2.5} fill="none" />
+            <circle cx={25} cy={-6} r={6} fill="#a82218" stroke={O} strokeWidth={2} />
+          </g>
+        ) : null}
+        {i === 1 && (kol === "parmak" || k1 === "parmak") && (k1 === "parmak" ? e > 0.5 : e < 0.5) ? (
+          <g>
+            <path d={`M ${hx} ${hy - 6} L ${hx} ${hy - 44}`} stroke={O} strokeWidth={13} strokeLinecap="round" />
+            <path d={`M ${hx} ${hy - 6} L ${hx} ${hy - 44}`} stroke={TEN} strokeWidth={7} strokeLinecap="round" />
+            <path d={`M ${hx - 12} ${hy - 4} q 4 -8 8 0 M ${hx + 4} ${hy - 4} q 4 -8 8 0`} stroke={O} strokeWidth={2.5} fill="none" />
+          </g>
+        ) : null}
       </g>
     );
   };

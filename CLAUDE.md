@@ -35,6 +35,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 
 **Kullanıcı istisnası (2 Aralık 2026): 7/24 Bölüm 12 için kullanıcı "Sen çok amatör yapıyorsun, görüntü yönetmeni ve senaristin ortak çalışması lazım" dedi: B12 parçalarında senarist-yardimcisi + goruntu-yonetmeni alt ajanları birlikte (önce senarist notu, sonra görüntü yönetmeni uygular) çalıştırılır. Ajanlara dar ve dosya listeli görev verilir.**
 
+**Kullanıcı istisnası (2 Aralık 2026, B13): "işlerini bitirince görüntü yönetmeni ve senarist yardımcısını devreye sok, tüm bölümü iyice inceleyip daha iyi hale getirsin, her alanda geliştirsin; önceki alt ajanların notlarına erişsinler; yaptıkları işlemleri kaydet, motoru geliştirmiş olalım."** B13 (724-14-*) bitince goruntu-yonetmeni + senarist-yardimcisi alt ajanları çalıştırılır; yaptıkları her kalıcı iyileştirme `docs/goruntu-kalite-rehberi.md`, `tools/hareket.py` ve motora işlenir. **B13 kredi onayı: hesaptaki 1.214 kredinin tamamı kullanılabilir** (araç yedeği korur).
+
 **Not (1 Aralık 2026):** "Senarist yardımcısı yardım et" gibi bir rol çağrısı alt ajan başlatma isteği DEĞİLDİR; ana oturum o rolde kendisi cevap verir. Alt ajan yalnız kullanıcı açıkça "alt ajan başlat/çalıştır" ya da "...e ver" dediğinde çalıştırılır.
 
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.

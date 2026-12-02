@@ -562,3 +562,15 @@ Ece:"evette sen niye sabri abiyi görünce şok oldun?"
 Anne:"şey kızım... baban.. o sen çocukken bizi bırakıp giden adam, baban o" der.
 Ece şok.
 (Kullanıcı ayrıca: "şu ruju sürme artık eceye kaldır o rujlu yerleri" -> Ece'de ruj yok, P1/P2 dahil.)
+
+### Bölüm 13, Parça 4 — kullanıcı metni (2 Aralık 2026, aynen; "Doğaçlamalar serbest")
+"Hasiktir" diye tepki verir ece, o an depo kapısı açılır o bahçe cin cücelerinden biri gelir bi mektup uzatır, ecenin annesi ilk defa böyle bir şey görür tabi şaşırır bune lan falan der oha çok tatlıymış der, cüce orta parmak gösterip (el hareketi) geri depoya girer. Annesi bide edepsiz yerden bitme der
+Mektubu açar ece sabrinin sesiyle "Ece kızım bu mektup sana ulaştıysa ben ölmüşüm demektir. Bu gece mağazada halletmem gereken işler olduğu için kalıyorum. Kimse 1 geceden uzun çalışamadı burada, sen 2 geceyi atlattın. Burası artık sana emanet. Dikkatli ol. Kurallara uy!" Der.
+Anne şaşırır ne diyooo oluumm der.
+Anne eve gitmen lazım. Der ece
+Ne evi kızım ne diyo bu ne dönüyo burda hayırdır der anne,
+Sonra anlatırım der ece
+Yok öyle bişey tehlikeli yerde tutamam seni yürü eve gidiyoruz marketide yarın satıyoruz der
+Ece dönüp:"eee sonra para nasıl kazancaz, tiktokta sılaym(slime ama okunuşunu yaz düzgün okusun) mı yapcaz, yapay zeka animasyonu mu paylaşcaz?" Der. Berkay kapının önünden animasyon işi kazandırmıyo diye bağırıp gider.
+Ece anne bana güven git der
+Annesi de tamam deyip gider.
