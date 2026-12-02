@@ -420,7 +420,7 @@
   "hesap": "proxy",
   "kredi": 36
  },
- "i_09": {
+ "i_11": {
   "key": "5809c5245120",
   "file": "voice/724-13-p3-ses/A_04.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -500,7 +500,7 @@
   "hesap": "proxy",
   "kredi": 18
  },
- "i_11": {
+ "i_13": {
   "key": "645061e34f3b",
   "file": "voice/724-13-p3-ses/A_05.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",
@@ -552,7 +552,7 @@
   "hesap": "proxy",
   "kredi": 10
  },
- "i_13": {
+ "i_15": {
   "key": "92637b1f07c5",
   "file": "voice/724-13-p3-ses2/A_01.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
@@ -690,7 +690,7 @@
   "hesap": "proxy",
   "kredi": 19
  },
- "i_15": {
+ "i_17": {
   "key": "a904d03d0043",
   "file": "voice/724-13-p3-ses/A_08.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",
@@ -945,7 +945,7 @@
   "hesap": "proxy",
   "kredi": 31
  },
- "i_19": {
+ "i_21": {
   "key": "a64577861ee2",
   "file": "voice/724-13-p3-ses/A_09.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1076,7 +1076,7 @@
   "hesap": "proxy",
   "kredi": 18
  },
- "i_22": {
+ "i_24": {
   "key": "ae5ac2a21f95",
   "file": "voice/724-13-p3-ses/A_10c.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",
@@ -1166,13 +1166,13 @@
   "hesap": "proxy",
   "kredi": 24
  },
- "i_23": {
+ "i_25": {
   "key": "e9e9608296fd",
   "file": "voice/724-13-p3-ses/A_11c.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",
   "emotion": "notr",
-  "text": "Ne olu—",
-  "duration": 0.9,
+  "text": "Ne o—",
+  "duration": 0.62,
   "asrScore": 1.0,
   "heard": "Ne oluyor?",
   "words": [
@@ -1182,9 +1182,9 @@
     "end": 0.344
    },
    {
-    "w": "olu—",
+    "w": "o—",
     "start": 0.424,
-    "end": 0.9
+    "end": 0.62
    }
   ],
   "mouth": [
@@ -1205,19 +1205,7 @@
     "v": "L"
    },
    {
-    "t": 0.584,
-    "v": "U"
-   },
-   {
-    "t": 0.664,
-    "v": "I"
-   },
-   {
-    "t": 0.744,
-    "v": "O"
-   },
-   {
-    "t": 0.85,
+    "t": 0.57,
     "v": "X"
    }
   ],
@@ -1226,7 +1214,7 @@
   "hesap": "proxy",
   "kredi": 12
  },
- "i_25": {
+ "i_27": {
   "key": "2628ffdbba2b",
   "file": "voice/724-13-p3-ses/A_12.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1376,7 +1364,7 @@
   "hesap": "proxy",
   "kredi": 34
  },
- "i_27": {
+ "i_29": {
   "key": "ddca101abf3f",
   "file": "voice/724-13-p3-ses/A_13.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1427,7 +1415,7 @@
   "hesap": "proxy",
   "kredi": 15
  },
- "i_29": {
+ "i_31": {
   "key": "a153cc9b097a",
   "file": "voice/724-13-p3-ses/A_14.mp3",
   "voice": "elevenlabs:Aura - Versatile & Expressive Female",

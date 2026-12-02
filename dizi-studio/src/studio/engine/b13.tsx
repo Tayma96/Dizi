@@ -707,12 +707,12 @@ const TekmeBacak: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   if (u <= 0.01) return null;
   const [hx, hy, ax0, ay0, ax1, ay1] = p.tekmeK as number[];
   const ax = ax0 + (ax1 - ax0) * u, ay = ay0 + (ay1 - ay0) * u;
-  const kx = (hx + ax) / 2 + 30 * (1 - u), ky = (hy + ay) / 2 + 20;
-  const ang = (Math.atan2(ay - ky, ax - kx) * 180) / Math.PI;
+  const ang = (Math.atan2(ay - hy, ax - hx) * 180) / Math.PI;
   return (
     <SVG>
-      <path d={`M ${hx - 60} ${hy} L ${hx + 60} ${hy} L ${kx + 44} ${ky} L ${kx - 44} ${ky} Z`} fill="#9cc4dc" stroke={O} strokeWidth={6} strokeLinejoin="round" />
-      <path d={`M ${kx - 34} ${ky - 6} L ${ax - 24} ${ay} L ${ax + 24} ${ay} L ${kx + 34} ${ky + 6} Z`} fill="#f0c8a8" stroke={O} strokeWidth={6} strokeLinejoin="round" />
+      {/* diz (önlük eteğinin altından) -> baldır -> terlik; diz eteğin içinde kalır */}
+      <path d={`M ${hx - 24} ${hy} Q ${(hx + ax) / 2 - 22} ${(hy + ay) / 2} ${ax - 18} ${ay} L ${ax + 18} ${ay} Q ${(hx + ax) / 2 + 22} ${(hy + ay) / 2} ${hx + 24} ${hy} Z`} fill="#f0c8a8" stroke={O} strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M ${hx - 70} ${hy - 50} Q ${hx} ${hy - 70} ${hx + 70} ${hy - 50} L ${hx + 64} ${hy + 18} Q ${hx} ${hy + 30} ${hx - 64} ${hy + 18} Z`} fill="#9cc4dc" stroke={O} strokeWidth={6} />
       <g transform={`translate(${ax} ${ay}) rotate(${ang - 90})`}><path d="M -40 -10 Q -46 60 -10 90 Q 30 96 44 60 Q 50 10 40 -10 Z" fill="#a8cfe6" stroke={O} strokeWidth={6} /></g>
     </SVG>
   );
@@ -729,7 +729,7 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
     if (d < -0.3 || d > 0.4) return;
     const sol = i % 2 === 0;
     const bx = sol ? 260 : 820, by = 2150;
-    const hx = fx + (sol ? -40 : 40), hy = fy + 30;
+    const hx = fx + (sol ? -40 : 40), hy = fy - 15;
     // geri çekme -> ani darbe -> temas (kısa kalış) -> geri
     const u = d < -0.16 ? -0.25 * sstep(-0.3, -0.16, d) : d < 0 ? -0.25 + 1.25 * Math.pow(sstep(-0.16, 0, d), 0.55) : d < 0.07 ? 1 : 1 - sstep(0.07, 0.4, d);
     const ex = bx + (hx - bx) * Math.max(0, u), ey = by + (hy - by) * u;
@@ -737,7 +737,8 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
     yumruklar.push(
       <g key={i}>
         <path d={`M ${bx - 70} ${by + 80} L ${bx + 70} ${by + 80} L ${ex + 40} ${ey + 30} L ${ex - 40} ${ey + 30} Z`} fill="#f0c8a8" stroke={O} strokeWidth={7} strokeLinejoin="round" />
-        <path d={`M ${bx - 90} ${by + 200} L ${bx + 90} ${by + 200} L ${bx + 76} ${by - 20} L ${bx - 76} ${by - 20} Z`} fill="#9cc4dc" stroke={O} strokeWidth={7} />
+        {(() => { const mx2 = bx + (ex - bx) * 0.45, my2 = by + (ey - by) * 0.45; return <path d={`M ${bx - 110} ${by + 260} L ${bx + 110} ${by + 260} L ${mx2 + 58} ${my2} L ${mx2 - 58} ${my2} Z`} fill="#9cc4dc" stroke={O} strokeWidth={7} strokeLinejoin="round" />; })()}
+        <ellipse cx={bx + (sol ? -140 : 140)} cy={by + 120} rx={230} ry={170} fill="#8ab4cc" stroke={O} strokeWidth={7} />
         <g transform={`translate(${ex} ${ey}) rotate(${ang + 90})`}>
           <path d="M -62 40 Q -70 -40 -30 -62 Q 0 -72 30 -62 Q 70 -40 62 40 Q 0 64 -62 40 Z" fill="#f0c8a8" stroke={O} strokeWidth={7} />
           {[-34, -11, 12, 35].map((k) => <path key={k} d={`M ${k} -58 Q ${k + 4} -40 ${k} -22`} stroke="#c8957a" strokeWidth={4} fill="none" />)}
@@ -760,7 +761,7 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
           <g transform="translate(140 1260) rotate(38)"><path d="M -60 0 L 60 -8 Q 90 -6 92 14 L 90 24 L -40 24 Q -60 26 -60 10 Z" fill="#c8102e" stroke={O} strokeWidth={5} /><path d="M 70 24 L 74 74" stroke={O} strokeWidth={9} /></g>
         </g>
         {/* yerde yelpaze gibi yayılmış beyaz saç (başın arkasında) */}
-        <g opacity={0.95}>{Array.from({ length: 15 }, (_, i) => { const a = -Math.PI * (0.08 + 0.84 * i / 14); const r1 = 0.2 * sz, r2 = (0.36 + 0.06 * Math.sin(i * 2.3)) * sz; return <path key={i} d={`M ${fx + Math.cos(a) * r1} ${fy + 0.02 * sz + Math.sin(a) * r1 * 0.9} Q ${fx + Math.cos(a + 0.15) * (r1 + r2) / 2} ${fy + Math.sin(a + 0.15) * (r1 + r2) / 2} ${fx + Math.cos(a) * r2} ${fy + 0.05 * sz + Math.sin(a) * r2 * 0.85}`} stroke={i % 2 ? "#e6eaee" : "#f6f8fa"} strokeWidth={0.05 * sz} strokeLinecap="round" fill="none" />; })}</g>
+        <g opacity={0.95}>{Array.from({ length: 34 }, (_, i) => { const a = -Math.PI * (0.06 + 0.88 * i / 33); const r1 = 0.2 * sz, r2 = (0.36 + 0.06 * Math.sin(i * 2.3)) * sz; return <path key={i} d={`M ${fx + Math.cos(a) * r1} ${fy + 0.02 * sz + Math.sin(a) * r1 * 0.9} Q ${fx + Math.cos(a + 0.15) * (r1 + r2) / 2} ${fy + Math.sin(a + 0.15) * (r1 + r2) / 2} ${fx + Math.cos(a) * r2} ${fy + 0.05 * sz + Math.sin(a) * r2 * 0.85}`} stroke={i % 2 ? "#dfe4e8" : "#f6f8fa"} strokeWidth={0.016 * sz} strokeLinecap="round" fill="none" />; })}</g>
         {/* Elif'in gölgesi */}
         <ellipse cx={x} cy={y - 0.45 * sz} rx={0.32 * sz} ry={0.52 * sz} fill="#000" opacity={0.15} />
       </SVG>
@@ -886,8 +887,8 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
       <SVG style={{ mixBlendMode: "multiply" }}><rect x={-700} y={-400} width={2500} height={2720} fill={mixC("#4a5a88", "#e8cfa8", s)} opacity={0.72 - 0.34 * s} /></SVG>
       <SVG style={{ mixBlendMode: "multiply" }}><rect x={-700} y={-400} width={2500} height={2720} fill="#2a3450" opacity={0.42 * (1 - s) * (1 - 0.5 * kapi)} /></SVG>
       <SVG style={{ mixBlendMode: "screen" }}>
-        {s > 0.02 ? <path d="M 30 260 L 510 260 L 1180 1560 L 560 1660 Z" fill="#ffd890" opacity={0.24 * s} filter="url(#b13ob)" /> : null}
-        {s > 0.02 ? [0, 1, 2, 3, 4].map((i) => <path key={i} d={`M 30 ${290 + i * 150} L 510 ${290 + i * 150} L ${1180 - i * 30} ${1560 - i * 10} L ${1100 - i * 30} ${1570 - i * 10} Z`} fill="#fff0c0" opacity={0.09 * s} filter="url(#b13ob2)" />) : null}
+        {s > 0.02 ? <path d="M 30 260 L 510 260 L 1180 1560 L 560 1660 Z" fill="#ffd890" opacity={0.24 * s * (p.huzme ?? 1)} filter="url(#b13ob)" /> : null}
+        {s > 0.02 ? [0, 1, 2, 3, 4].map((i) => <path key={i} d={`M 30 ${290 + i * 150} L 510 ${290 + i * 150} L ${1180 - i * 30} ${1560 - i * 10} L ${1100 - i * 30} ${1570 - i * 10} Z`} fill="#fff0c0" opacity={0.09 * s * (p.huzme ?? 1)} filter="url(#b13ob2)" />) : null}
         {kapi > 0.01 ? <path d="M 1500 -200 L 1900 -200 L 1900 2200 L 300 2200 L 1000 1480 Z" fill="#ffe8b8" opacity={0.3 * kapi} filter="url(#b13ob)" /> : null}
         {ga > 0.01 ? <ellipse cx={gx} cy={gy} rx={170} ry={300} fill="#bcd8ff" opacity={0.2 * ga} filter="url(#b13ob)" /> : null}
         {tyOn > 0.5 && tm !== "ters" ? <ellipse cx={tx} cy={ty - 40} rx={240} ry={200} fill="#bcd8ff" opacity={0.25 * (1 - 0.7 * s)} filter="url(#b13ob)" /> : null}

@@ -624,8 +624,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         <ellipse cx={fx + 46 * S} cy={fy - 14 * S} rx={30 * S} ry={22 * S} fill="#5a2a6a" opacity={0.42} />
         <ellipse cx={fx + 50 * S} cy={fy - 8 * S} rx={22 * S} ry={14 * S} fill="#7a3a8a" opacity={0.35} />
         <ellipse cx={fx + 64 * S} cy={fy + 34 * S} rx={34 * S} ry={26 * S} fill="#c8607a" opacity={0.38} />
-        <path d={`M ${fx - 2 * S} ${fy + 2 * S} Q ${fx + 16 * S} ${fy + 22 * S} ${fx - 8 * S} ${fy + 40 * S}`} stroke="#7a2a2a" strokeWidth={3.2 * S} fill="none" strokeLinecap="round" />
-        <ellipse cx={fx - 6 * S} cy={fy + 40 * S} rx={12 * S} ry={8 * S} fill="#d0605a" opacity={0.7} />
+        {kfD1(q.burunTers, tg, 0) > 0.5 ? (
+          <g>
+            <path d={`M ${fx + 2 * S} ${fy + 2 * S} Q ${fx - 16 * S} ${fy + 22 * S} ${fx + 8 * S} ${fy + 40 * S}`} stroke="#7a2a2a" strokeWidth={3.2 * S} fill="none" strokeLinecap="round" />
+            <ellipse cx={fx + 6 * S} cy={fy + 40 * S} rx={12 * S} ry={8 * S} fill="#d0605a" opacity={0.7} />
+          </g>
+        ) : (
+          <g>
+            <path d={`M ${fx - 2 * S} ${fy + 2 * S} Q ${fx + 16 * S} ${fy + 22 * S} ${fx - 8 * S} ${fy + 40 * S}`} stroke="#7a2a2a" strokeWidth={3.2 * S} fill="none" strokeLinecap="round" />
+            <ellipse cx={fx - 6 * S} cy={fy + 40 * S} rx={12 * S} ry={8 * S} fill="#d0605a" opacity={0.7} />
+          </g>
+        )}
         <path d={`M ${fx - 10 * S} ${fy + 46 * S} Q ${fx - 13 * S} ${fy + 58 * S} ${fx - 9 * S} ${fy + 70 * S}`} stroke="#b01818" strokeWidth={3.6 * S} fill="none" strokeLinecap="round" />
         <ellipse cx={fx - 10 * S} cy={fy + 72 * S} rx={22 * S} ry={10 * S} fill="#c8404a" opacity={0.62} />
       </g>,
