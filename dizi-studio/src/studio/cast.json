@@ -2421,5 +2421,40 @@
   },
   "blush": false,
   "scar": true
+ },
+ {
+  "id": "oyuncu724",
+  "name": "Oyuncu (kullanıcı)",
+  "role": "7/24: kullanıcının kendisi",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#efc6a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2c1a",
+  "hair": {
+   "style": "kabarik",
+   "color": "#34261d",
+   "shade": "#22170f"
+  },
+  "facialHair": "kisaSakal",
+  "sakalYogun": 0.85,
+  "yuzSekli": "dolgun",
+  "kalinKas": true,
+  "agirKapak": true,
+  "alinBen": true,
+  "outfit": {
+   "type": "shirt",
+   "top": "#1c1c1e",
+   "topShade": "#0e0e10",
+   "bottom": "#2a2a30",
+   "shoes": "#1a1a1a"
+  },
+  "blush": false,
+  "sakalRenk": "#5c4030",
+  "dolgunDudak": true,
+  "genisBurun": true,
+  "saat": "#2a2a2a"
  }
 ]

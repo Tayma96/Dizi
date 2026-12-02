@@ -20,7 +20,9 @@ export type HairStyle =
   /** Kırmızı Düğme: seyrek, yağlı, dağınık saç (tepe açılmış, alına yapışık tutamlar, yağ parlaması) */
   | "yagli"
   /** Kırmızı Düğme: kısa sıkı perma (teyze) */
-  | "perma";
+  | "perma"
+  /** 7/24 oyuncu (kullanıcı): yukarı-geriye taranmış hacimli kısa saç (quiff), yanlar kısa, uçlar sağa kıvrık */
+  | "kabarik";
 
 export type Outfit =
   | "tshirt"
@@ -148,7 +150,21 @@ export type Look = {
   skinShade: string;
   hair: { style: HairStyle; color: string; shade: string; /** perdeli: saç uçlarının rengi */ uc?: string };
   iris: string;
-  facialHair?: "mustache" | "beard" | "stubble" | "goatee";
+  facialHair?: "mustache" | "beard" | "stubble" | "goatee" | "kisaSakal";
+  /** kısa sakal yoğunluğu 0..1 (kisaSakal; varsayılan 0,75) */
+  sakalYogun?: number;
+  /** sakal rengi (varsayılan saç rengi) */
+  sakalRenk?: string;
+  /** yüz şekli: "dolgun" = geniş elmacık ve köşeli dolgun çene */
+  yuzSekli?: "dolgun";
+  /** kalın, düz, gür kaşlar */
+  kalinKas?: boolean;
+  /** dolgun, pembe dudaklar (kapalı ağızda) */
+  dolgunDudak?: boolean;
+  /** geniş burun kanatları */
+  genisBurun?: boolean;
+  /** ağır (hafif düşük) göz kapakları */
+  agirKapak?: boolean;
   outfit: {
     type: Outfit;
     top: string;
@@ -170,6 +186,8 @@ export type Look = {
   sacToka?: string;
   blush?: boolean;
   mole?: boolean;
+  /** alında ben (ekranın sağı, kaşın üstü) */
+  alinBen?: boolean;
   /** kaşta yara izi */
   scar?: boolean;
   /** B11: sağlık görevlisi üniforması (göğüste reflektörlü şerit + 112 arması) */

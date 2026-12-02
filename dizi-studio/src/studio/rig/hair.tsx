@@ -298,6 +298,27 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
           {...p}
         />
       );
+    case "kabarik": {
+      // yanlar kısa (kafaya yapışık ince tabaka), tepede yukarı-geriye kabarık hacim, uçlar sağa kıvrılır; telli doku
+      const hl = "#6a5040";
+      return (
+        <g>
+          <path d={`M ${111 + dx} 200 C 106 170 108 146 ${120 + dx} 128 L ${130 + dx} 140 C 122 156 118 176 ${119 + dx} 200 Z`} fill={shade} stroke={OUT} strokeWidth={2.5} />
+          <path d={`M ${289 + dx} 200 C 294 170 292 146 ${280 + dx} 128 L ${270 + dx} 140 C 278 156 282 176 ${281 + dx} 200 Z`} fill={shade} stroke={OUT} strokeWidth={2.5} />
+          <path d={`M ${118 + dx} 144 C 108 100 130 66 ${172 + dx} 54 L ${182 + dx} 44 L ${192 + dx} 52 C 206 44 224 40 ${242 + dx} 44 L ${254 + dx} 38 L ${258 + dx} 50 C 280 58 296 80 ${294 + dx} 104 C 296 122 294 138 ${290 + dx} 150 C 286 128 268 116 ${246 + dx} 116 C 222 116 198 109 ${172 + dx} 113 C 150 117 130 126 ${118 + dx} 144 Z`} {...p} />
+          {/* ön uçlar: sağa-yukarı kıvrılan tutamlar */}
+          <path d={`M ${236 + dx} 60 C 254 50 274 52 ${290 + dx} 66 C 278 62 266 64 ${258 + dx} 70 Z`} fill={color} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d={`M ${182 + dx} 60 C 198 48 222 46 ${240 + dx} 52 C 224 54 210 58 ${200 + dx} 66 Z`} fill={color} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+          {strand(`M ${136 + dx} 132 C 140 100 164 74 ${206 + dx} 62`, 3.5)}
+          {strand(`M ${160 + dx} 118 C 170 92 196 74 ${236 + dx} 66`, 3.5)}
+          {strand(`M ${190 + dx} 112 C 204 90 228 76 ${264 + dx} 74`, 3.5)}
+          {strand(`M ${222 + dx} 114 C 238 96 260 86 ${284 + dx} 90`, 3)}
+          {strand(`M ${254 + dx} 117 C 268 106 282 104 ${292 + dx} 116`, 3)}
+          <path d={`M ${150 + dx} 92 C 172 70 206 58 ${246 + dx} 56`} stroke={hl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.55} />
+          <path d={`M ${176 + dx} 98 C 196 80 222 72 ${256 + dx} 70`} stroke={hl} strokeWidth={2.5} fill="none" strokeLinecap="round" opacity={0.4} />
+        </g>
+      );
+    }
     case "slick":
       return (
         <g>
