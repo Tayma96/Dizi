@@ -673,7 +673,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const running = pose.body === "kos";
   const runPh = running ? pose.kosPh ?? ((frame + (pose.kosFaz ?? 0)) * 2 * Math.PI) / (0.6 * fps) : 0;
   const runU = Math.sin(runPh);
-  const bob = walking ? Math.abs(Math.cos(frame / 4)) * -7 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
+  const bob = walking ? Math.abs(Math.cos(frame / 4)) * -3 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
 
   // --- face state ---
   const yaw = pose.yaw ?? 0;

@@ -23,6 +23,7 @@
 ## 3. Yürüyüş, giriş-çıkış
 - Adım küçük (bacak ±9,5°), tempo hızlı (`frame/4`), gövde adımda hafif iner-kalkar, kollar bacaklarla zıt sallanır. Bunlar motorda varsayılan.
 - **Ayak kayması yok:** ekran hızı ≈ adım hızı. Boyu 1200 olan bir karakter ≈ **330 px/sn** yürür; mesafe/süre buna uyar (`hareket.yuru()` süreyi kendisi hesaplar).
+- **Yaylanma yok** (kullanıcı): gövde adımda en fazla 3 birim iner-kalkar; karakter konumu yay/aşma eğrisiyle DEĞİL düz eğriyle ilerler (motorda `yer` yaysız).
 - Kalkış ve varış yumuşaktır: ilk ve son 0,2 sn'de yavaşlama, durunca ağırlık bir ayağa yerleşir.
 - Ayaklar yere batmaz, yerden süzülmez; her karakterin altında temas gölgesi vardır.
 - Derinlikte yürüyüşte (kameraya yaklaşma) boy ve y birlikte değişir; perspektif bozulmaz.

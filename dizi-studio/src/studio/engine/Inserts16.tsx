@@ -478,7 +478,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
   const kf1 = (k: KF | undefined, t: number, d: number) => kf(k, t, [d])[0];
   const kfD1 = (k: KF | undefined, t: number, d: number) => kfDuz(k, t, [d])[0];
-  const [x0, y, size] = kf(q.yer, tg, [540, 1850, 1200]);
+  const [x0, y, size] = kfDuz(q.yer, tg, [540, 1850, 1200]);   // konum yaysız: yay aşması yürürken zıplatıyordu (kullanıcı: "yaylana yaylana")
   if (size <= 1) return null;
   const S = size / 1000;
   // DOĞAL DURUŞ (B13, opt-in q.dogal = güç ~1): ayakta dururken ağırlık yavaşça bir ayaktan ötekine geçer (kalça o yana kayar,
