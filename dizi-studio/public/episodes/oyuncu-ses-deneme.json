@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "oyuncu-ses-deneme",
+ "episodeNo": 0,
+ "title": "Oyuncu ses denemesi",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Gecenin bu saatinde markette ne işin var senin? Neyse, iki çay söyle de oturalım.",
+     "tags": "[calm, confident, slight smile]"
+    },
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Bak bana! Bu iş burada biter, anladın mı?",
+     "tags": "[angry, firm]"
+    }
+   ]
+  }
+ ]
+}
