@@ -844,7 +844,7 @@ const HastaneArka: React.FC<{ kay?: number; perde?: boolean }> = ({ kay = 0, per
   </g>
 );
 /** raylı perde paneli (plili), x0..x1 arası */
-const PerdePanel: React.FC<{ x0: number; x1: number; y0?: number; y1?: number; renk?: string }> = ({ x0, x1, y0 = 120, y1 = 1700, renk = "#5f9e9c" }) => {
+export const PerdePanel: React.FC<{ x0: number; x1: number; y0?: number; y1?: number; renk?: string }> = ({ x0, x1, y0 = 120, y1 = 1700, renk = "#5f9e9c" }) => {
   const n = Math.max(2, Math.round((x1 - x0) / 70));
   return (
     <g>
@@ -1189,7 +1189,7 @@ const PerdeP: React.FC<{ x0: number; x1: number; y0: number; y1: number; renk: s
   );
 };
 /** monitör ekranı (yerel 0..w x 0..h): EKG (bip listesiyle), nabız, SpO2; ritim durunca düz çizgi, kırmızı alarm (sessiz) */
-const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number; alarmYok?: boolean; sari?: boolean }> = ({ tg, bip, dur, w = 420, h = 280, alarmYok, sari }) => {
+export const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number; alarmYok?: boolean; sari?: boolean }> = ({ tg, bip, dur, w = 420, h = 280, alarmYok, sari }) => {
   const [d0, d1] = dur;
   const durdu = tg >= d0 && tg < d1;
   const pts: string[] = [];
