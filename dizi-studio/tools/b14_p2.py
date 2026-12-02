@@ -71,7 +71,7 @@ SON = R3(ve("A4") + 0.8)
 SB = ["sacGuc", "sacSert", "sacSonum"]
 
 # ================= ODA (ayna açısı; kamera = ayna) =================
-ANNE_ODA = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
+ANNE_ODA = {"dirsekDisL": [[0, 0], [1.3, 0], [1.5, 1], [6.65, 1], [6.8, 0], [7.85, 0], [8.0, 1]], "dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
             "yer": [[0, 800, 1652, 1180], [1.3, 772, 1810, 1440]], "yuru": [[0, 1.3]], "duygu": [[0, "soguk"]],
             "bak": [[0, -0.14, 0.06, 0], [1.3, -0.18, 0.08, 0], [TOKAT + 0.3, -0.2, 0.1, 0]],
             "elL": [[0, -118, -472], [6.7, -118, -472], [6.85, -112, -430], [6.98, -126, -560], [TOKAT, -122, -700], [TOKAT + 0.12, -134, -860], [TOKAT + 0.45, -120, -700], [7.85, -118, -472]],
@@ -82,7 +82,7 @@ ANNE_ODA = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGorel
             "egil": [[0, 0], [6.85, 0], [TOKAT, -4], [TOKAT + 0.3, 0]],
             "goz": [[0, 0], [8.9, 0], [8.98, 1], [9.1, 0]], "nefes": [[0, 0.8]]}
 
-ECE_ODA = {"id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "konus": konus("ece_sivil"),
+ECE_ODA = {"dirsekDisL": [[0, 1], [3.8, 1], [3.95, 0], [4.7, 0], [4.85, 1], [TOKAT, 1], [TOKAT + 0.1, 0]], "dirsekDisR": [[0, 1], [5.7, 1], [5.85, 0], [6.7, 0], [6.85, 1], [TOKAT, 1], [TOKAT + 0.1, 0]], "dogal": 1, "dogalAra": [[0, 6.95], [7.6, 99]], "id": "ece_badi_b13", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "konus": konus("ece_sivil"),
            "sacGuc": [[0, 1.4]], "sacSert": 50, "sacSonum": 5.5, "sacDalga": [[0, 0.2], [4.05, 0.2], [4.25, 1.0], [4.9, 0.3], [TOKAT, 0.3], [TOKAT + 0.05, 1.0], [TOKAT + 0.6, 0.2]],
            "yer": [[0, 540, 1840, 1500], [TOKAT, 540, 1840, 1500], [TOKAT + 0.05, 548, 1852, 1500], [TOKAT + 0.3, 542, 1842, 1500], [10.0, 540, 1840, 1500], [11.2, 536, 1846, 1500]],
            "duygu": [[0, "supheli"], [1.6, "yorgun"], [3.7, "alayci"], [TOKAT + 0.02, "sok"], [TOKAT + 0.35, "uzgun"]],
@@ -108,7 +108,7 @@ ECE_ODA["elL"].sort(key=lambda r: r[0])
 
 # ================= SALON =================
 # Sahne B: anne Ece'nin odasından çıkar, zil üstüne hızlanır, yürürken saçını düzeltir, antreye geçer.
-ANNE_SALON = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
+ANNE_SALON = {"dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
               "yer": [[C_SALON, 250, 1640, 1200], [13.95, 830, 1640, 1200], [14.0, 930, 1640, 1200], [C_MASA - 0.01, 930, 1640, 1200], [C_MASA, 330, 1985, 1180]],
               "yuru": [[C_SALON, 13.95]], "otur": [[C_MASA, 99]],
               "duygu": [[0, "yorgun"], [C_SALON + 0.3, "notr"], [C_MASA, "notr"], [C_BELGE - 0.4, "dusunceli"], [C_YAKIN + 0.25, "sok"]],
@@ -119,14 +119,14 @@ ANNE_SALON = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGor
               "elPozL": [[0, "acik"], [KAY1 + 0.2, "tut"]], "elPozR": [[0, "acik"], [KAY1 + 0.2, "tut"]],
               "gozSok": [[0, 0], [C_YAKIN + 0.2, 0], [C_YAKIN + 0.4, 1]], "tilt": [[0, 0], [C_YAKIN + 0.2, 0], [C_YAKIN + 0.5, -3]],
               "nefes": [[0, 0.8], [C_YAKIN + 0.3, 0.1]]}
-BERKAY_SALON = {"id": "oyuncu724", "gor": C_MASA - 0.01, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "konus": konus("oyuncu724"),
+BERKAY_SALON = {"dogal": 1, "id": "oyuncu724", "gor": C_MASA - 0.01, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "konus": konus("oyuncu724"),
                 "yer": [[0, 760, 1985, 1180]], "otur": [[0, 99]], "duygu": [[0, "mutlu"], [KAY0 - 0.3, "kararli"]],
                 "bak": [[0, -0.2, 0.05, 0], [ECE_GIR + 0.5, -0.25, -0.06, 0], [ECE_GIR + 1.6, -0.28, -0.04, 0], [KAY0 - 0.2, -0.2, 0.18, 0], [KAY1 + 0.3, -0.22, 0.05, 0]],
                 "tilt": [[0, 0], [ECE_GIR + 1.7, 0], [ECE_GIR + 1.85, 5], [ECE_GIR + 2.1, 0]],
                 "elL": [[0, -126, -404], [KAY0 - 0.25, -110, -410], [KAY0, -160, -410], [KAY1, -236, -414], [KAY1 + 0.35, -126, -404]],
                 "elR": [[0, 126, -404], [KAY0 - 0.25, 60, -410], [KAY1 + 0.35, 126, -404]],
                 "elPozL": [[0, "acik"]], "elPozR": [[0, "acik"]], "nefes": [[0, 0.8]]}
-ECE_SALON = {"id": "ece_crop_etek", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "sacGuc": [[0, 1.2]],
+ECE_SALON = {"dirsekDisR": [[0, 0], [28.4, 0], [28.7, 1]], "dogal": 1, "id": "ece_crop_etek", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3, "sacGuc": [[0, 1.2]],
              "yer": [[0, 165, 1640, 1180], [ECE_GIR, 165, 1640, 1180], [28.2, 560, 1640, 1220]], "yuru": [[ECE_GIR, 28.2]],
              "duygu": [[0, "notr"], [28.3, "supheli"], [C_YAKIN, "supheli"], [33.9, "saskin"]],
              "bak": [[0, 0.2, 0, 0], [28.3, 0.22, 0.04, 0], [KAY0, -0.12, 0.2, 0], [C_YAKIN, -0.1, 0.2, 0], [33.85, -0.3, 0.05, 0]],
@@ -136,14 +136,14 @@ ECE_SALON = {"id": "ece_crop_etek", "mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "yay
              "tilt": [[0, 0], [28.3, 0], [28.6, 4], [30.5, 2], [31.5, -3], [33.9, 3]], "nefes": [[0, 1.0]]}
 
 # ================= ANTRE =================
-ANNE_ANTRE = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
+ANNE_ANTRE = {"dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0", "konus": konus("anne724"),
               "yer": [[C_ANTRE, 1010, 1770, 1200], [14.6, 800, 1770, 1200], [KAPI1, 800, 1770, 1200], [15.6, 830, 1775, 1200], [BUYUR, 830, 1775, 1200], [BUYUR + 0.5, 900, 1780, 1210]],
               "yuru": [[C_ANTRE, 14.6], [BUYUR, BUYUR + 0.5]],
               "duygu": [[0, "notr"], [ss("A3") - 0.2, "saskin"], [ve("A3") + 0.2, "notr"]], "gozSok": [[0, 0], [ss("A3") - 0.1, 0.5], [ve("A3") + 0.3, 0]],
               "bak": [[0, -0.3, 0.02, 0], [KAPI1, -0.25, 0, 0]],
               "elL": [[0, -118, -472], [14.55, -118, -472], [14.75, -72, -600], [KAPI1 - 0.1, -110, -600], [15.6, -118, -472], [BUYUR, -118, -472], [BUYUR + 0.3, -190, -560], [BUYUR + 0.9, -170, -540]],
-              "elPozL": [[0, "acik"], [14.7, "tut"], [15.5, "acik"]], "elR": [[0, 118, -472]], "elPozR": [[0, "tut"]], "nefes": [[0, 0.8]]}
-BERKAY_ANTRE = {"id": "oyuncu724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "konus": konus("oyuncu724"),
+              "elPozL": [[0, "acik"], [14.7, "tut"], [15.5, "acik"]], "elR": [[0, 130, -440]], "elPozR": [[0, "acik"]], "nefes": [[0, 0.8]]}
+BERKAY_ANTRE = {"dogal": 1, "id": "oyuncu724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "konus": konus("oyuncu724"),
                 "yer": [[0, 560, 1612, 1080], [BUYUR + 0.3, 560, 1612, 1080], [BUYUR + 0.9, 600, 1700, 1180]], "yuru": [[BUYUR + 0.3, BUYUR + 0.9]],
                 "duygu": [[0, "mutlu"], [ss("B2"), "kararli"], [BEN - 0.3, "mutlu"]],
                 "bak": [[0, 0.25, 0.02, 0], [BEN - 0.25, 0.25, 0.02, 0], [BEN, 0.0, 0.0, 0], [KIRP + 0.5, 0.0, 0.0, 0], [KIRP + 0.8, 0.25, 0.02, 0]],
@@ -153,7 +153,7 @@ BERKAY_ANTRE = {"id": "oyuncu724", "yay": 1, "dogalKol": True, "onKol": True, "e
                         [ss("B2") + 1.0, 118, -472], [ss("B2") + 1.3, 90, -600], [ss("B2") + 2.6, 100, -610], [ss("B2") + 3.0, 118, -472],
                         [ss("B2") + 4.2, 118, -472], [ss("B2") + 4.5, 95, -590], [ss("B2") + 5.3, 85, -600], [ss("B2") + 5.6, 118, -472]],
                 "elPozR": [[0, "tut"], [ss("B1") - 0.1, "acik"], [ve("B1"), "tut"], [ss("B2") + 1.2, "acik"], [ss("B2") + 3.0, "tut"], [ss("B2") + 4.4, "acik"], [ss("B2") + 5.6, "tut"]],
-                "elL": [[0, -118, -472]], "elPozL": [[0, "tut"]], "nefes": [[0, 0.8]]}
+                "elL": [[0, -128, -436]], "elPozL": [[0, "acik"]], "nefes": [[0, 0.8]]}
 
 SABRI = {"id": "sabri", "kirpmaz": [[-99, 999]], "yer": [[0, 705, 1300, 640]], "duygu": [[0, "notr"]], "bak": [[0, 0, 0, 0]], "nefes": [[0, 0]]}
 

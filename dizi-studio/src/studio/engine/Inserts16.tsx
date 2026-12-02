@@ -478,13 +478,34 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
   const kf1 = (k: KF | undefined, t: number, d: number) => kf(k, t, [d])[0];
   const kfD1 = (k: KF | undefined, t: number, d: number) => kfDuz(k, t, [d])[0];
-  const [x, y, size] = kf(q.yer, tg, [540, 1850, 1200]);
+  const [x0, y, size] = kf(q.yer, tg, [540, 1850, 1200]);
   if (size <= 1) return null;
   const S = size / 1000;
+  // DOĞAL DURUŞ (B13, opt-in q.dogal = güç ~1): ayakta dururken ağırlık yavaşça bir ayaktan ötekine geçer (kalça o yana kayar,
+  // yük almayan bacak hafif açılır, gövde ters yöne eğilir), baş ve bakış küçük kıpırtılar yapar, eller donmaz.
+  // Yürürken/koşarken/otururken kapalı; yürüyüş bitince 0,6 sn'de yumuşakça başlar. q.bacakRot verilmişse bacaklara dokunmaz.
+  let dg = (q.dogal as number | undefined) ?? 0;
+  if (dg && q.dogalAra && !aralik(q.dogalAra, tg)) dg = 0;
+  if (dg && (aralik(q.yuru, tg) || aralik(q.kos, tg) || aralik(q.otur, tg))) dg = 0;
+  if (dg) {
+    let uz = 9;
+    for (const [a, b] of [...((q.yuru ?? []) as number[][]), ...((q.otur ?? []) as number[][])]) { if (tg >= b) uz = Math.min(uz, tg - b); if (tg < a) uz = Math.min(uz, a - tg); }
+    dg *= Math.min(1, uz / 0.6);
+  }
+  const tohum = (id.length * 1.7 + (id.charCodeAt(0) % 7)) % 6.28;
+  const agirlik = dg ? Math.tanh(2.4 * Math.sin((2 * Math.PI * tg) / (5.2 + (tohum % 2.5)) + tohum)) : 0;   // -1 sol ayak .. +1 sağ ayak
+  const kalcaX = 12 * S * agirlik * dg;
+  const x = x0 + kalcaX;
   const left = x - 200 * S, top = y - 980 * S;
   const piv: V2 = [x, y];
-  const egil = kf1(q.egil, tg, 0);
-  const [lx, ly, yaw] = kf(q.bak, tg, [0, 0, 0]);
+  const egil = kf1(q.egil, tg, 0) - 2 * agirlik * dg;
+  const [lx0, ly0, yaw] = kf(q.bak, tg, [0, 0, 0]);
+  const lx = lx0 + 0.035 * dg * Math.sin(tg * 0.83 + tohum), ly = ly0 + 0.025 * dg * Math.sin(tg * 0.61 + tohum * 2);
+  const dogalTilt = dg ? 2.2 * dg * Math.sin((2 * Math.PI * tg) / 6.7 + tohum * 1.3) + 1.8 * agirlik * dg : 0;
+  const dogalBacak: [number, number] | undefined = dg && !q.bacakRot ? (() => {
+    const a = (Math.atan2(kalcaX / S, 350) * 180) / Math.PI;
+    return [a + 4.5 * dg * Math.max(0, agirlik), a - 4.5 * dg * Math.max(0, -agirlik)];
+  })() : undefined;
   const emo = basamak<string>(q.duygu, tg, "notr") as Emotion;
   // konuşma: manifest ağız işaretleri (sahne zamanında başlar)
   let speech: { cues: MouthCue[]; from: number } | undefined;
@@ -508,7 +529,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const govde = (
     <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
       <Character look={look} size={size} pose={{
-        emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
+        emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0) + dogalTilt, armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
         hideLegs: q.bacakYok ? aralik(q.bacakYok, tg) || undefined : undefined, body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
@@ -523,7 +544,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
       }} />
     </div>
   );
@@ -555,7 +576,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA ? kf1(eA, tg, 0) : undefined} elOlcek={eO ? kf1(eO, tg, 1) : 1} elYaw={eY && tg >= eY[0][0] ? kf1(eY, tg, 0) : undefined} />);
     } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
-      if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
+      if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }
+      if (dg) { const yon = side === "L" ? 1 : -1; hx += 3.5 * S * dg * Math.sin(tg * 1.07 + tohum + yon); hy += 3 * S * dg * Math.sin(tg * 1.31 + tohum * 2 + yon); }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
       // B13: yürürken kollar bacaklarla zıt fazda sallanır (el hedefine küçük salınım); poz serbest kollar için
       if (aralik(q.yuru, tg) && !q.kolSabit) { const ph = Math.sin(f / 4); hy += (side === "L" ? -1 : 1) * ph * 16 * S; hx += (side === "L" ? -1 : 1) * Math.abs(ph) * 4 * S; }
       // KOL KORUMASI (7/24 B12, varsayılan açık; q.kolSerbest ile kapanır): kollar çaprazlanmaz (X) ve kürek gibi gerilmez.
@@ -582,6 +604,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         } else {
           E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
         }
+        // B13: dirsek dışa (q.dirsekDisL/R 0..1): gerçek "ele bel" (dirsek gövdeden açılır)
+        const ddk = side === "L" ? q.dirsekDisL : q.dirsekDisR;
+        if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 74 * S * k, E[1] - 26 * S * k]; }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);

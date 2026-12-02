@@ -350,7 +350,7 @@ ECE["gozKis"] = ECE["gozKis"] + [[KATIL - 0.05, 0, 0], [KATIL + 0.12, 0.5, 0.5]]
 ECE["gozSok"] = [[0, 0], [FARK + 0.1, 0], [FARK + 0.25, 1], [E1 - 0.2, 0.8], [E1 + 0.1, 0]]
 ECE["agzi"] = ECE["agzi"] + [[FARK + 0.14, FARK + 0.5]]
 ECE["nefes"] = [[0, 1.6], [FARK + 0.15, 0.2], [E1 - 0.5, 1.2]]
-ANNE = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0",
+ANNE = {"dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0",
         "yer": [[0, 800, 1652, 1180]], "duygu": [[0, "soguk"]], "bak": [[0, -0.14, 0.06, 0]],
         "elL": [[0, -118, -472]], "elPozL": [[0, "tut"]],
         "elR": [[KAPI_AC0, -40, -560], [KAPI_AC1, 92, -552]], "elPozR": [[0, "tut"]],
