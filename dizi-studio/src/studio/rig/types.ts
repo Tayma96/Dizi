@@ -156,7 +156,7 @@ export type Look = {
   /** sakal rengi (varsayılan saç rengi) */
   sakalRenk?: string;
   /** yüz şekli: "dolgun" = geniş elmacık ve köşeli dolgun çene */
-  yuzSekli?: "dolgun";
+  yuzSekli?: "dolgun" | "net";
   /** kalın, düz, gür kaşlar */
   kalinKas?: boolean;
   /** dolgun, pembe dudaklar (kapalı ağızda) */

@@ -1133,7 +1133,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
 
   // --- head ---
   const old = look.age === "old";
-  const facePath = look.yuzSekli === "dolgun"
+  const facePath = look.yuzSekli === "net"
+    ? "M 113 150 Q 111 236 125 270 Q 145 308 184 318 Q 200 321 216 318 Q 255 308 275 270 Q 289 236 287 150 Q 281 89 200 89 Q 119 89 113 150 Z"
+    : look.yuzSekli === "dolgun"
     ? "M 110 150 Q 106 238 120 276 Q 140 316 182 328 Q 200 332 218 328 Q 260 316 280 276 Q 294 238 290 150 Q 284 88 200 88 Q 116 88 110 150 Z"
     : kilo > 0
     ? "M 106 150 Q 98 250 122 294 Q 138 324 166 338 Q 200 354 234 338 Q 262 324 278 294 Q 302 250 294 150 Q 286 86 200 86 Q 114 86 106 150 Z"
@@ -1199,7 +1201,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {look.facialHair === "kisaSakal" ? (() => {
         const yg = look.sakalYogun ?? 0.75;
         const c = look.sakalRenk ?? look.hair.color;
-        const dis = `M ${113 + dx} 214 Q ${113 + dx} 266 ${132 + dx} 292 Q ${156 + dx} 322 ${200 + dx} 330 Q ${244 + dx} 322 ${268 + dx} 292 Q ${288 + dx} 262 ${288 + dx} 196`;
+        const dis = look.yuzSekli === "net" ? `M ${114 + dx} 212 Q ${114 + dx} 254 ${128 + dx} 276 Q ${152 + dx} 312 ${200 + dx} 320 Q ${248 + dx} 312 ${272 + dx} 276 Q ${286 + dx} 254 ${286 + dx} 212` : `M ${113 + dx} 214 Q ${113 + dx} 266 ${132 + dx} 292 Q ${156 + dx} 322 ${200 + dx} 330 Q ${244 + dx} 322 ${268 + dx} 292 Q ${288 + dx} 262 ${288 + dx} 196`;
         const ic = `Q ${288 + dx} 214 ${282 + dx} 214 Q ${272 + dx} 246 ${252 + dx} 268 Q ${240 + dx} 278 ${234 + dx} 286 Q ${220 + dx} 298 ${200 + dx} 300 Q ${180 + dx} 298 ${166 + dx} 286 Q ${160 + dx} 278 ${148 + dx} 268 Q ${128 + dx} 246 ${118 + dx} 214 Z`;
         const tel: React.ReactNode[] = [];
         for (let i = 0; i < 70; i++) {
@@ -1265,7 +1267,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         </g>
       ) : null}
       {look.mole ? <circle cx={236 + dx} cy={262} r={3} fill="#5a3a2a" /> : null}
-      {look.alinBen ? <circle cx={246 + dx} cy={150} r={3.4} fill="#4a2c20" /> : null}
+      {look.alinBen ? <circle cx={246 + dx} cy={133} r={3.4} fill="#4a2c20" /> : null}
       {look.genisBurun ? (
         <g stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.75}>
           <path d={`M ${186 + dx * 1.3} 226 Q ${180 + dx * 1.3} 238 ${190 + dx * 1.3} 244`} />
@@ -1384,14 +1386,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
               {!vis && (pose.aglaAgiz !== undefined || hcK > 0) ? (
                 <AglaAgiz o={Math.max(0, Math.min(1, (pose.aglaAgiz ?? 0.45 * hcK) + 0.5 * hcVer - 0.45 * hcSpaz))} cx={200 + dx * 1.1} cy={274 + 2 * yk} frame={frame} titre={0.6 + hcK} />
               ) : (
-                <>{look.dolgunDudak && !vis ? (
+                <>{look.dolgunDudak && !vis && ["line", "flat", "tight"].includes(face.mouth) && !((pose.opucuk ?? 0) > 0.5) && hikK <= 0.1 ? (
+                  // kapalı, dolgun, doğal dudaklar (yakışıklı erkek): ince üst dudak, dolgun alt dudak, ortada yumuşak çizgi
                   <g>
-                    <path d={`M ${178 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${296 + 2 * yk} ${222 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${282 + 2 * yk} ${178 + dx * 1.1} ${277 + 2 * yk} Z`} fill="#d99a8c" stroke="#b07468" strokeWidth={1.5} />
-                    <path d={`M ${180 + dx * 1.1} ${275 + 2 * yk} Q ${190 + dx * 1.1} ${266 + 2 * yk} ${200 + dx * 1.1} ${270 + 2 * yk} Q ${210 + dx * 1.1} ${266 + 2 * yk} ${220 + dx * 1.1} ${275 + 2 * yk} Z`} fill="#c98a7e" opacity={0.85} />
-                    <ellipse cx={196 + dx * 1.1} cy={285 + 2 * yk} rx={7} ry={2.2} fill="#f2c8bc" opacity={0.6} />
+                    <path d={`M ${181 + dx * 1.1} ${276 + 2 * yk} Q ${191 + dx * 1.1} ${268 + 2 * yk} ${200 + dx * 1.1} ${271 + 2 * yk} Q ${209 + dx * 1.1} ${268 + 2 * yk} ${219 + dx * 1.1} ${276 + 2 * yk} Q ${200 + dx * 1.1} ${278 + 2 * yk} ${181 + dx * 1.1} ${276 + 2 * yk} Z`} fill="#c4887c" />
+                    <path d={`M ${182 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${292 + 2 * yk} ${218 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${280 + 2 * yk} ${182 + dx * 1.1} ${277 + 2 * yk} Z`} fill="#d79a8e" />
+                    <path d={`M ${180 + dx * 1.1} ${276.5 + 2 * yk} Q ${200 + dx * 1.1} ${280 + 2 * yk} ${220 + dx * 1.1} ${276.5 + 2 * yk}`} stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+                    <ellipse cx={197 + dx * 1.1} cy={284 + 2 * yk} rx={6} ry={1.8} fill="#f2d0c4" opacity={0.6} />
                   </g>
-                ) : null}
-                <Mouth viseme={vis} rest={(hikK > 0.1 || (pose.opucuk ?? 0) > 0.5) && !vis ? "o" : yk > 0.15 ? "tight" : face.mouth} cx={200 + dx * 1.1} cy={274 + 2 * yk} amp={amp} scream={emo === "dehset"} ruj={pose.mk?.[7]} parlak={pose.mk?.[8]} opucuk={(pose.opucuk ?? 0) > 0.5 && !vis} /></>
+                ) :                 <Mouth viseme={vis} rest={(hikK > 0.1 || (pose.opucuk ?? 0) > 0.5) && !vis ? "o" : yk > 0.15 ? "tight" : face.mouth} cx={200 + dx * 1.1} cy={274 + 2 * yk} amp={amp} scream={emo === "dehset"} ruj={pose.mk?.[7]} parlak={pose.mk?.[8]} opucuk={(pose.opucuk ?? 0) > 0.5 && !vis} />}</>
               )}
             </g>
             <MakyajUst look={look} dx={dx} mouthX={200 + dx * 1.1} mouthY={274 + 2 * yk} konusuyor={!!vis && vis !== "X"} restMouth={face.mouth} />

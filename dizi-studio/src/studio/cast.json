@@ -2439,10 +2439,10 @@
    "shade": "#22170f"
   },
   "facialHair": "kisaSakal",
-  "sakalYogun": 0.85,
-  "yuzSekli": "dolgun",
+  "sakalYogun": 1.15,
+  "yuzSekli": "net",
   "kalinKas": true,
-  "agirKapak": true,
+  "agirKapak": false,
   "alinBen": true,
   "outfit": {
    "type": "shirt",
@@ -2454,7 +2454,7 @@
   "blush": false,
   "sakalRenk": "#5c4030",
   "dolgunDudak": true,
-  "genisBurun": true,
-  "saat": "#2a2a2a"
+  "saat": "#2a2a2a",
+  "yakisikli": true
  }
 ]
