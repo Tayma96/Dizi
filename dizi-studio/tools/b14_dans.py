@@ -296,7 +296,10 @@ def ek(liste, *kareler):
 
 son = lambda L: L[-1][1:]
 ek(ELL, (FARK + 0.08, *son(ELL)), (FARK + 0.2, -62, -612), (E1 - 0.1, -58, -606), (E1 + 0.15, -40, -640), (E1 + 1.1, -40, -640), (E1 + 1.35, -180, -640), (KATIL - 0.05, -180, -640))
-ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472))
+# v2 (görüntü yönetmeni): yakalanma refleksi zinciri (donuk 2,2 sn kırılır): gözler aynadaki anneye iki kez kayar; kalkık sağ el yavaşça
+# iner, saçını kulağının arkasına sıkıştırır (toparlanma); dudak içe kıvrılır, yutkunur. Sol el tek başına göğüste kalır.
+ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (7.45, 58, -606), (7.9, 98, -762), (8.15, 94, -758), (8.5, 54, -600), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472))
+POZR.extend([[7.55, "sirt"], [8.35, "acik"]])
 POZL.extend([[R3(FARK + 0.08), "acik"], [R3(E1 + 0.15), "tut"], [R3(E1 + 1.2), "acik"], [R3(KATIL + 0.06), "sirt"]])
 POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL + 0.06), "sirt"]])
 # ---- "KATIL BANA" hareketi (kullanıcının 2. referansı; kamera boy çekim): sol el (ekranın sağı) yüzde, yan açık el burnun üstünde,
@@ -340,7 +343,8 @@ ek(YER, (FARK + 0.1, 540, 1840, 1500), (FARK + 0.2, 540, 1830, 1500), (FARK + 0.
 ek(BACAK, (FARK, 0, 0), (SON, 0, 0))
 ek(EGIL, (FARK + 0.1, 0), (FARK + 0.25, -1.5), (E1, -1.5), (E1 + 0.3, 1.2))
 ek(TILT, (FARK + 0.1, 0), (E1 - 0.1, 0), (E1 + 0.35, -7), (KATIL, -5), (KATIL + 0.3, 4))
-ek(BAK, (FARK - 0.05, 0, 0.05, 0), (FARK + 0.1, 0.16, 0.02, 0), (E1 - 0.1, 0.16, 0.02, 0), (E1 + 0.3, 0.24, -0.04, 0))
+ek(BAK, (FARK - 0.05, 0, 0.05, 0), (FARK + 0.1, 0.16, 0.02, 0), (7.0, 0.16, 0.02, 0), (7.07, 0.0, 0.06, 0), (7.2, 0.0, 0.06, 0), (7.27, 0.16, 0.02, 0),
+   (7.42, 0.16, 0.02, 0), (7.49, 0.0, 0.06, 0), (7.6, 0.0, 0.06, 0), (7.67, 0.16, 0.02, 0), (E1 - 0.1, 0.16, 0.02, 0), (E1 + 0.3, 0.24, -0.04, 0))
 ek(OMUZ, (FARK + 0.1, 0), (FARK + 0.25, -1.3), (E1 - 0.2, -1.1), (E1 + 0.2, 0))
 ek(EZ, (FARK, 0), (SON, 0))
 for _L in (YER, BACAK, EGIL, TILT, BAK, OMUZ, EZ, ELL, ELR):
@@ -349,16 +353,20 @@ ECE["duygu"] += [[5.9, "mutlu"], [FARK + 0.12, "sok"], [FARK + 0.6, "korkmus"], 
 ECE["gozKis"] = ECE["gozKis"] + [[KATIL - 0.05, 0, 0], [KATIL + 0.12, 0.5, 0.5]]
 ECE["gozSok"] = [[0, 0], [FARK + 0.1, 0], [FARK + 0.25, 1], [E1 - 0.2, 0.8], [E1 + 0.1, 0]]
 ECE["agzi"] = ECE["agzi"] + [[FARK + 0.14, FARK + 0.5]]
+TILT.extend([[8.1, 0], [8.25, 2.5], [8.45, 0]]); TILT.sort(key=lambda r: r[0])      # yutkunma: çene içe
 ECE["nefes"] = [[0, 1.6], [FARK + 0.15, 0.2], [E1 - 0.5, 1.2]]
 ANNE = {"dogal": 1, "id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "oje": "#e8b8a0",
-        "yer": [[0, 800, 1652, 1180]], "duygu": [[0, "soguk"]], "bak": [[0, -0.14, 0.06, 0]],
+        "yer": [[0, 800, 1652, 1180], [E1 + 1.2, 800, 1652, 1180], [KATIL - 0.2, 862, 1652, 1180], [13.75, 862, 1652, 1180], [14.12, 838, 1680, 1200]],
+        "yuru": [[E1 + 1.2, KATIL - 0.2], [13.75, 14.12]],
+        "duygu": [[0, "soguk"], [13.15, "supheli"]], "bak": [[0, -0.14, 0.06, 0], [E1 + 1.2, -0.14, 0.06, 0], [KATIL - 0.2, -0.2, 0.06, 0]],
         "elL": [[0, -118, -472]], "elPozL": [[0, "tut"]],
-        "elR": [[KAPI_AC0, -40, -560], [KAPI_AC1, 92, -552]], "elPozR": [[0, "tut"]],
-        "goz": [[0, 0], [A1 - 0.32, 0], [A1 - 0.24, 1], [A1 - 0.12, 0]],
+        "elR": [[KAPI_AC0, -40, -560], [KAPI_AC1, 92, -552], [12.35, 92, -552], [12.75, 118, -472]], "elPozR": [[0, "tut"]],
+        "dirsekDisR": [[0, 0], [12.6, 0], [12.85, 0.6]],
+        "goz": [[0, 0], [A1 - 0.32, 0], [A1 - 0.24, 1], [A1 - 0.12, 0], [11.6, 0], [11.75, 1], [12.0, 1], [12.15, 0]],
         "tilt": [[0, 0], [A1 - 0.1, 0], [A1 + 0.15, -3]], "nefes": [[0, 0.8]]}
 ECE["konus"] = [{"t": R3(E1), "cues": TAKE["E"]["mouth"]}]
 ANNE["konus"] = [{"t": R3(A1), "cues": TAKE["A"]["mouth"]}]
-CAM = [[0, 540, 1060, 1.42], [KAPI_TIK, 540, 1056, 1.44], [FARK - 0.1, 606, 1030, 1.27], [E1 - 0.2, 606, 1030, 1.27], [E1 + 0.4, 590, 1010, 1.33], [KATIL - 0.3, 586, 1006, 1.35], [KATIL + 0.05, 560, 1110, 1.1], [SON, 560, 1108, 1.12]]
+CAM = [[0, 540, 1060, 1.42], [KAPI_TIK, 572, 1056, 1.44], [FARK - 0.1, 606, 1030, 1.27], [E1 - 0.2, 606, 1030, 1.27], [E1 + 0.4, 590, 1010, 1.33], [KATIL - 0.3, 586, 1006, 1.35], [KATIL + 0.05, 600, 1110, 1.1], [SON, 610, 1108, 1.12]]
 VUR = [round(3.16 + k * P, 3) for k in range(-8, 7) if 0 <= 3.16 + k * P <= DANS_SON]
 ORTAK = {"kurgu": [[0, "dans"]], "cam": {"dans": CAM}, "titre": {"dans": 0.6}, "kar": {"dans": {"ece": ECE, "anne": ANNE}}, "vurus": VUR,
          "gren": [[0, 0.04]], "kapi": [[0, 0], [KAPI_AC0, 0], [KAPI_AC0 + 0.25, 0.25], [KAPI_AC1, 1]], "kapiKol": [[0, 0], [KAPI_TIK, 0], [KAPI_TIK + 0.08, 1], [KAPI_AC0 + 0.2, 0]]}
