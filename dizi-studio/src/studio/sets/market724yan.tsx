@@ -245,10 +245,11 @@ export const Market724YanReyon: React.FC<{ raflar?: number[][] }> = ({ raflar = 
     </g>
   );
 };
-export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0 }) => {
+export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number; icKara?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0, icKara = 0 }) => {
   const [ex, ez] = kenar(acik);
   const a = kanatAci(acik);
-  const ic = Math.min(1, acik * 6); // depo ışığı (aralıkta bile parlak)
+  // depo ışığı (aralıkta bile parlak); B13: icKara (0..1) depo içi zifiri karanlık (ampul sönük), kapı kanadı yine görünür
+  const ic = Math.min(1, acik * 6) * (1 - Math.max(0, Math.min(1, icKara)));
   const sec = 14 + Math.floor(frame / 30);
   // kanat poligonu
   const kanat = plW([[ex, 0, ez], [DX2, 0, WZ], [DX2, DH, WZ], [ex, DH, ez]]);

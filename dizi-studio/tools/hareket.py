@@ -36,7 +36,7 @@ def sst(a, b, t):
 # ------------------------------------------------------------------ karakter
 def karakter(id_, **kw):
     """İnsan gibi duran bir karakterin temel ayarları: yaylı hareket, doğal kollar, doğal duruş (ağırlık aktarımı), gevşek eller."""
-    q = {"id": id_, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "dogal": 1,
+    q = {"id": id_, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "elEgil": True, "dogal": 1,
          "elL": [[0, *GEVSEK_L]], "elR": [[0, *GEVSEK_R]], "elPozL": [[0, "acik"]], "elPozR": [[0, "acik"]], "nefes": [[0, 1.0]]}
     q.update(kw)
     return q
@@ -176,3 +176,101 @@ def yuz_kadraj(yer, olcek="yakin"):
     tablo = {"boy": (x, y - 520 * S, 1080 / (1.15 * 1000 * S)), "orta": (x, yuz_y + 260 * S, 1.0 / S * 1.05),
              "yakin": (x, yuz_y + 140 * S, 1.0 / S * 1.7), "cok_yakin": (x, yuz_y + 60 * S, 1.0 / S * 2.6)}
     return tuple(round(v, 3) for v in tablo[olcek])
+
+
+# ------------------------------------------------------------------ MARKET YAN DÜNYASI (sets/market724yan.tsx; Inserts18 "b8_market" görünüm "yan")
+# Kural (B13): market içi sahneler bu dünyada çekilir. Karakterler dünya konumunda (yerW [[t, X, Z, boy_m, havalanma]]),
+# kamera çekim başına gerçek konum+hedef+odak (yanKam). Böylece bakış yönü, derinlik, boy ve 180° kuralı kendiliğinden tutar.
+# Dünya (m): X doğu (+ekranda sağ, varsayılan kamerada), Y yukarı, Z kuzey (+derin). Tezgâh X -2.2..1.35, Z 0..0.65;
+# arka duvar Z 1.9; DEPO kapısı X 1.05..1.9 (arka duvarda); GİRİŞ (sürgülü cam) doğu duvarı X 5.4, Z -2.7..-1.1.
+# Reyonlar X -3.6..-1.4, Z -2.0 / -3.4. Dışarıdaki karakter (X > 5.4) yalnız giriş camından görünür.
+def yan_proj(kam, X, Y, Z):
+    """kam = (x, y, z, hx, hy, hz, f, roll, vy) -> ekran (px, py, derinlik). market724yan.yanP ile aynı hesap."""
+    x, y, z, hx, hy, hz, f = kam[:7]
+    roll = kam[7] if len(kam) > 7 else 0
+    vy = kam[8] if len(kam) > 8 else 960
+    th = math.atan2(hx - x, hz - z); SN, CS = math.sin(th), math.cos(th)
+    ph = math.atan2(hy - y, math.hypot(hx - x, hz - z)); PS, PC = math.sin(ph), math.cos(ph)
+    RS, RC = math.sin(math.radians(roll)), math.cos(math.radians(roll))
+    dx, dy, dz = X - x, Y - y, Z - z
+    fw = dx * SN + dz * CS
+    r = dx * CS - dz * SN
+    u, d = dy * PC - fw * PS, max(0.12, fw * PC + dy * PS)
+    sx, sy = f * r / d, f * u / d
+    return (540 + sx * RC - sy * RS, vy - (sx * RS + sy * RC), d)
+
+
+def yan_boy(kam, X, Z, boy):
+    """karakterin ekrandaki rig ölçeği (1000 = rig birimi 1:1); Inserts18 ile aynı (göz hizası boy·0.93)."""
+    d = yan_proj(kam, X, boy * 0.55, Z)[2]
+    return kam[6] * boy * 0.93 / d / 765 * 1000
+
+
+# ekrandaki rig ölçeği (film ölçekleri; büyük başlı çizgide baş ≈ 0,25 × ölçek px): boy = tam boy, genis_orta = dizden yukarı,
+# orta = belden yukarı (diyalog), yakin = baş-omuz (duygu), cok_yakin = yüz (şok). yuz_kadraj()'ın "yakin"ı burada "orta"dır.
+OLCEK_RIG = {"boy": 800, "genis_orta": 1200, "orta": 1700, "yakin": 2500, "cok_yakin": 3400}
+
+
+def yan_cek(X, Z, boy=1.62, olcek="orta", yon=(0.25, -1.0), d=2.6, yuz_y=700, yuz_x=540, kamY=None, roll=0):
+    """Bir karakteri (X, Z, boy) istenen ölçekte çeken kamera: yon = karakterden kameraya yatay yön (dx, dz; -Z = güney, önden),
+    d = kamera uzaklığı (m; uzun = yassı perspektif), yüz ekranda (yuz_x, yuz_y)'de. Dönüş: yanKam demeti (9 değer).
+    yuz_x 540'tan farklıysa hedef yana kaydırılır (kişi kadrajın bir yanında, baktığı yöne boşluk)."""
+    n = math.hypot(*yon); ux, uz = yon[0] / n, yon[1] / n
+    gy = boy * 0.9
+    cy = gy if kamY is None else kamY
+    cx, cz = X + ux * d, Z + uz * d
+    sz = OLCEK_RIG.get(olcek, olcek) if isinstance(olcek, str) else olcek
+    f = sz * 765 * d / (1000 * boy * 0.93)
+    # yana kaydırma: hedefi kameranın sağ eksenine göre ötele (ekranda yüz yuz_x'e gelsin)
+    kayma = (540 - yuz_x) * d / f
+    # kameranın bakışı b = (-ux, -uz); yanP: r = dx·CS - dz·SN, th = atan2(bx, bz) -> sağ eksen = (bz, -bx)
+    bx, bz = -ux, -uz
+    sagx, sagz = bz, -bx
+    hx, hz = X + sagx * kayma, Z + sagz * kayma
+    return tuple(round(v, 3) for v in (cx, cy, cz, hx, gy, hz, f, roll, yuz_y))
+
+
+def yan_kes(YK, t, kam):
+    """yanKam'da kesme: t'de yeni kurulum (önceki kurulum t-0,004'e kadar sürer)."""
+    if YK:
+        YK.append([R3(t - 0.004)] + list(YK[-1][1:]))
+    YK.append([R3(t)] + list(kam))
+
+
+def yan_it(YK, t, kam):
+    """yanKam'da motive kamera hareketi: son kurulumdan t'ye yumuşak geçiş."""
+    YK.append([R3(t)] + list(kam))
+
+
+def yan_yuru(q, t0, a, b, hiz=1.25, sure=None):
+    """dünya yürüyüşü: a=(X, Z) -> b, insan adımı ≈ 1,25 m/sn (ayak kaymaz; adım tempo frame/4 ile uyumlu). yerW ve yuru ekler."""
+    boy = q.get("_boy", 1.62)
+    m = math.hypot(b[0] - a[0], b[1] - a[1])
+    if sure is None:
+        sure = max(0.6, m / (hiz * boy / 1.62))
+    for u, w in ((0.0, 0.0), (0.18, 0.08), (0.5, 0.5), (0.82, 0.92), (1.0, 1.0)):
+        anahtar(q, "yerW", t0 + sure * u, round(a[0] + (b[0] - a[0]) * w, 3), round(a[1] + (b[1] - a[1]) * w, 3), boy, 0)
+    q.setdefault("yuru", []).append([R3(t0), R3(t0 + sure)])
+    return R3(t0 + sure)
+
+
+def yan_bakis(kam, kisi, hedef, boy=1.62, hboy=None):
+    """kisi (X, Z) hedefe (X, Y, Z) bakarken ekrandaki göz yönü (lookX, lookY, yaw): hedefin ekran konumu ile yüz arasındaki fark.
+    Kamera değişse de doğru yöne bakar; derinlikteki hedefte (ekranda üst üste) baş dönüşü (yaw) yanal farktan gelir."""
+    fx, fy, _ = yan_proj(kam, kisi[0], boy * 0.9, kisi[1])
+    hx, hy, _ = yan_proj(kam, *hedef)
+    dx, dy = hx - fx, hy - fy
+    # dünya yanal farkı: kişinin yüzünün baktığı (kameraya) eksende hedef ne kadar sağda
+    lx = max(-0.45, min(0.45, dx / 900))
+    ly = max(-0.3, min(0.45, dy / 1200))
+    return (round(lx, 3), round(ly, 3), round(lx * 0.8, 3))
+
+
+def yan_el_hedef(kimden, kime, el_rel, boy_kimden=1.62, boy_kime=1.62):
+    """İki karakter arası el teması (yan dünyası): kimden=(X, Z) karakterinin elini, kime=(X, Z) karakterinin rig-göreli
+    el_rel=(x, y) noktasına götüren hedef (kimden'in rig biriminde, elGoreli). Bilek tutma, el tutma, saç düzeltme için.
+    Rig birimi: göz hizası (boy·0,93 m) = 765 birim. Derinlik farkı küçükse (≤0,3 m) temas doğru oturur."""
+    u_f = 765 / (boy_kimden * 0.93)
+    u_t = 765 / (boy_kime * 0.93)
+    dx = (kime[0] - kimden[0]) * u_f
+    return (round(dx + el_rel[0] * u_f / u_t, 1), round(el_rel[1] * u_f / u_t, 1))

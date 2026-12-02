@@ -37,6 +37,14 @@ const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const patlaG = (p: Prm, tg: number): number => { let v = 0; for (const t of (p.patla ?? []) as number[]) { if (tg >= t && tg < t + 1.2) v = Math.max(v, Math.exp(-(tg - t) / 0.22)); } return v; };
 const camT = (cx: number, cy: number, z: number, sx = 0, sy = 0, r = 0) => `translate(${540 + sx}px, ${960 + sy}px) rotate(${r}deg) scale(${z}) translate(${-cx}px, ${-cy}px)`;
 const kar = (k: KarCiz | null) => (k ? <>{k.govde}{k.on}</> : null);
+/** kamera (cx, cy, z) dekor tuvalinin (1080×1920) içinde kalsın: görünen alan tuvali aşmaz; pay = titreme/sarsıntı genliği (ekran px) */
+export const kadrajSinir = (cx: number, cy: number, z: number, pay = 4, acik = true) => {
+  if (!acik) return { cx, cy, z };
+  const zMin = Math.max((1080 + 2 * pay) / 1080, (1920 + 2 * pay) / 1920);
+  const zz = Math.max(z, zMin);
+  const w = (540 + pay) / zz, h = (960 + pay) / zz;
+  return { cx: Math.min(1080 - w, Math.max(w, cx)), cy: Math.min(1920 - h, Math.max(h, cy)), z: zz };
+};
 const O = "#2b1d1a";
 const SVG: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }}>{children}</svg>
@@ -1087,35 +1095,56 @@ const MarketKasa13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, 
   </>
 );
 
-/* ---------- B13 P4: MEKTUP yakın planı: Sabri'nin el yazısı; satırlar ses ilerledikçe vurgulanır; Ece'nin parmakları kenarlarda */
+/* ---------- B13 P4: MEKTUP yakın planı: Sabri'nin el yazısı; satırlar ses ilerledikçe soldan sağa "yazılır".
+ *  Okunurluk (kullanıcı): telefonda okunur büyüklük (60 px, satır 76 px), okunan satırlar koyu ve tam opak kalır (soluk satır yok),
+ *  etkin satır bir ton koyu ve kalın. p.imzaParmak: sağ başparmak "Baban, Sabri" imzasına kayar; p.mTitrek: floresan titremesi
+ *  (sayfa bir an kararır); p.burus: başparmak kâğıdın kenarını buruşturur (kenar kıvrımı + titreme). */
 const Mektup13: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const sat = (p.satirlar ?? []) as [number, string][];
   const tit = 1.2 * Math.sin(tg * 23) + 0.8 * Math.sin(tg * 31);
+  const titrek = ((p.mTitrek ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b) ? (Math.floor(tg * 30) % 3 === 0 ? 0.45 : 0.2) : 0;
+  const burus = ((p.burus ?? []) as number[][]).reduce((m, [a, b]) => Math.max(m, tg >= a && tg < b + 0.6 ? Math.min(1, (tg - a) / 0.25) : 0), 0);
+  const ip = cl(kf1(p.imzaParmak, tg, 0));
+  const FONT = "Georgia, 'Times New Roman', serif";
+  const Y0 = 470, DY = 76;
   return (
     <SVG>
       <rect width={1080} height={1920} fill="#1c1e24" />
       <ellipse cx={540} cy={900} rx={760} ry={980} fill="#e8f0ff" opacity={0.07} />
       <g transform={`translate(0 ${tit}) rotate(-1.5 540 960)`}>
-        <rect x={110} y={260} width={860} height={1380} fill="#fbf6e6" stroke="#8a8270" strokeWidth={4} />
-        {new Array(22).fill(0).map((_, i) => <path key={i} d={`M 150 ${430 + i * 56} H 930`} stroke="#c8d4e8" strokeWidth={2} />)}
-        <path d="M 200 260 V 1640" stroke="#e8a0a0" strokeWidth={2} />
-        <text x={230} y={400} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={54} fill="#1e2a6a">Ece kızım,</text>
+        <rect x={110} y={260} width={860} height={1460} fill="#fbf6e6" stroke="#8a8270" strokeWidth={4} />
+        {/* katlanma izleri (zarftan çıktı) */}
+        <path d="M 110 745 H 970 M 110 1230 H 970" stroke="#d8cfb8" strokeWidth={3} />
+        {new Array(17).fill(0).map((_, i) => <path key={i} d={`M 150 ${Y0 + 14 + i * DY} H 930`} stroke="#c8d4e8" strokeWidth={2} />)}
+        <path d="M 200 260 V 1720" stroke="#e8a0a0" strokeWidth={2} />
+        <text x={230} y={390} fontFamily={FONT} fontStyle="italic" fontWeight={700} fontSize={64} fill="#16205e">Ece kızım,</text>
         {sat.map(([t, yazi], i) => {
-          const g = cl((tg - t) / 0.35);
-          const aktif = tg >= t && (i === sat.length - 1 || tg < sat[i + 1][0]);
-          return <text key={i} x={230} y={478 + i * 112} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={44} fill={aktif ? "#10184a" : "#3a4478"} opacity={0.25 + 0.75 * g}>{yazi}</text>;
+          const g = cl((tg - t) / 0.55);                 // satır soldan sağa yazılır
+          if (g <= 0) return null;
+          const aktif = i === sat.length - 1 ? tg >= t : tg >= t && tg < sat[i + 1][0];
+          return (
+            <g key={i}>
+              <clipPath id={`m13s${i}`}><rect x={220} y={Y0 + i * DY - 64} width={20 + 720 * g} height={84} /></clipPath>
+              <text x={230} y={Y0 + i * DY} fontFamily={FONT} fontStyle="italic" fontWeight={aktif ? 700 : 600} fontSize={60} fill={aktif ? "#0c1240" : "#1a2468"} clipPath={`url(#m13s${i})`}>{yazi}</text>
+            </g>
+          );
         })}
-        <text x={620} y={1560} fontFamily="'Segoe Script', 'Brush Script MT', Georgia, serif" fontStyle="italic" fontSize={50} fill="#1e2a6a">— Baban, Sabri</text>
+        <text x={430} y={Y0 + sat.length * DY + 70} fontFamily={FONT} fontStyle="italic" fontWeight={700} fontSize={62} fill="#16205e">— Baban, Sabri</text>
+        {burus > 0 ? <path d={`M 970 ${1120 + tit} q ${-26 * burus} 18 ${-8 * burus} 44 q ${-20 * burus} 16 0 40`} stroke="#b8ae96" strokeWidth={4} fill="none" /> : null}
       </g>
-      {/* Ece'nin parmakları (pembe oje) kâğıdın iki kenarında */}
-      {[-1, 1].map((sd) => (
-        <g key={sd} transform={`translate(${sd < 0 ? 96 : 984} ${1180 + tit}) scale(${sd < 0 ? 1 : -1} 1)`}>
-          <path d="M -120 60 Q -40 40 20 30 Q 44 26 46 44 Q 44 60 20 66 L -120 110 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
-          <path d="M -120 0 Q -30 -6 26 -10 Q 50 -10 50 8 Q 48 24 24 26 L -120 40 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
-          <ellipse cx={40} cy={0} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
-          <ellipse cx={36} cy={46} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
-        </g>
-      ))}
+      {/* Ece'nin parmakları (pembe oje) kâğıdın iki kenarında; sağ başparmak imzaya kayar */}
+      {[-1, 1].map((sd) => {
+        const bx = sd < 0 ? 96 : 984 - ip * 70, by = 1180 + tit + (sd > 0 ? ip * 470 + burus * 3 * Math.sin(tg * 60) : 0);
+        return (
+          <g key={sd} transform={`translate(${bx} ${by}) scale(${sd < 0 ? 1 : -1} 1)`}>
+            <path d="M -120 60 Q -40 40 20 30 Q 44 26 46 44 Q 44 60 20 66 L -120 110 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
+            <path d="M -120 0 Q -30 -6 26 -10 Q 50 -10 50 8 Q 48 24 24 26 L -120 40 Z" fill="#f0c8a8" stroke={O} strokeWidth={4} />
+            <ellipse cx={40} cy={0} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
+            <ellipse cx={36} cy={46} rx={9} ry={7} fill="#ff7fa6" stroke={O} strokeWidth={2} />
+          </g>
+        );
+      })}
+      {titrek > 0 ? <rect width={1080} height={1920} fill="#05070c" opacity={titrek} /> : null}
     </SVG>
   );
 };
@@ -1340,9 +1369,12 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
       </AbsoluteFill>
     );
   }
-  const [cx, cy, z] = kf(p.cam?.[view], tg, [540, 960, 1]);
+  const [cx0, cy0, z0] = kf(p.cam?.[view], tg, [540, 960, 1]);
   const tA = p.titre?.[view] ?? 1.5;
   const pg = view === "alt" || view === "kabin" || view === "kabinY" ? patlaG(p, tg) : 0;
+  // B13 (görüntü yönetmeni): KADRAJ SINIRI: dekor 1080×1920 tuvaldir; kamera tuvalin dışını (siyah boşluk) asla göstermez.
+  // Titreme/sarsıntı payı kadar içeride tutulur; gerekirse ölçek en az payı kapatacak kadar büyür. p.serbest[view] ile kapanır.
+  const { cx, cy, z } = kadrajSinir(cx0, cy0, z0, tA + 9 * pg + 26 * vg + 2, !(p.serbest?.[view]));
   const sx = tA * Math.sin(tg * 1.7) + 9 * pg * Math.sin(f * 2.3) + 26 * vg * Math.sin(f * 2.9), sy = tA * Math.sin(tg * 1.3 + 1) + 7 * pg * Math.sin(f * 1.9 + 1) + 20 * vg * Math.sin(f * 2.3 + 1);
   const K = (p.kar?.[view] ?? {}) as Prm;
   let eceQ = K.ece as Prm | undefined;

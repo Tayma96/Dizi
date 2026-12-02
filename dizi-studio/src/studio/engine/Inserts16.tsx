@@ -590,6 +590,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
       if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }
+      // B13 (görüntü yönetmeni): q.elEgil: el hedefleri gövde eğimiyle (egil) birlikte döner; eğilen karakterin eli yanağında/göğsünde kalır
+      if (q.elEgil && q.elGoreli && egil) [hx, hy] = rot([hx, hy], [piv[0], piv[1] - parmak], egil);
       if (dg) { const yon = side === "L" ? 1 : -1; hx += 3.5 * S * dg * Math.sin(tg * 1.07 + tohum + yon); hy += 3 * S * dg * Math.sin(tg * 1.31 + tohum * 2 + yon); }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
       // B13: yürürken kollar bacaklarla zıt fazda sallanır (el hedefine küçük salınım); poz serbest kollar için
       if (aralik(q.yuru, tg) && !q.kolSabit) { const ph = Math.sin(f / 4); hy += (side === "L" ? -1 : 1) * ph * 16 * S; hx += (side === "L" ? -1 : 1) * Math.abs(ph) * 4 * S; }
