@@ -684,10 +684,11 @@ const Ayna: React.FC<{ p: Prm; tg: number; f: number; ece: KarCiz | null }> = ({
   );
 };
 /* ---------- küçük telefon (yorganda / komodinde) */
-const TelKucuk: React.FC<{ x: number; y: number; s: number; rot: number; mod: string; hop: number; tg: number }> = ({ x, y, s, rot, mod, hop, tg }) => {
+const TelKucuk: React.FC<{ x: number; y: number; s: number; rot: number; mod: string; hop: number; tg: number; yat?: boolean }> = ({ x, y, s, rot, mod, hop, tg, yat }) => {
   const acik = mod !== "ters";
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <g transform={`translate(${x} ${y}) scale(${s} ${s * (yat ? 0.6 : 1)}) rotate(${rot})`}>
+      {yat ? <ellipse cx={10} cy={18} rx={92} ry={150} fill="#000" opacity={0.3} transform={`rotate(${-rot})`} /> : null}
       {acik ? <ellipse cx={0} cy={0} rx={190} ry={230} fill="#cfe8ff" opacity={0.18} /> : null}
       <rect x={-62} y={-122} width={124} height={244} rx={20} fill={acik ? "#14181c" : "#2a2e34"} stroke={O} strokeWidth={4} />
       {acik ? <>
@@ -721,6 +722,7 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
     pano = <g transform={`translate(${x + ex * S} ${y + ey * S}) rotate(-8)`}><rect x={-20} y={-70} width={150} height={190} rx={8} fill="#8a5a3a" stroke={O} strokeWidth={4} /><rect x={-8} y={-50} width={126} height={160} fill="#fbfbf4" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M 6 ${-26 + i * 26} h ${80 - (i % 2) * 24}`} stroke="#6a7a8a" strokeWidth={4} />)}<rect x={30} y={-80} width={50} height={20} rx={4} fill="#b8bec4" stroke={O} strokeWidth={3} /></g>;
   }
   const duvar = "#aab6b4", zem = "#8c9290";
+  const ax = K.anne ? kf((K.anne as Prm).yer, tg, [40])[0] : 40;
   return (
     <>
       <SVG>
@@ -752,22 +754,27 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         </g>
         </> : null}
         <PerdePanel x0={1180} x1={1900} y0={80} y1={1650} renk="#4f8a86" />
-        {/* refakatçi koltuğu */}
-        <path d="M -380 1180 Q -380 1020 -270 1010 L 120 1010 Q 220 1020 220 1180 L 230 1960 L -390 1960 Z" fill="#4a5058" stroke="#22262a" strokeWidth={8} />
-        <path d="M -350 1060 Q -80 1040 200 1060" stroke="#5a6068" strokeWidth={8} fill="none" />
+        {/* refakatçi koltuğu (sırt: annenin omuz hizası; açık vinil, kıyafetten ayrışır) */}
+        <path d={`M ${ax - 300} 1330 Q ${ax - 300} 1160 ${ax - 200} 1150 L ${ax + 200} 1150 Q ${ax + 290} 1160 ${ax + 290} 1330 L ${ax + 300} 1960 L ${ax - 310} 1960 Z`} fill="#6f8e90" stroke="#2e3e40" strokeWidth={8} />
+        <path d={`M ${ax - 270} 1200 Q ${ax} 1185 ${ax + 260} 1200`} stroke="#86a4a6" strokeWidth={8} fill="none" />
         {/* komodin */}
-        <rect x={230} y={1300} width={150} height={290} rx={6} fill="#c8bca8" stroke="#6a5e4c" strokeWidth={5} />
-        <rect x={222} y={1290} width={166} height={24} rx={6} fill="#d8ccb8" stroke="#6a5e4c" strokeWidth={4} />
-        <path d="M 245 1420 H 365" stroke="#6a5e4c" strokeWidth={4} /><circle cx={305} cy={1395} r={7} fill="#6a5e4c" />
-        <rect x={250} y={1240} width={44} height={52} rx={6} fill="#e8f0f2" opacity={0.8} stroke="#8a9a9c" strokeWidth={3} />
-        {telK !== "yok" ? <TelKucuk x={330} y={1282} s={0.5} rot={78} mod={telK} hop={0} tg={tg} /> : null}
+        <rect x={262} y={1300} width={150} height={290} rx={6} fill="#c8bca8" stroke="#6a5e4c" strokeWidth={5} />
+        <rect x={254} y={1290} width={166} height={24} rx={6} fill="#d8ccb8" stroke="#6a5e4c" strokeWidth={4} />
+        <path d="M 277 1420 H 397" stroke="#6a5e4c" strokeWidth={4} /><circle cx={337} cy={1395} r={7} fill="#6a5e4c" />
+        <rect x={282} y={1240} width={44} height={52} rx={6} fill="#e8f0f2" opacity={0.8} stroke="#8a9a9c" strokeWidth={3} />
+        {telK !== "yok" ? <TelKucuk x={362} y={1282} s={0.5} rot={78} yat mod={telK} hop={0} tg={tg} /> : null}
       </SVG>
       {kar(C.anne ?? null)}
       <SVG>
         {/* koltuğun oturağı ve kolçakları annenin önünde: oturur görünür */}
-        <path d="M -400 1500 Q -60 1460 250 1500 L 260 1960 L -410 1960 Z" fill="#4a5058" stroke="#22262a" strokeWidth={8} />
-        <path d="M -400 1500 Q -60 1470 250 1500" stroke="#5e646c" strokeWidth={10} fill="none" />
-        {[-430, 190].map((x) => <rect key={x} x={x} y={1330} width={90} height={640} rx={36} fill="#40464e" stroke="#22262a" strokeWidth={8} />)}
+        <path d={`M ${ax - 300} 1600 Q ${ax} 1570 ${ax + 290} 1600 L ${ax + 300} 1960 L ${ax - 310} 1960 Z`} fill="#62807f" stroke="#2e3e40" strokeWidth={8} />
+        {[ax - 330, ax + 240].map((x) => <rect key={x} x={x} y={1555} width={90} height={420} rx={30} fill="#5a7676" stroke="#2e3e40" strokeWidth={8} />)}
+        {/* dizler + baldırlar (oturur) */}
+        {[-1, 1].map((sg) => <g key={sg}>
+          <rect x={ax + sg * 62 - 46} y={1640} width={92} height={260} rx={30} fill="#3b3036" stroke={O} strokeWidth={5} />
+          <ellipse cx={ax + sg * 62} cy={1632} rx={74} ry={58} fill="#43363e" stroke={O} strokeWidth={5} />
+          <ellipse cx={ax + sg * 66} cy={1905} rx={64} ry={26} fill="#2a2022" stroke={O} strokeWidth={4} />
+        </g>)}
       </SVG>
       <SVG>
         <rect x={ODA_YATAK.x0} y={880} width={ODA_YATAK.x1 - ODA_YATAK.x0} height={46} rx={18} fill="#6a7278" stroke="#3a4248" strokeWidth={6} />
@@ -779,7 +786,7 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         {[0, 1, 2].map((i) => <path key={i} d={`M ${450 + i * 180} ${yorganY + 90} q 24 90 -10 200`} stroke="#94a0ac" strokeWidth={6} fill="none" />)}
         <rect x={320} y={1560} width={640} height={70} rx={14} fill="#6a7278" stroke="#3a4248" strokeWidth={6} />
         <rect x={350} y={1630} width={22} height={200} fill="#4a5258" /><rect x={908} y={1630} width={22} height={200} fill="#4a5258" />
-        {tyOn > 0.5 ? <TelKucuk x={tx} y={ty} s={0.62} rot={trot} mod={tm} hop={hop} tg={tg} /> : null}
+        {tyOn > 0.5 ? <TelKucuk x={tx} y={ty} s={0.62} rot={trot} yat mod={tm} hop={hop} tg={tg} /> : null}
       </SVG>
       {yatak && C.ece ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: `polygon(-3000px -3000px, 4000px -3000px, 4000px ${yorganY - 12}px, -3000px ${yorganY - 12}px)` }}>{C.ece.on}</div> : null}
       {!yatak ? <><SVG>{D ? <Direk {...D} /> : null}</SVG>{kar(C.ece ?? null)}</> : null}
