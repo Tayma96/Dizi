@@ -486,3 +486,9 @@ Harmanalyalım biraz, ece gözetim odasında gözlerini fps olarak açar bakar a
 Bunlar kötü, 11. Bölüm çok kısa ona 1 dk daha eklicez, ece lavaboya gitmek için kalksın, koridorda fps şekilde yürüyelim, hastane koridoru ürkütücü olmalı, solda hemşire masası, o ilk parçadaki hemşire daha iyi misin diye sorsun, ece evet sanırım desin, lavabonun kapısının karşısındaki kapı baska bir hastanın odası olsun, içeriden yardım edin diye bağırış gelsin, orda sorabiliriz aslında girsin mi girmesin mi? Diye 
 
 Senarist yardımcısı yardım et doğaçlama serbest napalım?
+
+## Bölüm 12 (FİNAL; dosyalar 724-13-*): başlangıç (2 Aralık 2026)
+- Kullanıcı: "12. Bölüm senaryoyu yazcaz bekle". Senaryoyu kullanıcı yazıyor; `b12-senaryo-onerileri.md` yalnız fikir deposu.
+- Doğaçlama: serbest (kullanıcının metni ve replikleri aynen; her doğaçlama bildirilir).
+- B11 seçim kartının (girsin mi / girmesin mi) sonucu: kullanıcı yazacak.
+- Ses tavanı: parça başına 1.000 kredi.
