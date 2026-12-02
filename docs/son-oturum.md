@@ -95,3 +95,4 @@
 - Sesler: `public/voice/724-13-p1-ses/` (Ece; 265 kr) + efektler `efekt/b13_*` (90 kr). Kalan ~3.441.
 - Motor: `engine/b13.tsx` (Insert22 "b13_wc": acil=B11 son FPS karesi + damga, koridorOn=2D koridor (KoridorFPS govdeYok), wc, kabin, alt). b12.tsx'te KoridorFPS export + govdeYok.
 - Üretici: `tools/b13_p1.py` → `public/episodes/724-13-p1.json`. Render: out/724-13-p1-ham.mp4 → −14 LUFS → bolumler/724-13-p1.mp4.
+- **B12 bitti (2 Aralık 2026, kullanıcı: "3 parça hâlinde tam bitmiş hâli"):** bolumler/724-13-p1.mp4 (57,7 sn, WC), 724-13-p2.mp4 (78,1 sn, oda/sabah/avukat), 724-13-p3.mp4 (42,1 sn, Elif kavgası). Toplam 2:58. Üreticiler tools/b13_p1.py, b13_p2.py, b13_p3.py; motor engine/b13.tsx; Inserts16'da kol koruması, yamuk, tokatIz, burunTers; Character'da sivBitti=2 (soluk iz). Parça 4 yapılmadı (kullanıcı: gerek yok). Kalan kredi ~2.070.
