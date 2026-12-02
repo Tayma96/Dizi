@@ -28,7 +28,7 @@ def sst(a, b, t):
 KALCA = [(0.0, -10, "Y"), (0.35, 16, "Y"), (0.55, -18, "S"), (0.75, 18, "S"), (0.95, -6, "Y"), (1.1, -22, "S"), (1.35, -14, "Y"),
          (1.65, -10, "Y"), (1.95, 4, "Y"), (2.2, 12, "Y"), (2.45, 0, "Y"), (2.68, -24, "S"), (3.16, 26, "S"), (3.55, -26, "S"),
          (3.92, 10, "Y"), (4.1, -8, "S"), (4.45, 12, "Y"), (4.83, -14, "S"), (5.25, 14, "S"), (5.67, -12, "S"), (6.0, 0, "Y")]
-SERT = [t for t, _, k in KALCA if k == "S"]
+SERT = [t for t, _, k in KALCA if k == "S"] + [1.42, 1.62, 1.82]
 
 
 def kalca(t):
@@ -53,7 +53,7 @@ BEL_L, BEL_R = (-118, -472), (118, -472)
 SEG = [(0.00, BEL_L, (150, -790), "tut", "acik"),        # el yüz yanında sallanır
        (0.30, BEL_L, BEL_R, "tut", "tut"),                # eller belde
        (1.00, (-205, -430), (205, -430), "acik", "acik"),  # kırbaç: kollar gevşek aşağı-dışa, saç savrulur
-       (1.30, (-40, -620), (40, -620), "acik", "acik"),   # göğüste eller: ovuşturma/alkış
+       (1.30, (-30, -560), (30, -560), "acik", "acik"),   # öne uzanır, önde (göğüs hizasında) şaklatır
        (1.90, (-150, -650), (150, -650), "acik", "acik"),  # jazz hands (yükselir)
        (2.50, BEL_L, (150, -700), "tut", "acik"),         # hazırlık: kol kalkmaya başlar
        (2.62, BEL_L, (95, -862), "tut", "isaret"),        # SERT: kol dimdik yukarı
@@ -61,7 +61,8 @@ SEG = [(0.00, BEL_L, (150, -790), "tut", "acik"),        # el yüz yanında sall
        (3.95, (-150, -830), (150, -830), "acik", "acik"),  # eller başın yanında, baş geride
        (4.48, (-110, -600), (110, -600), "acik", "acik"),  # göğüste gevşek bilek çırpma
        (5.78, BEL_L, BEL_R, "tut", "tut")]
-GECIS = {2.62: 0.07}                                       # sert geçişler
+GECIS = {2.62: 0.07}
+ALKIS = [1.42, 1.62, 1.82]                                  # şaklatma anları (vuruş + yarım vuruş)                                       # sert geçişler
 
 
 def kol(t):
@@ -78,12 +79,19 @@ def kol(t):
     s, d = a[0], darbe(t)
     if s == 0.00:
         Rr[0] += 20 * math.sin(t * 2 * math.pi * 5)
-    elif s == 1.30:                                        # ovuşturma: küçük daireler, sekizlikte alkış
-        ac = 0.5 + 0.5 * math.cos((t - 1.3) * 2 * math.pi / (P / 2))
-        L[0] -= 34 * ac
-        Rr[0] += 34 * ac
-        L[1] += 10 * math.sin(t * 14)
-        Rr[1] -= 10 * math.sin(t * 14)
+    elif s == 1.30:                                        # öne uzanıp şaklatma: eller açılır, vuruşta "şak" diye birleşir
+        ac = 1.0
+        for c in ALKIS:
+            if c - 0.14 <= t < c:
+                ac = 1 - sst(c - 0.06, c, t)            # son 0,06 sn'de sert kapanış
+            elif c <= t < c + 0.08:
+                ac = 0.0
+            elif c + 0.08 <= t < c + 0.2:
+                ac = sst(c + 0.08, c + 0.2, t)
+        L[0] -= 70 * ac
+        Rr[0] += 70 * ac
+        L[1] -= 30 * (1 - ac)
+        Rr[1] -= 30 * (1 - ac)
     elif s == 1.90:                                        # jazz: açılarak yükselir + titrer
         up = sst(1.9, 2.4, t)
         L[0] -= 30 * up
@@ -106,7 +114,7 @@ def kol(t):
     return [round(v, 1) for v in L], [round(v, 1) for v in Rr], a[3], a[4]
 
 
-YER, EGIL, TILT, OMUZ, BAK, ELL, ELR, EZ, POZL, POZR = [], [], [], [], [], [], [], [], [], []
+YER, EGIL, TILT, OMUZ, BAK, ELL, ELR, EZ, POZL, POZR, BACAK = [], [], [], [], [], [], [], [], [], [], []
 for n in range(int(SON * FPS) + 1):
     t = n / FPS
     hx = kalca(t)
@@ -117,8 +125,14 @@ for n in range(int(SON * FPS) + 1):
         b = 3.16 + k * P
         if b <= t < b + 0.3:
             ritim = max(ritim, math.exp(-(t - b) / 0.1))
-    y = 1840 + 5 * ritim + 12 * d
-    YER.append([R3(t), round(540 + hx, 1), round(y, 1), 1500])
+    one = sst(1.25, 1.4, t) * (1 - sst(1.85, 2.0, t))      # öne uzanma
+    y = 1840 + 5 * ritim + 12 * d + 60 * one
+    YER.append([R3(t), round(540 + hx, 1), round(y, 1), round(1500 + 90 * one)])
+    # ağırlık aktarımı: kalça kayarken ayaklar yerde kalır (bacaklar kalçadan döner), yük almayan bacak dışa açılır
+    a = math.degrees(math.atan2(hx / 1.5, 350))
+    serbestL = 4 * sst(4, 18, hx)                          # yük sağdaysa sol bacak serbest
+    serbestR = -4 * sst(4, 18, -hx)
+    BACAK.append([R3(t), round(a + serbestL, 2), round(a + serbestR, 2)])
     # gövde kalçaya karşı eğilir: kalça sola giderken omuzlar sağa (egil + = saat yönü)
     eg = 0.24 * hx
     if 1.0 <= t < 1.4:
@@ -128,7 +142,7 @@ for n in range(int(SON * FPS) + 1):
     TILT.append([R3(t), round(tl, 2)])
     OMUZ.append([R3(t), round(-0.5 * ritim - 0.9 * d, 3)])
     EZ.append([R3(t), round(0.02 * ritim + 0.05 * d, 4)])
-    by = -0.25 if 3.97 <= t < 4.45 else 0.05
+    by = -0.25 if 3.97 <= t < 4.45 else (0.05 + 0.25 * one)
     BAK.append([R3(t), round(-0.004 * hx, 3), by, round(-0.003 * hx, 3)])
     L, Rr, pl, pr = kol(t)
     ELL.append([R3(t), *L])
@@ -139,7 +153,7 @@ for n in range(int(SON * FPS) + 1):
         POZR.append([R3(t), pr])
 
 ECE = {"id": "ece_badi_guzel", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "sacDagin": 0.3,
-       "yer": YER, "egil": EGIL, "tilt": TILT, "omuzDus": OMUZ, "bak": BAK, "elL": ELL, "elR": ELR, "elPozL": POZL, "elPozR": POZR, "ezil": EZ,
+       "yer": YER, "bacakRot": BACAK, "egil": EGIL, "tilt": TILT, "omuzDus": OMUZ, "bak": BAK, "elL": ELL, "elR": ELR, "elPozL": POZL, "elPozR": POZR, "ezil": EZ,
        "duygu": [[0, "mutlu"], [1.3, "gulen"], [1.9, "mutlu"], [3.95, "gulen"], [4.5, "mutlu"]],
        "agzi": [[0.0, 0.3], [2.0, 2.45], [4.0, 4.35]], "nefes": [[0, 1.6]],
        "gozKis": [[0, 0, 0], [1.3, 0.35, 0.35], [1.85, 0, 0], [3.97, 0.45, 0.45], [4.45, 0, 0]]}
