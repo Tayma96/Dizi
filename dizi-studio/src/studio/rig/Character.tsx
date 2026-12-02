@@ -1202,7 +1202,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         const yg = look.sakalYogun ?? 0.75;
         const c = look.sakalRenk ?? look.hair.color;
         const dis = look.yuzSekli === "net" ? `M ${114 + dx} 211 Q ${115 + dx} 248 ${130 + dx} 270 Q ${156 + dx} 308 ${200 + dx} 322 Q ${244 + dx} 308 ${270 + dx} 270 Q ${285 + dx} 248 ${286 + dx} 211` : `M ${113 + dx} 214 Q ${113 + dx} 266 ${132 + dx} 292 Q ${156 + dx} 322 ${200 + dx} 330 Q ${244 + dx} 322 ${268 + dx} 292 Q ${288 + dx} 262 ${288 + dx} 196`;
-        const ic = `Q ${288 + dx} 214 ${282 + dx} 214 Q ${272 + dx} 246 ${252 + dx} 268 Q ${240 + dx} 278 ${234 + dx} 286 Q ${220 + dx} 298 ${200 + dx} 300 Q ${180 + dx} 298 ${166 + dx} 286 Q ${160 + dx} 278 ${148 + dx} 268 Q ${128 + dx} 246 ${118 + dx} 214 Z`;
+        const ic = `Q ${288 + dx} 214 ${282 + dx} 214 Q ${272 + dx} 246 ${252 + dx} 268 Q ${240 + dx} 278 ${234 + dx} 286 Q ${220 + dx} 287 ${200 + dx} 287 Q ${180 + dx} 287 ${166 + dx} 286 Q ${160 + dx} 278 ${148 + dx} 268 Q ${128 + dx} 246 ${118 + dx} 214 Z`;
         const tel: React.ReactNode[] = [];
         for (let i = 0; i < 70; i++) {
           const u = (i * 0.6180339) % 1, v = ((i * 0.7548776) % 1);
@@ -1221,8 +1221,6 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             {tel}
             {/* bıyık: ince, dudak üstünde; ağız köşelerinden sakala bağlanır */}
             <path d={`M ${170 + dx} 271 Q ${186 + dx} 260 ${200 + dx} 262 Q ${214 + dx} 260 ${230 + dx} 271 L ${227 + dx} 274 Q ${200 + dx} 268 ${173 + dx} 274 Z`} fill={c} opacity={0.7 * yg} />
-            {/* dudak altı tutam */}
-            <path d={`M ${190 + dx} 300 Q ${200 + dx} 310 ${210 + dx} 300 L ${206 + dx} 306 Q ${200 + dx} 310 ${194 + dx} 306 Z`} fill={c} opacity={0.6 * yg} />
           </g>
         );
       })() : null}
