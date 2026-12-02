@@ -65,6 +65,13 @@
   - Vuruşta hit-stop, sarsıntı ve flaş kullanılır (`vur`).
   - Ses −14 LUFS.
 
+## 7b. Ses seçimi (kullanıcı, 2 Aralık 2026)
+- **Efektlerde ElevenLabs öncelikli.** Kütüphanedeki ElevenLabs dışı sesler (sentez/CC0) az kullanılır; bazıları kötü duyuluyor. Kullanılırsa kısa, küçük ve yerinde olur (uzun döngüler, tiz sentez efektleri yok).
+- Yeni efekt gerekiyorsa `tools/elevenlabs.py efekt` ile kuru tahmin + üretim (bölüm kredi onayı içinde).
+
+## 1b. Doğaçlama (senarist yardımcısı)
+- Ölü sahne yok. Boşluklar yapmacıklıktan uzak, gerçek insan davranışından doğan komik doğaçlamalarla ya da korku unsurlarıyla (ses, gölge, eşya tepkisi) doldurulur. Anime efekti yok.
+
 ## 8. Teslim öncesi kontrol listesi (render'dan ÖNCE)
 Her çekimin **başı, ortası ve sonu** küçük kontakta (`tools/kareler.mjs`) kontrol edilir:
 1. Eksik veya kopuk uzuv, havada el, yüze giren el, iç içe giren karakter var mı?
