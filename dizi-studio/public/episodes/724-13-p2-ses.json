@@ -1,0 +1,150 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p2-ses",
+ "episodeNo": 12,
+ "title": "B12 P2 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ece, telefonun çaldı kızım. Sabri Abi yazıyordu, açmadım, haberin olsun.",
+     "tags": "[sleepy, warm]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Siktir et anne.",
+     "tags": "[exhausted, irritated]"
+    },
+    {
+     "type": "line",
+     "who": "doktor724",
+     "emotion": "notr",
+     "text": "Hastamız bugün nasılmış?",
+     "tags": "[tired, routine]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Gayet iyiyim, bir şeyim yok.",
+     "tags": "[flat, dismissive]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Gece gece be abi...",
+     "tags": "[annoyed, muttering]"
+    },
+    {
+     "type": "line",
+     "who": "avukat724",
+     "emotion": "notr",
+     "text": "Ece Hanım'la mı görüşüyorum?",
+     "tags": "[formal, calm]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet, siz kimsiniz?",
+     "tags": "[suspicious]"
+    },
+    {
+     "type": "line",
+     "who": "avukat724",
+     "emotion": "notr",
+     "text": "Ece Hanım, ben Avukat Haydar. Sabri Bey'in avukatıyım.",
+     "tags": "[formal]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Sabri Abi'nin avukatı mı?",
+     "tags": "[surprised]"
+    },
+    {
+     "type": "line",
+     "who": "avukat724",
+     "emotion": "notr",
+     "text": "Sabri Bey'i kaybettik, Ece Hanım. Vasiyeti olarak marketi size devretmek istediğini belirtmişti. Müsaitseniz yüz yüze görüşelim.",
+     "tags": "[solemn, formal]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne? Kaybettiniz mi? Nerede kaybettiniz?",
+     "tags": "[confused, alarmed]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne? Kaybettiniz mi? Nerede kaybettiniz?",
+     "tags": "[baffled, rising panic]"
+    },
+    {
+     "type": "line",
+     "who": "avukat724",
+     "emotion": "notr",
+     "text": "Vefat etti, Ece Hanım.",
+     "tags": "[patient, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "O... olur. Hastanedeyim.",
+     "tags": "[stunned, stammering]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ne oluyor kız?",
+     "tags": "[curious, alarmed]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Müdürüm ölmüş.",
+     "tags": "[stunned, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Mekânı cennet olsun...",
+     "tags": "[sad, soft]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Marketimiz mi oldu?",
+     "tags": "[excited, hushed]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Marketimiz mi oldu?",
+     "tags": "[sudden greedy excitement, whispering]"
+    }
+   ]
+  }
+ ]
+}
