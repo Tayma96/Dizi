@@ -668,12 +668,12 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const sobbing = emo === "agliyor" ? Math.max(0, Math.sin(frame / 4)) * 3 : 0;
   const sway = Math.sin((frame + seed * 7) / 40) * 1.2;
   const walking = pose.body === "walk";
-  const walkPhase = walking ? Math.sin(frame / 5) : 0;
+  const walkPhase = walking ? Math.sin(frame / 4) : 0;   // B13: adım temposu biraz hızlı (ayak kayması azalır)
   // koşu: döngü 0.6 sn (iki adım); basışta gövde aşağı, havada yukarı
   const running = pose.body === "kos";
   const runPh = running ? pose.kosPh ?? ((frame + (pose.kosFaz ?? 0)) * 2 * Math.PI) / (0.6 * fps) : 0;
   const runU = Math.sin(runPh);
-  const bob = walking ? Math.abs(Math.cos(frame / 5)) * -8 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
+  const bob = walking ? Math.abs(Math.cos(frame / 4)) * -7 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
 
   // --- face state ---
   const yaw = pose.yaw ?? 0;
@@ -1007,7 +1007,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     }
     const leg = (side: number) => {
       const hx = side < 0 ? 172 : 228;
-      const rot = walking ? walkPhase * 16 * side : running ? runU * 28 * side : pose.legRot ? pose.legRot[side < 0 ? 0 : 1] : 0;
+      const rot = walking ? walkPhase * 9.5 * side : running ? runU * 28 * side : pose.legRot ? pose.legRot[side < 0 ? 0 : 1] : 0;
       return (
         <g key={side} transform={`rotate(${rot} ${hx} 600)`}>
           {out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" ? (

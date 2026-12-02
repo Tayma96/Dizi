@@ -878,7 +878,7 @@ const Salon13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCi
       <SVG>
         <Ev724SalonBG frame={f} odaKapi={kf1(p.salonKapi, tg, 0)} saat={[19, 40]} />
         {sand.map((x, i) => (
-          <g key={i} transform={`translate(${x} -120)`}>
+          <g key={i} transform={`translate(${x} 80)`}>
             <path d="M -120 1560 L -110 1140 Q 0 1110 110 1140 L 120 1560" fill="none" stroke="#7a5034" strokeWidth={26} strokeLinejoin="round" />
             <path d="M -110 1140 Q 0 1110 110 1140" stroke="#9a6a44" strokeWidth={10} fill="none" />
             {[1220, 1300].map((y) => <path key={y} d={`M -112 ${y} Q 0 ${y - 22} 112 ${y}`} stroke="#7a5034" strokeWidth={16} fill="none" />)}
@@ -963,12 +963,16 @@ const Belge13: React.FC<{ p: Prm; tg: number; sabri: KarCiz | null }> = ({ p, tg
       <SVG>
         <g transform={`translate(${dx} ${dy}) rotate(-3 540 960)`}>
           <path d="M 700 690 q -18 -40 4 -60 q 22 -16 34 8 l 0 120" stroke="#9aa0a8" strokeWidth={7} fill="none" strokeLinecap="round" />
-          {/* annenin elleri (alt köşeler): hırka kolu + parmaklar kağıdı tutar */}
+          {/* annenin elleri: kâğıdın iki yan kenarını tutar; hırka manşeti + el sırtı + kâğıdın üstüne basan başparmak (parmaklar altta) */}
           {[-1, 1].map((sd) => (
-            <g key={sd} transform={`translate(${sd < 0 ? 158 : 922} 1250) rotate(${sd < 0 ? -18 : -18}) scale(${sd} 1)`}>
-              <path d="M -170 420 L -60 60 L 60 110 L -20 420 Z" fill="#7a3a4a" stroke={O} strokeWidth={5} />
-              <path d="M -60 60 Q -40 -10 10 -30 Q 50 -40 70 -10 Q 80 30 60 110 Z" fill={ten} stroke={O} strokeWidth={5} />
-              {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${6 + i * 6} ${-28 + i * 12} q 34 -8 52 6`} stroke={O} strokeWidth={4} fill="none" />)}
+            <g key={sd} transform={`translate(${sd < 0 ? 84 : 996} 1230) scale(${-sd} 1) rotate(-8)`}>
+              <path d="M -230 330 L -120 70 L -10 120 L -90 380 Z" fill="#7a3a4a" stroke={O} strokeWidth={5} strokeLinejoin="round" />
+              <path d="M -128 74 L -4 126" stroke="#5a2634" strokeWidth={14} strokeLinecap="round" />
+              <path d="M -120 70 Q -128 10 -96 -20 Q -60 -48 -14 -40 Q 18 -32 24 0 Q 26 40 6 80 Q -10 112 -10 120 Z" fill={ten} stroke={O} strokeWidth={5} strokeLinejoin="round" />
+              {[0, 1, 2].map((i) => <path key={i} d={`M ${-92 + i * 26} ${-30 + i * 2} q 6 -10 14 -2`} stroke={O} strokeWidth={3.5} fill="none" opacity={0.55} />)}
+              <path d="M 4 -30 Q 40 -62 78 -54 Q 98 -48 92 -34 Q 84 -22 54 -24 Q 30 -18 18 -4 Z" fill={ten} stroke={O} strokeWidth={5} strokeLinejoin="round" />
+              <ellipse cx={80} cy={-42} rx={11} ry={8} fill="#e8b8a0" stroke={O} strokeWidth={2.5} />
+              <path d="M -60 20 Q -40 40 -20 30" stroke="#c88e70" strokeWidth={4} fill="none" opacity={0.7} />
             </g>
           ))}
         </g>
