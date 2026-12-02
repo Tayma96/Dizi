@@ -175,6 +175,12 @@ export type Look = {
     accent?: string;
   };
   glasses?: string;
+  /** gözlük biçimi: "aviator" (vintage damla cam, ince metal çerçeve, degrade cam) */
+  gozlukStil?: "aviator";
+  gozlukCerceve?: string;
+  gozlukCam?: string;
+  /** ince gerçekçi gölgelendirme (elmacık, burun yanı, göz kapağı kıvrımı, ince göz altı, alın parlaması) */
+  gercekci?: boolean;
   /** B11 P3: hasta önlüğü (renk): bol, kısa kollu, benekli, boyunda bağcık; altındaki giysiyi örter */
   hastaOnlugu?: string;
   /** B11: başın üstüne itilmiş okuma gözlüğü (çerçeve rengi) */

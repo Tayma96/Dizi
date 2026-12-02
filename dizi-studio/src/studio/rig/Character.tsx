@@ -1267,6 +1267,20 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         </g>
       ) : null}
       {look.mole ? <circle cx={236 + dx} cy={262} r={3} fill="#5a3a2a" /> : null}
+      {look.gercekci ? (
+        <g pointerEvents="none">
+          {/* elmacık altı gölgesi, burun yanı, göz kapağı kıvrımı, ince göz altı, alın parlaması */}
+          <ellipse cx={136 + dx} cy={238} rx={10} ry={24} fill="#7a4a30" opacity={0.06} transform={`rotate(-18 ${136 + dx} 238)`} />
+          <ellipse cx={264 + dx} cy={238} rx={10} ry={24} fill="#7a4a30" opacity={0.06} transform={`rotate(18 ${264 + dx} 238)`} />
+          <path d={`M ${192 + dx * 1.3} 206 Q ${188 + dx * 1.3} 222 ${190 + dx * 1.3} 236`} stroke="#8a5a40" strokeWidth={5} opacity={0.12} fill="none" strokeLinecap="round" />
+          {[160, 240].map((x, i) => <g key={x}>
+            <path d={`M ${x + dx - 22} ${183} Q ${x + dx} ${175} ${x + dx + 22} ${183}`} stroke={OUT} strokeWidth={1.6} opacity={0.22} fill="none" strokeLinecap="round" />
+            <path d={`M ${x + dx - (i ? 6 : 16)} ${214} Q ${x + dx} ${219} ${x + dx + (i ? 16 : 6)} ${214}`} stroke="#8a5a40" strokeWidth={1.8} opacity={0.35} fill="none" strokeLinecap="round" />
+          </g>)}
+          <ellipse cx={186 + dx} cy={118} rx={30} ry={10} fill="#ffffff" opacity={0.12} />
+          <ellipse cx={204 + dx * 1.3} cy={232} rx={6} ry={4} fill="#ffffff" opacity={0.2} />
+        </g>
+      ) : null}
       {look.alinBen ? <circle cx={246 + dx} cy={133} r={1.8} fill="#9a6450" opacity={0.9} /> : null}
       {look.genisBurun ? (
         <g stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.75}>
@@ -1495,7 +1509,24 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d={`M ${196 + dx} 82 q -4 -16 6 -24`} />
         </g>
       ) : null}
-      {look.glasses ? (
+      {look.gozlukStil === "aviator" ? (() => {
+        // vintage aviator: ince altın metal çerçeve, damla camlar (üstte mor-pembe, aşağı doğru açılan degrade), çift köprü, saplar
+        const cer = look.gozlukCerceve ?? "#b8964a", cam = look.gozlukCam ?? "#7a5a9a";
+        const gid = `avg${(pose.seed ?? 0)}`;
+        const lens = (cx: number, sg: number) => `M ${cx - sg * 36} ${180} C ${cx - sg * 40} ${206} ${cx - sg * 30} ${230} ${cx - sg * 4} ${232} C ${cx + sg * 18} ${232} ${cx + sg * 30} ${216} ${cx + sg * 30} ${196} C ${cx + sg * 30} ${184} ${cx + sg * 24} ${177} ${cx + sg * 10} ${177} L ${cx - sg * 26} ${176} C ${cx - sg * 32} ${176} ${cx - sg * 36} ${177} ${cx - sg * 36} ${180} Z`;
+        return (
+          <g>
+            <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={cam} stopOpacity={0.88} /><stop offset="0.55" stopColor={cam} stopOpacity={0.55} /><stop offset="1" stopColor="#f0c8d8" stopOpacity={0.25} /></linearGradient></defs>
+            {[[160, 1], [240, -1]].map(([cx, sg]) => <g key={cx}>
+              <path d={lens(cx + dx, sg)} fill={`url(#${gid})`} stroke={cer} strokeWidth={3.2} />
+              <path d={`M ${cx + dx - sg * 22} ${186} Q ${cx + dx - sg * 8} ${181} ${cx + dx + sg * 8} ${184}`} stroke="#ffffff" strokeWidth={3} opacity={0.55} fill="none" strokeLinecap="round" />
+            </g>)}
+            <path d={`M ${196 + dx} 183 Q ${200 + dx} 179 ${204 + dx} 183 M ${190 + dx} 176 L ${210 + dx} 176`} stroke={cer} strokeWidth={3} fill="none" />
+            <path d={`M ${124 + dx} 182 L 110 186 M ${276 + dx} 182 L 290 186`} stroke={cer} strokeWidth={3} fill="none" />
+            <path d={`M ${126 + dx} 179 L ${274 + dx} 179`} stroke={cer} strokeWidth={0} />
+          </g>
+        );
+      })() : look.glasses ? (
         <g fill="none" stroke={look.glasses} strokeWidth={5}>
           <rect x={130 + dx} y={176} width={60} height={44} rx={14} />
           <rect x={210 + dx} y={176} width={60} height={44} rx={14} />
