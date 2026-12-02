@@ -759,13 +759,20 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
           <circle cx={880} cy={60} r={46} fill="#3a4044" stroke="#1a1e20" strokeWidth={8} />
           <g transform="translate(140 1260) rotate(38)"><path d="M -60 0 L 60 -8 Q 90 -6 92 14 L 90 24 L -40 24 Q -60 26 -60 10 Z" fill="#c8102e" stroke={O} strokeWidth={5} /><path d="M 70 24 L 74 74" stroke={O} strokeWidth={9} /></g>
         </g>
+        {/* yerde yelpaze gibi yayılmış beyaz saç (başın arkasında) */}
+        <g opacity={0.95}>{Array.from({ length: 15 }, (_, i) => { const a = -Math.PI * (0.08 + 0.84 * i / 14); const r1 = 0.2 * sz, r2 = (0.36 + 0.06 * Math.sin(i * 2.3)) * sz; return <path key={i} d={`M ${fx + Math.cos(a) * r1} ${fy + 0.02 * sz + Math.sin(a) * r1 * 0.9} Q ${fx + Math.cos(a + 0.15) * (r1 + r2) / 2} ${fy + Math.sin(a + 0.15) * (r1 + r2) / 2} ${fx + Math.cos(a) * r2} ${fy + 0.05 * sz + Math.sin(a) * r2 * 0.85}`} stroke={i % 2 ? "#e6eaee" : "#f6f8fa"} strokeWidth={0.05 * sz} strokeLinecap="round" fill="none" />; })}</g>
         {/* Elif'in gölgesi */}
         <ellipse cx={x} cy={y - 0.45 * sz} rx={0.32 * sz} ry={0.52 * sz} fill="#000" opacity={0.15} />
       </SVG>
       {kar(elif)}
       <SVG>
         {/* Ece'nin dizleri (üstünde, iki yanda) */}
-        {[[150, 1], [930, -1]].map(([kx, sg]) => <g key={kx}><ellipse cx={kx} cy={1820} rx={120} ry={150} fill="#9cc4dc" stroke={O} strokeWidth={7} /><path d={`M ${kx - 60 * sg} 1700 Q ${kx} 1760 ${kx + 50 * sg} 1900`} stroke="#7aa4bc" strokeWidth={6} fill="none" /></g>)}
+        {/* Ece'nin uylukları (kadrajın alt köşelerinden) ve dizleri: Elif'in iki yanında, önlük eteği */}
+        {[[120, -1], [960, 1]].map(([kx, sg]) => <g key={kx}>
+          <path d={`M ${kx + sg * 260} 2050 Q ${kx + sg * 120} 1900 ${kx - 70} 1700 Q ${kx} 1620 ${kx + 80} 1690 Q ${kx + sg * 230} 1880 ${kx + sg * 420} 2050 Z`} fill="#9cc4dc" stroke={O} strokeWidth={7} strokeLinejoin="round" />
+          <path d={`M ${kx - 40} 1700 Q ${kx} 1660 ${kx + 50} 1700`} stroke="#c4def0" strokeWidth={8} fill="none" />
+          <path d={`M ${kx + sg * 120} 1960 Q ${kx + sg * 40} 1830 ${kx} 1760`} stroke="#7aa4bc" strokeWidth={6} fill="none" />
+        </g>)}
         {yumruklar}
       </SVG>
     </>
@@ -834,7 +841,7 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         <rect x={282} y={1240} width={44} height={52} rx={6} fill="#e8f0f2" opacity={0.8} stroke="#8a9a9c" strokeWidth={3} />
         {telK !== "yok" ? <TelKucuk x={362} y={1282} s={0.5} rot={78} yat mod={telK} hop={0} tg={tg} /> : null}
       </SVG>
-      {kar(C.anne ?? null)}
+      {tg >= (p.anneOnde ?? 999) ? null : kar(C.anne ?? null)}
       <SVG>
         {/* koltuğun oturağı ve kolçakları annenin önünde: oturur görünür */}
         <path d={`M ${ax - 300} 1600 Q ${ax} 1570 ${ax + 290} 1600 L ${ax + 300} 1960 L ${ax - 310} 1960 Z`} fill="#62807f" stroke="#2e3e40" strokeWidth={8} />
@@ -859,6 +866,8 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         {tyOn > 0.5 ? <TelKucuk x={tx} y={ty} s={0.62} rot={trot} yat mod={tm} hop={hop} tg={tg} /> : null}
       </SVG>
       {yatak && C.ece ? C.ece.on : null}
+      {/* B12 P3: anne kalkıp yatağın ÖNÜNDEN kapıya yürür */}
+      {tg >= (p.anneOnde ?? 999) ? kar(C.anne ?? null) : null}
       {/* B12 P3: tokatlarda Elif, Ece'nin ARKASINDA çizilir (Ece'nin eli yüzüne değer) */}
       {C.elif && tg >= (p.eceOnde?.[0] ?? 999) && tg < (p.eceOnde?.[1] ?? 999) ? kar(C.elif) : null}
       {!yatak ? <><SVG>{D ? <Direk {...D} /> : null}</SVG>{kar(C.ece ?? null)}</> : null}
