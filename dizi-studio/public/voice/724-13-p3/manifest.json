@@ -1,0 +1,1498 @@
+{
+ "i_02": {
+  "key": "65da35b2788f",
+  "file": "voice/724-13-p3-ses/A_01.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Merhabaa!",
+  "duration": 1.489,
+  "asrScore": 0.933,
+  "heard": "Merhaba!",
+  "words": [
+   {
+    "w": "Merhabaa!",
+    "start": 0.16,
+    "end": 1.44
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.16,
+    "v": "M"
+   },
+   {
+    "t": 0.24,
+    "v": "E"
+   },
+   {
+    "t": 0.32,
+    "v": "L"
+   },
+   {
+    "t": 0.48,
+    "v": "A"
+   },
+   {
+    "t": 0.56,
+    "v": "M"
+   },
+   {
+    "t": 0.64,
+    "v": "A"
+   },
+   {
+    "t": 1.12,
+    "v": "X"
+   },
+   {
+    "t": 1.44,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 17
+ },
+ "i_05": {
+  "key": "7bd53345da9c",
+  "file": "voice/724-13-p3-ses/A_02.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Merhaba kızım.",
+  "duration": 1.332,
+  "asrScore": 1.0,
+  "heard": "Merhaba kızım.",
+  "words": [
+   {
+    "w": "Merhaba",
+    "start": 0.095,
+    "end": 0.495
+   },
+   {
+    "w": "kızım.",
+    "start": 0.575,
+    "end": 1.295
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.095,
+    "v": "M"
+   },
+   {
+    "t": 0.148,
+    "v": "E"
+   },
+   {
+    "t": 0.202,
+    "v": "L"
+   },
+   {
+    "t": 0.308,
+    "v": "A"
+   },
+   {
+    "t": 0.362,
+    "v": "M"
+   },
+   {
+    "t": 0.415,
+    "v": "A"
+   },
+   {
+    "t": 0.575,
+    "v": "L"
+   },
+   {
+    "t": 0.655,
+    "v": "I"
+   },
+   {
+    "t": 0.735,
+    "v": "L"
+   },
+   {
+    "t": 0.815,
+    "v": "I"
+   },
+   {
+    "t": 0.895,
+    "v": "M"
+   },
+   {
+    "t": 0.975,
+    "v": "X"
+   },
+   {
+    "t": 1.295,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 12
+ },
+ "i_07": {
+  "key": "7531d7aaf74b",
+  "file": "voice/724-13-p3-ses/A_03.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Merhaba teyzeciğim. Ece'nin arkadaşıyım, geçmiş olsun demeye geldim.",
+  "duration": 4.754,
+  "asrScore": 1.0,
+  "heard": "Merhaba teyzeciğim, ecenin arkadaşıyım, geçmiş olsun demeye geldim.",
+  "words": [
+   {
+    "w": "Merhaba",
+    "start": 0.222,
+    "end": 0.478
+   },
+   {
+    "w": "teyzeciğim.",
+    "start": 0.558,
+    "end": 1.398
+   },
+   {
+    "w": "Ece'nin",
+    "start": 1.598,
+    "end": 1.918
+   },
+   {
+    "w": "arkadaşıyım,",
+    "start": 1.998,
+    "end": 2.878
+   },
+   {
+    "w": "geçmiş",
+    "start": 3.038,
+    "end": 3.358
+   },
+   {
+    "w": "olsun",
+    "start": 3.438,
+    "end": 3.678
+   },
+   {
+    "w": "demeye",
+    "start": 3.758,
+    "end": 4.078
+   },
+   {
+    "w": "geldim.",
+    "start": 4.118,
+    "end": 4.798
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.222,
+    "v": "M"
+   },
+   {
+    "t": 0.227,
+    "v": "E"
+   },
+   {
+    "t": 0.233,
+    "v": "L"
+   },
+   {
+    "t": 0.291,
+    "v": "A"
+   },
+   {
+    "t": 0.345,
+    "v": "M"
+   },
+   {
+    "t": 0.398,
+    "v": "A"
+   },
+   {
+    "t": 0.478,
+    "v": "X"
+   },
+   {
+    "t": 0.558,
+    "v": "L"
+   },
+   {
+    "t": 0.598,
+    "v": "E"
+   },
+   {
+    "t": 0.638,
+    "v": "I"
+   },
+   {
+    "t": 0.718,
+    "v": "L"
+   },
+   {
+    "t": 0.798,
+    "v": "E"
+   },
+   {
+    "t": 0.878,
+    "v": "L"
+   },
+   {
+    "t": 0.958,
+    "v": "I"
+   },
+   {
+    "t": 1.038,
+    "v": "L"
+   },
+   {
+    "t": 1.118,
+    "v": "I"
+   },
+   {
+    "t": 1.158,
+    "v": "M"
+   },
+   {
+    "t": 1.198,
+    "v": "X"
+   },
+   {
+    "t": 1.598,
+    "v": "E"
+   },
+   {
+    "t": 1.678,
+    "v": "L"
+   },
+   {
+    "t": 1.718,
+    "v": "E"
+   },
+   {
+    "t": 1.798,
+    "v": "L"
+   },
+   {
+    "t": 1.838,
+    "v": "I"
+   },
+   {
+    "t": 1.878,
+    "v": "L"
+   },
+   {
+    "t": 1.918,
+    "v": "X"
+   },
+   {
+    "t": 1.998,
+    "v": "A"
+   },
+   {
+    "t": 2.051,
+    "v": "L"
+   },
+   {
+    "t": 2.158,
+    "v": "A"
+   },
+   {
+    "t": 2.238,
+    "v": "L"
+   },
+   {
+    "t": 2.318,
+    "v": "A"
+   },
+   {
+    "t": 2.398,
+    "v": "L"
+   },
+   {
+    "t": 2.478,
+    "v": "I"
+   },
+   {
+    "t": 2.678,
+    "v": "M"
+   },
+   {
+    "t": 2.718,
+    "v": "X"
+   },
+   {
+    "t": 3.038,
+    "v": "L"
+   },
+   {
+    "t": 3.118,
+    "v": "E"
+   },
+   {
+    "t": 3.198,
+    "v": "L"
+   },
+   {
+    "t": 3.278,
+    "v": "M"
+   },
+   {
+    "t": 3.305,
+    "v": "I"
+   },
+   {
+    "t": 3.331,
+    "v": "L"
+   },
+   {
+    "t": 3.358,
+    "v": "X"
+   },
+   {
+    "t": 3.438,
+    "v": "O"
+   },
+   {
+    "t": 3.491,
+    "v": "L"
+   },
+   {
+    "t": 3.598,
+    "v": "U"
+   },
+   {
+    "t": 3.638,
+    "v": "L"
+   },
+   {
+    "t": 3.811,
+    "v": "E"
+   },
+   {
+    "t": 3.865,
+    "v": "M"
+   },
+   {
+    "t": 3.918,
+    "v": "E"
+   },
+   {
+    "t": 3.971,
+    "v": "I"
+   },
+   {
+    "t": 4.025,
+    "v": "E"
+   },
+   {
+    "t": 4.118,
+    "v": "L"
+   },
+   {
+    "t": 4.158,
+    "v": "E"
+   },
+   {
+    "t": 4.238,
+    "v": "L"
+   },
+   {
+    "t": 4.398,
+    "v": "I"
+   },
+   {
+    "t": 4.478,
+    "v": "M"
+   },
+   {
+    "t": 4.558,
+    "v": "X"
+   },
+   {
+    "t": 4.798,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 36
+ },
+ "i_09": {
+  "key": "5809c5245120",
+  "file": "voice/724-13-p3-ses/A_04.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Arkadaşım mııı?",
+  "duration": 1.907,
+  "asrScore": 0.917,
+  "heard": "Arkadaşım mı?",
+  "words": [
+   {
+    "w": "Arkadaşım",
+    "start": 0.099,
+    "end": 1.059
+   },
+   {
+    "w": "mııı?",
+    "start": 1.179,
+    "end": 1.859
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.099,
+    "v": "A"
+   },
+   {
+    "t": 0.206,
+    "v": "L"
+   },
+   {
+    "t": 0.419,
+    "v": "A"
+   },
+   {
+    "t": 0.519,
+    "v": "L"
+   },
+   {
+    "t": 0.619,
+    "v": "A"
+   },
+   {
+    "t": 0.719,
+    "v": "L"
+   },
+   {
+    "t": 0.819,
+    "v": "I"
+   },
+   {
+    "t": 0.939,
+    "v": "M"
+   },
+   {
+    "t": 1.059,
+    "v": "X"
+   },
+   {
+    "t": 1.179,
+    "v": "M"
+   },
+   {
+    "t": 1.239,
+    "v": "I"
+   },
+   {
+    "t": 1.619,
+    "v": "X"
+   },
+   {
+    "t": 1.859,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 18
+ },
+ "i_11": {
+  "key": "645061e34f3b",
+  "file": "voice/724-13-p3-ses/A_05.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Hı hıı.",
+  "duration": 1.358,
+  "asrScore": 0.4,
+  "heard": "Fıfır?",
+  "words": [
+   {
+    "w": "Hı",
+    "start": 0.367,
+    "end": 0.687
+   },
+   {
+    "w": "hıı.",
+    "start": 0.747,
+    "end": 1.087
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.367,
+    "v": "L"
+   },
+   {
+    "t": 0.447,
+    "v": "I"
+   },
+   {
+    "t": 0.747,
+    "v": "L"
+   },
+   {
+    "t": 0.807,
+    "v": "I"
+   },
+   {
+    "t": 0.927,
+    "v": "X"
+   },
+   {
+    "t": 1.087,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 10
+ },
+ "i_13": {
+  "key": "92637b1f07c5",
+  "file": "voice/724-13-p3-ses2/A_01.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Ben sizi yalnız bırakayım.",
+  "duration": 1.985,
+  "asrScore": 1.0,
+  "heard": "Ben sizi yalnız bırakayım.",
+  "words": [
+   {
+    "w": "Ben",
+    "start": 0.109,
+    "end": 0.269
+   },
+   {
+    "w": "sizi",
+    "start": 0.349,
+    "end": 0.669
+   },
+   {
+    "w": "yalnız",
+    "start": 0.909,
+    "end": 1.229
+   },
+   {
+    "w": "bırakayım.",
+    "start": 1.309,
+    "end": 2.029
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.109,
+    "v": "M"
+   },
+   {
+    "t": 0.162,
+    "v": "E"
+   },
+   {
+    "t": 0.216,
+    "v": "L"
+   },
+   {
+    "t": 0.269,
+    "v": "X"
+   },
+   {
+    "t": 0.349,
+    "v": "L"
+   },
+   {
+    "t": 0.509,
+    "v": "I"
+   },
+   {
+    "t": 0.562,
+    "v": "L"
+   },
+   {
+    "t": 0.616,
+    "v": "I"
+   },
+   {
+    "t": 0.669,
+    "v": "X"
+   },
+   {
+    "t": 0.909,
+    "v": "I"
+   },
+   {
+    "t": 0.962,
+    "v": "A"
+   },
+   {
+    "t": 1.016,
+    "v": "L"
+   },
+   {
+    "t": 1.122,
+    "v": "I"
+   },
+   {
+    "t": 1.176,
+    "v": "L"
+   },
+   {
+    "t": 1.229,
+    "v": "X"
+   },
+   {
+    "t": 1.309,
+    "v": "M"
+   },
+   {
+    "t": 1.349,
+    "v": "I"
+   },
+   {
+    "t": 1.369,
+    "v": "L"
+   },
+   {
+    "t": 1.389,
+    "v": "A"
+   },
+   {
+    "t": 1.469,
+    "v": "L"
+   },
+   {
+    "t": 1.549,
+    "v": "A"
+   },
+   {
+    "t": 1.589,
+    "v": "I"
+   },
+   {
+    "t": 1.709,
+    "v": "M"
+   },
+   {
+    "t": 1.789,
+    "v": "X"
+   },
+   {
+    "t": 2.029,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 19
+ },
+ "i_15": {
+  "key": "a904d03d0043",
+  "file": "voice/724-13-p3-ses/A_08.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Naber fakir? Sabri'nin haberini aldın demek. Ha ha ha!",
+  "duration": 6.348,
+  "asrScore": 0.923,
+  "heard": "Naber fakir? Sabrinin haberini aldın demek.",
+  "words": [
+   {
+    "w": "Naber",
+    "start": 1.6,
+    "end": 2.08
+   },
+   {
+    "w": "fakir?",
+    "start": 2.16,
+    "end": 2.72
+   },
+   {
+    "w": "Sabri'nin",
+    "start": 3.2,
+    "end": 3.68
+   },
+   {
+    "w": "haberini",
+    "start": 3.76,
+    "end": 4.16
+   },
+   {
+    "w": "aldın",
+    "start": 4.28,
+    "end": 4.48
+   },
+   {
+    "w": "demek.",
+    "start": 4.56,
+    "end": 5.08
+   },
+   {
+    "w": "Ha",
+    "start": 5.2,
+    "end": 5.28
+   },
+   {
+    "w": "ha",
+    "start": 5.44,
+    "end": 5.6
+   },
+   {
+    "w": "ha!",
+    "start": 5.68,
+    "end": 6.32
+   }
+  ],
+  "mouth": [
+   {
+    "t": 1.507,
+    "v": "X"
+   },
+   {
+    "t": 1.6,
+    "v": "L"
+   },
+   {
+    "t": 1.68,
+    "v": "A"
+   },
+   {
+    "t": 1.78,
+    "v": "M"
+   },
+   {
+    "t": 1.88,
+    "v": "E"
+   },
+   {
+    "t": 1.98,
+    "v": "L"
+   },
+   {
+    "t": 2.08,
+    "v": "X"
+   },
+   {
+    "t": 2.16,
+    "v": "F"
+   },
+   {
+    "t": 2.24,
+    "v": "A"
+   },
+   {
+    "t": 2.32,
+    "v": "L"
+   },
+   {
+    "t": 2.4,
+    "v": "I"
+   },
+   {
+    "t": 2.52,
+    "v": "L"
+   },
+   {
+    "t": 2.64,
+    "v": "X"
+   },
+   {
+    "t": 3.2,
+    "v": "L"
+   },
+   {
+    "t": 3.28,
+    "v": "A"
+   },
+   {
+    "t": 3.36,
+    "v": "M"
+   },
+   {
+    "t": 3.44,
+    "v": "L"
+   },
+   {
+    "t": 3.48,
+    "v": "I"
+   },
+   {
+    "t": 3.6,
+    "v": "L"
+   },
+   {
+    "t": 3.627,
+    "v": "I"
+   },
+   {
+    "t": 3.653,
+    "v": "L"
+   },
+   {
+    "t": 3.787,
+    "v": "A"
+   },
+   {
+    "t": 3.813,
+    "v": "M"
+   },
+   {
+    "t": 3.84,
+    "v": "E"
+   },
+   {
+    "t": 3.92,
+    "v": "L"
+   },
+   {
+    "t": 4.0,
+    "v": "I"
+   },
+   {
+    "t": 4.053,
+    "v": "L"
+   },
+   {
+    "t": 4.107,
+    "v": "I"
+   },
+   {
+    "t": 4.16,
+    "v": "X"
+   },
+   {
+    "t": 4.28,
+    "v": "A"
+   },
+   {
+    "t": 4.32,
+    "v": "L"
+   },
+   {
+    "t": 4.4,
+    "v": "I"
+   },
+   {
+    "t": 4.44,
+    "v": "L"
+   },
+   {
+    "t": 4.613,
+    "v": "E"
+   },
+   {
+    "t": 4.667,
+    "v": "M"
+   },
+   {
+    "t": 4.72,
+    "v": "E"
+   },
+   {
+    "t": 4.84,
+    "v": "L"
+   },
+   {
+    "t": 4.96,
+    "v": "X"
+   },
+   {
+    "t": 5.2,
+    "v": "L"
+   },
+   {
+    "t": 5.24,
+    "v": "A"
+   },
+   {
+    "t": 5.28,
+    "v": "X"
+   },
+   {
+    "t": 5.44,
+    "v": "L"
+   },
+   {
+    "t": 5.52,
+    "v": "A"
+   },
+   {
+    "t": 5.6,
+    "v": "X"
+   },
+   {
+    "t": 5.68,
+    "v": "L"
+   },
+   {
+    "t": 5.8,
+    "v": "A"
+   },
+   {
+    "t": 5.92,
+    "v": "X"
+   },
+   {
+    "t": 6.32,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 31
+ },
+ "i_19": {
+  "key": "a64577861ee2",
+  "file": "voice/724-13-p3-ses/A_09.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "O nasıl gülüş, at ağızlı?",
+  "duration": 2.194,
+  "asrScore": 1.0,
+  "heard": "O nasıl gülüş at ağızlı?",
+  "words": [
+   {
+    "w": "O",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "w": "nasıl",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "w": "gülüş,",
+    "start": 0.72,
+    "end": 1.12
+   },
+   {
+    "w": "at",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "w": "ağızlı?",
+    "start": 1.44,
+    "end": 2.0
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.08,
+    "v": "O"
+   },
+   {
+    "t": 0.24,
+    "v": "L"
+   },
+   {
+    "t": 0.32,
+    "v": "A"
+   },
+   {
+    "t": 0.4,
+    "v": "L"
+   },
+   {
+    "t": 0.48,
+    "v": "I"
+   },
+   {
+    "t": 0.52,
+    "v": "L"
+   },
+   {
+    "t": 0.56,
+    "v": "X"
+   },
+   {
+    "t": 0.72,
+    "v": "L"
+   },
+   {
+    "t": 0.8,
+    "v": "U"
+   },
+   {
+    "t": 0.84,
+    "v": "L"
+   },
+   {
+    "t": 0.88,
+    "v": "U"
+   },
+   {
+    "t": 0.96,
+    "v": "L"
+   },
+   {
+    "t": 1.04,
+    "v": "X"
+   },
+   {
+    "t": 1.2,
+    "v": "A"
+   },
+   {
+    "t": 1.28,
+    "v": "L"
+   },
+   {
+    "t": 1.44,
+    "v": "A"
+   },
+   {
+    "t": 1.493,
+    "v": "L"
+   },
+   {
+    "t": 1.547,
+    "v": "I"
+   },
+   {
+    "t": 1.6,
+    "v": "L"
+   },
+   {
+    "t": 1.76,
+    "v": "I"
+   },
+   {
+    "t": 1.84,
+    "v": "X"
+   },
+   {
+    "t": 2.0,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 18
+ },
+ "i_22": {
+  "key": "ae5ac2a21f95",
+  "file": "voice/724-13-p3-ses/A_10c.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Senle de bi hesa—",
+  "duration": 1.22,
+  "asrScore": 0.977,
+  "heard": "Senle de bir hesabımız var.",
+  "words": [
+   {
+    "w": "Senle",
+    "start": 0.211,
+    "end": 0.531
+   },
+   {
+    "w": "de",
+    "start": 0.611,
+    "end": 0.771
+   },
+   {
+    "w": "bi",
+    "start": 0.811,
+    "end": 0.851
+   },
+   {
+    "w": "hesa—",
+    "start": 0.931,
+    "end": 1.22
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.211,
+    "v": "L"
+   },
+   {
+    "t": 0.291,
+    "v": "E"
+   },
+   {
+    "t": 0.371,
+    "v": "L"
+   },
+   {
+    "t": 0.491,
+    "v": "E"
+   },
+   {
+    "t": 0.611,
+    "v": "L"
+   },
+   {
+    "t": 0.691,
+    "v": "E"
+   },
+   {
+    "t": 0.811,
+    "v": "M"
+   },
+   {
+    "t": 0.831,
+    "v": "I"
+   },
+   {
+    "t": 0.851,
+    "v": "X"
+   },
+   {
+    "t": 0.931,
+    "v": "L"
+   },
+   {
+    "t": 1.011,
+    "v": "E"
+   },
+   {
+    "t": 1.091,
+    "v": "L"
+   },
+   {
+    "t": 1.17,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 24
+ },
+ "i_23": {
+  "key": "e9e9608296fd",
+  "file": "voice/724-13-p3-ses/A_11c.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Ne olu—",
+  "duration": 0.9,
+  "asrScore": 1.0,
+  "heard": "Ne oluyor?",
+  "words": [
+   {
+    "w": "Ne",
+    "start": 0.312,
+    "end": 0.344
+   },
+   {
+    "w": "olu—",
+    "start": 0.424,
+    "end": 0.9
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.312,
+    "v": "L"
+   },
+   {
+    "t": 0.328,
+    "v": "E"
+   },
+   {
+    "t": 0.424,
+    "v": "O"
+   },
+   {
+    "t": 0.504,
+    "v": "L"
+   },
+   {
+    "t": 0.584,
+    "v": "U"
+   },
+   {
+    "t": 0.664,
+    "v": "I"
+   },
+   {
+    "t": 0.744,
+    "v": "O"
+   },
+   {
+    "t": 0.85,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 12
+ },
+ "i_25": {
+  "key": "2628ffdbba2b",
+  "file": "voice/724-13-p3-ses/A_12.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Seni! Kodumun! Orospusu! Seni!",
+  "duration": 4.284,
+  "asrScore": 1.0,
+  "heard": "Seni! Kodumun orospusu! Seni!",
+  "words": [
+   {
+    "w": "Seni!",
+    "start": 0.246,
+    "end": 0.886
+   },
+   {
+    "w": "Kodumun!",
+    "start": 1.126,
+    "end": 1.966
+   },
+   {
+    "w": "Orospusu!",
+    "start": 2.166,
+    "end": 3.206
+   },
+   {
+    "w": "Seni!",
+    "start": 3.446,
+    "end": 4.246
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.246,
+    "v": "L"
+   },
+   {
+    "t": 0.326,
+    "v": "E"
+   },
+   {
+    "t": 0.406,
+    "v": "L"
+   },
+   {
+    "t": 0.486,
+    "v": "I"
+   },
+   {
+    "t": 0.646,
+    "v": "X"
+   },
+   {
+    "t": 1.126,
+    "v": "L"
+   },
+   {
+    "t": 1.206,
+    "v": "O"
+   },
+   {
+    "t": 1.286,
+    "v": "L"
+   },
+   {
+    "t": 1.366,
+    "v": "U"
+   },
+   {
+    "t": 1.446,
+    "v": "M"
+   },
+   {
+    "t": 1.526,
+    "v": "U"
+   },
+   {
+    "t": 1.646,
+    "v": "L"
+   },
+   {
+    "t": 1.766,
+    "v": "X"
+   },
+   {
+    "t": 2.166,
+    "v": "O"
+   },
+   {
+    "t": 2.246,
+    "v": "L"
+   },
+   {
+    "t": 2.366,
+    "v": "O"
+   },
+   {
+    "t": 2.486,
+    "v": "L"
+   },
+   {
+    "t": 2.566,
+    "v": "M"
+   },
+   {
+    "t": 2.646,
+    "v": "U"
+   },
+   {
+    "t": 2.753,
+    "v": "L"
+   },
+   {
+    "t": 2.859,
+    "v": "U"
+   },
+   {
+    "t": 2.966,
+    "v": "X"
+   },
+   {
+    "t": 3.446,
+    "v": "L"
+   },
+   {
+    "t": 3.526,
+    "v": "E"
+   },
+   {
+    "t": 3.606,
+    "v": "L"
+   },
+   {
+    "t": 3.686,
+    "v": "I"
+   },
+   {
+    "t": 3.846,
+    "v": "X"
+   },
+   {
+    "t": 4.246,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 34
+ },
+ "i_27": {
+  "key": "ddca101abf3f",
+  "file": "voice/724-13-p3-ses/A_13.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Şıllık!",
+  "duration": 1.463,
+  "asrScore": 0.5,
+  "heard": "Şunluk!",
+  "words": [
+   {
+    "w": "Şıllık!",
+    "start": 0.392,
+    "end": 1.432
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.392,
+    "v": "L"
+   },
+   {
+    "t": 0.432,
+    "v": "I"
+   },
+   {
+    "t": 0.472,
+    "v": "L"
+   },
+   {
+    "t": 0.712,
+    "v": "I"
+   },
+   {
+    "t": 0.872,
+    "v": "L"
+   },
+   {
+    "t": 1.032,
+    "v": "X"
+   },
+   {
+    "t": 1.432,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 15
+ },
+ "i_29": {
+  "key": "a153cc9b097a",
+  "file": "voice/724-13-p3-ses/A_14.mp3",
+  "voice": "elevenlabs:Aura - Versatile & Expressive Female",
+  "emotion": "notr",
+  "text": "Iıııh... burnum...",
+  "duration": 2.403,
+  "asrScore": 0.6,
+  "heard": "Uff... Burnum.",
+  "words": [
+   {
+    "w": "Iıııh...",
+    "start": 0.285,
+    "end": 1.051
+   },
+   {
+    "w": "burnum...",
+    "start": 1.251,
+    "end": 2.371
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.285,
+    "v": "I"
+   },
+   {
+    "t": 0.718,
+    "v": "L"
+   },
+   {
+    "t": 1.051,
+    "v": "X"
+   },
+   {
+    "t": 1.251,
+    "v": "M"
+   },
+   {
+    "t": 1.351,
+    "v": "U"
+   },
+   {
+    "t": 1.451,
+    "v": "L"
+   },
+   {
+    "t": 1.651,
+    "v": "U"
+   },
+   {
+    "t": 1.811,
+    "v": "M"
+   },
+   {
+    "t": 1.971,
+    "v": "X"
+   },
+   {
+    "t": 2.371,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 17
+ }
+}

@@ -832,6 +832,27 @@
   "loop": false,
   "desc": "ElevenLabs SFX: A tiny short high-pitched squeaky fart, comedic, in a quiet tiled bathroom stall, close"
  },
+ "efekt/b13p3_dusus": {
+  "file": "ses/efekt/b13p3_dusus.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: A woman's body falling hard onto a hospital floor, thud with clothes rustle and a grunt-less impact"
+ },
+ "efekt/b13p3_tokat": {
+  "file": "ses/efekt/b13p3_tokat.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Very loud sharp open-hand slap across a face, crisp smack, close, small room"
+ },
+ "efekt/b13p3_yumruk": {
+  "file": "ses/efekt/b13p3_yumruk.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Single meaty punch hitting a face, heavy thud with slight crunch, close, cartoon fight realistic foley"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",

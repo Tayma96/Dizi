@@ -701,13 +701,83 @@ const TelKucuk: React.FC<{ x: number; y: number; s: number; rot: number; mod: st
     </g>
   );
 };
+/* ---------- B12 P3: tekme: Ece'nin bacağı (önlük eteği + baldır + terlik) kalçadan savrulur, yerdeki Elif'e çarpar */
+const TekmeBacak: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const u = cl(kf1(p.tekme, tg, 0));
+  if (u <= 0.01) return null;
+  const [hx, hy, ax0, ay0, ax1, ay1] = p.tekmeK as number[];
+  const ax = ax0 + (ax1 - ax0) * u, ay = ay0 + (ay1 - ay0) * u;
+  const kx = (hx + ax) / 2 + 30 * (1 - u), ky = (hy + ay) / 2 + 20;
+  const ang = (Math.atan2(ay - ky, ax - kx) * 180) / Math.PI;
+  return (
+    <SVG>
+      <path d={`M ${hx - 60} ${hy} L ${hx + 60} ${hy} L ${kx + 44} ${ky} L ${kx - 44} ${ky} Z`} fill="#9cc4dc" stroke={O} strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M ${kx - 34} ${ky - 6} L ${ax - 24} ${ay} L ${ax + 24} ${ay} L ${kx + 34} ${ky + 6} Z`} fill="#f0c8a8" stroke={O} strokeWidth={6} strokeLinejoin="round" />
+      <g transform={`translate(${ax} ${ay}) rotate(${ang - 90})`}><path d="M -40 -10 Q -46 60 -10 90 Q 30 96 44 60 Q 50 10 40 -10 Z" fill="#a8cfe6" stroke={O} strokeWidth={6} /></g>
+    </SVG>
+  );
+};
+/* ---------- B12 P3: YER (kuşbakışı): Elif sırtüstü yerde (önden çizim = tepeden görünüş), saçı fayansa yayılmış; Ece'nin dizleri ve yumrukları alttan */
+const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({ p, tg, elif, K }) => {
+  const q = (K.elif ?? {}) as Prm;
+  const [x, y, sz] = kf(q.yer, tg, [540, 1900, 1700]);
+  const fx = x, fy = y - 0.765 * sz;
+  const vur = (p.yumruk ?? []) as number[];
+  const yumruklar: React.ReactNode[] = [];
+  vur.forEach((t, i) => {
+    const d = tg - t;
+    if (d < -0.3 || d > 0.4) return;
+    const sol = i % 2 === 0;
+    const bx = sol ? 260 : 820, by = 2150;
+    const hx = fx + (sol ? -40 : 40), hy = fy + 30;
+    // geri çekme -> ani darbe -> temas (kısa kalış) -> geri
+    const u = d < -0.16 ? -0.25 * sstep(-0.3, -0.16, d) : d < 0 ? -0.25 + 1.25 * Math.pow(sstep(-0.16, 0, d), 0.55) : d < 0.07 ? 1 : 1 - sstep(0.07, 0.4, d);
+    const ex = bx + (hx - bx) * Math.max(0, u), ey = by + (hy - by) * u;
+    const ang = (Math.atan2(ey - by, ex - bx) * 180) / Math.PI;
+    yumruklar.push(
+      <g key={i}>
+        <path d={`M ${bx - 70} ${by + 80} L ${bx + 70} ${by + 80} L ${ex + 40} ${ey + 30} L ${ex - 40} ${ey + 30} Z`} fill="#f0c8a8" stroke={O} strokeWidth={7} strokeLinejoin="round" />
+        <path d={`M ${bx - 90} ${by + 200} L ${bx + 90} ${by + 200} L ${bx + 76} ${by - 20} L ${bx - 76} ${by - 20} Z`} fill="#9cc4dc" stroke={O} strokeWidth={7} />
+        <g transform={`translate(${ex} ${ey}) rotate(${ang + 90})`}>
+          <path d="M -62 40 Q -70 -40 -30 -62 Q 0 -72 30 -62 Q 70 -40 62 40 Q 0 64 -62 40 Z" fill="#f0c8a8" stroke={O} strokeWidth={7} />
+          {[-34, -11, 12, 35].map((k) => <path key={k} d={`M ${k} -58 Q ${k + 4} -40 ${k} -22`} stroke="#c8957a" strokeWidth={4} fill="none" />)}
+          <path d="M -50 0 Q -20 14 10 6" stroke="#c8957a" strokeWidth={4} fill="none" />
+        </g>
+        {d >= 0 && d < 0.1 ? [0, 1, 2, 3, 4].map((k) => { const a = (k / 5) * Math.PI * 2 + 0.4; return <path key={k} d={`M ${hx + Math.cos(a) * 110} ${hy + Math.sin(a) * 110} L ${hx + Math.cos(a) * 190} ${hy + Math.sin(a) * 190}`} stroke="#ffffff" strokeWidth={7} strokeLinecap="round" opacity={0.6 * (1 - d / 0.1)} />; }) : null}
+      </g>,
+    );
+  });
+  return (
+    <>
+      <SVG>
+        <g transform="rotate(-7 540 960)">
+          <rect x={-600} y={-600} width={2300} height={3200} fill="#b9c2be" />
+          {Array.from({ length: 26 }, (_, i) => <path key={`a${i}`} d={`M ${-600 + i * 92} -600 V 2600`} stroke="#a4aeaa" strokeWidth={3} />)}
+          {Array.from({ length: 36 }, (_, i) => <path key={`b${i}`} d={`M -600 ${-600 + i * 92} H 1700`} stroke="#a4aeaa" strokeWidth={3} />)}
+          {/* yatağın gölgesi ve tekerleği (üst kenar), devrilmiş topuklu ayakkabı [D] */}
+          <rect x={-200} y={-300} width={1500} height={420} fill="#000" opacity={0.18} />
+          <circle cx={880} cy={60} r={46} fill="#3a4044" stroke="#1a1e20" strokeWidth={8} />
+          <g transform="translate(140 1260) rotate(38)"><path d="M -60 0 L 60 -8 Q 90 -6 92 14 L 90 24 L -40 24 Q -60 26 -60 10 Z" fill="#c8102e" stroke={O} strokeWidth={5} /><path d="M 70 24 L 74 74" stroke={O} strokeWidth={9} /></g>
+        </g>
+        {/* Elif'in gölgesi */}
+        <ellipse cx={x} cy={y - 0.45 * sz} rx={0.32 * sz} ry={0.52 * sz} fill="#000" opacity={0.15} />
+      </SVG>
+      {kar(elif)}
+      <SVG>
+        {/* Ece'nin dizleri (üstünde, iki yanda) */}
+        {[[150, 1], [930, -1]].map(([kx, sg]) => <g key={kx}><ellipse cx={kx} cy={1820} rx={120} ry={150} fill="#9cc4dc" stroke={O} strokeWidth={7} /><path d={`M ${kx - 60 * sg} 1700 Q ${kx} 1760 ${kx + 50 * sg} 1900`} stroke="#7aa4bc" strokeWidth={6} fill="none" /></g>)}
+        {yumruklar}
+      </SVG>
+    </>
+  );
+};
 /* ---------- gözetim odası: pencere (gece mavi -> sabah altın), monitör, serum, perde, refakatçi koltuğu, komodin */
 const ODA_YATAK = { x0: 380, x1: 900 };
 const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null>; D: DirekCiz | null; K: Prm }> = ({ p, tg, C, D, K }) => {
   const s = cl(kf1(p.sabah, tg, 0));
   const kapi = cl(kf1(p.kapiIsik, tg, 0));
   const yorganY = kf1(p.yorgan, tg, 1250);
-  const yatak = tg >= (p.eceYatak ?? 999);
+  const yatak = tg >= (p.eceYatak ?? 999) && tg < (p.eceKalk ?? 999);
   const telK = basamak<string>(p.telKomodin, tg, "yok");
   const tm = basamak<string>(p.telMod, tg, "kilit");
   const [tyOn, tx, ty, trot] = kf(p.telYorgan, tg, [0, 600, 1330, -12]);
@@ -722,7 +792,7 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
     pano = <g transform={`translate(${x + ex * S} ${y + ey * S}) rotate(-8)`}><rect x={-20} y={-70} width={150} height={190} rx={8} fill="#8a5a3a" stroke={O} strokeWidth={4} /><rect x={-8} y={-50} width={126} height={160} fill="#fbfbf4" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M 6 ${-26 + i * 26} h ${80 - (i % 2) * 24}`} stroke="#6a7a8a" strokeWidth={4} />)}<rect x={30} y={-80} width={50} height={20} rx={4} fill="#b8bec4" stroke={O} strokeWidth={3} /></g>;
   }
   const duvar = "#aab6b4", zem = "#8c9290";
-  const ax = K.anne ? kf((K.anne as Prm).yer, tg, [40])[0] : 40;
+  const ax = p.koltukX ?? (K.anne ? kf((K.anne as Prm).yer, tg, [40])[0] : 40);
   return (
     <>
       <SVG>
@@ -770,11 +840,11 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         <path d={`M ${ax - 300} 1600 Q ${ax} 1570 ${ax + 290} 1600 L ${ax + 300} 1960 L ${ax - 310} 1960 Z`} fill="#62807f" stroke="#2e3e40" strokeWidth={8} />
         {[ax - 330, ax + 240].map((x) => <rect key={x} x={x} y={1555} width={90} height={420} rx={30} fill="#5a7676" stroke="#2e3e40" strokeWidth={8} />)}
         {/* dizler + baldırlar (oturur) */}
-        {[-1, 1].map((sg) => <g key={sg}>
+        {tg < (p.anneKalk ?? 999) ? [-1, 1].map((sg) => <g key={sg}>
           <rect x={ax + sg * 62 - 46} y={1640} width={92} height={260} rx={30} fill="#3b3036" stroke={O} strokeWidth={5} />
           <ellipse cx={ax + sg * 62} cy={1632} rx={74} ry={58} fill="#43363e" stroke={O} strokeWidth={5} />
           <ellipse cx={ax + sg * 66} cy={1905} rx={64} ry={26} fill="#2a2022" stroke={O} strokeWidth={4} />
-        </g>)}
+        </g>) : null}
       </SVG>
       <SVG>
         <rect x={ODA_YATAK.x0} y={880} width={ODA_YATAK.x1 - ODA_YATAK.x0} height={46} rx={18} fill="#6a7278" stroke="#3a4248" strokeWidth={6} />
@@ -789,9 +859,20 @@ const Oda: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | 
         {tyOn > 0.5 ? <TelKucuk x={tx} y={ty} s={0.62} rot={trot} yat mod={tm} hop={hop} tg={tg} /> : null}
       </SVG>
       {yatak && C.ece ? C.ece.on : null}
+      {/* B12 P3: tokatlarda Elif, Ece'nin ARKASINDA çizilir (Ece'nin eli yüzüne değer) */}
+      {C.elif && tg >= (p.eceOnde?.[0] ?? 999) && tg < (p.eceOnde?.[1] ?? 999) ? kar(C.elif) : null}
       {!yatak ? <><SVG>{D ? <Direk {...D} /> : null}</SVG>{kar(C.ece ?? null)}</> : null}
       {yatak ? <SVG><path d={`M 1100 876 Q 1000 ${1120} ${kf1(p.hortumX, tg, 820)} ${kf1(p.hortumY, tg, 1210)}`} stroke="#eef6fa" strokeWidth={5} fill="none" opacity={0.8} /></SVG> : null}
       {C.dok ? <>{C.dok.govde}<SVG>{pano}</SVG>{C.dok.on}</> : null}
+      {C.elif && !(tg >= (p.eceOnde?.[0] ?? 999) && tg < (p.eceOnde?.[1] ?? 999)) ? (() => {
+        const q = K.elif as Prm;
+        const yat = kf1(q.yat, tg, 0);
+        if (Math.abs(yat) < 0.5) return kar(C.elif);
+        const [x, y] = kf(q.yer, tg, [1000, 1980, 1100]);
+        return <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: `${x}px ${y}px`, transform: `rotate(${yat}deg)` }}>{kar(C.elif)}</div>;
+      })() : null}
+      {p.tekmeK ? <TekmeBacak p={p} tg={tg} /> : null}
+      {kf1(p.soguk3, tg, 0) > 0.01 ? <SVG style={{ mixBlendMode: "multiply" }}><rect x={-700} y={-400} width={2500} height={2720} fill="#5a6a9a" opacity={0.38 * kf1(p.soguk3, tg, 0) * (0.9 + 0.1 * Math.sin(tg * 23) * Math.sin(tg * 7))} /></SVG> : null}
       {/* ışık: gece soğuk mavi (multiply) -> sabah sıcak; güneş şeridi + toz; kapı ışığı; telefon ışığı; monitör yeşili */}
       <SVG style={{ mixBlendMode: "multiply" }}><rect x={-700} y={-400} width={2500} height={2720} fill={mixC("#4a5a88", "#e8cfa8", s)} opacity={0.72 - 0.34 * s} /></SVG>
       <SVG style={{ mixBlendMode: "multiply" }}><rect x={-700} y={-400} width={2500} height={2720} fill="#2a3450" opacity={0.42 * (1 - s) * (1 - 0.5 * kapi)} /></SVG>
@@ -890,7 +971,14 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   const { fps } = useVideoConfig();
   const p = prm(text);
   const t0 = p.t0 ?? 0;
-  const tg = f / fps + t0;
+  const tg0 = f / fps + t0;
+  // B12 P3 vuruş hissi: darbede 2 kare donma (hit-stop), ardından sönen sarsıntı + %5 yakınlaşma + tek kare parlama
+  let tg = tg0, vg = 0, flas = 0;
+  for (const t of (p.vur ?? []) as number[]) {
+    if (tg0 >= t && tg0 < t + 0.067) tg = t;
+    if (tg0 >= t && tg0 < t + 0.6) vg = Math.max(vg, Math.exp(-(tg0 - t - 0.067) / 0.13) * (tg0 < t + 0.067 ? 1 : 1));
+    if (tg0 >= t && tg0 < t + 0.034) flas = 1;
+  }
   const t0f = -Math.round(t0 * fps);
   const view = basamak<string>(p.kurgu, tg, "acil");
   if (view === "acil") {
@@ -905,7 +993,7 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   const [cx, cy, z] = kf(p.cam?.[view], tg, [540, 960, 1]);
   const tA = p.titre?.[view] ?? 1.5;
   const pg = view === "alt" || view === "kabin" || view === "kabinY" ? patlaG(p, tg) : 0;
-  const sx = tA * Math.sin(tg * 1.7) + 9 * pg * Math.sin(f * 2.3), sy = tA * Math.sin(tg * 1.3 + 1) + 7 * pg * Math.sin(f * 1.9 + 1);
+  const sx = tA * Math.sin(tg * 1.7) + 9 * pg * Math.sin(f * 2.3) + 26 * vg * Math.sin(f * 2.9), sy = tA * Math.sin(tg * 1.3 + 1) + 7 * pg * Math.sin(f * 1.9 + 1) + 20 * vg * Math.sin(f * 2.3 + 1);
   const K = (p.kar?.[view] ?? {}) as Prm;
   let eceQ = K.ece as Prm | undefined;
   if (eceQ && view === "koridorOn" && eceQ.yerW) {
@@ -933,14 +1021,15 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "zemin") sahne = <Zemin p={p} tg={tg} />;
   else if (view === "ayna") sahne = <Ayna p={p} tg={tg} f={f} ece={ece} />;
   else if (view === "tel") sahne = <Tel p={p} tg={tg} />;
-  else if (view.startsWith("oda")) {
+  else if (view.startsWith("oda") || view === "kavga") {
     const C: Record<string, KarCiz | null> = { ece };
-    for (const k of ["anne", "dok"]) if (K[k]) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);
+    for (const k of ["anne", "dok", "elif"]) if (K[k]) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);
     sahne = <Oda p={p} tg={tg} f={f} C={C} D={d} K={K} />;
-  }
+  } else if (view === "yer" || view === "yerY") sahne = <YerUst p={p} tg={tg} elif={K.elif ? karakter((K.elif as Prm).id, K.elif as Prm, tg, f, fps, t0f) : null} K={K} />;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z, sx, sy, 0) }}>{sahne}</AbsoluteFill>
+      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z * (1 + 0.05 * vg), sx, sy, 0) }}>{sahne}</AbsoluteFill>
+      {flas ? <AbsoluteFill style={{ backgroundColor: "#ffffff", opacity: 0.28 }} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)" }} />
       {kf1(p.gren, tg, 0) > 0.01 ? (
         <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: kf1(p.gren, tg, 0) }}>

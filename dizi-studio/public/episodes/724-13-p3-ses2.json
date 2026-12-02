@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p3-ses2",
+ "episodeNo": 12,
+ "title": "B12 P3 ek",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ben sizi yalnız bırakayım.",
+     "tags": "[gentle, clear, slow]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Şıllık!",
+     "tags": "[spitting the word, contemptuous, panting]"
+    }
+   ]
+  }
+ ]
+}

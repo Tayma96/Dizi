@@ -526,3 +526,13 @@ Müdürüm ölmüş der ece şaşkın şekilde
 Anne : mekanı cennet olsun der üzgünce peşine hemen bi heycanla marketimiz mi oldu? Der bozuntuya vermeden ğzülmüş gibi yapar sonra
 
 Senarist yard. Ve görüntü yönetmeni ortak çalışın, doğaçlama serbest, gereksiz token harcamayın hızlı bitirin,
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 3 (kullanıcının metni AYNEN, 2 Aralık 2026)
+Elif içeri girsin, sarışın haliyle, ece irkilsin korksun, merhabaa diye girsin, ecenin annesi merhaba kızım desin
+Elif merhaba teyzecim, ecenin arkadaşıyım geçmiş olsun diye geldim, der
+Ece arkadaşım mıı? Der gergin şekilde
+Hıı hııı der elif göz kırparak,
+Ben sizi yalnız bırakıyım der çıkar annesi
+Annesi cıkar elif yaklaşır, naber fakir, sabrinin haberini aldın demek ha ha ha, der
+O nasıl gülüş at ağazlı der ece ve yataktan kalkar, kızgın bir suratı vardır ecenin, elif yine hayalet formuna dönüşüp;
+"Senle de bi hesa..." derken ece buna tokadı koyar, elif şaşırır nolu... derken ece bi tokat daha atar, sonra ece saldırır bunu yere yatırır, her yumruğunda yumruk elife inerken  bir kelime söyler; "seni.." "kodumun.." "orospusu..." "seni..." der sonra bi doğrulur yorulmuş şekilde nefes verir, bi tekme daha atar şıllık diyerek. Elifin ağzı burnu yamulmustur.
