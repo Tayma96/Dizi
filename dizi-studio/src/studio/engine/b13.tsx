@@ -780,8 +780,14 @@ const YerUst: React.FC<{ p: Prm; tg: number; elif: KarCiz | null; K: Prm }> = ({
   );
 };
 /* ---------- B13: DANS (kamera = ayna): Ece'nin odası, gün batımı ışığı; kadrajın kenarlarında ayna çerçevesi ve cam parlaması */
-const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, tg, ece }) => {
+const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null; anne: KarCiz | null }> = ({ p, tg, ece, anne }) => {
   const nab = (p.vurus ?? []) as number[];
+  // B13 son: arka duvardaki kapı (menteşe sağda, odaya doğru açılır); koridorun soğuk beyaz ışığı odanın gün batımına karşı
+  const ka = cl(kf1(p.kapi, tg, 0));
+  const KX0 = 668, KX1 = 940, KY0 = 290, KY1 = 1650;
+  const kw = (KX1 - KX0) * Math.cos((ka * Math.PI) / 2 * 0.92);
+  const kb = 46 * Math.sin((ka * Math.PI) / 2);
+  const tok = kf1(p.kapiKol, tg, 0);
   let atim = 0;
   for (const t of nab) if (tg >= t && tg < t + 0.4) atim = Math.max(atim, Math.exp(-(tg - t) / 0.12));
   return (
@@ -801,10 +807,15 @@ const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, tg
         {/* duvarda yıldız ışıklı zincir (fairy lights) + poster + raf */}
         <path d="M 260 200 Q 520 290 800 210 Q 980 170 1180 240" stroke="#6a5a4a" strokeWidth={2.5} fill="none" />
         {Array.from({ length: 12 }, (_, i) => { const u = i / 11; const x = 260 + 920 * u; const y = 200 + Math.sin(u * Math.PI * 2) * 34 + 40 * u; const parla = 0.6 + 0.4 * Math.sin(tg * 3 + i); return <g key={i}><circle cx={x} cy={y + 8} r={7} fill="#fff1b8" opacity={parla} /><circle cx={x} cy={y + 8} r={20} fill="#ffe08a" opacity={0.18 * parla} filter="url(#b13dbl)" /></g>; })}
-        <rect x={760} y={360} width={250} height={330} fill="#f4ecde" stroke="#2b1d1a" strokeWidth={6} />
-        <rect x={782} y={382} width={206} height={240} fill="#c86a7a" />
-        <circle cx={885} cy={490} r={70} fill="#f4c27a" />
-        <text x={885} y={660} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={30} fill="#2b1d1a">GOOD VIBES</text>
+        <g transform="translate(-520 -20) scale(1)">
+          <rect x={760} y={360} width={250} height={330} fill="#f4ecde" stroke="#2b1d1a" strokeWidth={6} />
+          <rect x={782} y={382} width={206} height={240} fill="#c86a7a" />
+          <circle cx={885} cy={490} r={70} fill="#f4c27a" />
+          <text x={885} y={660} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={30} fill="#2b1d1a">GOOD VIBES</text>
+        </g>
+        {/* kapı kasası + koridor (açıklıkta) */}
+        <rect x={KX0 - 22} y={KY0 - 22} width={KX1 - KX0 + 44} height={KY1 - KY0 + 22} fill="#f3ece2" stroke="#2b1d1a" strokeWidth={5} />
+        <rect x={KX0} y={KY0} width={KX1 - KX0} height={KY1 - KY0} fill="#efe6da" stroke="#2b1d1a" strokeWidth={4} />
         <rect x={300} y={720} width={300} height={18} fill="#a8785a" />
         <rect x={322} y={660} width={40} height={60} fill="#7ab088" /><rect x={378} y={640} width={34} height={80} fill="#e8d6a8" /><circle cx={470} cy={690} r={30} fill="#5a8a5a" />
         {/* yatak ucu (sağ alt) + zemin */}
@@ -816,6 +827,31 @@ const DansOdasi: React.FC<{ p: Prm; tg: number; ece: KarCiz | null }> = ({ p, tg
         <rect x={60} y={1380} width={220} height={260} fill="#c9a888" stroke="#2b1d1a" strokeWidth={6} />
         <g transform="translate(170 1368) rotate(-8)"><rect x={-34} y={-14} width={68} height={22} rx={6} fill="#151517" /><rect x={-28} y={-10} width={56} height={14} rx={4} fill={`rgb(${120 + 100 * atim},${80 + 60 * atim},${200})`} /></g>
       </SVG>
+      {ka > 0.001 ? (
+        <SVG>
+          <defs>
+            <linearGradient id="b13kor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c9d4e2" /><stop offset="1" stopColor="#8f9cae" /></linearGradient>
+            <linearGradient id="b13kis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e8f0ff" stopOpacity={0.5} /><stop offset="1" stopColor="#e8f0ff" stopOpacity={0} /></linearGradient>
+          </defs>
+          {/* koridor: soğuk floresan, uzakta karşı duvar ve süpürgelik */}
+          <rect x={KX0} y={KY0} width={KX1 - KX0 - kw + 2} height={KY1 - KY0} fill="url(#b13kor)" />
+          <rect x={KX0} y={KY1 - 120} width={KX1 - KX0 - kw + 2} height={120} fill="#7d8796" />
+          <rect x={KX0} y={KY1 - 128} width={KX1 - KX0 - kw + 2} height={10} fill="#e6e9ee" />
+          {/* yere düşen koridor ışığı: açıklık büyüdükçe genişler */}
+          <path d={`M ${KX0} ${KY1} L ${KX1 - kw} ${KY1} L ${KX1 - kw + 260 * ka} 1920 L ${KX0 - 180 * ka} 1920 Z`} fill="url(#b13kis)" opacity={0.75 * ka} />
+        </SVG>
+      ) : null}
+      {anne && ka > 0.05 ? <div style={{ position: "absolute", inset: 0, clipPath: `polygon(${KX0}px ${KY0}px, ${KX1 + 20}px ${KY0}px, ${KX1 + 20}px 1920px, ${KX0 - 200}px 1920px)` }}>{kar(anne)}</div> : null}
+      {ka > 0.001 ? (
+        <SVG>
+          {/* kapı kanadı: odaya doğru döner, yakın kenarı perspektifle uzar; kolu yakın kenarda */}
+          <path d={`M ${KX1} ${KY0} L ${KX1 - kw} ${KY0 - kb} L ${KX1 - kw} ${KY1 + kb} L ${KX1} ${KY1} Z`} fill={mixC("#efe6da", "#d8cbbb", ka)} stroke="#2b1d1a" strokeWidth={4} />
+          <path d={`M ${KX1 - kw} ${KY0 - kb} L ${KX1 - kw - 10 * ka} ${KY0 - kb + 4} L ${KX1 - kw - 10 * ka} ${KY1 + kb - 4} L ${KX1 - kw} ${KY1 + kb}`} fill="#cbbca8" stroke="#2b1d1a" strokeWidth={3} />
+          <g transform={`translate(${KX1 - kw + 22 * (1 - ka) + 4} 1000) rotate(${-28 * tok})`}><rect x={-6} y={-6} width={44} height={12} rx={6} fill="#b8a070" stroke="#2b1d1a" strokeWidth={3} /></g>
+        </SVG>
+      ) : (
+        <SVG><g transform={`translate(${KX0 + 22} 1000) rotate(${-28 * tok})`}><rect x={-6} y={-6} width={44} height={12} rx={6} fill="#b8a070" stroke="#2b1d1a" strokeWidth={3} /></g></SVG>
+      )}
       {/* zemin gölgesi */}
       <SVG><ellipse cx={540} cy={1838} rx={190} ry={26} fill="#000" opacity={0.18} /></SVG>
       {kar(ece)}
@@ -1081,7 +1117,7 @@ const B13Wc: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "zemin") sahne = <Zemin p={p} tg={tg} />;
   else if (view === "ayna") sahne = <Ayna p={p} tg={tg} f={f} ece={ece} />;
   else if (view === "tel") sahne = <Tel p={p} tg={tg} />;
-  else if (view === "dans") sahne = <DansOdasi p={p} tg={tg} ece={ece} />;
+  else if (view === "dans") sahne = <DansOdasi p={p} tg={tg} ece={ece} anne={K.anne ? karakter((K.anne as Prm).id, K.anne as Prm, tg, f, fps, t0f) : null} />;
   else if (view.startsWith("oda") || view === "kavga") {
     const C: Record<string, KarCiz | null> = { ece };
     for (const k of ["anne", "dok", "elif"]) if (K[k]) C[k] = karakter((K[k] as Prm).id, K[k] as Prm, tg, f, fps, t0f);

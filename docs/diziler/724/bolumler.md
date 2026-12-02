@@ -536,3 +536,8 @@ Ben sizi yalnız bırakıyım der çıkar annesi
 Annesi cıkar elif yaklaşır, naber fakir, sabrinin haberini aldın demek ha ha ha, der
 O nasıl gülüş at ağazlı der ece ve yataktan kalkar, kızgın bir suratı vardır ecenin, elif yine hayalet formuna dönüşüp;
 "Senle de bi hesa..." derken ece buna tokadı koyar, elif şaşırır nolu... derken ece bi tokat daha atar, sonra ece saldırır bunu yere yatırır, her yumruğunda yumruk elife inerken  bir kelime söyler; "seni.." "kodumun.." "orospusu..." "seni..." der sonra bi doğrulur yorulmuş şekilde nefes verir, bi tekme daha atar şıllık diyerek. Elifin ağzı burnu yamulmustur.
+
+### Bölüm 13 (dosyalar 724-14-*) — kullanıcı metni (2 Aralık 2026, aynen)
+13. Bölümde ece manifest dinleyerek ayna karşısında dans ediyor (şarkıyı kullanıcı yayında ekler). Dans: referans "snap dance" (karma sürüm onaylandı: "Tamam bu oldu").
+"en son kapı açılır, ece paniklemiştir sonuçta kendi kendine dans ederken birine yakalanmış, kapıdaki annesidir, annesi soğuk bir ifadeyle napıyon mal. Der.
+"Ne kadar ayıp sultanım dans ediyorum katıl bana" der. Katıl bana derken atacağım yeni videodaki hareketi yapar atıcam."
