@@ -282,7 +282,8 @@ FARK = 6.4                                    # Ece anneyi aynada görür
 A1, A1D = 6.95, 1.0                            # anne: "Napıyon mal." (süre sesle güncellenir)
 E1, E1D = 8.6, 3.0                             # Ece: "Ne kadar ayıp sultanım, dans ediyorum, katıl bana!"
 KATIL = E1 + 2.0                               # "katıl bana" (yeni hareket kullanıcının videosundan gelecek)
-SON = round(E1 + E1D + 0.6, 2)
+KATIL_SUR = 6 * P                              # "katıl bana" hareketi: 6 vuruş (~2,5 sn), şarkının atım ızgarasında
+SON = round(max(E1 + E1D + 0.6, KATIL + KATIL_SUR + 0.3), 2)
 
 
 def ek(liste, *kareler):
@@ -290,10 +291,26 @@ def ek(liste, *kareler):
 
 
 son = lambda L: L[-1][1:]
-ek(ELL, (FARK + 0.08, *son(ELL)), (FARK + 0.2, -62, -612), (E1 - 0.1, -58, -606), (E1 + 0.15, -40, -640), (E1 + 1.1, -40, -640), (E1 + 1.35, -180, -640), (KATIL - 0.05, -180, -640), (KATIL + 0.3, -205, -720))
-ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472), (KATIL + 0.3, 205, -720))
+ek(ELL, (FARK + 0.08, *son(ELL)), (FARK + 0.2, -62, -612), (E1 - 0.1, -58, -606), (E1 + 0.15, -40, -640), (E1 + 1.1, -40, -640), (E1 + 1.35, -180, -640), (KATIL - 0.05, -180, -640))
+ek(ELR, (FARK + 0.1, *son(ELR)), (FARK + 0.22, 58, -606), (E1 - 0.25, 54, -600), (E1 + 0.05, 118, -472), (KATIL - 0.05, 118, -472))
 POZL.extend([[R3(FARK + 0.08), "acik"], [R3(E1 + 0.15), "tut"], [R3(E1 + 1.2), "acik"]])
-POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL), "acik"]])
+POZR.extend([[R3(FARK + 0.1), "acik"], [R3(E1 + 0.05), "tut"], [R3(KATIL + 0.06), "yan"]])
+# ---- "KATIL BANA" hareketi (kullanıcının 2. referansı; kamera boy çekim): sol el (ekranın sağı) yüzde, yan açık el burnun üstünde,
+# baş hafif önde; sağ el (ekranın solu) karın hizasında öne uzanmış, her vuruşta yelpaze gibi bir sağa bir sola; ayaklar iki vuruşta bir yana adım.
+KB = [round(3.16 + k * P, 3) for k in range(0, 60) if KATIL - 0.05 <= 3.16 + k * P <= KATIL + KATIL_SUR + 0.01]
+ek(ELR, (KATIL + 0.12, 4, -712), (SON, 4, -712))
+ek(ELL, (KATIL + 0.12, -40, -468))
+for i, b in enumerate(KB[1:], 1):
+    x = -112 if i % 2 else 8                               # yelpaze: vuruşta yana varır, arada geçer
+    ek(ELL, (b - 0.16, -52 + (x + 52) * 0.15, -470), (b, x, -462 - (6 if i % 2 else 0)), (b + 0.08, x + (6 if x > -52 else -6), -464))
+for i, b in enumerate(KB):
+    yon = 1 if (i // 2) % 2 == 0 else -1                   # iki vuruşta bir adım: sağ, sağ, sol, sol...
+    if i % 2 == 0:
+        ek(YER, (b - 0.02, YER[-1][1], 1840, 1500), (b + 0.1, round((YER[-1][1] + 540 + 30 * yon) / 2, 1), 1830, 1500), (b + 0.2, 540 + 30 * yon, 1840, 1500))
+        ek(BACAK, (b, 0, 0), (b + 0.1, 3 * yon, 3 * yon - 5 * yon), (b + 0.22, 0, 0))
+ek(BAK, (KATIL, 0.18, 0.02, 0), (KATIL + 0.15, 0.1, 0.16, 0))
+ek(TILT, (KATIL + 0.15, 3), *[(b + 0.1, 3 + (2.5 if i % 2 else -2.5)) for i, b in enumerate(KB)])
+ek(EGIL, (KATIL + 0.15, 2.5), *[(b + 0.15, (1.5 if (i // 2) % 2 == 0 else -1.5) + 2.5) for i, b in enumerate(KB)])
 ek(YER, (FARK + 0.1, 540, 1840, 1500), (FARK + 0.2, 540, 1830, 1500), (FARK + 0.45, 540, 1840, 1500), (E1, 540, 1840, 1500))
 ek(BACAK, (FARK, 0, 0), (SON, 0, 0))
 ek(EGIL, (FARK + 0.1, 0), (FARK + 0.25, -1.5), (E1, -1.5), (E1 + 0.3, 1.2))
@@ -301,7 +318,10 @@ ek(TILT, (FARK + 0.1, 0), (E1 - 0.1, 0), (E1 + 0.35, -7), (KATIL, -5), (KATIL + 
 ek(BAK, (FARK - 0.05, 0, 0.05, 0), (FARK + 0.1, 0.16, 0.02, 0), (E1 - 0.1, 0.16, 0.02, 0), (E1 + 0.3, 0.24, -0.04, 0))
 ek(OMUZ, (FARK + 0.1, 0), (FARK + 0.25, -1.3), (E1 - 0.2, -1.1), (E1 + 0.2, 0))
 ek(EZ, (FARK, 0), (SON, 0))
-ECE["duygu"] += [[5.9, "mutlu"], [FARK + 0.12, "sok"], [FARK + 0.6, "korkmus"], [E1 - 0.05, "alayci"], [KATIL, "mutlu"]]
+for _L in (YER, BACAK, EGIL, TILT, BAK, OMUZ, EZ, ELL, ELR):
+    _L.sort(key=lambda r: r[0])
+ECE["duygu"] += [[5.9, "mutlu"], [FARK + 0.12, "sok"], [FARK + 0.6, "korkmus"], [E1 - 0.05, "alayci"], [KATIL, "gulen"]]
+ECE["gozKis"] = ECE["gozKis"] + [[KATIL - 0.05, 0, 0], [KATIL + 0.1, 0.4, 0.4]]
 ECE["gozSok"] = [[0, 0], [FARK + 0.1, 0], [FARK + 0.25, 1], [E1 - 0.2, 0.8], [E1 + 0.1, 0]]
 ECE["agzi"] = ECE["agzi"] + [[FARK + 0.14, FARK + 0.5]]
 ECE["nefes"] = [[0, 1.6], [FARK + 0.15, 0.2], [E1 - 0.5, 1.2]]
@@ -311,7 +331,7 @@ ANNE = {"id": "anne724", "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": 
         "elR": [[KAPI_AC0, -40, -560], [KAPI_AC1, 92, -552]], "elPozR": [[0, "tut"]],
         "goz": [[0, 0], [A1 - 0.32, 0], [A1 - 0.24, 1], [A1 - 0.12, 0]],
         "tilt": [[0, 0], [A1 - 0.1, 0], [A1 + 0.15, -3]], "nefes": [[0, 0.8]]}
-CAM = [[0, 540, 1060, 1.42], [KAPI_TIK, 540, 1056, 1.44], [FARK - 0.1, 606, 1030, 1.27], [E1 - 0.2, 606, 1030, 1.27], [E1 + 0.4, 590, 1010, 1.33], [SON, 586, 1006, 1.35]]
+CAM = [[0, 540, 1060, 1.42], [KAPI_TIK, 540, 1056, 1.44], [FARK - 0.1, 606, 1030, 1.27], [E1 - 0.2, 606, 1030, 1.27], [E1 + 0.4, 590, 1010, 1.33], [KATIL - 0.3, 586, 1006, 1.35], [KATIL + 0.05, 560, 1110, 1.1], [SON, 560, 1108, 1.12]]
 VUR = [round(3.16 + k * P, 3) for k in range(-8, 7) if 0 <= 3.16 + k * P <= DANS_SON]
 ORTAK = {"kurgu": [[0, "dans"]], "cam": {"dans": CAM}, "titre": {"dans": 0.6}, "kar": {"dans": {"ece": ECE, "anne": ANNE}}, "vurus": VUR,
          "gren": [[0, 0.04]], "kapi": [[0, 0], [KAPI_AC0, 0], [KAPI_AC0 + 0.25, 0.25], [KAPI_AC1, 1]], "kapiKol": [[0, 0], [KAPI_TIK, 0], [KAPI_TIK + 0.08, 1], [KAPI_AC0 + 0.2, 0]]}

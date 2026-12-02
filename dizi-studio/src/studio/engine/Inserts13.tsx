@@ -231,6 +231,15 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
           <path d={`M ${-w * 0.5} ${w * 1.2} L ${-w * 0.5} ${w * 1.45} M ${0} ${w * 1.25} L 0 ${w * 1.5} M ${w * 0.42} ${w * 1.22} L ${w * 0.42} ${w * 1.46}`} stroke={OUT} strokeWidth={sw * 0.6} opacity={0.5} />
           {bas(false)}
         </g>
+      ) : poz === "yan" ? (
+        /* B13: açık el yandan (bıçak gibi): parmaklar bitişik, avuç ince, başparmak öne kıvrık */
+        <g>
+          <path d={`M ${-w * 0.34} ${-w * 0.5} C ${-w * 0.42} ${w * 0.6} ${-w * 0.4} ${w * 1.9} ${-w * 0.22} ${w * 2.55} Q ${-w * 0.02} ${w * 2.85} ${w * 0.16} ${w * 2.55} C ${w * 0.3} ${w * 1.9} ${w * 0.36} ${w * 0.6} ${w * 0.3} ${-w * 0.5} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+          <path d={`M ${-w * 0.02} ${w * 1.3} L ${-w * 0.04} ${w * 2.35}`} stroke={OUT} strokeWidth={sw * 0.5} opacity={0.4} />
+          <ellipse cx={-w * 0.03} cy={w * 2.6} rx={w * 0.13} ry={w * 0.16} fill={oje} stroke={OUT} strokeWidth={sw * 0.5} />
+          <path d={`M ${w * 0.28} ${w * 0.25} Q ${w * 0.62} ${w * 0.7} ${w * 0.4} ${w * 1.15}`} stroke={OUT} strokeWidth={sw * 2.6} fill="none" strokeLinecap="round" />
+          <path d={`M ${w * 0.28} ${w * 0.25} Q ${w * 0.62} ${w * 0.7} ${w * 0.4} ${w * 1.15}`} stroke={ten} strokeWidth={sw * 1.6} fill="none" strokeLinecap="round" />
+        </g>
       ) : poz === "isaret" ? (
         <g>
           {parmak(w * 0.22, w * 1.15, w * 1.55, -2, 0.44)}
