@@ -65,6 +65,7 @@
   - Saç açık ve dalgalı.
   - Evde `ece_badi_b13`, dışarıda `ece_crop_etek` (beyaz crop + siyah pileli mini etek). Seyirci onu güzel ve şık görmek istiyor.
 - Gülmeyen sahnede "line" ağızlı duygular (`notr`, `yorgun`, `saskin`) hafif gülümseme verir. Yerine `soguk`, `supheli`, `uzgun`, `sok` kullanılır.
+- **Hikâye bilgisi sürekliliği** (kullanıcı): karakter bilmediği şeyi yazamaz/söyleyemez. Sabri, Ece'nin babası olduğunu BİLMİYORDU: mektup, not, eşya üzerinde "baban/kızım (babalık anlamında)" imzası yok; mektup yalnız "Sabri" diye imzalanır.
 - Kostüm, eşya ve yara sahneler arasında tutarlıdır. Vesikalık ve fotoğraflarda `kirpmaz` verilir (göz kapalı çıkmasın).
 
 ## 7. Işık, renk, ses

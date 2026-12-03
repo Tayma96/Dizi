@@ -1098,7 +1098,7 @@ const MarketKasa13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, 
 
 /* ---------- B13 P4: MEKTUP yakın planı: Sabri'nin el yazısı; satırlar ses ilerledikçe soldan sağa "yazılır".
  *  Okunurluk (kullanıcı): telefonda okunur büyüklük (60 px, satır 76 px), okunan satırlar koyu ve tam opak kalır (soluk satır yok),
- *  etkin satır bir ton koyu ve kalın. p.imzaParmak: sağ başparmak "Baban, Sabri" imzasına kayar; p.mTitrek: floresan titremesi
+ *  etkin satır bir ton koyu ve kalın. p.imzaParmak: sağ başparmak imzaya kayar (imza yalnız "Sabri": Sabri babalığını bilmiyordu); p.mTitrek: floresan titremesi
  *  (sayfa bir an kararır); p.burus: başparmak kâğıdın kenarını buruşturur (kenar kıvrımı + titreme). */
 const Mektup13: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   const sat = (p.satirlar ?? []) as [number, string][];
@@ -1130,7 +1130,7 @@ const Mektup13: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
             </g>
           );
         })}
-        <text x={430} y={Y0 + sat.length * DY + 70} fontFamily={FONT} fontStyle="italic" fontWeight={700} fontSize={62} fill="#16205e">— Baban, Sabri</text>
+        <text x={430} y={Y0 + sat.length * DY + 70} fontFamily={FONT} fontStyle="italic" fontWeight={700} fontSize={62} fill="#16205e">— Sabri</text>
         {burus > 0 ? <path d={`M 970 ${1120 + tit} q ${-26 * burus} 18 ${-8 * burus} 44 q ${-20 * burus} 16 0 40`} stroke="#b8ae96" strokeWidth={4} fill="none" /> : null}
       </g>
       {/* Ece'nin parmakları (pembe oje) kâğıdın iki kenarında; sağ başparmak imzaya kayar */}

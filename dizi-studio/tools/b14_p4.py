@@ -344,7 +344,7 @@ CEKIM = [         # (başlangıç, kurulum, bitiş kurulumu | None)
     (25.2, K_OMUZ, uz(K_OMUZ, 120)),                                    # anne omuzdan okumaya çalışır; "iki geceyi": gözü Ece'ye
     (28.2, "mektup", None),
     (29.9, c_ece_y2, uz(c_ece_y2, 160, hy=0.02)),                       # "Dikkatli ol": gözler depoya
-    (31.05, "mektup", None),                                            # "Kurallara uy!" + "Baban, Sabri" (başparmak)
+    (31.05, "mektup", None),                                            # "Kurallara uy!" + imza "Sabri" (Sabri babalığını bilmiyordu: "Baban" YOK)
     (32.2, c_anne_o2, uz(c_anne_o2, 120)),                              # A4 anne tek (eli alnında)
     (34.4, K_IKILI, uz(K_IKILI, 80)),                                   # E2 ikili: mektubu katlar
     (36.9, c_anne_y2, uz(c_anne_y2, 100)),                              # A5 anne yakın (Ece omzu kenarda)
@@ -385,7 +385,7 @@ for i, (t, x, y, z) in enumerate(M_CAM):
         mcam.append([R3(t - 0.004)] + mcam[-1][1:])
     mcam.append([t, x, y, z])
 ORTAK_M = {"kurgu": [[0, "mektup13"]], "cam": {"mektup13": mcam}, "titre": {"mektup13": 0.3}, "satirlar": satirlar, "gren": [[0, 0.05]],
-           "imzaParmak": [[0, 0], [31.4, 0], [31.95, 1]], "mTitrek": [[ws("S1", 34) - 0.05, ws("S1", 34) + 0.3]], "burus": [[ws("S1", 7), ws("S1", 7) + 0.4]]}
+           "mTitrek": [[ws("S1", 34) - 0.05, ws("S1", 34) + 0.3]], "burus": [[ws("S1", 7), ws("S1", 7) + 0.4]]}
 
 CIZIR = [[ws("S1", 18) - 0.1, ws("S1", 18) + 0.45], [ws("S1", 34) - 0.05, ws("S1", 34) + 0.3]]
 ORTAK_Y = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": YK,
