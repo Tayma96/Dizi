@@ -119,7 +119,7 @@ def accounts():
     if os.environ.get("ELEVENLABS_API_KEY"):
         return [{"ad": "env", "anahtar": os.environ["ELEVENLABS_API_KEY"], "yedek": 100}]
     # bulut oturumu: ağ geçidi gerçek anahtarı ekler
-    return [{"ad": "proxy", "anahtar": "proxy-tarafindan-eklenir", "yedek": 100}]
+    return [{"ad": "proxy", "anahtar": "proxy-tarafindan-eklenir", "yedek": int(os.environ.get("ELEVEN_YEDEK", 100))}]
 
 
 def http(acct, method, path, body=None, query=None, raw=False, fake=False):

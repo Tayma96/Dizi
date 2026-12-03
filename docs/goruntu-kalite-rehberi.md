@@ -129,3 +129,14 @@ Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilme
 - **Figür:** sırtı dönük, kıpırtısız, oranları hafif yanlış (dizine inen kollar, dar omuz, uzun boyun, küçük baş, tek parça saç, iş yeleği). Yaklaşmaz, saldırmaz; yalnız orada durur. Çığlıktan sonra bile kıpırdamaz; kamera kaçınca yok olur.
 - **Ses:** sürekli vızıltı 0,03–0,05; fazladan bir ayak sesi (kendi adımından sonra); kapı mandalı kendiliğinden "tık". Patırtı tarafına hızlı çevirme (yön bulanıklığı) → sarkan, sallanan lamba + toz.
 - **Final:** lambalar uzaktan yakına sırayla söner (hızlanan aralık), en son tepedeki titrer ve söner; karanlıkta fener avuca iki kez vurulur, yanmaz (açılıştaki fener şakasının karanlık geri dönüşü). Ekran kararınca 3 sn yalnız ses.
+
+## 11. Gerçek 3D FPS (B14 v3, kullanıcı düzeltmesi 3 Aralık 2026)
+Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms iğrenç/geniş değil". Çözüm ve kurallar:
+- FPS/mekân sahneleri **gerçek 3D** (three.js, `@remotion/three`, `src/studio/engine/fps3d/`): `Sahne3D` (gölgeli ThreeCanvas, ACES), `Dunya3D` (depo, koridor, miting, kapılar, porselen cüceler), `Backrooms3D` (geniş Level 0, tohumlu duvarlar, panel ışıkları). Render `--gl=swangle`. Karo tabanlı düz SVG gölgelendirme KULLANILMAZ (kare kare görünür).
+- Dokular kodla, tohumlu (`doku.ts`): duvar kâğıdı, nemli halı, tavan karosu, beton, briket. Her karede aynı olmalı (rastgele tohumlu).
+- Fener = SpotLight + halka "cookie" dokusu + gölge. Yakın yüzey koruması: ışın (raycast) **useFrame içinde** atılır (ilk render'da sahne boş, orada atılan ışın hiçbir şeye çarpmaz ve yakın duvar patlar). Kısma yumuşak: `max(0.16, (d/2.2)^1.5)`.
+- Pozlama karanlık sahnede ~1.45 (kullanıcı "kısık" dedi); hemisfer dolgu 0.16. Kontak sayfası telefonda karanlık görünüyorsa artır.
+- Kamera bir yüzeye 0.5 m'den yakın durmaz: fener ucu yüzeyin arkasına geçer, ekran kararır (kapı çarpması sonrası düzeltildi: Ece geri sıçrar).
+- Kodla yapılan 3D eller (silindir/küre) boru gibi duruyor: kullanılmaz; eller kadraj dışında kalır.
+- **Kullanıcı tercihi:** iyi tutmuş 2D sahne 3D'ye çevrilmez ("nutuk sahnesi sinematikti, dokunmasaydın"). B14'te miting kapısının açılışından kapı çarpana dek 2D (`uc3=0` aralığı), gerisi 3D.
+- Ters açıda karakter eli göğüs için y≈−610 (y≈−735 ağız/burun hizası: "burun karıştırıyor" gibi durur).

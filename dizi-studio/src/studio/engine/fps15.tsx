@@ -15,6 +15,8 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { karakter } from "./Inserts16";
+import { Sahne3D } from "./fps3d/Kamera3D";
+import { Dunya3D } from "./fps3d/Dunya3D";
 
 export type Insert25Kind = "b15_fps";
 export const INSERT25_KINDS: Insert25Kind[] = ["b15_fps"];
@@ -1246,7 +1248,15 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
   const sahneKatman = (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <AbsoluteFill style={{ transform: `translate(${shX}px, ${shY}px) rotate(${roll}deg) scale(1.04)`, transformOrigin: "540px 960px" }}>
-        {bVar ? (
+        {p.uc3 ? (
+          <Sahne3D w={W} h={H} pozlama={kf1(p.poz3 as KF, t, 1)}
+            k={{ x: cam.x, y: cam.y, z: -cam.z, yaw: -(cam.yaw * 180) / Math.PI, pitch: -(cam.pitch * 180) / Math.PI, roll: 0, fov: (2 * Math.atan(960 / g.F) * 180) / Math.PI }}>
+            <Dunya3D t={t} f={f} p={p} cam={{ x: cam.x, y: cam.y, z: cam.z }} kapi={kapi} kolDon={d.kolDon} camD={(v) => fromCamDir(cam, v)}
+
+              fener={fdL ? { on: fOn * kf1(p.fenerGuc as KF, t, 1), pos: fdL.p, dir: fdL.dir as V3, dunya: true } : { on: fOn * kf1(p.fenerGuc as KF, t, 1), pos: fenerP, dir: fYon, dunya: false }} />
+          </Sahne3D>
+        ) : null}
+        {bVar && !p.uc3 ? (
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute" }}>
             <defs>{levels("B", passB.ad === "B" ? [1, 0.95, 0.8] : [1, 1, 1])}</defs>
             <rect width={W} height={H} fill="#000" />
@@ -1254,7 +1264,7 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
             {bz === "back" || kapi.son > 0.01 ? <g>{panelCiz(g, d, gain)}</g> : null}
           </svg>
         ) : null}
-        {fOn > 0.01 ? (
+        {fOn > 0.01 && !p.uc3 ? (
           <AbsoluteFill style={fdL ? { mixBlendMode: "screen" } : { mixBlendMode: "screen", WebkitMaskImage: maske, maskImage: maske }}>
             <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
               <defs>{levels("A", [1, 0.92, 0.78])}</defs>
@@ -1264,7 +1274,7 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
           </AbsoluteFill>
         ) : null}
         {ece}
-        <AbsoluteFill style={{ mixBlendMode: "screen" }}>
+        {p.uc3 ? null : <AbsoluteFill style={{ mixBlendMode: "screen" }}>
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{(() => {
             // koridordayken odadaki gözler yalnız kapı aralığından görünür (kapı kapanınca kaybolur)
             if (bz !== "kor") return gozler;
@@ -1273,7 +1283,7 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
             const reh = gozler.filter((e) => String((e as React.ReactElement).key).startsWith("rg"));
             return <>{reh}{ka && kapi.mit > 0.02 ? <g><defs><clipPath id="b15GozKapi"><path d={ka} /></clipPath></defs><g clipPath="url(#b15GozKapi)">{oda}</g></g> : null}</>;
           })()}</svg>
-        </AbsoluteFill>
+        </AbsoluteFill>}
         {/* fener kameraya doğru (ters açı): mercek parlaması */}
         {p.flare ? (() => {
           const [fx3, fy3, fz3, fo] = kf(p.flare as KF, t, [0, 0, 0, 0]);
@@ -1293,7 +1303,7 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
         })() : null}
       </AbsoluteFill>
       {/* eller (kamerayla birlikte sallanmaz: vücuda bağlı; ama yürüyüşle iner-kalkar) */}
-      {feV > 0.01 || slV > 0.01 ? (
+      {(feV > 0.01 || slV > 0.01) && !p.uc3 ? (
         <AbsoluteFill style={{ filter: `brightness(${elIsik.toFixed(3)}) saturate(0.85)` }}>
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
             {slV > 0.01 ? <g transform={`translate(0 ${((1 - slV) * 900).toFixed(0)})`}><SolEl x={slx + e2x} y={sly + e2y} r={slr} s={sls} poz={slPoz} don={slDon} /></g> : null}

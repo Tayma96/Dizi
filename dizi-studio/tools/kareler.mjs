@@ -23,7 +23,7 @@ if ("yeniden" in opt || !fs.existsSync(path.join(cache, "index.html"))) {
   serve = cache;
   execSync(`cp -ru ${path.join(root, "public")}/. ${path.join(cache, "public")}/`);
 }
-const browser = await openBrowser("chrome", { browserExecutable: TAR });
+const browser = await openBrowser("chrome", { browserExecutable: TAR, chromiumOptions: { gl: "swangle" } });
 const inputProps = { episodeId: ep, part: Number(part) };
 const comp = await selectComposition({ serveUrl: serve, id: "GKK-B1", inputProps, puppeteerInstance: browser, browserExecutable: TAR });
 const tmp = fs.mkdtempSync(path.join(root, "out/kt_"));
@@ -31,7 +31,7 @@ const files = [];
 for (const [i, s] of secs.entries()) {
   const frame = Math.min(comp.durationInFrames - 1, Math.round(Number(s) * comp.fps));
   const f = path.join(tmp, `${String(i).padStart(3, "0")}.png`);
-  await renderStill({ composition: comp, serveUrl: serve, output: f, frame, inputProps, scale: olcek, puppeteerInstance: browser, browserExecutable: TAR });
+  await renderStill({ composition: comp, serveUrl: serve, output: f, frame, inputProps, scale: olcek, puppeteerInstance: browser, browserExecutable: TAR, chromiumOptions: { gl: "swangle" } });
   // saniye etiketi
   execSync(`ffmpeg -v error -y -i ${f} -vf "drawtext=text='${s}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6" ${f}.l.png && mv ${f}.l.png ${f}`);
   files.push(f);

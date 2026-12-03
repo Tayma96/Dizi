@@ -19,11 +19,13 @@ import b14_p5 as P5  # noqa: E402  (kat planı, kameralar, tezgâhtaki eşyalar)
 EP = "724-15"
 R3 = H.R3
 M1 = json.load(open(f"{K}/public/voice/724-15-ses/manifest.json"))
-M2 = json.load(open(f"{K}/public/voice/724-15-ses2/manifest.json"))
-TK = {"E1": dict(M1["A_01"]), "LD": dict(M1["A_04"]), "E2": dict(M1["A_02"]), "E3": dict(M1["A_03"]), "OH": dict(M2["A_01"]), "HI": dict(M2["A_02"])}
+M3 = json.load(open(f"{K}/public/voice/724-15-ses3/manifest.json"))      # Ece v4 (tam kalite, yönlendirilmiş)
+M3A = json.load(open(f"{K}/public/voice/724-15-ses3a/manifest.json"))
+TK = {"E1": dict(M3["A_01"]), "LD": dict(M1["A_04"]), "E2": dict(M3A["A_01"]), "E3": dict(M3["A_02"]), "OH": dict(M3["A_03"]), "HI": dict(M3["A_04"])}
+TK["E1"]["text"] = "Depoda... sayım yapılacak. Haydaaa..."
 TK["LD"]["file"] = "voice/724-15-ses/A_04_sert.mp3"
 TK["LD"]["duration"] = 7.1                  # sert dosya: aynı zamanlama + 0,9 sn yankı kuyruğu
-DUR = {"E1": 3.79, "LD": 7.1, "E2": 2.33, "E3": 3.53, "OH": 1.67, "HI": 1.72}
+DUR = {r: (7.1 if r == "LD" else round(float(TK[r]["duration"]), 3)) for r in TK}
 WHO = {"E1": "ece_sivil", "E2": "ece_sivil", "E3": "ece_sivil", "OH": "ece_sivil", "HI": "ece_sivil", "LD": "lider_cuce724"}
 LABEL = {"E1": "ECE", "E2": "ECE", "E3": "ECE", "OH": "ECE", "HI": "ECE", "LD": "LİDER CÜCE (Almanca)"}
 BZ = 18.0                                   # backrooms başlangıcı (= koridor sonu)
@@ -43,15 +45,15 @@ def W(r, w, i=0):
 # 1 KASA
 T_KURAL = 3.3                # kâğıt yakın planı
 T_YUZ = 5.98                 # Ece'ye dönüş ("Haydaaa")
-T_FENA = 7.75                # tezgâhın altına eğilir
-T_TIK = 8.45                 # düğmeye basar: yanmaz
-T_VUR1, T_VUR2 = 8.95, 9.32  # avucuna iki kez vurur; ikincide yanar (yüzüne)
-T_FPS = 10.2
+T_FENA = 8.15                # tezgâhın altına eğilir
+T_TIK = 8.85                 # düğmeye basar: yanmaz
+T_VUR1, T_VUR2 = 9.35, 9.72  # avucuna iki kez vurur; ikincide yanar (yüzüne)
+T_FPS = 10.6
 # 2 FPS: dükkân kapısı, rehber cüce
-T_ITME = 10.8
-T_ESIK0, T_ESIK1 = 12.1, 12.95
-T_ASAGI = 13.3               # fener aşağı: cüce!
-T_EG, T_DON, T_YUR = 14.7, 15.35, 15.85
+T_ITME = 11.2
+T_ESIK0, T_ESIK1 = 12.5, 13.35
+T_ASAGI = 13.7               # fener aşağı: cüce!
+T_EG, T_DON, T_YUR = 15.1, 15.75, 16.25
 REH_HIZ = 0.62
 REH_A, REH_B = (-0.05, 0.75), (-0.2, 4.3)
 T_VAR = R3(T_YUR + abs(REH_B[1] - REH_A[1]) / REH_HIZ)
@@ -65,7 +67,7 @@ T_IT2 = T_SOLA + 1.25
 T_ACIK = T_IT2 + 3.6         # kapı sonuna kadar açık
 T_TARA = T_ACIK + 0.2        # fener soldan sağa tarar
 T_SAHNE = T_TARA + 3.5       # sahne feneri yanar (dev gölge)
-BAS = {"E1": 3.62, "LD": R3(T_SAHNE + 0.6)}
+BAS = {"E1": 3.3, "LD": R3(T_SAHNE + 0.6)}
 T_ALT = R3(W("LD", "gezählt!") - 0.05)       # alçak açı: liderin altından
 T_SELAM = W("LD", "ZÄHLEN!")
 T_POV2 = R3(BAS["LD"] + 6.6)                 # POV'a dönüş
@@ -100,7 +102,7 @@ T_OMUZ2 = R3(T_KOLC + 1.75)                  # omzuyla iter (2 kez)
 T_DON2 = R3(T_OMUZ2 + 1.9)                   # yavaşça geri döner
 T_DON21 = R3(T_DON2 + 1.15)
 BAS["HI"] = R3(T_DON21 + 0.35)               # "Hıaağ!" (dosyada çığlık 0,64'te)
-T_IRK = R3(BAS["HI"] + 0.62)
+T_IRK = R3(BAS["HI"] + 0.56)
 BAS["E3"] = R3(BAS["HI"] + DUR["HI"] + 0.45)
 T_DUS = R3(BAS["E3"] + DUR["E3"] + 2.2)      # sağda patırtı
 T_SAG = R3(T_DUS + 0.14)
@@ -146,7 +148,7 @@ def sessiz_sayma(t0, t1):
 
 ece = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.3, sacGuc=[[0, 1.2]], dogalAra=[[0, 99]],
                  konus=[sessiz_sayma(0.75, 1.85), {"t": BAS["E1"], "cues": TK["E1"]["mouth"]}],
-                 duygu=[[0, "soguk"], [2.15, "supheli"], [T_YUZ, "soguk"], [W("E1", "Haydaaa."), "yorgun"], [W("E1", "Haydaaa.", 1) + 0.2, "soguk"],
+                 duygu=[[0, "soguk"], [2.15, "supheli"], [T_YUZ, "soguk"], [W("E1", "Haydaaa..."), "yorgun"], [W("E1", "Haydaaa...", 1) + 0.2, "soguk"],
                         [T_VUR2 + 0.02, "igrenmis"]],
                  gozSok=[[0, 0], [2.0, 0.45], [2.6, 0.2], [T_VUR2, 0], [T_VUR2 + 0.03, 0]],
                  goz=[[0, 0], [T_VUR2, 0], [T_VUR2 + 0.06, 0.82], [T_FPS, 0.75]])
@@ -171,9 +173,9 @@ H.anahtar(ece, "elL", T_KURAL - 0.05, -110, -470)
 v = H.yan_bak_kam(ece, 0, c_ek_y, W_EK, (0.45, 0.95, 0.45), son=(0, 0, 0))            # desteye
 v = H.yan_bak_kam(ece, 1.95, c_ek_y, W_EK, (0.35, 0.92, 0.75), son=v)                 # kasanın içindeki bantlı kâğıt
 v = H.yan_bak_kam(ece, T_YUZ + 0.04, c_ek_g, W_EK, (1.47, 1.3, 1.9), hizli=True, son=v)   # gözü depo kapısına kayar
-ece["egil"] = [[0, 4], [2.3, 4], [2.55, 9], [2.9, 4], [T_YUZ, 2], [W("E1", "Haydaaa.") - 0.05, 2], [W("E1", "Haydaaa.") + 0.5, 8], [T_FENA, 8],
+ece["egil"] = [[0, 4], [2.3, 4], [2.55, 9], [2.9, 4], [T_YUZ, 2], [W("E1", "Haydaaa...") - 0.05, 2], [W("E1", "Haydaaa...") + 0.5, 8], [T_FENA, 8],
                [T_FENA + 0.3, 17], [T_FENA + 0.55, 17], [T_FENA + 0.85, 3], [T_FPS, 3]]
-ece["tilt"] = [[0, 0], [W("E1", "Haydaaa."), 0], [W("E1", "Haydaaa.") + 0.35, -7], [W("E1", "Haydaaa.", 1), -5], [T_FENA, 0],
+ece["tilt"] = [[0, 0], [W("E1", "Haydaaa..."), 0], [W("E1", "Haydaaa...") + 0.35, -7], [W("E1", "Haydaaa...", 1), -5], [T_FENA, 0],
                [T_VUR2, 0], [T_VUR2 + 0.08, 9], [T_FPS, 7]]
 # Haydaaa: kâğıdı tezgâha bırakır; tezgâhın altından feneri alır
 H.jest(ece, "elR", T_YUZ + 1.3, (70, -600), (110, -470), sure=0.25)
@@ -316,9 +318,9 @@ KR.kes(T_CARP - 0.2, -90, 4, 0)
 FY.kes(T_CARP - 0.2, 0, 4)
 TT.kes(T_CARP - 0.2, 0.9)
 SR.git(T_CARP, T_CARP + 0.03, 1.2).git(T_CARP + 0.08, T_CARP + 1.1, 0)
-KP.git(T_CARP, T_CARP + 0.25, -0.55, EY + 0.02, 5.06)
+KP.git(T_CARP, T_CARP + 0.25, -0.22, EY + 0.02, 5.08)
 KR.git(T_CARP, T_CARP + 0.25, -87, -3, 3).git(T_CARP + 0.3, T_CARP + 1.4, -90, 4, 0)
-FY.git(T_CARP, T_CARP + 0.25, 6, 14).git(T_CARP + 0.3, T_CARP + 1.4, 1, 6)
+FY.git(T_CARP, T_CARP + 0.25, 3, 7).git(T_CARP + 0.3, T_CARP + 1.4, 0, 2)
 FEP.git(T_CARP, T_CARP + 0.2, 740, 1460, -12).git(T_CARP + 0.3, T_CARP + 1.2, 700, 1390, -18)
 TT.git(T_CARP + 0.4, T_CARP + 1.8, 0.5)
 # ---- 4: sağa döner (rehber yanında, ileriyi gösterir); uzun koridor
@@ -422,23 +424,39 @@ ORDU = {"cuceler": CUCELER, "bas": [[0, 0], [T_BAS, 0], [T_BAS + 1.6, 1]], "goz"
                   "goz": [[0, 0], [T_BAS + 0.5, 0], [T_BAS + 1.0, 1]]}}
 
 # --- ters açı: Ece kapı aralığında (rig), fener elinde odaya doğru
+T_TES = W("E2", "teşkilat")
 ece_t = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.35, sacGuc=[[0, 1.0]], dogalAra=[[0, 0.1]],
                    konus=[{"t": BAS["E2"], "cues": TK["E2"]["mouth"]}],
-                   duygu=[[0, "korkmus"]], gozSok=[[0, 0.75], [BAS["E2"] + 1.0, 0.55], [T_CARP - 0.3, 0.9]],
-                   bak=[[0, 0.0, 0.3, 0], [BAS["E2"] - 0.2, 0.06, 0.26, 0.05], [BAS["E2"] + 1.2, -0.06, 0.3, -0.04]],
-                   egil=[[0, 3], [BAS["E2"] + 0.6, 5]], elPozR=[[0, "tut"]], elPozL=[[0, "acik"]], tutR=[[0, "fener"]])
+                   duygu=[[0, "dehset"], [BAS["E2"] - 0.1, "korkmus"], [T_TES - 0.1, "saskin"], [T_TES + 0.5, "korkmus"]],
+                   gozSok=[[0, 1.0], [BAS["E2"], 0.85], [T_TES, 1.0], [T_CARP - 0.4, 0.95]],
+                   yutkun=[[BAS["E2"] - 0.45, 1]], nefes=[[0, 1.8]],
+                   bak=[[0, -0.05, 0.28, 0], [T_TERS + 0.5, 0.07, 0.3, 0.03], [T_TERS + 0.9, -0.03, 0.27, -0.02], [BAS["E2"] + 0.1, 0.0, 0.3, 0],
+                        [T_TES, 0.04, 0.32, 0.06], [T_CARP - 0.5, 0.0, 0.3, 0]],
+                   egil=[[0, -2], [T_TERS + 0.4, -5], [T_TES - 0.1, -5], [T_TES + 0.35, 1], [T_CARP - 0.3, -3]],
+                   tilt=[[0, 0], [T_TES - 0.15, 0], [T_TES + 0.3, 7], [T_CARP - 0.3, 4]],
+                   elPozR=[[0, "tut"]], elPozL=[[0, "acik"], [T_TERS + 0.35, "tut"]], tutR=[[0, "fener"]])
+ece_t["elL"] = [[0, *H.GEVSEK_L]]
+H.jest(ece_t, "elL", T_TERS + 0.05, H.GEVSEK_L, (28, -610), sure=0.4)          # sol el göğsüne: badisini avuçlar
 ece_t["dogal"] = 0.6
 H.bitir(ece_t)
 ece_t.pop("_boy", None)
 FEN_T = [-1.08, 1.06, 4.8]                     # ters açıda fenerin camı (Ece'nin fener tutan eli)
-ECE_TERS = {"w": [-0.95, 5.05], "q": ece_t, "elR3": [-1.0, 1.0, 4.8], "elL3": [-0.92, 1.32, 5.46],   # sol eli kapı kanadının kenarında
+ECE_TERS = {"w": [-0.95, 5.05], "q": ece_t, "elR3": [-1.0, 1.0, 4.8],
             "gor": [[0, 0], [T_TERS - 0.001, 0], [T_TERS, 1], [T_CARP - 0.201, 1], [T_CARP - 0.2, 0]]}
 
 # --- backrooms panelleri
 KAPAT = [[2, 0]] + [[i, t] for i, t in zip(SONME, SONT)] + [[0, T_KARA], [10, T_KARA - 1.0]]
-TITRE = [[6, 0, 999, 0.12], [3, BAS["E3"] + DUR["E3"] + 0.3, BAS["E3"] + DUR["E3"] + 1.4, 0.45], [0, T_TEPE, T_KARA, 0.5]]
+TITRE = []
 FIG = [[0, 0], [T_ARKA1 + 1.0, 0], [T_ARKA1 + 1.01, 1], [T_SAG + 0.2, 1], [T_SAG + 0.21, 0]]
 
+# backrooms lambaları: Ece'den (yerel 0,08; -0,5) uzaklığı R'den büyük olanlar söner; R uzaktan yakına adım adım küçülür
+BR_R = [[0, 99.0]]
+for k_, tk_ in enumerate(SONT):
+    r_ = round(15.0 - 12.7 * (k_ + 1) / len(SONT), 2)
+    BR_R += [[R3(tk_ - 0.002), BR_R[-1][1]], [tk_, r_]]
+# titreyenler [yerel x, yerel z, başla, bitir, olasılık]: figürün arkasındaki panel hep; düşen panel düşünce; tepedeki finalde
+BR_TIT = [[0.3, -6.2, 0, 999, 0.1], [3.9, -2.6, T_DUS, T_DUS + 0.7, 0.5], [0.3, -2.6, BAS["E3"] + DUR["E3"] + 0.3, BAS["E3"] + DUR["E3"] + 1.4, 0.45],
+          [0.3, -2.6, T_TEPE, T_KARA, 0.55]]
 FENER_DUNYA = [[0, -0.98, 1.02, 4.78, -100, 18]]
 FENER_DUNYA_VAR = [[0, 0], [T_ALT - 0.001, 0], [T_ALT, 1], [T_POV2 - 0.001, 1], [T_POV2, 0], [T_TERS - 0.001, 0], [T_TERS, 1], [T_CARP - 0.201, 1], [T_CARP - 0.2, 0]]
 FENER_DUNYA = [[0, -0.6, 1.25, 5.04, -90, 4], [T_TERS - 0.001, -0.6, 1.25, 5.04, -90, 4], [T_TERS, *FEN_T, -95, 14]]
@@ -460,11 +478,19 @@ FPS = {
     "fenerDunya": FENER_DUNYA, "fenerDunyaVar": FENER_DUNYA_VAR, "flare": FLARE,
     "kapat": KAPAT, "figurYer": [0.12, BZ + 5.3], "titre": TITRE, "dus": T_DUS, "figur": FIG,
     "karart": [[0, 0], [T_KARA - 0.05, 0], [T_KARA, 1]],
+    # gerçek 3D dünya (fps3d/Dunya3D.tsx)
+    "uc3": 1, "koliler": KOLILER, "poz3": [[0, 1.45], [T_AC3, 1.45], [T_AC3 + 1.2, 1.0]],
+    "brR": BR_R, "brTitre": BR_TIT, "brKara": T_KARA,
 }
+
+
+T_2D0, T_2D1 = R3(T_SOLA + 0.5), R3(T_CARP + 0.05)      # kullanıcı: nutuk sahnesi eski 2D görüntüyle kalsın
 
 
 def fps_ek(t0):
     p = dict(FPS, t0=R3(t0))
+    if T_2D0 - 1e-6 <= t0 < T_2D1 - 1e-6:
+        p["uc3"] = 0
     if t0 >= T_REH + 1:                       # miting bitti: ordu ve ters açı yükü gerekmez
         p.pop("ordu", None); p.pop("ece", None)
     if t0 < T_TERS - 0.01 or t0 >= T_CARP:
@@ -567,7 +593,7 @@ if __name__ == "__main__":
     satir = sorted(BAS, key=BAS.get)
     for a, b in zip(satir[:-1], satir[1:]):
         assert BAS[a] + DUR[a] <= BAS[b] + 0.01, (a, b)
-    kes = [T_KURAL, T_YUZ, T_FPS, T_ASAGI, T_YUR, T_SOLA, T_ACIK, T_ALT, T_POV2, T_HUH, T_BAS, T_TERS, T_CARP - 0.2, T_REH, T_YUR2, T_GERI, T_AC3,
+    kes = [T_2D0, T_2D1, T_KURAL, T_YUZ, T_FPS, T_ASAGI, T_YUR, T_SOLA, T_ACIK, T_ALT, T_POV2, T_HUH, T_BAS, T_TERS, T_CARP - 0.2, T_REH, T_YUR2, T_GERI, T_AC3,
            T_GIR, T_ARKA, T_KOLC, T_DON2, T_DUS, T_BOS, T_SON0, T_KARA] + [R3(BAS[r] + DUR[r] + 0.3) for r in BAS]  # altyazı replikten sonra kalkar
     sin = H.vurus_sinirlari([(BAS[r], BAS[r] + DUR[r]) for r in BAS], kes, SON)
     bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.001]
