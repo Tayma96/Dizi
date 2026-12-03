@@ -25,6 +25,7 @@ import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, Y
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
 import { cuceDugumler, SuruklemeIzi, YerSaat } from "./b10p3";
+import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
@@ -522,6 +523,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
     { const yd = yaratikDugum(p, tg); if (yd) liste.push({ n: yd.n, d: yanD(yd.X, yd.Z), arka: tezArkasi(yd.X, yd.Z) }); }
+    for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
     { const cn = cantaTasinan(p, tg); if (cn) liste.push({ n: <SVG key="cantaT"><CantaW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(cn.X, cn.Z) - 0.03, arka: tezArkasi(cn.X, cn.Z) }); }
     { const ct = cesetTasinan(p, tg); if (ct) liste.push({ n: <SVG key="cesetT"><CesetW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(ct.X, ct.Z, 0.5) + 0.05, arka: tezArkasi(ct.X, ct.Z) }); }
@@ -531,6 +533,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       <>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.4).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
           <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} gun={p.gun ? kf1(p.gun, tg, 0) : 0} icKara={p.depoIcKara ? kf1(p.depoIcKara, tg, 0) : 0} /></SVG>
+          {p.p5 ? <SVG><P5Duvar p={p} tg={tg} f={f} /></SVG> : null}
           {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
           {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => { const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]); return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>; })() : null}
           {p.depoKara ? (() => { const v = kf1(p.depoKara, tg, 0); return v > 0.01 ? <SVG><path d={`M ${yanKapiBosluk().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Z`} fill="#030306" opacity={v} /></SVG> : null; })() : null}
@@ -540,6 +543,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {odak > 0.01 ? arka.map((c) => c.n) : null}
           {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
           <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} /></SVG>
+          {p.p5 ? <SVG><P5Tezgah p={p} tg={tg} /></SVG> : null}
           {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
           <SVG><SuruklemeIzi p={p} tg={tg} /><YerSaat p={p} tg={tg} /><GuvercinGolge p={p} tg={tg} /><CesetW p={p} tg={tg} /><CantaW p={p} tg={tg} /></SVG>
           {on.map((c) => c.n)}
@@ -629,6 +633,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {kf1(p.toz, tg, 0) > 0.01 ? <SVG>{new Array(14).fill(0).map((_, i) => { const u = kf1(p.toz, tg, 0); const [kx, ky] = YAN_KAPI; return <circle key={i} cx={kx - 120 + (i * 37) % 240 + 60 * u * Math.sin(i)} cy={ky + 260 - (i * 53) % 520 - 80 * u} r={14 + (i % 5) * 7} fill="#e8d8b8" opacity={0.35 * (1 - u)} />; })}</SVG> : null}
       </>
     );
+  } else if (view === "p5soz" || view === "p5kasa" || view === "p5tabela") {
+    sahne = <SVG><P5Yakin view={view} p={p} tg={tg} f={f} /></SVG>;
   } else if (view === "para") {
     sahne = <SVG><ParaYakin p={p} tg={tg} f={f} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.9} ayak={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : [0, -1]} /></SVG>;
   } else if (view === "sise") {

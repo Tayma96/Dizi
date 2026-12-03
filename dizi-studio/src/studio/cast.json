@@ -2640,7 +2640,7 @@
  {
   "id": "soluk724",
   "name": "Soluk adam",
-  "role": "7/24 B13 P5: gece müşterisi; 80'lerden kalma kahverengi takım elbise, solgun ten, eski moda; sakıza altın lira öder ('Üstü kalsın.')",
+  "role": "7/24 B13 P5: gece müşterisi; 80'lerden kalma kahverengi takım elbise, solgun ten, eski moda; sakıza altın lira öder ('Üstü kalsın.'); P5: kalın kahverengi 80'ler gözlüğü, solgun (solgun anahtarı)",
   "voice": "erkek",
   "gender": "m",
   "age": "old",
@@ -2661,6 +2661,33 @@
    "bottom": "#5e422c",
    "shoes": "#2a1e16",
    "accent": "#d8cfa8"
+  },
+  "blush": false,
+  "glasses": "#6b5a4a"
+ },
+ {
+  "id": "uyurgezer724",
+  "name": "Uyurgezer",
+  "role": "7/24 B13 P5: gece müşterisi; çizgili pijamalı, gözleri kapalı uyurgezer, tezgâha deste deste para bırakır",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e8c4a4",
+  "skinShade": "#cca484",
+  "iris": "#3a2a1a",
+  "hair": {
+   "style": "shortMale",
+   "color": "#3a2a20",
+   "shade": "#4a3a2c"
+  },
+  "facialHair": "stubble",
+  "outfit": {
+   "type": "pijama",
+   "top": "#c8d8b0",
+   "topShade": "#9ab080",
+   "bottom": "#c8d8b0",
+   "shoes": "#7a5a40"
   },
   "blush": false
  }

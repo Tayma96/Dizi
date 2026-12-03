@@ -30,10 +30,11 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   const out: { n: React.ReactNode; X: number; Z: number }[] = [];
   L.forEach((c, i) => {
     if (!c.w?.length || tg < c.w[0][0] || tg >= (c.bit ?? 1e9)) return;
-    const [X, Z, kafa, kolF, hiz, egil] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0]);
+    const [X, Z, kafa, kolF, hiz, egil, hav0] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0, 0]);
+    const hav = hav0 ?? 0;   // B13 P5: 7. değer = yerden yükseklik (m; kasaya/tezgâha çıkma)
     if (yanD(X, Z, 0.25) < 0.7) return;
-    const [x, y] = yanP(X, 0, Z);
-    const s = (pxm(X, 0.25, Z) * 1.9) / 1000;           // rig birimi → px; cüce ≈ 0,58 m
+    const [x, y] = yanP(X, hav, Z);
+    const s = (pxm(X, hav + 0.25, Z) * 1.9) / 1000;           // rig birimi → px; cüce ≈ 0,58 m
     // B13 P4: c.kol [[t, "poz"]] verilirse kol pozları sırayla ve 0,22 sn yumuşak geçişle (sayısal kol ara pozlardan geçmez)
     let kA: CuceKol, kB: CuceKol, kK: number;
     if (c.kol?.length) {

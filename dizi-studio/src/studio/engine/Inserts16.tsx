@@ -256,6 +256,23 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <ellipse cx={0} cy={-58} rx={16} ry={12} fill="#c88a40" stroke={O} strokeWidth={2.5} />
       </g>
     );
+  if (n === "termos")  // B13 P5: annenin çay termosu (gövdesinden kavranır; paslanmaz çelik, kırmızı kapak)
+    return (
+      <g transform={tr}>
+        <rect x={-26} y={-120} width={52} height={190} rx={14} fill="#b8c0c8" stroke={O} strokeWidth={3.5} />
+        <rect x={-20} y={-112} width={10} height={170} rx={5} fill="#ffffff" opacity={0.45} />
+        <rect x={-30} y={-160} width={60} height={44} rx={10} fill="#c0282a" stroke={O} strokeWidth={3.5} />
+        <path d="M -26 -40 H 26 M -26 20 H 26" stroke="#7a828a" strokeWidth={2.5} />
+      </g>
+    );
+  if (n === "altin")  // B13 P5: Cumhuriyet altını (başparmakla işaret parmağı arasında)
+    return (
+      <g transform={tr}>
+        <circle cx={0} cy={-26} r={20} fill="#e8b830" stroke="#7a5a10" strokeWidth={3} />
+        <circle cx={0} cy={-26} r={13} fill="none" stroke="#b88a18" strokeWidth={2} />
+        <path d="M -9 -36 L -3 -40" stroke="#fff6c0" strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
   if (n === "deste")  // B10 P4: bantlı deste (orijin = kavrayan el, destenin ortası)
     return (
       <g transform={tr}>

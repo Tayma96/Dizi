@@ -289,3 +289,27 @@ def satir_kontrol(beats):
     """Replik vuruşu sesten kısa mı (negatif gapAfter)? Varsa hata verir."""
     kotu = [(b.get("who"), b.get("text", "")[:30], b["gapAfter"]) for b in beats if b.get("type") == "line" and b.get("gapAfter", 0) < -0.02]
     assert not kotu, f"Replik sesi vuruştan uzun, kesilir: {kotu}"
+
+
+def yan_el_dunya(kam, kisi, nokta, boy=1.62, hav=0.0):
+    """(B13 P5) Elin dünyadaki bir noktaya (düğme, kepenk demiri, tezgâh üstü) gitmesi için rig hedefi (elGoreli, ayak orijinli),
+    VERİLEN kamerada. kisi=(X, Z) ayak konumu, nokta=(X, Y, Z), hav = yerden yükseklik. Inserts18'in boy hesabıyla aynı ölçek.
+    Kamera değişince hedef değişir: jesti, o an etkin olan çekimin kamerasıyla hesapla."""
+    X, Z = kisi
+    fx, fy, _ = yan_proj(kam, X, hav, Z)
+    gx, gy, _ = yan_proj(kam, X, hav + boy * 0.93, Z)
+    sz = max(1e-3, (fy - gy) / 765 * 1000)
+    px, py, _ = yan_proj(kam, *nokta)
+    return (round((px - fx) / sz * 1000, 1), round((py - fy) / sz * 1000, 1))
+
+
+def yan_bak_kam(q, t, kam, kisi, hedef, boy=1.62, hizli=False, son=None):
+    """(B13 P5) Bakışı dünyadaki hedefe çevirir (önce gözler, sonra baş). son: önceki bakış (lookX, lookY, yaw); verilmezse
+    q['bak'] listesinin sonuncusu. Kamera, bakışın görüleceği çekimin kamerasıdır. Dönüş: yeni bakış."""
+    v = yan_bakis(kam, kisi, hedef, boy)
+    a = son or (tuple(q["bak"][-1][1:]) if q.get("bak") else (0, 0, 0))
+    if hizli:
+        anahtar(q, "bak", t, *a); anahtar(q, "bak", t + 0.15, *v)
+    else:
+        don(q, t, a, v)
+    return v
