@@ -93,15 +93,17 @@ T_SONDUR = R3(BAS["OH"] + DUR["OH"] + 0.45)  # feneri kapatır
 T_GIR = R3(T_SONDUR + 0.35)                  # içeri yürür
 GIR_B = (0.05, BZ + 2.3)
 T_GIR1 = R3(T_GIR + 2.3)
-T_KLIK = R3(T_GIR1 + 0.55)                   # mandal tık (kapı kendiliğinden kapandı)
-T_ARKA = R3(T_KLIK + 0.35)                   # arkasına döner
-T_ARKA1 = R3(T_ARKA + 0.85)
-T_KAPIYA = R3(T_ARKA1 + 0.2)
-T_KAPIYA1 = R3(T_KAPIYA + 1.25)
+# kullanıcı (3 Aralık): "kapı kapanıp kontrol ettiği sahne çok uzun, anlaşılmıyor" -> gıcırtıya döner, kapının çarparak kapandığını GÖRÜR, tek deneme
+T_ARKA_ = R3(T_GIR1 + 0.05)                  # gıcırtıyla hızla arkasına döner
+T_KLIK = R3(T_ARKA_ + 0.75)                  # kapı gözünün önünde çarparak kapanır
+T_ARKA = T_ARKA_
+T_ARKA1 = R3(T_ARKA + 0.45)
+T_KAPIYA = R3(T_KLIK + 0.3)
+T_KAPIYA1 = R3(T_KAPIYA + 0.85)
 T_FAZLA = R3(T_KAPIYA1 + 0.3)                # fazladan bir adım sesi
-T_KOLC = R3(T_FAZLA + 0.9)                   # kolu çevirir: boşta döner
-T_OMUZ2 = R3(T_KOLC + 1.45)                  # omzuyla iter (2 kez)
-T_DON2 = R3(T_OMUZ2 + 1.5)                   # yavaşça geri döner
+T_KOLC = R3(T_KAPIYA1 + 0.1)                   # kolu çevirir: boşta döner
+T_OMUZ2 = R3(T_KOLC + 1.25)                  # omzuyla iter (2 kez)
+T_DON2 = R3(T_OMUZ2 + 1.25)                   # yavaşça geri döner
 T_DON21 = R3(T_DON2 + 1.15)
 BAS["HI"] = R3(T_DON21 + 0.35)               # "Hıaağ!" (dosyada çığlık 0,64'te)
 T_IRK = R3(BAS["HI"] + 0.56)
@@ -348,9 +350,11 @@ FN.git(T_SONDUR - 0.01, T_SONDUR, 0)
 FE.git(T_SONDUR + 0.15, T_SONDUR + 0.6, 0)
 KP.git(T_GIR, T_GIR1, *(GIR_B[0], EY, GIR_B[1]))
 YU.git(T_GIR - 0.05, T_GIR + 0.25, 0.65, 1.6).git(T_GIR1 - 0.3, T_GIR1, 0, 1.6)
-KR.git(T_GIR - 0.3, T_GIR + 0.9, -32, 3, 0).git(T_GIR + 1.15, T_GIR + 2.2, 30, 2, 0).git(T_GIR + 2.3, T_GIR1 + 0.2, 0, 3, 0)
+KR.git(T_GIR - 0.3, T_GIR + 0.9, -32, 3, 0).git(T_GIR + 1.15, T_GIR + 2.2, 30, 2, 0).git(T_GIR + 2.3, T_GIR1, 0, 3, 0)
 KR.git(T_ARKA, T_ARKA1, 180, 4, 0)
-KP.git(T_KAPIYA, T_KAPIYA1, 0.08, EY, BZ + 0.6)
+SR.git(T_KLIK, T_KLIK + 0.03, 0.5).git(T_KLIK + 0.08, T_KLIK + 0.5, 0)              # kapı çarpınca irkilme
+KP.git(T_KAPIYA, T_KAPIYA1, -0.12, EY, BZ + 0.85)
+KR.git(T_KAPIYA1 - 0.35, T_KOLC + 0.05, 193, 32, 0).git(T_OMUZ2 - 0.25, T_OMUZ2 + 0.05, 182, 8, 0)   # kola bakar (boşta dönüşü görülsün), sonra kapıya
 YU.git(T_KAPIYA - 0.05, T_KAPIYA + 0.2, 0.6, 1.6).git(T_KAPIYA1 - 0.25, T_KAPIYA1, 0, 1.6)
 SL.git(T_KOLC - 0.45, T_KOLC, 1, 690, 1230, -10, 0.9)
 SL.git(T_KOLC + 1.4, T_KOLC + 1.6, 0, 640, 1500, 0, 0.9)
@@ -381,7 +385,7 @@ POZ.git(T_SON0, T_KARA, 1.0)
 KD = Iz(0).git(T_ITME + 0.1, T_ITME + 0.4, 0.12).git(T_ITME + 0.45, T_ITME + 1.25, 1.0).git(T_YUR + 3.4, T_YUR + 4.4, 0.0)
 KM = Iz(0).git(T_IT2 + 0.15, T_IT2 + 0.7, 0.07).git(T_IT2 + 0.95, T_IT2 + 2.3, 0.55).git(T_IT2 + 2.35, T_ACIK, 1.0)
 KM.git(T_CARP - 0.16, T_CARP, 0.0)
-KS = Iz(0).git(T_AC3, T_AC3 + 0.25, 0.1).git(T_AC3 + 0.3, T_AC3 + 1.3, 0.92).git(T_GIR + 0.8, T_KLIK - 0.02, 0.0)
+KS = Iz(0).git(T_AC3, T_AC3 + 0.25, 0.1).git(T_AC3 + 0.3, T_AC3 + 1.3, 0.92).git(T_GIR1 - 0.9, T_ARKA, 0.4).git(T_ARKA + 0.1, T_KLIK - 0.02, 0.0)
 KOL = Iz(0).git(T_KOL, T_KOL + 0.3, -38).git(T_AC3 + 0.3, T_AC3 + 0.6, 0)
 KOL.git(T_KOLC, T_KOLC + 0.45, -60).git(T_KOLC + 0.5, T_KOLC + 0.95, -420).git(T_KOLC + 1.0, T_KOLC + 1.35, -780)
 ELSOLPOZ = [[0, "it"], [T_KOL - 0.5, "tut"], [T_AC3 + 1.0, "it"], [T_KOLC - 0.5, "tut"]]
@@ -583,7 +587,7 @@ SFX = [
     E(T_AC3 + 0.1, "b10_vizilti", 0.03, sure=T_KARA - T_AC3),
     E(T_SONDUR, "b9_kibar_tik", 0.45, sure=0.25),
     E(T_GIR + 0.05, "el_islak_adim", 0.34, sure=T_GIR1 - T_GIR),
-    E(T_KLIK, "b10p2_mandal_tik", 0.5),
+    E(T_GIR1 - 0.9, "b13_kapi_gicirti", 0.4, sure=1.2), E(T_KLIK - 0.02, "b8y4_kapi_pat", 0.75), E(T_KLIK + 0.05, "b10p2_mandal_tik", 0.4),
     E(T_KAPIYA, "el_islak_adim", 0.32, sure=T_KAPIYA1 - T_KAPIYA), E(T_FAZLA, "b13_islak", 0.22, sure=0.45),
     *[E(T_KOLC + 0.5 + 0.17 * i, "b8y_kol_mandal", 0.28) for i in range(5)], E(T_KOLC + 0.4, "b8y_kol_gicirti", 0.3, sure=1.0),
     E(T_OMUZ2 + 0.1, "el_kapi_arkasi_gum", 0.35, sure=0.6), E(T_OMUZ2 + 0.85, "el_kapi_arkasi_gum", 0.4, sure=0.6),
