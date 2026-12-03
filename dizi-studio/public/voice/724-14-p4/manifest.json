@@ -1351,88 +1351,7 @@
   "hesap": "proxy",
   "kredi": 119
  },
- "i_15": {
-  "key": "ad0f92923f1c",
-  "file": "voice/724-14-p4-ses/A_06.mp3",
-  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
-  "emotion": "notr",
-  "text": "Ne diyooo, oluum?!",
-  "duration": 1.933,
-  "asrScore": 0.8,
-  "heard": "Ne diyor oğlum?",
-  "words": [
-   {
-    "w": "Ne",
-    "start": 0.209,
-    "end": 0.369
-   },
-   {
-    "w": "diyooo,",
-    "start": 0.449,
-    "end": 1.049
-   },
-   {
-    "w": "oluum?!",
-    "start": 1.169,
-    "end": 1.889
-   }
-  ],
-  "mouth": [
-   {
-    "t": 0.209,
-    "v": "L"
-   },
-   {
-    "t": 0.289,
-    "v": "E"
-   },
-   {
-    "t": 0.449,
-    "v": "L"
-   },
-   {
-    "t": 0.529,
-    "v": "I"
-   },
-   {
-    "t": 0.689,
-    "v": "O"
-   },
-   {
-    "t": 0.929,
-    "v": "X"
-   },
-   {
-    "t": 1.169,
-    "v": "O"
-   },
-   {
-    "t": 1.249,
-    "v": "L"
-   },
-   {
-    "t": 1.329,
-    "v": "U"
-   },
-   {
-    "t": 1.542,
-    "v": "M"
-   },
-   {
-    "t": 1.709,
-    "v": "X"
-   },
-   {
-    "t": 1.889,
-    "v": "X"
-   }
-  ],
-  "kaynak": "elevenlabs",
-  "model": "eleven_v4",
-  "hesap": "proxy",
-  "kredi": 21
- },
- "i_17": {
+ "i_16": {
   "key": "a55ea6f3c806",
   "file": "voice/724-14-p4-ses/A_07.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1546,7 +1465,7 @@
   "hesap": "proxy",
   "kredi": 20
  },
- "i_19": {
+ "i_18": {
   "key": "9d251c3ee338",
   "file": "voice/724-14-p4-ses/A_08.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
@@ -1790,7 +1709,7 @@
   "hesap": "proxy",
   "kredi": 31
  },
- "i_21": {
+ "i_20": {
   "key": "d5943d7b5438",
   "file": "voice/724-14-p4-ses/A_09.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -1870,7 +1789,7 @@
   "hesap": "proxy",
   "kredi": 14
  },
- "i_23": {
+ "i_22": {
   "key": "3088014329a4",
   "file": "voice/724-14-p4-ses/A_10.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
@@ -2283,7 +2202,7 @@
   "hesap": "proxy",
   "kredi": 52
  },
- "i_25": {
+ "i_24": {
   "key": "028342a5b5ef",
   "file": "voice/724-14-p4-ses/A_11.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -2675,7 +2594,7 @@
   "hesap": "proxy",
   "kredi": 49
  },
- "i_26": {
+ "i_25": {
   "key": "5ae435db06c6",
   "file": "voice/724-14-p4-ses/A_12.mp3",
   "voice": "elevenlabs:Berkay (kendi sesi, IVC)",
@@ -2804,7 +2723,7 @@
   "hesap": "proxy",
   "kredi": 29
  },
- "i_29": {
+ "i_28": {
   "key": "0517d6bc0b02",
   "file": "voice/724-14-p4-ses/A_13.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -2922,7 +2841,7 @@
   "hesap": "proxy",
   "kredi": 20
  },
- "i_31": {
+ "i_30": {
   "key": "b735acb1b1f2",
   "file": "voice/724-14-p4-ses/A_14.mp3",
   "voice": "elevenlabs:JgYekNWmelei0oWTtYie",

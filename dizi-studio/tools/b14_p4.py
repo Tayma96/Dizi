@@ -57,8 +57,11 @@ for a, b in zip(sira[:-1], sira[1:]):
     assert ve(a) + 0.05 <= L[b], (a, b, ve(a), L[b])
 
 
+SESSIZ = {"A4"}     # kullanıcı: "Ne diyooo oluum" repliği kaldırıldı; an annenin sözsüz şok tepkisiyle geçer (zamanlama korunur)
+
+
 def konus(who):
-    return [{"t": ss(r), "cues": TAKE[r]["mouth"]} for r in L if WHO[r] == who]
+    return [{"t": ss(r), "cues": TAKE[r]["mouth"]} for r in L if WHO[r] == who and r not in SESSIZ]
 
 
 # ------------------------------------------------------------------ zaman çizelgesi
@@ -427,8 +430,8 @@ if __name__ == "__main__":
         q.pop("_boy", None)
     VD = f"{K}/public/voice/{EP}"
     os.makedirs(VD, exist_ok=True)
-    rl = {v: r for r, v in L.items()}
-    sin = H.vurus_sinirlari([(L[r], R3(ss(r) + D[r])) for r in L], [k[0] for k in KUR], SON)
+    rl = {v: r for r, v in L.items() if r not in SESSIZ}
+    sin = H.vurus_sinirlari([(L[r], R3(ss(r) + D[r])) for r in L if r not in SESSIZ], [k[0] for k in KUR], SON)
     bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.001]
     BOLUK = sfx_bol.bol(SFX, bl, K)
     beats, man = [], {}
