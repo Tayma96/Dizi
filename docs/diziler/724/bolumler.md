@@ -599,3 +599,7 @@ O 8.  Bölümde canavarın dans ettiği sahne vardı ya o şekilde sola dönsün
 P1 uygulama (`tools/b15_p1.py`, 25,2 sn): kasada 03:00, kâğıtta tek kural (+ "— S." imzası); FPS: fener yanar, koridor, kapı gıcırtısı, zifiri depo;
 21 cüce sırtı dönük, lider sandıkta (diş fırçası bıyık, perçem, haki palto), Almanca nutuk (Türkçe altyazı), "TASCHENLAMPE!"de selam; kafalar aynı anda döner,
 kırmızı gözler; lider Ece'yi gösterir; fener söner/yanar: ön sıra yarım metre yaklaşmış; söner. Kredi: 52 (nutuk). Ortam sesleri 0,035–0,04.
+
+
+## Bölüm 14 v2 (tek parça, `724-15`, 3 Aralık 2026)
+Kullanıcı tüm bölüm senaryosunu yazdı; senarist pasajı ana oturumda, görsel uygulama görüntü yönetmeni alt ajanıyla (kullanıcı isteği). Çekim senaryosu ve doğaçlamalar: `docs/diziler/724/b14-senaryo.md`. Üreteç `tools/b15.py`, motor `src/studio/engine/fps15.tsx` (kind `b15_fps`; Unrecord benzeri fener/vücut kamerası, backrooms). Süre 1:55. Ses: 66 kredi (eleven_v4_turbo; kalan 151). Nara ve nutuk işleme `tools/b15_ses.py` (ücretsiz). Son miks −14,3 LUFS, tepe −1,0 dB (limiter).
