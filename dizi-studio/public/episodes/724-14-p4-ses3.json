@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p4-ses3",
+ "episodeNo": 13,
+ "title": "B13 P4 nee diyo",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Nee diyooo oooolum?!",
+     "tags": "[comedic disbelief, stretch every vowel exactly as written, rising pitch]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Nee diyooo oooolum?!",
+     "tags": "[shocked, slow drawn out, mocking disbelief, exactly as written]"
+    }
+   ]
+  }
+ ]
+}
