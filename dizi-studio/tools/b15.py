@@ -25,12 +25,14 @@ M3A = json.load(open(f"{K}/public/voice/724-15-ses3a/manifest.json"))
 TK = {"E1": dict(M3["A_01"]), "LD": dict(M1["A_04"]), "E2": dict(M3A["A_01"]), "E3": dict(M3["A_02"]), "OH": dict(M3["A_03"]), "HI": dict(M3["A_04"])}
 TK["YA"] = dict(json.load(open(f"{K}/public/voice/724-15-ses4/manifest.json"))["A_01"])   # final çığlık (eleven_v4, 11 kredi)
 TK["YA"]["text"] = "Yardım ediiiin!"
+TK["YT"] = dict(json.load(open(f"{K}/public/voice/724-15-ses5/manifest.json"))["A_01"])   # ek: "Yeteeer!" (eleven_v4, 8 kredi)
+TK["YT"]["text"] = "Yeteeer!"
 TK["E1"]["text"] = "Depoda... sayım yapılacak. Haydaaa..."
 TK["LD"]["file"] = "voice/724-15-ses/A_04_sert.mp3"
 TK["LD"]["duration"] = 7.1                  # sert dosya: aynı zamanlama + 0,9 sn yankı kuyruğu
 DUR = {r: (7.1 if r == "LD" else round(float(TK[r]["duration"]), 3)) for r in TK}
-WHO = {"YA": "ece_sivil", "E1": "ece_sivil", "E2": "ece_sivil", "E3": "ece_sivil", "OH": "ece_sivil", "HI": "ece_sivil", "LD": "lider_cuce724"}
-LABEL = {"YA": "ECE", "E1": "ECE", "E2": "ECE", "E3": "ECE", "OH": "ECE", "HI": "ECE", "LD": "LİDER CÜCE (Almanca)"}
+WHO = {"YT": "ece_sivil", "YA": "ece_sivil", "E1": "ece_sivil", "E2": "ece_sivil", "E3": "ece_sivil", "OH": "ece_sivil", "HI": "ece_sivil", "LD": "lider_cuce724"}
+LABEL = {"YT": "ECE", "YA": "ECE", "E1": "ECE", "E2": "ECE", "E3": "ECE", "OH": "ECE", "HI": "ECE", "LD": "LİDER CÜCE (Almanca)"}
 BZ = 18.0                                   # backrooms başlangıcı (= koridor sonu)
 
 
@@ -122,9 +124,15 @@ T_COM = R3(T_UC + 4.6)                       # çömelir (0,55 sn)
 BAS["YA"] = R3(T_COM + 0.7)
 T_EK0 = R3(BAS["YA"] + DUR["YA"] + 0.5)      # EK: elleriyle yüzünü kapatır, sesler etrafını sarar
 T_EK1 = R3(T_EK0 + (15.0 if EK else 0.0))
-T_TEPE = R3(BAS["YA"] + DUR["YA"] + 1.3 + (T_EK1 - T_EK0))     # tepedeki lamba titrer
+T_YE0 = T_EK1                                # EK-2 (kullanıcı): sesler kesilir, yakın çekimde "Yeteeer!"
+T_YE1 = R3(T_YE0 + (4.2 if EK else 0.0))
+if EK:
+    BAS["YT"] = R3(T_YE0 + 0.3)
+T_TEPE_S = R3(BAS["YA"] + DUR["YA"] + 1.3 + (T_EK1 - T_EK0))   # lamba sönme takvimi (önceki render'larla aynı kalsın)
+T_KARA_S = R3(T_TEPE_S + 1.3)
+T_TEPE = R3(T_TEPE_S + (T_YE1 - T_YE0))     # tepedeki lamba titrer
 T_KARA = R3(T_TEPE + 1.3)                    # karartma
-_olc = (T_TEPE - 0.35 - T_SON0) / sum(ARALIK)  # lambalar bütün final boyunca ona doğru söner
+_olc = (T_TEPE_S - 0.35 - T_SON0) / sum(ARALIK)  # lambalar bütün final boyunca ona doğru söner
 SONT = [T_SON0]
 for a in ARALIK:
     SONT.append(R3(SONT[-1] + a * _olc))
@@ -244,6 +252,22 @@ class Iz:
 
     def son(s):
         return s.k[-1][1:]
+
+    def kes_ara(s, t, *v):
+        """t anında kes; t'den önceki iz AYNEN korunur (motorla aynı smoothstep ile o anki değer hesaplanır), sonrası atılır"""
+        L = s.liste()
+        cur = L[-1][1:]
+        for a, b in zip(L[:-1], L[1:]):
+            if a[0] <= t < b[0]:
+                u = max(0.0, min(1.0, (t - a[0]) / (b[0] - a[0]))) if b[0] > a[0] else 1.0
+                u = u * u * (3 - 2 * u)
+                cur = [x + (y - x) * u for x, y in zip(a[1:], b[1:])]
+                break
+        else:
+            if t < L[0][0]:
+                cur = L[0][1:]
+        s.k = [r for r in L if r[0] < t - 0.002] + [[R3(t - 0.002), *cur], [R3(t), *v]]
+        return s
 
     def liste(s):
         d = {}
@@ -379,9 +403,13 @@ KR.git(T_BOS + 1.4, T_BOS + 2.4, 352, 2, 0).git(T_BOS + 2.6, T_BOS + 3.5, 367, 3
 TT.git(T_BOS, T_BOS + 1, 0.5).git(T_SON0, T_UC - 0.05, 1.0)
 KP.git(T_SON0 + 1.2, T_UC - 0.05, 0.08, EY - 0.02, BZ + 0.48)                  # geri geri kapıya yaslanır
 # final: karşıdan, alçak kamera, hafif yukarı bakar (tavandaki sönen lambalar kadrajda); çok yavaş itme
-KP.kes(T_UC, 0.1, 0.95, BZ + 2.55).git(T_UC + 0.05, T_KARA, 0.08, 0.9, BZ + 1.95)
+KP.kes(T_UC, 0.1, 0.95, BZ + 2.55).git(T_UC + 0.05, T_KARA_S, 0.08, 0.9, BZ + 1.95)
 KR.kes(T_UC, 180, -5, 0)
 TT.kes(T_UC, 0.12)
+if EK:   # "Yeteeer!": duygu doruğu -> yakın çekim, alçaktan; bağırınca sarsıntı
+    KP.kes_ara(T_YE0, 0.08, 0.8, BZ + 1.55).git(T_YE0 + 0.05, T_YE1, 0.08, 0.8, BZ + 1.42)
+    KR.kes_ara(T_YE0, 180, -4, 0)
+    SR.git(BAS["YT"] + 0.12, BAS["YT"] + 0.15, 0.35).git(BAS["YT"] + 0.22, BAS["YT"] + 0.9, 0)
 POZ.git(T_SON0, T_KARA, 1.0)
 
 # --- kapılar
@@ -484,7 +512,17 @@ if EK:   # elleriyle yüzünü (gözlerini) kapatır (açık avuçlar), fener ye
     ece_s["elPozR"] += [[T_EK0, "acik"]]
     ece_s["nefes"] += [[T_EK0, 3.2]]
     ece_s["tilt"] += [[R3(T_EK0 + 0.4 + 1.3 * i), (-5 if i % 2 else 3)] for i in range(11)]
-    ece_s["duygu"] += [[T_EK0, "agliyor"]]
+    ece_s["duygu"] += [[T_EK0, "agliyor"], [R3(T_YE0 + 0.15), "dehset"], [R3(BAS["YT"] + DUR["YT"] + 0.15), "agliyor"]]
+    # "Yeteeer!": elleri yüzünden çekip yumruk yapar, başını kaldırır; sonra soluk soluğa
+    H.jest(ece_s, "elL", T_YE0 + 0.02, (-30, -492), (-115, -235), sure=0.22)
+    H.jest(ece_s, "elR", T_YE0 + 0.02, (30, -492), (115, -235), sure=0.22)
+    ece_s["elPozL"] += [[R3(T_YE0 + 0.1), "tut"]]
+    ece_s["elPozR"] += [[R3(T_YE0 + 0.1), "tut"]]
+    ece_s["konus"] = ece_s["konus"] + [{"t": BAS["YT"], "cues": TK["YT"]["mouth"]}]
+    ece_s["bak"] += [[R3(T_YE0 + 0.1), 0.0, -0.12, 0], [R3(BAS["YT"] + DUR["YT"] + 0.3), 0.0, 0.05, 0]]
+    ece_s["tilt"] += [[R3(T_YE0 + 0.05), 0], [R3(BAS["YT"] + DUR["YT"] + 0.4), 0]]
+    ece_s["nefes"] += [[R3(T_YE0), 2.0], [R3(BAS["YT"] + DUR["YT"]), 3.4]]
+    ece_s["diz"] += [[R3(T_YE0), 2], [R3(T_YE0 + 0.25), 1]]   # bağırırken dizlerinin üstüne doğrulur
 ece_s["dogal"] = 0.5
 H.bitir(ece_s)
 ece_s.pop("_boy", None)
@@ -634,7 +672,7 @@ def tr_kelimeler():
     return out
 
 
-TEXT = {"YA": TK["YA"]["text"], "E1": TK["E1"]["text"], "LD": "Yoldaşlar! Yüz yıldır kimse bizi saymadı! Bugün bir insan geliyor... SAYMAYA!", "E2": TK["E2"]["text"],
+TEXT = {"YT": TK["YT"]["text"], "YA": TK["YA"]["text"], "E1": TK["E1"]["text"], "LD": "Yoldaşlar! Yüz yıldır kimse bizi saymadı! Bugün bir insan geliyor... SAYMAYA!", "E2": TK["E2"]["text"],
         "E3": TK["E3"]["text"], "OH": TK["OH"]["text"], "HI": TK["HI"]["text"]}
 
 if __name__ == "__main__":

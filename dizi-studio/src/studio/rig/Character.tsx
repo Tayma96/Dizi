@@ -984,6 +984,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       // diz çökme (önden): sol uyluk dik iner, diz yere değer, baldır geriye (görünmez) kısalır;
       // sağ uyluk kameraya doğru kısalır, diz yukarıda, baldır dik, ayak yere basar
       const k = dizK;
+      // B14: çıplak bacaklı kıyafetlerde (badi/elbiseSik/crop) diz çökünce bacak TEN rengi (eskiden pantolon rengiydi: siyah görünüyordu)
+      const lf = out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" ? skin : legFill;
       const sol = 175 * (1 - k);
       const sagUy = 600 + 175 * (1 - 0.8 * k);
       const zemin = 985 - 185 * k - 28;
@@ -993,14 +995,14 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       return (
         <g>
           {/* sol bacak: uyluk + kısalan baldır */}
-          <path d={`M 146 600 L 144 775 L 196 775 L 200 600 Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          {sol > 4 ? <path d={`M 146 772 L 146 ${775 + sol} L 194 ${775 + sol} L 196 772 Z`} fill={legFill} stroke={OUT} strokeWidth={SW} /> : null}
+          <path d={`M 146 600 L 144 775 L 196 775 L 200 600 Z`} fill={lf} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {sol > 4 ? <path d={`M 146 772 L 146 ${775 + sol} L 194 ${775 + sol} L 196 772 Z`} fill={lf} stroke={OUT} strokeWidth={SW} /> : null}
           {k < 0.6 ? ayak(170, 775 + sol - 2, "al") : null}
-          <ellipse cx={170} cy={786} rx={30} ry={18 + 6 * k} fill={legFill} stroke={OUT} strokeWidth={SW} />
+          <ellipse cx={170} cy={786} rx={30} ry={18 + 6 * k} fill={lf} stroke={OUT} strokeWidth={SW} />
           {/* sağ bacak: kısalmış uyluk, öne çıkan diz, dik baldır, basan ayak */}
-          <path d={`M 202 600 L 256 600 L ${258 + 6 * k} ${sagUy} L ${198 - 4 * k} ${sagUy} Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          <path d={`M ${204 - 2 * k} ${sagUy - 6} L ${204} ${zemin} L ${256} ${zemin} L ${256 + 4 * k} ${sagUy - 6} Z`} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          <ellipse cx={230 + k} cy={sagUy - 4} rx={31 + 4 * k} ry={22 + 8 * k} fill={legFill} stroke={OUT} strokeWidth={SW} />
+          <path d={`M 202 600 L 256 600 L ${258 + 6 * k} ${sagUy} L ${198 - 4 * k} ${sagUy} Z`} fill={lf} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          <path d={`M ${204 - 2 * k} ${sagUy - 6} L ${204} ${zemin} L ${256} ${zemin} L ${256 + 4 * k} ${sagUy - 6} Z`} fill={lf} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          <ellipse cx={230 + k} cy={sagUy - 4} rx={31 + 4 * k} ry={22 + 8 * k} fill={lf} stroke={OUT} strokeWidth={SW} />
           {ayak(230, zemin, "ar")}
         </g>
       );

@@ -998,5 +998,56 @@
   "model": "eleven_v4",
   "hesap": "proxy",
   "kredi": 11
+ },
+ "i_39": {
+  "key": "d7b3362a1960",
+  "file": "voice/724-15-ses5/A_01.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Yeteeer!",
+  "duration": 1.62,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Yeteeer!",
+    "start": 0.15,
+    "end": 1.59
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.15,
+    "v": "I"
+   },
+   {
+    "t": 0.257,
+    "v": "E"
+   },
+   {
+    "t": 0.363,
+    "v": "L"
+   },
+   {
+    "t": 0.47,
+    "v": "E"
+   },
+   {
+    "t": 1.03,
+    "v": "L"
+   },
+   {
+    "t": 1.27,
+    "v": "X"
+   },
+   {
+    "t": 1.59,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 8
  }
 }

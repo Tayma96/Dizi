@@ -145,3 +145,5 @@ Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms i�
 - Ters açıda karakter eli göğüs için y≈−610 (y≈−735 ağız/burun hizası: "burun karıştırıyor" gibi durur).
 - **Stereo pan (kullanıcı, 3 Aralık 2026):** izleyiciye göre: ekranın solundaki ses SOL hoparlörden gelir (ayna değil). Sabit güç pan: a=(p+1)π/4, L=cos a, R=sin a; p=−1 sol. Örnek: `tools/b15_ek_ses.py`. "Ense" sesleri: yakın, kuru, sert pan + 0,6 ms kulaklar arası gecikme.
 - Motorda `karakter()` el penceresi varsayılanı [−99, 99] sn: 99 sn'den sonraki sahnelerde `elLara/elRara` = [[−99, 999]] verilmeli (yoksa eller düşer).
+- **Diz çökme (kullanıcı, 3 Aralık 2026: "diz çöktüde dizinin üstü yok, dizi yok"):** `diz`=2 (tam çömelme) bacakları etek altında bırakıp görünmez yapar; dizler görünsün diye `diz`=1 (bir diz yerde, öbürü yukarıda) kullan. Çıplak bacaklı kıyafetlerde diz çökme bacağı artık ten rengi (rig düzeltildi; eskiden siyah görünüyordu).
+- Kamera izinde bir anda kesme gerekiyorsa ve önceki iz sonraki zamana uzanıyorsa `Iz.kes_ara()` kullan (önceki parçayla birebir aynı kalır; `kes` son eklenen değeri kopyalar, izi bozar).
