@@ -78,3 +78,46 @@ Yeni ElevenLabs efektleri (16 adet, ~19 sn): `b13_otokapi`, `b13_otokapi_kapan`,
   konma anı, P4'te depo açılırken bilek yakalama ve "slime" yoğurma taklidi yapılmadı (temas/el sayısı riski).
 - Takvim yan dünyasında "KASIM 19" (B8–B10'dan kalma); bölümün iç tarihiyle çelişiyorsa dizi hafızasıyla bakılmalı.
 - P4 74,5 sn (kapanış kancası ve kapsama planı ekledi). Büyük başlı çizgide "yakın" ölçekte bile göğüs kadrajda kalır.
+
+## P5 · "Kapatıyorum" (`tools/b14_p5.py`, 49,9 sn; yan dünyası + 3 yakın plan)
+Replikler yalnız 4 (A_01..A_04); yeni replik yok. Sözsüz ayrıntılar doğaçlamadır.
+- Kat planı eki: **kepenk camın iç tarafında** (X 5,33, raylı, motor kutusu), **düğme kapının güneyinde** (Z −2,95), kapının kuzeyinde
+  iki kat gazoz kasası + çerçeveli sözleşme; **AÇIK/KAPALI tabelası cam kapının sağ kanadında** (kanatla kayar, iki yüzlü: sokağa bakan
+  yüz dışarı içindir, içeriden arka yüz görünür; kullanıcı düzeltmesi: "AÇIK yazısı dışarıyı göstermeli").
+- 0–8,4: "Kapatıyorum!" depoya ilan edilir, düğmeye basar, ele bel; kepenk sabit hızla iner, yarıda sarsılarak durur, "ding", çıkar;
+  kapıdan sızan sodyum ışığı yerde kepenkle birlikte kısalır. İki sert basış, "hadi" yumruğu; daha aşağı iner, yine ding.
+- 8,4–15,5: demire atılır (hareket üstünde kesme), geriye yaslanıp çeker (motor zorlanır, çıtalar titrer); kepenk onu kaldırır: önce kollar
+  uzar, sonra topuklar 0,4 m yerden kesilir, bacaklar çırpınır (alçak açı: yer çizgisi ayakların çok altında); aşağı bakar, bırakır,
+  düşer, sendeleyip iki adım geri, eteğini iki kez sıvazlar, iki yana bakar (gören var mı).
+- 15,5–26,2: depo gıcırdar; cüce karanlıktan çıkar, kasalara zıplayıp çıkar, çerçeveye iki kez tıklar; **MADDE 7 yakın planı** (62 px,
+  2,3 sn; porselen parmak satırı gösterir; mühür: kırmızı sivri külah, "DEPO"); Ece yutkunur; cüce cam kapıdaki tabelayı çevirir:
+  **dışarıdan insert** (sokaktan, camın ardında cüce, tabela sokağa "AÇIK" döner, sallanır), içeride arka yüz "KAPALI"; cüce Ece'ye bakar, iner.
+- 26,2–46: **saat atlar** (giriş üstündeki LED saat: 23:47 / 01:12 / 02:36 / 03:05; "gece niye açık" sorusunun cevabı süre olarak da
+  görünür). Soluk adam (80'ler takım, kalın kahverengi gözlük, solgun) sakızı ve altını tezgâha koyar, "Üstü kalsın."; Ece altını ışığa
+  tutar. Uyurgezer (pijama, gözler kapalı, kollar hafif önde, sürünen terlik) iki elinden sırayla üç deste bırakır, gözü kapalı gider.
+  Kasa ekranı yakın planı (₺ 4.250 → 354.250, ka-ching). Mavi cüce tezgâhta cips yığınının yanında, minik külçeyi koyar, iner, dev
+  poşeti sürükleyerek çıkar; ekran ₺ 3.104.250. Tezgâhtaki müşteri ekranı aynı tutarı gösterir (süreklilik). Sabri'nin hırkası tezgâhta.
+- 42,4–49,9: Ece yakın (yavaş itme): korku → düşünme → açgözlü gülümseme "Tamam... kapatmıyoruz.", iki eliyle parayı kendine toplar;
+  anne termosla (çay getirmiş) girer, gözü tezgâha kayar, termos iner, şok → aynı açgözlü yüz: "Marketi satmıyoruz!" Kesme.
+- Ses: EL efektleri (yeni: `b13_kepenk_zorla`, `b13_altin`, `b13_dugme`, `b13_topuk_dusus`) + mevcut `el_kepenk`, `el_kepenk_acilma`,
+  `asansor_ding`, `el_deste_kapma`, `el_kaching`, `barkod_bip`, `b10e_poset`, `b13_*`. Müzik yok; düşüşte ve gıcırtıda ortam çekilir.
+
+## Motor/kütüphane kazanımları (P5)
+- `engine/b13p5.tsx` (yan dünyası eklentisi, `p5: 1`): `P5Duvar` (raylı kepenk `kepenk [[t, altY, sarsıntı]]`, düğme, kasalar, çerçeve,
+  iki yüzlü tabela `tabela`/`tabelaSal`, kapı önü ışık yaması), `P5Tezgah` (tezgâh üstü eşyalar `esya`, müşteri ekranı `kasa`),
+  `p5Dugumler` (derinlik sırasına giren yer nesnesi: sürüklenen poşet), yakın planlar `p5soz`, `p5kasa`, `p5tabela`, `tlYaz` (₺ biçimi).
+- `engine/b10p3.tsx`: cüce satırına 7. değer **yükseklik** (kasaya/tezgâha çıkma, zıplama).
+- `engine/Inserts16.tsx`: tutulan eşya `termos`, `altin`. `cast.json`: `uyurgezer724` (pijama), `soluk724` gözlük.
+- `tools/hareket.py`: `yan_el_dunya` (elin dünyadaki noktaya gitmesi, verilen kamerada), `yan_bak_kam` (bakışı dünyadaki hedefe çevirme).
+  Not: büyük başlı rigde dünya hesabıyla bulunan el hedefi ~0,2 m yukarıda çıkıyor (kontakla ölçüldü, P5'te +110 rig birimi düzeltme);
+  kalibre edilmedi, kullanırken kontakla bakılmalı.
+- Rehber: tabela/yazı yönü kuralı (§6).
+
+## Kredi (P5)
+Yeni 4 EL efekti; araç 0 kredi kaydetti (kalan 316, değişmedi).
+
+## Riskler (P5)
+- Asılı Ece'nin temas gölgesi ayakla birlikte havada kalıyor (motor gölgeyi zemine indirmiyor); alçak açıda boşluk yine okunuyor.
+- Kepenk iç tarafta (gerçekte çoğu dışarıdadır); asılma şakası içeriden çekilebilsin diye bilinçli tercih.
+- Cüce tabelaya kasadan uzanırken eli tabelaya tam oturmuyor; çevirme anı dış insertte görülüyor.
+- Kontak tur sınırı yüzünden her çekimin başı/sonu ayrıca kontrol edilmedi (orta kareler + asılma ve tabela ayrıntıları kontrol edildi).
