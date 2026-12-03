@@ -96,7 +96,7 @@ export const Backrooms3D = ({ kam, t, lamba, figur, dusen }: BRProps) => {
     <>
       <color attach="background" args={["#2a2410"]} />
       <fog attach="fog" args={["#5d5328", 4, 34]} />
-      <hemisphereLight args={["#fff3c4", "#5c5226", 0.16 + 0.22 * (P.reduce((s, _, i) => s + (Math.hypot(P[i][0] - kam.x, P[i][1] - kam.z) < 9 ? parl(i) : 0), 0) / 9)]} />
+      <hemisphereLight args={["#fff3c4", "#5c5226", 0.34 + 0.3 * (P.reduce((s, _, i) => s + (Math.hypot(P[i][0] - kam.x, P[i][1] - kam.z) < 9 ? parl(i) : 0), 0) / 9)]} />
       {yakin.map(({ i, p }) => (
         <pointLight key={i} position={[p[0], TAVAN - 0.12, p[1]]} intensity={parl(i) * 7.5} distance={11} decay={1.6} color="#fff1c8" />
       ))}

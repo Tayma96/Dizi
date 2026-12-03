@@ -479,7 +479,7 @@ FPS = {
     "kapat": KAPAT, "figurYer": [0.12, BZ + 5.3], "titre": TITRE, "dus": T_DUS, "figur": FIG,
     "karart": [[0, 0], [T_KARA - 0.05, 0], [T_KARA, 1]],
     # gerçek 3D dünya (fps3d/Dunya3D.tsx)
-    "uc3": 1, "koliler": KOLILER, "poz3": [[0, 1.45], [T_AC3, 1.45], [T_AC3 + 1.2, 1.0]],
+    "uc3": 1, "koliler": KOLILER, "poz3": [[0, 1.9], [T_AC3, 1.9], [T_AC3 + 1.2, 1.25]],
     "brR": BR_R, "brTitre": BR_TIT, "brKara": T_KARA,
 }
 

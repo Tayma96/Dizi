@@ -2,8 +2,8 @@
    Koordinatlar b15.py / fps15.tsx planıyla AYNI (eski: x sağ, y yukarı, z ileri; metre). three'ye çeviri: (x, y, -z).
    Işık: el feneri = gölgeli spot (halka desenli ışık maskesi), sahne lambası = gölgeli spot (liderin dev gölgesi),
    dükkân floresanı, backrooms panelleri (Backrooms3D). Cüceler: parlak porselen bahçe cücesi modelleri. */
-import { useMemo } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useLayoutEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Backrooms3D } from "./Backrooms3D";
 import { beton, gurultu, tohum } from "./doku";
@@ -151,14 +151,16 @@ const fenerMaske = () => {
   c.height = W;
   const g = c.getContext("2d")!;
   const gr = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2);
+  // gerçek el feneri: küçük sıcak merkez + hafif halka + GENİŞ dış hale (spill); hale etrafı gerçekten aydınlatır
   gr.addColorStop(0, "#ffffff");
-  gr.addColorStop(0.12, "#fffaf0");
-  gr.addColorStop(0.2, "#c8c0b0");
-  gr.addColorStop(0.27, "#8a8478");
-  gr.addColorStop(0.31, "#b4ac9c");
-  gr.addColorStop(0.36, "#6e695f");
-  gr.addColorStop(0.6, "#3a3732");
-  gr.addColorStop(0.85, "#1a1917");
+  gr.addColorStop(0.09, "#fffaf0");
+  gr.addColorStop(0.16, "#e2dacb");
+  gr.addColorStop(0.2, "#c4bcae");
+  gr.addColorStop(0.23, "#d6cebf");
+  gr.addColorStop(0.3, "#aaa396");
+  gr.addColorStop(0.5, "#8e887d");
+  gr.addColorStop(0.72, "#6a655d");
+  gr.addColorStop(0.9, "#3c3935");
   gr.addColorStop(1, "#000000");
   g.fillStyle = gr;
   g.fillRect(0, 0, W, W);
@@ -353,17 +355,27 @@ export const Dunya3D = ({ t, f, p, cam, fener, kapi, kolDon, camD, el }: DunyaPr
   // sensör/göz uyumu: fener yakın bir yüzeye dönünce ışık patlamasın (ışın yönünde en yakın yüzeye uzaklık)
   const scene = useThree((st) => st.scene);
   const ray = useMemo(() => new THREE.Raycaster(), []);
+  const sek = useMemo(() => new THREE.PointLight("#e8dcc4", 0, 7, 1.6), []);
   // ışın, sahne kurulduktan SONRA (her karede çizimden hemen önce) atılır; ilk render'da sahne boş olduğu için burada yapılmaz
-  useFrame(() => {
+  // not: Remotion render modunda useFrame çağrılmıyor; layout efekti çocuklar sahneye eklendikten sonra, çizimden önce çalışır
+  useLayoutEffect(() => {
     scene.updateMatrixWorld();
     ray.set(new THREE.Vector3(...fp), new THREE.Vector3(...fd).normalize());
     ray.far = 6;
     const vurus = ray.intersectObjects(scene.children, true).find((h) => (h.object as THREE.Mesh).isMesh && !(h.object as THREE.Mesh).userData.isik);
-    const yakin = vurus ? Math.min(1, Math.max(0.16, Math.pow(vurus.distance / 2.2, 1.5))) : 1;
-    spot.intensity = 70 * fOn * yakin;
+    const yakin = vurus ? Math.min(1, Math.max(0.14, Math.pow(vurus.distance / 2.6, 1.5))) : 1;
+    spot.intensity = 80 * fOn * yakin;
+    // sekme ışığı: fenerin çarptığı yüzeyden çevreye yayılan dolaylı ışık (yüzeyin rengini alır)
+    const hp = vurus ? vurus.point : new THREE.Vector3(...fp).addScaledVector(new THREE.Vector3(...fd).normalize(), 6);
+    const nd = vurus ? vurus.distance : 6;
+    sek.position.copy(hp).addScaledVector(new THREE.Vector3(...fd).normalize(), -Math.min(1.6, nd * 0.75));
+    const mr = vurus ? ((vurus.object as THREE.Mesh).material as THREE.MeshStandardMaterial) : null;
+    sek.color.set(mr && (mr as THREE.MeshStandardMaterial).color ? (mr as THREE.MeshStandardMaterial).color : new THREE.Color("#cfc2a8")).lerp(new THREE.Color("#fff0d8"), 0.45);
+    sek.intensity = fOn * 2.4 * Math.min(3, Math.max(0.75, Math.pow(nd / 2, 1.2)));
   });
-  spot.intensity = 70 * fOn * 0.5;
-  spot.angle = fener.dunya ? 0.5 : 0.56;
+  spot.intensity = 90 * fOn * 0.5;
+  spot.angle = fener.dunya ? 0.75 : 0.85;
+  spot.penumbra = 0.55;
   spot.decay = 1.45;
   // sahne lambası: yerden lidere (dev gölge arka duvara)
   const sahneG = ordu ? kf1(ordu.sahne as KF, t, 0) : 0;
@@ -394,8 +406,9 @@ export const Dunya3D = ({ t, f, p, cam, fener, kapi, kolDon, camD, el }: DunyaPr
   return (
     <>
       <color attach="background" args={["#000000"]} />
-      <hemisphereLight args={["#8f98a8", "#3a3226", backrooms && cam.z > KZ1 ? 0.0 : 0.16]} />
+      <hemisphereLight args={["#8f98a8", "#3a3226", backrooms && cam.z > KZ1 ? 0.0 : 0.42]} />
       <primitive object={spot} />
+      <primitive object={sek} />
       <primitive object={spot.target} />
       {sahneG > 0.01 ? <><primitive object={sahne} /><primitive object={sahne.target} /></> : null}
       {/* dükkân ışığı (dükkân tarafı + kapı açıkken koridora sızar) */}

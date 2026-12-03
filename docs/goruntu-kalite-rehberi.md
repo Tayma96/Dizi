@@ -134,8 +134,11 @@ Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilme
 Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms iğrenç/geniş değil". Çözüm ve kurallar:
 - FPS/mekân sahneleri **gerçek 3D** (three.js, `@remotion/three`, `src/studio/engine/fps3d/`): `Sahne3D` (gölgeli ThreeCanvas, ACES), `Dunya3D` (depo, koridor, miting, kapılar, porselen cüceler), `Backrooms3D` (geniş Level 0, tohumlu duvarlar, panel ışıkları). Render `--gl=swangle`. Karo tabanlı düz SVG gölgelendirme KULLANILMAZ (kare kare görünür).
 - Dokular kodla, tohumlu (`doku.ts`): duvar kâğıdı, nemli halı, tavan karosu, beton, briket. Her karede aynı olmalı (rastgele tohumlu).
-- Fener = SpotLight + halka "cookie" dokusu + gölge. Yakın yüzey koruması: ışın (raycast) **useFrame içinde** atılır (ilk render'da sahne boş, orada atılan ışın hiçbir şeye çarpmaz ve yakın duvar patlar). Kısma yumuşak: `max(0.16, (d/2.2)^1.5)`.
-- Pozlama karanlık sahnede ~1.45 (kullanıcı "kısık" dedi); hemisfer dolgu 0.16. Kontak sayfası telefonda karanlık görünüyorsa artır.
+- Fener = SpotLight (açı 0.85, yumuşak kenar 0.55) + "cookie" dokusu: küçük sıcak merkez + hafif halka + GENİŞ dış hale. Kullanıcı: "ışık çok dar, haleler etrafı aydınlatmıyor". Hale etrafı gerçekten aydınlatmalı.
+- Sekme ışığı: fenerin çarptığı yüzeyin renginde bir PointLight, yüzeyden kameraya doğru geri çekilmiş (yüzeye 35 cm'de durursa yüzeyi patlatır).
+- Yakın yüzey koruması: raycast **useLayoutEffect içinde** (Remotion render modunda `useFrame` ÇAĞRILMIYOR; render gövdesinde de sahne henüz boş). Kısma `max(0.14, (d/2.6)^1.5)`.
+- **Kullanıcı: "Kapkaranlık bir videoyu kimse izlemez."** Karanlık sahne bile okunur olmalı: pozlama ~1.9, depo hemisfer dolgusu 0.42, backrooms 0.34+. Korku karanlıkla değil, görünenle kurulur.
+- Kontrol karesi alırken kod değiştiyse `kareler.mjs ... --yeniden` (yoksa eski paket çekilir, değişiklik görünmez).
 - Kamera bir yüzeye 0.5 m'den yakın durmaz: fener ucu yüzeyin arkasına geçer, ekran kararır (kapı çarpması sonrası düzeltildi: Ece geri sıçrar).
 - Kodla yapılan 3D eller (silindir/küre) boru gibi duruyor: kullanılmaz; eller kadraj dışında kalır.
 - **Kullanıcı tercihi:** iyi tutmuş 2D sahne 3D'ye çevrilmez ("nutuk sahnesi sinematikti, dokunmasaydın"). B14'te miting kapısının açılışından kapı çarpana dek 2D (`uc3=0` aralığı), gerisi 3D.
