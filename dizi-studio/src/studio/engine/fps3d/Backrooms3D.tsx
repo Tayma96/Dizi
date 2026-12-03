@@ -122,6 +122,8 @@ export const Backrooms3D = ({ kam, t, lamba, figur, dusen }: BRProps) => {
         );
       })}
       {D.map((w, i) => <DuvarM key={i} w={w} m={M.duvar} />)}
+      {/* giriş kapısının üstü (lento): kapı 2,06 m, tavan 2,75 m; boşluktan koridor görünmesin */}
+      <mesh material={M.duvar} position={[0, (2.06 + TAVAN) / 2, -0.09]}><boxGeometry args={[0.92, TAVAN - 2.06, 0.16]} /></mesh>
       {figur && figur.op > 0 ? <Figur {...figur} /> : null}
       {dusen ? <DusenPanel t={t} t0={dusen.t} m={M} /> : null}
     </>

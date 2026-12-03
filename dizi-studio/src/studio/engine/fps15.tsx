@@ -1002,8 +1002,8 @@ const Gecis: React.FC<{ g: G; ps: Pass; d: Durum; bz: string; ekKor?: React.Reac
 };
 
 /* ------------------------------------------------------------------ ters açı: Ece kapı aralığında (2D rig, dünya içinde) */
-const EceTers: React.FC<{ g: G; p: Prm; t: number; f: number; fps: number }> = ({ g, p, t, f, fps }) => {
-  const e = p.ece as Prm;
+const EceTers: React.FC<{ g: G; p: Prm; t: number; f: number; fps: number; e?: Prm }> = ({ g, p, t, f, fps, e: eP }) => {
+  const e = (eP ?? p.ece) as Prm;
   const [wx, wz] = (e.w as number[]) ?? [-0.95, 5.05];
   const a = pt(g, [wx, 0, wz]);
   if (!a) return null;
@@ -1019,12 +1019,12 @@ const EceTers: React.FC<{ g: G; p: Prm; t: number; f: number; fps: number }> = (
   if (e.gor && kf1(e.gor as KF, t, 1) < 0.5) return null;
   const kc = karakter("ece_crop_etek", q, t, f, fps, -Math.round(((p.t0 as number) ?? 0) * fps));   // ağız işaretleri sahne zamanında: vuruşun yerel karesine çevrilir
   if (!kc) return null;
-  const kirmizi = kf1(p.eceKirmizi as KF, t, 0);
+  const kirmizi = kf1((e.kirmizi ?? p.eceKirmizi) as KF, t, 0);
   const yuz = pt(g, [wx, 1.48, wz]);
   const r = yuz ? (g.F * 0.5) / yuz.d : 300;
   return (
     <>
-      <AbsoluteFill style={{ filter: `brightness(${kf1(p.eceIsik as KF, t, 0.42).toFixed(3)}) saturate(0.8) contrast(1.08)` }}>
+      <AbsoluteFill style={{ filter: `brightness(${kf1((e.isik ?? p.eceIsik) as KF, t, 0.42).toFixed(3)}) saturate(0.8) contrast(1.08)` }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H }}>{kc.govde}{kc.on}</div>
       </AbsoluteFill>
       {yuz ? (
@@ -1167,7 +1167,12 @@ const B15Fps: React.FC<{ text?: string[] }> = ({ text }) => {
   });
 
   // ters açı mı (Ece görünüyor)?
-  const ece = p.ece ? <EceTers g={g} p={p} t={t} f={f} fps={fps} /> : null;
+  const ece = (
+    <>
+      {p.ece ? <EceTers g={g} p={p} t={t} f={f} fps={fps} /> : null}
+      {p.ece2 ? <EceTers g={g} p={p} t={t} f={f} fps={fps} e={p.ece2 as Prm} /> : null}
+    </>
+  );   // ece2: B14 final, backrooms'ta karşıdan Ece
   // kırmızı gözler + yeşil göz parlaması (öz-ışık katmanı)
   const gozler: React.ReactNode[] = [];
   if (d.ordu) {

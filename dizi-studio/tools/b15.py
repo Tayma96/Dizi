@@ -22,12 +22,14 @@ M1 = json.load(open(f"{K}/public/voice/724-15-ses/manifest.json"))
 M3 = json.load(open(f"{K}/public/voice/724-15-ses3/manifest.json"))      # Ece v4 (tam kalite, yönlendirilmiş)
 M3A = json.load(open(f"{K}/public/voice/724-15-ses3a/manifest.json"))
 TK = {"E1": dict(M3["A_01"]), "LD": dict(M1["A_04"]), "E2": dict(M3A["A_01"]), "E3": dict(M3["A_02"]), "OH": dict(M3["A_03"]), "HI": dict(M3["A_04"])}
+TK["YA"] = dict(json.load(open(f"{K}/public/voice/724-15-ses4/manifest.json"))["A_01"])   # final çığlık (eleven_v4, 11 kredi)
+TK["YA"]["text"] = "Yardım ediiiin!"
 TK["E1"]["text"] = "Depoda... sayım yapılacak. Haydaaa..."
 TK["LD"]["file"] = "voice/724-15-ses/A_04_sert.mp3"
 TK["LD"]["duration"] = 7.1                  # sert dosya: aynı zamanlama + 0,9 sn yankı kuyruğu
 DUR = {r: (7.1 if r == "LD" else round(float(TK[r]["duration"]), 3)) for r in TK}
-WHO = {"E1": "ece_sivil", "E2": "ece_sivil", "E3": "ece_sivil", "OH": "ece_sivil", "HI": "ece_sivil", "LD": "lider_cuce724"}
-LABEL = {"E1": "ECE", "E2": "ECE", "E3": "ECE", "OH": "ECE", "HI": "ECE", "LD": "LİDER CÜCE (Almanca)"}
+WHO = {"YA": "ece_sivil", "E1": "ece_sivil", "E2": "ece_sivil", "E3": "ece_sivil", "OH": "ece_sivil", "HI": "ece_sivil", "LD": "lider_cuce724"}
+LABEL = {"YA": "ECE", "E1": "ECE", "E2": "ECE", "E3": "ECE", "OH": "ECE", "HI": "ECE", "LD": "LİDER CÜCE (Almanca)"}
 BZ = 18.0                                   # backrooms başlangıcı (= koridor sonu)
 
 
@@ -111,11 +113,16 @@ T_BOS = R3(T_SAGD + 0.9)                     # figür yok
 T_SON0 = R3(T_BOS + 2.6)                     # lambalar sönmeye başlar
 SONME = [9, 8, 7, 6, 5, 14, 4, 13, 3, 12, 11, 1]
 ARALIK = [0.7, 0.62, 0.55, 0.5, 0.45, 0.4, 0.36, 0.32, 0.28, 0.25, 0.22]
+# FİNAL (kullanıcı, 3 Aralık 2026): ~10 sn Ece'yi karşıdan görürüz (2D rig, 3D backrooms önünde); çömelir, "Yardım ediiiin!"
+T_UC = R3(T_BOS + 4.4)                       # kesme: karşıdan Ece, kapıya yaslı
+T_COM = R3(T_UC + 4.6)                       # çömelir (0,55 sn)
+BAS["YA"] = R3(T_COM + 0.7)
+T_TEPE = R3(BAS["YA"] + DUR["YA"] + 1.3)     # tepedeki lamba titrer
+T_KARA = R3(T_TEPE + 1.3)                    # karartma
+_olc = (T_TEPE - 0.35 - T_SON0) / sum(ARALIK)  # lambalar bütün final boyunca ona doğru söner
 SONT = [T_SON0]
 for a in ARALIK:
-    SONT.append(R3(SONT[-1] + a))
-T_TEPE = R3(SONT[-1] + 0.35)                 # tepedeki lamba titrer
-T_KARA = R3(T_TEPE + 1.3)                    # karartma
+    SONT.append(R3(SONT[-1] + a * _olc))
 SON = R3(T_KARA + 2.2)
 
 # =====================================================================================================================
@@ -361,9 +368,13 @@ TT.git(T_IRK, T_IRK + 0.3, 1.0).git(BAS["E3"] + DUR["E3"], T_DUS, 0.6)
 KR.git(T_SAG, T_SAG + 0.28, 421, 6, -2).git(T_SAG + 0.3, T_SAG + 0.6, 420, 5, 0)
 SR.git(T_DUS + 0.02, T_DUS + 0.05, 0.25).git(T_DUS + 0.1, T_DUS + 0.5, 0)
 KR.git(T_SAGD, T_BOS, 360, 3, 0)
-KR.git(T_BOS + 1.4, T_BOS + 2.4, 352, 2, 0).git(T_BOS + 2.6, T_BOS + 3.8, 367, 3, 0).git(T_BOS + 4.0, T_BOS + 4.9, 360, 2, 0)
-TT.git(T_BOS, T_BOS + 1, 0.5).git(T_SON0, T_KARA, 1.0)
-KP.git(SONT[4], SONT[-1], 0.08, EY - 0.02, BZ + 0.48)                          # geri geri kapıya yaslanır
+KR.git(T_BOS + 1.4, T_BOS + 2.4, 352, 2, 0).git(T_BOS + 2.6, T_BOS + 3.5, 367, 3, 0).git(T_BOS + 3.6, T_UC - 0.05, 360, 2, 0)
+TT.git(T_BOS, T_BOS + 1, 0.5).git(T_SON0, T_UC - 0.05, 1.0)
+KP.git(T_SON0 + 1.2, T_UC - 0.05, 0.08, EY - 0.02, BZ + 0.48)                  # geri geri kapıya yaslanır
+# final: karşıdan, alçak kamera, hafif yukarı bakar (tavandaki sönen lambalar kadrajda); çok yavaş itme
+KP.kes(T_UC, 0.1, 0.95, BZ + 2.55).git(T_UC + 0.05, T_KARA, 0.08, 0.9, BZ + 1.95)
+KR.kes(T_UC, 180, -5, 0)
+TT.kes(T_UC, 0.12)
 POZ.git(T_SON0, T_KARA, 1.0)
 
 # --- kapılar
@@ -441,6 +452,29 @@ ece_t["dogal"] = 0.6
 H.bitir(ece_t)
 ece_t.pop("_boy", None)
 FEN_T = [-1.08, 1.06, 4.8]                     # ters açıda fenerin camı (Ece'nin fener tutan eli)
+_ya = T_COM + 0.22
+ece_s = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.6, sacGuc=[[0, 1.0]], dogalAra=[[0, 0.1]],
+                   konus=[{"t": BAS["YA"], "cues": TK["YA"]["mouth"]}],
+                   duygu=[[0, "korkmus"], [SONT[3], "dehset"], [T_COM + 0.1, "agliyor"], [BAS["YA"] - 0.08, "dehset"], [BAS["YA"] + DUR["YA"] + 0.1, "agliyor"]],
+                   gozSok=[[0, 0.9], [SONT[3], 1.0]], nefes=[[0, 2.2], [T_COM, 2.8], [BAS["YA"] + DUR["YA"], 3.0]],
+                   bak=[[0, 0.0, 0.25, 0], *[[R3(SONT[i] + 0.12), (-0.14 if i % 2 else 0.12), 0.18, (-0.08 if i % 2 else 0.07)] for i in range(1, 7)],
+                        [T_COM, 0.0, 0.12, 0], [BAS["YA"], 0.0, -0.05, 0], [BAS["YA"] + DUR["YA"] + 0.2, 0.02, 0.22, 0]],
+                   diz=[[0, 0], [T_COM, 0], [_ya, 2]],
+                   tilt=[[0, 0], [BAS["YA"] + DUR["YA"] + 0.3, 0], [BAS["YA"] + DUR["YA"] + 0.9, -6]],
+                   tears=[[0, 0], [T_COM, 0.45], [BAS["YA"] + DUR["YA"] + 0.4, 1.0]],
+                   elPozR=[[0, "tut"]], elPozL=[[0, "tut"]], tutR=[[0, "fener"]])
+ece_s["elL"] = [[0, *H.GEVSEK_L]]
+ece_s["elR"] = [[0, *H.GEVSEK_R]]
+H.jest(ece_s, "elL", T_UC + 0.6, H.GEVSEK_L, (28, -610), sure=0.4)              # sol el göğsünde
+H.jest(ece_s, "elL", T_COM, (28, -610), (-122, -445), sure=0.4)                  # çömelirken: elleri başına (şakaklar)
+H.jest(ece_s, "elR", T_COM, H.GEVSEK_R, (122, -445), sure=0.4)
+ece_s["dogal"] = 0.5
+H.bitir(ece_s)
+ece_s.pop("_boy", None)
+ECE_SON = {"w": [0.08, BZ + 0.48], "q": ece_s, "kirmizi": [[0, 0]],
+           "isik": [[0, 0.9], [T_UC, 0.9], [SONT[6], 0.78], [SONT[9], 0.62], [SONT[-1], 0.5], [T_TEPE, 0.5], [T_TEPE + 0.15, 0.25], [T_TEPE + 0.3, 0.5],
+                    [T_TEPE + 0.7, 0.2], [T_TEPE + 0.8, 0.48], [T_KARA - 0.05, 0.45], [T_KARA, 0.0]],
+           "gor": [[0, 0], [T_UC - 0.001, 0], [T_UC, 1], [T_KARA - 0.001, 1], [T_KARA, 0]]}
 ECE_TERS = {"w": [-0.95, 5.05], "q": ece_t, "elR3": [-1.0, 1.0, 4.8],
             "gor": [[0, 0], [T_TERS - 0.001, 0], [T_TERS, 1], [T_CARP - 0.201, 1], [T_CARP - 0.2, 0]]}
 
@@ -474,7 +508,7 @@ FPS = {
     "elSol": SL.liste(), "elSolPoz": ELSOLPOZ, "elSolDon": ELSOLDON.liste(), "fenerEl": FE_GOR, "fenerElPoz": FEP.liste(), "fener": FN.liste(),
     "fov": FOV.liste(), "poz": POZ.liste(),
     "kapiDukkan": KD.liste(), "kapiMiting": KM.liste(), "kapiSon": KS.liste(), "kolDon": KOL.liste(),
-    "rehber": REHBER, "ordu": ORDU, "toz": T_HUH + 0.05, "ece": ECE_TERS, "eceKirmizi": [[0, 0], [T_TERS, 0.9]], "eceIsik": [[0, 0.5]],
+    "rehber": REHBER, "ordu": ORDU, "toz": T_HUH + 0.05, "ece": ECE_TERS, "ece2": ECE_SON, "eceKirmizi": [[0, 0], [T_TERS, 0.9]], "eceIsik": [[0, 0.5]],
     "fenerDunya": FENER_DUNYA, "fenerDunyaVar": FENER_DUNYA_VAR, "flare": FLARE,
     "kapat": KAPAT, "figurYer": [0.12, BZ + 5.3], "titre": TITRE, "dus": T_DUS, "figur": FIG,
     "karart": [[0, 0], [T_KARA - 0.05, 0], [T_KARA, 1]],
@@ -583,7 +617,7 @@ def tr_kelimeler():
     return out
 
 
-TEXT = {"E1": TK["E1"]["text"], "LD": "Yoldaşlar! Yüz yıldır kimse bizi saymadı! Bugün bir insan geliyor... SAYMAYA!", "E2": TK["E2"]["text"],
+TEXT = {"YA": TK["YA"]["text"], "E1": TK["E1"]["text"], "LD": "Yoldaşlar! Yüz yıldır kimse bizi saymadı! Bugün bir insan geliyor... SAYMAYA!", "E2": TK["E2"]["text"],
         "E3": TK["E3"]["text"], "OH": TK["OH"]["text"], "HI": TK["HI"]["text"]}
 
 if __name__ == "__main__":
@@ -594,7 +628,7 @@ if __name__ == "__main__":
     for a, b in zip(satir[:-1], satir[1:]):
         assert BAS[a] + DUR[a] <= BAS[b] + 0.01, (a, b)
     kes = [T_2D0, T_2D1, T_KURAL, T_YUZ, T_FPS, T_ASAGI, T_YUR, T_SOLA, T_ACIK, T_ALT, T_POV2, T_HUH, T_BAS, T_TERS, T_CARP - 0.2, T_REH, T_YUR2, T_GERI, T_AC3,
-           T_GIR, T_ARKA, T_KOLC, T_DON2, T_DUS, T_BOS, T_SON0, T_KARA] + [R3(BAS[r] + DUR[r] + 0.3) for r in BAS]  # altyazı replikten sonra kalkar
+           T_GIR, T_ARKA, T_KOLC, T_DON2, T_DUS, T_BOS, T_SON0, T_UC, T_COM, T_KARA] + [R3(BAS[r] + DUR[r] + 0.3) for r in BAS]  # altyazı replikten sonra kalkar
     sin = H.vurus_sinirlari([(BAS[r], BAS[r] + DUR[r]) for r in BAS], kes, SON)
     bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.001]
     BOLUK = sfx_bol.bol(SFX, bl, K)

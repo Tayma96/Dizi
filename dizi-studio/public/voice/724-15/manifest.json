@@ -926,5 +926,77 @@
   "model": "eleven_v4",
   "hesap": "proxy",
   "kredi": 35
+ },
+ "i_37": {
+  "key": "2414a6fcfea9",
+  "file": "voice/724-15-ses4/A_01.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Yardım ediiiin!",
+  "duration": 1.802,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Yardım",
+    "start": 0.077,
+    "end": 0.477
+   },
+   {
+    "w": "ediiiin!",
+    "start": 0.557,
+    "end": 1.757
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.077,
+    "v": "I"
+   },
+   {
+    "t": 0.157,
+    "v": "A"
+   },
+   {
+    "t": 0.237,
+    "v": "L"
+   },
+   {
+    "t": 0.397,
+    "v": "I"
+   },
+   {
+    "t": 0.437,
+    "v": "M"
+   },
+   {
+    "t": 0.557,
+    "v": "E"
+   },
+   {
+    "t": 0.637,
+    "v": "L"
+   },
+   {
+    "t": 0.717,
+    "v": "I"
+   },
+   {
+    "t": 1.197,
+    "v": "L"
+   },
+   {
+    "t": 1.357,
+    "v": "X"
+   },
+   {
+    "t": 1.757,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 11
  }
 }
