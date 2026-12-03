@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hareket as H  # noqa: E402
 import b14_p5 as P5  # noqa: E402  (kat planı, kameralar, tezgâhtaki eşyalar)
 
-EP = "724-15"
+EK = os.environ.get("EK") == "1"            # ek parça (kullanıcı, 3 Aralık): çığlıktan sonra 15 sn ses baskısı; yalnız bu aralık render edilir
+EP = "724-15-ek" if EK else "724-15"
 R3 = H.R3
 M1 = json.load(open(f"{K}/public/voice/724-15-ses/manifest.json"))
 M3 = json.load(open(f"{K}/public/voice/724-15-ses3/manifest.json"))      # Ece v4 (tam kalite, yönlendirilmiş)
@@ -119,7 +120,9 @@ ARALIK = [0.7, 0.62, 0.55, 0.5, 0.45, 0.4, 0.36, 0.32, 0.28, 0.25, 0.22]
 T_UC = R3(T_BOS + 4.4)                       # kesme: karşıdan Ece, kapıya yaslı
 T_COM = R3(T_UC + 4.6)                       # çömelir (0,55 sn)
 BAS["YA"] = R3(T_COM + 0.7)
-T_TEPE = R3(BAS["YA"] + DUR["YA"] + 1.3)     # tepedeki lamba titrer
+T_EK0 = R3(BAS["YA"] + DUR["YA"] + 0.5)      # EK: elleriyle yüzünü kapatır, sesler etrafını sarar
+T_EK1 = R3(T_EK0 + (15.0 if EK else 0.0))
+T_TEPE = R3(BAS["YA"] + DUR["YA"] + 1.3 + (T_EK1 - T_EK0))     # tepedeki lamba titrer
 T_KARA = R3(T_TEPE + 1.3)                    # karartma
 _olc = (T_TEPE - 0.35 - T_SON0) / sum(ARALIK)  # lambalar bütün final boyunca ona doğru söner
 SONT = [T_SON0]
@@ -472,6 +475,16 @@ ece_s["elR"] = [[0, *H.GEVSEK_R]]
 H.jest(ece_s, "elL", T_UC + 0.6, H.GEVSEK_L, (28, -610), sure=0.4)              # sol el göğsünde
 H.jest(ece_s, "elL", T_COM, (28, -610), (-122, -445), sure=0.4)                  # çömelirken: elleri başına (şakaklar)
 H.jest(ece_s, "elR", T_COM, H.GEVSEK_R, (122, -445), sure=0.4)
+ece_s["elLara"] = ece_s["elRara"] = [[-99, 999]]   # motorun varsayılan el penceresi 99 sn'de bitiyor
+if EK:   # elleriyle yüzünü (gözlerini) kapatır (açık avuçlar), fener yere bırakılır, hıçkırarak sallanır
+    H.jest(ece_s, "elL", T_EK0, (-122, -445), (-30, -492), sure=0.45)
+    H.jest(ece_s, "elR", T_EK0, (122, -445), (30, -492), sure=0.45)
+    ece_s["tutR"] += [[R3(T_EK0 - 0.1), None]]
+    ece_s["elPozL"] += [[T_EK0, "acik"]]
+    ece_s["elPozR"] += [[T_EK0, "acik"]]
+    ece_s["nefes"] += [[T_EK0, 3.2]]
+    ece_s["tilt"] += [[R3(T_EK0 + 0.4 + 1.3 * i), (-5 if i % 2 else 3)] for i in range(11)]
+    ece_s["duygu"] += [[T_EK0, "agliyor"]]
 ece_s["dogal"] = 0.5
 H.bitir(ece_s)
 ece_s.pop("_boy", None)
