@@ -1,0 +1,10 @@
+{"series": "724", "seriesTitle": "7/24", "episode": "724-15-ses2", "episodeNo": 14, "title": "B14 nara + Ece ünlemleri", "scenes": [{"id": "A", "set": "market_kapi", "time": "gece", "cast": {},
+ "beats": [
+  {"type": "line", "who": "ece724", "emotion": "notr", "text": "Ohaaa...", "tags": "[amazed]"},
+  {"type": "line", "who": "ece724", "emotion": "notr", "text": "Hıaağ!", "tags": "[gasps]"},
+  {"type": "line", "who": "iri724", "emotion": "notr", "text": "HUH!", "tags": "[shouting]"},
+  {"type": "line", "who": "sarhos724", "emotion": "notr", "text": "HUH!", "tags": "[shouting]"},
+  {"type": "line", "who": "yasli724", "emotion": "notr", "text": "HUH!", "tags": "[shouting]"},
+  {"type": "line", "who": "adam724", "emotion": "notr", "text": "HUH!", "tags": "[shouting]"},
+  {"type": "line", "who": "kacan724", "emotion": "notr", "text": "HUH!", "tags": "[shouting]"}
+ ]}]}

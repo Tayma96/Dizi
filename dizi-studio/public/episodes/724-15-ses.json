@@ -1,0 +1,7 @@
+{"series": "724", "seriesTitle": "7/24", "episode": "724-15-ses", "episodeNo": 14, "title": "B14 replikler (v2)", "scenes": [{"id": "A", "set": "market_kapi", "time": "gece", "cast": {},
+ "beats": [
+  {"type": "line", "who": "ece724", "emotion": "notr", "text": "Depoda... sayım yapılacak. Haydaaa.", "tags": ""},
+  {"type": "line", "who": "ece724", "emotion": "notr", "text": "Abi... teşkilat mısınız siz?", "tags": ""},
+  {"type": "line", "who": "ece724", "emotion": "notr", "text": "Amacım çalıp çırpmak değil... zarar vermek değil.", "tags": "[scared]"},
+  {"type": "line", "who": "lider_cuce724", "emotion": "notr", "text": "Kameraden! Hundert Jahre hat uns keiner gezählt! Heute kommt ein Mensch... zum ZÄHLEN!", "tags": "[shouting]"}
+ ]}]}
