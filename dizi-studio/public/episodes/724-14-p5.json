@@ -28,7 +28,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.7,
        "zarf": [
         [
@@ -64,7 +64,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.7,
        "zarf": [
         [
@@ -116,7 +116,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.7,
        "zarf": [
         [
@@ -168,7 +168,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.15,
        "zarf": [
         [
@@ -205,7 +205,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.15,
        "zarf": [
         [
@@ -258,7 +258,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.15,
        "zarf": [
         [
@@ -311,7 +311,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 0.817,
        "zarf": [
         [
@@ -348,7 +348,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 0.817,
        "zarf": [
         [
@@ -401,7 +401,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 0.817,
        "zarf": [
         [
@@ -462,7 +462,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.833,
        "zarf": [
         [
@@ -499,7 +499,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.833,
        "zarf": [
         [
@@ -552,7 +552,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.833,
        "zarf": [
         [
@@ -611,7 +611,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 7.199,
        "zarf": [
         [
@@ -648,7 +648,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 7.199,
        "zarf": [
         [
@@ -701,7 +701,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 7.199,
        "zarf": [
         [
@@ -790,7 +790,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.25,
        "zarf": [
         [
@@ -827,7 +827,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.25,
        "zarf": [
         [
@@ -880,7 +880,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.25,
        "zarf": [
         [
@@ -933,7 +933,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 3.929,
        "zarf": [
         [
@@ -970,7 +970,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 3.929,
        "zarf": [
         [
@@ -1023,7 +1023,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 3.929,
        "zarf": [
         [
@@ -1094,7 +1094,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.6,
        "zarf": [
         [
@@ -1131,7 +1131,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.6,
        "zarf": [
         [
@@ -1184,7 +1184,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.6,
        "zarf": [
         [
@@ -1249,7 +1249,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 2.3,
        "zarf": [
         [
@@ -1286,7 +1286,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 2.3,
        "zarf": [
         [
@@ -1339,7 +1339,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 2.3,
        "zarf": [
         [
@@ -1398,7 +1398,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.35,
        "zarf": [
         [
@@ -1435,7 +1435,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.35,
        "zarf": [
         [
@@ -1488,7 +1488,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.35,
        "zarf": [
         [
@@ -1553,7 +1553,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.1,
        "zarf": [
         [
@@ -1590,7 +1590,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.1,
        "zarf": [
         [
@@ -1643,7 +1643,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.1,
        "zarf": [
         [
@@ -1708,7 +1708,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 3.358,
        "zarf": [
         [
@@ -1745,7 +1745,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 3.358,
        "zarf": [
         [
@@ -1798,7 +1798,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 3.358,
        "zarf": [
         [
@@ -1851,7 +1851,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.8,
        "zarf": [
         [
@@ -1888,7 +1888,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.8,
        "zarf": [
         [
@@ -1941,7 +1941,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.8,
        "zarf": [
         [
@@ -1994,7 +1994,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -2031,7 +2031,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.4,
        "zarf": [
         [
@@ -2084,7 +2084,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -2131,7 +2131,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.147,
        "zarf": [
         [
@@ -2168,7 +2168,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.147,
        "zarf": [
         [
@@ -2221,7 +2221,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.147,
        "zarf": [
         [
@@ -2288,7 +2288,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.753,
        "zarf": [
         [
@@ -2325,7 +2325,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.753,
        "zarf": [
         [
@@ -2378,7 +2378,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.753,
        "zarf": [
         [
@@ -2425,7 +2425,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.6,
        "zarf": [
         [
@@ -2462,7 +2462,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.6,
        "zarf": [
         [
@@ -2515,7 +2515,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.6,
        "zarf": [
         [
@@ -2568,7 +2568,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -2605,7 +2605,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.4,
        "zarf": [
         [
@@ -2658,7 +2658,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -2711,7 +2711,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 3.9,
        "zarf": [
         [
@@ -2748,7 +2748,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 3.9,
        "zarf": [
         [
@@ -2801,7 +2801,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 3.9,
        "zarf": [
         [
@@ -2866,7 +2866,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 0.9,
        "zarf": [
         [
@@ -2903,7 +2903,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 0.9,
        "zarf": [
         [
@@ -2956,7 +2956,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 0.9,
        "zarf": [
         [
@@ -3009,7 +3009,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 2.1,
        "zarf": [
         [
@@ -3046,7 +3046,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 2.1,
        "zarf": [
         [
@@ -3099,7 +3099,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 2.1,
        "zarf": [
         [
@@ -3206,7 +3206,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 2.0,
        "zarf": [
         [
@@ -3243,7 +3243,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 2.0,
        "zarf": [
         [
@@ -3296,7 +3296,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 2.0,
        "zarf": [
         [
@@ -3355,7 +3355,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -3392,7 +3392,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 1.4,
        "zarf": [
         [
@@ -3445,7 +3445,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 1.4,
        "zarf": [
         [
@@ -3498,7 +3498,7 @@
       {
        "name": "ortam/b8_floresan",
        "at": 0.0,
-       "volume": 0.13,
+       "volume": 0.035,
        "sure": 5.6,
        "zarf": [
         [
@@ -3535,7 +3535,7 @@
       {
        "name": "ortam/yagmur",
        "at": 0.0,
-       "volume": 0.2,
+       "volume": 0.07,
        "sure": 5.6,
        "zarf": [
         [
@@ -3588,7 +3588,7 @@
       {
        "name": "ortam/sehir_gece",
        "at": 0.0,
-       "volume": 0.09,
+       "volume": 0.035,
        "sure": 5.6,
        "zarf": [
         [

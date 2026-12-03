@@ -589,3 +589,13 @@ P4'ün son çekiminden açılır (Ece depoya bakar, kol bir daha takırdar) -> d
 anahtarla kepengi indirir, el çırpar, gider; kepenk kendiliğinden geri çıkar, neon yanar -> geri döner, anahtarı tutar: kepenk yarıda takılır; camın ardında cüce
 sözleşmeyi cama dayar (MADDE 7) -> Ece bırakır, cüce tabelayı sokağa AÇIK çevirir -> Ece içeri döner -> saat atlar: soluk adam, uyurgezer (Ece gözünün önünde
 el sallar), mavi cüce (müşterilere daha çok süre) -> "Tamam... kapatmıyoruz." -> dışarıdan geniş son plan. Anne dönüşü ve "Marketi satmıyoruz!" ÇIKARILDI. 52,6 sn.
+
+### Bölüm 14 (dosyalar 724-15-*), Parça 1 — kullanıcı metni (3 Aralık 2026, aynen; "aşırı korkunç ve komik, 2 dk, yüksek tempo"; doğaçlama serbest)
+Kural kağıdına gözü gider tek kural,
+Depo kontrolü yapılacak.
+Fps olarak gidelim depoya aynı 8. Bölümdeki gibi, karanlık olsun depo el fenerini alıpta girsin, gerçekçilik kat işte burda.
+O 8.  Bölümde canavarın dans ettiği sahne vardı ya o şekilde sola dönsün ve bir sürü cüce var. Hepsi arkasını dönük eceye sadece en önlerindeki hepsinin baktığı eceye biraz dönük, yani cumhurbaşkanı konuşuyormuş gibi düşün, o konuşan cücede adolf hitler. Tipinide benzet bıyığını falan, aynı adolf hitler gibi sert vurgulu şekilde almanca konusuyor olsun ve adolf hitlerin işareti gibi bir eli ile uzatsın, cümlesi bitince tüm cüceler kafalarını arkaya eceye dönsün, karanlık oda tek aydınlatan fener, hepsinin gözü kırmızı parlıyor, hepsi organize şekilde kafasını çevirip baktığında kırmızı gözler belli olsun
+(Kararlar: tam selam, gerçek Almanca, ElevenLabs.)
+P1 uygulama (`tools/b15_p1.py`, 25,2 sn): kasada 03:00, kâğıtta tek kural (+ "— S." imzası); FPS: fener yanar, koridor, kapı gıcırtısı, zifiri depo;
+21 cüce sırtı dönük, lider sandıkta (diş fırçası bıyık, perçem, haki palto), Almanca nutuk (Türkçe altyazı), "TASCHENLAMPE!"de selam; kafalar aynı anda döner,
+kırmızı gözler; lider Ece'yi gösterir; fener söner/yanar: ön sıra yarım metre yaklaşmış; söner. Kredi: 52 (nutuk). Ortam sesleri 0,035–0,04.

@@ -265,6 +265,15 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -26 -40 H 26 M -26 20 H 26" stroke="#7a828a" strokeWidth={2.5} />
       </g>
     );
+  if (n === "fener")  // B14: el feneri (gövdeden kavranır, mercek yukarıda); yanıkken mercek parlar
+    return (
+      <g transform={tr}>
+        <rect x={-17} y={-110} width={34} height={150} rx={8} fill="#1e2024" stroke={O} strokeWidth={3} />
+        <rect x={-23} y={-140} width={46} height={36} rx={8} fill="#2a2c32" stroke={O} strokeWidth={3} />
+        <ellipse cx={0} cy={-140} rx={19} ry={6} fill="#fff2cc" />
+        {[0, 1, 2].map((i) => <rect key={i} x={-14} y={-80 + i * 26} width={28} height={6} rx={3} fill="#3a3c42" />)}
+      </g>
+    );
   if (n === "altin")  // B13 P5: Cumhuriyet altını (başparmakla işaret parmağı arasında)
     return (
       <g transform={tr}>

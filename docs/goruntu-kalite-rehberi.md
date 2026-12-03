@@ -107,3 +107,6 @@ Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilme
 - **Gerçek dünya mantığı:** kepenk dışarıdan, dış cephedeki anahtarla kapanır; karakter içeriden kepenk kapatmaz. Motive edilmemiş dönüş (gitmiş karakterin gece yarısı geri gelmesi) yok.
 - **Müşteri/olay dizileri** oldu bittiye getirilmez: her ziyaretçiye en az ~5 sn ve karşıdakinin bir tepkisi (ör. uyurgezerin gözünün önünde el sallamak).
 - Motor: `Market724DisBG` artık `kepenk`, `kepSars`, `anahtar`, `neon`, `tabelaDis` alır; `b13p5` `kepenkYok`, `p5tabela` `cerDis`/`kepUst`. Dış yürüyüşlerde mesafeyi kısa tut (`yuru` adım hızı ~0,5 m/sn).
+- **Sürekli ortam sesleri KISIK (kullanıcı, 3 Aralık 2026):** floresan uğultusu, yağmur, şehir, klima gibi baştan sona çalan sesler kulak tırmalıyordu
+  (−14 LUFS normalizasyonu sessiz anlarda onları da yükseltiyor). Sürekli ortam: ses 0,03–0,05 (yağmur en çok 0,07); vurgu gerekiyorsa yalnız kısa
+  bir zarfla (≤2 sn) yükselt. Replik aralarında ortam fark edilmemeli.

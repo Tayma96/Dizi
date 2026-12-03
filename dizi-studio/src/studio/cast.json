@@ -2690,5 +2690,33 @@
    "shoes": "#7a5a40"
   },
   "blush": false
+ },
+ {
+  "id": "lider_cuce724",
+  "name": "Lider cüce",
+  "role": "7/24 B14 P1: depodaki cüce ordusunun lideri; diktatör parodisi (diş fırçası bıyık, yana taranmış siyah perçem, haki palto, gamalı haç YOK); sandığın üstünden Almanca nutuk atar; FPS sahnesinde kendi çizimi (Inserts19), rig kullanılmaz",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e6dcd2",
+  "skinShade": "#c8bab0",
+  "iris": "#2e2014",
+  "hair": {
+   "style": "shortMale",
+   "color": "#8c8680",
+   "shade": "#6c6660"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#6a4a32",
+   "topShade": "#4e3624",
+   "bottom": "#5e422c",
+   "shoes": "#2a1e16",
+   "accent": "#d8cfa8"
+  },
+  "blush": false,
+  "glasses": "#6b5a4a"
  }
 ]

@@ -633,7 +633,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {kf1(p.toz, tg, 0) > 0.01 ? <SVG>{new Array(14).fill(0).map((_, i) => { const u = kf1(p.toz, tg, 0); const [kx, ky] = YAN_KAPI; return <circle key={i} cx={kx - 120 + (i * 37) % 240 + 60 * u * Math.sin(i)} cy={ky + 260 - (i * 53) % 520 - 80 * u} r={14 + (i % 5) * 7} fill="#e8d8b8" opacity={0.35 * (1 - u)} />; })}</SVG> : null}
       </>
     );
-  } else if (view === "p5soz" || view === "p5kasa" || view === "p5tabela") {
+  } else if (view === "p5soz" || view === "p5kasa" || view === "p5tabela" || view === "kural") {
     sahne = <SVG><P5Yakin view={view} p={p} tg={tg} f={f} /></SVG>;
   } else if (view === "para") {
     sahne = <SVG><ParaYakin p={p} tg={tg} f={f} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.9} ayak={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : [0, -1]} /></SVG>;

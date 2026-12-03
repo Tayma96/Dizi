@@ -409,10 +409,10 @@ def Eo(t, isim, vol=0.5, **kw):
     return E(S(t), isim, vol, **kw)
 
 
-SFX = [E(0, "ortam/b8_floresan", 0.13, sure=SON, zarf=[[0, 1], [T_DIS - 0.01, 1], [T_DIS, 0], [T_SOLUK - 0.01, 0], [T_SOLUK, 1], [T_SON_DIS - 0.01, 1], [T_SON_DIS, 0]]),
-       E(0, "ortam/yagmur", 0.2, sure=SON, zarf=[[0, 0], [T_DIS - 0.01, 0], [T_DIS, 1], [SOZ, 1], [SOZ + 0.01, 0.5], [YAKIN2, 0.5], [YAKIN2 + 0.01, 1],
+SFX = [E(0, "ortam/b8_floresan", 0.035, sure=SON, zarf=[[0, 1], [T_DIS - 0.01, 1], [T_DIS, 0], [T_SOLUK - 0.01, 0], [T_SOLUK, 1], [T_SON_DIS - 0.01, 1], [T_SON_DIS, 0]]),
+       E(0, "ortam/yagmur", 0.07, sure=SON, zarf=[[0, 0], [T_DIS - 0.01, 0], [T_DIS, 1], [SOZ, 1], [SOZ + 0.01, 0.5], [YAKIN2, 0.5], [YAKIN2 + 0.01, 1],
                                                 [T_SOLUK - 0.01, 1], [T_SOLUK, 0.12], [T_SON_DIS - 0.01, 0.12], [T_SON_DIS, 1]]),
-       E(0, "ortam/sehir_gece", 0.09, sure=SON, zarf=[[0, 0], [T_DIS - 0.01, 0], [T_DIS, 1], [T_SOLUK - 0.01, 1], [T_SOLUK, 0], [T_SON_DIS - 0.01, 0], [T_SON_DIS, 1]]),
+       E(0, "ortam/sehir_gece", 0.035, sure=SON, zarf=[[0, 0], [T_DIS - 0.01, 0], [T_DIS, 1], [T_SOLUK - 0.01, 1], [T_SOLUK, 0], [T_SON_DIS - 0.01, 0], [T_SON_DIS, 1]]),
        # A: depo kolu iki kez takırdar; geri geri adımlar; otomatik kapı
        E(0.55, "b13_depo_kol", 0.45), E(1.95, "b13_depo_kol", 0.6), E(2.95, "b13_fayans_adim", 0.18, sure=0.85), E(4.3, "b13_fayans_adim", 0.24, sure=1.2),
        E(4.95, "b13_otokapi", 0.32),

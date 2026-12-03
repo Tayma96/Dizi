@@ -182,7 +182,7 @@ export const P5Tezgah: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 
 /** yerdeki dünya nesneleri (derinlik sırasına girer): cücenin sürüklediği cips poşeti */
 export const p5Dugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number }[] => {
-  if (!p.poset || tg < p.poset[0][0]) return [];
+  if (!p.poset || !p.poset.length || tg < p.poset[0][0]) return [];
   const [X, Z, v] = kf(p.poset, tg, [0, 0, 0]);
   if (v < 0.5 || yanD(X, Z, 0.3) < 0.4) return [];
   const [x, y] = yanP(X, 0, Z);
@@ -204,6 +204,32 @@ export const p5Dugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number;
 
 /** yakın planlar: okunur sözleşme, kasa ekranı */
 export const P5Yakin: React.FC<{ view: string; p: Prm; tg: number; f: number }> = ({ view, p, tg, f }) => {
+  if (view === "kural") {
+    // B14 P1: kasanın içine bantlanmış, Sabri'nin el yazısıyla tek kurallık kâğıt (floresan altında; bant parlar)
+    const yak = kf(p.kuralIt, tg, [0])[0];
+    return (
+      <g>
+        <rect x={-600} y={-400} width={2280} height={2720} fill="#3a2c22" />
+        {new Array(9).fill(0).map((_, i) => <rect key={i} x={-600} y={-400 + i * 320} width={2280} height={6} fill="#2a2018" opacity={0.6} />)}
+        <g transform={`rotate(${(-3 + yak).toFixed(2)} 540 960)`}>
+          <rect x={150} y={420} width={780} height={1020} fill="#000" opacity={0.35} transform="translate(18 22)" />
+          <rect x={150} y={420} width={780} height={1020} fill="#f2ecd8" />
+          {new Array(16).fill(0).map((_, i) => <path key={i} d={`M 190 ${560 + i * 54} H 890`} stroke="#9ab4cc" strokeWidth={2} opacity={0.6} />)}
+          <path d="M 250 420 V 1440" stroke="#d87a7a" strokeWidth={3} opacity={0.6} />
+          <text x={540} y={560} textAnchor="middle" fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={84} fill="#1e2a5a">KURALLAR</text>
+          <path d="M 330 590 Q 540 575 760 595" stroke="#1e2a5a" strokeWidth={6} fill="none" />
+          <path d="M 340 610 Q 540 600 750 615" stroke="#1e2a5a" strokeWidth={4} fill="none" />
+          <text x={290} y={790} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={66} fill="#1a2250">1. Depo kontrolü</text>
+          <text x={350} y={880} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={66} fill="#1a2250">yapılacak.</text>
+          <path d="M 330 1160 q 40 -60 80 0 t 80 -10 t 70 10" stroke="#1a2250" strokeWidth={5} fill="none" />
+          <text x={620} y={1180} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontSize={44} fill="#1a2250">— S.</text>
+          {/* köşelerde şeffaf bant */}
+          {[[150, 420, -35], [930, 420, 35], [150, 1440, 35], [930, 1440, -35]].map(([x, y, r], i) => <rect key={i} x={x - 70} y={y - 24} width={140} height={48} fill="#fff8e0" opacity={0.42} transform={`rotate(${r} ${x} ${y})`} />)}
+          <path d="M 640 420 L 820 420 L 420 1440 L 240 1440 Z" fill="#ffffff" opacity={0.07} />
+        </g>
+      </g>
+    );
+  }
   if (view === "p5tabela") {
     // dışarıdan, sokaktan: cam kapıda asılı tabela; cüce içeriden çevirir (dışa bakan yüz KAPALI -> AÇIK)
     const ta = kf(p.tabela, tg, [0])[0];
