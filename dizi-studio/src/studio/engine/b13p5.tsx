@@ -60,6 +60,7 @@ export const P5Duvar: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f 
   const sx = sars * 7 * (random(`kpx${f}`) - 0.5), sy = sars * 5 * (random(`kpy${f}`) - 0.5);
   const acik = alt / 2.3;
   const bas1 = kf(p.dugme, tg, [0])[0];
+  const yok = !!p.kepenkYok;   // v3: kepenk DIŞ cephede (Market724DisBG); içeride kepenk/düğme çizilmez
   // tabela
   const ta = kf(p.tabela, tg, [0])[0];
   const sal = kf(p.tabelaSal, tg, [0])[0];
@@ -92,7 +93,7 @@ export const P5Duvar: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f 
       {/* kapı önüne düşen sodyum sokak ışığı: kepenk indikçe kısalır */}
       {acik > 0.02 && gor(k1) ? <path d={poly(k1)} fill="#ff9a40" opacity={0.16 * acik} /> : null}
       {/* kepenk düğmesi (kapının güneyi) */}
-      {gor([[5.395, 1.2, -3.02]]) ? (() => {
+      {!yok && gor([[5.395, 1.2, -3.02]]) ? (() => {
         const pl: V3[] = [[5.395, 1.44, -3.0], [5.395, 1.44, -2.9], [5.395, 1.2, -2.9], [5.395, 1.2, -3.0]];
         const [ux, uy] = P([5.392, 1.37, -2.95]), [dx, dy] = P([5.392, 1.27, -2.95]);
         const r = pxm(5.39, 1.3, -2.95) * 0.022;
@@ -127,7 +128,7 @@ export const P5Duvar: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f 
       ) : null}
       <circle cx={nx} cy={ny} r={3} fill="#8a8a8a" />
       {/* kepenk: raylar, motor kutusu, çıtalar, alt demir + kol */}
-      <g transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`}>
+      {yok ? null : <g transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`}>
         {[ZA - 0.05, ZB].map((z, i) => <path key={i} d={poly([[XK, 0, z], [XK, 0, z + 0.05], [XK, YT, z + 0.05], [XK, YT, z]])} fill="#6e747c" stroke="#3a3e44" strokeWidth={1.5} />)}
         {ceritler}
         {alt < YT - 0.02 ? <path d={poly([[XK - 0.01, alt, ZA], [XK - 0.01, alt, ZB], [XK - 0.01, alt + 0.075, ZB], [XK - 0.01, alt + 0.075, ZA]])} fill="#50565e" stroke="#26292e" strokeWidth={2} /> : null}
@@ -137,7 +138,7 @@ export const P5Duvar: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f 
         })()}
         <path d={poly([[XK - 0.04, YT, ZA - 0.08], [XK - 0.04, YT, ZB + 0.08], [XK - 0.04, YT + 0.2, ZB + 0.08], [XK - 0.04, YT + 0.2, ZA - 0.08]])} fill="#8a9098" stroke="#3a3e44" strokeWidth={2} />
         <path d={poly([[XK - 0.04, YT, ZA - 0.08], [XK - 0.04, YT, ZB + 0.08], [XK + 0.05, YT, ZB + 0.08], [XK + 0.05, YT, ZA - 0.08]])} fill="#4a4e54" />
-      </g>
+      </g>}
     </g>
   );
 };
@@ -210,6 +211,8 @@ export const P5Yakin: React.FC<{ view: string; p: Prm; tg: number; f: number }> 
     const wf = Math.max(0.05, Math.abs(Math.cos(Math.PI * ta)));
     const acik = ta > 0.5;
     const cy = kf(p.cuceDis, tg, [0])[0];
+    const cerD = kf(p.cerDis, tg, [0])[0];          // 0..1: cüce çerçeveli sözleşmeyi cama dayar
+    const kepU = kf(p.kepUst, tg, [0])[0];          // üstten inen kepenk çıtalarının alt kenarı (px; 0 = yok)
     return (
       <g>
         <rect x={-600} y={-400} width={2280} height={2720} fill="#dfe8ec" />
@@ -223,6 +226,20 @@ export const P5Yakin: React.FC<{ view: string; p: Prm; tg: number; f: number }> 
           <circle cx={-24} cy={40} r={8} fill="#1a1a1a" /><circle cx={24} cy={40} r={8} fill="#1a1a1a" />
           <path d="M -22 78 Q 0 96 22 78" stroke="#5a2a20" strokeWidth={5} fill="none" />
         </g>
+        {cerD > 0.01 ? (
+          <g transform={`translate(${560 + 30 * (1 - cerD)} ${1400 + 520 * (1 - cerD)}) rotate(${(-4 + 3 * Math.sin(tg * 9) * cerD).toFixed(2)})`}>
+            <rect x={-250} y={-330} width={500} height={660} fill="#6a4428" stroke="#2a1608" strokeWidth={10} />
+            <rect x={-215} y={-295} width={430} height={590} fill="#f1ead4" />
+            <text x={0} y={-230} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={44} fill="#3a2a1a">SÖZLEŞME</text>
+            {[-170, -135, -100].map((y, i) => <rect key={i} x={-180} y={y} width={i % 2 ? 280 : 360} height={8} fill="#b8ae98" />)}
+            <text x={-180} y={-30} fontFamily="Georgia, serif" fontWeight={900} fontSize={46} fill="#6a1a10">MADDE 7</text>
+            {[30, 70, 110, 150].map((y, i) => <rect key={i} x={-180} y={y} width={i % 2 ? 300 : 350} height={10} fill="#3a2a1a" opacity={0.7} />)}
+            <circle cx={120} cy={230} r={34} fill="none" stroke="#a82218" strokeWidth={5} />
+            {/* porselen eller çerçevenin kenarında */}
+            <ellipse cx={-262} cy={120} rx={34} ry={44} fill="#f0cdb0" stroke="#5a3a28" strokeWidth={5} />
+            <ellipse cx={262} cy={120} rx={34} ry={44} fill="#f0cdb0" stroke="#5a3a28" strokeWidth={5} />
+          </g>
+        ) : null}
         {/* cam: soğuk sokak yansıması */}
         <rect x={-600} y={-400} width={2280} height={2720} fill="#0e1830" opacity={0.42} />
         <path d="M 760 -400 L 1100 -400 L 380 2320 L 40 2320 Z" fill="#ffffff" opacity={0.07} />
@@ -239,6 +256,13 @@ export const P5Yakin: React.FC<{ view: string; p: Prm; tg: number; f: number }> 
             {wf > 0.3 ? <text x={540} y={960} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={acik ? 150 : 120} fill={acik ? "#1e9a3c" : "#c81e1e"}>{acik ? "AÇIK" : "KAPALI"}</text> : null}
           </g>
         </g>
+        {/* kepenk camın DIŞINDA: her şeyin önünde */}
+        {kepU > 1 ? (
+          <g>
+            {new Array(Math.ceil((kepU + 400) / 46)).fill(0).map((_, i) => <rect key={i} x={-600} y={kepU - 46 * (i + 1)} width={2280} height={46} fill={i % 2 ? "#8e949a" : "#a0a6ac"} stroke="#50565c" strokeWidth={3} />)}
+            <rect x={-600} y={kepU - 30} width={2280} height={34} fill="#4a5056" />
+          </g>
+        ) : null}
       </g>
     );
   }

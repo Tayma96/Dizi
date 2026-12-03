@@ -584,3 +584,8 @@ Ana oturumun önerdiği, kullanıcının onayladığı akış (kullanıcı: "13-
 5. Gece müşterileri: 80'lerden kalma soluk adam bir sakıza altın lira: "Üstü kalsın."; pijamalı uyurgezer deste deste para; ikinci cüce 40 paket cips + minik külçe altın. Kasa ekranı büyür.
 6. Ece paraya bakar, korku açgözlü gülümsemeye döner: "Tamam... kapatmıyoruz."
 7. Anne termosla geri gelir, kasayı görür: "Marketi satmıyoruz!"
+**P5 v3 (3 Aralık 2026, kullanıcı düzeltmesi: "önceki parçaya bağlanmıyor; Ece içerideyken kepengi kapatmaya çalışıyor; müşteriler oldu bittiye; annenin dönüşü ne alaka"):**
+P4'ün son çekiminden açılır (Ece depoya bakar, kol bir daha takırdar) -> depoya "Kapatıyorum!", çıkar -> DIŞARIDA: kapı tabelasını KAPALI'ya çevirir, kapının sağındaki
+anahtarla kepengi indirir, el çırpar, gider; kepenk kendiliğinden geri çıkar, neon yanar -> geri döner, anahtarı tutar: kepenk yarıda takılır; camın ardında cüce
+sözleşmeyi cama dayar (MADDE 7) -> Ece bırakır, cüce tabelayı sokağa AÇIK çevirir -> Ece içeri döner -> saat atlar: soluk adam, uyurgezer (Ece gözünün önünde
+el sallar), mavi cüce (müşterilere daha çok süre) -> "Tamam... kapatmıyoruz." -> dışarıdan geniş son plan. Anne dönüşü ve "Marketi satmıyoruz!" ÇIKARILDI. 52,6 sn.

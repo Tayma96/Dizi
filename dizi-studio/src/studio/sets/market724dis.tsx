@@ -29,9 +29,19 @@ export type DisProps = {
   flor?: number;
   /** sensör LED'i kırmızı mı (biri önünde) */
   sensor?: boolean;
+  /** B13 P5: kepenk inişi 0 (yukarıda) .. 1 (yerde); verilmezse kepenk yok */
+  kepenk?: number;
+  /** kepenk sarsıntısı 0..1 */
+  kepSars?: number;
+  /** sol dolu duvarda anahtarlı kepenk kutusu; anahtar dönüşü 0..1 */
+  anahtar?: number;
+  /** "AÇIK 7/24" neonu 0..1 */
+  neon?: number;
+  /** kapının sağ kanadında tabela: 0 = dışa KAPALI, 1 = dışa AÇIK (verilmezse yok) */
+  tabelaDis?: number;
 };
 
-export const Market724DisBG: React.FC<DisProps> = ({ frame, doorOpen, flor = 1, sensor }) => {
+export const Market724DisBG: React.FC<DisProps> = ({ frame, doorOpen, flor = 1, sensor, kepenk, kepSars = 0, anahtar, neon = 1, tabelaDis }) => {
   const op = Math.max(0, Math.min(1, doorOpen));
   const fl = flor * (random(`dsf${Math.floor(frame / 3)}`) > 0.985 ? 0.8 : 1);
   const gL = fx(-1.0), gR = fx(2.05), gT = fy(2.6), gB = fy(0.25);
@@ -153,9 +163,50 @@ export const Market724DisBG: React.FC<DisProps> = ({ frame, doorOpen, flor = 1, 
       <circle cx={mid + 30} cy={dT - 30} r={5} fill={sensor ? "#ff3020" : "#30d060"} />
       {sensor ? <circle cx={mid + 30} cy={dT - 30} r={16} fill="#ff3020" opacity={0.3} filter="url(#d8bl2)" /> : null}
       {/* "AÇIK 7/24" pembe neon (sol vitrin camında, dışarıdan DÜZ okunur) */}
-      <rect x={gL + 26} y={fy(1.95)} width={112} height={40} rx={9} fill="#ff4a8a" opacity={0.16} />
-      <text x={gL + 82} y={fy(1.95) + 29} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={23} fill="#ff7ab0">AÇIK 7/24</text>
-      <text x={gL + 82} y={fy(1.95) + 29} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={23} fill="#ff4a8a" opacity={0.6} filter="url(#d8bl2)">AÇIK 7/24</text>
+      <rect x={gL + 26} y={fy(1.95)} width={112} height={40} rx={9} fill="#ff4a8a" opacity={0.16 * neon} />
+      <text x={gL + 82} y={fy(1.95) + 29} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={23} fill={neon > 0.5 ? "#ff7ab0" : "#5a3a48"}>AÇIK 7/24</text>
+      {neon > 0.5 ? <text x={gL + 82} y={fy(1.95) + 29} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={23} fill="#ff4a8a" opacity={0.6} filter="url(#d8bl2)">AÇIK 7/24</text> : null}
+      {/* kapı tabelası (sağ kanatta, kanatla kayar; dışa bakan yüz) */}
+      {tabelaDis !== undefined ? (() => {
+        const tx = (mid + dR) / 2 + sl, ty = dT + (zem - dT) * 0.45;
+        const w = Math.max(0.06, Math.abs(Math.cos(Math.PI * tabelaDis)));
+        const ac = tabelaDis > 0.5;
+        return (
+          <g>
+            <path d={`M ${tx} ${ty - 30} L ${tx - 22} ${ty} M ${tx} ${ty - 30} L ${tx + 22} ${ty}`} stroke="#3a3028" strokeWidth={2} />
+            <rect x={tx - 34 * w} y={ty} width={68 * w} height={34} rx={4} fill="#f6f4ee" stroke="#2a2a2a" strokeWidth={2.5} />
+            {w > 0.4 ? <text x={tx} y={ty + 24} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={(ac ? 19 : 14) * w} fill={ac ? "#1e9a3c" : "#c81e1e"}>{ac ? "AÇIK" : "KAPALI"}</text> : null}
+          </g>
+        );
+      })() : null}
+      {/* kepenk: vitrin + kapı önünde, tabela kutusunun altındaki motor kutusundan iner */}
+      {kepenk !== undefined ? (() => {
+        const k = Math.max(0, Math.min(1, kepenk));
+        const sx = kepSars * 6 * (random(`dkx${frame}`) - 0.5), sy = kepSars * 4 * (random(`dky${frame}`) - 0.5);
+        const ust = gT - 4, alt = ust + (zem - ust) * k;
+        const h = 17;
+        const n = Math.ceil((alt - ust) / h);
+        return (
+          <g transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`}>
+            {[gL - 16, gR - 6].map((x) => <rect key={x} x={x} y={ust} width={12} height={zem - ust} fill="#6e747c" stroke="#3a3e44" strokeWidth={2} />)}
+            {new Array(Math.max(0, n)).fill(0).map((_, i) => <rect key={i} x={gL - 6} y={alt - h * (i + 1)} width={gR - gL + 12} height={h} fill={i % 2 ? "#a3a9b0" : "#b4bac0"} stroke="#5e646c" strokeWidth={2} />)}
+            {k > 0.01 ? <rect x={gL - 8} y={alt - 12} width={gR - gL + 16} height={14} fill="#50565e" stroke="#26292e" strokeWidth={2} /> : null}
+            <rect x={gL - 22} y={ust - 26} width={gR - gL + 44} height={30} fill="#8a9098" stroke="#3a3e44" strokeWidth={3} />
+          </g>
+        );
+      })() : null}
+      {/* anahtarlı kepenk kutusu (sol dolu duvar) */}
+      {anahtar !== undefined ? (() => {
+        const bx = fx(2.19), by = fy(1.05);   // kepenk rayının hemen dışında, komşu kepenkle arasındaki kolonda
+        return (
+          <g>
+            <rect x={bx - 17} y={by - 27} width={34} height={54} rx={4} fill="#c8ccd0" stroke="#3a3e44" strokeWidth={3} />
+            <circle cx={bx} cy={by} r={9} fill="#d8b860" stroke="#5a4a20" strokeWidth={2} />
+            <path d={`M ${bx} ${by} l ${(Math.sin(anahtar * Math.PI / 2) * 9).toFixed(1)} ${(-Math.cos(anahtar * Math.PI / 2) * 9).toFixed(1)}`} stroke="#3a3020" strokeWidth={3} strokeLinecap="round" />
+            <circle cx={bx + 10} cy={by - 18} r={3.5} fill={anahtar > 0.5 ? "#ff4030" : "#40c060"} />
+          </g>
+        );
+      })() : null}
       {/* camda gök/sokak yansıması (çapraz parıltılar) */}
       {[0.1, 0.45, 0.8].map((k, i) => <path key={i} d={`M ${gL + (gR - gL) * k} ${gT} l ${(gR - gL) * 0.12} ${gB - gT}`} stroke="#ffffff" strokeWidth={16} opacity={0.05} />)}
       {/* ışıklı tabela kutusu */}

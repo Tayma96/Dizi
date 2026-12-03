@@ -1048,10 +1048,16 @@ const Imza13: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
 /* ---------- B13 P3: 7/24 MARKET DIŞ (gece): vitrin ışığı, otomatik kapı; Ece ve annesi kaldırımda */
 const MarketDis13: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, f, C }) => {
   const op = kf1(p.mkapi, tg, 0);
+  const kep = p.kepenkDis ? kf1(p.kepenkDis, tg, 0) : undefined;
+  const fl = kf1(p.disFlor, tg, 1) * (kep === undefined ? 1 : 1 - 0.9 * kep);
   return (
     <>
-      <SVG><Market724DisBG frame={f} doorOpen={op} flor={kf1(p.disFlor, tg, 1)} sensor={op > 0.05} /><Market724DisZemin flor={kf1(p.disFlor, tg, 1)} op={op} /></SVG>
-      {["anne", "ece"].map((k) => (C[k] ? <React.Fragment key={k}>{kar(C[k])}</React.Fragment> : null))}
+      <SVG>
+        <Market724DisBG frame={f} doorOpen={op} flor={kf1(p.disFlor, tg, 1)} sensor={op > 0.05} kepenk={kep} kepSars={p.kepSarsDis ? kf1(p.kepSarsDis, tg, 0) : 0}
+          anahtar={p.anahtar ? kf1(p.anahtar, tg, 0) : undefined} neon={p.neon ? kf1(p.neon, tg, 1) : 1} tabelaDis={p.tabelaDis ? kf1(p.tabelaDis, tg, 0) : undefined} />
+        <Market724DisZemin flor={fl} op={op} />
+      </SVG>
+      {["anne", "soluk", "ece"].map((k) => (C[k] ? <React.Fragment key={k}>{kar(C[k])}</React.Fragment> : null))}
     </>
   );
 };

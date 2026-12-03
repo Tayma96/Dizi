@@ -1,5 +1,5 @@
 {
- "i_02": {
+ "i_04": {
   "key": "3337c8a5752b",
   "file": "voice/724-14-p5-ses/A_01.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -70,7 +70,7 @@
   "hesap": "proxy",
   "kredi": 16
  },
- "i_20": {
+ "i_16": {
   "key": "be5fe36d64ea",
   "file": "voice/724-14-p5-ses/A_02.mp3",
   "voice": "elevenlabs:soluk adam (B13 gece müşterisi; baba_dg sesi)",
@@ -138,7 +138,7 @@
   "hesap": "proxy",
   "kredi": 24
  },
- "i_29": {
+ "i_25": {
   "key": "5a54ab20cd4f",
   "file": "voice/724-14-p5-ses/A_03.mp3",
   "voice": "elevenlabs:Nazlı Yeni",
@@ -241,105 +241,5 @@
   "model": "eleven_v4",
   "hesap": "proxy",
   "kredi": 27
- },
- "i_32": {
-  "key": "1ef1403508d7",
-  "file": "voice/724-14-p5-ses/A_04.mp3",
-  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
-  "emotion": "notr",
-  "text": "Marketi satmıyoruz!",
-  "duration": 1.672,
-  "asrScore": 1.0,
-  "heard": "Marketi satmıyoruz.",
-  "words": [
-   {
-    "w": "Marketi",
-    "start": 0.102,
-    "end": 0.582
-   },
-   {
-    "w": "satmıyoruz!",
-    "start": 0.702,
-    "end": 1.622
-   }
-  ],
-  "mouth": [
-   {
-    "t": 0.102,
-    "v": "M"
-   },
-   {
-    "t": 0.155,
-    "v": "A"
-   },
-   {
-    "t": 0.209,
-    "v": "L"
-   },
-   {
-    "t": 0.315,
-    "v": "E"
-   },
-   {
-    "t": 0.369,
-    "v": "L"
-   },
-   {
-    "t": 0.422,
-    "v": "I"
-   },
-   {
-    "t": 0.582,
-    "v": "X"
-   },
-   {
-    "t": 0.702,
-    "v": "L"
-   },
-   {
-    "t": 0.742,
-    "v": "A"
-   },
-   {
-    "t": 0.782,
-    "v": "L"
-   },
-   {
-    "t": 0.822,
-    "v": "M"
-   },
-   {
-    "t": 0.902,
-    "v": "I"
-   },
-   {
-    "t": 1.062,
-    "v": "O"
-   },
-   {
-    "t": 1.142,
-    "v": "L"
-   },
-   {
-    "t": 1.222,
-    "v": "U"
-   },
-   {
-    "t": 1.302,
-    "v": "L"
-   },
-   {
-    "t": 1.382,
-    "v": "X"
-   },
-   {
-    "t": 1.622,
-    "v": "X"
-   }
-  ],
-  "kaynak": "elevenlabs",
-  "model": "eleven_v4",
-  "hesap": "proxy",
-  "kredi": 24
  }
 }

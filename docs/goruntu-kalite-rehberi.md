@@ -101,3 +101,9 @@ Her çekimin **başı, ortası ve sonu** küçük kontakta (`tools/kareler.mjs`)
 10. Bakış ve yürüyüş yönü mekânın kat planına uyuyor mu (sesin geldiği yere bakılıyor mu, çıkan kişi kapıdan mı çıkıyor)?
 
 Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilmez; kontak sayfası yeterlidir (kullanıcı kararı).
+
+### Kullanıcı düzeltmesi (B13 P5, 3 Aralık 2026)
+- **Parça bağlantısı:** yeni parça bir öncekinin SON çekiminden (aynı kadraj, aynı konum, aynı duygu) açılır; video düzeyinde "köprü" eklemek bağlantı sayılmaz.
+- **Gerçek dünya mantığı:** kepenk dışarıdan, dış cephedeki anahtarla kapanır; karakter içeriden kepenk kapatmaz. Motive edilmemiş dönüş (gitmiş karakterin gece yarısı geri gelmesi) yok.
+- **Müşteri/olay dizileri** oldu bittiye getirilmez: her ziyaretçiye en az ~5 sn ve karşıdakinin bir tepkisi (ör. uyurgezerin gözünün önünde el sallamak).
+- Motor: `Market724DisBG` artık `kepenk`, `kepSars`, `anahtar`, `neon`, `tabelaDis` alır; `b13p5` `kepenkYok`, `p5tabela` `cerDis`/`kepUst`. Dış yürüyüşlerde mesafeyi kısa tut (`yuru` adım hızı ~0,5 m/sn).
