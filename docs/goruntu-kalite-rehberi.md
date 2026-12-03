@@ -143,3 +143,5 @@ Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms i�
 - Kodla yapılan 3D eller (silindir/küre) boru gibi duruyor: kullanılmaz; eller kadraj dışında kalır.
 - **Kullanıcı tercihi:** iyi tutmuş 2D sahne 3D'ye çevrilmez ("nutuk sahnesi sinematikti, dokunmasaydın"). B14'te miting kapısının açılışından kapı çarpana dek 2D (`uc3=0` aralığı), gerisi 3D.
 - Ters açıda karakter eli göğüs için y≈−610 (y≈−735 ağız/burun hizası: "burun karıştırıyor" gibi durur).
+- **Stereo pan (kullanıcı, 3 Aralık 2026):** izleyiciye göre: ekranın solundaki ses SOL hoparlörden gelir (ayna değil). Sabit güç pan: a=(p+1)π/4, L=cos a, R=sin a; p=−1 sol. Örnek: `tools/b15_ek_ses.py`. "Ense" sesleri: yakın, kuru, sert pan + 0,6 ms kulaklar arası gecikme.
+- Motorda `karakter()` el penceresi varsayılanı [−99, 99] sn: 99 sn'den sonraki sahnelerde `elLara/elRara` = [[−99, 999]] verilmeli (yoksa eller düşer).
