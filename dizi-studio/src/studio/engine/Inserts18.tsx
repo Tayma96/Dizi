@@ -955,6 +955,17 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           </SVG>
         ) : null}
         <AnimeFxDunya fx={p.fx as Fx[] | undefined} view={view} tg={tg} f={f} />
+        {p.isikEkran ? (() => {
+          // B14 (724-15): ekran uzayında ışık (yüze vuran fener): [[t, x, y, r, op]] — sıcak beyaz çekirdek + geniş hale, screen
+          const [ix, iy, ir, io] = kf(p.isikEkran, tg, [0, 0, 0, 0]);
+          if (io < 0.01 || view !== (p.isikGorunum ?? "yan")) return null;
+          return (
+            <SVG blend="screen">
+              <defs><radialGradient id="b15yuz" gradientUnits="userSpaceOnUse" cx={ix} cy={iy} r={ir}><stop offset="0" stopColor="#fffaf0" stopOpacity={0.95 * io} /><stop offset="0.18" stopColor="#fff0d0" stopOpacity={0.6 * io} /><stop offset="0.5" stopColor="#ffd8a0" stopOpacity={0.18 * io} /><stop offset="1" stopColor="#ffd8a0" stopOpacity={0} /></radialGradient></defs>
+              <rect x={-600} y={-400} width={2280} height={2720} fill="url(#b15yuz)" />
+            </SVG>
+          );
+        })() : null}
       </AbsoluteFill>
       {/* renk: dışarıda soğuk gece; içeride floresan yeşilimsi-soğuk, lamba yanınca alt sıcak; vinyet */}
       {view === "dis" ? (

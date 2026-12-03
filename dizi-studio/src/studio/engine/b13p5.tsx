@@ -219,13 +219,25 @@ export const P5Yakin: React.FC<{ view: string; p: Prm; tg: number; f: number }> 
           <text x={540} y={560} textAnchor="middle" fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={84} fill="#1e2a5a">KURALLAR</text>
           <path d="M 330 590 Q 540 575 760 595" stroke="#1e2a5a" strokeWidth={6} fill="none" />
           <path d="M 340 610 Q 540 600 750 615" stroke="#1e2a5a" strokeWidth={4} fill="none" />
-          <text x={290} y={790} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={66} fill="#1a2250">1. Depo kontrolü</text>
-          <text x={350} y={880} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={66} fill="#1a2250">yapılacak.</text>
+          {((p.kuralSatir as string[] | undefined) ?? ["1. Depo kontrolü", "yapılacak."]).map((sat, i) => (
+            <text key={i} x={i === 0 ? 290 : 350} y={790 + i * 90} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontWeight={700} fontSize={66} fill="#1a2250">{sat}</text>
+          ))}
           <path d="M 330 1160 q 40 -60 80 0 t 80 -10 t 70 10" stroke="#1a2250" strokeWidth={5} fill="none" />
           <text x={620} y={1180} fontFamily="'Comic Sans MS', 'Segoe Print', cursive" fontSize={44} fill="#1a2250">— S.</text>
           {/* köşelerde şeffaf bant */}
           {[[150, 420, -35], [930, 420, 35], [150, 1440, 35], [930, 1440, -35]].map(([x, y, r], i) => <rect key={i} x={x - 70} y={y - 24} width={140} height={48} fill="#fff8e0" opacity={0.42} transform={`rotate(${r} ${x} ${y})`} />)}
           <path d="M 640 420 L 820 420 L 420 1440 L 240 1440 Z" fill="#ffffff" opacity={0.07} />
+          {p.kuralEl ? (
+            // B14 (724-15): kâğıt Ece'nin elinde — iki başparmak alt kenarda, bandın yırtık kalıntıları köşelerde
+            <g>
+              {[[205, 1400, 18], [880, 1395, -14]].map(([x, y, r], i) => (
+                <g key={`bp${i}`} transform={`rotate(${r} ${x} ${y})`}>
+                  <path d={`M ${x - 46} ${y + 140} L ${x - 40} ${y - 10} Q ${x} ${y - 52} ${x + 40} ${y - 10} L ${x + 46} ${y + 140} Z`} fill="#f0c8a8" stroke="#2b1d1a" strokeWidth={6} />
+                  <path d={`M ${x - 22} ${y - 26} Q ${x} ${y - 40} ${x + 22} ${y - 26} L ${x + 18} ${y + 6} Q ${x} ${y} ${x - 18} ${y + 6} Z`} fill="#f6d8c4" stroke="#c89a80" strokeWidth={3} />
+                </g>
+              ))}
+            </g>
+          ) : null}
         </g>
       </g>
     );

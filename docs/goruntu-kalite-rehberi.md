@@ -110,3 +110,22 @@ Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilme
 - **Sürekli ortam sesleri KISIK (kullanıcı, 3 Aralık 2026):** floresan uğultusu, yağmur, şehir, klima gibi baştan sona çalan sesler kulak tırmalıyordu
   (−14 LUFS normalizasyonu sessiz anlarda onları da yükseltiyor). Sürekli ortam: ses 0,03–0,05 (yağmur en çok 0,07); vurgu gerekiyorsa yalnız kısa
   bir zarfla (≤2 sn) yükselt. Replik aralarında ortam fark edilmemeli.
+
+## 9. FPS gerçekçi fener / vücut kamerası (B14, `src/studio/engine/fps15.tsx`, kind `b15_fps`)
+- **Geniş açı + mercek kusuru:** fıçı bükülmesi (feDisplacementMap), kenarda renk sapması, sensör greni (karanlıkta artar), siyah kaldırma, vinyet. Hızlı dönüşte yön bulanıklığı (yaw/pitch hızından). Bunlar yalnız POV'da; ters/alçak açıda da kalır ama hafif.
+- **Fener ışığı:** ekran koni maskesi = sıcak çekirdek + halka + yumuşak kenar (gerçek LED reflektörü). Işık 1/d² ile düşer ama **film eğrisiyle** sıkıştırılır (`tm(x)=1.25·(1−e^(−1.1x))`): yakın yüzey yumuşakça doyar, 4 m'deki yüzey hâlâ seçilir. Lineer ışık + tam pozlama uyumu kötüydü (karanlık koridor gri/düz görünüyordu, yakın zemin bembeyaz).
+- **Pozlama uyumu KISMİ:** `gain = (0.42/ortalama)^0.55`, 0,6–3 arası; geçmiş ~1 sn'nin ışın örnekleri. Her ışın örneği ≤1,1 ile kırpılır: yanındaki tek yakın yüzey (açık kapı kanadı) bütün odayı karartmasın. Yakın parlak yüzeye dönünce kısa "patlama" (≤0,6 opaklık).
+- **Fener hedefi = anlatım:** fener (kamera pitch + fenerYon) izleyicinin görmesi gerekene bakar: rehber cüce 1,5–2 m önündeyse pitch ~25–30°. Koni dışındaki her şey karanlıkta kalır; önemli figürü koni dışında bırakma.
+- **Kapılar:** kapalı kapının kanadı HER bölgeden çizilir (dükkân tarafı, koridor tarafı); kanatsız kapı aralığı kara delik gibi görünüyordu. Kapanan kapı kanadı kameranın süpürme alanındayken kapanmaz (yanından geçen kanat dev bir sütun gibi görünür).
+- **Duvar arkasındaki öz-ışıklı şeyler** (kırmızı gözler) yalnız kapı aralığından görünür: kapı aralığına kırpılır, kapı kapanınca kaybolur.
+- **Ters açıda 2B rig:** `ece` (`w`, `q`, `elR3/elL3` dünya noktası, `gor` penceresi). Rig `elGoreli` ise el hedefi ayak noktasına göre rig birimine çevrilir. `bak` yaw değeri ±0,1 mertebesidir (3 yazınca yüz kayboldu). Rig foreignObject içine KONMAZ (yüz parçaları kayıyordu); düz div.
+- **Geri dönüş (POV) kesmesinde** ters açı karakteri görünmez olmalı (`gor`); yoksa kamera karakterin kafasının içinden çeker.
+- **Cüce arkadan:** ten rengi daire yüz gibi okunuyordu; arkadan şapkanın kukuletası başı örter.
+- **Uzun nutuk:** satır süresi manifestteki `duration`'dan gelir; uzatılmış (yankılı) dosya kullanılınca `duration` da güncellenir, yoksa bütün kurgu kayar.
+
+## 10. Backrooms psikolojik korku (B14)
+- Korku **yanlışlıktan** gelir, efektten değil: göz hizasında priz, kolsuz kapı, kapı biçiminde derz, ters "Ş" ile ÇIKIŞ levhası, yanlış yöne düşen gölge, düşen tavan karosunun deliği. Hepsi gerçekçi ve sessiz; kamera onları gezerken bulur.
+- **Işık dili:** sarı duvar, nemli halı, floresan paneller (biri baştan ölü, biri ara sıra titrer). Kapı açılınca karanlık koridordan sarı ışığa pozlama patlaması; içeri girince fener kapatılır (artık gerek yok: rahatsız edici aydınlık).
+- **Figür:** sırtı dönük, kıpırtısız, oranları hafif yanlış (dizine inen kollar, dar omuz, uzun boyun, küçük baş, tek parça saç, iş yeleği). Yaklaşmaz, saldırmaz; yalnız orada durur. Çığlıktan sonra bile kıpırdamaz; kamera kaçınca yok olur.
+- **Ses:** sürekli vızıltı 0,03–0,05; fazladan bir ayak sesi (kendi adımından sonra); kapı mandalı kendiliğinden "tık". Patırtı tarafına hızlı çevirme (yön bulanıklığı) → sarkan, sallanan lamba + toz.
+- **Final:** lambalar uzaktan yakına sırayla söner (hızlanan aralık), en son tepedeki titrer ve söner; karanlıkta fener avuca iki kez vurulur, yanmaz (açılıştaki fener şakasının karanlık geri dönüşü). Ekran kararınca 3 sn yalnız ses.
