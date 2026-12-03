@@ -741,6 +741,13 @@
   "loop": false,
   "desc": "ElevenLabs SFX: slow footsteps in hospital slippers on a polished floor while pushing an IV pole whose small wheel squeaks softly"
  },
+ "efekt/b13_altin": {
+  "file": "ses/efekt/b13_altin.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: single gold coin dropped onto a wooden shop counter, bright metallic ring and short spin, close"
+ },
  "efekt/b13_ayakkabi": {
   "file": "ses/efekt/b13_ayakkabi.mp3",
   "category": "efekt",
@@ -761,6 +768,13 @@
   "duration": 1.2,
   "loop": false,
   "desc": "ElevenLabs SFX: metal door handle slowly pressed down from the other side, latch clicks, then handle released and springs back, quiet store at night"
+ },
+ "efekt/b13_dugme": {
+  "file": "ses/efekt/b13_dugme.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: plastic wall switch button pressed, single firm click, close"
  },
  "efekt/b13_fayans_adim": {
   "file": "ses/efekt/b13_fayans_adim.mp3",
@@ -831,6 +845,13 @@
   "duration": 2.5,
   "loop": false,
   "desc": "ElevenLabs SFX: Slow metal belt buckle unbuckling then a trouser zipper going down, then trousers dropping to ankles, quiet tiled restroom"
+ },
+ "efekt/b13_kepenk_zorla": {
+  "file": "ses/efekt/b13_kepenk_zorla.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: electric roller shutter motor straining and stalling, steel slats shuddering and rattling under weight, metallic groan, indoor"
  },
  "efekt/b13_kompresor": {
   "file": "ses/efekt/b13_kompresor.mp3",
@@ -936,6 +957,13 @@
   "duration": 0.5,
   "loop": false,
   "desc": "ElevenLabs SFX: single slap on the back of the head with an open palm, dry, short, indoor room"
+ },
+ "efekt/b13_topuk_dusus": {
+  "file": "ses/efekt/b13_topuk_dusus.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: woman in high heels drops from a height and lands on a tiled floor, two heel clacks and a stumble, close"
  },
  "efekt/b13_zil": {
   "file": "ses/efekt/b13_zil.mp3",
