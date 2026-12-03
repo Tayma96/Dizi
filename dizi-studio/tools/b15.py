@@ -427,7 +427,7 @@ ORDU = {"cuceler": CUCELER, "bas": [[0, 0], [T_BAS, 0], [T_BAS + 1.6, 1]], "goz"
 T_TES = W("E2", "teşkilat")
 ece_t = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.35, sacGuc=[[0, 1.0]], dogalAra=[[0, 0.1]],
                    konus=[{"t": BAS["E2"], "cues": TK["E2"]["mouth"]}],
-                   duygu=[[0, "dehset"], [BAS["E2"] - 0.1, "korkmus"], [T_TES - 0.1, "saskin"], [T_TES + 0.5, "korkmus"]],
+                   duygu=[[0, "dehset"], [BAS["E2"] - 0.1, "korkmus"], [T_TES - 0.1, "dehset"], [T_TES + 0.6, "korkmus"]],
                    gozSok=[[0, 1.0], [BAS["E2"], 0.85], [T_TES, 1.0], [T_CARP - 0.4, 0.95]],
                    yutkun=[[BAS["E2"] - 0.45, 1]], nefes=[[0, 1.8]],
                    bak=[[0, -0.05, 0.28, 0], [T_TERS + 0.5, 0.07, 0.3, 0.03], [T_TERS + 0.9, -0.03, 0.27, -0.02], [BAS["E2"] + 0.1, 0.0, 0.3, 0],
