@@ -300,7 +300,7 @@ if __name__ == "__main__":
     VD = f"{K}/public/voice/{EP}"
     os.makedirs(VD, exist_ok=True)
     rl = {v: r for r, v in L.items()}
-    sin = sorted(set([0.0, SON] + list(L.values()) + [k[0] for k in KURGU]))
+    sin = H.vurus_sinirlari([(L[r], R3(ss(r) + D[r])) for r in L], [k[0] for k in KURGU], SON)
     bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.001]
     BOLUK = sfx_bol.bol(SFX, bl, K)
     beats, man = [], {}
@@ -316,6 +316,7 @@ if __name__ == "__main__":
         if BOLUK[j]:
             bb["sfx"] = BOLUK[j]
         beats.append(bb)
+    H.satir_kontrol(beats)
     json.dump(man, open(f"{VD}/manifest.json", "w"), ensure_ascii=False, indent=1)
     sah = {"id": "i", "set": "market_kapi", "time": "gece", "title": "Baban", "transition": "kesme", "cast": {}, "music": {"name": "yok"}, "beats": beats}
     ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 13, "title": "Bölüm 13 · Parça 3", "endCard": False, "scenes": [sah]}

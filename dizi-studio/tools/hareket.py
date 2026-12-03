@@ -274,3 +274,18 @@ def yan_el_hedef(kimden, kime, el_rel, boy_kimden=1.62, boy_kime=1.62):
     u_t = 765 / (boy_kime * 0.93)
     dx = (kime[0] - kimden[0]) * u_f
     return (round(dx + el_rel[0] * u_f / u_t, 1), round(el_rel[1] * u_f / u_t, 1))
+
+
+# ------------------------------------------------------------------ kurgu: vuruş sınırları
+def vurus_sinirlari(satirlar, ek, son, bas=0.0):
+    """Bölüm vuruş sınırları. satirlar: [(baslangic, bitis), ...] replik vuruşları (ses aralığı); ek: kurgu kesmeleri vb.
+    Bir replik sürerken düşen kesme sınır YAPILMAZ: replik vuruşu sesin sonuna kadar uzar (yoksa ses kesilir, kullanıcı: "mektubun
+    tamamını okumuyor"). Görüntü kesmesi insert'in kurgu parametresiyle replik içinde yine olur."""
+    ic = lambda t: any(a < t < b for a, b in satirlar)
+    return sorted(set([bas, son] + [a for a, _ in satirlar] + [t for t in ek if not ic(t)]))
+
+
+def satir_kontrol(beats):
+    """Replik vuruşu sesten kısa mı (negatif gapAfter)? Varsa hata verir."""
+    kotu = [(b.get("who"), b.get("text", "")[:30], b["gapAfter"]) for b in beats if b.get("type") == "line" and b.get("gapAfter", 0) < -0.02]
+    assert not kotu, f"Replik sesi vuruştan uzun, kesilir: {kotu}"

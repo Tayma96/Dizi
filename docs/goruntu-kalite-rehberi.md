@@ -47,6 +47,8 @@
 - **Film ölçekleri (büyük başlı çizgi):** rig ölçeği boy 800, dizden yukarı 1200, orta 1700, yakın 2500, çok yakın 3400 (`hareket.OLCEK_RIG`). Tekte öbür kişi ya tamamen içeride (kirli tek) ya tamamen dışarıda; yüzü kenarda yarım kalmaz.
 - **Yürüyen kişi duranın içinden geçmez:** yol ara noktayla (arkasından/önünden) dolanır.
 
+- **Replik çekim kesmesinde bölünmez** (kullanıcı: "mektubun tamamını okumuyor"): replik vuruşu sesin sonuna kadar sürer, görüntü kesmeleri insert içinde kurguyla yapılır. Üreteçler `hareket.vurus_sinirlari()` + `hareket.satir_kontrol()` kullanır.
+
 ## 5. Uzuvlar, eşyalar, temas
 - Kol omuza, el bileğe kopuksuz bağlanır. Kollar çaprazlanmaz (kol koruması açık).
 - Kadraj kenarında uzuv yarım girmez: ya tam girer ya eklem hizasından kesilir.

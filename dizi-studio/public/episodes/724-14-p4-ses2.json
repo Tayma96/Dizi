@@ -1,0 +1,38 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p4-ses2",
+ "episodeNo": 13,
+ "title": "B13 P4 ne diyo",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ne diyooo oluuum?!",
+     "tags": "[exaggerated comedic disbelief, drawn out vowels, voice rising high, meme]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ne diyoooo, oluuuum?!",
+     "tags": "[incredulous, sing-song, very drawn out, high pitched, comedic]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Neee diyooo oluuum?",
+     "tags": "[stunned, slow, dragging every vowel, comedic deadpan]"
+    }
+   ]
+  }
+ ]
+}
