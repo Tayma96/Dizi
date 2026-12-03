@@ -54,35 +54,35 @@ T_ITME = 11.2
 T_ESIK0, T_ESIK1 = 12.5, 13.35
 T_ASAGI = 13.7               # fener aşağı: cüce!
 T_EG, T_DON, T_YUR = 15.1, 15.75, 16.25
-REH_HIZ = 0.62
+REH_HIZ = 0.9
 REH_A, REH_B = (-0.05, 0.75), (-0.2, 4.3)
 T_VAR = R3(T_YUR + abs(REH_B[1] - REH_A[1]) / REH_HIZ)
 T_OMUZ = T_YUR + 2.3         # omzunun üstünden bakar
 T_YUZ2 = T_VAR + 0.15        # Ece'ye döner
 T_GOS = T_YUZ2 + 0.5         # kapıyı gösterir
-T_KENAR = T_GOS + 1.45       # kenara çekilir, hazır ol
+T_KENAR = T_GOS + 0.9       # kenara çekilir, hazır ol
 T_SOLA = T_KENAR + 0.15      # Ece kapıya döner
 # 3 MİTİNG
 T_IT2 = T_SOLA + 1.25
-T_ACIK = T_IT2 + 3.6         # kapı sonuna kadar açık
+T_ACIK = T_IT2 + 2.7         # kapı sonuna kadar açık
 T_TARA = T_ACIK + 0.2        # fener soldan sağa tarar
-T_SAHNE = T_TARA + 3.5       # sahne feneri yanar (dev gölge)
+T_SAHNE = T_TARA + 2.4       # sahne feneri yanar (dev gölge)
 BAS = {"E1": 3.3, "LD": R3(T_SAHNE + 0.6)}
 T_ALT = R3(W("LD", "gezählt!") - 0.05)       # alçak açı: liderin altından
 T_SELAM = W("LD", "ZÄHLEN!")
 T_POV2 = R3(BAS["LD"] + 6.6)                 # POV'a dönüş
 T_HUH = R3(BAS["LD"] + 7.15)
-T_BAS = R3(T_HUH + 2.15)                     # kafalar dönmeye başlar
-T_TERS = R3(T_BAS + 3.0)
+T_BAS = R3(T_HUH + 1.6)                     # kafalar dönmeye başlar
+T_TERS = R3(T_BAS + 2.5)
 BAS["E2"] = R3(T_TERS + 0.55)
 T_CARP = R3(BAS["E2"] + DUR["E2"] + 0.5)
 # 4 KORİDOR
-T_REH = R3(T_CARP + 2.1)                     # sağa döner: rehber yanında
-T_YUR2 = R3(T_REH + 2.0)
+T_REH = R3(T_CARP + 1.4)                     # sağa döner: rehber yanında
+T_YUR2 = R3(T_REH + 1.4)
 KOR_A, KOR_B = (-0.5, 5.05), (-0.08, BZ - 0.75)
-KOR_HIZ = 0.92
+KOR_HIZ = 1.4
 T_VAR2 = R3(T_YUR2 + (KOR_B[1] - KOR_A[1]) / KOR_HIZ)
-T_GERI = R3(T_YUR2 + 4.4)                    # omzunun üstünden geriye bakar
+T_GERI = R3(T_YUR2 + 3.2)                    # omzunun üstünden geriye bakar
 T_KOL = R3(T_VAR2 + 0.45)
 T_AC3 = R3(T_KOL + 0.45)                     # uç kapı açılır: sarı ışık
 # 5 BACKROOMS
@@ -90,33 +90,33 @@ BAS["OH"] = R3(T_AC3 + 1.0)
 T_SONDUR = R3(BAS["OH"] + DUR["OH"] + 0.45)  # feneri kapatır
 T_GIR = R3(T_SONDUR + 0.35)                  # içeri yürür
 GIR_B = (0.05, BZ + 2.3)
-T_GIR1 = R3(T_GIR + 2.9)
+T_GIR1 = R3(T_GIR + 2.3)
 T_KLIK = R3(T_GIR1 + 0.55)                   # mandal tık (kapı kendiliğinden kapandı)
 T_ARKA = R3(T_KLIK + 0.35)                   # arkasına döner
 T_ARKA1 = R3(T_ARKA + 0.85)
 T_KAPIYA = R3(T_ARKA1 + 0.2)
-T_KAPIYA1 = R3(T_KAPIYA + 1.6)
+T_KAPIYA1 = R3(T_KAPIYA + 1.25)
 T_FAZLA = R3(T_KAPIYA1 + 0.3)                # fazladan bir adım sesi
 T_KOLC = R3(T_FAZLA + 0.9)                   # kolu çevirir: boşta döner
-T_OMUZ2 = R3(T_KOLC + 1.75)                  # omzuyla iter (2 kez)
-T_DON2 = R3(T_OMUZ2 + 1.9)                   # yavaşça geri döner
+T_OMUZ2 = R3(T_KOLC + 1.45)                  # omzuyla iter (2 kez)
+T_DON2 = R3(T_OMUZ2 + 1.5)                   # yavaşça geri döner
 T_DON21 = R3(T_DON2 + 1.15)
 BAS["HI"] = R3(T_DON21 + 0.35)               # "Hıaağ!" (dosyada çığlık 0,64'te)
 T_IRK = R3(BAS["HI"] + 0.56)
 BAS["E3"] = R3(BAS["HI"] + DUR["HI"] + 0.45)
-T_DUS = R3(BAS["E3"] + DUR["E3"] + 2.2)      # sağda patırtı
+T_DUS = R3(BAS["E3"] + DUR["E3"] + 0.9)      # sağda patırtı
 T_SAG = R3(T_DUS + 0.14)
-T_SAGD = R3(T_DUS + 3.6)                     # yavaşça geri döner
+T_SAGD = R3(T_DUS + 2.3)                     # yavaşça geri döner
 T_BOS = R3(T_SAGD + 0.9)                     # figür yok
-T_SON0 = R3(T_BOS + 6.0)                     # lambalar sönmeye başlar
+T_SON0 = R3(T_BOS + 2.6)                     # lambalar sönmeye başlar
 SONME = [9, 8, 7, 6, 5, 14, 4, 13, 3, 12, 11, 1]
-ARALIK = [1.15, 1.05, 0.95, 0.85, 0.78, 0.68, 0.66, 0.58, 0.52, 0.46, 0.42]
+ARALIK = [0.7, 0.62, 0.55, 0.5, 0.45, 0.4, 0.36, 0.32, 0.28, 0.25, 0.22]
 SONT = [T_SON0]
 for a in ARALIK:
     SONT.append(R3(SONT[-1] + a))
 T_TEPE = R3(SONT[-1] + 0.35)                 # tepedeki lamba titrer
-T_KARA = R3(T_TEPE + 1.7)                    # karartma
-SON = R3(T_KARA + 3.3)
+T_KARA = R3(T_TEPE + 1.3)                    # karartma
+SON = R3(T_KARA + 2.2)
 
 # =====================================================================================================================
 # SAHNE 1: KASA (yan dünyası; b14_p5 kat planı, P5'in son iç çekimiyle aynı yer)
@@ -327,7 +327,7 @@ TT.git(T_CARP + 0.4, T_CARP + 1.8, 0.5)
 KR.git(T_REH, T_REH + 0.55, 20, 24, 0)
 FY.git(T_REH, T_REH + 0.5, 1, 5)
 KP.git(T_YUR2, T_VAR2, KOR_B[0], EY, KOR_B[1])
-YU.git(T_YUR2 - 0.1, T_YUR2 + 0.3, 0.8, 1.72).git(T_VAR2 - 0.3, T_VAR2, 0, 1.72)
+YU.git(T_YUR2 - 0.1, T_YUR2 + 0.3, 0.85, 2.0).git(T_VAR2 - 0.3, T_VAR2, 0, 2.0)
 KR.git(T_YUR2 - 0.1, T_YUR2 + 0.8, 0, 3, 0)
 KR.git(T_GERI, T_GERI + 0.55, 165, 24, -2).git(T_GERI + 1.35, T_GERI + 1.9, 0, 3, 0)         # geriye bakış
 FY.git(T_YUR2, T_YUR2 + 1.2, -4, 1).git(T_YUR2 + 1.3, T_GERI - 0.1, 4, 2).git(T_GERI + 1.9, T_VAR2 - 2, -3, 0).git(T_VAR2 - 1.9, T_VAR2, 1, 3)

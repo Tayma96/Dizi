@@ -1017,7 +1017,7 @@ const EceTers: React.FC<{ g: G; p: Prm; t: number; f: number; fps: number }> = (
   if (e.elL3) { const h = elHedef(e.elL3 as V3); if (h) q.elL = [[0, ...h]]; }
   // görünürlük penceresi (yalnız ters açıda): gor [[t, 0|1]]
   if (e.gor && kf1(e.gor as KF, t, 1) < 0.5) return null;
-  const kc = karakter("ece_crop_etek", q, t, f, fps, 0);
+  const kc = karakter("ece_crop_etek", q, t, f, fps, -Math.round(((p.t0 as number) ?? 0) * fps));   // ağız işaretleri sahne zamanında: vuruşun yerel karesine çevrilir
   if (!kc) return null;
   const kirmizi = kf1(p.eceKirmizi as KF, t, 0);
   const yuz = pt(g, [wx, 1.48, wz]);
