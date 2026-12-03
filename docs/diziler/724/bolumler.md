@@ -574,3 +574,13 @@ Yok öyle bişey tehlikeli yerde tutamam seni yürü eve gidiyoruz marketide yar
 Ece dönüp:"eee sonra para nasıl kazancaz, tiktokta sılaym(slime ama okunuşunu yaz düzgün okusun) mı yapcaz, yapay zeka animasyonu mu paylaşcaz?" Der. Berkay kapının önünden animasyon işi kazandırmıyo diye bağırıp gider.
 Ece anne bana güven git der
 Annesi de tamam deyip gider.
+
+### Bölüm 13, Parça 5 "Kapatıyorum" (3 Aralık 2026) — izleyici sorularına cevap ("gece niye açık, kapasın?", "o para nereden geliyor?")
+Ana oturumun önerdiği, kullanıcının onayladığı akış (kullanıcı: "13-15 deki sahneyi kaldır", "önceki sahneler o kadar kısa sürerse kötü olur", "sahneyi görüntü yönetmeninin doğaçlamasıyla yap, oldu bittiye getirmesin akıcı işlesin", "50 saniyeye kadar yolu var"):
+1. Ece kepenk düğmesine basar: "Kapatıyorum!" Kepenk iner, yarıda durup kendiliğinden geri çıkar ("ding"); ikinci basışta da aynısı.
+2. Ece kepenge asılıp aşağı çeker; kepenk onu da yukarı kaldırır, topuklular havada; düşer, eteğini düzeltir, etrafa bakar.
+3. Depodan cüce çıkar, duvardaki çerçeveli sözleşmeye tıklar: "MADDE 7: İşletme bir dakika dahi kapanırsa dükkân DEPO'ya geçer." "KAPALI" tabelasını "AÇIK"a çevirir, geri girer.
+4. (Kapı/"Hoş gel—" anı KALDIRILDI.)
+5. Gece müşterileri: 80'lerden kalma soluk adam bir sakıza altın lira: "Üstü kalsın."; pijamalı uyurgezer deste deste para; ikinci cüce 40 paket cips + minik külçe altın. Kasa ekranı büyür.
+6. Ece paraya bakar, korku açgözlü gülümsemeye döner: "Tamam... kapatmıyoruz."
+7. Anne termosla geri gelir, kasayı görür: "Marketi satmıyoruz!"

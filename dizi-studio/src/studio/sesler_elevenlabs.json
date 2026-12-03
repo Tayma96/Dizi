@@ -431,5 +431,14 @@
    "similarity_boost": 0.8,
    "speed": 1.0
   }
+ },
+ "soluk724": {
+  "voice_id": "t2OF8bTMamJQneB9gk1S",
+  "sahip": "0f72f4518c796f68cb32cf2fc34f02645c8524672cedb14ee4dfbcfe8d72616f",
+  "ad": "soluk adam (B13 gece müşterisi; baba_dg sesi)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
  }
 }

@@ -1,0 +1,345 @@
+{
+ "A_01": {
+  "key": "3337c8a5752b",
+  "file": "voice/724-14-p5-ses/A_01.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Kapatıyorum!",
+  "duration": 1.149,
+  "asrScore": 1.0,
+  "heard": "Kapatıyorum.",
+  "words": [
+   {
+    "w": "Kapatıyorum!",
+    "start": 0.079,
+    "end": 1.119
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.079,
+    "v": "L"
+   },
+   {
+    "t": 0.239,
+    "v": "A"
+   },
+   {
+    "t": 0.279,
+    "v": "M"
+   },
+   {
+    "t": 0.319,
+    "v": "A"
+   },
+   {
+    "t": 0.359,
+    "v": "L"
+   },
+   {
+    "t": 0.399,
+    "v": "I"
+   },
+   {
+    "t": 0.532,
+    "v": "O"
+   },
+   {
+    "t": 0.599,
+    "v": "L"
+   },
+   {
+    "t": 0.666,
+    "v": "U"
+   },
+   {
+    "t": 0.732,
+    "v": "M"
+   },
+   {
+    "t": 0.799,
+    "v": "X"
+   },
+   {
+    "t": 1.119,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 16
+ },
+ "A_02": {
+  "key": "be5fe36d64ea",
+  "file": "voice/724-14-p5-ses/A_02.mp3",
+  "voice": "elevenlabs:soluk adam (B13 gece müşterisi; baba_dg sesi)",
+  "emotion": "notr",
+  "text": "Üstü kalsın.",
+  "duration": 1.332,
+  "asrScore": 1.0,
+  "heard": "Üstü kalsın.",
+  "words": [
+   {
+    "w": "Üstü",
+    "start": 0.084,
+    "end": 0.324
+   },
+   {
+    "w": "kalsın.",
+    "start": 0.404,
+    "end": 1.284
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.084,
+    "v": "U"
+   },
+   {
+    "t": 0.164,
+    "v": "L"
+   },
+   {
+    "t": 0.244,
+    "v": "U"
+   },
+   {
+    "t": 0.404,
+    "v": "L"
+   },
+   {
+    "t": 0.564,
+    "v": "A"
+   },
+   {
+    "t": 0.617,
+    "v": "L"
+   },
+   {
+    "t": 0.724,
+    "v": "I"
+   },
+   {
+    "t": 0.844,
+    "v": "L"
+   },
+   {
+    "t": 0.964,
+    "v": "X"
+   },
+   {
+    "t": 1.284,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 24
+ },
+ "A_03": {
+  "key": "5a54ab20cd4f",
+  "file": "voice/724-14-p5-ses/A_03.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Tamam... kapatmıyoruz.",
+  "duration": 2.508,
+  "asrScore": 1.0,
+  "heard": "Tamam, kapatmıyoruz.",
+  "words": [
+   {
+    "w": "Tamam...",
+    "start": 0.31,
+    "end": 1.04
+   },
+   {
+    "w": "kapatmıyoruz.",
+    "start": 1.28,
+    "end": 2.56
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.31,
+    "v": "L"
+   },
+   {
+    "t": 0.313,
+    "v": "A"
+   },
+   {
+    "t": 0.317,
+    "v": "M"
+   },
+   {
+    "t": 0.32,
+    "v": "A"
+   },
+   {
+    "t": 0.56,
+    "v": "M"
+   },
+   {
+    "t": 0.96,
+    "v": "X"
+   },
+   {
+    "t": 1.28,
+    "v": "L"
+   },
+   {
+    "t": 1.48,
+    "v": "A"
+   },
+   {
+    "t": 1.53,
+    "v": "M"
+   },
+   {
+    "t": 1.58,
+    "v": "A"
+   },
+   {
+    "t": 1.63,
+    "v": "L"
+   },
+   {
+    "t": 1.68,
+    "v": "M"
+   },
+   {
+    "t": 1.76,
+    "v": "I"
+   },
+   {
+    "t": 1.947,
+    "v": "O"
+   },
+   {
+    "t": 2.04,
+    "v": "L"
+   },
+   {
+    "t": 2.133,
+    "v": "U"
+   },
+   {
+    "t": 2.227,
+    "v": "L"
+   },
+   {
+    "t": 2.32,
+    "v": "X"
+   },
+   {
+    "t": 2.56,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 27
+ },
+ "A_04": {
+  "key": "1ef1403508d7",
+  "file": "voice/724-14-p5-ses/A_04.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Marketi satmıyoruz!",
+  "duration": 1.672,
+  "asrScore": 1.0,
+  "heard": "Marketi satmıyoruz.",
+  "words": [
+   {
+    "w": "Marketi",
+    "start": 0.102,
+    "end": 0.582
+   },
+   {
+    "w": "satmıyoruz!",
+    "start": 0.702,
+    "end": 1.622
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.102,
+    "v": "M"
+   },
+   {
+    "t": 0.155,
+    "v": "A"
+   },
+   {
+    "t": 0.209,
+    "v": "L"
+   },
+   {
+    "t": 0.315,
+    "v": "E"
+   },
+   {
+    "t": 0.369,
+    "v": "L"
+   },
+   {
+    "t": 0.422,
+    "v": "I"
+   },
+   {
+    "t": 0.582,
+    "v": "X"
+   },
+   {
+    "t": 0.702,
+    "v": "L"
+   },
+   {
+    "t": 0.742,
+    "v": "A"
+   },
+   {
+    "t": 0.782,
+    "v": "L"
+   },
+   {
+    "t": 0.822,
+    "v": "M"
+   },
+   {
+    "t": 0.902,
+    "v": "I"
+   },
+   {
+    "t": 1.062,
+    "v": "O"
+   },
+   {
+    "t": 1.142,
+    "v": "L"
+   },
+   {
+    "t": 1.222,
+    "v": "U"
+   },
+   {
+    "t": 1.302,
+    "v": "L"
+   },
+   {
+    "t": 1.382,
+    "v": "X"
+   },
+   {
+    "t": 1.622,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 24
+ }
+}

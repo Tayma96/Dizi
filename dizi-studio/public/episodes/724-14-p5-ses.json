@@ -1,0 +1,45 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p5-ses",
+ "episodeNo": 13,
+ "title": "B13 P5 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Kapatıyorum!",
+     "tags": "[determined, fed up, firm]"
+    },
+    {
+     "type": "line",
+     "who": "soluk724",
+     "emotion": "notr",
+     "text": "Üstü kalsın.",
+     "tags": "[old fashioned, pale, slow, eerie calm, polite]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Tamam... kapatmıyoruz.",
+     "tags": "[slowly greedy, trying to hide a smile, soft]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Marketi satmıyoruz!",
+     "tags": "[sudden decision, excited, greedy, firm]"
+    }
+   ]
+  }
+ ]
+}

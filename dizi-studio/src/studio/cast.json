@@ -2636,5 +2636,32 @@
   },
   "blush": true,
   "earrings": "#d8b060"
+ },
+ {
+  "id": "soluk724",
+  "name": "Soluk adam",
+  "role": "7/24 B13 P5: gece müşterisi; 80'lerden kalma kahverengi takım elbise, solgun ten, eski moda; sakıza altın lira öder ('Üstü kalsın.')",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e6dcd2",
+  "skinShade": "#c8bab0",
+  "iris": "#2e2014",
+  "hair": {
+   "style": "shortMale",
+   "color": "#8c8680",
+   "shade": "#6c6660"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#6a4a32",
+   "topShade": "#4e3624",
+   "bottom": "#5e422c",
+   "shoes": "#2a1e16",
+   "accent": "#d8cfa8"
+  },
+  "blush": false
  }
 ]
