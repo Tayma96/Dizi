@@ -14,10 +14,10 @@
  *   yerde: [{n, t, x, y}] (t'den sonra yerde duran eşya)
  * ===================================================================================== */
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { castById } from "../cast";
-import { Character } from "../rig/Character";
-import type { ArmPose, Emotion, MouthCue } from "../rig/types";
+import { Character, omuzRig } from "../rig/Character";
+import type { ArmPose, Emotion, MouthCue, Pose } from "../rig/types";
 import { Banyo724BG, Banyo724FG } from "../sets/banyo724";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
@@ -444,6 +444,23 @@ export const renkKar = (a: string, b: string, k: number): string => {
   const A = hexRgb(a), B = hexRgb(b), u = Math.min(1, k);
   return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, "0")).join("");
 };
+/**
+ * UZUV DENETİMİ (opt-in: inputProps.uzuvDenetim). IK kolun her karesinde ölçer ve sorunluysa konsola yazar:
+ * üst kol / ön kol boyu tasarım boyundan %15+ saparsa (lastik kol), el hedefe yetişmiyorsa (kol kısa kaldı).
+ * tools/kareler.mjs --denetim bunları toplar. Omuz kopması artık yapısal olarak olamaz (omuzRig).
+ */
+let DENETIM: boolean | null = null;
+const uzuvDenetle = (id: string, t: number, side: string, S0: V2, E: V2, H: V2, T: V2, L1: number, L2: number, S: number) => {
+  if (DENETIM === null) { try { DENETIM = !!(getInputProps() as { uzuvDenetim?: boolean }).uzuvDenetim; } catch { DENETIM = false; } }
+  if (!DENETIM) return;
+  const ust = Math.hypot(E[0] - S0[0], E[1] - S0[1]) / L1, alt = Math.hypot(H[0] - E[0], H[1] - E[1]) / L2, ulas = Math.hypot(T[0] - H[0], T[1] - H[1]) / S;
+  const s: string[] = [];
+  if (ust < 0.85 || ust > 1.15) s.push(`ust_kol=${ust.toFixed(2)}`);
+  if (alt < 0.85 || alt > 1.15) s.push(`on_kol=${alt.toFixed(2)}`);
+  if (ulas > 8) s.push(`el_hedefe_yetismiyor=${ulas.toFixed(0)}`);
+  if (s.length) console.log(`[UZUV] ${id} t=${t.toFixed(2)} ${side} ${s.join(" ")}`);
+};
+
 export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, fps: number, t0f: number): KarCiz | null => {
   if (!q) return null;
   let look = castById(id);
@@ -481,7 +498,6 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const son = bas + (cues.length ? cues[cues.length - 1].t + 0.3 : 0);
     if (tg >= bas && tg < son) speech = { cues, from: t0f + Math.round(bas * fps) };
   }
-  const wx = look.build === "slim" ? 0.9 : look.build === "heavy" ? 1.24 : 1;
   const ozelL = !!q.elL && aralik(q.elLara ?? [[-99, 99]], tg), ozelR = !!q.elR && aralik(q.elRara ?? [[-99, 99]], tg);
   const kolL = kf(q.kolL, tg, [6, 0]), kolR = kf(q.kolR, tg, [6, 0]);
   const armL: ArmPose = { upper: kolL[0], fore: kolL[1] }, armR: ArmPose = { upper: kolR[0], fore: kolR[1] };
@@ -493,9 +509,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   // saç takibi: baş (yatay konum + eğilme + yatma) hareket edince saç geriden gelir, sallanıp durur
   const sacEk = yay ? yaySim((tt) => kf(q.yer, tt, [540])[0] / S * 0.35 + kf(q.egil, tt, [0])[0] * 2.2 + kf(q.tilt, tt, [0])[0] * 1.6 + kf(q.bak, tt, [0, 0, 0])[2] * 40, tg) * -1.2 : 0;
   const tf = [egil ? `rotate(${egil}deg)` : "", ez ? `scale(${ezX.toFixed(4)}, ${ezY.toFixed(4)})` : ""].join(" ").trim() || undefined;
-  const govde = (
-    <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
-      <Character look={look} size={size} pose={{
+  const rigPoz: Pose = {
         emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
@@ -512,7 +526,10 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
         kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
-      }} />
+  };
+  const govde = (
+    <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
+      <Character look={look} size={size} pose={rigPoz} />
     </div>
   );
   // IK kollar (ekran/dünya koordinatında): omuz rig (200 ± 72·wx, 352)
@@ -521,10 +538,10 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const badi = look.outfit.type === "badi" || look.outfit.type === "atlet";   // kolsuz: IK kol ten rengi
   const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
-  const yerK = q.yerOtur ? Math.max(0, Math.min(1, kfD1(q.yerOtur, tg, 0))) : 0;   // B9 P2: yere oturunca omuz 345 birim iner
   const sideDraw = (side: "L" | "R") => {
-    const dzv = q.diz ? kfD1(q.diz, tg, 0) : 0;   // B10 P2: diz çökme (gövde 185 birim iner; >1: iki diz yerde, +230)
-    const omuz0: V2 = [left + (200 + (side === "L" ? -72 : 72) * wx) * S, top - parmak + (352 + 345 * yerK + 185 * Math.max(0, Math.min(1, dzv)) + 95 * Math.max(0, Math.min(1, dzv - 1))) * S];
+    // omuz: rig'in kendi dönüşüm zincirinden (yürüyüş zıplaması, omuz silkme, yaş/boy, diz, sendeleme dahil); kol gövdeden kopmaz
+    const or = omuzRig(look, rigPoz, f, fps, side === "L" ? "l" : "r");
+    const omuz0: V2 = [left + or[0] * S, top - parmak + or[1] * S];
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
@@ -563,6 +580,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
+      uzuvDenetle(id, tg, side, omuz, r.E, r.H, [hx, hy], L1, L2, S);
     } else {
       // rig kolu: elin yaklaşık yeri (eşya için): omuzdan aşağı, upper açısıyla
       const up = ((side === "L" ? kolL[0] : kolR[0]) * Math.PI) / 180;

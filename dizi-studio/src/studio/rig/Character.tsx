@@ -551,6 +551,48 @@ const SacYuz: React.FC<{ look: Look; dx: number; frame: number; k: number }> = (
   </g>
 );
 
+/**
+ * GÖVDE HAREKETİ (tek kaynak): yürüyüş/koşu zıplaması, omuz silkme/düşme, hıçkırık, kahkaha, yaş/boy ölçeği,
+ * diz çökme, yere oturma, sendeleme. Character bunu kullanır; dışarıda çizilen IK kollar da omuz noktasını
+ * buradan alır (omuzRig), böylece kol gövdeden asla kopmaz.
+ */
+export const govdeHareket = (look: Look, pose: Pose, frame: number, fps: number) => {
+  const seed = pose.seed ?? look.name.length * 7;
+  const age = AGE[look.age];
+  const kilo = Math.max(0, Math.min(1, look.kilo ?? 0));
+  const wx = BUILD[look.build] * (1 + 0.14 * kilo) * (look.omuzEn ?? 1);
+  const hikK = pose.hik !== undefined && pose.hik > 0 ? Math.min(1, pose.hik / 0.28) ** 0.6 * (1 - 0.45 * Math.max(0, Math.min(1, (pose.hik - 0.75) / 0.25))) : 0;
+  const hcK = Math.max(0, Math.min(1, pose.hickir ?? 0));
+  const { spaz: hcSpaz, ver: hcVer } = hickirDurum(frame, fps, seed, hcK, pose.hickirFaz ?? 0);
+  const walking = pose.body === "walk", running = pose.body === "kos";
+  const runPh = running ? pose.kosPh ?? ((frame + (pose.kosFaz ?? 0)) * 2 * Math.PI) / (0.6 * fps) : 0;
+  const runU = Math.sin(runPh);
+  const bob = walking ? Math.abs(Math.cos(frame / 5)) * -8 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
+  const sk = pose.sendeleK;
+  const sLean = sk !== undefined && sk > 0 && sk < 1 ? Math.sin(Math.PI * sk) * (1 - 0.3 * sk) : 0;
+  const kah = pose.kahkaha ? Math.min(1, pose.kahkaha) * Math.abs(Math.sin(frame * 0.95)) : 0;
+  const omzY = 14 * hikK + 7 * kah - 12 * Math.min(1, pose.omuzDus ?? 0) + 15 * hcSpaz + 2.6 * hcVer * Math.sin(frame * 2.3);
+  const dizK = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, pose.diz ?? 0));
+  const diz2 = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, (pose.diz ?? 0) - 1));
+  const syB = age.sy * (look.boy ?? 1);
+  const yerK = Math.max(0, Math.min(1, pose.yerOtur ?? 0));
+  const groundShift = 680 * (1 - syB) + 185 * dizK + 95 * diz2 + 345 * yerK;
+  const bodyT = `translate(200 300) scale(${age.sx} ${syB}) translate(-200 -300)${running ? ` rotate(${2.4 * runU} 200 600)` : ""}${sLean > 0 ? ` translate(0 ${24 * sLean}) rotate(${-13 * sLean} 200 980)` : ""}`;
+  return { seed, age, kilo, wx, hikK, hcK, hcSpaz, hcVer, walking, running, runPh, runU, bob, sLean, kah, omzY, dizK, diz2, syB, yerK, groundShift, bodyT, shoulderOff: 72 * wx };
+};
+
+/** Omzun (kol ekleminin) rig koordinatı (viewBox 400x1000): Arm'ın çizildiği dönüşüm zinciri birebir uygulanır. */
+export const omuzRig = (look: Look, pose: Pose, frame: number, fps: number, side: "l" | "r", flip?: boolean): [number, number] => {
+  const g = govdeHareket(look, pose, frame, fps);
+  const rot = (p: [number, number], a: number, c: [number, number]): [number, number] => { const r = (a * Math.PI) / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(r) - dy * Math.sin(r), c[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
+  let p: [number, number] = [side === "l" ? 200 - g.shoulderOff : 200 + g.shoulderOff, 352 - g.omzY];
+  if (g.sLean > 0) { p = rot(p, -13 * g.sLean, [200, 980]); p = [p[0], p[1] + 24 * g.sLean]; }
+  if (g.running) p = rot(p, 2.4 * g.runU, [200, 600]);
+  p = [200 + (p[0] - 200) * g.age.sx, 300 + (p[1] - 300) * g.syB];
+  p = [p[0], p[1] + g.groundShift + g.bob];
+  return flip ? [400 - p[0], p[1]] : p;
+};
+
 export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 1000, style, flip }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -558,18 +600,18 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const seed = pose.seed ?? look.name.length * 7;
   const emo = pose.emotion ?? "notr";
   // 7/24 B5: nefes çekme (hıığğ): hızlı içe çekiş, kısa tutma, yarım bırakma
-  const hikK = pose.hik !== undefined && pose.hik > 0 ? Math.min(1, pose.hik / 0.28) ** 0.6 * (1 - 0.45 * Math.max(0, Math.min(1, (pose.hik - 0.75) / 0.25))) : 0;
+  const GH = govdeHareket(look, pose, frame, fps);
+  const hikK = GH.hikK;
   const face00 = EMOTION_FACE[emo];
   // 7/24 B6 (opt-in): hıçkırarak ağlama. Döngü ~1,75 sn: 2-3 hızlı içe çekiş (spazm), sonra uzun, titrek veriş.
-  const hcK = Math.max(0, Math.min(1, pose.hickir ?? 0));
-  const { spaz: hcSpaz, ver: hcVer } = hickirDurum(frame, fps, seed, hcK, pose.hickirFaz ?? 0);
+  const hcK = GH.hcK, hcSpaz = GH.hcSpaz, hcVer = GH.hcVer;
   const face0 = hcK > 0 ? { ...face00, browInner: face00.browInner + 7 * hcK + 4 * hcSpaz, browOuter: face00.browOuter - 3 * hcK, browLift: face00.browLift - 2 * hcSpaz } : face00;
   const face = hikK > 0 ? { ...face0, eyeOpen: face0.eyeOpen + 0.28 * hikK, browLift: face0.browLift - 8 * hikK, browInner: face0.browInner + 4 * hikK } : face0;
   const blink0 = useBlink(seed);
   const blink = pose.kirpmaz ? 0 : blink0;
   const age = AGE[look.age];
   const kilo = Math.max(0, Math.min(1, look.kilo ?? 0));
-  const wx = BUILD[look.build] * (1 + 0.14 * kilo) * (look.omuzEn ?? 1);
+  const wx = GH.wx;
   const male = look.gender === "m";
   const skin = look.skin;
   const out = look.outfit;
@@ -586,7 +628,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const running = pose.body === "kos";
   const runPh = running ? pose.kosPh ?? ((frame + (pose.kosFaz ?? 0)) * 2 * Math.PI) / (0.6 * fps) : 0;
   const runU = Math.sin(runPh);
-  const bob = walking ? Math.abs(Math.cos(frame / 5)) * -8 : running ? -18 * Math.abs(Math.cos(runPh)) + 6 : 0;
+  const bob = GH.bob;
 
   // --- face state ---
   const yaw = pose.yaw ?? 0;
@@ -669,8 +711,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     propGizle = ya > 0.04;
   }
   // sendeleme: kollar savrulur
-  const sk = pose.sendeleK;
-  const sLean = sk !== undefined && sk > 0 && sk < 1 ? Math.sin(Math.PI * sk) * (1 - 0.3 * sk) : 0;
+  const sLean = GH.sLean;
   if (sLean > 0) { armL.upper += 70 * sLean; armL.fore -= 30 * sLean; armR.upper += 45 * sLean; armR.fore += 20 * sLean; }
   if (running) {
     // kol pompalama (önden): öne gelen kolun eli göğse çıkar, kısalır (kameraya yaklaşır); geriye giden el kalçaya iner
@@ -1491,18 +1532,13 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     </g>
   );
 
-  const dizK = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, pose.diz ?? 0));
-  const diz2 = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, (pose.diz ?? 0) - 1));
-  const syB = age.sy * (look.boy ?? 1);
-  const yerK = Math.max(0, Math.min(1, pose.yerOtur ?? 0));
-  const groundShift = 680 * (1 - syB) + 185 * dizK + 95 * diz2 + 345 * yerK;
-  const bodyT = `translate(200 300) scale(${age.sx} ${syB}) translate(-200 -300)${running ? ` rotate(${2.4 * runU} 200 600)` : ""}${sLean > 0 ? ` translate(0 ${24 * sLean}) rotate(${-13 * sLean} 200 980)` : ""}`;
+  const { dizK, diz2, yerK, groundShift, bodyT } = GH;
   const torsoScale = `translate(200 470) scale(${wx} ${1 + breathe}) translate(-200 -470)`;
   const runTilt = running ? 3.2 * Math.sin(runPh - 0.6) : 0;
   const yutY = 5 * yk;
   const sTilt = -8 * sLean;
-  const kah = pose.kahkaha ? Math.min(1, pose.kahkaha) * Math.abs(Math.sin(frame * 0.95)) : 0;
-  const omzY = 14 * hikK + 7 * kah - 12 * Math.min(1, pose.omuzDus ?? 0) + 15 * hcSpaz + 2.6 * hcVer * Math.sin(frame * 2.3);
+  const kah = GH.kah;
+  const omzY = GH.omzY;
   const headT = `translate(0 ${-omzY * 1.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
 
   return (

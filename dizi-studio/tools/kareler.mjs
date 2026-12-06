@@ -1,6 +1,8 @@
 // Bir bölümden (GKK-B1) çok sayıda kareyi TEK paketle alır ve şerit (tile) yapar.
 // Kullanım: node tools/kareler.mjs <episodeId> <part> <çıktı.png> <sn1> <sn2> ... [--olcek=0.3] [--sutun=8]
 // Ya da B7Kare için: node tools/kareler.mjs --b7 <props.json listesi> ...
+// UZUV DENETİMİ: node tools/kareler.mjs <episodeId> <part> - --denetim [--aralik=bas-son/adim]  (görüntü çıkmaz; lastik kol,
+//   hedefe yetişmeyen el gibi sorunları saniye saniye listeler. Saniyeler verilmezse tüm bölüm 0,25 sn arayla taranır.)
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition, openBrowser } from "@remotion/renderer";
 import { execSync } from "node:child_process";
@@ -24,8 +26,32 @@ if ("yeniden" in opt || !fs.existsSync(path.join(cache, "index.html"))) {
   execSync(`cp -ru ${path.join(root, "public")}/. ${path.join(cache, "public")}/`);
 }
 const browser = await openBrowser("chrome", { browserExecutable: TAR });
-const inputProps = { episodeId: ep, part: Number(part) };
+const denetim = "denetim" in opt;
+const inputProps = { episodeId: ep, part: Number(part), ...(denetim ? { uzuvDenetim: true } : {}) };
 const comp = await selectComposition({ serveUrl: serve, id: "GKK-B1", inputProps, puppeteerInstance: browser, browserExecutable: TAR });
+if (denetim) {
+  let liste = secs.map(Number);
+  if (!liste.length) {
+    const [a, b, d] = String(opt.aralik ?? `0-${(comp.durationInFrames - 1) / comp.fps}/0.25`).split(/[-/]/).map(Number);
+    for (let t = a; t <= b + 1e-6; t += d) liste.push(Math.round(t * 100) / 100);
+  }
+  const bulgular = new Map();
+  const tmpD = fs.mkdtempSync(path.join(root, "out/kd_"));
+  for (const s of liste) {
+    const frame = Math.min(comp.durationInFrames - 1, Math.round(s * comp.fps));
+    await renderStill({ composition: comp, serveUrl: serve, output: path.join(tmpD, "k.png"), frame, inputProps, scale: 0.05, puppeteerInstance: browser, browserExecutable: TAR,
+      onBrowserLog: (l) => { const m = String(l.text).match(/\[UZUV\] (\S+) t=\S+ (\S+) (.*)/); if (m) { const k = `${m[1]} ${m[2]}: ${m[3].replace(/=[\d.]+/g, "")}`; if (!bulgular.has(k)) bulgular.set(k, []); bulgular.get(k).push(`${s}sn ${m[3]}`); } } });
+  }
+  fs.rmSync(tmpD, { recursive: true });
+  await browser.close({ silent: true });
+  if (!bulgular.size) console.log(`UZUV DENETİMİ: ${liste.length} kare tarandı, sorun yok.`);
+  else {
+    console.log(`UZUV DENETİMİ: ${liste.length} kare tarandı, ${bulgular.size} sorun türü:`);
+    for (const [k, v] of bulgular) console.log(`  - ${k}  (${v.length} kare) örn: ${v.slice(0, 4).join(" | ")}`);
+  }
+  if (out && out !== "-") fs.writeFileSync(out, JSON.stringify(Object.fromEntries(bulgular), null, 1));
+  process.exit(0);
+}
 const tmp = fs.mkdtempSync(path.join(root, "out/kt_"));
 const files = [];
 for (const [i, s] of secs.entries()) {
