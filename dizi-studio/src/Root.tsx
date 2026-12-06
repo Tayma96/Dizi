@@ -30,6 +30,7 @@ import { KD2B1Devam, KD2B1Kareler, KD2B1Kesim, B1_KESIM_KARE } from "./studio/kd
 import { CuceSayfa } from "./studio/sheets/CuceSayfa";
 import { EceBadiSayfa } from "./studio/sheets/EceBadiSayfa";
 import { B15Test3D } from "./studio/engine/fps3d/Test3D";
+import { BRTest } from "./studio/engine/fps3d/BRTest";
 import { EceGuzelSayfa } from "./studio/sheets/EceGuzelSayfa";
 import { GuvercinSayfa, GuvercinTest } from "./studio/sheets/GuvercinSayfa";
 import { KdDugmeOrnek, KdKanca, KdLogoKare } from "./studio/engine/KirmiziDugme";
@@ -76,6 +77,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="KDKanca" component={KdKanca} durationInFrames={128} fps={30} width={1080} height={1920} defaultProps={{ kol: "kurye" as const }} />
         <Composition id="KDStil" component={KDStil} durationInFrames={30} fps={30} width={4400} height={2640} />
         <Composition id="KDKancaSahne" component={KdKancaSahne} durationInFrames={178} fps={30} width={1080} height={1920} />
+        <Composition id="BRTest" component={BRTest} durationInFrames={6} fps={30} width={1080} height={1920} />
         <Composition id="B15Test3D" component={B15Test3D} durationInFrames={90} fps={30} width={1080} height={1920} />
         <Composition id="KDP2Devam" component={KdP2Devam} durationInFrames={680} fps={30} width={1080} height={1920} />
         <Composition id="KDP2Acilis" component={KdP2Acilis} durationInFrames={728} fps={30} width={1080} height={1920} />
