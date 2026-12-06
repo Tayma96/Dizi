@@ -1,0 +1,115 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p4-ses",
+ "episodeNo": 13,
+ "title": "B13 P4 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Hassiktir!",
+     "tags": "[shocked, breathless, whisper-shout]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Bu ne lan?!",
+     "tags": "[startled, confused]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Oha... Çok tatlıymış!",
+     "tags": "[delighted, melting, surprised]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Edepsiz! Yerden bitme!",
+     "tags": "[offended, indignant, sharp]"
+    },
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "notr",
+     "text": "Ece kızım, bu mektup sana ulaştıysa ben ölmüşüm demektir. Bu gece mağazada halletmem gereken işler olduğu için kalıyorum. Kimse bir geceden uzun çalışamadı burada, sen iki geceyi atlattın. Burası artık sana emanet. Dikkatli ol. Kurallara uy!",
+     "tags": "[warm, tired, sincere, slightly ominous, letter reading]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ne diyooo, oluum?!",
+     "tags": "[shocked, high pitched, disbelief]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne, eve gitmen lazım.",
+     "tags": "[serious, calm, determined]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ne evi kızım? Ne diyo bu? Ne dönüyo burda, hayırdır?",
+     "tags": "[confused, rising panic]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Sonra anlatırım.",
+     "tags": "[dismissive, quick]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Yok öyle bi şey! Tehlikeli yerde tutamam seni. Yürü, eve gidiyoruz. Marketi de yarın satıyoruz.",
+     "tags": "[firm, protective, motherly, angry]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Eee, sonra para nasıl kazancaz? Tiktokta slaym mı yapcaz, yapay zeka animasyonu mu paylaşcaz?",
+     "tags": "[sarcastic, sassy, eye roll]"
+    },
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Animasyon işi kazandırmıyo!",
+     "tags": "[shouting from outside, deadpan, passing by]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Anne, bana güven. Git.",
+     "tags": "[sincere, soft, reassuring]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Tamam.",
+     "tags": "[reluctant, sighing]"
+    }
+   ]
+  }
+ ]
+}

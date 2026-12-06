@@ -1,0 +1,149 @@
+# Görüntü kalite rehberi (2D motor) — her parçada ZORUNLU
+
+> Kaynak: görüntü yönetmeni alt ajanının B8–B12 ve Kırmızı Düğme çalışmaları (kod: `tools/b9_p36.py`, `b10_p1.py`, `b11_p1.py`, `b12_p*.py`; notlar: `docs/diziler/724/b12-p1-v2-senarist.md` §4b, `b12-p2-senarist.md` §4) + kullanıcının tüm düzeltmeleri.
+> Amaç: bu kaliteyi alt ajan çalıştırmadan, her oturumda aynı seviyede üretmek. Teknikler `tools/hareket.py` içinde hazır fonksiyon olarak durur; yeni parça üreteci bu kütüphaneyi kullanır.
+
+## 1. Ölü an yok
+- Hiçbir bekleme **1,2 sn**'yi, hiçbir çekim **3 sn**'yi hareketsiz geçmez. Sessizlikte bile küçük bir şey olur: yutkunma, göz kırpma, saç ucu, gölge, eşyanın sallanması.
+- Her orta ve yakın çekimde sürekli ince bir yaşam katmanı vardır: 3–5 sn'de bir göz kırpma, nefesle omuz, saç salınımı. Ayakta duran herkese `"dogal": 1` verilir (`hareket.karakter()` bunu otomatik yapar).
+- **Dinleyen boş kalmaz:** biri konuşurken dinleyen her ~1,5 sn'de bir tepki verir (göz kırpma, yutkunma, baş eğme, kaş). Dinleyenin yüzü çoğu zaman en önemli karedir (`hareket.dinle()`).
+- Görsel değişim 2–4 sn'de bir gelir: çekim değişimi, ifade, jest ya da kamera hareketi.
+
+## 2. Hareket ve oyunculuk
+- **Pozdan poza atlama yok.** Her jest en az 8 karelik (0,27 sn) yumuşak geçişle yapılır. Hazırlık (ters yöne küçük çekilme), aşma (hedefi biraz geçme) ve yerleşme olur (`hareket.jest()`).
+- **Önce gözler, sonra baş:** bir şeye dönerken bakış önce gider, baş 0,12 sn sonra yetişir (`hareket.don()`).
+- **Tepki zinciri:** irkilmede önce göz ve kaş (0–2 kare), sonra omuz ve baş (3–6 kare), en son eller (6–10 kare). Hepsi aynı karede olmaz.
+- **Duruş insan gibi:**
+  - Simetrik "takoz" duruş yok. Ağırlık tek ayakta olur, kalça o yana kayar, gövde ters yöne eğilir (`dogal`).
+  - Eller iki yanda kalıp gibi sarkmaz: bir el belde (`dirsekDis` ölçülü, ~0,6–1), öbürü gevşek ve hafif önde (`acik`, rig (±128, −436)).
+  - **"Kanat açan bodybuilder" yok:** ele belde dirsek gövdeden biraz açılır, abartılmaz. İki el birden belde yalnız diva/çıkışma anında olur.
+- **Eller göğüste birleşmez** (dua görüntüsü). Masada eller masanın üstünde, ayrı durur. Endişede tek el göğse ya da kola gider.
+- Konuşurken ayaklar ağırlık aktarır, el replik vurgusunda küçük bir jest yapar (her cümlede değil).
+
+## 3. Yürüyüş, giriş-çıkış
+- Adım küçük (bacak ±9,5°), tempo hızlı (`frame/4`), gövde adımda hafif iner-kalkar, kollar bacaklarla zıt sallanır. Bunlar motorda varsayılan.
+- **Ayak kayması yok:** ekran hızı ≈ adım hızı. Boyu 1200 olan bir karakter ≈ **330 px/sn** yürür; mesafe/süre buna uyar (`hareket.yuru()` süreyi kendisi hesaplar).
+- **Yaylanma yok** (kullanıcı): gövde adımda en fazla 3 birim iner-kalkar; karakter konumu yay/aşma eğrisiyle DEĞİL düz eğriyle ilerler (motorda `yer` yaysız).
+- Kalkış ve varış yumuşaktır: ilk ve son 0,2 sn'de yavaşlama, durunca ağırlık bir ayağa yerleşir.
+- Ayaklar yere batmaz, yerden süzülmez; her karakterin altında temas gölgesi vardır.
+- Derinlikte yürüyüşte (kameraya yaklaşma) boy ve y birlikte değişir; perspektif bozulmaz.
+
+## 4. Kamera ve kurgu
+- **Her çekimin başlangıç ve bitiş kadrajı vardır,** kamera aradan yavaşça kayar ya da iter. Sabit, ölü kamera yok (`hareket.kes()` + `hareket.it()`).
+- **Ölçek ritmi:** geniş (mekânı kurar) → orta (diyalog) → yakın (duygu) → çok yakın (şok/itiraf). Aynı ölçek art arda iki kez gelmez. Yakınlaşma yalnız duygu doruğunda, yavaş ve motive.
+- **Kurulum çekimi:** yeni mekâna her girişte önce genel çekim gelir, kim nerede gösterilir.
+- **Geçişler:**
+  - Ses görüntüden önce başlar (J-cut: zil, kapı, ortam 0,1–0,3 sn önce).
+  - Hareket üstünde kesilir: kalkarken, dönerken, kapı açılırken.
+  - Kesmeden önce ve sonra hareket yönü aynı olur.
+- 180° kuralı: aynı sahnede karakterlerin sağ/sol konumu değişmez.
+- Altyazı bandı (y 1050–1260 ekran) yüzü kapatmaz; yüz kadrajın üst-orta bölgesindedir.
+
+## 4b. Coğrafya ve kamera sınırı (B13 görüntü yönetmeni)
+- **Kadrajda dekor dışı siyah yok.** Kamera dekorun kenarını aşmaz (`b13_wc`'de motor `kadrajSinir` ile otomatik; titreme payı dahil). Yeni görünüm yazılırken aynı kural uygulanır.
+- **Bir mekân, bir kat planı.** Her mekânın kapıları, tezgâhı, depo/çıkışı tek bir planda sabittir; her çekimde karakterlerin bakış ve yürüyüş yönü bu plana uyar (depo arkadaysa başlar arkaya döner, giriş sağdaysa sesle sağa bakılır, çıkan kişi gerçek kapıdan çıkar). Aynı mekânı iki ayrı çizimle (ör. eski "kapı" ve "kasa" açıları) karıştırma.
+- **Market içi = yan dünyası** (`market724yan`, Inserts18 `yan`): karakterler metre cinsinden dünya konumunda (`yerW`), kamera çekim başına gerçek konum/hedef/odak (`yanKam`). Kadraj `hareket.yan_cek()` ile kurulur; boy, derinlik, üst üste binme ve 180° kendiliğinden doğru olur. Kat planı: `tools/b14_p4.py` başlığı.
+- **Kameranın içinden geçtiği kişi yok:** kameranın önünde/arkasında kalan karakter `gizle` ile kaldırılır (insert çekimi, POV).
+- **Film ölçekleri (büyük başlı çizgi):** rig ölçeği boy 800, dizden yukarı 1200, orta 1700, yakın 2500, çok yakın 3400 (`hareket.OLCEK_RIG`). Tekte öbür kişi ya tamamen içeride (kirli tek) ya tamamen dışarıda; yüzü kenarda yarım kalmaz.
+- **Yürüyen kişi duranın içinden geçmez:** yol ara noktayla (arkasından/önünden) dolanır.
+
+- **Replik çekim kesmesinde bölünmez** (kullanıcı: "mektubun tamamını okumuyor"): replik vuruşu sesin sonuna kadar sürer, görüntü kesmeleri insert içinde kurguyla yapılır. Üreteçler `hareket.vurus_sinirlari()` + `hareket.satir_kontrol()` kullanır.
+
+## 5. Uzuvlar, eşyalar, temas
+- Kol omuza, el bileğe kopuksuz bağlanır. Kollar çaprazlanmaz (kol koruması açık).
+- Kadraj kenarında uzuv yarım girmez: ya tam girer ya eklem hizasından kesilir.
+- **El-nesne teması:** tutulan şeyin üstüne parmaklar kapanır. El nesnenin içinden geçmez, havada durmaz. Kâğıdı kenarından tutar, başparmak üstte.
+- **Eşyalar yere ve masaya basar.** Sandalye bacakları zemine değer (salon: zemin y≈1610, sandalye `translate(x 80)`). Hiçbir eşya havada asılı kalmaz.
+- Oturan karakterin kalçası, sandalyesi ve dizleri aynı perspektiftedir. Masada oturanların dizleri masanın üstünden görünmez (salon: oturan `y≈1985`).
+- Büyük başlı çizgi oranları yüzünden yukarı kalkan kol yüzün üstünden geçmez; dışa açılır.
+- **Omuz hizasında açık avuç = el sallama.** Soru/açıklama jesti göğüs-bel hizasında, avuç yukarı (`avucIc`) yapılır; yanağa giden el `sirt` (el sırtı) pozundadır. Eğilen kişide el hedefleri gövdeyle döner (`elEgil`).
+- **İki karakter arası temas** (bilek tutma, el tutma, saç düzeltme) `hareket.yan_el_hedef()` ile hesaplanır: el gerçekten öbür kişinin bileğine/eline oturur.
+
+## 6. Karakter görünümü ve süreklilik
+- **Ece (B13 sonrası):**
+  - Sivilce YOK, ruj YOK. Yalnız fondöten verilir: `"mk": [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]]`.
+  - Saç açık ve dalgalı.
+  - Evde `ece_badi_b13`, dışarıda `ece_crop_etek` (beyaz crop + siyah pileli mini etek). Seyirci onu güzel ve şık görmek istiyor.
+- Gülmeyen sahnede "line" ağızlı duygular (`notr`, `yorgun`, `saskin`) hafif gülümseme verir. Yerine `soguk`, `supheli`, `uzgun`, `sok` kullanılır.
+- **Hikâye bilgisi sürekliliği** (kullanıcı): karakter bilmediği şeyi yazamaz/söyleyemez. Sabri, Ece'nin babası olduğunu BİLMİYORDU: mektup, not, eşya üzerinde "baban/kızım (babalık anlamında)" imzası yok; mektup yalnız "Sabri" diye imzalanır.
+- **Yazı yönü gerçek olsun** (kullanıcı, B13 P5: "AÇIK yazısı dışarıyı göstermeli"): dükkân tabelası gibi yazılar okunması gereken tarafa bakar; içeriden arka yüz (ters kelime) görünür, okunması gereken yüz için karşı açıdan kısa insert çekilir.
+- Kostüm, eşya ve yara sahneler arasında tutarlıdır. Vesikalık ve fotoğraflarda `kirpmaz` verilir (göz kapalı çıkmasın).
+
+## 7. Işık, renk, ses
+- Her sahnenin duygu rengi vardır: gece soğuk, akşam sıcak, iç mekânda motive kaynak (lamba, pencere, koridor floresanı).
+- Kontrast için iki kaynak kullanılır: örneğin oda gün batımı, koridor soğuk beyaz.
+- **Ses:**
+  - Her mekânın ortamı vardır (`ortam/…`).
+  - Şok anında ortam çekilir (zarf ile kısılır).
+  - Ayak sesleri yürüyüşle eşzamanlıdır.
+  - Vuruşta hit-stop, sarsıntı ve flaş kullanılır (`vur`).
+  - Ses −14 LUFS.
+
+## 7b. Ses seçimi (kullanıcı, 2 Aralık 2026)
+- (B13) Aynı darbeye üst üste katman koyma (whoosh + iki tokat yerine tek gerçek tokat). Korku vuruşu yerine sessizlik: ortam çekilir, küçük gerçek ses (kâğıt hışırtısı, kompresörün durması) duyulur.
+- **Efektlerde ElevenLabs öncelikli.** Kütüphanedeki ElevenLabs dışı sesler (sentez/CC0) az kullanılır; bazıları kötü duyuluyor. Kullanılırsa kısa, küçük ve yerinde olur (uzun döngüler, tiz sentez efektleri yok).
+- Yeni efekt gerekiyorsa `tools/elevenlabs.py efekt` ile kuru tahmin + üretim (bölüm kredi onayı içinde).
+
+## 1b. Doğaçlama (senarist yardımcısı)
+- Ölü sahne yok. Boşluklar yapmacıklıktan uzak, gerçek insan davranışından doğan komik doğaçlamalarla ya da korku unsurlarıyla (ses, gölge, eşya tepkisi) doldurulur. Anime efekti yok.
+
+## 8. Teslim öncesi kontrol listesi (render'dan ÖNCE)
+Her çekimin **başı, ortası ve sonu** küçük kontakta (`tools/kareler.mjs`) kontrol edilir:
+1. Eksik veya kopuk uzuv, havada el, yüze giren el, iç içe giren karakter var mı?
+2. Takoz duruş, göğüste birleşen eller, kanat açan dirsek var mı?
+3. Havada eşya var mı, sandalye ve ayak zemine basıyor mu?
+4. Yürüyüşte ayak kayıyor mu (hız ≈ 330 px/sn × boy/1200)?
+5. 1,2 sn'den uzun hareketsizlik var mı? Dinleyen tepki veriyor mu?
+6. Aynı ölçek art arda geliyor mu, kamera ölü mü?
+7. Görünüm doğru mu (sivilce, ruj, kostüm sürekliliği)?
+8. Altyazı yüzü kapatıyor mu, yazı telefonda okunur mu (≥44 px, ≥1,5 sn)? Ekrandaki belge/mektup ≥56 px, okunan satır soluk değil.
+9. Kadrajda dekor dışı siyah boşluk var mı? Kadraj kenarında yarım yüz var mı?
+10. Bakış ve yürüyüş yönü mekânın kat planına uyuyor mu (sesin geldiği yere bakılıyor mu, çıkan kişi kapıdan mı çıkıyor)?
+
+Video ancak bu kontrolden sonra render edilir. Her düzeltmede video gönderilmez; kontak sayfası yeterlidir (kullanıcı kararı).
+
+### Kullanıcı düzeltmesi (B13 P5, 3 Aralık 2026)
+- **Parça bağlantısı:** yeni parça bir öncekinin SON çekiminden (aynı kadraj, aynı konum, aynı duygu) açılır; video düzeyinde "köprü" eklemek bağlantı sayılmaz.
+- **Gerçek dünya mantığı:** kepenk dışarıdan, dış cephedeki anahtarla kapanır; karakter içeriden kepenk kapatmaz. Motive edilmemiş dönüş (gitmiş karakterin gece yarısı geri gelmesi) yok.
+- **Müşteri/olay dizileri** oldu bittiye getirilmez: her ziyaretçiye en az ~5 sn ve karşıdakinin bir tepkisi (ör. uyurgezerin gözünün önünde el sallamak).
+- Motor: `Market724DisBG` artık `kepenk`, `kepSars`, `anahtar`, `neon`, `tabelaDis` alır; `b13p5` `kepenkYok`, `p5tabela` `cerDis`/`kepUst`. Dış yürüyüşlerde mesafeyi kısa tut (`yuru` adım hızı ~0,5 m/sn).
+- **Sürekli ortam sesleri KISIK (kullanıcı, 3 Aralık 2026):** floresan uğultusu, yağmur, şehir, klima gibi baştan sona çalan sesler kulak tırmalıyordu
+  (−14 LUFS normalizasyonu sessiz anlarda onları da yükseltiyor). Sürekli ortam: ses 0,03–0,05 (yağmur en çok 0,07); vurgu gerekiyorsa yalnız kısa
+  bir zarfla (≤2 sn) yükselt. Replik aralarında ortam fark edilmemeli.
+
+## 9. FPS gerçekçi fener / vücut kamerası (B14, `src/studio/engine/fps15.tsx`, kind `b15_fps`)
+- **Geniş açı + mercek kusuru:** fıçı bükülmesi (feDisplacementMap), kenarda renk sapması, sensör greni (karanlıkta artar), siyah kaldırma, vinyet. Hızlı dönüşte yön bulanıklığı (yaw/pitch hızından). Bunlar yalnız POV'da; ters/alçak açıda da kalır ama hafif.
+- **Fener ışığı:** ekran koni maskesi = sıcak çekirdek + halka + yumuşak kenar (gerçek LED reflektörü). Işık 1/d² ile düşer ama **film eğrisiyle** sıkıştırılır (`tm(x)=1.25·(1−e^(−1.1x))`): yakın yüzey yumuşakça doyar, 4 m'deki yüzey hâlâ seçilir. Lineer ışık + tam pozlama uyumu kötüydü (karanlık koridor gri/düz görünüyordu, yakın zemin bembeyaz).
+- **Pozlama uyumu KISMİ:** `gain = (0.42/ortalama)^0.55`, 0,6–3 arası; geçmiş ~1 sn'nin ışın örnekleri. Her ışın örneği ≤1,1 ile kırpılır: yanındaki tek yakın yüzey (açık kapı kanadı) bütün odayı karartmasın. Yakın parlak yüzeye dönünce kısa "patlama" (≤0,6 opaklık).
+- **Fener hedefi = anlatım:** fener (kamera pitch + fenerYon) izleyicinin görmesi gerekene bakar: rehber cüce 1,5–2 m önündeyse pitch ~25–30°. Koni dışındaki her şey karanlıkta kalır; önemli figürü koni dışında bırakma.
+- **Kapılar:** kapalı kapının kanadı HER bölgeden çizilir (dükkân tarafı, koridor tarafı); kanatsız kapı aralığı kara delik gibi görünüyordu. Kapanan kapı kanadı kameranın süpürme alanındayken kapanmaz (yanından geçen kanat dev bir sütun gibi görünür).
+- **Duvar arkasındaki öz-ışıklı şeyler** (kırmızı gözler) yalnız kapı aralığından görünür: kapı aralığına kırpılır, kapı kapanınca kaybolur.
+- **Ters açıda 2B rig:** `ece` (`w`, `q`, `elR3/elL3` dünya noktası, `gor` penceresi). Rig `elGoreli` ise el hedefi ayak noktasına göre rig birimine çevrilir. `bak` yaw değeri ±0,1 mertebesidir (3 yazınca yüz kayboldu). Rig foreignObject içine KONMAZ (yüz parçaları kayıyordu); düz div.
+- **Geri dönüş (POV) kesmesinde** ters açı karakteri görünmez olmalı (`gor`); yoksa kamera karakterin kafasının içinden çeker.
+- **Cüce arkadan:** ten rengi daire yüz gibi okunuyordu; arkadan şapkanın kukuletası başı örter.
+- **Uzun nutuk:** satır süresi manifestteki `duration`'dan gelir; uzatılmış (yankılı) dosya kullanılınca `duration` da güncellenir, yoksa bütün kurgu kayar.
+
+## 10. Backrooms psikolojik korku (B14)
+- Korku **yanlışlıktan** gelir, efektten değil: göz hizasında priz, kolsuz kapı, kapı biçiminde derz, ters "Ş" ile ÇIKIŞ levhası, yanlış yöne düşen gölge, düşen tavan karosunun deliği. Hepsi gerçekçi ve sessiz; kamera onları gezerken bulur.
+- **Işık dili:** sarı duvar, nemli halı, floresan paneller (biri baştan ölü, biri ara sıra titrer). Kapı açılınca karanlık koridordan sarı ışığa pozlama patlaması; içeri girince fener kapatılır (artık gerek yok: rahatsız edici aydınlık).
+- **Figür:** sırtı dönük, kıpırtısız, oranları hafif yanlış (dizine inen kollar, dar omuz, uzun boyun, küçük baş, tek parça saç, iş yeleği). Yaklaşmaz, saldırmaz; yalnız orada durur. Çığlıktan sonra bile kıpırdamaz; kamera kaçınca yok olur.
+- **Ses:** sürekli vızıltı 0,03–0,05; fazladan bir ayak sesi (kendi adımından sonra); kapı mandalı kendiliğinden "tık". Patırtı tarafına hızlı çevirme (yön bulanıklığı) → sarkan, sallanan lamba + toz.
+- **Final:** lambalar uzaktan yakına sırayla söner (hızlanan aralık), en son tepedeki titrer ve söner; karanlıkta fener avuca iki kez vurulur, yanmaz (açılıştaki fener şakasının karanlık geri dönüşü). Ekran kararınca 3 sn yalnız ses.
+
+## 11. Gerçek 3D FPS (B14 v3, kullanıcı düzeltmesi 3 Aralık 2026)
+Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms iğrenç/geniş değil". Çözüm ve kurallar:
+- FPS/mekân sahneleri **gerçek 3D** (three.js, `@remotion/three`, `src/studio/engine/fps3d/`): `Sahne3D` (gölgeli ThreeCanvas, ACES), `Dunya3D` (depo, koridor, miting, kapılar, porselen cüceler), `Backrooms3D` (geniş Level 0, tohumlu duvarlar, panel ışıkları). Render `--gl=swangle`. Karo tabanlı düz SVG gölgelendirme KULLANILMAZ (kare kare görünür).
+- Dokular kodla, tohumlu (`doku.ts`): duvar kâğıdı, nemli halı, tavan karosu, beton, briket. Her karede aynı olmalı (rastgele tohumlu).
+- Fener = SpotLight (açı 0.85, yumuşak kenar 0.55) + "cookie" dokusu: küçük sıcak merkez + hafif halka + GENİŞ dış hale. Kullanıcı: "ışık çok dar, haleler etrafı aydınlatmıyor". Hale etrafı gerçekten aydınlatmalı.
+- Sekme ışığı: fenerin çarptığı yüzeyin renginde bir PointLight, yüzeyden kameraya doğru geri çekilmiş (yüzeye 35 cm'de durursa yüzeyi patlatır).
+- Yakın yüzey koruması: raycast **useLayoutEffect içinde** (Remotion render modunda `useFrame` ÇAĞRILMIYOR; render gövdesinde de sahne henüz boş). Kısma `max(0.14, (d/2.6)^1.5)`.
+- **Kullanıcı: "Kapkaranlık bir videoyu kimse izlemez."** Karanlık sahne bile okunur olmalı: pozlama ~1.9, depo hemisfer dolgusu 0.42, backrooms 0.34+. Korku karanlıkla değil, görünenle kurulur.
+- Kontrol karesi alırken kod değiştiyse `kareler.mjs ... --yeniden` (yoksa eski paket çekilir, değişiklik görünmez).
+- Kamera bir yüzeye 0.5 m'den yakın durmaz: fener ucu yüzeyin arkasına geçer, ekran kararır (kapı çarpması sonrası düzeltildi: Ece geri sıçrar).
+- Kodla yapılan 3D eller (silindir/küre) boru gibi duruyor: kullanılmaz; eller kadraj dışında kalır.
+- **Kullanıcı tercihi:** iyi tutmuş 2D sahne 3D'ye çevrilmez ("nutuk sahnesi sinematikti, dokunmasaydın"). B14'te miting kapısının açılışından kapı çarpana dek 2D (`uc3=0` aralığı), gerisi 3D.
+- Ters açıda karakter eli göğüs için y≈−610 (y≈−735 ağız/burun hizası: "burun karıştırıyor" gibi durur).
+- **Stereo pan (kullanıcı, 3 Aralık 2026):** izleyiciye göre: ekranın solundaki ses SOL hoparlörden gelir (ayna değil). Sabit güç pan: a=(p+1)π/4, L=cos a, R=sin a; p=−1 sol. Örnek: `tools/b15_ek_ses.py`. "Ense" sesleri: yakın, kuru, sert pan + 0,6 ms kulaklar arası gecikme.
+- Motorda `karakter()` el penceresi varsayılanı [−99, 99] sn: 99 sn'den sonraki sahnelerde `elLara/elRara` = [[−99, 999]] verilmeli (yoksa eller düşer).
+- **Diz çökme (kullanıcı, 3 Aralık 2026: "diz çöktüde dizinin üstü yok, dizi yok"):** `diz`=2 (tam çömelme) bacakları etek altında bırakıp görünmez yapar; dizler görünsün diye `diz`=1 (bir diz yerde, öbürü yukarıda) kullan. Çıplak bacaklı kıyafetlerde diz çökme bacağı artık ten rengi (rig düzeltildi; eskiden siyah görünüyordu).
+- Kamera izinde bir anda kesme gerekiyorsa ve önceki iz sonraki zamana uzanıyorsa `Iz.kes_ara()` kullan (önceki parçayla birebir aynı kalır; `kes` son eklenen değeri kopyalar, izi bozar).

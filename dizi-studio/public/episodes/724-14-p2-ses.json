@@ -1,0 +1,73 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p2-ses",
+ "episodeNo": 13,
+ "title": "B13 P2 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Topla şu odanı da, hazırlan. Avukat gelecek.",
+     "tags": "[stern, motherly, no-nonsense]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Divalar ayak işi yapmaz, tatlım.",
+     "tags": "[smug, haughty, diva, drawn out]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ben güzel diva döverim ama.",
+     "tags": "[dry, deadpan, threatening]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Tamammm, tamamm.",
+     "tags": "[whiny, annoyed, quick, no pause]"
+    },
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Merhabalaar!",
+     "tags": "[cheerful, warm, sing-song]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Avukat Bey?",
+     "tags": "[surprised, polite, clear]"
+    },
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Ben Berkay. Meslektaşız, Haydar Bey ile cenaze işlemleri için birkaç prosedürü halletmesi gerekti, ben geldim.",
+     "tags": "[charming, confident, clear articulation, smooth]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Sabri?",
+     "tags": "[shocked, breathless, whisper]"
+    }
+   ]
+  }
+ ]
+}

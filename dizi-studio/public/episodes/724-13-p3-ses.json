@@ -1,0 +1,115 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p3-ses",
+ "episodeNo": 12,
+ "title": "B12 P3 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Merhabaa!",
+     "tags": "[sing-song, sweet, fake cheerful]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Merhaba kızım.",
+     "tags": "[warm, friendly]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Merhaba teyzeciğim. Ece'nin arkadaşıyım, geçmiş olsun demeye geldim.",
+     "tags": "[sweet, fake polite]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Arkadaşım mııı?",
+     "tags": "[tense, suspicious, drawn out]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Hı hıı.",
+     "tags": "[playful, teasing]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Ben sizi yalnız bırakayım.",
+     "tags": "[kind, warm]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Naber fakir? Sabri'nin haberini aldın demek. Ha ha ha!",
+     "tags": "[mocking, then loud cackling laugh]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Naber fakir? Sabri'nin haberini aldın demek. Ha ha ha!",
+     "tags": "[sneering, evil laugh]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "O nasıl gülüş, at ağızlı?",
+     "tags": "[angry, disgusted]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Senle de bi hesabımız var.",
+     "tags": "[menacing, deep, ghostly whisper]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Ne oluyor?",
+     "tags": "[shocked, stunned]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Seni! Kodumun! Orospusu! Seni!",
+     "tags": "[furious, shouting each word with a punch, breathless]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Şıllık!",
+     "tags": "[out of breath, contemptuous]"
+    },
+    {
+     "type": "line",
+     "who": "kacan724",
+     "emotion": "notr",
+     "text": "Iıııh... burnum...",
+     "tags": "[groaning, nasal, hurt]"
+    }
+   ]
+  }
+ ]
+}

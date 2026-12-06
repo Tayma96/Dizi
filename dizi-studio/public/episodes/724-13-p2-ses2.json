@@ -1,0 +1,31 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p2-ses2",
+ "episodeNo": 12,
+ "title": "B12 P2 düzeltme",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne? Kaybettiniz mi? Nasııı ya?",
+     "tags": "[confused, baffled, drawn out]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne? Kaybettiniz mi? Nasııı ya?",
+     "tags": "[stunned disbelief]"
+    }
+   ]
+  }
+ ]
+}

@@ -21,28 +21,41 @@ const kfS = (k: number[][] | undefined, t: number, d: number[]): number[] => {
   }
   return k[k.length - 1].slice(1);
 };
-const KOL: CuceKol[] = ["yan", "yukari", "sus", "uzan"];
+const KOL: CuceKol[] = ["yan", "yukari", "sus", "uzan", "mektup", "parmak"];
 /** px / m (derinlikte) */
 const pxm = (X: number, Y: number, Z: number) => Math.abs(yanP(X, Y + 0.5, Z)[1] - yanP(X, Y - 0.5, Z)[1]);
 
 export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number }[] => {
-  const L = (p.cuceler ?? []) as { v: number; w: number[][] }[];
+  const L = (p.cuceler ?? []) as { v: number; w: number[][]; kol?: [number, string][]; yon?: number[][]; karanlik?: number; bit?: number }[];
   const out: { n: React.ReactNode; X: number; Z: number }[] = [];
   L.forEach((c, i) => {
-    if (!c.w?.length || tg < c.w[0][0]) return;
-    const [X, Z, kafa, kolF, hiz, egil] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0]);
+    if (!c.w?.length || tg < c.w[0][0] || tg >= (c.bit ?? 1e9)) return;
+    const [X, Z, kafa, kolF, hiz, egil, hav0] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0, 0]);
+    const hav = hav0 ?? 0;   // B13 P5: 7. değer = yerden yükseklik (m; kasaya/tezgâha çıkma)
     if (yanD(X, Z, 0.25) < 0.7) return;
-    const [x, y] = yanP(X, 0, Z);
-    const s = (pxm(X, 0.25, Z) * 1.9) / 1000;           // rig birimi → px; cüce ≈ 0,58 m
-    const k0 = Math.max(0, Math.min(3, Math.floor(kolF))), k1 = Math.min(3, k0 + 1);
+    const [x, y] = yanP(X, hav, Z);
+    const s = (pxm(X, hav + 0.25, Z) * 1.9) / 1000;           // rig birimi → px; cüce ≈ 0,58 m
+    // B13 P4: c.kol [[t, "poz"]] verilirse kol pozları sırayla ve 0,22 sn yumuşak geçişle (sayısal kol ara pozlardan geçmez)
+    let kA: CuceKol, kB: CuceKol, kK: number;
+    if (c.kol?.length) {
+      let i = 0;
+      for (let j = 0; j < c.kol.length; j++) if (c.kol[j][0] <= tg) i = j;
+      kA = (i > 0 ? c.kol[i - 1][1] : c.kol[0][1]) as CuceKol; kB = c.kol[i][1] as CuceKol;
+      kK = i > 0 ? Math.max(0, Math.min(1, (tg - (c.kol[i][0] as number)) / 0.22)) : 1;
+    } else {
+      const k0 = Math.max(0, Math.min(3, Math.floor(kolF))), k1 = Math.min(3, k0 + 1);
+      kA = KOL[k0]; kB = KOL[k1]; kK = kolF - k0;
+    }
     const adim = tg * Math.PI * 2 * 2.4 + i * 0.9;
     out.push({
       X, Z,
       n: (
         <svg key={`cuce${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none",
+          // B13 P4: c.karanlik: karanlık depodan çıkarken önce kırmızı külah, sonra sakal belirir (kapı eşiğinde aydınlanır)
+          filter: c.karanlik ? `brightness(${(0.1 + 0.9 * Math.max(0, Math.min(1, (2.3 - Z) / 0.55))).toFixed(3)})` : undefined,
           clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
-          <g transform={`translate(${x} ${y}) scale(${s})`}>
-            <Cuce v={c.v} t={tg} adim={adim} hiz={hiz} kafa={kafa} kol={KOL[k0]} kol2={KOL[k1]} kolK={kolF - k0} egil={egil} />
+          <g transform={`translate(${x} ${y}) scale(${s * (c.yon ? kfS(c.yon, tg, [1])[0] : 1)} ${s})`}>
+            <Cuce v={c.v} t={tg} adim={adim} hiz={hiz} kafa={kafa} kol={kA} kol2={kB} kolK={kK} egil={egil} />
           </g>
         </svg>
       ),

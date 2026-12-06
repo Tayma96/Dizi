@@ -1,0 +1,45 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-ses",
+ "episodeNo": 13,
+ "title": "B13 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Napıyon mal.",
+     "tags": "[cold, flat, unimpressed, deadpan]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Napıyon mal.",
+     "tags": "[cold, tired, judging, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne kadar ayıp sultanım, dans ediyorum, katıl bana!",
+     "tags": "[caught, nervous laugh, then sassy and playful]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne kadar ayıp sultanım, dans ediyorum, katıl bana!",
+     "tags": "[embarrassed, defensive, then cheeky inviting]"
+    }
+   ]
+  }
+ ]
+}

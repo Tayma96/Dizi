@@ -419,7 +419,7 @@ const Sac: React.FC<{ v: number }> = ({ v }) => {
  * Tezgâhın arkasındaki dar koridor (x -0.9..0.9, z 0..6); sol duvarda depo kapısı (z 3.0..3.9, açık).
  * Depo odası (x -5.5..-0.9, z 1..6): metal raflar, koliler, eski radyo, sallanan çıplak ampul.
  * Yaratık depo ortasında, SIRTI kapıya dönük, dizlerine abanmış twerk atıyor (twerk 0..1 şiddet). */
-const SahneDepo: React.FC<{ c: Cam; t: number; f: number; twerk: number; radyo: number; y: Prm; kacis?: boolean; ara?: React.ReactNode; koli?: number; siluet?: KF; aslan?: number[] }> = ({ c, t, f, twerk, radyo, y, kacis, ara, koli, siluet, aslan }) => {
+const SahneDepo: React.FC<{ c: Cam; t: number; f: number; twerk: number; radyo: number; y: Prm; kacis?: boolean; ara?: React.ReactNode; koli?: number; siluet?: KF; aslan?: number[]; karanlik?: boolean; kapi?: number; ordu?: Prm }> = ({ c, t, f, twerk, radyo, y, kacis, ara, koli, siluet, aslan, karanlik, kapi, ordu }) => {
   const el: React.ReactNode[] = [];
   const q = (pts: V3[], renk: string, key: string, op = 1) => {
     const p = poly(c, pts);
@@ -460,12 +460,22 @@ const SahneDepo: React.FC<{ c: Cam; t: number; f: number; twerk: number; radyo: 
   q([[kx0 + 0.005, 0, 2.94], [kx0 + 0.005, 0, 3.0], [kx0 + 0.005, 2.16, 3.0], [kx0 + 0.005, 2.16, 2.94]], "#5a6066", "kk1");
   q([[kx0 + 0.005, 0, 3.9], [kx0 + 0.005, 0, 3.96], [kx0 + 0.005, 2.16, 3.96], [kx0 + 0.005, 2.16, 3.9]], "#5a6066", "kk2");
   q([[kx0 + 0.005, 2.1, 2.94], [kx0 + 0.005, 2.1, 3.96], [kx0 + 0.005, 2.16, 3.96], [kx0 + 0.005, 2.16, 2.94]], "#5a6066", "kk3");
-  q([[kx0, 0, 3.9], [kx0 - 0.85, 0, 3.6], [kx0 - 0.85, 2.1, 3.6], [kx0, 2.1, 3.9]], "#4a5056", "kanat");
+  {
+    // B14: kapı açısı (0 kapalı, duvar düzleminde .. 1 içeri ~70° açık); verilmezse eski sabit açık kanat
+    const th = (kapi === undefined ? 1 : kapi) * 1.23;
+    const ex = kx0 - 0.9 * Math.sin(th), ez = 3.9 - 0.9 * Math.cos(th);
+    q([[kx0, 0, 3.9], [ex, 0, ez], [ex, 2.1, ez], [kx0, 2.1, 3.9]], "#4a5056", "kanat");
+    if (kapi !== undefined && kapi < 0.98) {
+      const hx = kx0 + (ex - kx0) * 0.86 + 0.03, hz = 3.9 + (ez - 3.9) * 0.86;
+      q([[hx, 0.98, hz], [hx, 0.98, hz + 0.14], [hx, 1.02, hz + 0.14], [hx, 1.02, hz]], "#c8ccd0", "kanat");
+      q([[kx0 + (ex - kx0) * 0.3 + 0.01, 1.45, 3.9 + (ez - 3.9) * 0.3], [kx0 + (ex - kx0) * 0.7 + 0.01, 1.45, 3.9 + (ez - 3.9) * 0.7], [kx0 + (ex - kx0) * 0.7 + 0.01, 1.62, 3.9 + (ez - 3.9) * 0.7], [kx0 + (ex - kx0) * 0.3 + 0.01, 1.62, 3.9 + (ez - 3.9) * 0.3]], "#e8e4d8", "kanat");
+    }
+  }
   // sallanan ampul + ışık konisi (depo)
   const sal = 0.18 * Math.sin(t * 2.2);
   const amp = toCam(c, [-3.2 + sal, 2.55, 3.45]);
   const isik: React.ReactNode[] = [];
-  if (amp[2] > NEAR) {
+  if (amp[2] > NEAR && !karanlik) {
     const [ax, ay] = proj(amp);
     const r = F / amp[2];
     const ust = toCam(c, [-3.2, bh, 3.45]);
@@ -793,7 +803,7 @@ const SahneDepo: React.FC<{ c: Cam; t: number; f: number; twerk: number; radyo: 
           <g clipPath="url(#depoBosluk)">
             {depo}
             <g style={{ mixBlendMode: "screen" }}>{isik}</g>
-            {ya}
+            {ordu ? orduCiz(c, t, ordu, false) : ya}
             {kanat}
           </g>
         </>
@@ -995,6 +1005,175 @@ const KacisKar: React.FC<{ p: Prm; c: Cam; t: number; f: number; fps: number }> 
   );
 };
 
+/* ------------------------------------------------------------------ B14 P1: DEPODA CÜCE ORDUSU (Ece'nin gözünden, fener ışığında)
+ * Cüceler sırtı kapıya (+x) dönük, depo duvarına (-x) bakar; önde sandığın üstünde lider (diktatör parodisi) kalabalığa ve kapıya
+ * yarı dönük nutuk atar. Kafalar gövde dönmeden 180° döner (a: 0 sırt .. 1 yüz kameraya); gözler kırmızı yanar (ayrı katman: karanlığın
+ * ÜSTÜNDE parlar). Çizim birimi cm (cüce ~68 cm), ayak orijinli. Hepsi kendi çizimimiz; gamalı haç vb. sembol YOK. */
+const CUCE_SAPKA = ["#c8302a", "#b02420", "#d43a2a", "#a8283a", "#c03a1e"];
+const CUCE_PALTO = ["#2f5aa8", "#2a6a4a", "#5a3a8a", "#2f4a88", "#3a6a7a"];
+const kolUc = (omuz: [number, number], yan: number, aci: number, boy = 17): [number, number] => {
+  const r = (aci * Math.PI) / 180;
+  return [omuz[0] + yan * Math.sin(r) * boy, omuz[1] + Math.cos(r) * boy];
+};
+const cuceBas = (o: Prm, t: number, gec: number) => Math.max(0, Math.min(1, kf1(o.bas as KF, t - gec, 0)));
+const FpsCuce: React.FC<{ a: number; renk: number; t: number; ofs: number }> = ({ a, renk, t, ofs }) => {
+  const th = Math.PI * (1 - a);
+  const R = 9;
+  const fx = R * Math.sin(th) * 0.85;
+  const vis = Math.max(0, Math.cos(th) + 0.15) / 1.15;
+  const nef = 0.4 * Math.sin(t * 2.1 + ofs);
+  const palto = CUCE_PALTO[renk % CUCE_PALTO.length], sapka = CUCE_SAPKA[renk % CUCE_SAPKA.length];
+  return (
+    <g>
+      <ellipse cx={0} cy={0} rx={17} ry={4} fill="#000" opacity={0.5} />
+      <ellipse cx={-6} cy={-2} rx={6} ry={3.5} fill="#3a2418" />
+      <ellipse cx={6} cy={-2} rx={6} ry={3.5} fill="#3a2418" />
+      <path d={`M -15 -4 L 15 -4 L 11 ${-30 + nef} L -11 ${-30 + nef} Z`} fill={palto} stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+      <rect x={-12.5} y={-18} width={25} height={3} fill="#4a2a14" />
+      {[-1, 1].map((sx) => (
+        <g key={sx}>
+          <path d={`M ${sx * 11} ${-29 + nef} Q ${sx * 15} -22 ${sx * 15} -15`} stroke={palto} strokeWidth={6} fill="none" strokeLinecap="round" />
+          <circle cx={sx * 15} cy={-13.5} r={3.4} fill="#e8c8a8" stroke={O} strokeWidth={0.8} />
+          <path d={`M ${sx * 8} -33 q ${sx * 4} 3 ${sx * 2} 7`} stroke="#f2f0ea" strokeWidth={4} fill="none" strokeLinecap="round" />
+        </g>
+      ))}
+      <circle cx={0} cy={-37 + nef} r={R} fill="#e6e2d8" stroke={O} strokeWidth={1} />
+      {vis > 0.02 ? (
+        <g>
+          <ellipse cx={fx} cy={-37.5 + nef} rx={R * 0.82 * vis + 0.5} ry={R * 0.8} fill="#efcfb4" />
+          <path d={`M ${fx - 7.5 * vis} ${-35 + nef} Q ${fx - 9 * vis} -24 ${fx} -19 Q ${fx + 9 * vis} -24 ${fx + 7.5 * vis} ${-35 + nef} Q ${fx} ${-31 + nef} ${fx - 7.5 * vis} ${-35 + nef} Z`} fill="#f4f2ec" stroke="#b8b4aa" strokeWidth={0.6} />
+          {vis > 0.3 ? <g>
+            <ellipse cx={fx - 3.1 * vis} cy={-39 + nef} rx={1.5 * vis} ry={1.3} fill="#120606" />
+            <ellipse cx={fx + 3.1 * vis} cy={-39 + nef} rx={1.5 * vis} ry={1.3} fill="#120606" />
+            <circle cx={fx * 1.08} cy={-36.2 + nef} r={1.9} fill="#e0a890" />
+          </g> : null}
+        </g>
+      ) : null}
+      <path d={`M -11 ${-40 + nef} Q 0 ${-44 + nef} 11 ${-40 + nef} L 2 ${-68 + nef} Q 0.5 ${-69.5 + nef} -1 ${-67.5 + nef} Z`} fill={sapka} stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+      <path d={`M -11 ${-40 + nef} Q 0 ${-44 + nef} 11 ${-40 + nef}`} stroke="#7a1410" strokeWidth={1.4} fill="none" />
+    </g>
+  );
+};
+/** lider: kalabalığa ve kapıya yarı dönük (yüz kameraya), diş fırçası bıyık, yana taranmış siyah perçem, haki palto; sakal YOK */
+const FpsLider: React.FC<{ t: number; kolR: number; kolL: number; duz: number; agiz: number; egil: number }> = ({ t, kolR, kolL, duz, agiz, egil }) => {
+  const fx = 2.2;
+  const omR: [number, number] = [-10.5, -29], omL: [number, number] = [10.5, -29];
+  const eR = kolUc(omR, -1, kolR), eL = kolUc(omL, 1, kolL);
+  const titre = agiz > 0.2 ? 0.5 * Math.sin(t * 40) : 0;
+  const el = (p: [number, number], om: [number, number], k: string) => {
+    const ang = Math.atan2(p[1] - om[1], p[0] - om[0]) * 180 / Math.PI;
+    return duz > 0.5 && k === "R"
+      ? <ellipse cx={p[0]} cy={p[1]} rx={5.2} ry={2.4} fill="#efd6c4" stroke={O} strokeWidth={0.8} transform={`rotate(${ang.toFixed(1)} ${p[0]} ${p[1]})`} />
+      : <circle cx={p[0]} cy={p[1]} r={3.6} fill="#efd6c4" stroke={O} strokeWidth={0.8} />;
+  };
+  return (
+    <g transform={`rotate(${egil.toFixed(2)} 0 0)`}>
+      <ellipse cx={0} cy={0} rx={15} ry={3.5} fill="#000" opacity={0.45} />
+      <ellipse cx={-5.5} cy={-2} rx={5.5} ry={3.5} fill="#1a1410" />
+      <ellipse cx={5.5} cy={-2} rx={5.5} ry={3.5} fill="#1a1410" />
+      <path d="M -14 -4 L 14 -4 L 10.5 -30 L -10.5 -30 Z" fill="#7a6a42" stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+      <path d="M 0 -30 L 0 -5" stroke="#5a4c2c" strokeWidth={1} />
+      {[-25, -19, -11].map((y) => <circle key={y} cx={1.6} cy={y} r={0.9} fill="#c8a850" />)}
+      <rect x={-12} y={-17.5} width={24} height={3} fill="#2a1a0e" />
+      <rect x={-1.8} y={-18} width={3.6} height={4} fill="#c8a850" stroke="#5a4a1a" strokeWidth={0.5} />
+      <path d="M -7 -30 L 0 -26 L 7 -30" stroke="#5a4c2c" strokeWidth={1.4} fill="none" />
+      <path d={`M ${omL[0]} ${omL[1]} L ${eL[0]} ${eL[1]}`} stroke="#7a6a42" strokeWidth={6} strokeLinecap="round" />
+      {el(eL, omL, "L")}
+      <g transform={`translate(0 ${titre.toFixed(2)})`}>
+        <circle cx={0} cy={-38} r={9} fill="#efd6c4" stroke={O} strokeWidth={1} />
+        <ellipse cx={-8.4} cy={-37.5} rx={1.6} ry={2.4} fill="#e2c0aa" stroke={O} strokeWidth={0.6} />
+        {/* yana taranmış siyah perçem (sağdan sola, alna düşer) */}
+        <path d={`M ${fx + 8.5} -43 Q ${fx + 1} -47 ${fx - 8} -40 Q ${fx - 7.5} -36.5 ${fx - 5.5} -37.2 Q ${fx - 1} -41.5 ${fx + 8.4} -40.5 Z`} fill="#121212" />
+        {/* çatık kaşlar */}
+        <path d={`M ${fx - 5.4} -41 L ${fx - 1.4} -39.6 M ${fx + 5} -41 L ${fx + 1.2} -39.6`} stroke="#121212" strokeWidth={1.1} strokeLinecap="round" />
+        <circle cx={fx - 3.2} cy={-38.4} r={1.05} fill="#120606" />
+        <circle cx={fx + 3.0} cy={-38.4} r={1.05} fill="#120606" />
+        <path d={`M ${fx + 0.2} -37.8 q 1.6 2.2 0.4 2.8`} stroke="#c09078" strokeWidth={0.9} fill="none" />
+        {/* diş fırçası bıyık */}
+        <rect x={fx - 2.3} y={-34.9} width={4.8} height={1.9} rx={0.4} fill="#121212" />
+        <ellipse cx={fx + 0.2} cy={-32.2} rx={2.3 + agiz * 0.6} ry={0.35 + agiz * 2.1} fill="#3a0a0a" />
+        <path d={`M -9 -43.5 Q 0 -47.5 9 -43.5 L 4 -66 Q 2.5 -67.5 1.4 -65.6 Z`} fill="#b82a22" stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+      </g>
+      <path d={`M ${omR[0]} ${omR[1]} L ${eR[0]} ${eR[1]}`} stroke="#7a6a42" strokeWidth={6} strokeLinecap="round" />
+      {el(eR, omR, "R")}
+    </g>
+  );
+};
+/** orduyu dünyaya yerleştirir; gozMod: yalnız kırmızı göz parıltıları (karanlığın üstündeki katman) */
+const orduCiz = (c: Cam, t: number, o: Prm, gozMod: boolean): React.ReactNode[] => {
+  const out: { d: number; n: React.ReactNode }[] = [];
+  const gozG = kf1(o.goz as KF, t, 0);
+  const cs = (o.cuceler ?? []) as number[][];
+  cs.forEach(([x, z, s, renk, gec], i) => {
+    const g = toCam(c, [x, 0, z]);
+    if (g[2] < 0.25) return;
+    const [sx, sy] = proj(g);
+    const k = (F / g[2]) * 0.01 * s;
+    const a = cuceBas(o, t, gec);
+    const d = g[2];
+    if (gozMod) {
+      if (gozG < 0.01 || a < 0.55) return;
+      const th = Math.PI * (1 - a), vis = Math.max(0, Math.cos(th) + 0.15) / 1.15, fx = 9 * Math.sin(th) * 0.85;
+      const nef = 0.4 * Math.sin(t * 2.1 + i);
+      const op = gozG * Math.min(1, (a - 0.55) / 0.25);
+      [-3.1, 3.1].forEach((ex, j) => {
+        const px = sx + (fx + ex * vis) * k, py = sy + (-39 + nef) * k;
+        out.push({ d, n: <g key={`g${i}${j}`}><circle cx={px} cy={py} r={k * 4.5} fill="#ff1a10" opacity={0.35 * op} filter="url(#ordGozBl)" /><circle cx={px} cy={py} r={k * 1.25} fill="#ff4a30" opacity={op} /><circle cx={px} cy={py} r={k * 0.5} fill="#ffe0d0" opacity={op} /></g> });
+      });
+      return;
+    }
+    out.push({ d, n: <g key={`c${i}`} transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${k.toFixed(4)})`}><FpsCuce a={a} renk={renk} t={t} ofs={i * 1.7} /></g> });
+  });
+  const L = o.lider as Prm | undefined;
+  if (L) {
+    const [lx, lz, kh] = [L.x as number, L.z as number, (L.kutu as number) ?? 0.45];
+    const g = toCam(c, [lx, kh, lz]);
+    if (g[2] > 0.25) {
+      const [sx, sy] = proj(g);
+      const k = (F / g[2]) * 0.01;
+      const d = g[2] + 0.01;
+      if (gozMod) {
+        const lg = kf1(L.goz as KF, t, 0);
+        if (lg > 0.01) [-3.2, 3.0].forEach((ex, j) => {
+          const px = sx + (2.2 + ex) * k, py = sy - 38.4 * k;
+          out.push({ d, n: <g key={`lg${j}`}><circle cx={px} cy={py} r={k * 4.5} fill="#ff1a10" opacity={0.35 * lg} filter="url(#ordGozBl)" /><circle cx={px} cy={py} r={k * 1.25} fill="#ff4a30" opacity={lg} /><circle cx={px} cy={py} r={k * 0.5} fill="#ffe0d0" opacity={lg} /></g> });
+        });
+      } else {
+        // ahşap sandık (3 yüz) + lider
+        const b = 0.32, kx = lx, kz = lz;
+        const yuz: V3[][] = [[[kx + b, 0, kz - b], [kx + b, 0, kz + b], [kx + b, kh, kz + b], [kx + b, kh, kz - b]],
+          [[kx - b, kh, kz - b], [kx + b, kh, kz - b], [kx + b, kh, kz + b], [kx - b, kh, kz + b]],
+          [[kx - b, 0, kz - b], [kx + b, 0, kz - b], [kx + b, kh, kz - b], [kx - b, kh, kz - b]],
+          [[kx - b, 0, kz + b], [kx + b, 0, kz + b], [kx + b, kh, kz + b], [kx - b, kh, kz + b]]];
+        const renk = ["#8a6438", "#a87c4a", "#76522c", "#76522c"];
+        const kut = yuz.map((pts, j) => { const p = poly(c, pts); return p ? <path key={`ks${j}`} d={p.d} fill={renk[j]} stroke="#3a2614" strokeWidth={1.5} /> : null; });
+        const cit = [0.15, 0.3].map((yy, j) => { const p = poly(c, [[kx + b + 0.002, yy, kz - b], [kx + b + 0.002, yy, kz + b], [kx + b + 0.002, yy + 0.02, kz + b], [kx + b + 0.002, yy + 0.02, kz - b]]); return p ? <path key={`kc${j}`} d={p.d} fill="#5a3c1e" /> : null; });
+        out.push({ d: d + 0.3, n: <g key="kutu">{kut}{cit}</g> });
+        out.push({ d, n: <g key="lider" transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${k.toFixed(4)})`}><FpsLider t={t} kolR={kf1(L.kolR as KF, t, 10)} kolL={kf1(L.kolL as KF, t, 10)} duz={kf1(L.duz as KF, t, 0)} agiz={kf1(L.agiz as KF, t, 0)} egil={kf1(L.egil as KF, t, 0)} /></g> });
+      }
+    }
+  }
+  return out.sort((p, q) => q.d - p.d).map((e) => e.n);
+};
+const kuralBosluk = (c: Cam) => poly(c, [[-0.9, 0, 3.0], [-0.9, 0, 3.9], [-0.9, 2.1, 3.9], [-0.9, 2.1, 3.0]]);
+/** Ece'nin sağ eli + el feneri (kadrajın sağ altından) */
+const FenerEl: React.FC<{ t: number; tit: number }> = ({ t, tit }) => {
+  const sx = 6 * Math.sin(t * 1.3) + tit * 6 * Math.sin(t * 47), sy = 5 * Math.sin(t * 1.7 + 1) + tit * 5 * Math.cos(t * 53);
+  return (
+    <g transform={`translate(${790 + sx} ${1600 + sy}) rotate(-28)`}>
+      <path d="M 40 520 L 70 120 Q 130 90 190 118 L 210 520 Z" fill="#f0c8a8" stroke={O} strokeWidth={6} />
+      <rect x={60} y={-150} width={110} height={300} rx={20} fill="#1e2024" stroke="#050506" strokeWidth={6} />
+      <rect x={48} y={-200} width={134} height={70} rx={16} fill="#2a2c32" stroke="#050506" strokeWidth={6} />
+      <ellipse cx={115} cy={-200} rx={62} ry={16} fill="#fff6dc" />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={66} y={-110 + i * 40} width={98} height={8} rx={4} fill="#34363c" />)}
+      <path d="M 50 60 Q 30 -10 66 -40 Q 110 -60 150 -36 Q 190 -10 182 70 Q 170 130 110 140 Q 56 136 50 60 Z" fill="#f0c8a8" stroke={O} strokeWidth={6} />
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${70 + i * 34} -44 q 10 -8 22 0`} stroke="#c89878" strokeWidth={4} fill="none" />)}
+      <path d="M 150 -36 Q 196 -60 200 -110 Q 196 -140 172 -128 Q 160 -80 140 -60" fill="#f0c8a8" stroke={O} strokeWidth={6} />
+      <ellipse cx={186} cy={-120} rx={10} ry={8} fill="#ff7fa6" stroke={O} strokeWidth={2} />
+    </g>
+  );
+};
+
 const B8Fps: React.FC<{ text?: string[] }> = ({ text }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1036,10 +1215,43 @@ const B8Fps: React.FC<{ text?: string[] }> = ({ text }) => {
             <radialGradient id="fpsYesil"><stop offset="0" stopColor="#40ff80" stopOpacity={0.35} /><stop offset="1" stopColor="#40ff80" stopOpacity={0} /></radialGradient>
             <radialGradient id="fpsNeon"><stop offset="0" stopColor="#ff2030" stopOpacity={0.7} /><stop offset="1" stopColor="#ff2030" stopOpacity={0} /></radialGradient>
           </defs>
-          {p.mekan === "depo" ? <SahneDepo c={cam} t={t} f={f} twerk={kf1(p.twerk, t, 0)} radyo={kf1(p.radyo, t, 0)} y={p.depoYaratik ?? {}} kacis={!!p.kacis} koli={p.koli} siluet={p.siluet} aslan={p.aslan ? kf(p.aslan, t, [0, -8.9, 0, 0, 0, 0, 1]) : undefined} ara={p.kacis ? <KacisKar p={p.kacis as Prm} c={cam} t={t} f={f} fps={fps} /> : null} /> : (
+          {p.mekan === "depo" ? <SahneDepo c={cam} t={t} f={f} karanlik={!!p.karanlik} kapi={p.kapiAci ? kf1(p.kapiAci, t, 0) : undefined} ordu={p.ordu} twerk={kf1(p.twerk, t, 0)} radyo={kf1(p.radyo, t, 0)} y={p.depoYaratik ?? {}} kacis={!!p.kacis} koli={p.koli} siluet={p.siluet} aslan={p.aslan ? kf(p.aslan, t, [0, -8.9, 0, 0, 0, 0, 1]) : undefined} ara={p.kacis ? <KacisKar p={p.kacis as Prm} c={cam} t={t} f={f} fps={fps} /> : null} /> : (
           <Sahne c={cam} t={t} f={f} yaratik={ya} yaratikGor={yaG} marketFlas={1} egik={kf1(p.yKafa, t, 0)} seg={kf1(p.ySeg, t, 0)} agiz={kf1(p.yAgiz, t, 0)} />)}
         </svg>
       </AbsoluteFill>
+      {p.karanlik ? (() => {
+        // B14: karanlık depo, tek ışık fener (konisi kamerayla gelir; titrer)
+        const kar = kf1(p.karanlik, t, 0);
+        const [fon, fx0, fy0] = kf(p.fener, t, [0, 540, 980]);
+        const tit = kf1(p.fenerTit, t, 0);
+        const flk = kf1(p.fenerSon, t, 1) * (tit > 0.5 && random(`fk${Math.floor(f / 2)}`) > 0.85 ? 0.55 : 1);
+        const ax = fx0 + 14 * Math.sin(t * 1.3) + tit * 10 * Math.sin(t * 47), ay = fy0 + 10 * Math.sin(t * 1.7 + 1) + tit * 8 * Math.cos(t * 53);
+        const on = fon * flk;
+        const bg = on > 0.02
+          ? `radial-gradient(ellipse 470px 520px at ${ax.toFixed(0)}px ${ay.toFixed(0)}px, rgba(0,0,0,${(kar * (1 - on) * 0.97).toFixed(3)}) 0%, rgba(0,0,0,${(kar * (1 - on * 0.72)).toFixed(3)}) 42%, rgba(1,1,4,${(kar * 0.975).toFixed(3)}) 78%)`
+          : `rgba(1,1,4,${(kar * 0.985).toFixed(3)})`;
+        const camT = { transform: `translate(${shX}px, ${shY}px) rotate(${roll}deg) scale(1.06)`, transformOrigin: "540px 960px", filter: blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : undefined };
+        const bos = kuralBosluk(cam);
+        return (
+          <>
+            <AbsoluteFill style={{ background: bg }} />
+            {on > 0.02 ? <AbsoluteFill style={{ background: `radial-gradient(ellipse 360px 400px at ${ax.toFixed(0)}px ${ay.toFixed(0)}px, rgba(255,226,170,${(0.12 * on).toFixed(3)}) 0%, rgba(255,226,170,0) 70%)`, mixBlendMode: "screen" }} /> : null}
+            {p.ordu && bos ? (
+              <AbsoluteFill style={camT}>
+                <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+                  <defs><clipPath id="ordGozClip"><path d={bos.d} /></clipPath><filter id="ordGozBl"><feGaussianBlur stdDeviation="6" /></filter></defs>
+                  <g clipPath="url(#ordGozClip)">{orduCiz(cam, t, p.ordu, true)}</g>
+                </svg>
+              </AbsoluteFill>
+            ) : null}
+            {kf1(p.fenerEl, t, 0) > 0.01 ? (
+              <AbsoluteFill style={{ transform: `translateY(${((1 - kf1(p.fenerEl, t, 0)) * 700).toFixed(0)}px)` }}>
+                <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}><FenerEl t={t} tit={tit} /><rect width={W} height={H} fill="#000" opacity={0.45 * kar} style={{ mixBlendMode: "multiply" }} /></svg>
+              </AbsoluteFill>
+            ) : null}
+          </>
+        );
+      })() : null}
       {/* sis/derinlik: ufukta soğuk sis bandı */}
 
       {/* eller (düşüş) */}

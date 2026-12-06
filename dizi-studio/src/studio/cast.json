@@ -2394,5 +2394,329 @@
   "earrings": "#d8b860",
   "blush": false,
   "mole": true
+ },
+ {
+  "id": "avukat724",
+  "name": "Avukat Haydar",
+  "role": "7/24 B12: Sabri'nin avukatı (yalnız telefonda sesi)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#c8916a",
+  "skinShade": "#ae7852",
+  "iris": "#6a8a4a",
+  "hair": {
+   "style": "buzz",
+   "color": "#2a1e18",
+   "shade": "#4a3a30"
+  },
+  "facialHair": "beard",
+  "outfit": {
+   "type": "tshirt",
+   "top": "#4a5638",
+   "topShade": "#3a442c",
+   "bottom": "#2a2a2e",
+   "shoes": "#3a2a1e"
+  },
+  "blush": false,
+  "scar": true
+ },
+ {
+  "id": "oyuncu724",
+  "name": "Berkay",
+  "role": "7/24: Berkay (kullanıcının kendisi; deve tüyü hırka, bej chino, kahve aviator)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#efc6a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2c1a",
+  "hair": {
+   "style": "kabarik",
+   "color": "#34261d",
+   "shade": "#22170f"
+  },
+  "facialHair": "kisaSakal",
+  "sakalYogun": 1.15,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "agirKapak": false,
+  "alinBen": true,
+  "outfit": {
+   "type": "cardigan",
+   "top": "#b08a5e",
+   "topShade": "#8a6a44",
+   "bottom": "#c9b48c",
+   "shoes": "#5a3620",
+   "accent": "#151517"
+  },
+  "blush": false,
+  "sakalRenk": "#5c4030",
+  "dolgunDudak": true,
+  "saat": "#3a2418",
+  "yakisikli": true,
+  "gercekci": true,
+  "gozlukStil": "aviator",
+  "gozlukCam": "#4a2a16",
+  "gozlukCerceve": "#b8964a"
+ },
+ {
+  "id": "oyuncu724_gozluksuz",
+  "name": "Berkay (gözlüksüz)",
+  "role": "7/24: Berkay, gözlüksüz",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#efc6a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2c1a",
+  "hair": {
+   "style": "kabarik",
+   "color": "#34261d",
+   "shade": "#22170f"
+  },
+  "facialHair": "kisaSakal",
+  "sakalYogun": 1.15,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "agirKapak": false,
+  "alinBen": true,
+  "outfit": {
+   "type": "cardigan",
+   "top": "#b08a5e",
+   "topShade": "#8a6a44",
+   "bottom": "#c9b48c",
+   "shoes": "#5a3620",
+   "accent": "#151517"
+  },
+  "blush": false,
+  "sakalRenk": "#5c4030",
+  "dolgunDudak": true,
+  "saat": "#3a2418",
+  "yakisikli": true,
+  "gercekci": true
+ },
+ {
+  "id": "ece_badi_b13",
+  "name": "Ece",
+  "role": "7/24 B13: ece_badi_guzel, sivilce YOK (kullanıcı)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "badi",
+   "top": "#1b1820",
+   "topShade": "#4a4458",
+   "bottom": "#f4a6c0",
+   "shoes": "skin",
+   "accent": "#ff6f9a"
+  },
+  "blush": true,
+  "sacToka": "#f6f4ee"
+ },
+ {
+  "id": "ece_sik",
+  "name": "Ece",
+  "role": "7/24 B13 P2: Ece hazırlanmış: pudra pembe askılı saten elbise, altın kemer, açık dalgalı saç, altın küpe; sivilce YOK; makyaj mk B",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "elbiseSik",
+   "top": "#e6a9b6",
+   "topShade": "#c98898",
+   "bottom": "#e6a9b6",
+   "shoes": "#e2bfa8",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_crop_etek",
+  "name": "Ece",
+  "role": "7/24 B13 aday: beyaz crop üst + siyah pileli mini etek, altın kemer",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "crop",
+   "alt": "etek",
+   "top": "#fbf7f2",
+   "topShade": "#e2dad0",
+   "bottom": "#1e1c24",
+   "shoes": "#1e1c24",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_crop_sort",
+  "name": "Ece",
+  "role": "7/24 B13 aday: pembe crop üst + yüksek bel açık kot şort",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "crop",
+   "alt": "sort",
+   "top": "#f2a0b8",
+   "topShade": "#d8849c",
+   "bottom": "#8fb0d8",
+   "shoes": "#f6f6f6",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "ece_mini",
+  "name": "Ece",
+  "role": "7/24 B13 aday: kırmızı-bordo saten mini elbise",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "longWavy",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "elbiseSik",
+   "mini": true,
+   "top": "#9a1e34",
+   "topShade": "#761428",
+   "bottom": "#9a1e34",
+   "shoes": "#1e1c24",
+   "accent": "#d8b060"
+  },
+  "blush": true,
+  "earrings": "#d8b060"
+ },
+ {
+  "id": "soluk724",
+  "name": "Soluk adam",
+  "role": "7/24 B13 P5: gece müşterisi; 80'lerden kalma kahverengi takım elbise, solgun ten, eski moda; sakıza altın lira öder ('Üstü kalsın.'); P5: kalın kahverengi 80'ler gözlüğü, solgun (solgun anahtarı)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e6dcd2",
+  "skinShade": "#c8bab0",
+  "iris": "#2e2014",
+  "hair": {
+   "style": "shortMale",
+   "color": "#8c8680",
+   "shade": "#6c6660"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#6a4a32",
+   "topShade": "#4e3624",
+   "bottom": "#5e422c",
+   "shoes": "#2a1e16",
+   "accent": "#d8cfa8"
+  },
+  "blush": false,
+  "glasses": "#6b5a4a"
+ },
+ {
+  "id": "uyurgezer724",
+  "name": "Uyurgezer",
+  "role": "7/24 B13 P5: gece müşterisi; çizgili pijamalı, gözleri kapalı uyurgezer, tezgâha deste deste para bırakır",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e8c4a4",
+  "skinShade": "#cca484",
+  "iris": "#3a2a1a",
+  "hair": {
+   "style": "shortMale",
+   "color": "#3a2a20",
+   "shade": "#4a3a2c"
+  },
+  "facialHair": "stubble",
+  "outfit": {
+   "type": "pijama",
+   "top": "#c8d8b0",
+   "topShade": "#9ab080",
+   "bottom": "#c8d8b0",
+   "shoes": "#7a5a40"
+  },
+  "blush": false
+ },
+ {
+  "id": "lider_cuce724",
+  "name": "Lider cüce",
+  "role": "7/24 B14 P1: depodaki cüce ordusunun lideri; diktatör parodisi (diş fırçası bıyık, yana taranmış siyah perçem, haki palto, gamalı haç YOK); sandığın üstünden Almanca nutuk atar; FPS sahnesinde kendi çizimi (Inserts19), rig kullanılmaz",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e6dcd2",
+  "skinShade": "#c8bab0",
+  "iris": "#2e2014",
+  "hair": {
+   "style": "shortMale",
+   "color": "#8c8680",
+   "shade": "#6c6660"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#6a4a32",
+   "topShade": "#4e3624",
+   "bottom": "#5e422c",
+   "shoes": "#2a1e16",
+   "accent": "#d8cfa8"
+  },
+  "blush": false,
+  "glasses": "#6b5a4a"
  }
 ]

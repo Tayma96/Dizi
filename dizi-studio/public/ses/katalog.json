@@ -741,6 +741,258 @@
   "loop": false,
   "desc": "ElevenLabs SFX: slow footsteps in hospital slippers on a polished floor while pushing an IV pole whose small wheel squeaks softly"
  },
+ "efekt/b13_altin": {
+  "file": "ses/efekt/b13_altin.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: single gold coin dropped onto a wooden shop counter, bright metallic ring and short spin, close"
+ },
+ "efekt/b13_ayakkabi": {
+  "file": "ses/efekt/b13_ayakkabi.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: man's leather shoes stepping from a stone landing onto a wooden floor, three steps, indoor"
+ },
+ "efekt/b13_bogaz": {
+  "file": "ses/efekt/b13_bogaz.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "ElevenLabs SFX: a man politely clearing his throat, short, soft, indoor"
+ },
+ "efekt/b13_depo_kol": {
+  "file": "ses/efekt/b13_depo_kol.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: metal door handle slowly pressed down from the other side, latch clicks, then handle released and springs back, quiet store at night"
+ },
+ "efekt/b13_dugme": {
+  "file": "ses/efekt/b13_dugme.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: plastic wall switch button pressed, single firm click, close"
+ },
+ "efekt/b13_fayans_adim": {
+  "file": "ses/efekt/b13_fayans_adim.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: a woman's flat shoes walking away on a tiled shop floor, five steps, fading, indoor"
+ },
+ "efekt/b13_floresan_tik": {
+  "file": "ses/efekt/b13_floresan_tik.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "ElevenLabs SFX: fluorescent ceiling tube flickers once with an electric buzz and a tiny click"
+ },
+ "efekt/b13_islak": {
+  "file": "ses/efekt/b13_islak.mp3",
+  "category": "efekt",
+  "duration": 5.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Long wet sputtering fart sequence with liquid splatter hitting a tiled bathroom floor, gross comedic, small tiled hospital restroom reverb"
+ },
+ "efekt/b13_islak2": {
+  "file": "ses/efekt/b13_islak2.mp3",
+  "category": "efekt",
+  "duration": 7.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Extremely loud, long, violent, wet diarrhea fart sequence: bubbling, sputtering, juicy squelching bursts one after another, liquid splattering hard onto a tiled bathroom floor, gross comedy, close and echoing in a small hospital restroom"
+ },
+ "efekt/b13_islak3": {
+  "file": "ses/efekt/b13_islak3.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Huge wet sloppy fart blasts with splashing liquid poop hitting tiles, several powerful sputtering bursts with short pauses between them, disgusting comedic, bathroom reverb"
+ },
+ "efekt/b13_kagit_titrek": {
+  "file": "ses/efekt/b13_kagit_titrek.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "ElevenLabs SFX: a sheet of paper trembling in a shaking hand, soft rustling, close up"
+ },
+ "efekt/b13_kaldirim": {
+  "file": "ses/efekt/b13_kaldirim.mp3",
+  "category": "efekt",
+  "duration": 1.6,
+  "loop": false,
+  "desc": "ElevenLabs SFX: two women walking on a city sidewalk at night, heels and flat shoes, few steps"
+ },
+ "efekt/b13_kapi_carp": {
+  "file": "ses/efekt/b13_kapi_carp.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: heavy public restroom door slamming shut hard, loud bang with short reverb in tiled bathroom"
+ },
+ "efekt/b13_kapi_gicirti": {
+  "file": "ses/efekt/b13_kapi_gicirti.mp3",
+  "category": "efekt",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: slow long creaking hinge of a heavy public restroom door opening slowly, tiled room echo, then soft spring close click"
+ },
+ "efekt/b13_kemer": {
+  "file": "ses/efekt/b13_kemer.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Slow metal belt buckle unbuckling then a trouser zipper going down, then trousers dropping to ankles, quiet tiled restroom"
+ },
+ "efekt/b13_kepenk_zorla": {
+  "file": "ses/efekt/b13_kepenk_zorla.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: electric roller shutter motor straining and stalling, steel slats shuddering and rattling under weight, metallic groan, indoor"
+ },
+ "efekt/b13_kompresor": {
+  "file": "ses/efekt/b13_kompresor.mp3",
+  "category": "efekt",
+  "duration": 0.7,
+  "loop": false,
+  "desc": "ElevenLabs SFX: refrigerator compressor stopping with a soft click, then silence, small shop at night"
+ },
+ "efekt/b13_kosar_adim": {
+  "file": "ses/efekt/b13_kosar_adim.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: five hurried footsteps of leather dress shoes running away on a tiled bathroom floor"
+ },
+ "efekt/b13_muhur": {
+  "file": "ses/efekt/b13_muhur.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: red wax seal on an envelope cracking, then a folded paper letter being opened, close up, quiet room"
+ },
+ "efekt/b13_neon": {
+  "file": "ses/efekt/b13_neon.mp3",
+  "category": "efekt",
+  "duration": 2.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: neon shop sign buzzing at night outdoors with one short flicker click"
+ },
+ "efekt/b13_otokapi": {
+  "file": "ses/efekt/b13_otokapi.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: supermarket automatic sliding glass door opening, soft electric motor hum and short air whoosh, indoor, realistic"
+ },
+ "efekt/b13_otokapi_kapan": {
+  "file": "ses/efekt/b13_otokapi_kapan.mp3",
+  "category": "efekt",
+  "duration": 1.3,
+  "loop": false,
+  "desc": "ElevenLabs SFX: supermarket automatic sliding glass doors closing, soft motor hum ending with a gentle rubber thud, realistic"
+ },
+ "efekt/b13_porselen_tik": {
+  "file": "ses/efekt/b13_porselen_tik.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: small porcelain figurine lightly tapping, a single delicate ceramic click, close up"
+ },
+ "efekt/b13_sic1": {
+  "file": "ses/efekt/b13_sic1.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Realistic close-up recording of a person with severe diarrhea on a toilet: long loud wet farts, bubbling, sputtering, liquid splashing, squelching, multiple explosive bursts, no music"
+ },
+ "efekt/b13_sic2": {
+  "file": "ses/efekt/b13_sic2.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Gross wet explosive fart, long and juicy with crackling bubbles, then splattering liquid diarrhea hitting a hard tiled floor, echoey public restroom, very loud and close"
+ },
+ "efekt/b13_sic3": {
+  "file": "ses/efekt/b13_sic3.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Comedic extremely wet sloppy farts, rapid sputtering brrrt sounds with liquid gurgling and splats, intense and long, bathroom acoustics"
+ },
+ "efekt/b13_sic4": {
+  "file": "ses/efekt/b13_sic4.mp3",
+  "category": "efekt",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Deep loud wet fart rumbling then a gushing liquid splatter and dripping on bathroom floor tiles, disgusting, realistic foley"
+ },
+ "efekt/b13_surunen_adim": {
+  "file": "ses/efekt/b13_surunen_adim.mp3",
+  "category": "efekt",
+  "duration": 4.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Slow uneven footsteps of old leather shoes on bathroom tiles: one step taps, the other foot drags and scrapes, eerie, quiet restroom reverb"
+ },
+ "efekt/b13_terlik": {
+  "file": "ses/efekt/b13_terlik.mp3",
+  "category": "efekt",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: house slippers walking on wooden parquet floor, a few calm steps, indoor apartment"
+ },
+ "efekt/b13_tiz_osuruk": {
+  "file": "ses/efekt/b13_tiz_osuruk.mp3",
+  "category": "efekt",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: A tiny short high-pitched squeaky fart, comedic, in a quiet tiled bathroom stall, close"
+ },
+ "efekt/b13_tokat": {
+  "file": "ses/efekt/b13_tokat.mp3",
+  "category": "efekt",
+  "duration": 0.5,
+  "loop": false,
+  "desc": "ElevenLabs SFX: single slap on the back of the head with an open palm, dry, short, indoor room"
+ },
+ "efekt/b13_topuk_dusus": {
+  "file": "ses/efekt/b13_topuk_dusus.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: woman in high heels drops from a height and lands on a tiled floor, two heel clacks and a stumble, close"
+ },
+ "efekt/b13_zil": {
+  "file": "ses/efekt/b13_zil.mp3",
+  "category": "efekt",
+  "duration": 1.3,
+  "loop": false,
+  "desc": "ElevenLabs SFX: old apartment door bell, a single ding dong chime, indoor"
+ },
+ "efekt/b13p3_dusus": {
+  "file": "ses/efekt/b13p3_dusus.mp3",
+  "category": "efekt",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "ElevenLabs SFX: A woman's body falling hard onto a hospital floor, thud with clothes rustle and a grunt-less impact"
+ },
+ "efekt/b13p3_tokat": {
+  "file": "ses/efekt/b13p3_tokat.mp3",
+  "category": "efekt",
+  "duration": 1.0,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Very loud sharp open-hand slap across a face, crisp smack, close, small room"
+ },
+ "efekt/b13p3_yumruk": {
+  "file": "ses/efekt/b13p3_yumruk.mp3",
+  "category": "efekt",
+  "duration": 0.8,
+  "loop": false,
+  "desc": "ElevenLabs SFX: Single meaty punch hitting a face, heavy thud with slight crunch, close, cartoon fight realistic foley"
+ },
  "efekt/b5_anten_hisirti": {
   "file": "ses/efekt/b5_anten_hisirti.mp3",
   "category": "efekt",

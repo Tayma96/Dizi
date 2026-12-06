@@ -1,0 +1,115 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p1-ses",
+ "episodeNo": 12,
+ "title": "B12 P1 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Siz dediniz ha. Bir şey olursa vebali sizin boynunuza.",
+     "tags": "[playful warning]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Siz dediniz ha. Bir şey olursa vebali sizin boynunuza.",
+     "tags": "[whispers, teasing]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Yok yok, ben almıyım, sağ ol.",
+     "tags": "[awkward polite refusal]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Yok yok, ben almıyım, sağ ol.",
+     "tags": "[nervous, fast]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Hı-hı.",
+     "tags": "[fake cough]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Kapı.",
+     "tags": "[embarrassed whisper]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ee ebenin ağı, artık burda da mı rahat yok?",
+     "tags": "[annoyed, shaky]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ee ebenin ağı, artık burda da mı rahat yok?",
+     "tags": "[grumbling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Yok... yapmaz...",
+     "tags": "[horrified whisper]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Iğğğğhhh!",
+     "tags": "[disgusted gagging]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğğh!",
+     "tags": "[gagging, about to vomit]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Öğğh!",
+     "tags": "[retching, nauseous]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Pislik be! Pislik! Pislik! Elini de yıkamadı!",
+     "tags": "[disgusted shouting]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Pislik be! Pislik! Pislik! Elini de yıkamadı!",
+     "tags": "[outraged, disgusted]"
+    }
+   ]
+  }
+ ]
+}

@@ -847,7 +847,7 @@ const HastaneArka: React.FC<{ kay?: number; perde?: boolean }> = ({ kay = 0, per
   </g>
 );
 /** raylı perde paneli (plili), x0..x1 arası */
-const PerdePanel: React.FC<{ x0: number; x1: number; y0?: number; y1?: number; renk?: string }> = ({ x0, x1, y0 = 120, y1 = 1700, renk = "#5f9e9c" }) => {
+export const PerdePanel: React.FC<{ x0: number; x1: number; y0?: number; y1?: number; renk?: string }> = ({ x0, x1, y0 = 120, y1 = 1700, renk = "#5f9e9c" }) => {
   const n = Math.max(2, Math.round((x1 - x0) / 70));
   return (
     <g>
@@ -1192,7 +1192,7 @@ const PerdeP: React.FC<{ x0: number; x1: number; y0: number; y1: number; renk: s
   );
 };
 /** monitör ekranı (yerel 0..w x 0..h): EKG (bip listesiyle), nabız, SpO2; ritim durunca düz çizgi, kırmızı alarm (sessiz) */
-const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number; alarmYok?: boolean; sari?: boolean }> = ({ tg, bip, dur, w = 420, h = 280, alarmYok, sari }) => {
+export const Monitor3: React.FC<{ tg: number; bip: number[]; dur: number[]; w?: number; h?: number; alarmYok?: boolean; sari?: boolean }> = ({ tg, bip, dur, w = 420, h = 280, alarmYok, sari }) => {
   const [d0, d1] = dur;
   const durdu = tg >= d0 && tg < d1;
   const pts: string[] = [];
@@ -1629,7 +1629,7 @@ export const hemsireYer = (p: Prm, tg0: number): number[] | null => {
   const [x, y] = yansit(v);
   return [x, y, (1.66 * 860) / v[2] / 0.98];
 };
-const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number; hem?: KarCiz | null }> = ({ p, tg0, f, hem }) => {
+export const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number; hem?: KarCiz | null }> = ({ p, tg0, f, hem }) => {
   const { tg, cz, faz, bas, F, kam, yansit } = korKam(p, tg0);
   const NEAR = 0.12;
   const poly = (pts: V3[]): string | null => {
@@ -1796,8 +1796,8 @@ const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number; hem?: KarCiz | null
         {/* zeminde parlak cila yansıması (lamba bantları) */}
         {LAMBALAR.filter(([, on]) => on).map(([lz], i) => { const a2 = nok(0, ZEM, lz - 1.2), b2 = nok(0, ZEM, lz + 1.2); return a2 && b2 ? <path key={i} d={`M ${a2.p[0] - 0.25 * a2.s} ${a2.p[1]} L ${a2.p[0] + 0.25 * a2.s} ${a2.p[1]} L ${b2.p[0] + 0.25 * b2.s} ${b2.p[1]} L ${b2.p[0] - 0.25 * b2.s} ${b2.p[1]} Z`} fill="#dff2ea" opacity={0.1} filter="url(#p4bl2)" /> : null; })}
       </svg>
-      {/* ön plan: Ece'nin bedeni */}
-      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+      {/* ön plan: Ece'nin bedeni (B12 P1: govdeYok = 2D koridor çekimi) */}
+      {p.govdeYok ? null : <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
         <g transform={`translate(${rx2 + 60 * asKay} ${ritim * 0.6}) rotate(${-3 + rx2 * 0.1} 860 1920)`} opacity={1 - asKay}>
           <rect x={846} y={-40} width={18} height={1980} fill="#9aa2a8" />
           <rect x={852} y={-40} width={4} height={1980} fill="#e8eef0" opacity={0.6} />
@@ -1810,7 +1810,7 @@ const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number; hem?: KarCiz | null
         {rail > 0.01 && railP ? <g opacity={cl(rail * 2)} transform={`translate(${-200 * (1 - rail)} ${120 * (1 - rail)})`}><FpsKavra x={railP[0]} y={railP[1]} s={Math.min(1.4, railP[2])} sol yatay /></g> : null}
         {uzan[0] > 0.01 ? (() => { const H: V2 = [uzan[1], uzan[2]]; const S: V2 = [-120, 2160]; const M: V2 = [(S[0] + H[0]) / 2 - 60, (S[1] + H[1]) / 2 + 90]; const ang = Math.atan2(H[1] - M[1], H[0] - M[0]); return <g opacity={cl(uzan[0] * 3)}><path d={uzuvYol(S, M, [H[0] - Math.cos(ang) * 40, H[1] - Math.sin(ang) * 40], 300, 104)} fill="#f0c8a8" stroke="#2b1d1a" strokeWidth={6} /><path d={uzuvYol(S, [S[0] + (M[0] - S[0]) * 0.35, S[1] + (M[1] - S[1]) * 0.35], [S[0] + (M[0] - S[0]) * 0.55, S[1] + (M[1] - S[1]) * 0.55], 330, 250)} fill="#9cc4dc" stroke="#2b1d1a" strokeWidth={6} /><path d={`M ${M[0] + 20} ${M[1] - 10} q 30 10 50 34`} stroke="#d8a888" strokeWidth={5} fill="none" opacity={0.7} /><El H={H} ang={ang} w={128} ten="#f0c8a8" poz="acik" oje="#e6b4a2" /></g>; })() : null}
         {wcEl > 0.01 && wcP ? (() => { const H: V2 = [wcP.p[0] + 20, wcP.p[1] + 20]; const S: V2 = [1220, 2180]; const M: V2 = [(S[0] + H[0]) / 2 + 70, (S[1] + H[1]) / 2 + 80]; const ang = Math.atan2(H[1] - M[1], H[0] - M[0]); const sk = kf1(p.wcKol, tg0, 0) * 22; return <g opacity={cl(wcEl * 3)} transform={`translate(${140 * (1 - wcEl)} ${220 * (1 - wcEl)}) rotate(${sk * 0.4} ${H[0]} ${H[1]})`}><path d={uzuvYol(S, M, [H[0] - Math.cos(ang) * 40, H[1] - Math.sin(ang) * 40], 300, 104)} fill="#f0c8a8" stroke="#2b1d1a" strokeWidth={6} /><path d={uzuvYol(S, [S[0] + (M[0] - S[0]) * 0.35, S[1] + (M[1] - S[1]) * 0.35], [S[0] + (M[0] - S[0]) * 0.55, S[1] + (M[1] - S[1]) * 0.55], 330, 250)} fill="#9cc4dc" stroke="#2b1d1a" strokeWidth={6} /><El H={H} ang={ang} w={122} ten="#f0c8a8" poz="tut" oje="#e6b4a2" ayna /></g>; })() : null}
-      </svg>
+      </svg>}
     </div>
   );
 };

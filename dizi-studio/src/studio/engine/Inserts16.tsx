@@ -105,7 +105,7 @@ const ikDogal = (S0: V2, T0: V2, L1: number, L2: number, merkezX: number): { E: 
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje }) => {
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string; elAci?: number; elOlcek?: number; elYaw?: number }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje, elAci, elOlcek = 1, elYaw }) => {
   // düz kemikler + yumuşak dirsek: üst kol ve ön kol düz, yalnız dirsek yuvarlatılır (tek eğri "makarna kol" olmaz, boy korunur)
   const l1 = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, l2 = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1;
   const r = Math.min(l1, l2) * 0.28;
@@ -119,7 +119,17 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
-      <El H={H} ang={ang} w={w * 0.82} ten={el} poz={poz} ayna={ayna} oje={oje} />
+      {elYaw !== undefined ? (() => {
+        // B13: dik el (başparmak üstte), parmaklar kameraya doğru; elYaw: yukarıdan bakışta dönüş (derece, + = parmaklar ekranın sağına).
+        // Avuç ekranın soluna bakar: parmaklar sağa dönünce avuç içi, sola dönünce elin sırtı görünür; parmak boyu izdüşümle kısalır.
+        const sn = Math.sin((elYaw * Math.PI) / 180);
+        const yon = sn >= 0 ? 1 : -1;
+        return (
+          <g transform={`translate(${H[0].toFixed(1)} ${H[1].toFixed(1)}) scale(${yon} 1) translate(${(-H[0]).toFixed(1)} ${(-H[1]).toFixed(1)})`}>
+            <El H={H} ang={((elAci ?? 0) * Math.PI) / 180} w={w * 0.82 * elOlcek} ten={el} poz={sn >= 0 ? "avucIc" : "sirt"} oje={oje} boy={Math.max(0.24, Math.abs(sn))} />
+          </g>
+        );
+      })() : <El H={H} ang={elAci !== undefined ? (elAci * Math.PI) / 180 : ang} w={w * 0.82 * elOlcek} ten={el} poz={poz} ayna={ayna} oje={oje} />}
     </g>
   );
 };
@@ -253,6 +263,41 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <ellipse cx={0} cy={-58} rx={16} ry={12} fill="#c88a40" stroke={O} strokeWidth={2.5} />
       </g>
     );
+  if (n === "termos")  // B13 P5: annenin çay termosu (gövdesinden kavranır; paslanmaz çelik, kırmızı kapak)
+    return (
+      <g transform={tr}>
+        <rect x={-26} y={-120} width={52} height={190} rx={14} fill="#b8c0c8" stroke={O} strokeWidth={3.5} />
+        <rect x={-20} y={-112} width={10} height={170} rx={5} fill="#ffffff" opacity={0.45} />
+        <rect x={-30} y={-160} width={60} height={44} rx={10} fill="#c0282a" stroke={O} strokeWidth={3.5} />
+        <path d="M -26 -40 H 26 M -26 20 H 26" stroke="#7a828a" strokeWidth={2.5} />
+      </g>
+    );
+  if (n === "fenerKapali" || n === "fenerYuz")  // B14 (724-15): sönük fener (mercek koyu) / yüze dönük yanan fener (mercek yukarı-içe, parlar)
+    return (
+      <g transform={`${tr}${n === "fenerYuz" ? " rotate(-38)" : ""}`}>
+        <rect x={-17} y={-110} width={34} height={150} rx={8} fill="#1e2024" stroke={O} strokeWidth={3} />
+        <rect x={-23} y={-140} width={46} height={36} rx={8} fill="#2a2c32" stroke={O} strokeWidth={3} />
+        <ellipse cx={0} cy={-140} rx={19} ry={6} fill={n === "fenerYuz" ? "#fffdf6" : "#55575c"} />
+        {[0, 1, 2].map((i) => <rect key={i} x={-14} y={-80 + i * 26} width={28} height={6} rx={3} fill="#3a3c42" />)}
+      </g>
+    );
+  if (n === "fener")  // B14: el feneri (gövdeden kavranır, mercek yukarıda); yanıkken mercek parlar
+    return (
+      <g transform={tr}>
+        <rect x={-17} y={-110} width={34} height={150} rx={8} fill="#1e2024" stroke={O} strokeWidth={3} />
+        <rect x={-23} y={-140} width={46} height={36} rx={8} fill="#2a2c32" stroke={O} strokeWidth={3} />
+        <ellipse cx={0} cy={-140} rx={19} ry={6} fill="#fff2cc" />
+        {[0, 1, 2].map((i) => <rect key={i} x={-14} y={-80 + i * 26} width={28} height={6} rx={3} fill="#3a3c42" />)}
+      </g>
+    );
+  if (n === "altin")  // B13 P5: Cumhuriyet altını (başparmakla işaret parmağı arasında)
+    return (
+      <g transform={tr}>
+        <circle cx={0} cy={-26} r={20} fill="#e8b830" stroke="#7a5a10" strokeWidth={3} />
+        <circle cx={0} cy={-26} r={13} fill="none" stroke="#b88a18" strokeWidth={2} />
+        <path d="M -9 -36 L -3 -40" stroke="#fff6c0" strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
   if (n === "deste")  // B10 P4: bantlı deste (orijin = kavrayan el, destenin ortası)
     return (
       <g transform={tr}>
@@ -296,6 +341,19 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -30 -8 H 30" stroke="#3a2010" strokeWidth={2.5} />
         <path d="M -28 -26 H 28" stroke="#8a5a38" strokeWidth={2} strokeDasharray="4 3" />
         <rect x={-22} y={-38} width={30} height={12} rx={2} fill="#2f6fd0" stroke={O} strokeWidth={2} />
+      </g>
+    );
+  if (n === "zarf" || n === "mektupAcik")  // B13 P4: Sabri'nin zarfı (kırmızı mühürlü) / açılmış mektup (el yazısı satırlar)
+    return (
+      <g transform={tr}>
+        {n === "zarf" ? <>
+          <path d="M -42 -52 H 42 V -2 H -42 Z" fill="#f4eddc" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M -42 -52 L 0 -24 L 42 -52" stroke={O} strokeWidth={2.5} fill="none" />
+          <circle cx={0} cy={-24} r={7} fill="#a82218" stroke={O} strokeWidth={2} />
+        </> : <>
+          <path d="M -40 -96 H 40 V 4 H -40 Z" fill="#fbf7ea" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+          {[-80, -66, -52, -38, -24, -10].map((y, i) => <path key={i} d={`M -30 ${y} q 8 -4 16 0 t 16 0 t 16 0 t ${i % 2 ? 6 : 14} 0`} stroke="#2a3a7a" strokeWidth={2.2} fill="none" />)}
+        </>}
       </g>
     );
   if (n === "kart" || n === "kartKirik")  // B9: kredi kartı (kirik: bir köşesi ısırılmış, diş izi)
@@ -486,18 +544,41 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   }
   // B11 P2: iris rengi geçersiz kılma (POV'da ışıkla maviye dönen gözler): iris [[t, renk|null]]
   if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
+  // B12 P1: ayakkabı/terlik geçersiz kılma (q.terlik = renk)
+  if (q.terlik) look = { ...look, terlik: q.terlik as string };
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
   const kf1 = (k: KF | undefined, t: number, d: number) => kf(k, t, [d])[0];
   const kfD1 = (k: KF | undefined, t: number, d: number) => kfDuz(k, t, [d])[0];
-  const [x, y, size] = kf(q.yer, tg, [540, 1850, 1200]);
+  const [x0, y, size] = kfDuz(q.yer, tg, [540, 1850, 1200]);   // konum yaysız: yay aşması yürürken zıplatıyordu (kullanıcı: "yaylana yaylana")
   if (size <= 1) return null;
   const S = size / 1000;
+  // DOĞAL DURUŞ (B13, opt-in q.dogal = güç ~1): ayakta dururken ağırlık yavaşça bir ayaktan ötekine geçer (kalça o yana kayar,
+  // yük almayan bacak hafif açılır, gövde ters yöne eğilir), baş ve bakış küçük kıpırtılar yapar, eller donmaz.
+  // Yürürken/koşarken/otururken kapalı; yürüyüş bitince 0,6 sn'de yumuşakça başlar. q.bacakRot verilmişse bacaklara dokunmaz.
+  let dg = (q.dogal as number | undefined) ?? 0;
+  if (dg && q.dogalAra && !aralik(q.dogalAra, tg)) dg = 0;
+  if (dg && (aralik(q.yuru, tg) || aralik(q.kos, tg) || aralik(q.otur, tg))) dg = 0;
+  if (dg) {
+    let uz = 9;
+    for (const [a, b] of [...((q.yuru ?? []) as number[][]), ...((q.otur ?? []) as number[][])]) { if (tg >= b) uz = Math.min(uz, tg - b); if (tg < a) uz = Math.min(uz, a - tg); }
+    dg *= Math.min(1, uz / 0.6);
+  }
+  const tohum = (id.length * 1.7 + (id.charCodeAt(0) % 7)) % 6.28;
+  const agirlik = dg ? Math.tanh(2.4 * Math.sin((2 * Math.PI * tg) / (5.2 + (tohum % 2.5)) + tohum)) : 0;   // -1 sol ayak .. +1 sağ ayak
+  const kalcaX = 12 * S * agirlik * dg;
+  const x = x0 + kalcaX;
   const left = x - 200 * S, top = y - 980 * S;
   const piv: V2 = [x, y];
-  const egil = kf1(q.egil, tg, 0);
-  const [lx, ly, yaw] = kf(q.bak, tg, [0, 0, 0]);
+  const egil = kf1(q.egil, tg, 0) - 2 * agirlik * dg;
+  const [lx0, ly0, yaw] = kf(q.bak, tg, [0, 0, 0]);
+  const lx = lx0 + 0.035 * dg * Math.sin(tg * 0.83 + tohum), ly = ly0 + 0.025 * dg * Math.sin(tg * 0.61 + tohum * 2);
+  const dogalTilt = dg ? 2.2 * dg * Math.sin((2 * Math.PI * tg) / 6.7 + tohum * 1.3) + 1.8 * agirlik * dg : 0;
+  const dogalBacak: [number, number] | undefined = dg && !q.bacakRot ? (() => {
+    const a = (Math.atan2(kalcaX / S, 350) * 180) / Math.PI;
+    return [a + 4.5 * dg * Math.max(0, agirlik), a - 4.5 * dg * Math.max(0, -agirlik)];
+  })() : undefined;
   const emo = basamak<string>(q.duygu, tg, "notr") as Emotion;
   // konuşma: manifest ağız işaretleri (sahne zamanında başlar)
   let speech: { cues: MouthCue[]; from: number } | undefined;
@@ -515,25 +596,25 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const ez = q.ezil ? kfDuz(q.ezil, tg, [0])[0] : 0;
   const ezY = 1 - ez, ezX = 1 / Math.max(0.5, ezY);
   // saç takibi: baş (yatay konum + eğilme + yatma) hareket edince saç geriden gelir, sallanıp durur
-  const sacEk = yay ? yaySim((tt) => kf(q.yer, tt, [540])[0] / S * 0.35 + kf(q.egil, tt, [0])[0] * 2.2 + kf(q.tilt, tt, [0])[0] * 1.6 + kf(q.bak, tt, [0, 0, 0])[2] * 40, tg) * -1.2 : 0;
+  const sacEk = yay ? yaySim((tt) => kf(q.yer, tt, [540])[0] / S * 0.35 + kf(q.egil, tt, [0])[0] * 2.2 + kf(q.tilt, tt, [0])[0] * 1.6 + kf(q.bak, tt, [0, 0, 0])[2] * 40, tg, q.sacSert ?? 70, q.sacSonum ?? 7) * -1.2 * (q.sacGuc ?? 1) : 0;   // B13: sacGuc/sacSert/sacSonum: dansta momentumlu saç
   const tf = [egil ? `rotate(${egil}deg)` : "", ez ? `scale(${ezX.toFixed(4)}, ${ezY.toFixed(4)})` : ""].join(" ").trim() || undefined;
   const rigPoz: Pose = {
-        emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0), armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
+        emotion: emo, lookX: lx, lookY: ly, yaw, tilt: kf1(q.tilt, tg, 0) + dogalTilt, armL: q.jest ? undefined : armL, armR: q.jest ? undefined : armR, kolGizle,
         eyesClosed: q.goz ? kfD1(q.goz, tg, 0) || undefined : undefined, gozSok: q.gozSok ? kfD1(q.gozSok, tg, 0) || undefined : undefined,
         speech: aralik(q.kikir, tg) ? undefined : speech, talk: aralik(q.kikir, tg) || (!speech && aralik(q.agzi, tg)) ? [[f - 2, f + 2]] : undefined,
-        body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
+        hideLegs: q.bacakYok ? aralik(q.bacakYok, tg) || undefined : undefined, body: aralik(q.yuru, tg) ? "walk" : aralik(q.kos, tg) ? "kos" : aralik(q.otur, tg) ? "sit" : undefined, tears: Array.isArray(q.tears) ? kfD1(q.tears as KF, tg, 0) : q.tears, sacDagin: q.sacDagin, seed: id.length * 7,
         gesture: q.jest ? (basamak<string | null>(q.jest, tg, null) ?? undefined) as never : undefined,
         sweat: aralik(q.ter, tg) || undefined, pale: q.solgun ? kfD1(q.solgun, tg, 0) || undefined : undefined,
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,
         omuzDus: q.omuzDus ? kfD1(q.omuzDus, tg, 0) || undefined : undefined, taklit: q.taklit ? kfD1(q.taklit, tg, 0) || undefined : undefined,
         parilti: q.parilti ? (kfDuz(q.parilti, tg, [0, 0]) as [number, number]) : undefined, gozKis: q.gozKis ? (kfDuz(q.gozKis, tg, [0, 0]) as [number, number]) : undefined,
-        sacEk: sacEk ? Math.max(-40, Math.min(40, sacEk)) : undefined,
+        sacEk: sacEk ? Math.max(-40 * (q.sacGuc ?? 1), Math.min(40 * (q.sacGuc ?? 1), sacEk)) : undefined,
         yerOtur: q.yerOtur ? kfD1(q.yerOtur, tg, 0) || undefined : undefined,
         bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined,
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : undefined, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
   };
   const govde = (
     <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
@@ -543,7 +624,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   // IK kollar (ekran/dünya koordinatında): omuz rig (200 ± 72·wx, 352)
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
-  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet";   // kolsuz: IK kol ten rengi
+  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet" || look.outfit.type === "elbiseSik" || look.outfit.type === "crop";   // kolsuz: IK kol ten rengi
   const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const sideDraw = (side: "L" | "R") => {
@@ -557,9 +638,34 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "rahat");
     const ayn = side === "R";
     let H: V2;
-    if (ozel) {
+    const kAci = side === "L" ? q.kolAciL : q.kolAciR;
+    if (kAci && aralik(q.kolAciAra ?? [[-99, 99]], tg)) {
+      // B13 (MediaPipe): referans iskeletten kol açıları (ekran düzlemi, derece) + izdüşüm oranı; IK yok, dirsek gerçek yerinde
+      const [a1, r1, a2, r2] = kfDuz(kAci, tg, [90, 1, 90, 1]);
+      const u1 = (a1 * Math.PI) / 180, u2 = (a2 * Math.PI) / 180;
+      const E: V2 = [omuz[0] + Math.cos(u1) * L1 * r1, omuz[1] + Math.sin(u1) * L1 * r1];
+      H = [E[0] + Math.cos(u2) * L2 * r2, E[1] + Math.sin(u2) * L2 * r2];
+      // B13: elAciL/R = el yönü (derece, bilekte kırılma), elOlcekL/R = el büyüklüğü (büyük başlı çizgide yüzü kapatan el)
+      const eA = side === "L" ? q.elAciL : q.elAciR, eO = side === "L" ? q.elOlcekL : q.elOlcekR, eY = side === "L" ? q.elYawL : q.elYawR;
+      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA ? kf1(eA, tg, 0) : undefined} elOlcek={eO ? kf1(eO, tg, 1) : 1} elYaw={eY && tg >= eY[0][0] ? kf1(eY, tg, 0) : undefined} />);
+    } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
-      if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
+      if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }
+      // B13 (görüntü yönetmeni): q.elEgil: el hedefleri gövde eğimiyle (egil) birlikte döner; eğilen karakterin eli yanağında/göğsünde kalır
+      if (q.elEgil && q.elGoreli && egil) [hx, hy] = rot([hx, hy], [piv[0], piv[1] - parmak], egil);
+      if (dg) { const yon = side === "L" ? 1 : -1; hx += 3.5 * S * dg * Math.sin(tg * 1.07 + tohum + yon); hy += 3 * S * dg * Math.sin(tg * 1.31 + tohum * 2 + yon); }   // B9: el hedefi karakterin işaretine göre (rig birimi): yürürken eller gövdeyle gelir
+      // B13: yürürken kollar bacaklarla zıt fazda sallanır (el hedefine küçük salınım); poz serbest kollar için
+      if (aralik(q.yuru, tg) && !q.kolSabit) { const ph = Math.sin(f / 4); hy += (side === "L" ? -1 : 1) * ph * 16 * S; hx += (side === "L" ? -1 : 1) * Math.abs(ph) * 4 * S; }
+      // KOL KORUMASI (7/24 B12, varsayılan açık; q.kolSerbest ile kapanır): kollar çaprazlanmaz (X) ve kürek gibi gerilmez.
+      //  1) el gövde ortasını en fazla ~70 rig birimi geçer (göğse/ağza dokunma serbest, karşı omza uzanan X kol yok)
+      //  2) el omuzdan kolun ~%92'sinden uzağa gidemez (tam gergin, düz çubuk kol yok; hedef omuza doğru çekilir)
+      if (!q.kolSerbest) {
+        const orta = rot([x, y - parmak - 600 * S], [piv[0], piv[1] - parmak], egil)[0];
+        const gec = 70 * S;
+        if (side === "L") hx = Math.min(hx, orta + gec); else hx = Math.max(hx, orta - gec);
+        const dx0 = hx - omuz[0], dy0 = hy - omuz[1], d0 = Math.hypot(dx0, dy0), dMax = (L1 + L2) * 0.92;
+        if (d0 > dMax) { hx = omuz[0] + (dx0 * dMax) / d0; hy = omuz[1] + (dy0 * dMax) / d0; }
+      }
       let r: { E: V2; H: V2 };
       const uzak = Math.hypot(hx - omuz[0], hy - omuz[1]);
       if (q.onKol && uzak < (L1 + L2) * 0.84) {
@@ -577,6 +683,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         }
         // lastik kol emniyeti: kısaltma serbest (kameraya uzanma) ama bir parça %10'dan fazla UZARSA gerçek IK dirseğine dön
         if (Math.hypot(E[0] - omuz[0], E[1] - omuz[1]) > L1 * 1.1 || Math.hypot(hx - E[0], hy - E[1]) > L2 * 1.1) E = ikDogal(omuz, [hx, hy], L1, L2, piv[0]).E;
+        // B13: dirsek dışa (q.dirsekDisL/R 0..1): gerçek "ele bel" (dirsek gövdeden açılır)
+        const ddk = side === "L" ? q.dirsekDisL : q.dirsekDisR;
+        if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 32 * S * k, E[1] - 8 * S * k]; }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
@@ -632,6 +741,42 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const ten = look.skin;
     damlaOnce.push(<g key="yanak"><ellipse cx={fx - 58 * S} cy={fy + 38 * S} rx={(16 + 6 * yk) * S} ry={(14 + 5 * yk) * S} fill={ten} stroke={O} strokeWidth={2.4 * S} opacity={yk} />
       <ellipse cx={fx - 62 * S} cy={fy + 34 * S} rx={6 * S} ry={4 * S} fill="#ffffff" opacity={0.35 * yk} /></g>);
+  }
+  // 7/24 B12 P3: dayak sonrası yamuk yüz (q.yamuk 0..1): morarmış göz, şişmiş yanak, eğri burun + burun kanı, şişmiş dudak
+  const ymk = kfD1(q.yamuk, tg, 0);
+  if (ymk > 0.02) {
+    const [fx, fy] = rot([left + 200 * S, top - parmak + 215 * S], [piv[0], piv[1] - parmak], egil);
+    damlaOnce.push(
+      <g key="yamuk" opacity={ymk}>
+        <ellipse cx={fx + 46 * S} cy={fy - 14 * S} rx={30 * S} ry={22 * S} fill="#5a2a6a" opacity={0.42} />
+        <ellipse cx={fx + 50 * S} cy={fy - 8 * S} rx={22 * S} ry={14 * S} fill="#7a3a8a" opacity={0.35} />
+        <ellipse cx={fx + 64 * S} cy={fy + 34 * S} rx={34 * S} ry={26 * S} fill="#c8607a" opacity={0.38} />
+        {kfD1(q.burunTers, tg, 0) > 0.5 ? (
+          <g>
+            <path d={`M ${fx + 2 * S} ${fy + 2 * S} Q ${fx - 16 * S} ${fy + 22 * S} ${fx + 8 * S} ${fy + 40 * S}`} stroke="#7a2a2a" strokeWidth={3.2 * S} fill="none" strokeLinecap="round" />
+            <ellipse cx={fx + 6 * S} cy={fy + 40 * S} rx={12 * S} ry={8 * S} fill="#d0605a" opacity={0.7} />
+          </g>
+        ) : (
+          <g>
+            <path d={`M ${fx - 2 * S} ${fy + 2 * S} Q ${fx + 16 * S} ${fy + 22 * S} ${fx - 8 * S} ${fy + 40 * S}`} stroke="#7a2a2a" strokeWidth={3.2 * S} fill="none" strokeLinecap="round" />
+            <ellipse cx={fx - 6 * S} cy={fy + 40 * S} rx={12 * S} ry={8 * S} fill="#d0605a" opacity={0.7} />
+          </g>
+        )}
+        <path d={`M ${fx - 10 * S} ${fy + 46 * S} Q ${fx - 13 * S} ${fy + 58 * S} ${fx - 9 * S} ${fy + 70 * S}`} stroke="#b01818" strokeWidth={3.6 * S} fill="none" strokeLinecap="round" />
+        <ellipse cx={fx - 10 * S} cy={fy + 72 * S} rx={22 * S} ry={10 * S} fill="#c8404a" opacity={0.62} />
+      </g>,
+    );
+  }
+  // 7/24 B12 P3: tokat izi (q.tokatIz 0..1): ekranın solundaki yanakta kızarıklık + parmak izleri
+  const tiz = kfD1(q.tokatIz, tg, 0);
+  if (tiz > 0.02) {
+    const [fx, fy] = rot([left + 200 * S, top - parmak + 215 * S], [piv[0], piv[1] - parmak], egil);
+    damlaOnce.push(
+      <g key="tokatIz" opacity={tiz}>
+        <ellipse cx={fx - 58 * S} cy={fy + 26 * S} rx={30 * S} ry={24 * S} fill="#e0403a" opacity={0.42} />
+        {[-14, -4, 6, 16].map((d, i) => <path key={i} d={`M ${fx - 78 * S} ${fy + (10 + d) * S} Q ${fx - 58 * S} ${fy + (4 + d) * S} ${fx - 36 * S} ${fy + (12 + d) * S}`} stroke="#c8282a" strokeWidth={5 * S} opacity={0.45} fill="none" strokeLinecap="round" />)}
+      </g>,
+    );
   }
   const isl = kf1(q.islak, tg, 0);
   const damla: React.ReactNode[] = [];

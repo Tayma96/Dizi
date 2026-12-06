@@ -119,7 +119,7 @@ def accounts():
     if os.environ.get("ELEVENLABS_API_KEY"):
         return [{"ad": "env", "anahtar": os.environ["ELEVENLABS_API_KEY"], "yedek": 100}]
     # bulut oturumu: ağ geçidi gerçek anahtarı ekler
-    return [{"ad": "proxy", "anahtar": "proxy-tarafindan-eklenir", "yedek": 100}]
+    return [{"ad": "proxy", "anahtar": "proxy-tarafindan-eklenir", "yedek": int(os.environ.get("ELEVEN_YEDEK", 100))}]
 
 
 def http(acct, method, path, body=None, query=None, raw=False, fake=False):
@@ -392,6 +392,8 @@ def visemes_from_alignment(al):
 
 # Ses filtreleri (replik alanı "fx"): kapı arkası = boğuk, yankılı (ses yönetmeni ayarı)
 FX = {
+    # oyuncu724 (kullanıcının telefon kaydından klon): boğukluk -280 Hz, netlik +3 kHz, parlaklık 8 kHz+, hafif harmonik, sıkıştırma
+    "studyo": "highpass=f=75,equalizer=f=280:t=q:w=1.0:g=-4,equalizer=f=900:t=q:w=1.2:g=-1.5,equalizer=f=3000:t=q:w=1.3:g=3.5,highshelf=f=8000:g=4,aexciter=amount=1.2:drive=4:blend=0:freq=5000,acompressor=threshold=-20dB:ratio=2.5:attack=6:release=100",
     # B9: kapının ardındaki yaratık: kalınlaştırılmış (perde ↓), boğuk, yankılı
     "yaratik_kapi": "asetrate=44100*0.84,aresample=44100,atempo=1.1,highpass=f=120,lowpass=f=1900,equalizer=f=300:t=q:w=1.0:g=3,aecho=0.8:0.5:14|31:0.2|0.1,apad=pad_dur=0.3",
     "kapi_arkasi": "highpass=f=180,lowpass=f=2000,equalizer=f=350:t=q:w=1.0:g=2,aecho=0.8:0.5:14|31:0.18|0.1,apad=pad_dur=0.3",
@@ -512,7 +514,7 @@ def cmd_seslendir(args):
         open(raw, "wb").write(base64.b64decode(res["audio_base64"]))
         al = res.get("alignment") or res.get("normalized_alignment")
         out_rel = f"voice/{ep}/{l['id']}.mp3"
-        lead, dur = postprocess(raw, os.path.join(ROOT, "public", out_rel), l.get("fx"))
+        lead, dur = postprocess(raw, os.path.join(ROOT, "public", out_rel), l.get("fx") or entry.get("sonIslem"))
         words = words_from_alignment(al, l["text"]) if al else []
         cues = visemes_from_alignment(al) if al else []
         words, cues = shift(words, cues, lead)

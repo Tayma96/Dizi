@@ -1,0 +1,242 @@
+{
+ "episode": "kd-b1-yeni",
+ "title": "Kırmızı Düğme · B1 eksik replikler (oda devamı, flashback'ler, teyze, final) — senaryo b1-senaryo-tam.md",
+ "scenes": [
+  {
+   "id": "oda",
+   "set": "kd_beyaz_oda",
+   "beats": [
+    {
+     "type": "line",
+     "id": "o_01",
+     "who": "kd_kurye_oda",
+     "emotion": "korkmus",
+     "tags": "[shouting, echo]",
+     "text": "Heeey! Kimse yok mu?!"
+    },
+    {
+     "type": "line",
+     "id": "o_02",
+     "who": "kd_kurye_oda",
+     "emotion": "supheli",
+     "tags": "[muttering]",
+     "text": "Burası... boş gibi."
+    },
+    {
+     "type": "line",
+     "id": "o_03",
+     "who": "kd_influencer_oda",
+     "emotion": "korkmus",
+     "tags": "[whispering]",
+     "text": "Telefonum yok. Niye telefonum yok?"
+    },
+    {
+     "type": "line",
+     "id": "o_04",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "notr",
+     "tags": "[warm]",
+     "text": "Al kuzum, kolonya sür, başına iyi gelir."
+    },
+    {
+     "type": "line",
+     "id": "o_05",
+     "who": "kd_gobek_oda",
+     "emotion": "yorgun",
+     "tags": "[groggy]",
+     "text": "Sağ ol teyzem."
+    },
+    {
+     "type": "line",
+     "id": "o_06",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "soguk",
+     "tags": "[low voice]",
+     "text": "Kızım. Bilmediğin şeye dokunma."
+    },
+    {
+     "type": "line",
+     "id": "o_07",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "notr",
+     "tags": "[gentle]",
+     "text": "Sen nasıl geldin buraya, oğlum?"
+    }
+   ]
+  },
+  {
+   "id": "gobek",
+   "set": "salon",
+   "beats": [
+    {
+     "type": "line",
+     "id": "g_01",
+     "who": "kd_gobek_oda",
+     "emotion": "yorgun",
+     "tags": "[narration, tired]",
+     "text": "Bir senedir evden çıkmadım bre. Market eve gelir, iş eve gelir, ne çıkayım?"
+    },
+    {
+     "type": "line",
+     "id": "g_02",
+     "who": "kd_gobek_oda",
+     "emotion": "uzgun",
+     "tags": "[mumbling]",
+     "text": "Bitmiş."
+    },
+    {
+     "type": "line",
+     "id": "g_03",
+     "who": "kd_gobek_oda",
+     "emotion": "dusunceli",
+     "tags": "[narration]",
+     "text": "O gece cips bitti. Bir senedir ilk defa kalktım."
+    },
+    {
+     "type": "line",
+     "id": "g_04",
+     "who": "kd_gobek_oda",
+     "emotion": "uzgun",
+     "tags": "[blank, quiet]",
+     "text": "Cipsi de alamadım."
+    }
+   ]
+  },
+  {
+   "id": "kurye",
+   "set": "cadde",
+   "beats": [
+    {
+     "type": "line",
+     "id": "k_01",
+     "who": "kd_kurye_oda",
+     "emotion": "dusunceli",
+     "tags": "[thinking]",
+     "text": "Nasıl mı?"
+    },
+    {
+     "type": "line",
+     "id": "k_02",
+     "who": "kd_kurye_oda",
+     "emotion": "aci",
+     "tags": "[quiet]",
+     "text": "Bu da oradan."
+    }
+   ]
+  },
+  {
+   "id": "kiz",
+   "set": "yayin_odasi",
+   "beats": [
+    {
+     "type": "line",
+     "id": "i_01",
+     "who": "kd_influencer_oda",
+     "emotion": "mutlu",
+     "tags": "[cheerful streamer]",
+     "text": "Su ekleyenler, bi kalp atın! Aşırı akıyo... bakın!"
+    },
+    {
+     "type": "line",
+     "id": "i_02",
+     "who": "kd_influencer_oda",
+     "emotion": "saskin",
+     "tags": "[fake modest]",
+     "text": "Yaa yapmasaydın! Cidden gerek yoktu!"
+    },
+    {
+     "type": "line",
+     "id": "i_03",
+     "who": "kd_influencer_oda",
+     "emotion": "mutlu",
+     "tags": "[whispered, smug]",
+     "text": "Kira çıktı."
+    },
+    {
+     "type": "line",
+     "id": "i_04",
+     "who": "kd_influencer_oda",
+     "emotion": "yorgun",
+     "tags": "[sigh]",
+     "text": "Oh be."
+    },
+    {
+     "type": "line",
+     "id": "i_05",
+     "who": "kd_influencer_oda",
+     "emotion": "korkmus",
+     "tags": "[haunted]",
+     "text": "Arka odada biri vardı. Hep vardı."
+    }
+   ]
+  },
+  {
+   "id": "teyze",
+   "set": "kd_beyaz_oda",
+   "beats": [
+    {
+     "type": "line",
+     "id": "t_01",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "notr",
+     "tags": "[calm, evasive]",
+     "text": "Ben mi? Ben yatsıya kalkmıştım kuzum, gerisini hatırlamıyorum."
+    },
+    {
+     "type": "line",
+     "id": "t_02",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "mutlu",
+     "tags": "[offering]",
+     "text": "Kolonya isteyen?"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "set": "kd_beyaz_oda",
+   "beats": [
+    {
+     "type": "line",
+     "id": "f_01",
+     "who": "kd_kurye_oda",
+     "emotion": "kararli",
+     "tags": "[determined]",
+     "text": "Ben basıyorum, başka çıkış yok."
+    },
+    {
+     "type": "line",
+     "id": "f_02",
+     "who": "kd_influencer_oda",
+     "emotion": "korkmus",
+     "tags": "[pleading]",
+     "text": "Ya bir şey olursa?"
+    },
+    {
+     "type": "line",
+     "id": "f_03",
+     "who": "kd_gobek_oda",
+     "emotion": "ofkeli",
+     "tags": "[exasperated]",
+     "text": "Burda mı öleceğiz bre? Bas."
+    },
+    {
+     "type": "line",
+     "id": "f_04",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "soguk",
+     "tags": "[flat]",
+     "text": "Siz bilirsiniz."
+    },
+    {
+     "type": "line",
+     "id": "f_05",
+     "who": "kd_gobek_oda",
+     "emotion": "saskin",
+     "tags": "[stunned]",
+     "text": "Bu benim terliğim."
+    }
+   ]
+  }
+ ]
+}

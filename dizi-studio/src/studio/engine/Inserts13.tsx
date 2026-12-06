@@ -198,7 +198,7 @@ const OUT = "#2b1d1a";
 /** iki parçalı kol: dış çizgi + dolgu (eklemler yuvarlak, kopmaz) */
 /** B10,5: GERÇEK EL (yuvarlak top el yerine). Önkol yönünde (E→H) uzanır. poz: "acik" | "tut" | "isaret" | "tutam" (fırça/ruj ucu tutar).
  *  ayna: sağ el (başparmak öbür yanda). Tırnaklar pembe ojeli (oje verilmezse ten). */
-export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string }> = ({ H, ang, w, ten, poz = "acik", ayna, oje = "#ff7fa6" }) => {
+export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string; boy?: number }> = ({ H, ang, w, ten, poz = "acik", ayna, oje = "#ff7fa6", boy = 1 }) => {
   const sw = w * 0.16;
   const tir = (x: number, y: number, k = 1) => <ellipse cx={x} cy={y} rx={w * 0.15 * k} ry={w * 0.2 * k} fill={oje} stroke={OUT} strokeWidth={sw * 0.5} />;
   const parmak = (x: number, y0: number, L: number, a = 0, gen = 0.4, k = 1) => (
@@ -220,7 +220,7 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
     ? <path d={`M ${w * 0.8} ${w * 0.1} Q ${w * 0.55} ${w * 0.9} ${w * 0.05} ${w * 1.22} Q ${-w * 0.1} ${w * 1.05} ${w * 0.15} ${w * 0.75} Q ${w * 0.45} ${w * 0.35} ${w * 0.55} ${w * 0.05} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
     : <g>{parmak(w * 0.95, w * 0.1, w * 0.9, -38, 0.46)}</g>;
   return (
-    <g transform={`translate(${H[0].toFixed(1)} ${H[1].toFixed(1)}) rotate(${((ang * 180) / Math.PI - 90).toFixed(1)}) ${ayna ? "scale(-1 1)" : ""}`}>
+    <g transform={`translate(${H[0].toFixed(1)} ${H[1].toFixed(1)}) rotate(${((ang * 180) / Math.PI - 90).toFixed(1)}) ${ayna ? "scale(-1 1)" : ""} ${boy !== 1 ? `scale(1 ${boy.toFixed(3)})` : ""}`}>
       {poz === "acik" ? (
         <g>
           {parmak(-w * 0.62, w * 1.1, w * 1.05, 8, 0.4)}
@@ -240,6 +240,39 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
           {parmak(w * 0.55, w * 1.08, w * 0.8, -1, 0.37)}
           {avuc}
           {bas(true)}
+        </g>
+      ) : poz === "sirt" ? (
+        /* B13: elin sırtı (ağzı/burnu kapatan düz el): dört bitişik uzun parmak, yuvarlak avuç sırtı, küçük tırnaklar, boğum çizgileri */
+        <g>
+          {parmak(-w * 0.58, w * 1.0, w * 1.45, 2, 0.46, 0.7)}
+          {parmak(-w * 0.19, w * 1.06, w * 1.78, 0, 0.47, 0.7)}
+          {parmak(w * 0.21, w * 1.06, w * 1.86, 0, 0.47, 0.7)}
+          {parmak(w * 0.6, w * 1.0, w * 1.62, -1, 0.46, 0.7)}
+          <path d={`M ${-w * 0.7} ${-w * 0.45} C ${-w * 0.95} ${w * 0.2} ${-w * 0.92} ${w * 0.85} ${-w * 0.8} ${w * 1.18} Q 0 ${w * 1.32} ${w * 0.82} ${w * 1.18} C ${w * 0.95} ${w * 0.85} ${w * 0.95} ${w * 0.2} ${w * 0.72} ${-w * 0.45} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+          {[-0.58, -0.19, 0.21, 0.6].map((x, i) => <path key={i} d={`M ${w * (x - 0.13)} ${w * 1.2} Q ${w * x} ${w * 1.1} ${w * (x + 0.13)} ${w * 1.2}`} stroke={OUT} strokeWidth={sw * 0.5} fill="none" opacity={0.4} />)}
+          {[-0.58, -0.19, 0.21, 0.6].map((x, i) => <path key={`b${i}`} d={`M ${w * (x - 0.1)} ${w * 1.95} Q ${w * x} ${w * 1.9} ${w * (x + 0.1)} ${w * 1.95}`} stroke={OUT} strokeWidth={sw * 0.45} fill="none" opacity={0.3} />)}
+          {boy !== 1 ? bas(true) : null}
+        </g>
+      ) : poz === "avucIc" ? (
+        /* B13: avuç içi (dik el, parmaklar bitişik): parmak boğum çizgileri, tırnak yok, avuç çizgisi, başparmak önde */
+        <g>
+          {parmak(-w * 0.58, w * 1.0, w * 1.45, 2, 0.46, 0)}
+          {parmak(-w * 0.19, w * 1.06, w * 1.78, 0, 0.47, 0)}
+          {parmak(w * 0.21, w * 1.06, w * 1.86, 0, 0.47, 0)}
+          {parmak(w * 0.6, w * 1.0, w * 1.62, -1, 0.46, 0)}
+          <path d={`M ${-w * 0.7} ${-w * 0.45} C ${-w * 0.95} ${w * 0.2} ${-w * 0.92} ${w * 0.85} ${-w * 0.8} ${w * 1.18} Q 0 ${w * 1.32} ${w * 0.82} ${w * 1.18} C ${w * 0.95} ${w * 0.85} ${w * 0.95} ${w * 0.2} ${w * 0.72} ${-w * 0.45} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+          {[-0.58, -0.19, 0.21, 0.6].map((x, i) => <path key={i} d={`M ${w * (x - 0.15)} ${w * 1.75} L ${w * (x + 0.15)} ${w * 1.75} M ${w * (x - 0.14)} ${w * 2.25} L ${w * (x + 0.14)} ${w * 2.25}`} stroke={OUT} strokeWidth={sw * 0.45} opacity={0.35} />)}
+          <path d={`M ${-w * 0.6} ${w * 0.55} Q 0 ${w * 0.8} ${w * 0.55} ${w * 0.5}`} stroke={OUT} strokeWidth={sw * 0.5} fill="none" opacity={0.35} />
+          {bas(true)}
+        </g>
+      ) : poz === "yan" ? (
+        /* B13: açık el yandan (bıçak gibi): parmaklar bitişik, avuç ince, başparmak öne kıvrık */
+        <g>
+          <path d={`M ${-w * 0.34} ${-w * 0.5} C ${-w * 0.42} ${w * 0.6} ${-w * 0.4} ${w * 1.9} ${-w * 0.22} ${w * 2.55} Q ${-w * 0.02} ${w * 2.85} ${w * 0.16} ${w * 2.55} C ${w * 0.3} ${w * 1.9} ${w * 0.36} ${w * 0.6} ${w * 0.3} ${-w * 0.5} Z`} fill={ten} stroke={OUT} strokeWidth={sw} strokeLinejoin="round" />
+          <path d={`M ${-w * 0.02} ${w * 1.3} L ${-w * 0.04} ${w * 2.35}`} stroke={OUT} strokeWidth={sw * 0.5} opacity={0.4} />
+          <ellipse cx={-w * 0.03} cy={w * 2.6} rx={w * 0.13} ry={w * 0.16} fill={oje} stroke={OUT} strokeWidth={sw * 0.5} />
+          <path d={`M ${w * 0.28} ${w * 0.25} Q ${w * 0.62} ${w * 0.7} ${w * 0.4} ${w * 1.15}`} stroke={OUT} strokeWidth={sw * 2.6} fill="none" strokeLinecap="round" />
+          <path d={`M ${w * 0.28} ${w * 0.25} Q ${w * 0.62} ${w * 0.7} ${w * 0.4} ${w * 1.15}`} stroke={ten} strokeWidth={sw * 1.6} fill="none" strokeLinecap="round" />
         </g>
       ) : poz === "isaret" ? (
         <g>

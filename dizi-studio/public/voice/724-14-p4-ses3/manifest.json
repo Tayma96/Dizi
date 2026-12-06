@@ -1,0 +1,172 @@
+{
+ "A_01": {
+  "key": "d49d6c132292",
+  "file": "voice/724-14-p4-ses3/A_01.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Nee diyooo oooolum?!",
+  "duration": 2.586,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Nee",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "w": "diyooo",
+    "start": 0.8,
+    "end": 1.44
+   },
+   {
+    "w": "oooolum?!",
+    "start": 1.56,
+    "end": 2.56
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.4,
+    "v": "L"
+   },
+   {
+    "t": 0.56,
+    "v": "E"
+   },
+   {
+    "t": 0.72,
+    "v": "X"
+   },
+   {
+    "t": 0.8,
+    "v": "L"
+   },
+   {
+    "t": 0.88,
+    "v": "I"
+   },
+   {
+    "t": 1.04,
+    "v": "O"
+   },
+   {
+    "t": 1.44,
+    "v": "X"
+   },
+   {
+    "t": 1.56,
+    "v": "O"
+   },
+   {
+    "t": 1.84,
+    "v": "L"
+   },
+   {
+    "t": 2.0,
+    "v": "U"
+   },
+   {
+    "t": 2.16,
+    "v": "M"
+   },
+   {
+    "t": 2.38,
+    "v": "X"
+   },
+   {
+    "t": 2.56,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 38
+ },
+ "A_02": {
+  "key": "22ac53b8d5d7",
+  "file": "voice/724-14-p4-ses3/A_02.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Nee diyooo oooolum?!",
+  "duration": 3.291,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Nee",
+    "start": 0.44,
+    "end": 0.84
+   },
+   {
+    "w": "diyooo",
+    "start": 1.0,
+    "end": 1.8
+   },
+   {
+    "w": "oooolum?!",
+    "start": 1.96,
+    "end": 3.24
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.44,
+    "v": "L"
+   },
+   {
+    "t": 0.52,
+    "v": "E"
+   },
+   {
+    "t": 0.84,
+    "v": "X"
+   },
+   {
+    "t": 1.0,
+    "v": "L"
+   },
+   {
+    "t": 1.12,
+    "v": "I"
+   },
+   {
+    "t": 1.32,
+    "v": "O"
+   },
+   {
+    "t": 1.8,
+    "v": "X"
+   },
+   {
+    "t": 1.96,
+    "v": "O"
+   },
+   {
+    "t": 2.48,
+    "v": "L"
+   },
+   {
+    "t": 2.68,
+    "v": "U"
+   },
+   {
+    "t": 2.88,
+    "v": "M"
+   },
+   {
+    "t": 3.12,
+    "v": "X"
+   },
+   {
+    "t": 3.24,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 34
+ }
+}

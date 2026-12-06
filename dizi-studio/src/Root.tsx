@@ -23,8 +23,13 @@ import { KdGobekOrnek } from "./studio/kd/GobekliOrnek";
 import { KdKancaSahne } from "./studio/kd/KancaSahne";
 import { KdP2Acilis } from "./studio/kd/P2Acilis";
 import { KdP2Devam } from "./studio/kd/P2Devam";
+import { KDDonerTabla, KDDonusSayfa } from "./studio/kd2/DonerTabla";
+import { KD2Oda, KD2OdaSayfa } from "./studio/kd2/Oda";
+import { KD2P2Uyanis, KD2P2Kareler, KD2P2Ornek2D } from "./studio/kd2/P2Uyanis";
+import { KD2B1Devam, KD2B1Kareler, KD2B1Kesim, B1_KESIM_KARE } from "./studio/kd2/B1Devam";
 import { CuceSayfa } from "./studio/sheets/CuceSayfa";
 import { EceBadiSayfa } from "./studio/sheets/EceBadiSayfa";
+import { B15Test3D } from "./studio/engine/fps3d/Test3D";
 import { EceGuzelSayfa } from "./studio/sheets/EceGuzelSayfa";
 import { GuvercinSayfa, GuvercinTest } from "./studio/sheets/GuvercinSayfa";
 import { KdDugmeOrnek, KdKanca, KdLogoKare } from "./studio/engine/KirmiziDugme";
@@ -71,10 +76,21 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="KDKanca" component={KdKanca} durationInFrames={128} fps={30} width={1080} height={1920} defaultProps={{ kol: "kurye" as const }} />
         <Composition id="KDStil" component={KDStil} durationInFrames={30} fps={30} width={4400} height={2640} />
         <Composition id="KDKancaSahne" component={KdKancaSahne} durationInFrames={178} fps={30} width={1080} height={1920} />
+        <Composition id="B15Test3D" component={B15Test3D} durationInFrames={90} fps={30} width={1080} height={1920} />
         <Composition id="KDP2Devam" component={KdP2Devam} durationInFrames={680} fps={30} width={1080} height={1920} />
         <Composition id="KDP2Acilis" component={KdP2Acilis} durationInFrames={728} fps={30} width={1080} height={1920} />
         <Composition id="KDGobekOrnek" component={KdGobekOrnek} durationInFrames={150} fps={30} width={1080} height={1920} />
         <Composition id="KDStil2" component={KDStil2} durationInFrames={30} fps={30} width={4300} height={2920} />
+        <Composition id="KD2DonerTabla" component={KDDonerTabla} durationInFrames={330} fps={30} width={1080} height={1920} />
+        <Composition id="KD2DonusSayfa" component={KDDonusSayfa} durationInFrames={1} fps={30} width={1440} height={2560} />
+        <Composition id="KD2OdaSayfa" component={KD2OdaSayfa} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="KD2Oda" component={KD2Oda} durationInFrames={240} fps={30} width={1080} height={1920} />
+        <Composition id="KD2P2Uyanis" component={KD2P2Uyanis} durationInFrames={728} fps={30} width={1080} height={1920} />
+        <Composition id="KD2P2Kareler" component={KD2P2Kareler} durationInFrames={1} fps={30} width={1800} height={1280} />
+        <Composition id="KD2P2Ornek2D" component={KD2P2Ornek2D} durationInFrames={1} fps={30} width={1080} height={960} />
+        <Composition id="KD2B1Devam" component={KD2B1Devam} durationInFrames={6030} fps={30} width={1080} height={1920} />
+        <Composition id="KD2B1Kareler" component={KD2B1Kareler} durationInFrames={1} fps={30} width={1800} height={2560} />
+        <Composition id="KD2B1Kesim" component={KD2B1Kesim} durationInFrames={B1_KESIM_KARE} fps={30} width={1080} height={1920} />
         <Composition id="KDLogo" component={KdLogoKare} durationInFrames={1} fps={30} width={1080} height={1920} />
       </Folder>
       <Folder name="Gec-Kaldim-Kizim">

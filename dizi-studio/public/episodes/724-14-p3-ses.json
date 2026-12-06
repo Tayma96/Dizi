@@ -1,0 +1,52 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-14-p3-ses",
+ "episodeNo": 13,
+ "title": "B13 P3 replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Devir işlemleri için imzanızı atın lütfen.",
+     "tags": "[polite, professional, calm]"
+    },
+    {
+     "type": "line",
+     "who": "oyuncu724",
+     "emotion": "notr",
+     "text": "Hayırlı olsun.",
+     "tags": "[warm, polite, soft]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Demek artık burası bizim.",
+     "tags": "[amazed, soft, looking around, quiet]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Evet de... Sen niye Sabri Abi'yi görünce şok oldun?",
+     "tags": "[curious, suspicious, direct]"
+    },
+    {
+     "type": "line",
+     "who": "anne724",
+     "emotion": "notr",
+     "text": "Şey kızım... Baban... O, sen çocukken bizi bırakıp giden adam. Baban o.",
+     "tags": "[hesitant, emotional, heavy, pauses]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-13-p1-ses2",
+ "episodeNo": 12,
+ "title": "B12 P1 ek replikler",
+ "scenes": [
+  {
+   "id": "A",
+   "set": "market_kapi",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne yapıyorsun lan?! Yapma!",
+     "tags": "[shocked, shouting angrily]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Ne yapıyorsun lan?! Yapma!",
+     "tags": "[yelling, disgusted, panicked]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Hayvan herif! Kapının önüne sıçılır mı?!",
+     "tags": "[furious shouting, disgusted]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Hayvan herif! Kapının önüne sıçılır mı?!",
+     "tags": "[outraged yelling]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Git lan! Defol! Defol git!",
+     "tags": "[screaming angrily, shooing]"
+    },
+    {
+     "type": "line",
+     "who": "ece_sivil",
+     "emotion": "notr",
+     "text": "Git lan! Defol! Defol git!",
+     "tags": "[furious, yelling]"
+    }
+   ]
+  }
+ ]
+}

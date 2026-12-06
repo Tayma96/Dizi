@@ -1,0 +1,253 @@
+{
+ "A_01": {
+  "key": "d85a9d4ec97a",
+  "file": "voice/724-14-p4-ses2/A_01.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Ne diyooo oluuum?!",
+  "duration": 2.325,
+  "asrScore": 0.769,
+  "heard": "Ne diyor oğlum?",
+  "words": [
+   {
+    "w": "Ne",
+    "start": 0.363,
+    "end": 0.523
+   },
+   {
+    "w": "diyooo",
+    "start": 0.603,
+    "end": 1.243
+   },
+   {
+    "w": "oluuum?!",
+    "start": 1.403,
+    "end": 2.283
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.363,
+    "v": "L"
+   },
+   {
+    "t": 0.443,
+    "v": "E"
+   },
+   {
+    "t": 0.603,
+    "v": "L"
+   },
+   {
+    "t": 0.723,
+    "v": "I"
+   },
+   {
+    "t": 0.923,
+    "v": "O"
+   },
+   {
+    "t": 1.243,
+    "v": "X"
+   },
+   {
+    "t": 1.403,
+    "v": "O"
+   },
+   {
+    "t": 1.456,
+    "v": "L"
+   },
+   {
+    "t": 1.51,
+    "v": "U"
+   },
+   {
+    "t": 1.883,
+    "v": "M"
+   },
+   {
+    "t": 2.043,
+    "v": "X"
+   },
+   {
+    "t": 2.283,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 37
+ },
+ "A_02": {
+  "key": "31e0338b9ae4",
+  "file": "voice/724-14-p4-ses2/A_02.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Ne diyoooo, oluuuum?!",
+  "duration": 2.691,
+  "asrScore": 0.714,
+  "heard": "Ne diyor oğlum?",
+  "words": [
+   {
+    "w": "Ne",
+    "start": 0.327,
+    "end": 0.567
+   },
+   {
+    "w": "diyoooo,",
+    "start": 0.647,
+    "end": 1.607
+   },
+   {
+    "w": "oluuuum?!",
+    "start": 1.687,
+    "end": 2.647
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.327,
+    "v": "L"
+   },
+   {
+    "t": 0.447,
+    "v": "E"
+   },
+   {
+    "t": 0.567,
+    "v": "X"
+   },
+   {
+    "t": 0.647,
+    "v": "L"
+   },
+   {
+    "t": 0.727,
+    "v": "I"
+   },
+   {
+    "t": 0.887,
+    "v": "O"
+   },
+   {
+    "t": 1.527,
+    "v": "X"
+   },
+   {
+    "t": 1.687,
+    "v": "O"
+   },
+   {
+    "t": 1.807,
+    "v": "L"
+   },
+   {
+    "t": 1.927,
+    "v": "U"
+   },
+   {
+    "t": 2.354,
+    "v": "M"
+   },
+   {
+    "t": 2.527,
+    "v": "X"
+   },
+   {
+    "t": 2.647,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 34
+ },
+ "A_03": {
+  "key": "2c8bc52897b7",
+  "file": "voice/724-14-p4-ses2/A_03.mp3",
+  "voice": "elevenlabs:JgYekNWmelei0oWTtYie",
+  "emotion": "notr",
+  "text": "Neee diyooo oluuum?",
+  "duration": 2.926,
+  "asrScore": 0.714,
+  "heard": "Ne diyor oğlum?",
+  "words": [
+   {
+    "w": "Neee",
+    "start": 0.48,
+    "end": 1.04
+   },
+   {
+    "w": "diyooo",
+    "start": 1.12,
+    "end": 1.92
+   },
+   {
+    "w": "oluuum?",
+    "start": 2.08,
+    "end": 2.88
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.48,
+    "v": "L"
+   },
+   {
+    "t": 0.56,
+    "v": "E"
+   },
+   {
+    "t": 1.04,
+    "v": "X"
+   },
+   {
+    "t": 1.12,
+    "v": "L"
+   },
+   {
+    "t": 1.24,
+    "v": "I"
+   },
+   {
+    "t": 1.44,
+    "v": "O"
+   },
+   {
+    "t": 1.92,
+    "v": "X"
+   },
+   {
+    "t": 2.08,
+    "v": "O"
+   },
+   {
+    "t": 2.133,
+    "v": "L"
+   },
+   {
+    "t": 2.187,
+    "v": "U"
+   },
+   {
+    "t": 2.453,
+    "v": "M"
+   },
+   {
+    "t": 2.56,
+    "v": "X"
+   },
+   {
+    "t": 2.88,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 30
+ }
+}

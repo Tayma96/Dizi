@@ -37,7 +37,8 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
       cur = [];
     }
     cur.push(w);
-    if (cumleBol && /[.,!?…]$/.test(w.w) && cur.length >= 2) {
+    // cumleTek (opt-in, 7/24 B14): tek kelimelik ünlem cümlesi de kendi parçası olur ("Yoldaşlar!")
+    if (cumleBol && /[.,!?…]$/.test(w.w) && (cur.length >= 2 || ((beat as { cumleTek?: boolean }).cumleTek && /[!?]$/.test(w.w)))) {
       chunks.push(cur);
       cur = [];
     }

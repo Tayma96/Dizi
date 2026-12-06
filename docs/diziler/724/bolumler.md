@@ -486,3 +486,122 @@ Harmanalyalım biraz, ece gözetim odasında gözlerini fps olarak açar bakar a
 Bunlar kötü, 11. Bölüm çok kısa ona 1 dk daha eklicez, ece lavaboya gitmek için kalksın, koridorda fps şekilde yürüyelim, hastane koridoru ürkütücü olmalı, solda hemşire masası, o ilk parçadaki hemşire daha iyi misin diye sorsun, ece evet sanırım desin, lavabonun kapısının karşısındaki kapı baska bir hastanın odası olsun, içeriden yardım edin diye bağırış gelsin, orda sorabiliriz aslında girsin mi girmesin mi? Diye 
 
 Senarist yardımcısı yardım et doğaçlama serbest napalım?
+
+## Bölüm 12 (FİNAL; dosyalar 724-13-*): başlangıç (2 Aralık 2026)
+- Kullanıcı: "12. Bölüm senaryoyu yazcaz bekle". Senaryoyu kullanıcı yazıyor; `b12-senaryo-onerileri.md` yalnız fikir deposu.
+- Doğaçlama: serbest (kullanıcının metni ve replikleri aynen; her doğaçlama bildirilir).
+- B11 seçim kartının (girsin mi / girmesin mi) sonucu: kullanıcı yazacak.
+- Ses tavanı: parça başına 1.000 kredi.
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 1 (kullanıcının metni AYNEN, 2 Aralık 2026)
+0-5 saniye dediğin gibi olsun o 2 bölümü sevdim,
+Ece "yok yok ben almıyım sağ ol" deyip lavaboya girer.  Çoklu tuvalettir 2 kabinli ve ortak lavabolu,  serum şişesini sokar önce sonra oturur, belden yukarısını görürüz içerde ıkınırken yüzünü, sonra lavaboya başka biri daha girer eceden tiz bir osuruk çıkar sıktığı için utanır hıhı yapar,
+O içeri giren yavaş yavaş ecenin lavabosunun önüne gelip durur, 
+"Ee ebenin ağı artık burda da mı rahat yok" der.
+Kapının önündeki kemer ve fermuarıını açma sesi gelir, 1 adım uzaklaşır, sonra bol ossuruklu böyle ıslak osuruklu şekilde sıçar yere, bi iki parça sulu ecenin ayaklarına yakın sıçrar, 
+Ece aşırı tiksinir ığğğğhhh der
+Sıçan kisi koşarak lavabodan çıkar,
+"Pislik be pislik pislik, elinide yıkamadı"
+
+Doğaçlama serbest, aşırı detay ekle, hatasız yap.
+(Ek: "Benim replikleri daha komik yapabileceğini düşünüyorsan onlara da dokunabilirsin")
+Çekim metni: `b12-p1-senarist.md` (v2).
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 2 (kullanıcının metni AYNEN, 2 Aralık 2026)
+Ece kapıyı açıp bokun üstüne basmamaya gayret ederek çıksın, gözetim odasına geri gitsin, annesi " ece telefonun çaldı kızım sabri abi yazıyordu açmadım haberin olsun," der.
+Ece siktir et anne der.
+Uykusu gelmiştir uyur, sabah olunca doktor odaya girer kontrol için, hastamız bugün nasılmış der serumu vs kontrol eder kağıda bişeyler yazar, o esnada gayet iyiyim bir şeyim yok der ece
+Telefonuna bakar bir yandan 3 cevapsız arama vardır, tıklar sabri abi 3 kere aramıştır en son 03:00 de aramış, 
+"Gece gece be abi" diye söylenir ece sonra bi anda bilinmeyen numara arar,
+Ece açar açar telefonu ve hoperlörü açar
+A-Ece Hanımla mı görüşüyorum, 
+E- evet siz kimsiniz
+A-ece hanım ben Avukat Haydar, Sabri beyin avukatıyım
+E- sabri abinin avukatı mı? Der sasırır
+A- Sabri beyi kaybettik ece hanım, vasiyeti olarak Market'i size devretmek istediğini belirtmişti. Müsaitseniz yüz yüze görüşelim.
+E- ne, kayıpmı ettiniz? O.. olur hastanedeyim,
+Der kapatır telefonu.
+Anne noluyo kız der
+Müdürüm ölmüş der ece şaşkın şekilde
+Anne : mekanı cennet olsun der üzgünce peşine hemen bi heycanla marketimiz mi oldu? Der bozuntuya vermeden ğzülmüş gibi yapar sonra
+
+Senarist yard. Ve görüntü yönetmeni ortak çalışın, doğaçlama serbest, gereksiz token harcamayın hızlı bitirin,
+
+## Bölüm 12 (dosyalar 724-13-*), Parça 3 (kullanıcının metni AYNEN, 2 Aralık 2026)
+Elif içeri girsin, sarışın haliyle, ece irkilsin korksun, merhabaa diye girsin, ecenin annesi merhaba kızım desin
+Elif merhaba teyzecim, ecenin arkadaşıyım geçmiş olsun diye geldim, der
+Ece arkadaşım mıı? Der gergin şekilde
+Hıı hııı der elif göz kırparak,
+Ben sizi yalnız bırakıyım der çıkar annesi
+Annesi cıkar elif yaklaşır, naber fakir, sabrinin haberini aldın demek ha ha ha, der
+O nasıl gülüş at ağazlı der ece ve yataktan kalkar, kızgın bir suratı vardır ecenin, elif yine hayalet formuna dönüşüp;
+"Senle de bi hesa..." derken ece buna tokadı koyar, elif şaşırır nolu... derken ece bi tokat daha atar, sonra ece saldırır bunu yere yatırır, her yumruğunda yumruk elife inerken  bir kelime söyler; "seni.." "kodumun.." "orospusu..." "seni..." der sonra bi doğrulur yorulmuş şekilde nefes verir, bi tekme daha atar şıllık diyerek. Elifin ağzı burnu yamulmustur.
+
+### Bölüm 13 (dosyalar 724-14-*) — kullanıcı metni (2 Aralık 2026, aynen)
+13. Bölümde ece manifest dinleyerek ayna karşısında dans ediyor (şarkıyı kullanıcı yayında ekler). Dans: referans "snap dance" (karma sürüm onaylandı: "Tamam bu oldu").
+"en son kapı açılır, ece paniklemiştir sonuçta kendi kendine dans ederken birine yakalanmış, kapıdaki annesidir, annesi soğuk bir ifadeyle napıyon mal. Der.
+"Ne kadar ayıp sultanım dans ediyorum katıl bana" der. Katıl bana derken atacağım yeni videodaki hareketi yapar atıcam."
+
+### Bölüm 13, Parça 2 — kullanıcı metni (2 Aralık 2026, aynen)
+Anne yanına yaklaşır, "topla şu odanıda hazırlan. Avukat gelecek." Der.
+
+Ece:"divalar ayak işi yapmaz tatlım." Der, böbürlenerek.
+
+Annesi kafasına tokat atar alttan üste doğru, "ben güzel diva döverim ama" der.
+
+Ece"tamammm tamamm" der.
+Kamera salona gelir. Zil çalar, anne kapıyı açar, berkay eve gelmiştir. Merhabalaar der berkay, annesi avukat bey? Der. "Ben Berkay, meslektaşız Hakkı bey ile cenaze işlemleri için bir kaç prosedürü halletmesi gerekti ben geldim." Der ben geldim derken kameraya bakıp göz kırpar.
+
+Annesi buyur eder,  masaya geçerler, ecede o an gelir, berkay elindeki devir belgelerini ve vasiyeti uzatır, sabrinin vesikalık fotosuda vardır.  Annesi belgeleri incelerken bir an şok olur "sabri?" Der.
+
+### Bölüm 13, Parça 3 — kullanıcı metni (2 Aralık 2026, aynen)
+Berkay devir işlemleri için imzanızı atın lütfen der
+Ecede arkadan uzanıp imzayı atar, hayırlı olsun der berkay ve kalkıp yavaşça çıkar,
+Kamera 7/24 ün kapısına gelir, ece ve anneside kapıya gelir ece tedirgin girer içeri, annesi demek artık burası bizim der
+Ece:"evette sen niye sabri abiyi görünce şok oldun?"
+Anne:"şey kızım... baban.. o sen çocukken bizi bırakıp giden adam, baban o" der.
+Ece şok.
+(Kullanıcı ayrıca: "şu ruju sürme artık eceye kaldır o rujlu yerleri" -> Ece'de ruj yok, P1/P2 dahil.)
+
+### Bölüm 13, Parça 4 — kullanıcı metni (2 Aralık 2026, aynen; "Doğaçlamalar serbest")
+"Hasiktir" diye tepki verir ece, o an depo kapısı açılır o bahçe cin cücelerinden biri gelir bi mektup uzatır, ecenin annesi ilk defa böyle bir şey görür tabi şaşırır bune lan falan der oha çok tatlıymış der, cüce orta parmak gösterip (el hareketi) geri depoya girer. Annesi bide edepsiz yerden bitme der
+Mektubu açar ece sabrinin sesiyle "Ece kızım bu mektup sana ulaştıysa ben ölmüşüm demektir. Bu gece mağazada halletmem gereken işler olduğu için kalıyorum. Kimse 1 geceden uzun çalışamadı burada, sen 2 geceyi atlattın. Burası artık sana emanet. Dikkatli ol. Kurallara uy!" Der.
+Anne şaşırır ne diyooo oluumm der.
+Anne eve gitmen lazım. Der ece
+Ne evi kızım ne diyo bu ne dönüyo burda hayırdır der anne,
+Sonra anlatırım der ece
+Yok öyle bişey tehlikeli yerde tutamam seni yürü eve gidiyoruz marketide yarın satıyoruz der
+Ece dönüp:"eee sonra para nasıl kazancaz, tiktokta sılaym(slime ama okunuşunu yaz düzgün okusun) mı yapcaz, yapay zeka animasyonu mu paylaşcaz?" Der. Berkay kapının önünden animasyon işi kazandırmıyo diye bağırıp gider.
+Ece anne bana güven git der
+Annesi de tamam deyip gider.
+
+### Bölüm 13, Parça 5 "Kapatıyorum" (3 Aralık 2026) — izleyici sorularına cevap ("gece niye açık, kapasın?", "o para nereden geliyor?")
+Ana oturumun önerdiği, kullanıcının onayladığı akış (kullanıcı: "13-15 deki sahneyi kaldır", "önceki sahneler o kadar kısa sürerse kötü olur", "sahneyi görüntü yönetmeninin doğaçlamasıyla yap, oldu bittiye getirmesin akıcı işlesin", "50 saniyeye kadar yolu var"):
+1. Ece kepenk düğmesine basar: "Kapatıyorum!" Kepenk iner, yarıda durup kendiliğinden geri çıkar ("ding"); ikinci basışta da aynısı.
+2. Ece kepenge asılıp aşağı çeker; kepenk onu da yukarı kaldırır, topuklular havada; düşer, eteğini düzeltir, etrafa bakar.
+3. Depodan cüce çıkar, duvardaki çerçeveli sözleşmeye tıklar: "MADDE 7: İşletme bir dakika dahi kapanırsa dükkân DEPO'ya geçer." "KAPALI" tabelasını "AÇIK"a çevirir, geri girer.
+4. (Kapı/"Hoş gel—" anı KALDIRILDI.)
+5. Gece müşterileri: 80'lerden kalma soluk adam bir sakıza altın lira: "Üstü kalsın."; pijamalı uyurgezer deste deste para; ikinci cüce 40 paket cips + minik külçe altın. Kasa ekranı büyür.
+6. Ece paraya bakar, korku açgözlü gülümsemeye döner: "Tamam... kapatmıyoruz."
+7. Anne termosla geri gelir, kasayı görür: "Marketi satmıyoruz!"
+**P5 v3 (3 Aralık 2026, kullanıcı düzeltmesi: "önceki parçaya bağlanmıyor; Ece içerideyken kepengi kapatmaya çalışıyor; müşteriler oldu bittiye; annenin dönüşü ne alaka"):**
+P4'ün son çekiminden açılır (Ece depoya bakar, kol bir daha takırdar) -> depoya "Kapatıyorum!", çıkar -> DIŞARIDA: kapı tabelasını KAPALI'ya çevirir, kapının sağındaki
+anahtarla kepengi indirir, el çırpar, gider; kepenk kendiliğinden geri çıkar, neon yanar -> geri döner, anahtarı tutar: kepenk yarıda takılır; camın ardında cüce
+sözleşmeyi cama dayar (MADDE 7) -> Ece bırakır, cüce tabelayı sokağa AÇIK çevirir -> Ece içeri döner -> saat atlar: soluk adam, uyurgezer (Ece gözünün önünde
+el sallar), mavi cüce (müşterilere daha çok süre) -> "Tamam... kapatmıyoruz." -> dışarıdan geniş son plan. Anne dönüşü ve "Marketi satmıyoruz!" ÇIKARILDI. 52,6 sn.
+
+### Bölüm 14 (dosyalar 724-15-*), Parça 1 — kullanıcı metni (3 Aralık 2026, aynen; "aşırı korkunç ve komik, 2 dk, yüksek tempo"; doğaçlama serbest)
+Kural kağıdına gözü gider tek kural,
+Depo kontrolü yapılacak.
+Fps olarak gidelim depoya aynı 8. Bölümdeki gibi, karanlık olsun depo el fenerini alıpta girsin, gerçekçilik kat işte burda.
+O 8.  Bölümde canavarın dans ettiği sahne vardı ya o şekilde sola dönsün ve bir sürü cüce var. Hepsi arkasını dönük eceye sadece en önlerindeki hepsinin baktığı eceye biraz dönük, yani cumhurbaşkanı konuşuyormuş gibi düşün, o konuşan cücede adolf hitler. Tipinide benzet bıyığını falan, aynı adolf hitler gibi sert vurgulu şekilde almanca konusuyor olsun ve adolf hitlerin işareti gibi bir eli ile uzatsın, cümlesi bitince tüm cüceler kafalarını arkaya eceye dönsün, karanlık oda tek aydınlatan fener, hepsinin gözü kırmızı parlıyor, hepsi organize şekilde kafasını çevirip baktığında kırmızı gözler belli olsun
+(Kararlar: tam selam, gerçek Almanca, ElevenLabs.)
+P1 uygulama (`tools/b15_p1.py`, 25,2 sn): kasada 03:00, kâğıtta tek kural (+ "— S." imzası); FPS: fener yanar, koridor, kapı gıcırtısı, zifiri depo;
+21 cüce sırtı dönük, lider sandıkta (diş fırçası bıyık, perçem, haki palto), Almanca nutuk (Türkçe altyazı), "TASCHENLAMPE!"de selam; kafalar aynı anda döner,
+kırmızı gözler; lider Ece'yi gösterir; fener söner/yanar: ön sıra yarım metre yaklaşmış; söner. Kredi: 52 (nutuk). Ortam sesleri 0,035–0,04.
+
+
+## Bölüm 14 v2 (tek parça, `724-15`, 3 Aralık 2026)
+Kullanıcı tüm bölüm senaryosunu yazdı; senarist pasajı ana oturumda, görsel uygulama görüntü yönetmeni alt ajanıyla (kullanıcı isteği). Çekim senaryosu ve doğaçlamalar: `docs/diziler/724/b14-senaryo.md`. Üreteç `tools/b15.py`, motor `src/studio/engine/fps15.tsx` (kind `b15_fps`; Unrecord benzeri fener/vücut kamerası, backrooms). Süre 1:55. Ses: 66 kredi (eleven_v4_turbo; kalan 151). Nara ve nutuk işleme `tools/b15_ses.py` (ücretsiz). Son miks −14,3 LUFS, tepe −1,0 dB (limiter).
+
+**B14 v3 (3 Aralık 2026, kullanıcı düzeltmeleri):** sesler/duygu "leş", ışık kısık, "kare kare", backrooms dar -> Ece replikleri eleven_v4 ile yeniden (duygu etiketli; yedekten harcandı, kullanıcı onayı), nutuk turbo hâliyle kaldı (kullanıcı beğendi). Koridor, depo, backrooms gerçek 3D'ye taşındı (`src/studio/engine/fps3d/`); miting kapısı açılışından kapı çarpmasına dek eski 2D kaldı (kullanıcı: "Eski 2D kalsın"). Ters açıda Ece: dehşet -> yutkunma -> "teşkilat"ta baş eğme + sol el göğüste. 3D eller kaldırıldı. Toplam kredi bu oturumda ~175; hesapta 42 kaldı (18 Aralık'ta yenilenir).

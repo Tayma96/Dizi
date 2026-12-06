@@ -35,6 +35,15 @@
    "speed": 1.0
   }
  },
+ "avukat724": {
+  "voice_id": "imU2phn7AzLSx8JkICus",
+  "sahip": "2172fa7ce34875d7785d696969da1406d38ce67ef9676b31dab01262202a0d31",
+  "ad": "Fatih - Warm Turkish Audiobook",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "ayla": {
   "voice_id": "i50A6Mcx7A7vVwCVZVeZ",
   "sahip": "60514a5b02d18c1c66587075999cc80de0d46d2307bc4299f2da0f514de9a15d",
@@ -296,6 +305,16 @@
    "speed": 1.0
   }
  },
+ "oyuncu724": {
+  "voice_id": "7WygrE0p3V42VfHjcLSe",
+  "sahip": "",
+  "ad": "Berkay (kendi sesi, IVC)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  },
+  "sonIslem": "studyo"
+ },
  "riza98": {
   "voice_id": "9IVUOktoy2pc7WdsXQgd",
   "sahip": "bfb1031b470e9c806e7dd6cf5d6733f467ddc616ed59af772d13e2b7f763057d",
@@ -408,6 +427,24 @@
   "voice_id": "8eSMFxjAUgbRqmAkLPBt",
   "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
   "ad": "8eSMFxjAUgbRqmAkLPBt",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "soluk724": {
+  "voice_id": "t2OF8bTMamJQneB9gk1S",
+  "sahip": "0f72f4518c796f68cb32cf2fc34f02645c8524672cedb14ee4dfbcfe8d72616f",
+  "ad": "soluk adam (B13 gece müşterisi; baba_dg sesi)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "lider_cuce724": {
+  "voice_id": "j9K9HnBcmgA6xNWqjlX0",
+  "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
+  "ad": "lider cüce (B14; Emin epic sesi, Almanca)",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0
