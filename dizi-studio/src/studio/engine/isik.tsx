@@ -104,6 +104,10 @@ export const Aydinlat: React.FC<{ isik?: KarakterIsik; merkez: [number, number];
   const k2 = coz(isik.kenar2, merkez, t, 210, "#ffd23a");
   const sk = coz(isik.sekme, merkez, t, 90, "#c89a70");
   const dolgu = cl(isik.dolgu ?? 0.35);
+  // ışık payı: karakterin kendi tasarımı "tam aydınlık" kabul edilir; ortam karartmasını en fazla ~%6 aşacak kadar geri getir.
+  // Böylece ten rengi kaymaz, yüz patlamaz (kanal tavanına vurmaz).
+  const Lo = isik.ortam ? (() => { const h = isik.ortam.replace("#", ""); const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255; return 0.3 * r + 0.59 * g + 0.11 * b; })() : 1;
+  const kMax = Math.max(0.06, 1.06 / Math.max(0.3, Lo) - 1);
   const hacim = cl(isik.hacim ?? 0);
   const p: React.ReactNode[] = [];
   let son = "SourceGraphic";
@@ -136,7 +140,7 @@ export const Aydinlat: React.FC<{ isik?: KarakterIsik; merkez: [number, number];
     p.push(<feOffset key="lo" in="SourceAlpha" dx={-a.dx * D} dy={-a.dy * D} result="aLO" />);
     p.push(<feGaussianBlur key="lb" in="aLO" stdDeviation={bb} result="aLB" />);
     p.push(<feComposite key="lm" in="SourceAlpha" in2="aLB" operator="out" result="aLM" />);
-    ekle("aLM", a.renk, Math.min(1.5, a.g) * 0.55, "isik", "aL");
+    ekle("aLM", a.renk, Math.min(kMax, Math.min(1.5, a.g) * 0.55), "isik", "aL");
   }
   if (hacim > 0.01) {
     p.push(<feGaussianBlur key="hb" in="SourceAlpha" stdDeviation={26 * S} result="hB" />);
@@ -149,14 +153,14 @@ export const Aydinlat: React.FC<{ isik?: KarakterIsik; merkez: [number, number];
     p.push(<feComposite key={ad + "m"} in="SourceAlpha" in2={ad + "O"} operator="out" result={ad + "M0"} />);
     p.push(<feGaussianBlur key={ad + "b0"} in={ad + "M0"} stdDeviation={bul * S * k.yum} result={ad + "M1"} />);
     p.push(<feComposite key={ad + "c0"} in={ad + "M1"} in2="SourceAlpha" operator="in" result={ad + "M"} />);
-    ekle(ad + "M", k.renk, mod === "isik" ? k.g * 1.2 : k.g, mod, ad);
+    ekle(ad + "M", k.renk, mod === "isik" ? Math.min(kMax * 0.6, k.g * 1.2) : k.g, mod, ad);
   };
   kenar(k1, "k1", 4, 1.1);
   kenar(k2, "k2", 6, 1.5);
   kenar(sk, "sk", 40, 18, "isik");
   if (p.length === 0) return <>{children}</>;
-  // PATLAMA EMNİYETİ: ışık eklenmiş renkler ~%86'dan sonra yumuşak omuzla bastırılır (yüz/ten asla beyaza-sarıya patlamaz)
-  const omuz = (() => { const v: string[] = []; for (let i = 0; i <= 20; i++) { const x = i / 20, k = 0.86; v.push((x <= k ? x : k + (0.97 - k) * (1 - Math.exp(-(x - k) / (0.97 - k)))).toFixed(4)); } return v.join(" "); })();
+  // PATLAMA EMNİYETİ (son çare; asıl koruma kMax): ışık eklenmiş renkler ~%93'ten sonra yumuşak omuzla bastırılır (yüz/ten asla beyaza-sarıya patlamaz)
+  const omuz = (() => { const v: string[] = []; for (let i = 0; i <= 20; i++) { const x = i / 20, k = 0.93; v.push((x <= k ? x : k + (0.995 - k) * (1 - Math.exp(-(x - k) / (0.995 - k)))).toFixed(4)); } return v.join(" "); })();
   p.push(<feComponentTransfer key="om" in={son} result="omuz"><feFuncR type="table" tableValues={omuz} /><feFuncG type="table" tableValues={omuz} /><feFuncB type="table" tableValues={omuz} /></feComponentTransfer>);
   return (
     <div style={{ position: "absolute", left: -600, top: -400, width: 2280, height: 2720 }}>

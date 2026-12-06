@@ -36,7 +36,7 @@ Klaus (2019) elle çizilmiş karakterleri ayrı ışık katmanlarıyla aydınlat
 | Titreme | `titre: floresan \| bozuk \| mum \| ates \| tv \| flas3 \| neon` | Deterministik. `bozuk` = takılan floresan (korku), `flas3` = alarm. |
 
 ## Renk sıcaklığı (motivasyon)
-Tungsten/masa lambası ~2700-3200K (turuncu), gün ışığı ~5600K, floresan 3000-6000K arası ve yeşilimsi, ay ışığı mavi (aslında stilizasyon). Karışık sıcaklık bilinçli kullanılır: sıcak pratik + soğuk ortam derinlik verir ([Videomaker](https://www.videomaker.com/article/c03/18939-get-more-dynamic-lighting-with-mixed-color-temperatures)). **Yüzde ışık patlamaz (kullanıcı, 6 Aralık 2026):** karakter ışığında yumuşak omuz emniyeti var (~%86 üstü bastırılır); ayrıca ana ışık gücü ortamla dengelenir (önce ortam karartır, ışık geri getirir). **Ten tonu kaymamalı:** ana ışık rengi nötre yakın seçilir (#ffe6c8 gibi); karakter tutarlılığı ışıktan önce gelir.
+Tungsten/masa lambası ~2700-3200K (turuncu), gün ışığı ~5600K, floresan 3000-6000K arası ve yeşilimsi, ay ışığı mavi (aslında stilizasyon). Karışık sıcaklık bilinçli kullanılır: sıcak pratik + soğuk ortam derinlik verir ([Videomaker](https://www.videomaker.com/article/c03/18939-get-more-dynamic-lighting-with-mixed-color-temperatures)). **Yüzde ışık patlamaz (kullanıcı, 6 Aralık 2026):** karakterin kendi tasarımı "tam aydınlık" kabul edilir: ortam önce karartır, ana ışık en fazla orijinalin ~%6 üstüne kadar geri getirir (kodda kMax). Son çare olarak %93 üstüne yumuşak omuz. Kanal kanal kırpma tenin rengini sarı-yeşile kaydırır; bu yüzden ışık gücü sınırlanır. **Ten tonu kaymamalı:** ana ışık rengi nötre yakın seçilir (#ffe6c8 gibi); karakter tutarlılığı ışıktan önce gelir.
 
 ## Film katmanı (ekran uzayı, `film`)
 | Ayar | Ne yapar |
