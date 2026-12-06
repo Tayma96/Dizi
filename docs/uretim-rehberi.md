@@ -210,6 +210,16 @@ Kontrol: `Jestler` kompozisyonu.
 - **B1 parça 2 açılışı:** kompozisyon `KDP2Acilis` (`kd/P2Acilis.tsx`, 680 kare, sessiz): güvenlik kamerası kaydı (balıkgözü yer değiştirme haritası `kd/balikgozu.ts`, 15 fps takılma, REC/tarih-saat/KAM 04 + köşede etiketsiz artan sayı; `kayit` prop'u ile parametreli) → parazitli geçiş → A3-A9. Çıktı `ornekler/kd-b1-p2-acilis.mp4`, kontrol `ornekler/kd-b1-p2-acilis-kareler.png`.
 - **B1 parça 2 devamı:** kompozisyon `KDP2Devam` (`kd/P2Devam.tsx`, 680 kare, sessiz, tekli çekimler). Yeni poz alanları: `InfPoz.ayakta/savun/yanda/adim/adimG/basYukari/yas`, `TeyzeAyakta` (+ `TeyzePoz.bak/canta`), `GobekPoz.bilekArka/elArkaUstte` (oturma: `kalk` 38-50), `KuryePoz.belTut/aci/bakY/kalk/bacakBuk`. Ses zarfları `kd/p2bSes.ts`.
 
+### Kamera dili (6 Aralık 2026; `engine/kamera.tsx`, opt-in) — KURAL DEĞİL, ARAÇ KUTUSU
+Kullanıcı: "tek tipe gitmesin, kesin kurallar olmasın; o an daha iyi bir çekim yolu varsa doğaçlama". Elle yazılan anahtarlar her zaman serbest.
+- Anahtar: `[t, cx, cy, z, roll?, yumuşatma?]` ya da `{t, kisi, olcek, yer?, bakis?, dx?, dy?, zOran?, roll?, ease?}` (kadrajı motor hesaplar). b12'de `p.kamera2[view]`, el kamerası şiddeti `p.elde[view]` ([t, 0..1]).
+- Yumuşatmalar (`KAMERA_EASE`): film (varsayılan), hizlan, yavasla (irkilme/tepki), savur (whip), yay (steadicam oturması), sabit, kes. Yakınlık logaritmik karışır.
+- `elKamerasi(t, siddet)`: tekrarsız omuz kamerası (0.2 sakin, 0.6 gergin, 1 panik).
+- `kadraj()`: dikey 9:16'ya ayarlı ölçekler EYP, YP, OYP, BP, DP, GP, UGP, CGP; görünen kısım ekranın ~%45'i, tepe boşluğu, üçte bir/bakış boşluğu. Öneridir.
+- `HAREKET`: sabit, itme, cekme, kayma, vinc, savurma, takip, yorunge (anahtar üretir).
+- `<Katman derinlik>`: çok katmanlı derinlik (duvar ~1.7, ön plan ~0.8). Sahne kodunda arka/ön katmanlar sarılır; `KameraCtx` sağlanmalı.
+- Örnek: `public/episodes/724-12-p4-kamera.json` (masa: DP açılış → BP itme → alarmda irkilen yukarı kayma → çıkışta gecikmeli takip).
+
 ### Görüntü kalitesi katmanı (6 Aralık 2026; opt-in, eski bölümleri değiştirmez)
 Insert parametresine `"kalite": {"hareket": 6, "parlama": 0.6, "derinlik": 3}` (şimdilik `b12_acil`; yeni sahnelerde `KaliteSar` + `Parlama` + `Derinlik` sarmalayıcıları kullanılır, `engine/kalite.tsx`).
 - Bükülen kol (mesh mantığı) denendi, kullanıcı REDDETTİ (6 Aralık 2026: eski çizim daha iyi; ön kol küt, kıvrım çizgisi çizik gibi). Tekrar önerme.

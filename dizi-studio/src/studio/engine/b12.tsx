@@ -20,6 +20,7 @@ import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
+import { kameraDeger, elKamerasi, kadraj, KameraCtx, Katman, type KamAnahtar, type KamDurum } from "./kamera";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -1819,6 +1820,7 @@ const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
   const dof = (p.kalite as KaliteAyar | undefined)?.derinlik ?? 0;
   return (
     <>
+      <Katman derinlik={1.7}>
       <Derinlik px={dof}>
       <SVG>
         <defs><radialGradient id="p4lamba" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#ffcf8a" stopOpacity={0.75} /><stop offset="1" stopColor="#ffcf8a" stopOpacity={0} /></radialGradient><filter id="p4mbl"><feGaussianBlur stdDeviation="20" /></filter></defs>
@@ -1842,7 +1844,9 @@ const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
         <ellipse cx={205} cy={1180} rx={300} ry={220} fill="url(#p4lamba)" opacity={0.55} />
       </SVG>
       </Derinlik>
+      </Katman>
       {C.hem ? kar(C.hem) : null}
+      <Katman derinlik={0.8}>
       <SVG>
         {/* tezgâh (ön): üst tabla + ön yüz */}
         <rect x={-600} y={1300} width={2280} height={60} fill="#c8a880" stroke="#6a5038" strokeWidth={5} />
@@ -1855,6 +1859,7 @@ const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
         {/* Ece'nin eli tezgâhın kenarında */}
         <FpsKavra x={880} y={1312} s={1.15} yatay />
       </SVG>
+      </Katman>
       <SVG blend="multiply"><rect x={-600} y={-400} width={2280} height={2720} fill="#5a6a80" opacity={0.32} /></SVG>
     </>
   );
@@ -1883,12 +1888,31 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const tg = f / fps + t0;
   const t0f = -Math.round(t0 * fps);
   const view = basamak<string>(p.kurgu, tg, "salon");
-  const [cx, cy, z] = kf(p.cam?.[view], tg, [540, 960, 1]);
-  const rol = kf1(p.roll?.[view], tg, 0);
+  const K = (p.kar?.[view] ?? {}) as Prm;
+  // KAMERA DİLİ (opt-in: p.kamera2[view]). Anahtar: [t,cx,cy,z,roll?,ease?] ya da {t, kisi, olcek, yer?, bakis?, dx?, dy?, zOran?, roll?, ease?}
+  const plan = p.kamera2?.[view] as (KamAnahtar | Prm)[] | undefined;
+  let kam: KamDurum | null = null, kamRef: KamDurum | null = null;
+  if (plan && plan.length) {
+    const coz = (a: KamAnahtar | Prm): KamAnahtar => {
+      if (Array.isArray(a)) return a;
+      const y = kf(K[a.kisi]?.yer, a.t, [540, 1660, 1100]);
+      const [x, ayak, boy] = y;
+      const c = kadraj({ x, ust: ayak - boy * 0.93, alt: ayak }, a.olcek ?? "BP", { yer: a.yer, bakis: a.bakis });
+      const r: KamAnahtar = [a.t, c[0] + (a.dx ?? 0), c[1] + (a.dy ?? 0), c[2] * (a.zOran ?? 1), a.roll ?? 0];
+      if (a.ease) r.push(a.ease);
+      return r;
+    };
+    const ks = plan.map(coz);
+    kam = kameraDeger(ks, tg);
+    kamRef = kameraDeger(ks, -1e9);
+  }
+  const [cx, cy, z] = kam ? [kam.cx, kam.cy, kam.z] : kf(p.cam?.[view], tg, [540, 960, 1]);
+  const rol = kam ? kam.roll : kf1(p.roll?.[view], tg, 0);
   const tA = p.titre?.[view] ?? 1.5;
   const sars = kf1(p.sars, tg, 0);
-  const sx = (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0)), sy = (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
-  const K = (p.kar?.[view] ?? {}) as Prm;
+  const el = kam ? elKamerasi(tg, kf1(p.elde?.[view], tg, 0.25), view.length) : null;
+  const sx = el ? el.x + 30 * sars * Math.sin(f * 1.3) : (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0));
+  const sy = el ? el.y + 30 * sars * Math.sin(f * 1.7) : (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
   const gizli = (q?: Prm) => ((q?.gizle ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b);
   const VARS: Record<string, string> = { ece: "ece_badi_guzel", anne: "anne724", sag: "saglikci112" };
   if (view === "koridor" && K.hem) { const hy = hemsireYer(p, tg); K.hem = hy ? { ...K.hem, yer: [[0, ...hy]] } : { ...K.hem, gizle: [[-99, 999]] }; }
@@ -1942,7 +1966,7 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
       <Parlama guc={ka?.parlama ?? 0}>
       <AbsoluteFill style={{ filter: [kf1(p.bulanik, tg, 0) > 0.2 ? `blur(${kf1(p.bulanik, tg, 0).toFixed(1)}px)` : "", kf1(p.solgun4, tg, 0) > 0.01 ? `saturate(${(1 - 0.85 * kf1(p.solgun4, tg, 0)).toFixed(3)}) brightness(${(1 - 0.25 * kf1(p.solgun4, tg, 0)).toFixed(3)})` : ""].join(" ").trim() || undefined, transformOrigin: "540px 960px", transform: kf1(p.supur, tg, 0) > 0.001 ? `scaleX(${(1 + kf1(p.supur, tg, 0)).toFixed(3)})` : undefined }}>
-        <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{sahne}</AbsoluteFill>
+        <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (el ? el.r : 0) + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{kam && kamRef ? <KameraCtx.Provider value={{ cam: kam, ref: kamRef }}>{sahne}</KameraCtx.Provider> : sahne}</AbsoluteFill>
       </AbsoluteFill>
       </Parlama>
       {p.kapak3 ? <GozKapak ap={kf1(p.kapak3, tg, 1)} /> : null}
