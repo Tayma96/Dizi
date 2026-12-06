@@ -19,6 +19,7 @@ import { sstep } from "./bocek";
 import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
+import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -1815,8 +1816,10 @@ const KoridorFPS: React.FC<{ p: Prm; tg0: number; f: number; hem?: KarCiz | null
 /** hemşire masası (Ece'nin gözünden, sola dönük): tezgâh, sıcak masa lambası, çay, bulmaca, çağrı paneli; hemşire oturur, konuşur, alarma koşar */
 const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, KarCiz | null> }> = ({ p, tg, C }) => {
   const al = kf1(p.panelAlarm, tg, 0) > 0.5 && Math.floor(tg * 3) % 2 === 0;
+  const dof = (p.kalite as KaliteAyar | undefined)?.derinlik ?? 0;
   return (
     <>
+      <Derinlik px={dof}>
       <SVG>
         <defs><radialGradient id="p4lamba" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#ffcf8a" stopOpacity={0.75} /><stop offset="1" stopColor="#ffcf8a" stopOpacity={0} /></radialGradient><filter id="p4mbl"><feGaussianBlur stdDeviation="20" /></filter></defs>
         <rect x={-600} y={-400} width={2280} height={2720} fill="#4a3e32" />
@@ -1838,6 +1841,7 @@ const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
         <path d="M 150 860 L 260 860 L 300 960 L 110 960 Z" fill="#2a2a2a" />
         <ellipse cx={205} cy={1180} rx={300} ry={220} fill="url(#p4lamba)" opacity={0.55} />
       </SVG>
+      </Derinlik>
       {C.hem ? kar(C.hem) : null}
       <SVG>
         {/* tezgâh (ön): üst tabla + ön yüz */}
@@ -1933,11 +1937,14 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   else if (view === "kapanis") sahne = <Kapanis p={p} tg={tg} f={f} C={C} K={K} />;
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
+  const ka = p.kalite as KaliteAyar | undefined;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
+      <Parlama guc={ka?.parlama ?? 0}>
       <AbsoluteFill style={{ filter: [kf1(p.bulanik, tg, 0) > 0.2 ? `blur(${kf1(p.bulanik, tg, 0).toFixed(1)}px)` : "", kf1(p.solgun4, tg, 0) > 0.01 ? `saturate(${(1 - 0.85 * kf1(p.solgun4, tg, 0)).toFixed(3)}) brightness(${(1 - 0.25 * kf1(p.solgun4, tg, 0)).toFixed(3)})` : ""].join(" ").trim() || undefined, transformOrigin: "540px 960px", transform: kf1(p.supur, tg, 0) > 0.001 ? `scaleX(${(1 + kf1(p.supur, tg, 0)).toFixed(3)})` : undefined }}>
         <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{sahne}</AbsoluteFill>
       </AbsoluteFill>
+      </Parlama>
       {p.kapak3 ? <GozKapak ap={kf1(p.kapak3, tg, 1)} /> : null}
       {soguk > 0.01 && view === "oda" ? <AbsoluteFill style={{ backgroundColor: "#5a78b8", opacity: 0.32 * soguk, mixBlendMode: "multiply" }} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
@@ -1956,4 +1963,4 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
 
 export type Insert21Kind = "b12_acil";
 export const INSERT21_KINDS: Insert21Kind[] = ["b12_acil"];
-export const Insert21: React.FC<{ kind: Insert21Kind; dur: number; text?: string[] }> = ({ text }) => <B12Acil text={text} />;
+export const Insert21: React.FC<{ kind: Insert21Kind; dur: number; text?: string[] }> = ({ text }) => <KaliteSar ayar={prm(text).kalite as KaliteAyar | undefined}><B12Acil text={text} /></KaliteSar>;

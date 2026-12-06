@@ -1,0 +1,528 @@
+{
+ "i_04": {
+  "key": "a5b608e64212",
+  "file": "voice/724-12-p4-ses/A_01.mp3",
+  "voice": "elevenlabs:Deniz - Soft, Friendly",
+  "emotion": "notr",
+  "text": "Daha iyi misin?",
+  "duration": 1.306,
+  "asrScore": 1.0,
+  "heard": "Daha iyi misin?",
+  "words": [
+   {
+    "w": "Daha",
+    "start": 0.073,
+    "end": 0.313
+   },
+   {
+    "w": "iyi",
+    "start": 0.353,
+    "end": 0.473
+   },
+   {
+    "w": "misin?",
+    "start": 0.593,
+    "end": 1.273
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.073,
+    "v": "L"
+   },
+   {
+    "t": 0.193,
+    "v": "A"
+   },
+   {
+    "t": 0.233,
+    "v": "L"
+   },
+   {
+    "t": 0.273,
+    "v": "A"
+   },
+   {
+    "t": 0.353,
+    "v": "I"
+   },
+   {
+    "t": 0.473,
+    "v": "X"
+   },
+   {
+    "t": 0.593,
+    "v": "M"
+   },
+   {
+    "t": 0.633,
+    "v": "I"
+   },
+   {
+    "t": 0.673,
+    "v": "L"
+   },
+   {
+    "t": 0.713,
+    "v": "I"
+   },
+   {
+    "t": 0.833,
+    "v": "L"
+   },
+   {
+    "t": 0.953,
+    "v": "X"
+   },
+   {
+    "t": 1.273,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 26
+ },
+ "i_05": {
+  "key": "6bfe03969ad2",
+  "file": "voice/724-12-p4-ses/A_11.mp3",
+  "voice": "elevenlabs:Nazlı Yeni",
+  "emotion": "notr",
+  "text": "Evet... sanırım.",
+  "duration": 2.273,
+  "asrScore": 0.667,
+  "heard": "Evet, Sumrim.",
+  "words": [
+   {
+    "w": "Evet...",
+    "start": 0.227,
+    "end": 1.043
+   },
+   {
+    "w": "sanırım.",
+    "start": 1.363,
+    "end": 2.083
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.227,
+    "v": "E"
+   },
+   {
+    "t": 0.243,
+    "v": "F"
+   },
+   {
+    "t": 0.403,
+    "v": "E"
+   },
+   {
+    "t": 0.563,
+    "v": "L"
+   },
+   {
+    "t": 0.723,
+    "v": "X"
+   },
+   {
+    "t": 1.363,
+    "v": "L"
+   },
+   {
+    "t": 1.416,
+    "v": "A"
+   },
+   {
+    "t": 1.47,
+    "v": "L"
+   },
+   {
+    "t": 1.523,
+    "v": "I"
+   },
+   {
+    "t": 1.623,
+    "v": "L"
+   },
+   {
+    "t": 1.723,
+    "v": "I"
+   },
+   {
+    "t": 1.823,
+    "v": "M"
+   },
+   {
+    "t": 1.923,
+    "v": "X"
+   },
+   {
+    "t": 2.083,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 30
+ },
+ "i_06": {
+  "key": "022e825d34aa",
+  "file": "voice/724-12-p4-ses/A_05.mp3",
+  "voice": "elevenlabs:Deniz - Soft, Friendly",
+  "emotion": "notr",
+  "text": "Lavabo ilerde, sağda. Yer ıslak, dikkat et.",
+  "duration": 3.422,
+  "asrScore": 0.985,
+  "heard": "Lavabo ileride, sağda. Yer ıslak, dikkat et.",
+  "words": [
+   {
+    "w": "Lavabo",
+    "start": 0.029,
+    "end": 0.429
+   },
+   {
+    "w": "ilerde,",
+    "start": 0.589,
+    "end": 1.029
+   },
+   {
+    "w": "sağda.",
+    "start": 1.149,
+    "end": 1.709
+   },
+   {
+    "w": "Yer",
+    "start": 1.869,
+    "end": 1.949
+   },
+   {
+    "w": "ıslak,",
+    "start": 2.029,
+    "end": 2.429
+   },
+   {
+    "w": "dikkat",
+    "start": 2.509,
+    "end": 2.829
+   },
+   {
+    "w": "et.",
+    "start": 2.949,
+    "end": 3.229
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.029,
+    "v": "L"
+   },
+   {
+    "t": 0.109,
+    "v": "A"
+   },
+   {
+    "t": 0.189,
+    "v": "F"
+   },
+   {
+    "t": 0.269,
+    "v": "A"
+   },
+   {
+    "t": 0.322,
+    "v": "M"
+   },
+   {
+    "t": 0.376,
+    "v": "O"
+   },
+   {
+    "t": 0.429,
+    "v": "X"
+   },
+   {
+    "t": 0.589,
+    "v": "I"
+   },
+   {
+    "t": 0.629,
+    "v": "L"
+   },
+   {
+    "t": 0.669,
+    "v": "E"
+   },
+   {
+    "t": 0.709,
+    "v": "L"
+   },
+   {
+    "t": 0.829,
+    "v": "E"
+   },
+   {
+    "t": 0.909,
+    "v": "X"
+   },
+   {
+    "t": 1.149,
+    "v": "L"
+   },
+   {
+    "t": 1.189,
+    "v": "A"
+   },
+   {
+    "t": 1.229,
+    "v": "L"
+   },
+   {
+    "t": 1.429,
+    "v": "A"
+   },
+   {
+    "t": 1.549,
+    "v": "X"
+   },
+   {
+    "t": 1.869,
+    "v": "I"
+   },
+   {
+    "t": 1.909,
+    "v": "E"
+   },
+   {
+    "t": 1.929,
+    "v": "L"
+   },
+   {
+    "t": 1.949,
+    "v": "X"
+   },
+   {
+    "t": 2.029,
+    "v": "I"
+   },
+   {
+    "t": 2.109,
+    "v": "L"
+   },
+   {
+    "t": 2.189,
+    "v": "A"
+   },
+   {
+    "t": 2.269,
+    "v": "L"
+   },
+   {
+    "t": 2.349,
+    "v": "X"
+   },
+   {
+    "t": 2.509,
+    "v": "L"
+   },
+   {
+    "t": 2.589,
+    "v": "I"
+   },
+   {
+    "t": 2.616,
+    "v": "L"
+   },
+   {
+    "t": 2.669,
+    "v": "A"
+   },
+   {
+    "t": 2.749,
+    "v": "L"
+   },
+   {
+    "t": 2.829,
+    "v": "X"
+   },
+   {
+    "t": 2.949,
+    "v": "E"
+   },
+   {
+    "t": 3.009,
+    "v": "L"
+   },
+   {
+    "t": 3.069,
+    "v": "X"
+   },
+   {
+    "t": 3.229,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 36
+ },
+ "i_09": {
+  "key": "20ef4aff1a18",
+  "file": "voice/724-12-p4-ses/A_08.mp3",
+  "voice": "elevenlabs:Sultan - Theatrical",
+  "emotion": "notr",
+  "text": "Yardım edin!",
+  "duration": 3.344,
+  "asrScore": 0.667,
+  "heard": "Yardım edin! Yardım edin!",
+  "words": [
+   {
+    "w": "Yardım",
+    "start": 1.939,
+    "end": 2.419
+   },
+   {
+    "w": "edin!",
+    "start": 2.659,
+    "end": 3.139
+   }
+  ],
+  "mouth": [
+   {
+    "t": 1.859,
+    "v": "X"
+   },
+   {
+    "t": 1.939,
+    "v": "I"
+   },
+   {
+    "t": 2.019,
+    "v": "A"
+   },
+   {
+    "t": 2.099,
+    "v": "L"
+   },
+   {
+    "t": 2.259,
+    "v": "I"
+   },
+   {
+    "t": 2.339,
+    "v": "M"
+   },
+   {
+    "t": 2.419,
+    "v": "X"
+   },
+   {
+    "t": 2.659,
+    "v": "E"
+   },
+   {
+    "t": 2.719,
+    "v": "L"
+   },
+   {
+    "t": 2.779,
+    "v": "I"
+   },
+   {
+    "t": 2.839,
+    "v": "L"
+   },
+   {
+    "t": 2.899,
+    "v": "X"
+   },
+   {
+    "t": 3.139,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 26
+ },
+ "i_10": {
+  "key": "220895f7d0d4",
+  "file": "voice/724-12-p4-ses/A_10.mp3",
+  "voice": "elevenlabs:Sultan - Theatrical",
+  "emotion": "notr",
+  "text": "Yardım edin...",
+  "duration": 1.75,
+  "asrScore": 1.0,
+  "heard": "Yardım edin.",
+  "words": [
+   {
+    "w": "Yardım",
+    "start": 0.256,
+    "end": 0.743
+   },
+   {
+    "w": "edin...",
+    "start": 1.023,
+    "end": 1.703
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.256,
+    "v": "I"
+   },
+   {
+    "t": 0.263,
+    "v": "A"
+   },
+   {
+    "t": 0.37,
+    "v": "L"
+   },
+   {
+    "t": 0.583,
+    "v": "I"
+   },
+   {
+    "t": 0.663,
+    "v": "M"
+   },
+   {
+    "t": 0.743,
+    "v": "X"
+   },
+   {
+    "t": 1.023,
+    "v": "E"
+   },
+   {
+    "t": 1.093,
+    "v": "L"
+   },
+   {
+    "t": 1.163,
+    "v": "I"
+   },
+   {
+    "t": 1.233,
+    "v": "L"
+   },
+   {
+    "t": 1.41,
+    "v": "X"
+   },
+   {
+    "t": 1.703,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs",
+  "model": "eleven_v4",
+  "hesap": "proxy",
+  "kredi": 22
+ }
+}

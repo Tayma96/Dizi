@@ -67,6 +67,7 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 - `tools/elevenlabs.py`: ElevenLabs seslendirme (bütçe korumalı, çok hesaplı; durum/oyuncu-sec/ata/seslendir/efekt/replikler/ice-aktar) · `tools/ses_kontrol.py`: Whisper kontrolü
 - `tools/seslendir.py`: yedek ücretsiz TTS (Chatterbox) + Whisper kontrolü + dudak senkronu
 - `tools/ses_kutuphanesi.py`: müzik/ortam/efekt sentezi
+- `src/studio/engine/kalite.tsx` + `rig/kalite.ts`: görüntü kalitesi katmanı (bükülen kol, hareket bulanıklığı, ışık parlaması, alan derinliği; opt-in, `docs/uretim-rehberi.md`) · Earshot (MIT, `/opt/earshot/bin/earshot`): kodla ücretsiz ses efekti · `.claude/skills/rossark-motion-skill`: canlılık yöntemi (MIT)
 - `tools/kurulum.sh`: yeni oturumda ortam kurulumu · `tools/render.sh`: render + −14 LUFS + Reels parçaları
 - `public/episodes/`: bölüm JSON'ları · `public/voice/`: üretilmiş replik sesleri · `public/ses/`: ses kütüphanesi
 - `bolumler/`: bitmiş videolar

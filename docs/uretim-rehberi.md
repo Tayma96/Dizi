@@ -210,6 +210,15 @@ Kontrol: `Jestler` kompozisyonu.
 - **B1 parça 2 açılışı:** kompozisyon `KDP2Acilis` (`kd/P2Acilis.tsx`, 680 kare, sessiz): güvenlik kamerası kaydı (balıkgözü yer değiştirme haritası `kd/balikgozu.ts`, 15 fps takılma, REC/tarih-saat/KAM 04 + köşede etiketsiz artan sayı; `kayit` prop'u ile parametreli) → parazitli geçiş → A3-A9. Çıktı `ornekler/kd-b1-p2-acilis.mp4`, kontrol `ornekler/kd-b1-p2-acilis-kareler.png`.
 - **B1 parça 2 devamı:** kompozisyon `KDP2Devam` (`kd/P2Devam.tsx`, 680 kare, sessiz, tekli çekimler). Yeni poz alanları: `InfPoz.ayakta/savun/yanda/adim/adimG/basYukari/yas`, `TeyzeAyakta` (+ `TeyzePoz.bak/canta`), `GobekPoz.bilekArka/elArkaUstte` (oturma: `kalk` 38-50), `KuryePoz.belTut/aci/bakY/kalk/bacakBuk`. Ses zarfları `kd/p2bSes.ts`.
 
+### Görüntü kalitesi katmanı (6 Aralık 2026; opt-in, eski bölümleri değiştirmez)
+Insert parametresine `"kalite": {"bukum": true, "hareket": 6, "parlama": 0.6, "derinlik": 3}` (şimdilik `b12_acil`; yeni sahnelerde `KaliteSar` + `Parlama` + `Derinlik` sarmalayıcıları kullanılır, `engine/kalite.tsx`).
+- `bukum`: kol tek esnek kontur olarak bükülür (mesh mantığı; `rig/kalite.ts`): dirsekte dış kavis yuvarlak, iç kavis kıvrım + kumaş/deri katlanma çizgisi. Önkolu ayrı renkli (`sivali`) kollarda eski çizim. Kontrol: `Jestler` sayfası `--props='{"id":"...","bukum":true}'`.
+- `hareket`: kamera hareket bulanıklığı (`@remotion/motion-blur`, CSS, GPU gerekmez), değer = örnek sayısı. Render süresi × örnek sayısı.
+- `parlama`: ışık parlaması (bloom): yalnız ~%68 üstü parlak pikseller eşiklenip bulanık "screen" katmanı olarak eklenir. Işık kaynağı olan sahnelerde (lamba, neon, pencere) görünür; düz loş sahnede etkisi az. Render ×2.
+- `derinlik`: odak dışı arka plan katmanı bulanıklığı (px). Hikâye için okunması gereken yazılar (ör. alarm paneli) okunur kalmalı: 3 px üstüne çıkma.
+- Canlılık yöntemi: `.claude/skills/rossark-motion-skill` (MIT; tek saat, gecikmeli takip, durmayan nefes/göz, pozdan poza akış). Motorda karşılığı `engine/canli.tsx`.
+- Ses efekti: Earshot (MIT, kodla üretim, çıktı serbest): `/opt/earshot/bin/earshot make "<ses>" -o x.wav`, katalog `earshot sounds`; kurulum `tools/kurulum.sh`. ElevenLabs efektinden önce dene.
+
 ### Eşyalar (`prop`, sağ elde)
 telefon, poset, fincan, mektup, canta, cicek, bicak, anahtar, kitap
 

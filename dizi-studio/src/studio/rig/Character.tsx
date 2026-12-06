@@ -1,3 +1,4 @@
+import { useKalite, bukulenKol } from "./kalite";
 import React, { useId } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Brow, EMOTION_FACE, Eye, Mouth, OUT } from "./face";
@@ -552,6 +553,7 @@ const SacYuz: React.FC<{ look: Look; dx: number; frame: number; k: number }> = (
 );
 
 export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 1000, style, flip }) => {
+  const kalite = useKalite();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -704,20 +706,32 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     const handFill = look.eldiven ?? skin;
     const sivali = !!look.sivali;
     // Çift geçiş: önce iki parçanın dış çizgisi, sonra dolgular → eklemde iç çizgi görünmez, kol tek parça gibi bükülür.
+    // Kalite: bükülen kol (tek esnek kontur). Önkol ayrı renkteyse (sıvalı) eski iki parçalı çizim.
+    const bk = kalite.bukum && !sivali ? bukulenKol(sx, ul, fl, AW, EW, HW, a.fore * dir) : null;
     return (
       <g transform={`rotate(${a.upper * dir} ${sx} 355)`}>
+        {bk ? (
+          <>
+            <path d={bk.yol} fill={OUT} stroke={OUT} strokeWidth={SW * 2} strokeLinejoin="round" />
+            <path d={bk.yol} fill={armFill} />
+            {bk.kivrimOp > 0 ? <path d={bk.kivrim} fill="none" stroke={shortSleeve ? OUT : out.topShade} strokeWidth={shortSleeve ? 2.2 : 3.2} strokeLinecap="round" opacity={(shortSleeve ? 0.45 : 0.8) * bk.kivrimOp} /> : null}
+          </>
+        ) : (
+          <>
         <path d={upperD} fill={OUT} stroke={OUT} strokeWidth={SW * 2} strokeLinejoin="round" />
         <g transform={`rotate(${a.fore * dir} ${sx} ${ey})`}>
           <path d={foreD} fill={OUT} stroke={OUT} strokeWidth={SW * 2} strokeLinejoin="round" />
         </g>
         <path d={upperD} fill={armFill} />
+          </>
+        )}
         {look.kil && shortSleeve ? <g stroke={look.hair.color} strokeWidth={2} opacity={0.5} strokeLinecap="round">{[0.15, 0.3, 0.45, 0.6, 0.75].map((q, i) => <path key={i} d={`M ${sx + (i % 2 ? 6 : -8)} ${355 + ul * q} l ${i % 2 ? 4 : -4} 6`} />)}</g> : null}
         {look.sargi && side === "l" ? <rect x={sx - 27} y={360 + ul * 0.55} width={54} height={30} rx={9} fill="#5f8a3a" stroke={OUT} strokeWidth={3} /> : null}
         {shortSleeve && out.type !== "atlet" && out.type !== "badi" ? (
           <path d={`M ${sx - 24} 352 A 24 24 0 0 1 ${sx + 24} 352 L ${sx + 25} ${355 + ul * 0.45} L ${sx - 25} ${355 + ul * 0.45} Z`} fill={out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         ) : null}
         <g transform={`rotate(${a.fore * dir} ${sx} ${ey})`}>
-          <path d={foreD} fill={sivali ? skin : armFill} />
+          {bk ? null : <path d={foreD} fill={sivali ? skin : armFill} />}
           {look.kil && shortSleeve ? <g stroke={look.hair.color} strokeWidth={2} opacity={0.55} strokeLinecap="round">{[0.2, 0.35, 0.5, 0.65, 0.8].map((q, i) => <path key={i} d={`M ${sx + (i % 2 ? 5 : -7)} ${ey + (hy - ey) * q} l ${i % 2 ? 4 : -4} 6`} />)}</g> : null}
           {sivali ? <rect x={sx - 21} y={ey - 6} width={42} height={22} rx={6} fill={sleeve} stroke={OUT} strokeWidth={3} /> : null}
           {out.type === "kurye" ? <rect x={sx - 18} y={ey + fl * 0.38} width={36} height={14} fill="#e4eaee" stroke={OUT} strokeWidth={2.5} /> : null}
