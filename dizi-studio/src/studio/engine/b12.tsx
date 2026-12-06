@@ -20,6 +20,7 @@ import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
+import { Aydinlat, DusenGolge, FilmKatmani, IsikHavuzu, PratikIsik, IsikHuzmesi, Pus, KURULUM, type KarakterIsik, type DusenGolgeAyar, type FilmAyar, type HavuzKaynak, type TitremeTuru } from "./isik";
 import { kameraDeger, elKamerasi, darbeler, kadraj, KameraCtx, Katman, type KamAnahtar, type KamNesne, type KamDurum } from "./kamera";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -1916,6 +1917,19 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   if (view === "koridor" && K.hem) { const hy = hemsireYer(p, tg); K.hem = hy ? { ...K.hem, yer: [[0, ...hy]] } : { ...K.hem, gizle: [[-99, 999]] }; }
   const C: Record<string, KarCiz | null> = {};
   for (const [k, q] of Object.entries(K)) if (q && typeof q === "object" && !Array.isArray(q) && (q.id || VARS[k]) && !gizli(q as Prm)) C[k] = karakter((q as Prm).id ?? VARS[k], q as Prm, tg, f, fps, t0f);
+  // IŞIK (opt-in): p.isik[view] = {kar: {kisi: kurulum}, golge: {kisi: ayar}, havuz, pratik, huzme, pus, film}
+  const IV = (p.isik?.[view] ?? null) as Prm | null;
+  if (IV?.kar || IV?.golge) for (const [k, kc] of Object.entries(C)) {
+    if (!kc) continue;
+    const isk = isikKurulum(IV.kar?.[k], tg), gol = IV.golge?.[k] as DusenGolgeAyar | undefined;
+    if (!isk && !gol) continue;
+    const [x, y, size] = kf(K[k]?.yer, tg, [540, 1850, 1200]);
+    const m: [number, number] = [x, y - 0.47 * size];
+    C[k] = {
+      govde: <>{gol ? <DusenGolge ayar={gol} ayak={[x, y]}>{kc.govde}</DusenGolge> : null}<Aydinlat isik={isk} merkez={m} boy={size} t={tg}>{kc.govde}</Aydinlat></>,
+      on: kc.on ? <Aydinlat isik={isk} merkez={m} boy={size} t={tg}>{kc.on}</Aydinlat> : null,
+    };
+  }
   const ece = C.ece ?? null, anne = C.anne ?? null, sag = C.sag ?? null;
   let sahne: React.ReactNode = null;
   if (view === "salon") sahne = <Salon p={p} tg={tg} f={f} anne={anne} />;
@@ -1960,16 +1974,19 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const soguk = kf1(p.soguk, tg, 0);
   const beyaz = kf1(p.beyaz, tg, 0);
   const ka = p.kalite as KaliteAyar | undefined;
+  const film = (IV?.film ?? p.isik?.film) as FilmAyar | undefined;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
+      <FilmKatmani ayar={film} f={f}>
       <Parlama guc={ka?.parlama ?? 0}>
       <AbsoluteFill style={{ filter: [kf1(p.bulanik, tg, 0) > 0.2 ? `blur(${kf1(p.bulanik, tg, 0).toFixed(1)}px)` : "", kf1(p.solgun4, tg, 0) > 0.01 ? `saturate(${(1 - 0.85 * kf1(p.solgun4, tg, 0)).toFixed(3)}) brightness(${(1 - 0.25 * kf1(p.solgun4, tg, 0)).toFixed(3)})` : ""].join(" ").trim() || undefined, transformOrigin: "540px 960px", transform: kf1(p.supur, tg, 0) > 0.001 ? `scaleX(${(1 + kf1(p.supur, tg, 0)).toFixed(3)})` : undefined }}>
-        <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (el ? el.r : 0) + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{kam && kamRef ? <KameraCtx.Provider value={{ cam: kam, ref: kamRef }}>{sahne}</KameraCtx.Provider> : sahne}</AbsoluteFill>
+        <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy + (p.nefesSal ? kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6)) : 0), z, sx, sy, rol + (el ? el.r : 0) + (p.nefesSal ? 0.15 * kf1(p.nefesSal, tg, 0) * Math.sin(tg * kf1(p.nefesHiz, tg, 1.6) + 0.8) : 0)) }}>{kam && kamRef ? <KameraCtx.Provider value={{ cam: kam, ref: kamRef }}>{sahne}</KameraCtx.Provider> : sahne}{IV ? <OrtamIsik v={IV} tg={tg} f={f} /> : null}</AbsoluteFill>
       </AbsoluteFill>
       </Parlama>
       {p.kapak3 ? <GozKapak ap={kf1(p.kapak3, tg, 1)} /> : null}
       {soguk > 0.01 && view === "oda" ? <AbsoluteFill style={{ backgroundColor: "#5a78b8", opacity: 0.32 * soguk, mixBlendMode: "multiply" }} /> : null}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
+      {film?.vinyet === undefined ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} /> : null}
+      </FilmKatmani>
       {kf1(p.gren, tg, 0) > 0.01 ? (
         <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: kf1(p.gren, tg, 0) }}>
           <filter id="b3gren"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 97} /><feColorMatrix type="saturate" values="0" /></filter>
@@ -1982,6 +1999,32 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
     </AbsoluteFill>
   );
 };
+
+/** ışık kurulumu: hazır ad ("pratik_sicak") ya da {kurulum: ad, ...üzerine yazılanlar}; guc alanları anahtar kare olabilir */
+const isikKurulum = (v: unknown, tg: number): KarakterIsik | undefined => {
+  if (!v) return undefined;
+  const o = (typeof v === "string" ? { kurulum: v } : v) as Prm;
+  const taban = (o.kurulum ? KURULUM[o.kurulum as string] : {}) ?? {};
+  const out: Prm = { ...taban, ...o };
+  for (const a of ["anahtar", "kenar", "kenar2", "sekme"]) {
+    const ka = { ...((taban as Prm)[a] ?? {}), ...(o[a] ?? {}) };
+    if (!Object.keys(ka).length) continue;
+    if (Array.isArray(ka.guc)) ka.guc = kf1(ka.guc, tg, 0);
+    out[a] = ka;
+  }
+  for (const a of ["dolgu", "hacim"]) if (Array.isArray(out[a])) out[a] = kf1(out[a], tg, 0);
+  return out as KarakterIsik;
+};
+const gucCoz = (g: unknown, tg: number, d = 1) => (Array.isArray(g) ? kf1(g as KF, tg, d) : ((g as number | undefined) ?? d));
+/** sahne ışığı katmanları (kamera içinde, sahnenin üstünde): ışık havuzu, pratik lambalar, hüzmeler, pus */
+const OrtamIsik: React.FC<{ v: Prm; tg: number; f: number }> = ({ v, tg, f }) => (
+  <>
+    {v.havuz ? <IsikHavuzu karanlik={gucCoz(v.havuz.karanlik, tg, 0.6)} renk={v.havuz.renk} t={tg} kaynaklar={((v.havuz.kaynaklar ?? []) as Prm[]).map((k) => ({ ...k, guc: gucCoz(k.guc, tg) }) as HavuzKaynak)} /> : null}
+    {((v.pratik ?? []) as Prm[]).map((k, i) => <PratikIsik key={`p${i}`} x={k.x} y={k.y} r={k.r} renk={k.renk} guc={gucCoz(k.guc, tg)} titre={k.titre as TitremeTuru | undefined} sekil={k.sekil} uzun={k.uzun} t={tg} tohum={i} />)}
+    {((v.huzme ?? []) as Prm[]).map((k, i) => <IsikHuzmesi key={`h${i}`} x={k.x} y={k.y} aci={k.aci} boy={k.boy} acilim={k.acilim} renk={k.renk} guc={gucCoz(k.guc, tg, 0.5)} toz={k.toz} titre={k.titre as TitremeTuru | undefined} t={tg} f={f} tohum={i} />)}
+    {v.pus ? <Pus renk={v.pus.renk} yogun={gucCoz(v.pus.yogun, tg, 0.18)} yon={v.pus.yon} t={tg} f={f} /> : null}
+  </>
+);
 
 export type Insert21Kind = "b12_acil";
 export const INSERT21_KINDS: Insert21Kind[] = ["b12_acil"];
