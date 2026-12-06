@@ -1,4 +1,3 @@
-import { KaliteCtx } from "../rig/kalite";
 import { AbsoluteFill } from "remotion";
 import { CAST, castById } from "../cast";
 import { Character } from "../rig/Character";
@@ -35,8 +34,7 @@ export const EmotionSheet = ({ id = "zeynep" }: { id?: string }) => (
   </AbsoluteFill>
 );
 
-export const GestureSheet = ({ id = "ozan", bukum = false }: { id?: string; bukum?: boolean }) => (
-  <KaliteCtx.Provider value={{ bukum }}>
+export const GestureSheet = ({ id = "ozan" }: { id?: string }) => (
   <AbsoluteFill style={{ backgroundColor: "#f0e8dc", flexDirection: "row", flexWrap: "wrap", padding: 20 }}>
     {(Object.keys(GESTURES) as Gesture[]).map((g, i) => (
       <div key={g} style={{ width: 380, height: 640, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end" }}>
@@ -51,7 +49,6 @@ export const GestureSheet = ({ id = "ozan", bukum = false }: { id?: string; buku
       </div>
     ))}
   </AbsoluteFill>
-  </KaliteCtx.Provider>
 );
 
 export const MouthSheet = () => (
