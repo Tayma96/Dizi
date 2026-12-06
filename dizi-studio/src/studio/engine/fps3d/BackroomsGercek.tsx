@@ -86,7 +86,7 @@ const Efekt = ({ w, h, bloom }: { w: number; h: number; bloom: number }) => {
     c.setPixelRatio(1);
     c.setSize(w, h);
     c.addPass(new RenderPass(scene, camera));
-    c.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), bloom, 0.55, 0.82));
+    c.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), bloom, 0.35, 0.92));
     c.addPass(new OutputPass());
     return c;
   }, [gl, scene, camera, w, h, bloom]);
@@ -106,7 +106,7 @@ export type BRGProps = {
   ek?: { p: [number, number, number]; renk: string; guc: number } | null;
 };
 
-export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.55, ek }: BRGProps) => {
+export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek }: BRGProps) => {
   const D = useMemo(brYerlesim, []);
   const A = useMemo(brArmatur, []);
   const M = useMemo(() => {
@@ -160,14 +160,14 @@ export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.55, ek }: BRG
             <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.008, 0]}>
               <planeGeometry args={[0.58, 1.18]} />
               {b > 0.02 ? (
-                <meshBasicMaterial map={kapaklar.get(k)} color={new THREE.Color().setRGB(2.4 * b, (2.3 - 0.06 * a.sicak) * b, (1.85 - 0.25 * a.sicak) * b)} toneMapped={false} fog={false} />
+                <meshBasicMaterial map={kapaklar.get(k)} color={new THREE.Color().setRGB(1.35 * b, (1.3 - 0.04 * a.sicak) * b, (1.08 - 0.14 * a.sicak) * b)} toneMapped={false} fog={false} />
               ) : (
                 <meshStandardMaterial map={kapaklar.get(k)} color="#8a8572" roughness={0.6} />
               )}
             </mesh>
             {b > 0.02 ? (
               <sprite position={[0, -0.16, 0]} scale={[2.0, 1.4, 1]}>
-                <spriteMaterial map={M.hale} color={new THREE.Color().setRGB(1, 0.94, 0.72)} opacity={0.2 * b} transparent blending={THREE.AdditiveBlending} depthWrite={false} fog />
+                <spriteMaterial map={M.hale} color={new THREE.Color().setRGB(1, 0.94, 0.72)} opacity={0.06 * b} transparent blending={THREE.AdditiveBlending} depthWrite={false} fog />
               </sprite>
             ) : null}
           </group>

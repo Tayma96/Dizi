@@ -95,7 +95,7 @@ export const BRTest = () => {
       <AbsoluteFill style={{ filter: "contrast(0.92) saturate(1.08) brightness(1.05)" }}>
         <Sahne3D k={k} w={width} h={height} pozlama={1.0}>
           <BackroomsGercek kam={{ x: k.x, z: k.z }} t={f / fps} w={width} h={height} />
-          <BREfekt w={width} h={height} bloom={0.55} />
+          <BREfekt w={width} h={height} bloom={0.15} />
         </Sahne3D>
       </AbsoluteFill>
       {f >= 4 ? (
