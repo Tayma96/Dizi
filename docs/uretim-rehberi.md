@@ -336,3 +336,12 @@ Dikey kadrajda establishing için: iki karakteri yan yana değil, **derinlik eks
 - **Sesler:** Gerçek kayıtlar BigSoundBank (CC0). Müzik ya kendi sentezimiz ya da kamu malı (Musopen) kayıtlar. Liste: `public/ses/LISANSLAR.csv`.
 - **TTS:** Chatterbox (MIT). Perth filigranı açık kalsın. Video açıklamasına "Sesler yapay zekâ ile sentezlenmiştir." yazılsın; Meta/TikTok'ta AI etiketi açılsın.
 - **YouTube:** Her bölüm özgün hikâye taşımalı ("inauthentic content" riski); aynı jenerik serbest. Her Short'a tam bölüm "ilgili video" olarak bağlanır.
+
+
+## Uzuv tutarlılığı ve otomatik denetim (6 Aralık 2026)
+Kullanıcı şikâyeti: "el var ama kol yok", eklemlerde boşluk/deformasyon.
+- **Omuz tek kaynaktan:** `rig/Character.tsx` → `govdeHareket()` (yürüyüş/koşu zıplaması, omuz silkme/düşme, hıçkırık, kahkaha, yaş/boy ölçeği, kilo/omuz eni, diz, yere oturma, sendeleme) ve `omuzRig()`. Character ve dışarıda çizilen IK kollar (`Inserts16.karakter`) aynı hesabı kullanır; kol gövdeden yapısal olarak kopamaz. Eskiden çocuk/genç karakterlerde IK kollar yetişkin omuz yüksekliğinden çıkıp başın üstünde kopuk kalıyordu.
+- **Yumuşak kol (`dogalKol`):** düz üst kol + yuvarlatılmış dirsek + düz ön kol (tek eğri "makarna kol" yok, boy korunur).
+- **Önden kol (`onKol`):** kameraya uzanan kol kasıtlı kısalır; bir parça %10'dan fazla UZARSA otomatik gerçek IK dirseğine döner (lastik kol emniyeti).
+- **Zorlama sayfası:** `npx remotion still src/index.ts UzuvTest ...` (9 zor poz: yürüme, koşu, omuz düşük, ezilme, yere oturma, diz, çocuk, genç, önden kol).
+- **Bölüm denetimi:** `node tools/kareler.mjs <bölüm> <parça> - --denetim [--aralik=0-44/0.5]` → lastik kol (parça boyu tasarımdan %15+ farklı) ve hedefe yetişmeyen el listesi, saniyeleriyle. Teslimden önce çalıştır.

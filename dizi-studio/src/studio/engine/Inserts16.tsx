@@ -102,10 +102,13 @@ const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V
   return a.E[1] >= b.E[1] ? a : b;
 };
 const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje }) => {
-  // kontrol noktası: eğri dirsekten geçsin (Q eğrisi orta noktası = E)
-  const C: V2 = [2 * E[0] - (S[0] + H[0]) / 2, 2 * E[1] - (S[1] + H[1]) / 2];
-  const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} Q ${C[0].toFixed(1)} ${C[1].toFixed(1)} ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
-  const ang = Math.atan2(H[1] - C[1], H[0] - C[0]);
+  // düz kemikler + yumuşak dirsek: üst kol ve ön kol düz, yalnız dirsek yuvarlatılır (tek eğri "makarna kol" olmaz, boy korunur)
+  const l1 = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, l2 = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1;
+  const r = Math.min(l1, l2) * 0.28;
+  const A: V2 = [E[0] - ((E[0] - S[0]) / l1) * r, E[1] - ((E[1] - S[1]) / l1) * r];
+  const B: V2 = [E[0] + ((H[0] - E[0]) / l2) * r, E[1] + ((H[1] - E[1]) / l2) * r];
+  const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} L ${A[0].toFixed(1)} ${A[1].toFixed(1)} Q ${E[0].toFixed(1)} ${E[1].toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)} L ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
+  const ang = Math.atan2(H[1] - E[1], H[0] - E[0]);
   const mx = H[0] - Math.cos(ang) * w * 0.6, my = H[1] - Math.sin(ang) * w * 0.6;
   return (
     <g>
@@ -450,13 +453,14 @@ export const renkKar = (a: string, b: string, k: number): string => {
  * tools/kareler.mjs --denetim bunları toplar. Omuz kopması artık yapısal olarak olamaz (omuzRig).
  */
 let DENETIM: boolean | null = null;
-const uzuvDenetle = (id: string, t: number, side: string, S0: V2, E: V2, H: V2, T: V2, L1: number, L2: number, S: number) => {
+const uzuvDenetle = (id: string, t: number, side: string, S0: V2, E: V2, H: V2, T: V2, L1: number, L2: number, S: number, onden = false) => {
   if (DENETIM === null) { try { DENETIM = !!(getInputProps() as { uzuvDenetim?: boolean }).uzuvDenetim; } catch { DENETIM = false; } }
   if (!DENETIM) return;
   const ust = Math.hypot(E[0] - S0[0], E[1] - S0[1]) / L1, alt = Math.hypot(H[0] - E[0], H[1] - E[1]) / L2, ulas = Math.hypot(T[0] - H[0], T[1] - H[1]) / S;
   const s: string[] = [];
-  if (ust < 0.85 || ust > 1.15) s.push(`ust_kol=${ust.toFixed(2)}`);
-  if (alt < 0.85 || alt > 1.15) s.push(`on_kol=${alt.toFixed(2)}`);
+  // önden kol (kameraya uzanan) kasıtlı kısalır: yalnız UZAMA hatadır
+  if ((!onden && ust < 0.85) || ust > 1.15) s.push(`ust_kol=${ust.toFixed(2)}`);
+  if ((!onden && alt < 0.85) || alt > 1.15) s.push(`on_kol=${alt.toFixed(2)}`);
   if (ulas > 8) s.push(`el_hedefe_yetismiyor=${ulas.toFixed(0)}`);
   if (s.length) console.log(`[UZUV] ${id} t=${t.toFixed(2)} ${side} ${s.join(" ")}`);
 };
@@ -565,6 +569,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         } else {
           E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
         }
+        // lastik kol emniyeti: kısaltma serbest (kameraya uzanma) ama bir parça %10'dan fazla UZARSA gerçek IK dirseğine dön
+        if (Math.hypot(E[0] - omuz[0], E[1] - omuz[1]) > L1 * 1.1 || Math.hypot(hx - E[0], hy - E[1]) > L2 * 1.1) E = ikDogal(omuz, [hx, hy], L1, L2, piv[0]).E;
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
@@ -580,7 +586,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
-      uzuvDenetle(id, tg, side, omuz, r.E, r.H, [hx, hy], L1, L2, S);
+      uzuvDenetle(id, tg, side, omuz, r.E, r.H, [hx, hy], L1, L2, S, !!q.onKol && uzak < (L1 + L2) * 0.84);
     } else {
       // rig kolu: elin yaklaşık yeri (eşya için): omuzdan aşağı, upper açısıyla
       const up = ((side === "L" ? kolL[0] : kolR[0]) * Math.PI) / 180;
