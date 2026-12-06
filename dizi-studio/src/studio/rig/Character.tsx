@@ -729,7 +729,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const shortSleeve = SHORT_SLEEVES.has(out.type);
   const longCoat = LONG_COATS.has(out.type);
 
-  const Arm = ({ side, a }: { side: "l" | "r"; a: FullArm }) => {
+  const Arm = ({ side, a: a0 }: { side: "l" | "r"; a: FullArm }) => {
+    // gevşek kol: sarkan kol dümdüz cetvel gibi durmaz; dirsek hafifçe bükülür, el uyluğun önüne gelir
+    const a = Math.abs(a0.upper) <= 10 && Math.abs(a0.fore) < 0.5 ? { ...a0, fore: -11 } : a0;
     const sx = side === "l" ? 200 - shoulderOff : 200 + shoulderOff;
     const dir = side === "l" ? 1 : -1;
     const ul = 140 * (a.ul ?? 1);

@@ -92,10 +92,14 @@ const rot = (p: V2, c: V2, deg: number): V2 => {
 
 /* ------------------------------------------------------------------ doğal kol: dirsek kendiliğinden seçilir, kol yumuşak kavisle çizilir
  * İki IK çözümünden: el omuzdan belirgin yukarıdaysa dirsek gövdeden DIŞA, değilse AŞAĞI bakan seçilir (dirsek asla ters kırılmaz). */
-const ikDogal = (S0: V2, T: V2, L1: number, L2: number, merkezX: number): { E: V2; H: V2 } => {
+const ikDogal = (S0: V2, T0: V2, L1: number, L2: number, merkezX: number): { E: V2; H: V2 } => {
+  // kol hiçbir zaman %100 gerilmez (çubuk gibi durur): erişim %96'da kesilir, dirsekte hafif büküm kalır
+  const dx = T0[0] - S0[0], dy = T0[1] - S0[1], d = Math.hypot(dx, dy), m = (L1 + L2) * 0.96;
+  const T: V2 = d > m ? [S0[0] + (dx / d) * m, S0[1] + (dy / d) * m] : T0;
   const a = ik(S0, T, L1, L2, 1), b = ik(S0, T, L1, L2, -1);
-  // el omuz hizasının üstündeyse (yüz, kulak, baş) dirsek DIŞA; değilse AŞAĞI
-  if (T[1] < S0[1] + L1 * 0.15) {
+  // yerçekimi: dirsek AŞAĞIDA olan çözüm (el yüze gitse de dirsek omuz hizasında dışa açılmaz, "tavuk kanadı" yok);
+  // iki çözüm neredeyse aynı yükseklikteyse gövdeden dışa bakan dirsek (kol gövdenin içinden geçmesin)
+  if (Math.abs(a.E[1] - b.E[1]) < L1 * 0.12) {
     const dis = (E: V2) => Math.abs(E[0] - merkezX);
     return dis(a.E) >= dis(b.E) ? a : b;
   }
@@ -549,7 +553,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const omuz = rot(ez ? [x + (omuz0[0] - x) * ezX, y - parmak + (omuz0[1] - (y - parmak)) * ezY] : omuz0, [piv[0], piv[1] - parmak], egil);
     const ozel = side === "L" ? ozelL : ozelR;
     const tut = basamak<string | null>(side === "L" ? q.tutL : q.tutR, tg, null);
-    const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "acik");
+    // boştaki el gevşek ("rahat"); açık el (parmaklar ayrık) yalnız istenince (elPoz: "acik")
+    const poz = basamak<string | null>(side === "L" ? q.elPozL : q.elPozR, tg, null) ?? (tut ? "tut" : "rahat");
     const ayn = side === "R";
     let H: V2;
     if (ozel) {
@@ -567,7 +572,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
           const ey = Math.max(hy + L2 * 0.45, Math.min(dirsekY, hy + L2 * 1.15));
           E = [ex, ey];
         } else {
-          E = [omuz[0] + (hx - omuz[0]) * 0.5 + dis * 14 * S, omuz[1] + (hy - omuz[1]) * 0.55];
+          // el bel/kalça hizasında: dirsek gövdenin yanında aşağı sarkar (dışa açılıp "eller belde" duruşu olmaz)
+          E = [omuz[0] + (hx - omuz[0]) * 0.3 + dis * 5 * S, Math.max(omuz[1] + (hy - omuz[1]) * 0.55, omuz[1] + L1 * 0.85)];
         }
         // lastik kol emniyeti: kısaltma serbest (kameraya uzanma) ama bir parça %10'dan fazla UZARSA gerçek IK dirseğine dön
         if (Math.hypot(E[0] - omuz[0], E[1] - omuz[1]) > L1 * 1.1 || Math.hypot(hx - E[0], hy - E[1]) > L2 * 1.1) E = ikDogal(omuz, [hx, hy], L1, L2, piv[0]).E;

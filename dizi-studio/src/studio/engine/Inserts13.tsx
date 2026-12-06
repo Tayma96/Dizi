@@ -231,6 +231,16 @@ export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: st
           <path d={`M ${-w * 0.5} ${w * 1.2} L ${-w * 0.5} ${w * 1.45} M ${0} ${w * 1.25} L 0 ${w * 1.5} M ${w * 0.42} ${w * 1.22} L ${w * 0.42} ${w * 1.46}`} stroke={OUT} strokeWidth={sw * 0.6} opacity={0.5} />
           {bas(false)}
         </g>
+      ) : poz === "rahat" ? (
+        <g>
+          {/* gevşek el: parmaklar bitişik, uçları hafif içe düşer, başparmak yanda; "jazz eli" değil */}
+          {parmak(-w * 0.52, w * 1.08, w * 0.92, 16, 0.4)}
+          {parmak(-w * 0.17, w * 1.18, w * 1.04, 9, 0.41)}
+          {parmak(w * 0.2, w * 1.18, w * 0.98, 4, 0.41)}
+          {parmak(w * 0.55, w * 1.08, w * 0.8, -1, 0.37)}
+          {avuc}
+          {bas(true)}
+        </g>
       ) : poz === "isaret" ? (
         <g>
           {parmak(w * 0.22, w * 1.15, w * 1.55, -2, 0.44)}
