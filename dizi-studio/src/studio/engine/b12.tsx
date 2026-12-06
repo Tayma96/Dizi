@@ -20,7 +20,7 @@ import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
-import { kameraDeger, elKamerasi, kadraj, KameraCtx, Katman, type KamAnahtar, type KamDurum } from "./kamera";
+import { kameraDeger, elKamerasi, darbeler, kadraj, KameraCtx, Katman, type KamAnahtar, type KamNesne, type KamDurum } from "./kamera";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Prm = Record<string, any>;
@@ -1845,7 +1845,7 @@ const HemsireMasa: React.FC<{ p: Prm; tg: number; f: number; C: Record<string, K
       </SVG>
       </Derinlik>
       </Katman>
-      {C.hem ? kar(C.hem) : null}
+      <Katman derinlik={1}>{C.hem ? kar(C.hem) : null}</Katman>
       <Katman derinlik={0.8}>
       <SVG>
         {/* tezgâh (ön): üst tabla + ön yüz */}
@@ -1893,14 +1893,12 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const plan = p.kamera2?.[view] as (KamAnahtar | Prm)[] | undefined;
   let kam: KamDurum | null = null, kamRef: KamDurum | null = null;
   if (plan && plan.length) {
-    const coz = (a: KamAnahtar | Prm): KamAnahtar => {
-      if (Array.isArray(a)) return a;
-      const y = kf(K[a.kisi]?.yer, a.t, [540, 1660, 1100]);
-      const [x, ayak, boy] = y;
-      const c = kadraj({ x, ust: ayak - boy * 0.93, alt: ayak }, a.olcek ?? "BP", { yer: a.yer, bakis: a.bakis });
-      const r: KamAnahtar = [a.t, c[0] + (a.dx ?? 0), c[1] + (a.dy ?? 0), c[2] * (a.zOran ?? 1), a.roll ?? 0];
-      if (a.ease) r.push(a.ease);
-      return r;
+    const coz = (a: KamAnahtar | Prm): KamAnahtar | KamNesne => {
+      if (Array.isArray(a) || !a.kisi) return a as KamAnahtar | KamNesne;
+      const [x, ayak, boy] = kf(K[a.kisi]?.yer, a.t, [540, 1660, 1100]);
+      const c = kadraj({ x, ust: ayak - boy * 0.93, alt: ayak }, a.olcek ?? "BP", { yer: a.yer, bakis: a.bakis, alan: a.alan, tepe: a.tepe });
+      const { kisi: _k, olcek: _o, yer: _y, bakis: _b, alan: _a, tepe: _t, dx, dy, zOran, ...kalan } = a;
+      return { ...kalan, t: a.t, cx: c[0] + (dx ?? 0), cy: c[1] + (dy ?? 0), z: c[2] * (zOran ?? 1) } as KamNesne;
     };
     const ks = plan.map(coz);
     kam = kameraDeger(ks, tg);
@@ -1910,7 +1908,7 @@ const B12Acil: React.FC<{ text?: string[] }> = ({ text }) => {
   const rol = kam ? kam.roll : kf1(p.roll?.[view], tg, 0);
   const tA = p.titre?.[view] ?? 1.5;
   const sars = kf1(p.sars, tg, 0);
-  const el = kam ? elKamerasi(tg, kf1(p.elde?.[view], tg, 0.25), view.length) : null;
+  const el = kam ? (() => { const e = elKamerasi(tg, kf1(p.elde?.[view], tg, 0.25), view.length), d = darbeler(tg, p.darbe?.[view]); return { x: e.x + d.x, y: e.y + d.y, r: e.r + d.r }; })() : null;
   const sx = el ? el.x + 30 * sars * Math.sin(f * 1.3) : (tA + 30 * sars) * Math.sin(tg * 1.7 + (sars ? f * 1.3 : 0));
   const sy = el ? el.y + 30 * sars * Math.sin(f * 1.7) : (tA + 30 * sars) * Math.sin(tg * 1.3 + 1 + (sars ? f * 1.7 : 0));
   const gizli = (q?: Prm) => ((q?.gizle ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b);
