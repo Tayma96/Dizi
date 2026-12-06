@@ -8,6 +8,7 @@ Kanca kararı: ilk karede telefon çalıyor, ekranda "Sabri Abi arıyor" (sessiz
 > Sonra : seskaydı
 > Seskaydından sonra ece tam bitmeden söze girer ani ne halısı? Der sonra 2. ses kaydı :
 > 2. Kayıt tam bitmeye yakın ece yine son 0.5 saniye kala lafa girer, ece:  la ne derdii! Benim derdim başımı almış, polisi ara lütfen, deyince  3. Ses kaydına gir.
+> 3. Kayıt bitince ece telefonu kapayıp öfkeli bir şekilde telefona doğru bağırır ğaaaaa diye, tam 112 yi arayacakken elindeki telefon kum olur kum gibi akar gider elinden, şaşkınlık ve korkuyla sesi içine kaçmış ama çığlık atmak ister gibi ağ diye bi ses çıkar içinden ama çığlık atamaz içinde kalır.
 
 ## Ses kayıtları (kullanıcı kararı)
 - `public/ses/b15/arayan1_*.wav` (5,1 sn): halı yıkamacı ("…halıları aldınız, ne zaman getireceğiniz, fiyatı hakkında…").
@@ -27,3 +28,7 @@ Kanca kararı: ilk karede telefon çalıyor, ekranda "Sabri Abi arıyor" (sessiz
 | 9,9-13,1 | arayan 2 |
 | ~12,6 | Ece söze girer (son ~0,5 sn üst üste): "La ne derdi! Benim derdim başımı almış, polisi ara lütfen" (~3,3 sn) |
 | ~16,0-21,4 | arayan 3 |
+| 21,6-23,3 | Ece kapatır, telefona öfkeyle "Ğaaaa!" |
+| 23,5-25,3 | 112'yi tuşlamaya başlar |
+| 25,3-28,0 | telefon elinde kuma dönüşür, akıp gider |
+| 28,0-29,5 | boğazında kalan "ağ" (çığlık çıkamaz), tutuş |
