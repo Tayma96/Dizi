@@ -29,6 +29,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 
 **Not (1 Aralık 2026):** "Senarist yardımcısı yardım et" gibi bir rol çağrısı alt ajan başlatma isteği DEĞİLDİR; ana oturum o rolde kendisi cevap verir. Alt ajan yalnız kullanıcı açıkça "alt ajan başlat/çalıştır" ya da "...e ver" dediğinde çalıştırılır.
 
+**Kullanıcı kararı (6 Aralık 2026): her işlemden sonra render alınmaz.** Araç/altyapı denemelerinde kontrol birkaç kareyle (kontak sayfası) yapılır; video render yalnız kullanıcı isteyince ya da parça teslimində.
+
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
 ## Ekip (ajanlar: `.claude/agents/`)
