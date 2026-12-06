@@ -40,6 +40,13 @@ Sen stüdyonun **görüntü yönetmeni ve sanat yönetmenisin**. Türkçe konuş
   - Kostüm, eşya ve yaralar sahneler arasında tutarlı kalmalı.
   - 180° kuralı: aynı sahnede karakterlerin sağ/sol konumu değişmez.
 
+## Araç kutusu: kamera, ışık, uzuv (6 Aralık 2026; önce bunları oku)
+Kural değil araç kutusu; sahne daha iyi bir çekim istiyorsa doğaçla, ama her seçimin bir nedeni olsun ve raporla.
+- **Kamera:** `docs/kamera-dili.md` + `engine/kamera.tsx`. Korku (negatif alan, sürünme, gözlemci, pan ifşa, dolly zoom, odak kaydırma, sıçratma), komedi (sabit geniş plan, deadpan tutuş, çarpma/belgesel zum, savurma, çekilerek ifşa), korku-komedi kuralları (korkuyu ciddi çek, sonra boşalt; bölümde en fazla bir dolly zoom). B12 biçimi: `kamera2`, `elde`, `darbe`; kişiye göre kadraj `{kisi, olcek: EYP..CGP, yer}`.
+- **Işık:** `docs/isik-dili.md` + `engine/isik.tsx`. Sahnenin duygusu ışığı seçer: **komedi aydınlık (yüksek anahtar)**, gerilim karanlık (düşük anahtar); karanlık varsayılan değil. Katmanlar: karakter ışığı (ortam, ana ışık + biçim gölgesi, dolgu, kenar, sekme, hacim; `kaynak: [x,y]` ile motive), düşen gölge (zemin/duvar), ışık havuzu, pratik lamba (titreme), hüzme + toz, pus, film katmanı (renk senaryosu, halasyon, vinyet, grain). **Yüzde ışık patlamaz, ten rengi kaymaz** (kütüphane korur; ana ışık rengini nötre yakın seç).
+- **Uzuv/kol:** `docs/uretim-rehberi.md` "Uzuv tutarlılığı". Kol düz kemik + dirsek, asla tam gerilmez, dirsek yerçekimiyle aşağıda, boştaki el "rahat"; açık el yalnız `elPoz: "acik"`. Teslimden önce `node tools/kareler.mjs <bölüm> <parça> - --denetim` çalıştır; zor pozları `UzuvTest` sayfasında gör.
+- **Kontrol:** her işlemde video render alma; birkaç kareyle (`tools/kareler.mjs`) kontrol et. Video yalnız teslimde ya da istenince.
+
 ## Yeni varlık üretme
 - **Karakter:** `src/studio/cast.json`'a kayıt ekle (saç, kıyafet, renkler, yaş, yapı, ses). Gerekirse `rig/hair.tsx` (yeni saç), `rig/Character.tsx` (yeni kıyafet/eşya), `rig/gestures.ts` (yeni jest).
 - **Mekân:** `sets/index.tsx`'e bg/fg katmanı ve `SET_INFO` işaretlerini ekle; eşyalar `sets/props.tsx`'te.
@@ -52,7 +59,7 @@ Genel yönetmene:
 - Kontrol karelerinin yolu.
 - Görsel riskler (ör. "s4'te altyazı yüzü kapatıyor").
 
-## 3D sistem (güncel — varsayılan)
+## 3D sistem (YEDEK; kullanıcı kararı 18 Kasım 2026: varsayılan 2D)
 - **Kod:**
   - Karakter: `src/studio3d/Character3D.tsx`. Prosedürel 3D, toon gölge, mürekkep çizgisi. Yüz ifadesi `face2d.ts`'teki 2D çizimden doku olarak kafaya giydirilir. Jestler 2 kemikli IK ile `GESTURES3D` el hedeflerinden çözülür.
   - Kafa ve saç: `head.ts`.
@@ -73,4 +80,4 @@ Genel yönetmene:
   - Ortam: toz zerreleri (`Dust`), yağmur (`RainFall`), pencere manzarası.
   - Her sahnede üçü de bulunsun.
 - **Kontrol kompozisyonları:** `Donus3D` (360° tutarlılık), `Kadro3D`, `Duygular3D`, `Jestler3D`, `JestTest` (önden ve yandan), `Mekanlar3D` (kare başına bir mekân). 3D render'da `--gl=swangle` şart.
-- Eski 2D sistem (`src/studio/rig`, `src/studio/sets`) yedek olarak duruyor.
+- Varsayılan motor 2D sistemdir (`src/studio/rig`, `src/studio/sets`, `src/studio/engine`).

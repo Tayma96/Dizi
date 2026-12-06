@@ -1,4 +1,13 @@
-# Son oturum notu (24 Kasım 2026 akşamı) — /clear sonrası ÖNCE BUNU OKU
+# Son oturum notu (6 Aralık 2026) — /clear sonrası ÖNCE BUNU OKU
+
+## 0. 6 Aralık 2026: altyapı yükseltmesi (B15 öncesi)
+- **ElevenLabs:** ortamın ağ sırrındaki hesap bitti (tools/elevenlabs.py o hesabı kullanır). Kullanıcı MCP bağlayıcısını eski hesaba (10.000 kredi, payg, ses yuvası dolu 4/3) bağladı → üretim skill'in **MCP yolu (bölüm 5)** ile; kuru tahmin + onay + kredi kontrolü şart.
+- **Kamera** (`docs/kamera-dili.md`), **ışık** (`docs/isik-dili.md`), **uzuv/kol** (`docs/uretim-rehberi.md` sonu) kütüphaneleri hazır; görüntü yönetmeni tanımı bunlara bağlandı. Kullanıcı: "alt ajan için yeterince referans verdik, kendi doğaçlamalarıyla iyi sonuç çıkarır."
+- Earshot (MIT) kurulu: kodla ücretsiz ses efekti. Masterpiece aracı bulunamadı (kullanıcıdan link bekleniyor).
+- Her işlemde render yok; kontak sayfasıyla kontrol.
+- **Sıradaki:** kullanıcı 7/24 Bölüm 15 senaryosunu verecek ("senaryo için biraz düşüneyim").
+
+# (Eski) 24 Kasım 2026 akşamı notu
 
 ## 1. Token / limit stratejisi (kullanıcıyla konuşuldu)
 - Sorun: Claude limiti bir bölüme zor yetiyor (özellikle görüntü yönetmeni işi). Kullanıcı 1 hafta bekleyemiyor.
