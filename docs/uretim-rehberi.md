@@ -236,6 +236,16 @@ Insert parametresine `"kalite": {"hareket": 6, "parlama": 0.6, "derinlik": 3}` (
 - Canlılık yöntemi: `.claude/skills/rossark-motion-skill` (MIT; tek saat, gecikmeli takip, durmayan nefes/göz, pozdan poza akış). Motorda karşılığı `engine/canli.tsx`.
 - Ses efekti: Earshot (MIT, kodla üretim, çıktı serbest): `/opt/earshot/bin/earshot make "<ses>" -o x.wav`, katalog `earshot sounds`; kurulum `tools/kurulum.sh`. ElevenLabs efektinden önce dene.
 
+### Genel 3D + 2D araçlar (B15 görüntü yönetmeni, 7 Aralık 2026; bölümden bağımsız, opt-in)
+B15'te (`engine/fps16.tsx`, kind `b16_br`) yazılan parçalar genel modüllere ayrıldı; yeni sahneler bunları kullanır, bölüme özel olan yalnız çekim zaman çizelgesi/JSON'dur (örnek üreteç `tools/b16.py`).
+- `engine/fps3d/Karakter3D.tsx` → `<Karakter3D k W H t f fps t0 id w q />`: cast.json'daki HER karakteri (2D rig) 3D sahneye oturtur. `w=[x,z]` ayağın dünya noktası; ölçek izdüşümden (`size = (ayak.y − tepe.y)/0.8226`). `lambalar` içinden ayağa en yakın lamba anahtar ışığı olur (yoksa `brLambalar()`); `hazir` ışık ayarı (`BR_KARAKTER_ISIK`), `isik` ile ezilir; `pratik={guc, renk, ofset}` el/yüz önündeki pratik ışık (telefon ekranı) kenar2 olarak; `pus={renk,k}` uzaklığa göre pus, uzak plan bulanıklığı otomatik; `ekle({ayak,size})` gövdeyle ön katman arasına eşya (kemerdeki fener); `golge` DusenGolge ayarı. `dunyaOlcek()` kadraj/eşya hesabı için. q anahtarları `Inserts16 karakter()` ile aynı (diz, yuru, bak, elL/elR, tutR, konus…); `yer` verilmez.
+- `engine/telefon2d.tsx` → `<Telefon2D ekran t ad saat …/>` özgün arayüzlü telefon (gelen/acik/tus/bitti/sonuk; kaydırma, hoparlör, kırmızı tuş, tuş takımı, sayaç). `<YerdekiTelefon P W H x z rot …/>` 3D zeminde yatan telefon (homografi `dortgen()` + temas gölgesi), `yerDortgen()` köşeler.
+- `engine/el2d.tsx` → `<TutanEl R bp arka/>` telefonu tutan POV sağ el (iki kez çizilir: `arka` telefondan önce, `arka={false}` sonra), `<AcikAvuc c s sur t tane/>` açık avuç (yapışık tane sayısı), `Bogum/zincir/Parmak` yapı taşları.
+- `engine/kum.tsx` → `<KumCozulme R dt yer sure>{nesne}</KumCozulme>` her dikdörtgen nesneyi köşeden kuma çevirir (testere kenarlı cephe + hareket bulanıklıklı düşen taneler + zeminde yığılıp emilen kum); `KumAkisi` yalnız taneler; `kumCozulmeIsik(dt, isik)` ekran ışığının sönmesi.
+- `engine/fps3d/Esya3D.tsx` → `<Fener3D w={[x,z,rot]}/>` zeminde yatan kapalı el feneri. `engine/anahtar.ts` → `prm, kf, kf1, kfL, basamak, nz` (insert parametrelerinin anahtar kare çözümü).
+- Ses: `tools/b16_sesler.py` kodla özgün zil melodisi, halıda titreşim, dokunmatik tık, DTMF tuş, kum dökülmesi (ücretsiz, telifsiz; parametreleri değiştirerek başka telefon/zil üretilebilir).
+- Üreteç kalıbı (`tools/b16.py`): tüm zamanlar tek `Z` zincirinden; repliğin gerçek süresi manifest'ten (`soz_sonu`); üst üste binen sesler (arayan konuşurken Ece'nin araya girmesi) için önceki repliğin manifest süresi bir sonraki vuruşa kadar KISILIR (ses yine tam çalar; `satir_kontrol` negatif boşluk vermez); vuruş sınırları kare ızgarasına oturtulur, 0,02 sn'den kısa vuruş atılır (Remotion 0 kare hatası).
+
 ### Eşyalar (`prop`, sağ elde)
 telefon, poset, fincan, mektup, canta, cicek, bicak, anahtar, kitap
 

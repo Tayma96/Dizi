@@ -147,3 +147,16 @@ Kullanıcı: "her yer kare kare görünüyor, ışık çok kısık, backrooms i�
 - Motorda `karakter()` el penceresi varsayılanı [−99, 99] sn: 99 sn'den sonraki sahnelerde `elLara/elRara` = [[−99, 999]] verilmeli (yoksa eller düşer).
 - **Diz çökme (kullanıcı, 3 Aralık 2026: "diz çöktüde dizinin üstü yok, dizi yok"):** `diz`=2 (tam çömelme) bacakları etek altında bırakıp görünmez yapar; dizler görünsün diye `diz`=1 (bir diz yerde, öbürü yukarıda) kullan. Çıplak bacaklı kıyafetlerde diz çökme bacağı artık ten rengi (rig düzeltildi; eskiden siyah görünüyordu).
 - Kamera izinde bir anda kesme gerekiyorsa ve önceki iz sonraki zamana uzanıyorsa `Iz.kes_ara()` kullan (önceki parçayla birebir aynı kalır; `kes` son eklenen değeri kopyalar, izi bozar).
+
+## 12. 3D sahne + 2D karakter, telefon, kum (B15 görüntü yönetmeni, 7 Aralık 2026)
+Araçlar: `fps3d/Karakter3D`, `telefon2d`, `el2d`, `kum` (kullanım: `docs/uretim-rehberi.md` "Genel 3D + 2D araçlar").
+- **Kadraj 3D'de hesapla, gözle tahmin etme:** göz yüksekliği (ayakta ~1,50 m, tek diz yerde ~1,14 m) ve istenen yüz boyutundan kamera noktası çıkarılır (`tools/b16.py` `cer()`): yakın plan rig size ≈2600–3750 px (diz çökmüş), göz y ≈660 px (üst üçte bir, altyazı bandından uzak). Aynı ölçek ardışık 3'ü geçmez.
+- **Diz çökme dünyada:** `diz=1` rig'i ~185 birim (~0,36 m) indirir; 3D ayak noktası aynı kalır, kamera göz hizası buna göre (1,14 m) seçilir. Kalkış ~0,75 sn, önce el halıya dayanır.
+- **Telefon:** ekran HER ZAMAN oyuncuya döner; arayanın adı izleyiciye yalnız insert/omuz üstü ya da halıda yatan telefonun yukarıdan planında (ilk kare, ad ≥54 px tasarım) okunur. Yerdeki telefonun ışığı zemine küçük bir nokta ışık (`guc` ~0,12; 0,9 halıyı beyaza patlatır). Ekran ışığı yüze `pratik` kenar ışığı olarak, yalnız ekran açıkken.
+- **Tutan el:** iki katman (arka parmaklar + avuç telefondan önce, parmak uçları + başparmak sonra). Telefon yok olsa da arka parmaklar avuçtan sol kenara tam uzanır: kavrayış boşlukta kopuk görünmez.
+- **Kuma dönüşme:** köşeden yayılan cephe ~2 sn; ekran 0,5 sn'de sessizce söner (ışık 0,6 sn'de); taneler önce yerinde ufalanır (0,08 sn) sonra hareket çizgisiyle düşer; zeminde yığılır, ~2,3 sn sonra halı emer (koyulaşır, alçalır). Avuçta birkaç tane kalır (süreklilik: sonraki planda avuç).
+- **Ürkme jesti:** iki el birden yukarı = "teslim" gibi okunur; tek el göğse (rig y≈−590), öbürü yanda kalsın.
+- **Uzak ses tepkisi:** her uzak replikte mimik değişir (anlamsız sözde kaş çatma + sessiz "ne?", "Hey!"te donma + nefes tutma, "Ya!"da omuz düşmesi + nefes verme + göz kırpma). Dinleyen yüz en önemli karedir; ses başlamadan 0,3 sn önce irkilme olmaz, ses başladıktan sonra ~0,15–0,25 sn gecikmeyle olur.
+- **Arka planda geçen siluet:** sessiz, flu (4 px + uzaklık), ≤1 sn; karakter görmez, kamera vurgulamaz (zum/ses yok). Seyirci "gördüm mü?" demeli.
+- **Pratik ışık önce:** yerdeki fener açılışta sönük kalır (B14'ün sürekliliği); kalkarken kemere sıkıştırılır, sonraki planlarda kalçada görünür.
+

@@ -152,9 +152,9 @@ def yol_pos(t):
 
 # yürüyüş yolu (sesin yönüne, −z): ana salondan sol duvardaki kapısız geçide, geçitten içeri (köşe). ~0,5 m/sn (temkinli; rig adımı ≈0,54)
 GECIT = (-2.1, -7.05)
-_DUR = (-0.9, -5.95)       # "Hey!"de durduğu yer
+_DUR = (-0.6, -5.85)       # "Hey!"de durduğu yer
 YOL = [(Z["YUR"], W0[0], W0[1]), (Z["YUR"] + 0.6, W0[0] - 0.03, W0[1] - 0.25), (Z["HEY"] + 0.1, *_DUR), (Z["YA"] + 0.6, *_DUR),
-       (Z["KOSE"] + 0.3, GECIT[0] + 0.35, GECIT[1] + 0.3), (SON, GECIT[0] - 0.55, GECIT[1] - 0.35)]
+       (Z["KOSE"] + 0.3, -1.2, -7.65), (SON, GECIT[0] - 0.55, -7.4)]
 
 # ---------- KANCA
 # P1 halı seviyesi insert: telefon ekranı yukarı, "Sabri Abi arıyor"; üstte çömelmiş Ece'nin dizleri flu
@@ -206,7 +206,11 @@ plan("YAN", Z["YAN"], tip="3d", kam=[K2(Z["YAN"], *cer(_y0, GOZ_AYAK, 1450, 125,
 plan("ONY", Z["ONY"], tip="3d", kam=[K2(Z["ONY"], *cer(_DUR, GOZ_AYAK, 2350, 210)), K2(Z["ON"], *cer(_DUR, GOZ_AYAK, 2600, 210))], elde=0.3, kamL=True)
 plan("ON", Z["ON"], tip="3d", siluet=True, kam=[K2(Z["ON"], *kam(-1.75, 1.42, -9.4, -0.15, 1.05, -4.4, 40)), K2(Z["KOSE"], *kam(-1.75, 1.42, -9.45, -0.3, 1.1, -4.6, 40))], elde=0.3, kamL=True)
 # köşe: kamera geçidin içinde, duvarın arkasında sabit (korku sıçratması: sükûnet + erteleme; vuruş aşama 2'de)
-plan("KOSE", Z["KOSE"], tip="3d", kam=[K2(Z["KOSE"], *kam(-3.75, 1.45, -8.55, -1.2, 1.15, -5.6, 46))], elde=0.0)
+# KOSE: geçidin içinden; köşeyi dönen Ece'yi yavaş pan ile karşılar (soldan girer), son 0,8 sn kamera durur (aşama 2 ifşası için boşluk)
+_KC = (-3.75, 1.45, -8.55)
+def _kose_kam(t, yaw):
+    return K2(t, _KC[0], _KC[1], _KC[2], yaw, -4.4, 0.0, 46)
+plan("KOSE", Z["KOSE"], tip="3d", kam=[_kose_kam(Z["KOSE"], -108), _kose_kam(Z["KOSE"] + 0.5, -111), _kose_kam(SON - 0.8, -131), _kose_kam(SON, -132)], elde=0.15, kamL=True)
 
 # ---------------------------------------------------------------- ECE (oyunculuk)
 q = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.6, dogal=1, dogalAra=[[Z["KALK"] + 1.2, 999]], elLara=[[-99, 999]], elRara=[[-99, 999]])
@@ -263,6 +267,7 @@ A(q, "telYuz", Z["KUM"], 0.8); A(q, "telYuz", Z["KUM"] + 0.6, 0)
 A(q, "telYuz", Z["AR3"] + 0.5, 0.8); A(q, "telYuz", Z["AR3"] + 0.9, 0.45); A(q, "telYuz", Z["GA"] - 0.25, 0.45); A(q, "telYuz", Z["GA"], 0.8)
 A(q, "duygu", Z["KUM"], "sok")
 A(q, "elPozR", Z["KUM"] + 0.9, "acik")
+A(q, "elPozR", Z["KALK"] - 0.1, None)                    # avuç kapanır: fener tutuşu / gevşek el
 A(q, "bak", Z["AG"] - 0.3, 0.12, 0.85, 0.04)
 A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.05, 0); A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.25, 1); A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.5, 0)
 # KALK: kalkarken feneri alır (sönük), kemerine sıkıştırır; mekanik
@@ -293,13 +298,15 @@ tu = Z["UZ"] + 0.08
 A(q, "duygu", tu, "sok")
 A(q, "bak", tu, -0.8, 0.1, 0); A(q, "bak", tu + 0.18, -0.85, 0.05, -0.1)
 A(q, "tilt", tu + 0.1, 0)
-H.jest(q, "elR", tu + 0.22, H.GEVSEK_R, (45, -590), sure=0.2)          # endişede tek el göğse
+H.jest(q, "elR", tu + 0.22, H.GEVSEK_R, (38, -560), sure=0.2)          # endişede tek el göğse
+A(q, "elPozR", tu + 0.3, "sirt")                                       # avuç göğüste: elin sırtı kameraya (el sallama gibi okunmaz)
 # DON (ters açı): sese dönmüş, kameraya (sesin yönüne) bakar; "doğurcak"ta kaşlar kalkar, sessizce "ne?" der gibi dudak [D]
 A(q, "bak", Z["DON"], 0.0, 0.05, 0); A(q, "duygu", Z["DON"] + 0.2, "korkmus")
 A(q, "duygu", Z["DOGUR"] + 0.1, "saskin")
 A(q, "agzi", Z["DOGUR"] + 0.55, Z["DOGUR"] + 0.75)
 A(q, "bak", Z["DOGUR"] + 0.9, 0.25, -0.05, 0.02); A(q, "bak", Z["DOGUR"] + 1.6, -0.15, 0.0, -0.01)
-H.jest(q, "elR", Z["YUR"] - 0.2, (45, -590), H.GEVSEK_R, sure=0.4)
+H.jest(q, "elR", Z["YUR"] - 0.2, (38, -560), H.GEVSEK_R, sure=0.4)
+A(q, "elPozR", Z["YUR"] + 0.1, None)
 # "Yok.": yüzünde istemsiz kıpırtı (absürde gülmek üzere); sonra umutla hızlanır [D]
 A(q, "duygu", Z["YOK"] + 0.15, "notr"); A(q, "tilt", Z["YOK"] + 0.1, 0); A(q, "tilt", Z["YOK"] + 0.3, -3); A(q, "tilt", Z["YOK"] + 0.8, 0)
 # "Hey!": irkilip durur; "Ya!": omuzları gevşer (insan sesi, sıradan sinirlenme) [D]
@@ -326,6 +333,7 @@ ECEW.insert(0, [0, W0[0], W0[1]])
 
 # ---------------------------------------------------------------- TELEFON / EL / FENER
 TELP = {
+    "ad": "Sabri Abi", "saat": "03:00",           # telefon2d: arayan adı + kilit ekranı saati
     "w": list(TEL),
     # titreşimle kayma (zil desenine uyumlu darbeler: 0,45 açık / 0,35 kapalı)
     "kay": [[0, 0, 0, 0]] + [[R3(0.8 * i + u), round(0.004 * i + 0.004 * u / 0.45, 4), round(-0.002 * i, 4), round(0.6 * i + 0.6 * u / 0.45, 2)] for i in range(4) for u in (0.0, 0.45)],
@@ -357,7 +365,8 @@ EL = {
     "avucIz": [[Z["AVUC"], 540, 820, 1.3], [Z["KALK"], 540, 800, 1.36]],
 }
 FENP = {"w": list(FEN), "al": R3(Z["KALK"] + 0.4), "kemer": R3(Z["KALK"] + 1.35)}
-SIL = [[0, 3.6, 1.4, 0], [Z["SIL"] - 0.05, 3.6, 1.4, 0], [Z["SIL"], 2.4, 1.3, 1], [Z["SIL"] + 1.0, 0.2, 1.1, 1], [Z["SIL"] + 1.05, 0.1, 1.1, 0]]
+# siluet: ON kamerasından ~12 m derinde, Ece'nin SOLUNDAKİ açık koridorda (kadraj oranı -0,19 -> -0,11; Ece'nin arkasına girmeden kaybolur)
+SIL = [[0, 4.3, 1.28, 0], [Z["SIL"] - 0.05, 4.3, 1.28, 0], [Z["SIL"], 4.07, 1.34, 1], [Z["SIL"] + 1.0, 3.16, 1.64, 1], [Z["SIL"] + 1.05, 3.12, 1.65, 0]]
 
 FPS = {"kurgu": KURGU, "plan": PLAN, "ece": q, "eceW": ECEW, "tel": TELP, "el": EL, "fener": FENP, "siluet": SIL, "telYuz": q.pop("telYuz")}
 
