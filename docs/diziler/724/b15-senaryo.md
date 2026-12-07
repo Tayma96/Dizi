@@ -62,7 +62,9 @@ Ortam: `src/studio/engine/fps3d/BackroomsGercek.tsx` (Seviye 0; bloom 0.15, düz
 
 Not: "muma" = "kuma" (yazım; telefon kuma dönüşmüştü).
 
-### Uzaktan gelen ses (kayıt 4)
+### Uzaktan gelen ses (kayıt 4) — İPTAL (kullanıcı, 7 Aralık 2026)
+> Kullanıcı: "o ses kaydı büyük bir yayıncının, o olmaz". Kayıt ve işlenmiş dosyalar repodan silindi; bölümde kullanılmaz. Yerine yeni uzak ses kararı bekleniyor. Kendi kendine konuşma repliği A ("Doğum mu yapıyorlar…") da kullanıcı tarafından reddedildi.
+
 - `public/ses/b15/uzak_ham.wav` (10 sn): 0-5,2 sn uzaktan konuşma ("Doğunca bir daha doğurcak… doğma yok değil mi? Yok."), 7,7 "Hey!" ve 9,1 "Ya!" mikrofon dibinde bağırış. Kaynak: bir yayıncının oyun yayını kesiti; kullanım kararı ve risk kullanıcıda (önceki kayıtlarla aynı istisna).
 - İşleme: `tools/b16_uzak_ses.py` -> `public/ses/b15/uzak_koridor.wav`. Baş +4 dB öne, son -10 dB geri; hepsi "uzaklık" (hava sönümü + az doğrudan + sentetik backrooms yankısı; son bölüm daha ıslak/boğuk); son bölüm işlenmiş konuşmanın 5 dB altına oturtulur.
 - v2 (kullanıcı: "ilk 5-6 sn hiç anlaşılmıyor"): önce temizlik (`uzak_temiz.wav`: gürültü azaltma, 170 Hz alt kesim, 2,8 kHz +6 dB anlaşılırlık, 300 Hz -3 dB); konuşma bölümü çoğunlukla doğrudan (yankı 0,15, RT60 0,55 sn, 6,5 kHz'e kadar bant). Uzaklığı son bağırışlar (daha ıslak, RT60 1,1 sn, boğuk) taşır. Whisper ham kayıt kadar çözüyor.

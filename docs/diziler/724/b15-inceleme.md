@@ -66,3 +66,8 @@ Kapsam büyük olduğu için iş üç aşamada yapılır. Her aşama kontak sayf
   - Kilit replikler iki kez denenir: "La ne derdii…", "Alın sizin olsun…", "Durrr gitmee!".
   - **Tavan: 1.000 kredi.**
 - **Hesap:** MCP 10.000 / 10.000 boş. Proxy hesabı 23 kredi; kullanılmaz.
+
+## 6. Kullanıcı düzeltmesi (7 Aralık 2026)
+- Uzak ses kaydı (kayıt 4) büyük bir yayıncının kaydı olduğu için iptal; dosyalar silindi.
+- Kendi kendine konuşma A reddedildi ("güzel değil").
+- 37–50 sn için yeni, özgün uzak ses ve Ece repliği seçimi kullanıcıda.
