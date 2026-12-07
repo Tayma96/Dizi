@@ -20,7 +20,7 @@ Ece hamamdan çıkar apar topar "nereye düştük lan öyle" der. Etrafa bakar, 
 
 ## Onaylanan kararlar (kullanıcı, 7 Aralık 2026)
 - Bölüm 3-4 parça; bu metin **Parça 1**.
-- Amcalar **peştamallı**: peştamal BELE bağlı, göbekler dışarıda (göbek kapanmaz). Kese yapılan amcanın kapanma esprisi (bir kol göğüs, bir kol kasık, peştamalın üstünden) aynen.
+- Amcalar **peştamallı**: peştamal BELE bağlı, göbekler dışarıda (göbek kapanmaz). Kese YAPAN (keseleyen) amcanın kapanma esprisi (kullanıcı metni) (bir kol göğüs, bir kol kasık, peştamalın üstünden) aynen.
 - Onaylanan öneriler: havuz→hamam buhar geçişi (kesmesiz), kurnaya kafa çarpma + 2 sn kulak çınlaması + parmağa kan kontrolü + yalpalama; fil gözü ışık sütunları; seslerin tek tek kesilmesi (kese→tas→musluk→sessizlik); tas dökmeye devam eden deadpan amca; gözü kapalı çıkışta ıslak göbeğe dokunma; 80'ler sokak (Murat 131 taksi, Şahin, Anadol, egzozu delik Murat 124, Amerikan dolmuş; bıyık, kadife, kareli ceket, perma/kabarık saç, vatka; simitçi, gazeteci çocuk; uydurma tabelalar, marka logosu yok); paranoyak pan (yavaş→hızlanan, kısa duraklar, radyoda eski anons).
 - Onaylanan taslak replikler (kibar İstanbul Türkçesi): "Hanımefendi, affedersiniz… üşümüyor musunuz efendim?" · "Aman Yarabbi… kızım, hamamdan böyle mi çıkılır?" · (fısıltı) "Turist herhalde. Ecnebi." · Ece: "Abi wifi var mı?" / Esnaf: "Efendim? Vay… fay mı? O ne demek kızım, Rumca mı?"
 - Kullanıcı: "Senarist yardımcısını, ses yönetmenini devreye sok; hissiyat, tepki her şey kusursuz; seyirciyi ekranda tutacak saniyeleri işlesinler." Alt ajanlar (senarist-yardimcisi → ses-yonetmeni) bu iş için kullanıcı isteğiyle çalıştırılır.
