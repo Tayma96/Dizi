@@ -32,3 +32,28 @@ Kanca kararı: ilk karede telefon çalıyor, ekranda "Sabri Abi arıyor" (sessiz
 | 23,5-25,3 | 112'yi tuşlamaya başlar |
 | 25,3-28,0 | telefon elinde kuma dönüşür, akıp gider |
 | 28,0-29,5 | boğazında kalan "ağ" (çığlık çıkamaz), tutuş |
+
+## Kanca çekim listesi (onaylandı, 7 Aralık 2026)
+Kurallar: telefon ekranı oyuncunun yüzüne bakar (kameraya DEĞİL); bilgi (arayan adı, 112) yalnız insert/omuz üstünde okunur büyüklükte; hoparlördeyken telefon göğüs hizasında, yatay, ağza yakın; komedi tepkide (arayan konuşurken kamera Ece'de); duygu arttıkça plan sıkılaşır; 180° kuralı.
+
+| # | sn | plan | içerik |
+|---|---|---|---|
+| 1 | 0-1,7 | insert, halı seviyesi | telefon ıslak halıda, ekran yukarı "Sabri Abi arıyor", titreşimle kayar, ekran ışığı halı tüylerinde (İLK KARE) |
+| 2 | 1,7-3,4 | iki katmanlı plan | önde flu telefon, arkada çömelmiş Ece (B14 sürekliliği), ellerini indirir; netlik telefondan Ece'ye kayar |
+| 3 | - | insert el | titreyen el alır, kaydırıp açar, hoparlöre basar |
+| 4 | 3,4-4,4 | yakın orta, 3/4 profil | telefon göğüs hizasında yatay, ekran ışığı çeneye alttan; "A... Alo" |
+| 5 | arayan 1 | tepki, yavaş içeri sürünme | korku -> şaşkınlık -> anlamama |
+| 6 | "Ne halısı?" | yakın | bir ölçek sıkı |
+| 7 | arayan 2 | çok geniş sabit | sonsuz koridorda minicik Ece; hoparlör sesi koridorda yankılanır [D] |
+| 8 | "La ne derdi!..." | yakın | öfke |
+| 9 | arayan 3 | yakın | telefonu yüzünden uzaklaştırıp ekrana inanamayarak bakar |
+| 10 | "Ğaaaa!" | insert + profil yakın | kırmızı tuş; telefona bağırır, çığlık koridorda yankılanıp söner [D] |
+| 11 | 112 | omuz üstü | tuş takımı "1", "1"... |
+| 12 | kum | insert el | ikinci "1"de köşeden ufalanma, ekran yanarken çözülür/söner, kum parmak arasından akar, halı emer [D] |
+| 13 | "ağ" | yakın -> çok geniş | ses boğazda kalır; genişte minicik Ece, boş avuç, yalnız uğultu |
+
+Gereken yeni varlıklar: telefonun arka/yan görünüşü (ekran yüze), yakın el+telefon insertleri, çömelmiş Ece.
+Ortam: `src/studio/engine/fps3d/BackroomsGercek.tsx` (Seviye 0; bloom 0.15, düz floresan; kullanıcı onaylı). Örnek: `docs/diziler/724/raporlar/b15-backrooms-ornek.png`.
+
+## Devamı
+(Kullanıcı yazıyor; tam senaryo detaylandırılınca görüntü yönetmenine verilecek.)
