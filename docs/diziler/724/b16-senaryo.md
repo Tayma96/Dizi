@@ -24,3 +24,8 @@ Ece hamamdan çıkar apar topar "nereye düştük lan öyle" der. Etrafa bakar, 
 - Onaylanan öneriler: havuz→hamam buhar geçişi (kesmesiz), kurnaya kafa çarpma + 2 sn kulak çınlaması + parmağa kan kontrolü + yalpalama; fil gözü ışık sütunları; seslerin tek tek kesilmesi (kese→tas→musluk→sessizlik); tas dökmeye devam eden deadpan amca; gözü kapalı çıkışta ıslak göbeğe dokunma; 80'ler sokak (Murat 131 taksi, Şahin, Anadol, egzozu delik Murat 124, Amerikan dolmuş; bıyık, kadife, kareli ceket, perma/kabarık saç, vatka; simitçi, gazeteci çocuk; uydurma tabelalar, marka logosu yok); paranoyak pan (yavaş→hızlanan, kısa duraklar, radyoda eski anons).
 - Onaylanan taslak replikler (kibar İstanbul Türkçesi): "Hanımefendi, affedersiniz… üşümüyor musunuz efendim?" · "Aman Yarabbi… kızım, hamamdan böyle mi çıkılır?" · (fısıltı) "Turist herhalde. Ecnebi." · Ece: "Abi wifi var mı?" / Esnaf: "Efendim? Vay… fay mı? O ne demek kızım, Rumca mı?"
 - Kullanıcı: "Senarist yardımcısını, ses yönetmenini devreye sok; hissiyat, tepki her şey kusursuz; seyirciyi ekranda tutacak saniyeleri işlesinler." Alt ajanlar (senarist-yardimcisi → ses-yonetmeni) bu iş için kullanıcı isteğiyle çalıştırılır.
+
+## P1 kararları (kullanıcı, 7 Aralık 2026)
+- Açılış A, ama "15 saniye önce" yazısı YOK: flashback gibi geri sarılarak kafa darbesine dönülür.
+- Son: K1 (telefon arar, avucunda kum).
+- Ses kredisi: B16 için üst limit yok, onay sorulmaz (hesap yedeği korunur, harcama bildirilir).
