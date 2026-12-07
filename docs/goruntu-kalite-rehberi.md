@@ -191,3 +191,10 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **`diz` yalnız önden** (B15 A2 kontak düzeltmesi): rig diz çökmeyi önden çizer; yan/3-4 planda kısmi `diz` (0,2–0,6) oyuncak eklemi gibi yuvarlak diz kapağı gösterir. Kayma/sendeleme = `egil` (gövde öne) + iki kol dengeye açık (±215, −600), dizsiz.
 - **`cer()` kamerası duvarın arkasına düşebilir**: dar mekânda (geçit, koridor) `cer` uzaklığı 1,5–2,5 m'dir; yön açısını seçince kamera noktasını yerleşime göre kontrol et (boş duvar ya da önplanı kapatan karakter = kamera yanlış odada). Çözüm: geniş fov ile yaklaş (aynı ölçek, daha kısa mesafe) ya da açıyı mekânın açık tarafına çevir.
 - **Karanlıkta öncü plan uzak dursun**: yüz + duvardaki el birlikte görünsün diye kamera ≥1,7 m, göz hizasına yakın (1,35 m); 0,8 m'de yalnız gövde kalır.
+
+## Kullanıcı kuralları – tutundurma ve ses (7 Aralık 2026, kalıcı)
+- İzleyicinin %50'si ilk 3 sn'de kaçıyor: 0–3 sn'de net ses + hareket + yüz; yavaş açılış/establishing ilk 3 sn'ye konmaz (soğuk açılış ya da doğrudan olay).
+- Aynı ses ve aynı tepki (nefes, inleme, gülme, efekt, yüz/beden tepkisi) bir parçada tekrar kullanılmaz; varyasyon verilir.
+- Öne çıkan hiçbir sözsüz ses/efekt 2 sn'yi geçmez (kulak çınlaması dahil). Ortam döngüleri 0,03–0,05 kısık kalır.
+- Diyalogsuz an en fazla 4 sn; ölü sahne yok.
+- Ses duygusu ve tepki en önemli iş: kilit repliklerde 2–3 farklı duygu çekimi, en canlısı seçilir; yüz/beden sesin doruğuna kilitlenir; dinleyen de tepki verir.
