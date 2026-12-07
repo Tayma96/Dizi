@@ -160,3 +160,13 @@ Araçlar: `fps3d/Karakter3D`, `telefon2d`, `el2d`, `kum` (kullanım: `docs/ureti
 - **Arka planda geçen siluet:** sessiz, flu (4 px + uzaklık), ≤1 sn; karakter görmez, kamera vurgulamaz (zum/ses yok). Seyirci "gördüm mü?" demeli.
 - **Pratik ışık önce:** yerdeki fener açılışta sönük kalır (B14'ün sürekliliği); kalkarken kemere sıkıştırılır, sonraki planlarda kalçada görünür.
 
+## 13. El anatomisi (kullanıcı düzeltmesi, 7 Aralık 2026: "El niye böyle durmuyor? Niye çok saçma el ve parmaklar.")
+Araç: `engine/el.tsx` `<ElAnatomik>` (insert ve rig AYNI anatomi; rig `El` acik/rahat/sirt/avucIc/tut pozlarında bunu çizer). Kontrol: `ElTest` kompozisyonu (`node tools/still.mjs ElTest çıktı.png --yeniden`).
+- Geniş, kare-yamuk avuç; dört parmak avuçtan KESİNTİSİZ çıkar (tek siluet: önce bütün parçaların dış çizgisi, sonra dolgular; parmak kökünde çizgi yok), aralarda U biçimli perde.
+- Boylar orta > yüzük ≈ işaret > serçe (0,94 / 0,88 / 0,85 / 0,68 avuç genişliği); uçlar yuvarlak, hafif incelen; her parmakta 2 boğum kırışığı; avuç çizgileri (kalp, akıl, hayat) ince ve soluk; tırnak yalnız uçta, parmak yönünde, küçük.
+- Başparmak avucun yan-alt köşesinden, kalın tenar kökünden çıkar; avucun önünden geçerse kendi çizgisiyle üstte çizilir (kaybolmaz).
+- Doğal duruş: parmaklar hafif ayrık ve hafif kıvrık, hiçbiri dümdüz değil (`dogal`); yanda sarkan el `rahat` (bitişiğe yakın, kıvrım serçeye doğru artar). Açık yelpaze el (`acik`) yalnız bilinçli jestte. `hareket.karakter()` varsayılanı artık `rahat`.
+- Telefon tutuşu (`TutanEl`, `telefon` pozu): telefon avuca yaslanır, dört parmak arkadan sol kenarı sarar, uçları kenarda sırayla kısalır; başparmak ekranın üstünde hedefe (bp) uzanır; ekran oyuncuya dönük. Telefon kaybolunca (kum) kavrayan el bütün kalır.
+- Orta planda bile avuç + birleşik parmak silueti okunmalı (pençe/tarak değil). Kol, el bileğinin biraz gerisinde biter; el kendi bilek parçasıyla kolu sürdürür (yuvarlak kol ucu bileği şişirmez).
+- Yaratık/korku eli bu doğru insan elinin zıddı olarak tasarlanır (eşit boy, tırnaksız vb.); insan eli kusursuz kalır.
+
