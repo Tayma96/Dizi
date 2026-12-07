@@ -899,12 +899,336 @@ def e_b10p2_ense():
     save("efekt", "b10p2_ense_dudak", x, f"{R}: dudak/dil şıpırtısı (3 ıslak tık), kulak dibinde.")
 
 
+# ---------------------------------------------------------------- genel ses tasarım araçları (B16 P1 ile eklendi, parametreli)
+EARSHOT = "/opt/earshot/bin/earshot"
+
+
+def _yukle_yol(path):
+    """Herhangi bir ses dosyasını mono SR float olarak okur."""
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                       capture_output=True, stdin=subprocess.DEVNULL, check=True).stdout
+    return np.frombuffer(b, np.float32).astype(np.float64)
+
+
+def earshot(sound=None, want=None, seed=1, **kw):
+    """Earshot (MIT, kodla sentez, ağsız) katalog sesi (sound='door/creak') ya da sözlü istek (want=...). Mono dizi döndürür."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        out = os.path.join(d, "x.wav")
+        cmd = [EARSHOT, "make", "--seed", str(seed), "-o", out]
+        cmd += ["--sound", sound] if sound else [want]
+        for k, v in kw.items():
+            cmd += [f"--{k}", str(v)]
+        subprocess.run(cmd, check=True, capture_output=True)
+        return _yukle_yol(out)
+
+
+def kirp(x, a, b=None, fi=0.004, fo=0.03):
+    """x[a:b] (sn) + kısa açılış/kapanış (tık olmasın)."""
+    y = x[int(a * SR): None if b is None else int(b * SR)].copy()
+    return fade(y, min(fi, len(y) / SR / 4), min(fo, len(y) / SR / 3))
+
+
+def ilk_olay(x, esik_db=-30, pay=0.01):
+    """Sesin başındaki sessizliği atar (ilk tepe -esik dB içinde)."""
+    a = np.abs(x)
+    i = np.argmax(a > a.max() * 10 ** (esik_db / 20))
+    return x[max(0, i - int(pay * SR)):]
+
+
+def ir_mekan(rt60=2.4, on_gecikme=0.025, damp=5000, erken=(0.011, 0.023, 0.037), seed=3):
+    """Sentetik oda dürtü yanıtı: erken yansımalar + üstel sönen, yüksek frekansı sönümlenen kuyruk."""
+    r = np.random.default_rng(seed)
+    n = int(SR * (on_gecikme + rt60))
+    ir = np.zeros(n)
+    k = int(on_gecikme * SR)
+    tt = np.arange(n - k) / SR
+    kuyruk = r.standard_normal(n - k) * np.exp(-tt * 6.9 / rt60)
+    # zamanla koyulaşan ton: ilk 0,2 sn parlak, sonra damp'a iner
+    kuyruk = 0.35 * kuyruk + 0.65 * lp(kuyruk, damp, 2)
+    ir[k:] = kuyruk
+    for i, e in enumerate(erken):
+        ir[int(e * SR)] += 0.6 * (0.8 ** i)
+    ir[0] = 1.0
+    return ir / np.sqrt(np.sum(ir ** 2))
+
+
+def yankila(x, ir, islak=0.25, kuyruk=1.2, toplam_max=None):
+    """Kuru + ıslak karışım; kuyruk sn kadar uzar, toplam_max verilirse o sürede kesilir (son 0,15 sn sönüm)."""
+    wet = sg.fftconvolve(x, ir)[: len(x) + int(kuyruk * SR)]
+    dry = np.concatenate([x, np.zeros(len(wet) - len(x))])
+    y = (1 - islak) * dry + islak * wet * 1.4
+    if toplam_max:
+        y = y[: int(toplam_max * SR)]
+    return fade(y, 0.0, min(0.15, len(y) / SR / 3))
+
+
+def bant_hizi(x, hiz_bas, hiz_son):
+    """Değişken hızla okuma (teyp gibi): hız bas->son arasında üstel değişir; perde de birlikte kayar."""
+    n_out = int(len(x) / np.sqrt(hiz_bas * hiz_son))
+    h = hiz_bas * (hiz_son / hiz_bas) ** (np.arange(n_out) / max(1, n_out))
+    pos = np.cumsum(h)
+    pos = pos[pos < len(x) - 1]
+    return np.interp(pos, np.arange(len(x)), x)
+
+
+def geri_sarma(parcalar, d=1.4, durus=0.12):
+    """Flashback geri sarma: verilen sesler TERS ve giderek hızlanarak (teyp/VHS gibi) akar, altında perdesi
+    yükselen teyp vınlaması; sonda kısa 'tak' ve sessiz duruş. Toplam d sn (<=2 sn)."""
+    akis = np.concatenate([p[::-1] for p in parcalar])
+    akis = bant_hizi(akis, 1.6, 7.0)
+    n = int((d - durus) * SR)
+    akis = np.resize(akis, n) if len(akis) < n else akis[:n]
+    tt = t_(d - durus)
+    # vınlama: dar bantlı gürültü + sinüs, 300 -> 2600 Hz
+    f = 300 * (2600 / 300) ** (tt / tt[-1]) ** 1.6
+    vin = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR) * 0.08
+    vin += bp(noise(d - durus), 1500, 7000) * 0.18
+    vin *= np.minimum(1, tt / 0.15)
+    wow = 1 + 0.25 * np.sin(2 * np.pi * 11 * tt)        # bant titremesi (seviye)
+    gov = hp(akis, 250) * np.minimum(1, tt / 0.08) * wow
+    gov = gov / (np.max(np.abs(gov)) or 1)
+    x = gov * 0.8 + vin
+    x[-int(0.05 * SR):] *= np.linspace(1, 0.3, int(0.05 * SR))
+    tak = _tik(800, 4000, 0.006, 0.05) * 1.6 + np.sin(2 * np.pi * 140 * t_(0.05)) * np.exp(-t_(0.05) / 0.012) * 0.6
+    out = np.concatenate([x, np.zeros(int(durus * SR))])
+    place(out, tak, d - durus - 0.01)
+    return out
+
+
+def cinlama(f1=6300, f2=6900, d=2.0, ac=0.15, kapa_bas=1.6):
+    """Kulak çınlaması: iki yakın sinüs (vuru), d sn; ac'de açılır, kapa_bas'tan sonra söner."""
+    tt = t_(d)
+    x = np.sin(2 * np.pi * f1 * tt) + 0.7 * np.sin(2 * np.pi * f2 * tt + 1.3)
+    x *= 1 + 0.15 * np.sin(2 * np.pi * 0.7 * tt)
+    e = np.minimum(1, tt / ac) * np.clip((d - tt) / max(1e-3, d - kapa_bas), 0, 1)
+    return x * e ** 1.5
+
+
+def kese(vurus=4, ara=0.28, seed=11):
+    """Kese 'şırt-şırt': her vuruş farklı perde/şiddet, pembe gürültü 1,5–5 kHz, ileri-geri sürtme zarfı."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int((vurus * ara + 0.3) * SR))
+    for i in range(vurus):
+        d = ara * r.uniform(0.8, 0.95)
+        tt = t_(d)
+        lo, hi = 1500 * r.uniform(0.85, 1.2), 5000 * r.uniform(0.85, 1.15)
+        z = np.sin(np.pi * tt / d) ** 0.6 * (1 + 0.5 * np.sin(2 * np.pi * r.uniform(28, 40) * tt))  # pürüzlü kumaş
+        s = bp(noise(d, "pink"), lo, hi) * z * r.uniform(0.6, 1.0)
+        place(x, s, i * ara + r.uniform(-0.02, 0.02) + 0.02)
+    return x
+
+
+def damla(f0=1100, f1=2600, d=0.06):
+    """Tek su damlası 'tıp': yükselen cıvıltı + çok kısa çarpma."""
+    tt = t_(d)
+    f = f0 * (f1 / f0) ** (tt / d)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.012)
+    x[: int(0.004 * SR)] += bp(noise(0.004), 2000, 8000) * 0.4
+    return x
+
+
+def yutkunma(d=0.38, seed=5):
+    """Yakın yutkunma: ıslak dil tıkı + dar bant 'glk' (180–900 Hz) + kısa boğaz kapanması."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(d * SR))
+    place(x, _tik(1200, 3500, 0.004, 0.03) * 0.5, 0.02)
+    tt = t_(0.16)
+    glk = bp(noise(0.16, "pink"), 180, 900) * np.sin(np.pi * tt / 0.16) ** 2
+    glk += np.sin(2 * np.pi * (260 - 400 * tt) * tt) * np.exp(-tt / 0.05) * 0.5
+    place(x, glk, 0.08)
+    place(x, _tik(300, 1200, 0.008, 0.04) * 0.6, 0.25 + r.uniform(-0.01, 0.01))
+    return x
+
+
+def ten_sapir(govde_hz=140, d=0.2):
+    """Islak avuç teni 'şlap': kısa parlak gürültü + gövde vuruşu."""
+    tt = t_(d)
+    x = bp(noise(d), 900, 7000) * np.exp(-tt / 0.012)
+    x += np.sin(2 * np.pi * govde_hz * tt) * np.exp(-tt / 0.035) * 0.7
+    x += bp(noise(d), 3000, 9000) * np.exp(-np.maximum(0, tt - 0.015) / 0.03) * 0.15 * (tt > 0.015)  # su sıçrantısı
+    return x
+
+
+def konusma_mirilti(d=4.0, f0=118, seed=21):
+    """Anlaşılmaz konuşma mırıltısı (kendi sentezimiz): ses tellerine benzer darbe dizisi, hece hızında
+    gezinen formantlar; kelime seçilemez. Radyo/uzaktaki ses için."""
+    r = np.random.default_rng(seed)
+    tt = t_(d)
+    perde = f0 * (1 + 0.08 * np.sin(2 * np.pi * 0.4 * tt) + 0.04 * np.sin(2 * np.pi * 1.7 * tt + 1))
+    faz = np.cumsum(perde) / SR
+    kaynak = (faz % 1 < 0.08).astype(float) - 0.08
+    out = np.zeros_like(tt)
+    hece = 0.0
+    while hece < d:
+        hd = r.uniform(0.12, 0.24)
+        i, j = int(hece * SR), min(len(tt), int((hece + hd) * SR))
+        seg = kaynak[i:j]
+        for f, b, a in ((r.uniform(350, 800), 120, 1.0), (r.uniform(900, 2200), 180, 0.6), (r.uniform(2300, 3000), 250, 0.25)):
+            out[i:j] += bp(seg, f - b, f + b) * a * np.sin(np.pi * np.arange(j - i) / max(1, j - i)) ** 0.7
+        hece += hd + (r.uniform(0.15, 0.35) if r.random() < 0.18 else 0.0)  # cümle arası duraklar
+    return out
+
+
+def am_radyo(x, seed=4):
+    """Eski AM radyo: 300–3000 Hz, bit azaltma, zayıf antenle dalgalanan seviye, cızırtı."""
+    r = np.random.default_rng(seed)
+    y = bp(x, 300, 3000, 3)
+    y = y / (np.max(np.abs(y)) or 1)
+    q = 2 ** 9
+    y = 0.75 * y + 0.25 * np.round(y * q) / q
+    tt = np.arange(len(y)) / SR
+    k = np.interp(tt, np.arange(0, tt[-1] + 0.31, 0.3), r.uniform(0.65, 1.0, len(np.arange(0, tt[-1] + 0.31, 0.3))))
+    y *= lp(k, 8)
+    y += bp(noise(len(y) / SR, "pink"), 2000, 6000) * 0.05
+    return y
+
+
+def makam_ezgi(notalar, sure=0.3, d=4.6, oktav=0):
+    """Basit telli çalgı ezgisi (kendi sentezimiz): notalar MIDI, her biri 'sure' sn; altta bas dem."""
+    x = np.zeros(int(d * SR))
+    for i, n in enumerate(notalar):
+        if n is None:
+            continue
+        place(x, piano_note(midi(n + 12 * oktav), 0.9, 0.6, 1.4), i * sure)
+    x += pad_note(midi(notalar[0] - 12 + 12 * oktav), d) * 0.5
+    return x
+
+
+def e_b16p1():
+    R = "7/24 B16 P1 (hamam + 80'ler sokak)"
+    C = "b16"
+    ir = ir_mekan(2.4, 0.025, 5000, (0.011, 0.023, 0.037))
+    os.makedirs(os.path.join(OUT, C), exist_ok=True)
+    sf.write(os.path.join(OUT, C, "hamam_ir.wav"), (ir / np.max(np.abs(ir)) * 0.9).astype(np.float32), SR)
+    CATALOG[f"{C}/hamam_ir"] = {"file": f"ses/{C}/hamam_ir.wav", "category": C, "duration": round(len(ir) / SR, 2), "loop": False,
+                                "desc": f"{R}: hamam dürtü yanıtı (RT60 2,4 sn, ön gecikme 25 ms, 5 kHz sönüm, erken yansımalar 11/23/37 ms). ffmpeg afir ile diyalog yankısı için."}
+    H = lambda x, w, kuy=1.2, mx=None: yankila(x, ir, w, kuy, mx)
+
+    # 0) geri sarma (flashback, 1,4 sn): hamamdaki sesler tersten, hızlanarak
+    zil = _yukle("ses/efekt/b16_zil_boguk.mp3")
+    parca = [kese(3, 0.2, 5), earshot("drink/pour")[: int(1.2 * SR)], earshot("door/creak")[: int(0.9 * SR)],
+             earshot("splash/big"), zil[-int(0.8 * SR):]]
+    save(C, "geri_sarma", H(geri_sarma(parca, 1.4), 0.12, 0.0), f"{R}: flashback GERİ SARMA, 1,4 sn. Hamam sesleri (kese, tas, kapı, suya düşüş, boğuk zil) tersten ve giderek hızlanarak + perdesi yükselen teyp vınlaması + sonda 'tak'. Kendi sentezimiz + earshot (MIT).")
+    # 1) boğuk zil kuyruğu (B15 dosyasının son 0,3 sn'si)
+    save(C, "zil_kuyruk", kirp(zil, len(zil) / SR - 0.3, None, 0.01, 0.04), f"{R}: B15 boğuk zilin son 0,3 sn'si (su altı, kuru).")
+    # 2) TOK: seramik vuruş -6 yt + 90 Hz gövde, %20 yankı, toplam 1,2 sn
+    tok = _perde(ilk_olay(earshot("plate/ceramic")), -6)[: int(0.25 * SR)]
+    tt = t_(0.06)
+    tok = mix(tok / np.max(np.abs(tok)), np.sin(2 * np.pi * 90 * tt) * np.exp(-tt / 0.02) * 0.9)
+    save(C, "tok", H(fade(tok, 0, 0.03), 0.2, 1.0, 1.2), f"{R}: TOK, alın mermer kurna kenarına (0,2 sn + yankı, toplam 1,2 sn).")
+    # 3) kulak çınlaması 2,0 sn (sınır)
+    save(C, "cinlama", cinlama(6300, 6900, 2.0), f"{R}: kulak çınlaması, 6,3 + 6,9 kHz vuru, tam 2,0 sn (kafanın içi, kuru).")
+    # 4) parmaklar arası ıslaklık
+    rs = earshot("cloth/rustle")
+    save(C, "islak_parmak", H(kirp(hp(ilk_olay(rs), 2000), 0, 0.2), 0.1, 0.3), f"{R}: parmaklar arasında ıslaklık (insert), 0,2 sn.")
+    # 5) ahşap kapı gıcırtısı 0,8
+    save(C, "kapi_gicirti", H(kirp(ilk_olay(earshot("door/creak")), 0, 0.8, 0.01, 0.1), 0.3, 1.0, 1.8), f"{R}: ahşap hamam kapısı gıcırtısı (0,8 sn + yankı).")
+    # 6) kese 4 vuruş 1,2 sn + sünger dokusu
+    sung = _yukle("ses/efekt/b11e_sunger.mp3")
+    k4 = kese(4, 0.28)
+    place(k4, kirp(sung, 0.1, 0.2) * 0.3, 0.05)
+    save(C, "kese", H(k4[: int(1.2 * SR)], 0.25, 0.4, 1.6), f"{R}: kese 'şırt-şırt', 4 vuruş, 1,2 sn. Kuru kesilecek şekilde düz bitiş yok: mikste 10,6'da kesilir.")
+    # 7) Tas 1 'şarrr' 0,7: tas dökme (gürültülü orta bölüm) + yere çarpma
+    dp = earshot("drink/pour")
+    t1 = kirp(dp, 1.6, 2.3, 0.03, 0.12)
+    place(t1, ilk_olay(earshot("splash/plunge"))[: int(0.4 * SR)] * 0.5, 0.25)
+    save(C, "tas1_sarr", H(t1, 0.3, 1.0, 1.7), f"{R}: Tas 1 tam dökme 'şarrr' (0,7 sn + yankı).")
+    # 8) tas kenarından süzülme 0,4
+    fr = earshot("faucet/run")
+    save(C, "tas_suzulme", H(kirp(hp(fr, 1200), 1.0, 1.4, 0.02, 0.15), 0.35, 0.8), f"{R}: tas kenarından ince süzülme, 0,4 sn.")
+    # 9) ıslak sırt mermerde sürtünme 0,3 (B12 dosyası, -2 yt)
+    surt = _perde(_yukle("ses/efekt/b12p3s_surt.mp3"), -2)
+    save(C, "sirt_surtunme", H(kirp(ilk_olay(surt), 0, 0.3, 0.02, 0.08), 0.25, 0.8), f"{R}: ıslak sırtın mermerde sürtünmesi, 0,3 sn (b12p3s_surt -2 yarım ton).")
+    # 10) pirinç musluk gıcırtısı + kapanma 0,4 (+2 yt)
+    mus = _perde(_yukle("ses/efekt/b7_musluk_kapat.mp3"), 2)
+    save(C, "musluk_gicirti", H(kirp(ilk_olay(mus), 0, 0.4, 0.005, 0.06), 0.35, 1.0), f"{R}: pirinç musluk gıcırtısı ve kapanması, 0,4 sn (b7_musluk_kapat +2 yarım ton).")
+    # 11) fil gözünden damla, %50 yankı, kuyruk 1,4
+    save(C, "damla", H(damla(), 0.5, 1.4, 1.5), f"{R}: fil gözünden tek damla 'tıp' (0,06 sn + kubbe yankısı 1,4 sn). Sessizliğin tek sesi.")
+    # 12) tasın kurnaya dalışı 'glup' 0,3
+    gl = kirp(ilk_olay(earshot("splash/plunge")), 0, 0.3, 0.003, 0.08)
+    place(gl, ilk_olay(earshot("water/plop"))[: int(0.25 * SR)] * 0.5, 0.05)
+    save(C, "tas_dalis", H(gl, 0.25, 0.8), f"{R}: tasın kurnaya dalışı 'glup', 0,3 sn.")
+    # 13) Tas 2 'şırıl' yavaş, ince (drink/pour başlangıcı, Tas 1'den farklı bölüm)
+    save(C, "tas2_siril", H(kirp(dp, 0.15, 0.65, 0.06, 0.12), 0.25, 0.8), f"{R}: Tas 2 yavaş ince şerit 'şırıl', 0,5 sn (Tas 1'den farklı bölüm).")
+    # 14) göbekte 'şlap' 0,2: earshot hit/slap -3 yt + gövde
+    sl = _perde(ilk_olay(earshot("hit/slap")), -3)[: int(0.2 * SR)]
+    sl = mix(sl / np.max(np.abs(sl)), ten_sapir(140, 0.2) * 0.6)
+    save(C, "gobek_slap", H(fade(sl, 0, 0.03), 0.2, 0.7), f"{R}: ıslak avuç göbekte 'şlap', 0,2 sn.")
+    # 15) el yordamıyla kapıyı itme 0,15
+    save(C, "kapi_itme", H(kirp(ilk_olay(earshot("knock/hollow")), 0, 0.15), 0.2, 0.5), f"{R}: el yordamıyla kapıyı itme (boğuk ahşap), 0,15 sn.")
+    # 16) iç kapı 'küt' 0,3 (-4 yt)
+    save(C, "ic_kapi_kut", H(kirp(_perde(ilk_olay(earshot("cupboard/shut")), -4), 0, 0.3, 0.003, 0.08), 0.25, 1.0), f"{R}: iç kapı kapanması 'küt', 0,3 sn (açılış gıcırtısından farklı).")
+    # 17) buhar savrulması 0,4
+    save(C, "buhar_savrulma", H(kirp(earshot("whoosh/heavy"), 0.15, 0.55, 0.05, 0.15), 0.3, 0.6), f"{R}: kapanan kapının ardında buhar savrulması, 0,4 sn.")
+    # 18) Tas 3 boş tas metal 'tın' 0,2 + %40 yankı
+    save(C, "tas3_tin", H(kirp(ilk_olay(earshot("pot/clang")), 0, 0.2, 0.002, 0.05), 0.4, 1.4, 1.6), f"{R}: Tas 3 boş bakır tas 'tın', 0,2 sn + yankı.")
+    # 19) dış kapı 'bam' 0,3 + kısa dış yansıma
+    bam = kirp(ilk_olay(earshot("door/slam")), 0, 0.3, 0.002, 0.08)
+    bam = mix(bam, np.concatenate([np.zeros(int(0.035 * SR)), bam * 0.25]))
+    save(C, "dis_kapi_bam", bam, f"{R}: dış kapı çarparak açılır 'bam', 0,3 sn + 35 ms bina yansıması (kuru, dış mekân).")
+    # 20) ıslak taban 'şap' (B? el_islak_adim'dan tek adım)
+    ad = _yukle("ses/efekt/el_islak_adim.mp3")
+    save(C, "islak_taban", kirp(ilk_olay(ad), 0, 0.2, 0.003, 0.05), f"{R}: ıslak çıplak taban basamakta 'şap', 0,2 sn.")
+    # 21) Murat 131 korna (+2 yt, tenekemsi)
+    hn = _perde(ilk_olay(earshot("car_horn/honk")), 2)
+    save(C, "korna_80ler", kirp(bp(hn, 400, 4000), 0, 0.4, 0.005, 0.06), f"{R}: 80'ler ince tenekemsi taksi kornası, 0,4 sn.")
+    # 22) egzozu delik Murat 124 'pat-pat' 0,6
+    eng = earshot("car_engine/start")
+    pp = kirp(eng, 2.6, 2.9, 0.03, 0.08)
+    pp = np.concatenate([pp, np.zeros(int(0.3 * SR))])
+    for at in (0.12, 0.38):
+        place(pp, lp(ilk_olay(earshot("balloon/burst")), 250, 3)[: int(0.15 * SR)] * 2.2, at)
+    save(C, "egzoz_patpat", pp[: int(0.6 * SR)], f"{R}: egzozu delik araba rölanti + iki patlama 'pat-pat', 0,6 sn.")
+    # 23) Amerikan dolmuş geçişi 0,8 (1,5 kHz alçak geçiren)
+    save(C, "dolmus_gecis", kirp(lp(earshot("pass/car"), 1500, 3), 2.2, 3.0, 0.15, 0.25), f"{R}: eski V8 dolmuş geçişi, 0,8 sn.")
+    # 24) baston
+    save(C, "baston", kirp(ilk_olay(earshot("crutch/tap")), 0, 0.12), f"{R}: bastonun kaldırıma dokunuşu, 0,12 sn.")
+    # 25) file çanta hışırtısı (cloth/rustle'ın farklı bölümü, alçak geçiren: file + naylon)
+    save(C, "file_canta", kirp(rs, 0.3, 0.6, 0.02, 0.08), f"{R}: file çantanın göğse bastırılması, 0,3 sn.")
+    # 26) hasır sandalye gıcırtısı (+4 yt)
+    save(C, "hasir_sandalye", kirp(_perde(earshot("floor/creak"), 4), 0.1, 0.5, 0.02, 0.08), f"{R}: hasır/ahşap sandalye gıcırtısı, 0,4 sn.")
+    # 27) tespih şıkırtısı ×3
+    tg = ilk_olay(earshot("tick/glass"))[: int(0.08 * SR)]
+    te = np.zeros(int(0.3 * SR))
+    for i, at in enumerate((0.0, 0.07, 0.15)):
+        place(te, _perde(tg, (-2, 1, -4)[i]) * (1, 0.7, 0.85)[i], at)
+    save(C, "tespih", te, f"{R}: tespih taneleri şıkırtısı (3 tık), 0,3 sn.")
+    # 28) yutkunma
+    save(C, "yutkunma", yutkunma(), f"{R}: Ece'nin yakın yutkunması (kanca öncesi), 0,38 sn. Kendi sentezimiz.")
+
+    # ---- ortamlar (döngü, JSON'da 0,03–0,05)
+    oda = _yukle("ses/ortam/oda_tonu.mp3")
+    n = int(20 * SR)
+    oda = np.resize(oda, n)
+    su = np.resize(lp(fr, 800, 3), n) * 0.35
+    ham = H(mix(oda / (np.max(np.abs(oda)) or 1) * 0.8, su), 0.45, 0.0)
+    save(C, "hamam_ortam", loopable(ham, 1.5), f"{R}: hamam ortamı döngüsü: oda tonu (BigSoundBank #2458, CC0) + uzak akan su (earshot faucet/run, 800 Hz alçak geçiren) + hamam yankısı.", loop=True, stereo_width=0.4)
+    oda_y = H(oda / (np.max(np.abs(oda)) or 1), 0.45, 0.0)
+    save(C, "hamam_ortam_susuz", loopable(oda_y, 1.5), f"{R}: hamam ortamının su katmanı kesilmiş hâli (musluk kapandıktan sonra, sessizlik bölümü).", loop=True, stereo_width=0.4)
+    save(C, "hamam_ortam_boguk", loopable(lp(ham, 600, 4), 1.5), f"{R}: hamam ortamı 600 Hz alçak geçiren (kulak çınlaması sırasında boğuk dünya).", loop=True)
+    sk = _yukle("ses/ortam/sehir_kavsak.mp3")
+    kf = _yukle("ses/ortam/kafe_kalabalik.mp3")
+    sk = lp(np.resize(sk, n), 3000, 3)
+    kf = hp(np.resize(kf, n), 200)
+    sok = mix(sk / np.max(np.abs(sk)), kf / np.max(np.abs(kf)) * 0.33)
+    sok = mix(sok, np.concatenate([np.zeros(int(0.035 * SR)), sok * 0.15]))[:n]
+    save(C, "sokak80_ortam", loopable(sok, 1.5), f"{R}: 80'ler sokak döngüsü: kavşak (BigSoundBank #0608, 3 kHz alçak geçiren) + açık hava kalabalık (BigSoundBank #2561, 1/3, 200 Hz yüksek geçiren) + 35 ms bina yansıması.", loop=True, stereo_width=0.6)
+    # radyo: kendi sentez ezgi (Hicaz dizisi) + anlaşılmaz spiker mırıltısı, AM
+    hicaz = [69, 70, 73, 74, 76, 74, 73, 70, 69, None, 74, 73, 70, 69, 70, 73]
+    ezgi = makam_ezgi(hicaz, 0.28, 4.6)
+    mir = konusma_mirilti(4.6)
+    rad = am_radyo(mix(ezgi / np.max(np.abs(ezgi)) * 0.6, mir / np.max(np.abs(mir)) * 0.8))
+    save(C, "radyo_80ler", fade(rad, 0.3, 0.4), f"{R}: dükkân önü radyosu 4,6 sn: Hicaz dizisinde basit telli ezgi + anlaşılmaz spiker mırıltısı (ikisi de kendi sentezimiz), AM süzgeci, zayıf anten dalgalanması, cızırtı.")
+
+
 if __name__ == "__main__":
     want = set(sys.argv[1:])
     jobs = {
         "muzik": [m_huzunlu_piyano, m_gerilim, m_gizem, m_umut, m_romantik, m_aksiyon, m_hafif, m_jenerik, m_cliffhanger, m_b10p2],
         "ortam": [a_all],
         "efekt": [e_all, e_b10p2, e_b10p2_ense],
+        "b16": [e_b16p1],
     }
     cat_path = os.path.join(OUT, "katalog.json")
     if os.path.exists(cat_path):
