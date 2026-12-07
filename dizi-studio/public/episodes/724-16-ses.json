@@ -1,0 +1,153 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-16-ses",
+ "episodeNo": 15,
+ "title": "B15 replikleri (MCP ile üretim)",
+ "not": "E=Ece (Nazlı o9DOmAyPjfFu8AfoFAnM); Y=yaratık (Muhittin Efecan Türk ewguNMqv2YxaWHVlNa45; who yalnız cast kontrolü için yaratik724); U=uzaktaki iki adam (U_01 Yunus C aB3kjBYXGX3jTKxg1bsE, U_02 Nazmi Cem xqO6WRAnejFhRL0H6VSW; who adam724). Model eleven_v4.",
+ "scenes": [
+  {
+   "id": "E",
+   "set": "backrooms",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "A... Alo",
+     "tags": "[scared, trembling]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Ne halısı?",
+     "tags": "[confused]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "La ne derdii! Benim derdim başımı almış, polisi ara lütfen",
+     "tags": "[frustrated, desperate]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Ğaaaa!",
+     "tags": "[angry shout]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Ağ...",
+     "tags": "[stifled gasp]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Kimse yok muu?",
+     "tags": "[scared, hushed]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Sen de gör...",
+     "tags": "[whispers]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Biri var.",
+     "tags": "[relieved whisper]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "İnsan mıyız?",
+     "tags": "[terrified whisper]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Annanı sikim!",
+     "tags": "[startled outburst]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Alın sizin olsun soktumun marketi.. alın. alın.",
+     "tags": "[panicked, pleading]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Mmmh! Mmmh!",
+     "tags": "[muffled scream]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Aaaaaaaa!",
+     "tags": "[screaming]"
+    }
+   ]
+  },
+  {
+   "id": "Y",
+   "set": "backrooms",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "yaratik724",
+     "emotion": "notr",
+     "text": "Şşşşşh...",
+     "tags": "[long close whisper]"
+    },
+    {
+     "type": "line",
+     "who": "yaratik724",
+     "emotion": "notr",
+     "text": "Durrr gitmee!",
+     "tags": "[crying, pleading shout]"
+    }
+   ]
+  },
+  {
+   "id": "U",
+   "set": "backrooms",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "adam724",
+     "emotion": "notr",
+     "text": "Hapşuuu!",
+     "tags": "[sneezes]"
+    },
+    {
+     "type": "line",
+     "who": "adam724",
+     "emotion": "notr",
+     "text": "Çok yaşa.",
+     "tags": "[flat, bored]"
+    }
+   ]
+  }
+ ]
+}

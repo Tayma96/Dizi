@@ -71,3 +71,20 @@ Kapsam büyük olduğu için iş üç aşamada yapılır. Her aşama kontak sayf
 - Uzak ses kaydı (kayıt 4) büyük bir yayıncının kaydı olduğu için iptal; dosyalar silindi.
 - Kendi kendine konuşma A reddedildi ("güzel değil").
 - 37–50 sn için yeni, özgün uzak ses ve Ece repliği seçimi kullanıcıda.
+
+## 7. Ses üretimi (kullanıcı onayı: "Ses onayı veriyorum hepsi tamam", 7 Aralık 2026)
+- **37–50 sn yeni uzak ses [D]** (telifli kaydın yerine):
+  - Uzaktan bir adam hapşırır ("Hapşuuu!"), başka biri düz bir sesle "Çok yaşa." der.
+  - Ece refleksle fısıldar: "Sen de gör..." Sonra eliyle ağzını kapatır, bekler, "Biri var." der ve hafifçe rahatlar.
+  - Bağlantı: yaratığa sorduğu "İnsan mıyız?" sorusunu kurar ve tulumluların insan olabileceği ihtimalini açık tutar.
+- **Üretim:** MCP hesabı, eleven_v4, akış "7/24 B15 replikler". Toplam harcama **960 kredi** (tavan 1.000).
+  - Kilit replikler 2 denemeli, kısa replikler 1 deneme.
+  - Ses kimlikleri:
+
+    | rol | ses | voice_id |
+    |---|---|---|
+    | Ece | Nazlı | `o9DOmAyPjfFu8AfoFAnM` |
+    | yaratık | Muhittin Efecan | `ewguNMqv2YxaWHVlNa45` |
+    | hapşıran | Yunus C | `aB3kjBYXGX3jTKxg1bsE` |
+    | "Çok yaşa" | Nazmi Cem | `xqO6WRAnejFhRL0H6VSW` |
+- **Dosyalar:** tüm denemeler `public/voice/724-16-ses/takes/` klasöründe. Seçilenler `gelen/` klasöründen `ice-aktar` ile içeri alınır.
