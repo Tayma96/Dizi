@@ -70,3 +70,20 @@ Mekân: Seviye 0 backrooms (BackroomsGercek, 3D). Işık: tepe floresan (sarıms
 - Sarı tulumlu figür ON planında dünya (4,07, 1,34) → (3,16, 1,64) noktaları arasında (Ece'nin solunda, ~12 m derinde) geçti; aşama 2'deki gerçek tulumlu aynı kostümle gelmeli (sarı tulum, koyu vizör).
 - Ece'nin durumu: ayakta, fener kemerde (sağ kalça, sönük), telefon yok, avuçta kum izi, ifade notr → hafif rahatlamış.
 - Yeni üreteç için kalıp: `tools/b16.py` (Z zinciri, `plan()`, `cer()` kadraj, `YOL` yürüyüş, CAP üst üste binme). Genel bileşenler: `fps3d/Karakter3D` (her cast id 3D sahnede), `telefon2d`, `el2d`, `kum`, `fps3d/Esya3D`, `anahtar` (kullanım: `docs/uretim-rehberi.md`, kurallar: `docs/goruntu-kalite-rehberi.md` §12). Havuz odası için BackroomsGercek'e benzer ayrı, yeniden kullanılabilir 3D set önerilir; Karakter3D'ye `lambalar` + `hazir` ışık ayarı verilerek bağlanır.
+
+## Devir notu: el + sahneleme düzeltmesi (7 Aralık 2026, görüntü yönetmeni; 0–55 yeniden kurulumu YAPILMADI)
+**Durum:** el anatomisi (commit 8898dc6) ve sahneleme (commit 97675d8) motora girdi; `724-16.json` bu ikisiyle yeniden üretildi. Ancak tam 0–55 kontak sayfası (`raporlar/b15-a1-kontak.png`) ESKİ (el düzeltmesinden önce); yeni görevde yeniden alınmalı.
+**Kontaklar:** `raporlar/b15-el-kontak.png` (insert 2,9/23,7/26,0/27,8/29,4/32,2 + orta plan 4,2/35,5/48,0 + ElTest), `raporlar/b15-sahneleme-kontak.png` (35,6/39,95/40,5/45,0/46,8/54,4).
+**Motor modülleri ve kullanım:**
+- `engine/el.tsx` `<ElAnatomik poz katman basHedef detay …/>`; pozlar dogal/acik/avucIc/rahat/bitisik/yumruk/tut/telefon. Rig `El` (Inserts13 `EL_ANATOMIK_POZ`) ve `el2d.tsx` (`TutanEl`, `AcikAvuc`) bunu çizer. Test: `ElTest` + `node tools/still.mjs ElTest out.png --yeniden`.
+- `Karakter3D` q `govdeYon` (dünya yaw'ı) → otomatik görünüş (göz/baş 0,2 sn önden, gövde daralır, ±55° kırpma, `GÖRÜNÜŞ` uyarısı). `kolSabit: true | [[t0,t1]]` (Inserts16).
+- `hareket.karakter()` varsayılan el pozu `rahat`.
+- Kurallar: `goruntu-kalite-rehberi.md` §13 (el), §14 (sahneleme); `uretim-rehberi.md` "Genel 3D + 2D araçlar".
+**b16.py'deki sahneleme değişiklikleri:** YON_* sabitleri; P5 −14/−12, P8 −24, P9 −40/−38, P10b −46/−44, KALK −18/−16, ECEL −28, DON 200, ONY YURU1−180+38/+36; YAN öncü takip (0,25 sn'de bir `cer` yeniden çözülür, +28°); govdeYon anahtarları (DON kesmesinde sese dönüş, YUR'da yürüyüş yönü 0,6 sn, YA+0,6..1,2 YURU2, KOSE dönüşü 0,7 sn); korku duruşu KOL_TUT (58,−455), sol el sağ kolu tutar ECEL−0,1→KIMSE0−0,05 ve YUR+0,3→YA+0,35; kolSabit [[YUR, YA+0,95]].
+**0–55'te yeni görevde bakılacak planlar:**
+- 0–33 sn kanca: el düzeltmesi sonrası tüm insertlerin (2,9 / 23,7 / 26,0 / 27,8 / 29,4 / 32,2) ve 4,2 orta planın tam kontakta yeniden görülmesi.
+- 40,5 DON: göğse giden sağ el hâlâ "dur/selam" gibi okunuyor (avuç kameraya dönük görünüyor); el daha alçak, avuç içi gövdeye (`sirt`), parmaklar bitişik olmalı.
+- 35,6–55,5 arası hep önden/3/4 sağ okunuyor: rig ±55° sınırında; çeşitlilik için en az bir sırt/omuz üstü takip planı gerekebilir (rig sınırı: profil/sırt yok → çekimi açı yerine kadraj/negatif alanla çeşitlendir ya da kd2 iskelet karakter yolu).
+- 52,0 ON: tam önden bilinçli (arkada siluet); raporda gerekçeli, korunabilir.
+- 47,4–49,2 yürüyüş hız denetimi 0,00 UYARI: kasıtlı "Hey" duruşu, sorun değil.
+**Sonra:** tam kontak (önerilen 32 kare, `--olcek=0.18 --sutun=8`), gerekirse `--denetim --aralik=0-56/2`, rapor plan tablosunun yeni açılarla güncellenmesi.
