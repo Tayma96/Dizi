@@ -55,5 +55,14 @@ Kurallar: telefon ekranı oyuncunun yüzüne bakar (kameraya DEĞİL); bilgi (ar
 Gereken yeni varlıklar: telefonun arka/yan görünüşü (ekran yüze), yakın el+telefon insertleri, çömelmiş Ece.
 Ortam: `src/studio/engine/fps3d/BackroomsGercek.tsx` (Seviye 0; bloom 0.15, düz floresan; kullanıcı onaylı). Örnek: `docs/diziler/724/raporlar/b15-backrooms-ornek.png`.
 
-## Devamı
-(Kullanıcı yazıyor; tam senaryo detaylandırılınca görüntü yönetmenine verilecek.)
+## Devamı — kullanıcı metni (aynen, 7 Aralık 2026)
+> Telefon muma dönüştü ece tepki vermişti
+>
+> Ece sağına soluna bakar, kimse yok muu? Der ama bağırarak söylemez kötü biri duyarsa diye, yavaş yavaş temkinli şekilde ilerler koridorda. Uzaktan attıgım bu ses kaydı gelir ama başları yakın olsun sonları uzun olsun cünkü videoda uzaktan konusuyo biri en son mikrofonun yanındaki bağırıyor onu güzel oranlaman lazım
+
+Not: "muma" = "kuma" (yazım; telefon kuma dönüşmüştü).
+
+### Uzaktan gelen ses (kayıt 4)
+- `public/ses/b15/uzak_ham.wav` (10 sn): 0-5,2 sn uzaktan konuşma ("Doğunca bir daha doğurcak… doğma yok değil mi? Yok."), 7,7 "Hey!" ve 9,1 "Ya!" mikrofon dibinde bağırış. Kaynak: bir yayıncının oyun yayını kesiti; kullanım kararı ve risk kullanıcıda (önceki kayıtlarla aynı istisna).
+- İşleme: `tools/b16_uzak_ses.py` -> `public/ses/b15/uzak_koridor.wav`. Baş +4 dB öne, son -10 dB geri; hepsi "uzaklık" (hava sönümü + az doğrudan + sentetik backrooms yankısı; son bölüm daha ıslak/boğuk); son bölüm işlenmiş konuşmanın 5 dB altına oturtulur. Ölçüm: konuşma -19,6, "Hey!" -21,9, "Ya!" -23,5 dB.
+
