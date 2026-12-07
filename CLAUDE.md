@@ -53,6 +53,8 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 - Kullanıcı bir hatayı düzelttiğinde kural rehbere eklenir (kalıcı olsun diye).
 - **Sürekli ortam sesleri (floresan, yağmur, şehir vb.) kısık tutulur: 0,03–0,05** (kullanıcı, 3 Aralık 2026: "kulak tırmalıyordu").
 
+- **Sahneleme film gibi (kullanıcı, 7 Aralık 2026):** gövdenin baktığı yön = hareket yönü (ileri giden karakter kameraya dönük geri geri yürümez); kamera hareketi takip/öncü/yan takip olarak buna göre kurulur; tam önden simetrik vesikalık plan yalnız bilinçli deadpan'de; 3/4, profil, sırt, omuz üstü çeşitliliği; dönüş göz→baş→gövde→ayak. **Eller gerçek anatomi** (avuç + birleşik parmaklar, doğru uzunluklar, başparmak kökü), kullanıcı kendi el fotoğrafıyla düzeltti.
+
 ## Ekip (ajanlar: `.claude/agents/`)
 **Her parça (30 sn) için iş akışı (kullanıcı kararı):**
 1. `senarist-yardimcisi`: senaryoya uygun doğaçlama, geçiş ve kanca fikirleri verir.
