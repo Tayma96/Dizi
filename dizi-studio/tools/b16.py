@@ -22,14 +22,18 @@ EP = "724-16"
 R3 = H.R3
 VF = 0.08                     # motor: ses vuruş başından 0,08 sn sonra başlar
 MAN = json.load(open(f"{K}/public/voice/724-16-ses/manifest.json"))
+# zaman zinciri ESKİ seslerle donduruldu (duygu düzeltmesinde yeni sesler aynı yerlere oturtuldu; görüntü yeniden çekilmesin diye)
+_ME = f"{K}/public/voice/724-16-ses/manifest_eski.json"
+MAN_Z = json.load(open(_ME)) if os.path.exists(_ME) else MAN
+OFS = {"E_01": -1.35}          # yeni "A... Alo" önünde titrek nefesler: telefona uzanırken başlar
 
 
 def soz_sonu(r):
-    return MAN[r]["words"][-1]["end"]
+    return MAN_Z[r]["words"][-1]["end"]
 
 
 def kelime(r, i, uc=0):
-    w = MAN[r]["words"][i]
+    w = MAN_Z[r]["words"][i]
     return w["start" if uc == 0 else "end"]
 
 
@@ -454,11 +458,34 @@ A(q, "duygu", hih + 0.5, "supheli")
 A(q, "duygu", Z["GA"] - 0.1, "ofkeli")
 H.jest(q, "elR", Z["GA"] - 0.25, UZAK, (60, -445), sure=0.2)
 A(q, "bak", Z["GA"] - 0.2, 0.25, 0.8, 0.08)
+# ---- DUYGU DÜZELTMESİ (kullanıcı, 7 Aralık 2026: "korku yok sinir yok"): telefon kısmı ÖFKE; beden de oynar
+A(q, "nefes", Z["ALO"] - 0.4, 1.7); A(q, "nefes", Z["ALO"] + 1.5, 1.2)                       # Alo: titrek, sığ nefes
+# "Ne halısı?": inanamayan sinir; öne eğilir, boştaki el açık avuçla "ne?" der, baş hafif geri çekilip öne gelir
+A(q, "egil", Z["NEH"] - 0.2, 0); A(q, "egil", Z["NEH"] + 0.15, 1.6); A(q, "egil", Z["AR2"] + 0.4, 0.6)
+H.jest(q, "elL", Z["NEH"] - 0.05, (-118, -285), (-175, -430), sure=0.2); A(q, "elPozL", Z["NEH"], "acik")
+H.jest(q, "elL", Z["AR2"] + 0.3, (-175, -430), (-118, -285), sure=0.35); A(q, "elPozL", Z["AR2"] + 0.5, "rahat")
+A(q, "tilt", Z["NEH"] - 0.05, 0); A(q, "tilt", Z["NEH"] + 0.12, 7); A(q, "tilt", Z["NEH"] + 0.9, 2)
+A(q, "duygu", Z["AR2"] + 0.8, "ofkeli")                                                     # dinlerken sinir birikir
+A(q, "nefes", Z["AR2"] + 0.5, 1.6)
+# "La ne derdii!": patlar; gövde telefona atılır, yumruk sallanır, baş "derdii"de iki yana sallanır; "lütfen"de çöker, ağlamaklı
+A(q, "egil", Z["LA"] - 0.1, 0.6); A(q, "egil", Z["LA"] + 0.12, 2.8); A(q, "egil", lutfen - 0.2, 2.2); A(q, "egil", lutfen + 0.3, -0.4)
+A(q, "nefes", Z["LA"] - 0.15, 2.4); A(q, "nefes", lutfen, 1.3)
+for i, dt in enumerate([0.45, 0.62, 0.79, 0.96, 1.13]):
+    A(q, "elL", Z["LA"] + dt, -95 - 18 * (i % 2), -405 + 22 * (i % 2))
+A(q, "elPozL", Z["LA"] + 0.4, "yumruk"); A(q, "elPozL", lutfen - 0.1, "rahat")
+for i, dt in enumerate([0.3, 0.45, 0.6, 0.75]):
+    A(q, "bak", Z["LA"] + dt, 0.12, 0.62, 0.05 + (0.14 if i % 2 else -0.1))
+A(q, "duygu", lutfen - 0.1, "agliyor"); A(q, "tilt", lutfen - 0.1, 0); A(q, "tilt", lutfen + 0.3, -6)
+# "Ğaaaa!": bütün gövdeyle telefona bağırır; boyun öne, yumruk, sonra soluk soluğa
+A(q, "egil", Z["GA"] - 0.15, 0.3); A(q, "egil", Z["GA"] + 0.1, 3.2); A(q, "egil", Z["GA"] + 1.2, 2.4); A(q, "egil", Z["TUS"], 0.8)
+A(q, "tilt", Z["GA"] + 0.05, -6); A(q, "tilt", Z["GA"] + 1.0, -2)
+A(q, "elPozL", Z["GA"], "yumruk"); H.jest(q, "elL", Z["GA"] - 0.05, (-118, -285), (-105, -410), sure=0.15)
+A(q, "nefes", Z["GA"] - 0.2, 2.6); A(q, "nefes", Z["GA"] + 1.3, 2.2); A(q, "nefes", Z["TUS"] + 0.4, 1.6)
 # P12/P13: telefon kum olur; el boş kalır, avuç açık; "ağ" boğazda kalır
 A(q, "tutR", Z["KUM"] + 0.9, None)
 A(q, "telYuz", Z["KUM"], 0.8); A(q, "telYuz", Z["KUM"] + 0.6, 0)
 A(q, "telYuz", Z["AR3"] + 0.5, 0.8); A(q, "telYuz", Z["AR3"] + 0.9, 0.45); A(q, "telYuz", Z["GA"] - 0.25, 0.45); A(q, "telYuz", Z["GA"], 0.8)
-A(q, "duygu", Z["KUM"], "sok")
+A(q, "duygu", Z["KUM"], "sok"); A(q, "duygu", Z["AG"] - 0.2, "dehset")
 A(q, "elPozR", Z["KUM"] + 0.9, "acik")
 A(q, "elPozR", Z["KALK"] - 0.1, None)                    # avuç kapanır: fener tutuşu / gevşek el
 A(q, "bak", Z["AG"] - 0.3, 0.12, 0.85, 0.04)
@@ -892,7 +919,7 @@ plan("ZIL", R3(Z["ZIL"] - 0.3), tip="havuz", kam=[K2(Z["ZIL"] - 0.3, *CAM_YAKIN)
      karart=[[0, 0], [R3(SON3 - 0.35), 0], [SON3, 1]])
 
 # konuşma: manifest ağız işaretleri (sahne zamanı)
-q["konus"] = [{"t": R3(Z[ad] + 0.0), "cues": MAN[r]["mouth"]} for ad, r in LINES if r.startswith("E_")]
+q["konus"] = [{"t": R3(Z[ad] + OFS.get(r, 0.0)), "cues": MAN[r]["mouth"]} for ad, r in LINES if r.startswith("E_")]
 H.dinle(q, [(Z["AR1"] + 2.8, Z["NEH"] - 0.2), (Z["AR2"], Z["LA"] - 0.2), (Z["AR3"] + 3.8, Z["KIR"] - 0.1)], tohum=16, bas=False)
 H.bitir(q)
 ECEW = [[R3(t), x, z] for t, x, z in YOL]
@@ -1068,7 +1095,7 @@ if __name__ == "__main__":
     import sfx_bol
     for e in SFX:
         assert os.path.exists(f"{K}/public/ses/{e['name']}.mp3"), e["name"]
-    BAS = {ad: R3(Z[ad] - VF) for ad, _ in LINES}
+    BAS = {ad: R3(Z[ad] - VF + OFS.get(r, 0.0)) for ad, r in LINES}
     SIRA = sorted(BAS, key=BAS.get)
     CAP = {a: (BAS[b] - BAS[a] - 0.02) for a, b in zip(SIRA[:-1], SIRA[1:])}   # üst üste binme: arayan kaydı, Ece girince vuruşu bırakır (ses sürer)
     DURS = {ad: replik(ad, r, CAP.get(ad, 99))["duration"] for ad, r in LINES}

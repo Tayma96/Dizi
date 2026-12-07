@@ -38,7 +38,7 @@
  * }
  * ===================================================================================== */
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sahne3D, type Kam } from "./fps3d/Kamera3D";
 import { BackroomsGercek, BREfekt } from "./fps3d/BackroomsGercek";
 import { BRSonrasi, izdus } from "./fps3d/BRTest";
@@ -425,4 +425,5 @@ const ElInsert: React.FC<{ sahne: string; t: number; p: Prm; kay: number; ekran:
   );
 };
 
-export const Insert26: React.FC<{ kind: Insert26Kind; dur: number; text?: string[] }> = ({ text }) => <B16BR text={text} />;
+/** inputProps.gorselYok: görüntü çizilmez (yalnız ses miksi almak için hızlı render: --codec=wav) */
+export const Insert26: React.FC<{ kind: Insert26Kind; dur: number; text?: string[] }> = ({ text }) => ((getInputProps() as { gorselYok?: boolean }).gorselYok ? null : <B16BR text={text} />);
