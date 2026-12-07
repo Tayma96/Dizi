@@ -896,4 +896,9 @@ if __name__ == "__main__":
     print({k: v for k, v in Z.items()})
     for (t0, x0, z0), (t1, x1, z1) in zip(YOL[:-1], YOL[1:]):   # rig adım döngüsü ≈ 0,54 m/sn (330 px/sn, boy 1200); ±%35 ayak kaymaz
         v = math.hypot(x1 - x0, z1 - z0) / (t1 - t0)
+        orta = (t0 + t1) / 2
+        if not any(a0 <= orta <= a1 for a0, a1 in q["yuru"]):
+            if any(a0 <= orta <= a1 for a0, a1 in q.get("kos", [])):
+                print(f"koşu {t0:.1f}-{t1:.1f}: {v:.2f} m/sn" + ("  UYARI" if not 1.6 < v < 4.6 else ""))
+            continue
         print(f"yürüyüş {t0:.1f}-{t1:.1f}: {v:.2f} m/sn" + ("  UYARI: ayak kayar" if not 0.35 < v < 0.73 else ""))

@@ -179,3 +179,12 @@ Kontrol: `docs/diziler/724/raporlar/b15-sahneleme-kontak.png` (B15 35,6–54,4 s
 - **Duruş:** kontrapposto (ağırlık bir ayakta, kalça-omuz zıt eğim; `karakter()` doğal duruş). Korku duruşu: omuz hafif kalkık, kollar gövdeye yakın, bir el diğer kolu/kendi bedenini tutar (B15 `KOL_TUT`, sol el sağ ön kolda); el göğse yalnız avuç içi gövdeye dönük (`elPoz: "sirt"`), avuç kameraya dönükse "dur/el sallama" okunur.
 - **Yürürken kol sallanmaz mı?** Korkuda kollar tutulur: `kolSabit` artık `true` ya da aralık listesi `[[t0,t1],…]`; aralıkta yürüyüş kol salınımı kapanır, el tutuşu sürer.
 - **Kamera hareketi motive:** öncüde kamera karakterin hızıyla geri çekilir; pan, karakterin baktığı/döndüğü yöne gecikmeli (yaklaşık 0,2–0,4 sn) gider, önüne geçmez.
+
+## 15. Kalabalık karşılaşma ve kaçış (B15 aşama 2, görüntü yönetmeni, 7 Aralık 2026)
+Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.tsx`, Karakter3D `sirt/ortu/karanlik`, BackroomsGercek `alan/olu`, `Kova3D`.
+- **Sessiz ifşa:** korku vuruşu sesle değil SESİN KESİLMESİYLE: kesmede ortam uğultusu düşer, yalnız tek doğal ses kalır (maske valfi). İfşa önceki planın kadraj dışı sesiyle hazırlanır (nefes kadrajın hemen dışından).
+- **Yüzü olmayan karakterin canlılığı:** tek bir fizyolojik işaret yeter (vizörde nefes buğusu + nefes sesi aynı fazda). Kopyalar boy, duruş (baş eğikliği, eller) ve nefes döngüsünün fazıyla ayrışır (makine değil insan).
+- **Gizlenmiş ikinci kişi / arkadaki üçüncü kişi:** izleyici tehlikeyi karakterden ~1,5–2 sn önce görsün (dramatik ironi); arkada beliren kişi geçitten çıkar (`ortu`: duvarın önüne taşmaz), odak öne-arkaya kayar (`kisiBlur`, `eceBlur`).
+- **180° iki çizgide:** karşılaşma çizgisi değişince (dönüş) yeni çizgi aynı yöne düşecek şekilde kameralar aynı tarafta kalır; dönüşün kendisi tek planda, kameranın önünden geçerek döner.
+- **Kaçış:** koşu yönü ekranda sabit (kameralar dönüşün dış yanında); yan takipte kamerayla oyuncu arasından geçen kolonlar doğal silme; bir planda kamera karanlığın içinden aydınlığa bakar (oyuncu siluet, sonra boş kadraj = negatif alan). Ölü bölge baştan karanlıktır (sönme animasyonu yok).
+- **Koşan kamera:** `elde` yüksek + `bob` (adım sekmesi); POV arkaya bakışta da aynı sekme.
