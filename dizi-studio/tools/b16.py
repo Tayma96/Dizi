@@ -354,8 +354,8 @@ plan("GR", Z["GR"], tip="3d", kam=[K2(Z["GR"], *kam(-5.0, 1.72, -7.64, -1.6, 1.2
      kisiBlur={"T1": [[0, 10]], "T2": [[0, 10]], "T3": [[Z["GR"], 5], [R3(Z["GR"] + 2.0), 5], [R3(Z["GR"] + 2.6), 0]]},
      eceBlur=[[Z["GR"], 0], [R3(Z["GR"] + 2.0), 0], [R3(Z["GR"] + 2.6), 4]])
 # ---------- 9. ÇARPMA: Ece önden yakın-orta, T3'ün vizörü omzunun üstünde (daha uzun); sırtı göğse çarpar: kısa darbe
-plan("CR", R3(Z["CR"] - 0.2), tip="3d", kam=[K2(Z["CR"] - 0.2, *cer(E2, GOZ_AYAK, 2150, -80, fov=42, yuzY=700)), K2(Z["CR"], *cer(E2, GOZ_AYAK, 2200, -80, fov=42, yuzY=700)),
-                                            K2(Z["CR"] + 0.06, *cer(E2, GOZ_AYAK - 0.03, 2240, -79, fov=42, yuzY=700)), K2(Z["DN"], *cer(E2, GOZ_AYAK, 2260, -80, fov=42, yuzY=700))],
+plan("CR", R3(Z["CR"] - 0.2), tip="3d", kam=[K2(Z["CR"] - 0.2, *cer(E2, GOZ_AYAK, 2150, -142, fov=62, yuzY=700)), K2(Z["CR"], *cer(E2, GOZ_AYAK, 2200, -142, fov=62, yuzY=700)),
+                                            K2(Z["CR"] + 0.06, *cer(E2, GOZ_AYAK - 0.03, 2240, -141, fov=62, yuzY=700)), K2(Z["DN"], *cer(E2, GOZ_AYAK, 2260, -142, fov=62, yuzY=700))],
      elde=0.25, kamL=True, ortu=GEC)
 # ---------- 10. DÖNÜŞ + "Annanı sikim!": tek plan, güneyden iki kişilik yakın; dönüş kameradan geçer (eksen tek planda döner)
 _dm = ((E2[0] + T3S[0]) / 2, (E2[1] + T3S[1]) / 2)
@@ -373,8 +373,8 @@ plan("AL", R3(Z["AL"] - VF), tip="3d", kam=[K2(Z["AL"] - VF, *kam(*_alk, -1.05, 
 # ---------- 13. İNSERT: eldivenli avuç yavaşça açılır, anahtarlık düşer, eldiven kapanır (etiket yumruktan sarkar)
 plan("AV", Z["AV"], tip="el", sahne="anahtar", kam=[K2(Z["AV"], *kam(-1.6, 1.25, -7.35, -2.4, 0.9, -7.0, 50))], bgBlur=[[0, 14]])
 # ---------- 14. ŞAŞKINLIK: Ece yakın (gerçekten aldı)
-plan("SK", Z["SK"], tip="3d", kam=[K2(Z["SK"], *cer(E2, GOZ_AYAK, 2600, -128, fov=42)), K2(Z["KL"], *cer(E2, GOZ_AYAK, 2700, -128, fov=42))], elde=0.15, kamL=True, ortu=GEC)
-# ---------- 15. KALKIŞ: alçak açı, güneydoğudan; ilk adımda ayağı kayar, eli halıya, fırlar (ekranda soldan sağa çıkar)
+plan("SK", Z["SK"], tip="3d", kam=[K2(Z["SK"], *cer(E2, GOZ_AYAK, 2600, -135, fov=60)), K2(Z["KL"], *cer(E2, GOZ_AYAK, 2700, -135, fov=60))], elde=0.15, kamL=True, ortu=GEC)
+# ---------- 15. KALKIŞ: alçak açı, güneydoğudan; ilk adımda ayağı kayar, gövde öne düşer, kollar dengeye açılır, fırlar (ekranda soldan sağa çıkar)
 plan("KL", Z["KL"], tip="3d", kam=[K2(Z["KL"], *kam(0.9, 0.42, -9.9, -1.15, 0.55, -7.55, 52)), K2(R3(Z["KL"] + 0.8), *kam(0.9, 0.42, -9.9, -1.0, 0.55, -8.1, 52)),
                                    K2(Z["KS"], *kam(0.9, 0.42, -9.9, -0.2, 0.6, -10.2, 52))], elde=0.4, kamL=True, ortu=GEC)
 # ---------- 16. KOŞU: şeritte yan takip (kamera kolon dizisinin arkasında: kolonlar önden geçip doğal silme yapar); koşu yönüne boşluk
@@ -398,7 +398,7 @@ plan("K2", Z["K2"], tip="3d", kam=[K2(Z["K2"], *kam(-16.6, 1.38, -15.55, -14.9, 
      elde=0.3, kamL=True)
 # ---------- 22. KÖŞE: kamera köşenin ötesinde, duvar boyunca doğuya bakar; avuç duvar kâğıdında kayarak gelir, kenarı bulur; Ece sapağa döner,
 #            kadrajdan çıkar; son kare: boş köşe, karanlık (aşama 3 buradan başlar)
-plan("K2E", Z["K2E"], tip="3d", kam=[K2(Z["K2E"], *kam(-16.85, 1.12, -16.12, -15.3, 1.0, -16.55, 52)), K2(SON2, *kam(-16.88, 1.1, -16.1, -15.3, 0.98, -16.6, 52))],
+plan("K2E", Z["K2E"], tip="3d", kam=[K2(Z["K2E"], *kam(-17.9, 1.38, -16.3, -15.3, 1.22, -16.5, 46)), K2(SON2, *kam(-17.92, 1.36, -16.32, -15.3, 1.18, -16.55, 46))],
      elde=0.18, kamL=True)
 
 # ---------- plan denetimi: kişilerin ekran konumu (ayak + baş) — kontak sayfasından önce kaba kontrol
@@ -533,8 +533,8 @@ A(q, "bak", Z["YUR"], 0, 0.2, 0)
 # ================================================================ AŞAMA 2: ECE (oyunculuk)
 # yürüyüş/koşu aralıkları: A1'in son yürüyüşü ifşada yarıda kesilir
 q["yuru"][-1][1] = R3(Z["IF"] + 0.25)
-q["yuru"] += [[R3(Z["GR"] + 0.3), Z["CR"]], [R3(Z["K2"] + 0.8), R3(Z["K2E"] + 1.35)]]
-q["kos"] = [[R3(Z["KL"] + 0.32), Z["KS"]], [Z["KS"], R3(Z["K1"] + 1.5)], [Z["AR"], R3(Z["KV"] + 0.4)], [R3(Z["KV"] + 0.8), R3(Z["K2"] + 0.55)]]
+q["yuru"] += [[R3(Z["GR"] + 0.3), Z["CR"]], [R3(Z["K2"] + 0.8), R3(Z["K2E"] + 0.95)]]
+q["kos"] = [[R3(Z["KL"] + 0.32), Z["KS"]], [Z["KS"], R3(Z["K1"] + 1.5)], [Z["AR"], R3(Z["KV"] + 0.4)], [R3(Z["KV"] + 0.8), R3(Z["K2"] + 0.55)], [R3(Z["K2E"] + 0.95), SON2]]   # kenarı bulunca sapağa yeniden koşar
 # gövde yönü (A1'in +360 çerçevesinde sürer): T1'e dönük -> geri geri yürürken de ona dönük -> dönüş kameradan (güneyden) geçer -> T3
 _g = lambda v: round(v + 360, 1)
 q["govdeYon"] += [[R3(Z["IF"] + 0.35), _g(YON_T1)], [Z["DN"], _g(YON_T1)], [R3(Z["DN"] + 0.22), 360.0], [R3(Z["DN"] + 0.42), _g(_yon(E2, T3S))],
@@ -571,14 +571,14 @@ for i in range(9):
 tc = Z["CR"]
 A(q, "duygu", tc + 0.04, "sok"); A(q, "tilt", tc + 0.03, 5); A(q, "tilt", tc + 0.35, 0)
 A(q, "egil", tc, -1.2); A(q, "egil", tc + 0.06, 2.2); A(q, "egil", tc + 0.4, 0.4)
-H.jest(q, "elL", tc + 0.04, SAV_L, (-92, -520), sure=0.12)
-H.jest(q, "elR", tc + 0.05, SAV_R, (92, -520), sure=0.12)
+H.jest(q, "elL", tc + 0.04, SAV_L, (-150, -540), sure=0.12)
+H.jest(q, "elR", tc + 0.05, SAV_R, (150, -540), sure=0.12)
 A(q, "elPozL", tc + 0.1, None); A(q, "elPozR", tc + 0.1, None)
 A(q, "nefes", tc + 0.05, 1.8); A(q, "bak", tc + 0.05, 0, 0.08, 0)
 # DÖNÜŞ + "Annanı sikim!": refleks, bağırarak değil patlayarak; biter bitmez yüzü vizöre 30 cm
 A(q, "duygu", Z["ANN"] - 0.05, "ofkeli"); A(q, "duygu", Z["UC"] - 0.1, "korkmus")
-H.jest(q, "elL", Z["DN"] + 0.1, (-92, -520), H.GEVSEK_L, sure=0.3)
-H.jest(q, "elR", Z["DN"] + 0.12, (92, -520), H.GEVSEK_R, sure=0.3)
+H.jest(q, "elL", Z["DN"] + 0.1, (-150, -540), H.GEVSEK_L, sure=0.3)
+H.jest(q, "elR", Z["DN"] + 0.12, (150, -540), H.GEVSEK_R, sure=0.3)
 # ÜÇÜNÜN ARASINDA: gözler dolaşır; eli cebine (etek cebi), market anahtarlığı (pazarlık refleksi)
 tu2 = Z["UC"]
 A(q, "bak", tu2 + 0.05, 0.4, 0.05, 0.3); A(q, "bak", tu2 + 0.45, -0.35, 0.05, -0.3); A(q, "bak", tu2 + 0.9, 0.0, 0.1, 0.0)
@@ -601,10 +601,11 @@ A(q, "tears", Z["SK"] + 0.7, 0)
 # KALKIŞ: döner, ilk adımda ayağı ıslak halıda kayar: diz kırılır, sağ eli halıya, fırlar
 tk2 = Z["KL"]
 A(q, "duygu", tk2, "sok"); A(q, "duygu", tk2 + 0.5, "korkmus")
-A(q, "diz", tk2 + 0.3, 0); A(q, "diz", tk2 + 0.42, 0.55); A(q, "diz", tk2 + 0.62, 0.5); A(q, "diz", tk2 + 0.85, 0)
-A(q, "egil", tk2 + 0.3, 0.4); A(q, "egil", tk2 + 0.45, 4.0); A(q, "egil", tk2 + 0.9, 1.5)
-H.jest(q, "elR", tk2 + 0.38, (96, -540), (70, -170), sure=0.1)
-H.jest(q, "elR", tk2 + 0.62, (70, -170), H.GEVSEK_R, sure=0.18)
+# (diz kırılması yok: rig dizi önden çizer, 3/4'te oyuncak eklemi gibi görünür) gövde öne düşer, kollar dengeye açılır
+A(q, "egil", tk2 + 0.3, 0.4); A(q, "egil", tk2 + 0.45, 5.0); A(q, "egil", tk2 + 0.9, 1.5)
+H.jest(q, "elL", tk2 + 0.36, H.GEVSEK_L, (-215, -600), sure=0.1); H.jest(q, "elL", tk2 + 0.62, (-215, -600), H.GEVSEK_L, sure=0.18)
+H.jest(q, "elR", tk2 + 0.38, (96, -540), (215, -600), sure=0.1)
+H.jest(q, "elR", tk2 + 0.62, (215, -600), H.GEVSEK_R, sure=0.18)
 A(q, "bak", tk2 + 0.05, 0, 0.3, 0)
 # KOŞU: ağızdan nefes (ağız açık), saç savrulur; bir kez omzunun üstünden bakar (AR), arkasına bakarken kovaya çarpar
 for a0 in fp(Z["KS"], Z["K2"] + 0.5, 0.55):
@@ -615,8 +616,8 @@ A(q, "duygu", Z["AR"] + 0.6, "saskin")                                         #
 H.don(q, Z["KV"] + 0.38, (0.85, 0.05, 0.95), (0, 0.15, 0), sure=0.12)          # çarpma: başı öne
 A(q, "duygu", Z["KV"] + 0.45, "sok"); A(q, "duygu", Z["KV"] + 1.0, "korkmus")
 tv = Z["KV"] + 0.45
-A(q, "diz", tv - 0.02, 0); A(q, "diz", tv + 0.12, 0.3); A(q, "diz", tv + 0.42, 0)
-A(q, "egil", tv, 0.8); A(q, "egil", tv + 0.12, 3.5); A(q, "egil", tv + 0.5, 1.0)
+# sendeleme: diz kırılmaz (yan görünüşte rig dizi önden çizer), yalnız gövde öne düşer
+A(q, "egil", tv, 0.8); A(q, "egil", tv + 0.12, 5.0); A(q, "egil", tv + 0.5, 1.0)
 H.jest(q, "elL", tv + 0.02, H.GEVSEK_L, (-215, -600), sure=0.12); H.jest(q, "elL", tv + 0.4, (-215, -600), H.GEVSEK_L, sure=0.2)
 H.jest(q, "elR", tv + 0.04, H.GEVSEK_R, (215, -600), sure=0.12); H.jest(q, "elR", tv + 0.42, (215, -600), H.GEVSEK_R, sure=0.2)
 # ÖLÜ BÖLGE 2: karanlıkta omzu duvara çarpar, avucu duvar kâğıdında (ekranda sol), elleriyle görür; köşede kenarı bulur, döner
@@ -659,7 +660,7 @@ def tulumlu(ad, boy, yol, yon, gor=None, **kw):
 
 
 # T1: ifşadan beri karşıda; başını eğer; geri çekilen Ece'yi ölçülü adımlarla izler (kovalamaz, kapatır); anahtarlığı alır
-T1 = tulumlu("T1", 1.80, [(SON - 3.0, *T1P), (R3(Z["GR"] + 0.6), *T1P), (R3(Z["CR"] + 0.4), -2.45, -7.12), (R3(Z["UC"] - 0.2), *T1B)],
+T1 = tulumlu("T1", 1.80, [(SON - 3.0, *T1P), (R3(Z["GR"] + 0.6), *T1P), (R3(Z["CR"] + 0.4), -3.25, -7.12), (R3(Z["UC"] - 0.2), *T1B)],
              [[0, 270.0], [R3(Z["UC"] + 0.3), 270.0], [R3(Z["UC"] + 0.6), round(_yon(T1B, E2) + 360, 1)]])
 q1 = T1["q"]
 q1["yuru"] = [[R3(Z["GR"] + 0.6), R3(Z["UC"] - 0.2)]]
@@ -677,7 +678,7 @@ A(q1, "bak", Z["KL"] + 0.2, 0, 0, 0); A(q1, "bak", Z["KL"] + 0.9, 0.35, 0.05, 0.
 
 # T2: güney koridordan (ayak sesleri önce), T1'in yanında durur; geçidin ağzına kadar izler; biraz daha kısa, ağırlığı bir ayakta
 T2 = tulumlu("T2", 1.74, [(R3(Z["T2D"] - 5.0), -3.6, -11.5), (R3(Z["T2D"] - 1.6), -4.05, -8.85), (Z["T2D"], *T2S), (R3(Z["GR"] + 0.9), *T2S),
-                          (R3(Z["CR"] + 0.9), -3.15, -7.7), (R3(Z["UC"] - 0.4), *T2B)],
+                          (R3(Z["CR"] + 0.9), -3.55, -7.8), (R3(Z["UC"] - 0.4), *T2B)],
              [[0, 172.0], [R3(Z["T2D"] + 0.05), 172.0], [R3(Z["T2D"] + 0.5), 270.0], [R3(Z["UC"] + 0.2), 270.0]],
              gor=[[0, 0], [R3(Z["T2D"] - 5.05), 0], [R3(Z["T2D"] - 5.0), 1]])
 q2 = T2["q"]
