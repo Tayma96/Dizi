@@ -53,10 +53,10 @@ def dürtü(rt60=1.1, sure=2.2, sr=SR, tohum=7):
     return h / np.max(np.abs(h))
 
 
-def uzaklastir(x, islak, hava_hz, dogrudan):
+def uzaklastir(x, islak, hava_hz, dogrudan, rt60=1.1):
     # bölgeler arası seviye farkı korunsun diye ortak ölçek: dürtü enerjisi 1'e (kendi tepesine normalize ETME)
-    kuru = bant(x, lo=160, hi=hava_hz)
-    h = dürtü()
+    kuru = bant(x, lo=180, hi=hava_hz)
+    h = dürtü(rt60=rt60)
     yan = fftconvolve(kuru, h / np.sqrt(np.sum(h**2)), mode="full")[: len(x) + int(1.5 * SR)]
     k = np.pad(kuru, (0, len(yan) - len(kuru)))
     return dogrudan * k + islak * yan
@@ -71,6 +71,8 @@ def main():
     ap.add_argument("--bas_db", type=float, default=4.0)
     ap.add_argument("--son_db", type=float, default=-10.0)
     ap.add_argument("--son_fark", type=float, default=-5.0, help="işlenmiş son bölüm, işlenmiş konuşmadan kaç dB aşağıda")
+    ap.add_argument("--bas_islak", type=float, default=0.15)
+    ap.add_argument("--bas_hava", type=float, default=6500)
     a = ap.parse_args()
     x, sr = sf.read(a.giris)
     if x.ndim > 1:
@@ -87,8 +89,10 @@ def main():
     x = x * 10 ** (kaz_db / 20)
     x = yumusak_sikistir(x, esik_db=-20.0, oran=2.0)
     # baş: uzak; son: daha uzak (daha ıslak, daha boğuk)
-    uz_bas = uzaklastir(x * (1 - ws), islak=0.62, hava_hz=3800, dogrudan=0.55)
-    uz_son = uzaklastir(x * ws, islak=0.85, hava_hz=2500, dogrudan=0.3)
+    # konuşma anlaşılır kalmalı (kullanıcı: "ilk 5-6 sn hiç anlaşılmıyor"): baş bölüm çoğunlukla doğrudan, az yankı, geniş bant;
+    # uzaklık hissini son bölümün bağırışları ve hafif yankı kuyruğu taşır
+    uz_bas = uzaklastir(x * (1 - ws), islak=a.bas_islak, hava_hz=a.bas_hava, dogrudan=1.0, rt60=0.55)
+    uz_son = uzaklastir(x * ws, islak=0.7, hava_hz=3000, dogrudan=0.45)
     # oran: son bölüm (yakın mikrofondaki bağırış) işlenmiş konuşmanın son_fark dB altına oturur
     def sev(y, t0, t1):
         s_ = y[int(t0 * SR):int(t1 * SR)]
@@ -102,7 +106,7 @@ def main():
     y[-f:] *= np.linspace(1, 0, f)
     # -20 LUFS civarı (kaba: RMS), tepe -3 dBFS
     rms = np.sqrt(np.mean(y[y != 0] ** 2))
-    y *= 10 ** (-22 / 20) / (rms + 1e-9)
+    y *= 10 ** (-18.5 / 20) / (rms + 1e-9)
     tepe = np.max(np.abs(y))
     if tepe > 0.7:
         y *= 0.7 / tepe
