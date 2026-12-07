@@ -395,6 +395,7 @@ export const KulakEk: React.FC<{ look: Look; dx: number }> = ({ look, dx }) => (
 /** Bilekte saat (sol kol görüntüsü) ya da saç lastiği. Kolun ön parça koordinatlarında. */
 export const BilekEk: React.FC<{ look: Look; side: "l" | "r"; sx: number; hy: number }> = ({ look, side, sx, hy }) => (
   <g>
+    {look.outfit.type === "koruyucu" && look.koruyucu ? <rect x={sx - 22} y={hy - 24} width={44} height={17} rx={4} fill={look.koruyucu.bant} stroke={OUT} strokeWidth={2.5} /> : null}
     {side === "l" && look.saat ? (
       <g>
         <rect x={sx - 19} y={hy - 16} width={38} height={13} rx={4} fill={look.saat} stroke={OUT} strokeWidth={2.5} />

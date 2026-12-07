@@ -2718,5 +2718,39 @@
   },
   "blush": false,
   "glasses": "#6b5a4a"
+ },
+ {
+  "id": "tulumlu",
+  "name": "Tulumlu",
+  "role": "7/24 B15: Seviye 0'da sarı koruyucu tulumlu, yüzü vizörün arkasında (konuşmaz); 3 kopya aynı model, boy/duruş farklı",
+  "voice": "yok",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e2b590",
+  "skinShade": "#c8966e",
+  "iris": "#3a2a1c",
+  "hair": {
+   "style": "buzz",
+   "color": "#2a2018",
+   "shade": "#3a2c22"
+  },
+  "outfit": {
+   "type": "koruyucu",
+   "top": "#ecc21e",
+   "topShade": "#c49a12",
+   "bottom": "#e6bc1c",
+   "shoes": "#16171a",
+   "accent": "#8f9397"
+  },
+  "koruyucu": {
+   "renk": "#efc622",
+   "golge": "#b88f10",
+   "bant": "#8f9397",
+   "vizor": "#121619",
+   "filtre": 1
+  },
+  "eldiven": "#1a1b1e",
+  "omuzEn": 1.08
  }
 ]

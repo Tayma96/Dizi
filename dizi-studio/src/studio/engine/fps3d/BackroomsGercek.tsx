@@ -4,7 +4,14 @@
    - Tek tonlu sarı duvar kâğıdı, düzensiz duvar parçaları ve kapısız geçitler (labirent), kahve süpürgelik.
    - Islak halı: ıslak adalar parlak (lambalar halıda yansır).
    - Yakındaki armatürler gerçek dikdörtgen alan ışığı (RectAreaLight), uzaktakiler parlak yüzey + nem halesi.
-   - Duvar diplerinde temas gölgesi şeritleri (ortam kapanması), bloom (UnrealBloomPass). */
+   - Duvar diplerinde temas gölgesi şeritleri (ortam kapanması), bloom (UnrealBloomPass).
+   GENEL PARAMETRELER (B15 aşama 2; yerleşim bozulmaz, tohum dizisi aynı kalır):
+   - alan.bos [[x0,x1,z0,z1]]: tohumlu labirent duvarlarının atlanacağı ek boş dikdörtgenler (kendi koridorunu kurmak için).
+   - alan.ek [BRDuvar]: ek duvar / kare kolon (x1,z1,x2,z2; iki eksen de farklıysa kolon).
+   - olu [[x0,z0,x1,z1, taban, yumusak]]: ÖLÜ ARMATÜR BÖLGESİ. İçindeki armatürler BAŞTAN sönüktür (sönme animasyonu yok);
+     bölge karanlıktır: tüm yüzeyler (duvar, halı, tavan, kasa) dünya konumuna göre taban parlaklığa iner (kenar yumusak m),
+     pus rengi de bölgede ve kamera bölgedeyken koyulaşır (karanlığa bakarken sarı pus parlamaz). brKaranlik(x,z,olu): aynı
+     formül JS'te (2D karakterleri bölgeye göre karartmak için: Karakter3D karanlik). */
 import { useLayoutEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -23,7 +30,9 @@ export type BRDuvar = [number, number, number, number]; // x1,z1,x2,z2 (eksene p
 
 /** Elle kurulmuş çekirdek (Ece'nin durduğu alan, z = -4 civarı) + çevresinde tohumlu labirent.
  *  Kamera bölgesi (|x| < 2, z -6..3) ve Ece'nin arkasındaki derinlik boş tutulur. */
-export const brYerlesim = (): BRDuvar[] => {
+export type BRAlan = { bos?: number[][]; ek?: BRDuvar[] };
+export type BROlu = number[];   // [x0, z0, x1, z1, taban 0..1, yumusak m]
+export const brYerlesim = (alan?: BRAlan): BRDuvar[] => {
   const d: BRDuvar[] = [];
   // sol uzun duvar, ortasında kapısız geçit (z -6,6..-7,6)
   d.push([-2.4, 3.0, -2.4, -6.6], [-2.4, -7.6, -2.4, -13.2]);
@@ -41,19 +50,56 @@ export const brYerlesim = (): BRDuvar[] => {
     const x = gx * 2.4 + (r() - 0.5) * 0.6, z = gz * 2.4 + (r() - 0.5) * 0.6;
     const p = r(), L = 2.4 + r() * 4.2;
     // boş tutulacak dikdörtgenler (kamera alanı + Ece'nin arkasındaki derin görüş); parçanın tamamı kontrol edilir
-    const kesis = (ax: number, az: number, bx: number, bz: number) => [[-2.3, 3.3, -11, 3.1], [-1.3, 2.7, -20, -11]].some(([x0, x1, z0, z1]) => Math.max(ax, bx) > x0 && Math.min(ax, bx) < x1 && Math.max(az, bz) > z0 && Math.min(az, bz) < z1);
+    const kesis = (ax: number, az: number, bx: number, bz: number) => [[-2.3, 3.3, -11, 3.1], [-1.3, 2.7, -20, -11], ...(alan?.bos ?? [])].some(([x0, x1, z0, z1]) => Math.max(ax, bx) > x0 && Math.min(ax, bx) < x1 && Math.max(az, bz) > z0 && Math.min(az, bz) < z1);
     let w: BRDuvar | null = null;
     if (p < 0.24) w = [x, z, x + L, z];
     else if (p < 0.46) w = [x, z, x, z - L];
     else if (p < 0.53) w = [x - 0.3, z - 0.3, x + 0.3, z + 0.3];
     if (w && !kesis(w[0] - 0.1, w[1] - 0.1, w[2] + 0.1, w[3] + 0.1)) d.push(w);
   }
+  if (alan?.ek) d.push(...alan.ek);
   return d;
 };
 
 /** armatürler: 2,4 m ızgarada (karo hizalı); bazı yuvalar boş, bazıları sönük/yaşlı/titrek */
 export type Armatur = { x: number; z: number; parl: number; sicak: number; yas: number; bocek: number; sonuk: boolean; titrek: boolean; i: number };
-export const brArmatur = (): Armatur[] => {
+const icinde = (o: BROlu, x: number, z: number) => x > Math.min(o[0], o[2]) && x < Math.max(o[0], o[2]) && z > Math.min(o[1], o[3]) && z < Math.max(o[1], o[3]);
+const sst = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+/** ölü bölgelerin bir noktadaki parlaklık çarpanı (1 = aydınlık, taban = bölge içi); shader ile aynı formül */
+export const brParlak = (x: number, z: number, olu?: BROlu[]) => {
+  let b = 1;
+  for (const o of olu ?? []) {
+    const y = o[5] ?? 1.2, x0 = Math.min(o[0], o[2]), x1 = Math.max(o[0], o[2]), z0 = Math.min(o[1], o[3]), z1 = Math.max(o[1], o[3]);
+    const s = sst(x0 - y, x0 + y, x) * (1 - sst(x1 - y, x1 + y, x)) * sst(z0 - y, z0 + y, z) * (1 - sst(z1 - y, z1 + y, z));
+    b = Math.min(b, 1 - (1 - (o[4] ?? 0.06)) * s);
+  }
+  return b;
+};
+export const brKaranlik = (x: number, z: number, olu?: BROlu[]) => 1 - brParlak(x, z, olu);
+
+/** ölü bölge yaması: MeshStandard/Basic malzemesine dünya konumuna bağlı karartma + pus koyulaşması (bkz. üst açıklama) */
+type OluU = { uOlu: { value: THREE.Vector4[] }; uOluP: { value: THREE.Vector2[] }; uOluN: { value: number }; uKamK: { value: number } };
+const oluU = (): OluU => ({ uOlu: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uOluP: { value: [0, 1, 2, 3].map(() => new THREE.Vector2(1, 1)) }, uOluN: { value: 0 }, uKamK: { value: 1 } });
+export const oluYama = (U: OluU) => (sh: { uniforms: Record<string, THREE.IUniform>; vertexShader: string; fragmentShader: string }) => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vOluW;").replace("#include <project_vertex>", "#include <project_vertex>\nvOluW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+uniform vec4 uOlu[4]; uniform vec2 uOluP[4]; uniform int uOluN; uniform float uKamK; varying vec3 vOluW;
+float oluParlak(vec2 p) { float b = 1.0; for (int i = 0; i < 4; i++) { if (i >= uOluN) break; vec4 r = uOlu[i]; float y = uOluP[i].y;
+  float s = smoothstep(r.x - y, r.x + y, p.x) * (1.0 - smoothstep(r.z - y, r.z + y, p.x)) * smoothstep(r.y - y, r.y + y, p.y) * (1.0 - smoothstep(r.w - y, r.w + y, p.y));
+  b = min(b, 1.0 - (1.0 - uOluP[i].x) * s); } return b; }`).replace("#include <fog_fragment>", `float oluK = oluParlak(vOluW.xz);
+gl_FragColor.rgb *= oluK;
+#ifdef USE_FOG
+  #ifdef FOG_EXP2
+    float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+  #else
+    float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+  #endif
+  gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor * mix(oluK, uKamK, 0.5), fogFactor );
+#endif`);
+};
+
+export const brArmatur = (olu?: BROlu[]): Armatur[] => {
   const r = tohum(3131), a: Armatur[] = [];
   let i = 0;
   for (let gx = -8; gx <= 8; gx++) for (let gz = -13; gz <= 1; gz++) {
@@ -66,6 +112,8 @@ export const brArmatur = (): Armatur[] => {
   const yakin = (x: number, z: number) => a.reduce((b, c) => (Math.hypot(c.x - x, c.z - z) < Math.hypot(b.x - x, b.z - z) ? c : b));
   yakin(-0.6, -8.0).titrek = true;
   const s = yakin(4.5, -7.5); s.sonuk = true;
+  // ölü bölge: baştan sönük (hiç yanmamış); titreme yok
+  for (const o of olu ?? []) for (const l of a) if (icinde(o, l.x, l.z)) { l.sonuk = true; l.titrek = false; }
   return a;
 };
 
@@ -104,11 +152,22 @@ export type BRGProps = {
   bloom?: number;
   /** ek pratik ışık (ör. telefon ekranı): dünya konumu, renk, güç */
   ek?: { p: [number, number, number]; renk: string; guc: number } | null;
+  /** yerleşim ekleri (boş dikdörtgenler, ek duvar/kolon) — bkz. üst açıklama */
+  alan?: BRAlan;
+  /** ölü armatür bölgeleri */
+  olu?: BROlu[];
 };
 
-export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek }: BRGProps) => {
-  const D = useMemo(brYerlesim, []);
-  const A = useMemo(brArmatur, []);
+export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek, alan, olu }: BRGProps) => {
+  const alanK = JSON.stringify(alan ?? null), oluK = JSON.stringify(olu ?? null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const D = useMemo(() => brYerlesim(alan), [alanK]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const A = useMemo(() => brArmatur(olu), [oluK]);
+  const U = useMemo(oluU, []);
+  U.uOluN.value = Math.min(4, olu?.length ?? 0);
+  (olu ?? []).slice(0, 4).forEach((o, i) => { U.uOlu.value[i].set(Math.min(o[0], o[2]), Math.min(o[1], o[3]), Math.max(o[0], o[2]), Math.max(o[1], o[3])); U.uOluP.value[i].set(o[4] ?? 0.06, o[5] ?? 1.2); });
+  U.uKamK.value = brParlak(kam.x, kam.z, olu);
   const M = useMemo(() => {
     const hl = hali2(1);
     const dk = duvarKagidi2();
@@ -123,6 +182,9 @@ export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek }: BRG
       ao: kapanma(),
     };
   }, []);
+  // ölü bölge yaması (bölge yoksa uOluN = 0: görüntü değişmez)
+  useMemo(() => { const y = oluYama(U); for (const m of [M.duvar, M.supurge, M.hali, M.tavan, M.kasa, M.sonuk]) { m.onBeforeCompile = y; m.customProgramCacheKey = () => "brOlu"; m.needsUpdate = true; } }, [M, U]);
+  const sonukYama = useMemo(() => oluYama(U), [U]);
   const kapaklar = useMemo(() => {
     const m = new Map<string, THREE.CanvasTexture>();
     for (const a of A) { const k = `${Math.round(a.yas * 4)}_${a.bocek}`; if (!m.has(k)) m.set(k, kapak(Math.round(a.yas * 4) / 4, a.bocek, 900 + m.size * 17)); }
@@ -162,7 +224,7 @@ export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek }: BRG
               {b > 0.02 ? (
                 <meshBasicMaterial map={kapaklar.get(k)} color={new THREE.Color().setRGB(1.35 * b, (1.3 - 0.04 * a.sicak) * b, (1.08 - 0.14 * a.sicak) * b)} toneMapped={false} fog={false} />
               ) : (
-                <meshStandardMaterial map={kapaklar.get(k)} color="#8a8572" roughness={0.6} />
+                <meshStandardMaterial map={kapaklar.get(k)} color="#8a8572" roughness={0.6} onBeforeCompile={sonukYama} customProgramCacheKey={() => "brOlu"} />
               )}
             </mesh>
             {b > 0.02 ? (

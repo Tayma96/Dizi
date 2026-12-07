@@ -287,6 +287,18 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -98 -28 H 4" stroke="#cfe6ff" strokeWidth={3} opacity={0.75} />
       </g>
     );
+  if (n === "anahtarlik")  // B15 aşama 2: market anahtarlığı (halka + 3 anahtar + yazısız kırmızı plastik etiket); orijin = halkayı tutan parmaklar
+    return (
+      <g transform={tr}>
+        <circle cx={0} cy={6} r={9} fill="none" stroke="#9a9ea2" strokeWidth={3} />
+        {[[-14, "#c9a640"], [0, "#b9bcc0"], [13, "#c9a640"]].map(([r, c], i) => (
+          <g key={i} transform={`rotate(${r as number} 0 12)`}>
+            <path d="M -6 14 a 8 8 0 1 1 12 0 L 3 18 L 3 50 L 7 50 L 7 54 L 3 54 L 3 58 L -3 58 L -3 18 Z" fill={c as string} stroke={O} strokeWidth={2} />
+          </g>
+        ))}
+        <g transform="rotate(-40 0 12)"><rect x={-7} y={16} width={14} height={30} rx={4} fill="#c8282c" stroke={O} strokeWidth={2} /></g>
+      </g>
+    );
   if (n === "fenerKapali" || n === "fenerYuz")  // B14 (724-15): sönük fener (mercek koyu) / yüze dönük yanan fener (mercek yukarı-içe, parlar)
     return (
       <g transform={`${tr}${n === "fenerYuz" ? " rotate(-38)" : ""}`}>
@@ -629,7 +641,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, vizorYansima: q.vizorYansima ? kfD1(q.vizorYansima, tg, 0) : undefined, vizorKisi: q.vizorKisi, sirt: q.sirt ? (typeof q.sirt === "boolean" ? q.sirt : kfD1(q.sirt, tg, 0) > 0.5) || undefined : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
   };
   const govde = (
     <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>

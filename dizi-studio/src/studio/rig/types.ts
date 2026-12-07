@@ -57,7 +57,10 @@ export type Outfit =
   /** Kırmızı Düğme: oversize pastel sweatshirt (düşük omuz, fitilli yaka/etek, baskı) */
   | "oversize"
   /** Kırmızı Düğme: düğmeli pijama takımı (biyeli yaka, ay-bulut desenli) */
-  | "pijama";
+  | "pijama"
+  /** 7/24 B15: kapalı koruyucu tulum (iş güvenliği): dikişler gri bantlı, bol kumaş kırışığı, bilek/bilekte bant; logo/yazı YOK.
+   *  Başlık için Look.koruyucu (kapüşon + koyu vizör + tek yan filtre) ile birlikte kullanılır. */
+  | "koruyucu";
 
 export type Emotion =
   | "notr"
@@ -292,6 +295,8 @@ export type Look = {
   sirtCanta?: { renk: string; kenar: string };
   /** kar maskesi (siyah örgü, göz yarığı + ağız deliği) */
   karMaske?: string;
+  /** 7/24 B15: koruyucu başlık (kapüşon başı tamamen sarar, yüz yok): kumaş rengi, bant rengi, vizör rengi, filtre yanı (1 sağ, -1 sol) */
+  koruyucu?: { renk: string; golge: string; bant: string; vizor?: string; filtre?: 1 | -1 };
   /** eldiven rengi (eller bu renkte) */
   eldiven?: string;
   /** makyaj */
@@ -417,6 +422,11 @@ export type Pose = {
   hik?: number;
   /** 7/24 B5: kahkaha sarsıntısı (omuzlar, baş) 0..1 */
   kahkaha?: number;
+  /** 7/24 B15 koruyucu vizör: karşıdaki kişinin küçük, eğri yansıması (0..1 görünürlük); yansıyanın renkleri Look'tan değil sabit (saç/üst/alt) */
+  vizorYansima?: number;
+  vizorKisi?: { sac: string; ten: string; ust: string; alt: string; x?: number };
+  /** 7/24 B15: sırt görünüşü (yalnız yüzü kapalı karakterlerde: koruyucu başlık): vizör/filtre/önden ayrıntılar yerine sırt */
+  sirt?: boolean;
   /** Kırmızı Düğme: kask vizöründe kayan yansımanın yatay kayması (px) */
   kaskYansima?: number;
   /** 7/24 B5: omuzlar düşük (mahçup) 0..1 */

@@ -4,6 +4,7 @@ import { Brow, EMOTION_FACE, Eye, Mouth, OUT } from "./face";
 import { GESTURES, type FullArm } from "./gestures";
 import { HairBack, HairFront } from "./hair";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
+import { KoruyucuBas, KoruyucuGovde, KoruyucuBacak } from "./koruyucu";
 import { BilekEk, Gobek, TelefonYatay, YuzEk, KulaklikKablo, SacEk, PijamaBacak, Kask, KarMaske, KulakEk, MakyajAlt, MakyajUst, OnBoyun, SirtCanta, SlimeProp, TorsoDugme } from "./dugme";
 
 const SW = 4;
@@ -1066,6 +1067,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           ) : <path d={side < 0 ? "M 146 600 L 144 950 L 196 950 L 200 600 Z" : "M 200 600 L 204 950 L 256 950 L 254 600 Z"} fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
           {look.serit ? <path d={side < 0 ? "M 151 606 L 150 944" : "M 249 606 L 250 944"} stroke={look.serit} strokeWidth={7} /> : null}
           {out.type === "pijama" ? <PijamaBacak side={side} renk={out.topShade} /> : null}
+          <KoruyucuBacak look={look} side={side} />
           {out.type === "tulum" ? (
             <g>
               <path d={side < 0 ? "M 144 926 L 196 926 L 196 948 L 144 948 Z" : "M 204 926 L 256 926 L 256 948 L 204 948 Z"} fill={out.topShade} stroke={OUT} strokeWidth={3} />
@@ -1265,6 +1267,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           </g>
         ) : null}
         <TorsoDugme look={look} skin={skin} />
+        <KoruyucuGovde look={look} sirt={!!pose.sirt} />
         {look.earrings && look.hair.style !== "hijab" ? null : null}
       </g>
     );
@@ -1289,7 +1292,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const pale = pose.pale ?? (emo === "sok" ? 0.6 : 0);
   const blushAmt = (look.blush === false ? 0 : 1) * face.blush * (1 - pale);
 
-  const kapali = !!(look.kask || look.karMaske);
+  const kapali = !!(look.kask || look.karMaske || look.koruyucu);
   const Head = () => (
     <g>
       {look.hair.style !== "hijab" && !kapali ? (
@@ -1684,6 +1687,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {pose.gozBandi ? <GozBandi b={pose.gozBandi} dx={dx} /> : null}
       <KarMaske look={look} dx={dx} uid={uid} />
       <Kask look={look} dx={dx} uid={uid} yansima={pose.kaskYansima ?? 0} />
+      <KoruyucuBas look={look} dx={dx} uid={uid} pose={pose} />
       {pose.yagmur ? (
         <g opacity={Math.min(1, pose.yagmur)}>
           {/* yağmurda ıslanmış baş: tepede damlalar, şakaktan süzülen su, çeneden damlayan damla */}

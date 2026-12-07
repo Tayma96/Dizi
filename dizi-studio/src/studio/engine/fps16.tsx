@@ -20,6 +20,13 @@
  *   fener: { w:[x,z,rotDeg], al: halıdan alınma zamanı },
  *   siluet [[t, x, z, görünürlük]],
  *   el: { kay [[t,0..1]] (kaydırma ilerlemesi), bas [[t,0..1]] (başparmak basma), titre: genlik px }
+ *   --- AŞAMA 2 (tulumlular + kaçış; hepsi genel modüllere bağlanır) ---
+ *   kisiler: [{ ad, id, boy, w [[t,x,z]], q (karakter anahtarları), gor [[t,0..1]] }]  (Ece ile birlikte uzaklığa göre sıralanır)
+ *   br: { t: geçerlilik başı, alan {bos, ek}, olu [[x0,z0,x1,z1,taban,yum]] }  (BackroomsGercek yerleşim ekleri + ölü bölgeler)
+ *   kova: { w [x,z,rot], devril [[t,v]], su [[t,v]], kay [[t,dx,dz]] }
+ *   plan ekleri: bob (m; koşan kameranın adım sekmesi), ortu [[x,z],[x,z]] (geçit pervazları: duvar ötesindeki karakter yalnız geçitten görünür), kisiBlur {ad: [[t,px]]},
+ *     karanlik: false (Ece'yi karartma), tip "el" + sahne "anahtar" (eldivenli avuç + anahtarlık insert'i; p.anahtar ile)
+ *   anahtar: { el [[t, x, y]] (Ece'nin eli), dus [[t,0..1]] (düşüş), kapan [[t,0..1]] (eldivenin kapanması), acil [[t,0..1]] }
  * }
  * ===================================================================================== */
 import React from "react";
@@ -28,7 +35,10 @@ import { Sahne3D, type Kam } from "./fps3d/Kamera3D";
 import { BackroomsGercek, BREfekt } from "./fps3d/BackroomsGercek";
 import { BRSonrasi, izdus } from "./fps3d/BRTest";
 import { Karakter3D } from "./fps3d/Karakter3D";
-import { Fener3D } from "./fps3d/Esya3D";
+import { Fener3D, Kova3D } from "./fps3d/Esya3D";
+import { brKaranlik, type BROlu } from "./fps3d/BackroomsGercek";
+import { brLambalar } from "./fps3d/Karakter3D";
+import { ElAnatomik, EL_POZ, type ElPoz } from "./el";
 import { Esya } from "./Inserts16";
 import { Telefon2D, YerdekiTelefon, TEL_W, TEL_H, type Ekran } from "./telefon2d";
 import { TutanEl, AcikAvuc } from "./el2d";
@@ -87,7 +97,8 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   // kamera (+ el kamerası nefesi)
   const kv = (pl.kamL ? kfL : kf)(pl.kam, t, [0, 1.5, 0, 0, 0, 0, 60]);
   const el = (pl.elde as number) ?? 0.25;
-  const k: Kam = { x: kv[0], y: kv[1], z: kv[2], yaw: kv[3] + el * nz(t * 0.7, 1), pitch: kv[4] + el * 0.7 * nz(t * 0.6, 2), roll: kv[5] + el * 0.4 * nz(t * 0.5, 3), fov: kv[6] };
+  const bob = ((pl.bob as number) ?? 0) * Math.abs(Math.sin(t * Math.PI * 3.33));   // koşan kamera: adım sekmesi (m)
+  const k: Kam = { x: kv[0], y: kv[1] - bob, z: kv[2], yaw: kv[3] + el * nz(t * 0.7, 1), pitch: kv[4] + el * 0.7 * nz(t * 0.6, 2), roll: kv[5] + el * 0.4 * nz(t * 0.5, 3), fov: kv[6] };
   const bgBlur = kf1(pl.bgBlur, t, 0);
   const eceBlur = kf1(pl.eceBlur, t, 0);
   const telBlur = kf1(pl.telBlur, t, 0);
@@ -105,12 +116,18 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   const eceVar = pl.ece !== false && p.ece;
   const telYuz = kf1(p.telYuz, t, 0);   // Ece'nin yüzüne vuran ekran ışığı (0..1)
   const sil = kfL(p.siluet, t, [0, 0, 0]);
+  // aşama 2: yerleşim ekleri / ölü bölgeler (yalnız br.t'den sonra; aşama 1 aynen kalır)
+  const brV = p.br && t >= (p.br.t ?? 0) ? p.br : null;
+  const olu = (brV?.olu as BROlu[] | undefined) ?? undefined;
+  const lambalar = React.useMemo(() => (olu ? brLambalar(olu) : undefined), [olu]);
+  const kova: Prm | null = p.kova ?? null;
 
   const sahne3d = (
     <AbsoluteFill style={{ filter: `contrast(0.92) saturate(1.08) brightness(1.05)${bgBlur > 0.05 ? ` blur(${bgBlur.toFixed(2)}px)` : ""}` }}>
       <Sahne3D k={k} w={W} h={H} pozlama={1.0}>
-        <BackroomsGercek kam={{ x: k.x, z: k.z }} t={t} w={W} h={H} ek={ekIsik} />
+        <BackroomsGercek kam={{ x: k.x, z: k.z }} t={t} w={W} h={H} ek={ekIsik} alan={brV?.alan} olu={olu} />
         {fenYerde ? <Fener3D w={fenW} /> : null}
+        {kova ? <Kova3D w={kova.w} devril={kf1(kova.devril, t, 0)} su={kf1(kova.su, t, 0)} kay={kf(kova.kay, t, [0, 0]) as [number, number]} /> : null}
         <BREfekt w={W} h={H} bloom={0.15} />
       </Sahne3D>
     </AbsoluteFill>
@@ -120,6 +137,7 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
     return (
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {sahne3d}
+        {pl.sahne === "anahtar" ? <AnahtarInsert t={t} a={p.anahtar ?? {}} /> : null}
         <ElInsert sahne={pl.sahne} t={t} p={p} kay={kayEl} ekran={ekran} hop={hop} sure={sure} tus={tusStr} basili={basili} kir={kir} telIsik={telIsik} ad={(tel.ad as string) ?? ""} saat={(tel.saat as string) ?? ""} />
         <BRSonrasi gren={0.05} />
       </AbsoluteFill>
@@ -127,23 +145,110 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   }
 
   const kimlik = { ad: (tel.ad as string) ?? "", saat: (tel.saat as string) ?? "" };
+  // tulumlular (ve ileride başka kişiler): dünya noktası + görünürlük
+  const kisiler = ((p.kisiler as Prm[] | undefined) ?? [])
+    .filter((c) => pl.kisiler !== false && kf1(c.gor, t, 1) > 0.5)
+    .map((c) => ({ ad: c.ad as string, id: (c.id as string) ?? "tulumlu", boy: (c.boy as number) ?? 1.8, w: kfL(c.w, t, [0, 0]) as V2, q: c.q as Prm }));
   const FILM = "contrast(0.92) saturate(1.08) brightness(1.05)";
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       {sahne3d}
       {pl.siluet ? <AbsoluteFill style={{ filter: `blur(${bgBlur.toFixed(2)}px)` }}><Siluet k={k} W={W} H={H} w={[sil[0], sil[1]]} gor={sil[2]} t={t} /></AbsoluteFill> : null}
       {telYerde ? <YerdekiTelefon P={P} W={W} H={H} x={telW[0] + kay[0]} z={telW[1] + kay[1]} rot={telW[2] + kay[2]} blur={telBlur} filtre={FILM} ekran={ekran} t={t} isik={telIsik} {...kimlik} /> : null}
-      {eceVar ? (
-        <AbsoluteFill style={{ filter: FILM }}>
+      {[...(eceVar ? [{ ad: "ECE", d: Math.hypot(eceW[0] - k.x, eceW[1] - k.z) }] : []), ...kisiler.map((c) => ({ ad: c.ad as string, d: Math.hypot(c.w[0] - k.x, c.w[1] - k.z) }))]
+        .sort((a, b) => b.d - a.d).map(({ ad }) => {
+          if (ad !== "ECE") {
+            const c = kisiler.find((x) => x.ad === ad)!;
+            return (
+              <AbsoluteFill key={ad} style={{ filter: FILM }}>
+                <Karakter3D k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} id={c.id} w={c.w} q={c.q} boy={c.boy} blur={kf1(pl.kisiBlur?.[ad], t, 0)} pusId={`brPus16${ad}`}
+                  lambalar={lambalar} ortu={pl.ortu} karanlik={olu ? brKaranlik(c.w[0], c.w[1], olu) : 0} />
+              </AbsoluteFill>
+            );
+          }
+          return (
+        <AbsoluteFill key="ECE" style={{ filter: FILM }}>
           <Karakter3D k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} id="ece_crop_etek" w={eceW} q={p.ece} blur={eceBlur} pusId="brPus16"
+            lambalar={lambalar} ortu={pl.ortu} karanlik={olu && pl.karanlik !== false ? brKaranlik(eceW[0], eceW[1], olu) : 0}
             pratik={{ guc: 0.5 * telYuz }}
             ekle={t >= (p.fener?.kemer ?? 999) ? ({ ayak, size }) => (
               // B14 el feneri, sönük, kemere (sağ kalça) sıkıştırılmış
               <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "brightness(0.95)" }}><Esya n="fenerKapali" x={ayak[0] + 0.055 * size} y={ayak[1] - 0.315 * size} s={(size / 1000) * 0.4} a={-10} /></svg>
             ) : undefined} />
         </AbsoluteFill>
-      ) : null}
+          );
+        })}
       <BRSonrasi gren={0.05} />
+    </AbsoluteFill>
+  );
+};
+
+/** iki el pozu arası karışım (insertlerde açılıp kapanan el) */
+const pozKaris = (a: ElPoz, b: ElPoz, u: number): ElPoz => {
+  const l = (x: number, y: number) => x + (y - x) * u;
+  return {
+    parmak: a.parmak.map((pa, i) => ({ yay: l(pa.yay, b.parmak[i].yay), kiv: l(pa.kiv, b.parmak[i].kiv) })) as ElPoz["parmak"],
+    bas: { aci: l(a.bas.aci, b.bas.aci), kiv: l(a.bas.kiv, b.bas.kiv), acik: l(a.bas.acik ?? 0.5, b.bas.acik ?? 0.5) },
+    yuz: u < 0.5 ? a.yuz : b.yuz,
+  };
+};
+
+/** market anahtarlığı (2D, ekran px): halka + 3 anahtar + yazısız plastik etiket; s ölçek, a açı (derece, halkadan sarkar) */
+export const Anahtarlik2D: React.FC<{ x: number; y: number; s: number; a?: number; sallan?: number }> = ({ x, y, s, a = 0, sallan = 0 }) => {
+  const O = "#2b1d1a";
+  const anahtar = (dx: number, rot: number, renk: string, k: number) => (
+    <g key={k} transform={`rotate(${rot + sallan * (k - 1) * 6}) translate(${dx} 0)`}>
+      <path d="M -13 18 a 15 15 0 1 1 26 0 L 6 22 L 6 34 L -6 34 L -6 22 Z" fill={renk} stroke={O} strokeWidth={2.4} />
+      <circle cx={0} cy={8} r={4.5} fill="#1a1612" opacity={0.75} />
+      <path d={`M -4 34 L -4 104 L 4 104 L 4 96 L 10 96 L 10 88 L 4 88 L 4 80 L 9 80 L 9 70 L 4 70 L 4 34 Z`} fill={renk} stroke={O} strokeWidth={2.2} strokeLinejoin="round" />
+      <path d="M -1 40 V 100" stroke="#ffffff" strokeWidth={1.6} opacity={0.45} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+      <circle cx={0} cy={0} r={17} fill="none" stroke="#8e9296" strokeWidth={4.5} />
+      <circle cx={0} cy={0} r={17} fill="none" stroke="#e8ecee" strokeWidth={1.4} opacity={0.6} />
+      {anahtar(-6, 18, "#c9a640", 0)}
+      {anahtar(2, -4, "#b9bcc0", 1)}
+      {anahtar(8, -26, "#c9a640", 2)}
+      {/* plastik etiket (yazısız): kalın, köşeleri yuvarlak, deliğinden halkaya */}
+      <g transform={`rotate(${-48 + sallan * 10}) translate(0 16)`}>
+        <rect x={-15} y={0} width={30} height={64} rx={9} fill="#c8282c" stroke={O} strokeWidth={2.4} />
+        <circle cx={0} cy={9} r={4} fill="#5a1214" />
+        <rect x={-10} y={22} width={20} height={34} rx={4} fill="#ffffff" opacity={0.18} />
+      </g>
+    </g>
+  );
+};
+
+/** insert: Ece'nin eli anahtarlığı eldivenli avuca bırakır; eldiven kapanır (etiket yumruğun altından sarkar) */
+const AnahtarInsert: React.FC<{ t: number; a: Prm }> = ({ t, a }) => {
+  const ac = kf1(a.acil, t, 0);          // eldiven: tut -> avuç içi açık
+  const kap = kf1(a.kapan, t, 0);        // kapanış (yumruk)
+  const dus = kf1(a.dus, t, 0);          // anahtar: Ece'nin parmaklarından avuca
+  const eceEl = kf(a.el, t, [560, -200]);
+  const birak = kf1(a.birak, t, 0);      // Ece'nin parmakları açılır
+  const ELD = { ten: "#1c1d20", golge: "#0b0c0e", tirnak: "#26282c", cizgiRenk: "#050506" };
+  const gPoz = kap > 0.01 ? pozKaris(EL_POZ.avucIc, EL_POZ.yumruk, kap) : pozKaris(EL_POZ.tut, EL_POZ.avucIc, ac);
+  // anahtar konumu: Ece'nin parmak ucundan avuç ortasına
+  const ust: V2 = [eceEl[0] - 6, eceEl[1] + 300], avuc: V2 = (a.avuc as V2) ?? [556, 1290];
+  const ax = ust[0] + (avuc[0] - ust[0]) * dus, ay = ust[1] + (avuc[1] - ust[1]) * (dus * dus);
+  const sallan = Math.sin(t * 11) * (1 - dus) * 0.8 + (dus > 0.95 ? Math.sin(t * 16) * 0.4 * Math.max(0, 1 - (t % 10)) : 0);
+  const keys = <Anahtarlik2D x={ax} y={ay} s={2.1} a={dus * 70} sallan={sallan} />;
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {/* eldivenli el (bilek altta, parmaklar yukarı): avuç kameraya */}
+        {kap < 0.5 ? null : <g transform="translate(0 0)">{keys}</g>}
+        <ElAnatomik x={560} y={1500} aci={-96} u={330} poz={gPoz} detay={1} {...ELD} />
+        {/* eldiven-tulum bileği: gri bant */}
+        <rect x={430} y={1500} width={260} height={64} rx={14} fill="#8f9397" stroke="#050506" strokeWidth={4} transform="rotate(-6 560 1530)" />
+        <rect x={420} y={1560} width={290} height={400} fill="#e6bc1c" stroke="#050506" strokeWidth={4} transform="rotate(-6 560 1530)" />
+        {kap < 0.5 ? keys : null}
+        {/* Ece'nin eli: yukarıdan, anahtarlığı halkasından tutar, bırakır */}
+        <ElAnatomik x={eceEl[0]} y={eceEl[1]} aci={92} u={250} poz={pozKaris(EL_POZ.tut, EL_POZ.dogal, birak)} detay={1} ayna />
+      </svg>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 40% at 50% 35%, rgba(255,244,210,0.10), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} />
     </AbsoluteFill>
   );
 };
@@ -153,6 +258,7 @@ const ElInsert: React.FC<{ sahne: string; t: number; p: Prm; kay: number; ekran:
   const e: Prm = p.el ?? {};
   const tr = (e.titre as number) ?? 6;
   const jx = tr * nz(t * 9, 4), jy = tr * nz(t * 8, 5);
+  if (sahne === "anahtar") return null;
   if (sahne === "avuc") {
     const sur = kf1(e.sur, t, 0);
     const iz = kf(e.avucIz, t, [540, 900, 1.25]);

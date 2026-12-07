@@ -16,21 +16,26 @@
  *      + = sola). Kameradan karaktere bakışla gövde yönü arasındaki açıdan: baş (rig yaw) ve göz karakterin baktığı yana döner,
  *      gövde yatayda daralır (3/4). Baş gövdeden 0,2 sn ÖNCE döner (önce göz, sonra baş, sonra gövde). 2D rig yalnız ön ve 3/4
  *      çizebilir: |açı| > 55° (profil/sırt) KISITLANIR ve gorunusUyar() ile raporlanır -> çekim planında kaçının (ya da kd2 iskeletine geçin).
- *  brLambalar(), BR_KARAKTER_ISIK: Seviye 0 backrooms (BackroomsGercek) hazır ayarı.
+ *    SIRT: yüzü kapalı karakterler (cast'ta koruyucu başlık) kamera arkalarına geçince (açı > ~110°) sırt çizilir (q.sirt otomatik).
+ *    ortu: [[x,z],[x,z]] kapı/geçit pervazları: karakter duvar düzleminin KAMERAYA GÖRE ÖTE yanındaysa yalnız iki pervazın ekran
+ *      izdüşümü arasında görünür (2D katman duvarın arkasından taşmaz; geçitten çıkış/giriş). Ayak çizgiye göre taraf belirlenir.
+ *    karanlik: 0..1 (ölü armatür bölgesi, brKaranlik): karakter karartılır, düşen gölge silinir; arkadan aydınlık alan varsa siluet okunur.
+ *  brLambalar(olu), BR_KARAKTER_ISIK: Seviye 0 backrooms (BackroomsGercek) hazır ayarı.
  *  dunyaOlcek(k, W, H, w, boy): ayak noktası + rig size (kadraj hesabı, eşya yerleşimi için).
  * ===================================================================================== */
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import type { Kam } from "./Kamera3D";
 import { izdus } from "./BRTest";
-import { brArmatur, BR_TAVAN } from "./BackroomsGercek";
+import { brArmatur, BR_TAVAN, type BROlu } from "./BackroomsGercek";
+import CAST from "../../cast.json";
 import { karakter } from "../Inserts16";
 import { Aydinlat, DusenGolge, type KarakterIsik } from "../isik";
 import { kf, type Prm, type V2 } from "../anahtar";
 
 export type Lamba3D = { x: number; y: number; z: number };
 
-export const brLambalar = (): Lamba3D[] => brArmatur().filter((l) => !l.sonuk).map((l) => ({ x: l.x, y: BR_TAVAN, z: l.z }));
+export const brLambalar = (olu?: BROlu[]): Lamba3D[] => brArmatur(olu).filter((l) => !l.sonuk).map((l) => ({ x: l.x, y: BR_TAVAN, z: l.z }));
 
 /** backrooms: sarımsı floresan tavan, halıdan sekme, pus sarı */
 export const BR_KARAKTER_ISIK: Omit<KarakterIsik, "anahtar"> & { anahtar: Omit<NonNullable<KarakterIsik["anahtar"]>, "kaynak"> } = {
@@ -69,7 +74,9 @@ export const Karakter3D: React.FC<{
   golge?: React.ComponentProps<typeof DusenGolge>["ayar"] | false;
   ekle?: (a: { ayak: V2; size: number }) => React.ReactNode;
   pusId?: string;
-}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId }) => {
+  ortu?: [V2, V2];
+  karanlik?: number;
+}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0 }) => {
   const idRef = React.useRef(pusId ?? `k3dPus${SAYAC++}`);
   const P = izdus(k, W, H);
   const a = P([w[0], 0, w[1]]), b = P([w[0], boy, w[1]]);
@@ -88,13 +95,15 @@ export const Karakter3D: React.FC<{
   const gG = gor(t), gB = gor(t + 0.2);
   let q2: Prm = q;
   let sx = 1;
+  const sirtOlur = !!(CAST as { id: string; koruyucu?: unknown }[]).find((c) => c.id === id)?.koruyucu;
   if (gG && gB) {
     const sinir = Math.sin(55 * D2R);
-    const sB = Math.max(-sinir, Math.min(sinir, gB.s));
+    const sirt = sirtOlur && gG.c < -0.35;
+    const sB = Math.max(-sinir, Math.min(sinir, gB.s)) * (sirt ? -1 : 1);
     const bak = (q.bak as number[][] | undefined)?.length ? (q.bak as number[][]) : [[0, 0, 0, 0]];
-    q2 = { ...q, bak: bak.map((b) => [b[0], (b[1] ?? 0) + 0.45 * sB, b[2] ?? 0, (b[3] ?? 0) + 0.95 * sB]) };
+    q2 = { ...q, bak: bak.map((b) => [b[0], (b[1] ?? 0) + 0.45 * sB, b[2] ?? 0, (b[3] ?? 0) + 0.95 * sB]), ...(sirt ? { sirt: true } : {}) };
     sx = 0.8 + 0.2 * Math.max(Math.abs(gG.c), Math.cos(55 * D2R));
-    if (Math.abs(gG.s) > sinir || gG.c < 0) gorunusUyar(id, t, gG.s, gG.c);
+    if (!sirt && (Math.abs(gG.s) > sinir || gG.c < 0)) gorunusUyar(id, t, gG.s, gG.c);
   }
   const kc = karakter(id, { ...q2, yer: [[0, a.s[0], a.s[1], size]] }, t, f, fps, -Math.round(t0 * fps));
   if (!kc) return null;
@@ -112,10 +121,23 @@ export const Karakter3D: React.FC<{
     ...(pratik && pratik.guc > 0.01 ? { kenar2: { kaynak: [a.s[0] + (pratik.ofset?.[0] ?? 0.04) * size, a.s[1] + (pratik.ofset?.[1] ?? -0.5) * size] as V2, renk: pratik.renk ?? "#cfe2ff", guc: pratik.guc } } : {}),
     ...isik,
   };
+  // geçit örtüsü: pervaz çizgisinin öte yanındaki karakter yalnız pervazların ekran izdüşümü arasında görünür
+  let kirp: string | undefined;
+  if (ortu) {
+    const [p1, p2] = ortu;
+    const yan = (x: number, z: number) => Math.sign((p2[0] - p1[0]) * (z - p1[1]) - (p2[1] - p1[1]) * (x - p1[0]));
+    if (yan(k.x, k.z) !== yan(w[0], w[1])) {
+      const a1 = P([p1[0], 0, p1[1]]), a2 = P([p2[0], 0, p2[1]]);
+      const xl = Math.min(a1.s[0], a2.s[0]), xr = Math.max(a1.s[0], a2.s[0]);
+      kirp = a1.d > 0 && a2.d > 0 ? `inset(0px ${Math.max(0, W - xr).toFixed(1)}px 0px ${Math.max(0, xl).toFixed(1)}px)` : "inset(0px 0px 0px 100%)";
+    }
+  }
+  const kr = Math.max(0, Math.min(1, karanlik));
+  const golge2 = golge && kr > 0.01 ? { ...golge, koyu: (golge.koyu ?? 0.42) * (1 - kr) } : golge;
   const pusO = pus ? Math.min(pus.ust ?? 0.6, (1 - Math.exp(-((pus.k * a.d) ** 2))) * 1.6 + 0.04) : 0;
   const fid = idRef.current;
   return (
-    <AbsoluteFill style={{ filter: `blur(${(Math.max(0, (a.d - uzakBlur[0]) * uzakBlur[1]) + blur).toFixed(2)}px)` }}>
+    <AbsoluteFill style={{ filter: `blur(${(Math.max(0, (a.d - uzakBlur[0]) * uzakBlur[1]) + blur).toFixed(2)}px)${kr > 0.01 ? ` brightness(${(1 - 0.9 * kr).toFixed(3)}) saturate(${(1 - 0.5 * kr).toFixed(3)})` : ""}`, clipPath: kirp }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: pus ? `url(#${fid})` : undefined }}>
         {pus ? (
           <svg width={0} height={0} style={{ position: "absolute" }}>
@@ -126,7 +148,7 @@ export const Karakter3D: React.FC<{
             </filter>
           </svg>
         ) : null}
-        {golge ? <DusenGolge ayar={golge} ayak={a.s}>{kc.govde}</DusenGolge> : null}
+        {golge2 ? <DusenGolge ayar={golge2} ayak={a.s}>{kc.govde}</DusenGolge> : null}
         <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.govde}</g> : kc.govde}</Aydinlat>
         {ekle ? ekle({ ayak: a.s, size }) : null}
         {kc.on ? <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.on}</g> : kc.on}</Aydinlat> : null}
