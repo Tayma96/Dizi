@@ -11,6 +11,7 @@
 import React from "react";
 import { random } from "remotion";
 import type { V2 } from "./anahtar";
+import { ElAnatomik, elEkran, elYerel, type ElPoz } from "./el";
 
 export const CIZGI = "#2b1d1a";
 export const TEN = "#f0c8a8", TEN_G = "#dcac88", TIRNAK = "#f6d2c4";
@@ -47,79 +48,48 @@ export const Parmak: React.FC<{ P: V2[]; w: number; tirnak?: boolean; isik?: num
   );
 };
 
-/** telefonu tutan sağ el (POV, ekran izleyiciye): avuç sağ altta telefonun arkasında, parmak uçları sol kenarda, başparmak ekranın üstünde.
- *  R: telefon ekran dörtgeni (x,y,w,h), bp: başparmak ucu hedefi (ekran px), arka: true -> yalnız telefonun ARKASINDA kalan kısım */
-export const TutanEl: React.FC<{ R: [number, number, number, number]; bp: V2; arka: boolean; kivrim?: number }> = ({ R, bp, arka, kivrim = 0 }) => {
+/** telefonu tutan sağ el (POV, ekran izleyiciye) — ANATOMİK EL (el.tsx, "telefon" pozu): telefon avuca yaslanır, dört parmak
+ *  arkadan sol kenarı sarar (uçları kenarda, işaretten serçeye sırayla kısalır), başparmak ekranın üstünde bp'ye uzanır.
+ *  R: telefon dörtgeni (x,y,w,h), bp: başparmak ucu hedefi (ekran px). arka: el (başparmağın ön parçaları hariç) telefondan ÖNCE;
+ *  arka=false: başparmağın ön parçaları telefondan SONRA. Telefon kaybolunca (kum) kavrayan el bütün görünür. */
+export const TutanEl: React.FC<{ R: [number, number, number, number]; bp: V2; arka: boolean; kivrim?: number; ten?: string; golge?: string }> = ({ R, bp, arka, kivrim = 0, ten = TEN, golge = TEN_G }) => {
   const [x, y, w, h] = R;
-  const s = w / 520;
-  if (arka) {
-    // avuç ve bilek: sağ alttan girer, telefonun alt-sağ yarısının arkasında
-    const d = `M ${x + w * 0.55} ${y + h * 0.62} C ${x + w * 0.95} ${y + h * 0.55} ${x + w * 1.18} ${y + h * 0.66} ${x + w * 1.16} ${y + h * 0.86} L ${x + w * 1.3} ${y + h * 1.4} L ${x + w * 0.42} ${y + h * 1.4} C ${x + w * 0.38} ${y + h * 1.1} ${x + w * 0.3} ${y + h * 0.95} ${x + w * 0.38} ${y + h * 0.8} Z`;
-    // parmaklar telefonun arkasından avuçtan sol kenara uzanır (telefon kumlaşınca gerçek bir kavrayış görünür); kivrim: boşalan el kapanır
-    const sol = x + w * (0.08 + 0.45 * kivrim);
-    const parmakAr = [0.3, 0.45, 0.6, 0.74].map((k, i) => {
-      const yy = y + h * (k + 0.03 * kivrim * i), kok = x + w * 0.86, gw = (50 - i * 4) * s;
-      return <Bogum key={i} a={[kok, yy + 12 * s]} b={[sol + 8 * s, yy]} w={gw} />;
-    });
-    return (
-      <g>
-        {parmakAr}
-        <path d={d} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
-        <path d={`M ${x + w * 0.62} ${y + h * 1.02} Q ${x + w * 0.9} ${y + h * 1.0} ${x + w * 1.05} ${y + h * 1.12}`} stroke={TEN_G} strokeWidth={10 * s} fill="none" opacity={0.7} />
-      </g>
-    );
-  }
-  // önde: dört parmak ucu sol kenarı sarar (orta boğum dışarıda görünür), serçe alt kenarın altında; başparmak sağ alttan ekrana
-  const uc = [0.3, 0.45, 0.6, 0.74].map((k, i) => {
-    const ky: V2 = [x + w * 0.45 * kivrim + 10 * s, y + h * (k + 0.03 * kivrim * i)];
-    return zincir([ky[0] + 14 * s, ky[1] + 6 * s], 180 + 12 - i * 3, [0, 48 - 6 * kivrim, 40], [58 * s, 44 * s, 30 * s]).map(([px, py]) => [px, py] as V2);
-  });
-  const bpKok: V2 = [x + w * 1.02, y + h * 0.8];
-  const dx = bp[0] - bpKok[0], dy = bp[1] - bpKok[1], L = Math.hypot(dx, dy);
-  const a = (Math.atan2(dy, dx) * 180) / Math.PI;
-  const L1 = Math.min(L * 0.5, 150 * s), L2 = Math.max(10, L - L1);
-  const bpP = zincir(bpKok, a - 14, [0, 22], [L1 * 1.02, L2 * 0.98]);
+  const bx = x + w * 1.08, by = y + h * 0.99, aci = 207, u = w * 1.0;
+  const hedef = elYerel(bx, by, aci, u, bp);
   return (
-    <g>
-      {uc.map((P, i) => <Parmak key={i} P={P} w={(44 - i * 3) * s} />)}
-      <Parmak P={bpP} w={62 * s} />
-    </g>
+    <ElAnatomik x={bx} y={by} aci={aci} u={u} ten={ten} golge={golge} poz="telefon" detay={1} bilek={1.2} bilekGen={0.7}
+      katman={arka ? "arka" : "bas"} basHedef={hedef} parmakKiv={kivrim} cizgi={Math.max(3, w * 0.016)} />
   );
 };
 
-/** avuç içi yukarı açık sağ el (kum taneleri yapışık); sur: başparmağın parmak uçlarına sürtme 0..1 */
-export const AcikAvuc: React.FC<{ c: V2; s: number; sur: number; t: number; tane?: number; taneRenk?: [string, string] }> = ({ c, s, sur, t, tane: taneN = 46, taneRenk = ["#b89a62", "#8e744a"] }) => {
-  const [cx, cy] = c;
-  const avuc = `M ${cx - 200 * s} ${cy - 40 * s} C ${cx - 230 * s} ${cy + 120 * s} ${cx - 150 * s} ${cy + 260 * s} ${cx - 20 * s} ${cy + 280 * s} C ${cx + 120 * s} ${cy + 290 * s} ${cx + 230 * s} ${cy + 170 * s} ${cx + 220 * s} ${cy + 10 * s} C ${cx + 200 * s} ${cy - 90 * s} ${cx - 160 * s} ${cy - 120 * s} ${cx - 200 * s} ${cy - 40 * s} Z`;
-  const kiv = 18 * sur;
-  const parmaklar = [[-150, -95, -98], [-55, -125, -92], [40, -122, -86], [125, -95, -78]].map(([px, py, a], i) =>
-    zincir([cx + px * s, cy + py * s], a - 4 + i * 2, [0, kiv, kiv * 0.8], [118 * s * (i === 3 ? 0.8 : 1), 78 * s, 56 * s]));
-  const bpU: V2 = [cx + (175 + -150 * sur) * s, cy + (-30 - 130 * sur) * s];
-  const bp = zincir([cx + 200 * s, cy + 160 * s], (Math.atan2(bpU[1] - (cy + 160 * s), bpU[0] - (cx + 200 * s)) * 180) / Math.PI - 10, [0, 18], [110 * s, 95 * s]);
-  // yapışık taneler: avuç çizgilerinde ve parmak boğumlarında, nemli (biraz koyu)
+/** avuç içi yukarı açık sağ el (kullanıcının referans fotoğrafı gibi: parmaklar hafif ayrık, hafif kıvrık) + yapışık taneler.
+ *  c: avuç ortası (ekran px), s: ölçek; sur 0..1: başparmak işaret/orta parmak uçlarına sürtülür (parmaklar ona doğru kıvrılır). */
+export const AcikAvuc: React.FC<{ c: V2; s: number; sur: number; t: number; tane?: number; taneRenk?: [string, string]; ten?: string; golge?: string }> = ({ c, s, sur, t, tane: taneN = 46, taneRenk = ["#b89a62", "#8e744a"], ten = TEN, golge = TEN_G }) => {
+  const u = 400 * s, aci = -96;
+  const bx = c[0] + 0.12 * u, by = c[1] + 0.62 * u;   // bilek (avuç ortası c'nin altında)
+  const ov = Math.sin(t * 9) * 0.5 + 0.5;
+  const poz: ElPoz = {
+    parmak: [{ yay: -10, kiv: 0.14 + 0.42 * sur }, { yay: -3, kiv: 0.12 + 0.36 * sur }, { yay: 5, kiv: 0.16 + 0.1 * sur }, { yay: 14, kiv: 0.22 + 0.06 * sur }],
+    bas: { aci: 52 - 20 * sur, kiv: 0.15, acik: 0.8 - 0.4 * sur },
+    yuz: "avuc",
+  };
+  const hedef: V2 | undefined = sur > 0.02 ? [-0.62 + 0.3 * sur + 0.04 * ov * sur, 1.05 + 0.5 * sur] : undefined;
+  const ek = (p: V2) => elEkran(bx, by, aci, u, p);
+  // yapışık taneler: avuç çukurunda ve çizgilerde, nemli (koyu); parmak uçlarında birkaç tane (sürtünce kıpırdar, düşmez)
   const tane = Array.from({ length: taneN }, (_, i) => {
-    const a = random(`av${i}`) * Math.PI * 2, r = Math.sqrt(random(`ar${i}`)) * 150 * s;
-    return [cx + Math.cos(a) * r * 1.1, cy + 110 * s + Math.sin(a) * r * 0.8, 2.5 + random(`as${i}`) * 3.5] as [number, number, number];
+    const a = random(`av${i}`) * Math.PI * 2, r = Math.sqrt(random(`ar${i}`)) * 0.3;
+    const p = ek([Math.cos(a) * r * 1.1, 0.58 + Math.sin(a) * r * 0.75]);
+    return [p[0], p[1], (2.5 + random(`as${i}`) * 3.5) * s] as [number, number, number];
+  });
+  const uc = Array.from({ length: taneN > 0 ? 10 : 0 }, (_, i) => {
+    const p = ek([(i % 2 ? -0.13 : -0.38) + (random(`ux${i}`) - 0.5) * 0.08, (i % 2 ? 1.72 : 1.62) - 0.5 * sur * (i % 2 ? 0.7 : 0.8) + (random(`uy${i}`) - 0.5) * 0.08]);
+    return [p[0] + Math.sin(t * 20 + i) * 3 * sur, p[1], (2.5 + random(`ur${i}`) * 2) * s] as [number, number, number];
   });
   return (
     <g>
-      {/* bilek */}
-      <path d={`M ${cx - 120 * s} ${cy + 240 * s} L ${cx - 170 * s} ${cy + 700 * s} L ${cx + 190 * s} ${cy + 700 * s} L ${cx + 150 * s} ${cy + 240 * s} Z`} fill={TEN} stroke={O} strokeWidth={7} />
-      {parmaklar.map((P, i) => <Parmak key={i} P={P} w={(64 - i * 4) * s} tirnak={false} />)}
-      <path d={avuc} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
-      {/* avuç çizgileri */}
-      <path d={`M ${cx - 170 * s} ${cy + 30 * s} Q ${cx - 20 * s} ${cy + 60 * s} ${cx + 150 * s} ${cy + 10 * s}`} stroke={TEN_G} strokeWidth={6 * s} fill="none" />
-      <path d={`M ${cx - 160 * s} ${cy + 90 * s} Q ${cx - 30 * s} ${cy + 120 * s} ${cx + 60 * s} ${cy + 220 * s}`} stroke={TEN_G} strokeWidth={6 * s} fill="none" />
-      <path d={`M ${cx + 120 * s} ${cy + 100 * s} Q ${cx + 70 * s} ${cy + 180 * s} ${cx + 40 * s} ${cy + 270 * s}`} stroke={TEN_G} strokeWidth={5 * s} fill="none" />
-      {/* terli avuç parıltısı */}
-      <ellipse cx={cx - 30 * s} cy={cy + 120 * s} rx={110 * s} ry={70 * s} fill="#fff4dc" opacity={0.12} />
+      <ElAnatomik x={bx} y={by} aci={aci} u={u} ten={ten} golge={golge} poz={poz} detay={1} bilek={1.6} bilekGen={0.68} basHedef={hedef} cizgi={Math.max(3, u * 0.016)} />
       {tane.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={i % 3 ? taneRenk[0] : taneRenk[1]} />)}
-      {/* parmak uçlarındaki taneler sürtmede kıpırdar ama düşmez */}
-      {Array.from({ length: taneN > 0 ? 10 : 0 }, (_, i) => {
-        const P = parmaklar[1 + (i % 2)], u = P[P.length - 1];
-        return <circle key={`u${i}`} cx={u[0] + (random(`ux${i}`) - 0.5) * 30 * s + Math.sin(t * 20 + i) * 3 * sur} cy={u[1] + (random(`uy${i}`) - 0.5) * 30 * s} r={2.5 + random(`ur${i}`) * 2} fill={taneRenk[1]} />;
-      })}
-      <Parmak P={bp} w={70 * s} />
+      {uc.map(([x, y, r], i) => <circle key={`u${i}`} cx={x} cy={y} r={r} fill={taneRenk[1]} />)}
     </g>
   );
 };

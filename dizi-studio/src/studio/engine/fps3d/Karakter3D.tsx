@@ -12,6 +12,10 @@
  *    ekle(a): gövde ile ön katman arasına çizilen ek (kemerdeki fener vb.); a = { ayak, size } ekran px.
  *    golge: zemine düşen gölge (DusenGolge ayarı); false -> yok.
  *
+ *    GÖRÜNÜŞ (kamera-karakter açısı, otomatik): q.govdeYon [[t, yaw°]] karakterin dünyadaki gövde yönü (Kamera3D yaw kuralı: 0 = −z'ye bakar,
+ *      + = sola). Kameradan karaktere bakışla gövde yönü arasındaki açıdan: baş (rig yaw) ve göz karakterin baktığı yana döner,
+ *      gövde yatayda daralır (3/4). Baş gövdeden 0,2 sn ÖNCE döner (önce göz, sonra baş, sonra gövde). 2D rig yalnız ön ve 3/4
+ *      çizebilir: |açı| > 55° (profil/sırt) KISITLANIR ve gorunusUyar() ile raporlanır -> çekim planında kaçının (ya da kd2 iskeletine geçin).
  *  brLambalar(), BR_KARAKTER_ISIK: Seviye 0 backrooms (BackroomsGercek) hazır ayarı.
  *  dunyaOlcek(k, W, H, w, boy): ayak noktası + rig size (kadraj hesabı, eşya yerleşimi için).
  * ===================================================================================== */
@@ -22,7 +26,7 @@ import { izdus } from "./BRTest";
 import { brArmatur, BR_TAVAN } from "./BackroomsGercek";
 import { karakter } from "../Inserts16";
 import { Aydinlat, DusenGolge, type KarakterIsik } from "../isik";
-import type { Prm, V2 } from "../anahtar";
+import { kf, type Prm, type V2 } from "../anahtar";
 
 export type Lamba3D = { x: number; y: number; z: number };
 
@@ -45,6 +49,15 @@ export const dunyaOlcek = (k: Kam, W: number, H: number, w: V2, boy = 1.62) => {
 };
 
 let SAYAC = 0;
+const D2R = Math.PI / 180;
+const UYARILAN = new Set<string>();
+/** 2D rig'in çizemediği açı (profil > 55° ya da sırt): bir kez konsola yazar (kareler.mjs --denetim çıktısında görünür) */
+export const gorunusUyar = (id: string, t: number, s: number, c: number) => {
+  const k = `${id}@${Math.round(t)}`;
+  if (UYARILAN.has(k)) return;
+  UYARILAN.add(k);
+  console.warn(`GÖRÜNÜŞ: ${id} t=${t.toFixed(2)} açı=${((Math.atan2(s, c) * 180) / Math.PI).toFixed(0)}° (2D rig yalnız ön/3-4; plan açısını değiştir)`);
+};
 
 export const Karakter3D: React.FC<{
   k: Kam; W: number; H: number; t: number; f: number; fps: number; t0: number;
@@ -62,7 +75,28 @@ export const Karakter3D: React.FC<{
   const a = P([w[0], 0, w[1]]), b = P([w[0], boy, w[1]]);
   if (a.d < 0.2) return null;
   const size = (a.s[1] - b.s[1]) / (0.8226 * (boy / 1.62));
-  const kc = karakter(id, { ...q, yer: [[0, a.s[0], a.s[1], size]] }, t, f, fps, -Math.round(t0 * fps));
+  // görünüş: gövde yönü ile kameraya bakış arasındaki açı (s = sin, c = cos); baş 0,2 sn önden gider
+  const gor = (tt: number) => {
+    const yk = q.govdeYon as number[][] | undefined;
+    if (!yk || !yk.length) return null;
+    const yaw = kf(yk, tt, [0])[0] * D2R;
+    const F: V2 = [-Math.sin(yaw), -Math.cos(yaw)];
+    const vx = w[0] - k.x, vz = w[1] - k.z, vl = Math.hypot(vx, vz) || 1;
+    const r: V2 = [-vz / vl, vx / vl];
+    return { s: F[0] * r[0] + F[1] * r[1], c: -(F[0] * vx + F[1] * vz) / vl };
+  };
+  const gG = gor(t), gB = gor(t + 0.2);
+  let q2: Prm = q;
+  let sx = 1;
+  if (gG && gB) {
+    const sinir = Math.sin(55 * D2R);
+    const sB = Math.max(-sinir, Math.min(sinir, gB.s));
+    const bak = (q.bak as number[][] | undefined)?.length ? (q.bak as number[][]) : [[0, 0, 0, 0]];
+    q2 = { ...q, bak: bak.map((b) => [b[0], (b[1] ?? 0) + 0.45 * sB, b[2] ?? 0, (b[3] ?? 0) + 0.95 * sB]) };
+    sx = 0.8 + 0.2 * Math.max(Math.abs(gG.c), Math.cos(55 * D2R));
+    if (Math.abs(gG.s) > sinir || gG.c < 0) gorunusUyar(id, t, gG.s, gG.c);
+  }
+  const kc = karakter(id, { ...q2, yer: [[0, a.s[0], a.s[1], size]] }, t, f, fps, -Math.round(t0 * fps));
   if (!kc) return null;
   const merkez: V2 = [a.s[0], a.s[1] - 0.47 * size];
   const L = lambalar ?? brLambalar();
@@ -93,9 +127,9 @@ export const Karakter3D: React.FC<{
           </svg>
         ) : null}
         {golge ? <DusenGolge ayar={golge} ayak={a.s}>{kc.govde}</DusenGolge> : null}
-        <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{kc.govde}</Aydinlat>
+        <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.govde}</g> : kc.govde}</Aydinlat>
         {ekle ? ekle({ ayak: a.s, size }) : null}
-        {kc.on ? <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{kc.on}</Aydinlat> : null}
+        {kc.on ? <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.on}</g> : kc.on}</Aydinlat> : null}
       </div>
     </AbsoluteFill>
   );

@@ -22,7 +22,7 @@ import { Banyo724BG, Banyo724FG } from "../sets/banyo724";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
 import { kfYay, yaySim } from "./canli";
-import { El, ik, Kol, type V2 } from "./Inserts13";
+import { El, EL_ANATOMIK_POZ, ik, Kol, type V2 } from "./Inserts13";
 import { Insert11, type Insert11Kind } from "./Inserts11";
 import { Insert14, type Insert14Kind } from "./Inserts14";
 import { Insert15, type Insert15Kind } from "./Inserts15";
@@ -111,8 +111,12 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
   const r = Math.min(l1, l2) * 0.28;
   const A: V2 = [E[0] - ((E[0] - S[0]) / l1) * r, E[1] - ((E[1] - S[1]) / l1) * r];
   const B: V2 = [E[0] + ((H[0] - E[0]) / l2) * r, E[1] + ((H[1] - E[1]) / l2) * r];
-  const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} L ${A[0].toFixed(1)} ${A[1].toFixed(1)} Q ${E[0].toFixed(1)} ${E[1].toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)} L ${H[0].toFixed(1)} ${H[1].toFixed(1)}`;
   const ang = Math.atan2(H[1] - E[1], H[0] - E[0]);
+  // anatomik el: kolun yuvarlak ucu bileği şişirmesin diye kol, el bileğinin biraz gerisinde biter; el kendi bilek parçasıyla kolu sürdürür
+  const anat = elYaw === undefined && !!EL_ANATOMIK_POZ[poz ?? "acik"];
+  const uEl = w * 0.82 * elOlcek * 2.3, geri = anat ? Math.min(l2 * 0.5, uEl * 0.5) : 0;
+  const Hk: V2 = [H[0] - Math.cos(ang) * geri, H[1] - Math.sin(ang) * geri];
+  const d = `M ${S[0].toFixed(1)} ${S[1].toFixed(1)} L ${A[0].toFixed(1)} ${A[1].toFixed(1)} Q ${E[0].toFixed(1)} ${E[1].toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)} L ${Hk[0].toFixed(1)} ${Hk[1].toFixed(1)}`;
   const mx = H[0] - Math.cos(ang) * w * 0.6, my = H[1] - Math.sin(ang) * w * 0.6;
   return (
     <g>
@@ -129,7 +133,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
             <El H={H} ang={((elAci ?? 0) * Math.PI) / 180} w={w * 0.82 * elOlcek} ten={el} poz={sn >= 0 ? "avucIc" : "sirt"} oje={oje} boy={Math.max(0.24, Math.abs(sn))} />
           </g>
         );
-      })() : <El H={H} ang={elAci !== undefined ? (elAci * Math.PI) / 180 : ang} w={w * 0.82 * elOlcek} ten={el} poz={poz} ayna={ayna} oje={oje} />}
+      })() : <El H={H} ang={elAci !== undefined ? (elAci * Math.PI) / 180 : ang} w={w * 0.82 * elOlcek} ten={el} poz={poz} ayna={ayna} oje={oje} {...(anat ? { bilek: (geri + w * 0.1) / uEl, bilekGen: (2 * w) / uEl } : {})} />}
     </g>
   );
 };

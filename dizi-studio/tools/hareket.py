@@ -37,7 +37,7 @@ def sst(a, b, t):
 def karakter(id_, **kw):
     """İnsan gibi duran bir karakterin temel ayarları: yaylı hareket, doğal kollar, doğal duruş (ağırlık aktarımı), gevşek eller."""
     q = {"id": id_, "yay": 1, "dogalKol": True, "onKol": True, "elGoreli": True, "elEgil": True, "dogal": 1,
-         "elL": [[0, *GEVSEK_L]], "elR": [[0, *GEVSEK_R]], "elPozL": [[0, "acik"]], "elPozR": [[0, "acik"]], "nefes": [[0, 1.0]]}
+         "elL": [[0, *GEVSEK_L]], "elR": [[0, *GEVSEK_R]], "elPozL": [[0, "rahat"]], "elPozR": [[0, "rahat"]], "nefes": [[0, 1.0]]}
     q.update(kw)
     return q
 

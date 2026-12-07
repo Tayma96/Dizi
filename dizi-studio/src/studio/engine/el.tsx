@@ -42,13 +42,13 @@ export const EL_POZ: Record<string, ElPoz> = {
   yumruk: { parmak: [P(-2, 0.95), P(0, 1), P(2, 1), P(4, 0.95)], bas: { aci: 40, kiv: 0.8, acik: 0.2 }, yuz: "sirt" },
   tut: { parmak: [P(-2, 0.8), P(0, 0.84), P(2, 0.86), P(4, 0.84)], bas: { aci: 38, kiv: 0.45, acik: 0.3 }, yuz: "sirt" },
   // telefonu arkadan saran sağ el (ekran izleyiciye): parmaklar sol kenarda kıvrılır; uçları sırayla kısalır
-  telefon: { parmak: [P(-6, 0.5), P(-1, 0.56), P(4, 0.62), P(10, 0.72)], bas: { aci: 46, kiv: 0.2, acik: 0.6 }, yuz: "avuc" },
+  telefon: { parmak: [P(-6, 0.4), P(-1, 0.44), P(4, 0.48), P(10, 0.5)], bas: { aci: 46, kiv: 0.2, acik: 0.6 }, yuz: "avuc" },
 };
 
 /* anatomi (u) */
 const KOK: V2[] = [[-0.36, 1.02], [-0.12, 1.08], [0.12, 1.05], [0.34, 0.96]];   // parmak kökleri (avuç yüzü)
 const BOY = [0.85, 0.94, 0.88, 0.68];
-const GEN = [0.205, 0.215, 0.2, 0.172];
+const GEN = [0.225, 0.235, 0.22, 0.19];
 const ORAN = [0.46, 0.3, 0.24];
 const FLEKS = [55, 75, 45];
 const D2R = Math.PI / 180;
@@ -98,7 +98,6 @@ export const elEkran = (x: number, y: number, aci: number, u: number, p: V2, ayn
   return [x + lx * Math.cos(r) - ly * Math.sin(r), y + lx * Math.sin(r) + ly * Math.cos(r)];
 };
 
-const yolCiz = (pts: V2[]) => pts.map((p, i) => `${i ? "L" : "M"} ${p[0].toFixed(4)} ${p[1].toFixed(4)}`).join(" ");
 const kapsul = (a: V2, b: V2, w0: number, w1: number) => {
   // incelen kapsül: iki uç yarım daire + yan kenarlar
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -179,7 +178,9 @@ export const ElAnatomik: React.FC<{
   const ustYol = parmaklar.flat().filter((p) => p.ust).map((p) => kapsul(p.noktalar[0], p.noktalar[1], p.gen[0], p.gen[1]));
   const basYol = basParca.map((p) => kapsul(p.noktalar[0], p.noktalar[1], p.gen[0], p.gen[1]));
 
-  const govdeYol = [...perde, ...parmakYol, basMeta];   // tek siluet (arka katman)
+  // tek siluet: katman "hepsi"de başparmak da avuçla birleşik (kökünde çizgi kalmaz); "arka"/"bas" ayrımında başparmağın ön parçaları ayrı
+  // başparmağın ön boğumları her zaman avucun ÜSTÜNE kendi çizgisiyle çizilir (avucun önünden geçince kaybolmasın); kökü (T1) dolguyla kaynar
+  const govdeYol = [...perde, ...parmakYol, basMeta];
   const tr = `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(aci - 90).toFixed(2)}) scale(${ayna ? -u : u} ${u})`;
   const arka = katman !== "bas", on = katman !== "arka";
 
@@ -253,7 +254,7 @@ export const ElAnatomik: React.FC<{
         {arka && !avucYuz ? (
           <g>
             {/* elin sırtı: boğum tümsekleri ve tendon izi */}
-            {parmaklar.map((pp, i) => <ellipse key={i} cx={pp[0].noktalar[0][0]} cy={pp[0].noktalar[0][1] - 0.03} rx={0.07} ry={0.05} fill="#fff4ea" opacity={0.35} filter={`url(#${id}c)`} />)}
+            {parmaklar.map((pp, i) => <ellipse key={i} cx={pp[0].noktalar[0][0]} cy={pp[0].noktalar[0][1] - 0.03} rx={0.05} ry={0.035} fill="#fff4ea" opacity={0.18} filter={`url(#${id}c)`} />)}
             <g fill="none" stroke={golge} strokeWidth={0.012} opacity={0.4} filter={`url(#${id}c)`}>
               {KOK.map((k, i) => <path key={i} d={`M ${k[0] * 0.55} ${0.2 * boy} Q ${k[0] * 0.8} ${0.6 * boy} ${k[0]} ${(k[1] - 0.12) * boy}`} />)}
             </g>
@@ -285,7 +286,14 @@ export const ElAnatomik: React.FC<{
       {arka ? siluet(govdeYol, [], true) : null}
       {/* avuca geri katlanan parçalar (yumruk): kendi dış çizgisiyle üstte */}
       {arka && ustYol.length ? siluet(ustYol, [], false) : null}
-      {on ? siluet(basYol, [], false) : null}
+      {on ? (
+        <g>
+          {basYol.map((d, i) => <path key={i} d={d} fill={cizgiRenk} stroke={cizgiRenk} strokeWidth={o * 2} strokeLinejoin="round" />)}
+          {katman === "hepsi" ? <path d={kapsul(T0, T1, 0.36 - o * 2, 0.27 - o * 2)} fill={ten} /> : null}
+          {basYol.map((d, i) => <path key={`f${i}`} d={d} fill={ten} stroke={ten} strokeWidth={0.004} />)}
+          {katman === "hepsi" ? <circle cx={T1[0]} cy={T1[1]} r={0.265 / 2 - o * 0.6} fill={ten} /> : null}
+        </g>
+      ) : null}
       {ayrinti}
       {detay && arka ? tumParca.map((p, i) => (p.tirnak ? tirnakCiz(p, i) : null)) : null}
       {!detay && arka && !avucYuz ? tumParca.map((p, i) => (p.tirnak ? <circle key={`n${i}`} cx={p.noktalar[1][0] - Math.cos(p.tirnakAci ?? 0) * p.gen[1] * 0.25} cy={p.noktalar[1][1] - Math.sin(p.tirnakAci ?? 0) * p.gen[1] * 0.25} r={p.gen[1] * 0.22} fill={tirnak} opacity={0.9} /> : null)) : null}

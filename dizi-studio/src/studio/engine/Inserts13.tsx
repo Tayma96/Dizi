@@ -16,6 +16,7 @@
  *  (boyu / tanA). Ece'nin gövdesinde ışık bandının üstü: h − D_ece·tanA.
  * ===================================================================================== */
 import React from "react";
+import { ElAnatomik } from "./el";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { castById } from "../cast";
 import { Character, hickirDurum } from "../rig/Character";
@@ -195,10 +196,19 @@ export const ik = (S: V2, T: V2, L1: number, L2: number, bukum: 1 | -1): { E: V2
   return { E: [S[0] + Math.cos(a + b) * L1, S[1] + Math.sin(a + b) * L1], H };
 };
 const OUT = "#2b1d1a";
+/** ten rengini %13 koyulaştır (el gölgesi) */
+const karart = (hex: string) => { const n = parseInt(hex.replace("#", "").slice(0, 6), 16); if (Number.isNaN(n)) return "#d9a888"; const c = [16, 8, 0].map((b) => Math.round(((n >> b) & 255) * 0.87)); return `rgb(${c.join(",")})`; };
 /** iki parçalı kol: dış çizgi + dolgu (eklemler yuvarlak, kopmaz) */
 /** B10,5: GERÇEK EL (yuvarlak top el yerine). Önkol yönünde (E→H) uzanır. poz: "acik" | "tut" | "isaret" | "tutam" (fırça/ruj ucu tutar).
  *  ayna: sağ el (başparmak öbür yanda). Tırnaklar pembe ojeli (oje verilmezse ten). */
-export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string; boy?: number }> = ({ H, ang, w, ten, poz = "acik", ayna, oje = "#ff7fa6", boy = 1 }) => {
+/** ANATOMİK EL ile çizilen pozlar (kullanıcı düzeltmesi 7 Aralık 2026: "çok saçma el ve parmaklar"); öbürleri eski çizim */
+export const EL_ANATOMIK_POZ: Record<string, string> = { acik: "acik", rahat: "rahat", sirt: "bitisik", avucIc: "avucIc", tut: "tut" };
+export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string; boy?: number; bilek?: number; bilekGen?: number }> = ({ H, ang, w, ten, poz = "acik", ayna, oje: ojeV, boy = 1, bilek = 0.3, bilekGen = 0.9 }) => {
+  if (EL_ANATOMIK_POZ[poz]) {
+    // u = avuç genişliği: gerçek oranla önkolun ~%32'si; rig'de w (el kalınlığı) × 2,3
+    return <ElAnatomik x={H[0]} y={H[1]} aci={(ang * 180) / Math.PI} u={w * 2.3} ten={ten} golge={karart(ten)} tirnak={ojeV ?? "#f3cfc2"} cizgi={w * 0.16} poz={EL_ANATOMIK_POZ[poz]} ayna={!ayna} boy={boy} detay={0} bilek={bilek} bilekGen={bilekGen} />;
+  }
+  const oje = ojeV ?? "#ff7fa6";
   const sw = w * 0.16;
   const tir = (x: number, y: number, k = 1) => <ellipse cx={x} cy={y} rx={w * 0.15 * k} ry={w * 0.2 * k} fill={oje} stroke={OUT} strokeWidth={sw * 0.5} />;
   const parmak = (x: number, y0: number, L: number, a = 0, gen = 0.4, k = 1) => (
