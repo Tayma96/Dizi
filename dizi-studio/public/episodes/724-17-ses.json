@@ -1,0 +1,235 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-17-ses",
+ "episodeNo": 16,
+ "title": "B16 P1 replikleri (MCP ile üretim)",
+ "not": "Yalnız ses içe aktarımı için asgari liste (B15 724-16-ses düzeni). who alanları yalnız cast doğrulaması içindir (yer tutucu); gerçek sesler: E=Ece Nazlı o9DOmAyPjfFu8AfoFAnM, K=keseleyen Seyfullah Kartal mF7tIc9VLrznhGooGjaT, Y=yatan amca Ergun Kalbak 0DihkedLJYKoWg7H1u4d, C=gazeteci çocuk qHjcDL87pelA6RkUz0Ij, B=yaşlı bey Arif Yaşaroğlu oafr6pIDZj0XlLA4eHub, T=teyze Perihan EVZ9Mv5NEajeG0B2GSD5, G=genç theDeka Kartal 5F9s8SzpXwn8YW1H66F0, S=esnaf Sadık Açıkgöz hl7naHI8cIii9UUkxCK4. Model eleven_v4. tags = gönderilen etiketler (E_05/E_06'da ikinci etiket cümle içindeydi). take = seçilen çekim (takes/). fx_miks: miks aşamasında uygulanacak süzgeç (içe aktarım uygulamaz).",
+ "scenes": [
+  {
+   "id": "B",
+   "set": "sokak80",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "riza98",
+     "emotion": "sakin",
+     "text": "Hanımefendi, affedersiniz… üşümüyor musunuz efendim?",
+     "tags": "[politely, gently concerned, elderly voice]",
+     "take": "B_01_t1a"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "set": "sokak80",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "kiz724",
+     "emotion": "bagiriyor",
+     "text": "Gazeteee!",
+     "tags": "[shouting, distant street call]",
+     "take": "C_01_t1b"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "set": "hamam",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "aci",
+     "text": "Öhö! Öhh… hhö!",
+     "tags": "[coughing up water]",
+     "take": "E_01_t1b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "aci",
+     "text": "Ahh… sss… kafam…",
+     "tags": "[quiet, sharp pain, breath held]",
+     "take": "E_02_t3a"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "korkmus",
+     "text": "Kan mı bu?",
+     "tags": "[scared, trembling voice]",
+     "take": "E_03_t1b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "sakin",
+     "text": "Hamam mı bu…?",
+     "tags": "[slowly, confused murmur]",
+     "take": "E_04_t2b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "alayci",
+     "text": "daha korkunç bi hikaye olabilir miydi?",
+     "tags": "[muttering, exhausted disbelief] [voice cracking]",
+     "take": "E_05_t1a"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "panik",
+     "text": "pardon pardonnn",
+     "tags": "[flustered, rushed, apologetic] [rising, embarrassed]",
+     "take": "E_06_t1b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "ofkeli",
+     "text": "Ööh!",
+     "tags": "[disgusted, throaty]",
+     "take": "E_07_t1b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "panik",
+     "text": "nereye düştük lan öyle",
+     "tags": "[out of breath, half laughing, half crying]",
+     "take": "E_08_t3a"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "heyecanli",
+     "text": "Şaka yapıyosuunn",
+     "tags": "[stunned, disbelieving, drawn out]",
+     "take": "E_09_t1b"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "heyecanli",
+     "text": "Abi wifi var mı?",
+     "tags": "[hopeful, hurried, breathless]",
+     "take": "E_10_t1b"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "set": "sokak80",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "yerli_genc",
+     "emotion": "fisilti",
+     "text": "Turist herhalde. Ecnebi.",
+     "tags": "[whispers, conspiratorial]",
+     "take": "G_01_t1b"
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "set": "hamam",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "korkmus",
+     "text": "Hıııh!",
+     "tags": "[startled, prissy, sharp intake of breath]",
+     "take": "K_01_t2a"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "soguk",
+     "text": "kadınlar günü dündü",
+     "tags": "[prim, offended modesty, slowly]",
+     "take": "K_02_t3a"
+    },
+    {
+     "type": "line",
+     "who": "yasli724",
+     "emotion": "ofkeli",
+     "text": "cıbıldak cıbıldak girmiş bide",
+     "tags": "[tutting, scandalized]",
+     "take": "K_03_t2b"
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "set": "sokak80",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "sabri",
+     "emotion": "mutlu",
+     "text": "Efendim? Vay… fay mı? O ne demek kızım, Rumca mı?",
+     "tags": "[genuinely curious, warmly]",
+     "take": "S_01_t3a"
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "set": "sokak80",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "kd_dorduncu_teyze",
+     "emotion": "ofkeli",
+     "text": "Aman Yarabbi… kızım, hamamdan böyle mi çıkılır?",
+     "tags": "[horrified, tutting]",
+     "take": "T_01_t2b"
+    }
+   ]
+  },
+  {
+   "id": "Y",
+   "set": "hamam",
+   "time": "gun",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "adam724",
+     "emotion": "mutlu",
+     "text": "Ohh… mis gibi…",
+     "tags": "[deep satisfied sigh]",
+     "take": "Y_01_t2a",
+     "fx_miks": "kapi_arkasi"
+    },
+    {
+     "type": "line",
+     "who": "adam724",
+     "emotion": "korkmus",
+     "text": "Hoop!",
+     "tags": "[surprised yelp]",
+     "take": "Y_02_t2b"
+    }
+   ]
+  }
+ ]
+}
