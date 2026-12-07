@@ -156,6 +156,17 @@ _DUR = (-0.6, -5.85)       # "Hey!"de durduğu yer
 YOL = [(Z["YUR"], W0[0], W0[1]), (Z["YUR"] + 0.6, W0[0] - 0.03, W0[1] - 0.25), (Z["HEY"] + 0.1, *_DUR), (Z["YA"] + 0.6, *_DUR),
        (Z["KOSE"] + 0.3, -1.2, -7.65), (SON, GECIT[0] - 0.55, -7.4)]
 
+def _yon(a, b):
+    """a'dan b'ye yürüyen gövdenin yönü (Kamera3D yaw kuralı: 0 = −z'ye bakar, + = sola)"""
+    return math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1])))
+
+
+YON_DIZ = _yon(W0, TEL[:2])          # diz çökmüş, halıdaki telefona bakar (+z)
+YON_SES = -8.0                       # uzak sese dönmüş (−z, koridorun derinliği)
+YON_YURU1 = _yon(W0, _DUR)           # sese doğru yürüyüş
+YON_YURU2 = _yon(_DUR, (-1.2, -7.65))
+YON_KOSE = _yon((-1.2, -7.65), (GECIT[0] - 0.55, -7.4))
+
 # ---------- KANCA
 # P1 halı seviyesi insert: telefon ekranı yukarı, "Sabri Abi arıyor"; üstte çömelmiş Ece'nin dizleri flu
 plan("P1", 0.0, tip="3d", kam=[K2(0, *kam(0.37, 0.25, -3.33, 0.36, 0.0, -3.56, 50)), K2(1.7, *kam(0.37, 0.235, -3.35, 0.36, 0.0, -3.56, 49))], elde=0.12, eceBlur=[[0, 7]])
@@ -167,20 +178,20 @@ plan("P3", 2.55, tip="el", sahne="al", kam=[K2(2.5, *kam(0.36, 0.55, -3.2, 0.36,
 # P4 yakın orta 3/4: telefon göğüste yatay, ekran ışığı çenede; "A... Alo"
 plan("P4", Z["ALO"] - VF, tip="3d", kam=[K2(Z["ALO"] - VF, *cer(W0, GOZ_DIZ, 2700, -35)), K2(Z["AR1"], *cer(W0, GOZ_DIZ, 2800, -33))], elde=0.3)
 # P5 tepki: arayan 1 boyunca yavaş içeri sürünme (korku -> şaşkınlık -> anlamama)
-plan("P5", Z["AR1"] - VF, tip="3d", kam=[K2(Z["AR1"] - VF, *cer(W0, GOZ_DIZ, 2600, 8)), K2(Z["NEH"], *cer(W0, GOZ_DIZ, 3100, 6))], elde=0.22, kamL=True)
+plan("P5", Z["AR1"] - VF, tip="3d", kam=[K2(Z["AR1"] - VF, *cer(W0, GOZ_DIZ, 2600, -14)), K2(Z["NEH"], *cer(W0, GOZ_DIZ, 3100, -12))], elde=0.22, kamL=True)
 # P6 yakın, bir ölçek sıkı: "Ne halısı?"
 plan("P6", Z["NEH"] - VF, tip="3d", kam=[K2(Z["NEH"] - VF, *cer(W0, GOZ_DIZ, 3500, 4)), K2(Z["AR2"], *cer(W0, GOZ_DIZ, 3600, 4))], elde=0.3)
 # P7 çok geniş sabit: sonsuz koridorda minicik Ece; hoparlör sesi koridorda yankılanır
 P7KAM = kam(1.1, 1.75, 2.9, 0.25, 0.75, -4.1, 46)
 plan("P7", Z["AR2"] - VF, tip="3d", kam=[K2(Z["AR2"] - VF, *P7KAM)], elde=0.0)
 # P8 yakın: öfke + yalvarış
-plan("P8", Z["LA"] - VF, tip="3d", kam=[K2(Z["LA"] - VF, *cer(W0, GOZ_DIZ, 3200, -10)), K2(Z["AR3"], *cer(W0, GOZ_DIZ, 3400, -10))], elde=0.35)
+plan("P8", Z["LA"] - VF, tip="3d", kam=[K2(Z["LA"] - VF, *cer(W0, GOZ_DIZ, 3200, -24)), K2(Z["AR3"], *cer(W0, GOZ_DIZ, 3400, -24))], elde=0.35)
 # P9 yakın: telefonu yüzünden uzaklaştırıp ekrana inanamayarak bakar
-plan("P9", Z["AR3"] - VF, tip="3d", kam=[K2(Z["AR3"] - VF, *cer(W0, GOZ_DIZ, 2700, 22)), K2(Z["KIR"], *cer(W0, GOZ_DIZ, 3100, 20))], elde=0.25, kamL=True)
+plan("P9", Z["AR3"] - VF, tip="3d", kam=[K2(Z["AR3"] - VF, *cer(W0, GOZ_DIZ, 2700, -40)), K2(Z["KIR"], *cer(W0, GOZ_DIZ, 3100, -38))], elde=0.25, kamL=True)
 # P10a insert kırmızı tuş
 plan("P10a", Z["KIR"], tip="el", sahne="kirmizi", kam=[K2(Z["KIR"], *kam(0.36, 0.55, -3.2, 0.36, 0.0, -3.9, 60))], bgBlur=[[0, 14]])
 # P10b profil yakın: telefona "Ğaaaa!", çığlık koridorda yankılanıp söner
-plan("P10b", Z["GA"] - VF, tip="3d", kam=[K2(Z["GA"] - VF, *cer(W0, GOZ_DIZ, 3300, -62)), K2(Z["TUS"], *cer(W0, GOZ_DIZ, 3150, -60))], elde=0.45)
+plan("P10b", Z["GA"] - VF, tip="3d", kam=[K2(Z["GA"] - VF, *cer(W0, GOZ_DIZ, 3300, -46)), K2(Z["TUS"], *cer(W0, GOZ_DIZ, 3150, -44))], elde=0.45)
 # P11 omuz üstü: tuş takımı "1", "1"
 plan("P11", Z["TUS"], tip="el", sahne="tus", kam=[K2(Z["TUS"], *kam(0.25, 1.0, -4.3, 0.3, 0.0, -2.8, 60))], bgBlur=[[0, 12]])
 # P12 insert el: kum (alçak açı, altta halı)
@@ -190,20 +201,26 @@ plan("P13a", Z["AG"] - VF, tip="3d", kam=[K2(Z["AG"] - VF, *cer(W0, GOZ_DIZ, 350
 plan("P13b", Z["GEN13"], tip="3d", kam=[K2(Z["GEN13"], *P7KAM)], elde=0.0)
 # ---------- YALNIZLIK
 plan("AVUC", Z["AVUC"], tip="el", sahne="avuc", kam=[K2(Z["AVUC"], *kam(0.3, 0.5, -3.3, 0.3, 0.0, -3.9, 60))], bgBlur=[[0, 12]])
-plan("KALK", Z["KALK"], tip="3d", kam=[K2(Z["KALK"], *cer(W0, 1.2, 1150, 0, fov=44, yuzY=560)), K2(Z["POVR"], *cer(W0, 1.3, 1150, 0, fov=44, yuzY=520))], elde=0.3, kamL=True)
+plan("KALK", Z["KALK"], tip="3d", kam=[K2(Z["KALK"], *cer(W0, 1.2, 1150, -18, fov=44, yuzY=560)), K2(Z["POVR"], *cer(W0, 1.3, 1150, -16, fov=44, yuzY=520))], elde=0.3, kamL=True)
 plan("POVR", Z["POVR"], tip="3d", ece=False, kam=[K2(Z["POVR"], 0.25, 1.52, -4.1, 40, -2, 0, 62), K2(Z["ECEL"], 0.25, 1.52, -4.1, 58, -2, 0, 62)], elde=0.4, kamL=True)
-plan("ECEL", Z["ECEL"], tip="3d", kam=[K2(Z["ECEL"], *cer(W0, GOZ_AYAK, 2500, 0)), K2(Z["POVL"], *cer(W0, GOZ_AYAK, 2560, 0))], elde=0.35)
+plan("ECEL", Z["ECEL"], tip="3d", kam=[K2(Z["ECEL"], *cer(W0, GOZ_AYAK, 2500, -28)), K2(Z["POVL"], *cer(W0, GOZ_AYAK, 2560, -28))], elde=0.35)
 plan("POVL", Z["POVL"], tip="3d", ece=False, kam=[K2(Z["POVL"], 0.25, 1.52, -4.1, -10, -2, 0, 62), K2(Z["KIMSE0"], 0.25, 1.52, -4.1, -28, -2, 0, 62)], elde=0.4, kamL=True)
 plan("KIMSE", Z["KIMSE0"], tip="3d", kam=[K2(Z["KIMSE0"], *cer(W0, GOZ_AYAK, 2150, 6)), K2(Z["DON"], *cer(W0, GOZ_AYAK, 2450, 6))], elde=0.2, kamL=True)
 # ters açı: hapşırığın geldiği −z yönünden; Ece arkasını dönmüş, kameraya (sese) bakar
-plan("DON", Z["DON"], tip="3d", kam=[K2(Z["DON"], *cer(W0, GOZ_AYAK, 1600, 172)), K2(Z["AYAK"], *cer(W0, GOZ_AYAK, 2000, 172))], elde=0.3, kamL=True)
+plan("DON", Z["DON"], tip="3d", kam=[K2(Z["DON"], *cer(W0, GOZ_AYAK, 1600, 200)), K2(Z["AYAK"], *cer(W0, GOZ_AYAK, 2000, 200))], elde=0.3, kamL=True)
 # yürüyüş: ayak insert -> yan takip -> önden (arka planda tulumlu) -> köşe (geçit)
 _a0, _a1 = yol_pos(Z["AYAK"]), yol_pos(Z["YAN"])
 plan("AYAK", Z["AYAK"], tip="3d", kam=[K2(Z["AYAK"], *kam(_a0[0] - 0.9, 0.2, _a0[1] - 1.5, _a0[0], 0.16, _a0[1], 52)), K2(Z["YAN"], *kam(_a0[0] - 0.95, 0.2, _a0[1] - 1.55, _a1[0], 0.16, _a1[1], 52))], elde=0.3, kamL=True)
 _y0, _y1 = yol_pos(Z["YAN"]), yol_pos(Z["ONY"])
-plan("YAN", Z["YAN"], tip="3d", kam=[K2(Z["YAN"], *cer(_y0, GOZ_AYAK, 1450, 125, fov=42)), K2(Z["ONY"], *cer(_y1, GOZ_AYAK, 1450, 125, fov=42))], elde=0.35, kamL=True)
+_onc = []
+_tt = Z["YAN"]
+while _tt < Z["ONY"] + 0.01:
+    _p = yol_pos(min(_tt, Z["HEY"]))
+    _onc.append(K2(_tt, *cer(_p, GOZ_AYAK, 1700, YON_YURU1 - 180 + 28, fov=42)))
+    _tt += 0.25
+plan("YAN", Z["YAN"], tip="3d", kam=_onc, elde=0.3, kamL=True)
 # önden yakın: "Hey!"de durur, "Ya!"da gevşer
-plan("ONY", Z["ONY"], tip="3d", kam=[K2(Z["ONY"], *cer(_DUR, GOZ_AYAK, 2350, 210)), K2(Z["ON"], *cer(_DUR, GOZ_AYAK, 2600, 210))], elde=0.3, kamL=True)
+plan("ONY", Z["ONY"], tip="3d", kam=[K2(Z["ONY"], *cer(_DUR, GOZ_AYAK, 2350, YON_YURU1 - 180 + 38)), K2(Z["ON"], *cer(_DUR, GOZ_AYAK, 2600, YON_YURU1 - 180 + 36))], elde=0.3, kamL=True)
 plan("ON", Z["ON"], tip="3d", siluet=True, kam=[K2(Z["ON"], *kam(-1.75, 1.42, -9.4, -0.15, 1.05, -4.4, 40)), K2(Z["KOSE"], *kam(-1.75, 1.42, -9.45, -0.3, 1.1, -4.6, 40))], elde=0.3, kamL=True)
 # köşe: kamera geçidin içinde, duvarın arkasında sabit (korku sıçratması: sükûnet + erteleme; vuruş aşama 2'de)
 # KOSE: geçidin içinden; köşeyi dönen Ece'yi yavaş pan ile karşılar (soldan girer), son 0,8 sn kamera durur (aşama 2 ifşası için boşluk)
@@ -323,6 +340,19 @@ A(q, "duygu", ohbe, "mutlu"); A(q, "duygu", ohbe + 1.2, "notr")                 
 A(q, "bak", Z["KEND"] + 0.3, 0.05, 0.75, 0.02); A(q, "bak", Z["KOSE"] - 0.4, -0.4, 0.3, -0.04)
 # yürüyüş: temkinli ama umutlu; "Hey!"de durur, "Ya!"dan sonra devam
 q["yuru"] = [[Z["YUR"], Z["HEY"] + 0.1], [Z["YA"] + 0.6, SON]]
+# GÖVDE YÖNÜ (Karakter3D otomatik görünüş): gövde = hareket/ilgi yönü. Sese dönüş kesmede (KIMSE -> DON) olur; baş 0,2 sn önden gider
+# (KIMSE'nin son anında baş omzun üstünden arkaya döner). Yürüyüşe geçerken ağırlık aktarımıyla 0,6 sn'de yola döner; köşede 0,7 sn'de.
+q["govdeYon"] = [[0, round(YON_DIZ + 360, 1)], [Z["DON"] - 0.02, round(YON_DIZ + 360, 1)], [Z["DON"], YON_SES + 360],
+                 [Z["YUR"], YON_SES + 360], [Z["YUR"] + 0.6, round(YON_YURU1 + 360, 1)], [Z["YA"] + 0.6, round(YON_YURU1 + 360, 1)],
+                 [Z["YA"] + 1.2, round(YON_YURU2 + 360, 1)], [Z["KOSE"] + 0.2, round(YON_YURU2 + 360, 1)], [Z["KOSE"] + 0.9, round(YON_KOSE + 360, 1)]]
+# KORKU DURUŞU: kollar gövdeye yakın, eller kendine dokunur. Ayağa kalkınca sol el sağ kolu (dirseğin üstü) tutar; bağırmadan önce bırakır;
+# yürürken sol el yine sağ ön kolu kavrar (kol sallanmaz), "Ya!"dan sonra (rahatlama) bırakır.
+KOL_TUT = (58, -455)
+H.jest(q, "elL", Z["ECEL"] - 0.1, H.GEVSEK_L, KOL_TUT, sure=0.45)
+H.jest(q, "elL", Z["KIMSE0"] - 0.05, KOL_TUT, H.GEVSEK_L, sure=0.35)
+H.jest(q, "elL", Z["YUR"] + 0.3, H.GEVSEK_L, KOL_TUT, sure=0.5)
+H.jest(q, "elL", Z["YA"] + 0.35, KOL_TUT, H.GEVSEK_L, sure=0.6)
+q["kolSabit"] = [[Z["YUR"], Z["YA"] + 0.95]]   # kolunu tutarken kol sallanmaz; rahatlayınca doğal salınım
 A(q, "bak", Z["YUR"], 0, 0.2, 0)
 # konuşma: manifest ağız işaretleri (sahne zamanı)
 q["konus"] = [{"t": R3(Z[ad] + 0.0), "cues": MAN[r]["mouth"]} for ad, r in LINES if r.startswith("E_")]
