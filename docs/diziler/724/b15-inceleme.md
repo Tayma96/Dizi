@@ -88,3 +88,8 @@ Kapsam büyük olduğu için iş üç aşamada yapılır. Her aşama kontak sayf
     | hapşıran | Yunus C | `aB3kjBYXGX3jTKxg1bsE` |
     | "Çok yaşa" | Nazmi Cem | `xqO6WRAnejFhRL0H6VSW` |
 - **Dosyalar:** tüm denemeler `public/voice/724-16-ses/takes/` klasöründe. Seçilenler `gelen/` klasöründen `ice-aktar` ile içeri alınır.
+
+## 8. Kullanıcı düzeltmesi 2 (7 Aralık 2026)
+- Uzak ses kaydı KALIR (önceki 'iptal' yanlış anlamaydı; dosyalar geri yüklendi). Kullanıcı bu konunun tekrar tekrar hatırlatılmasını istemiyor.
+- Hapşırık + "Çok yaşa" beğenildi: **bayılmadan sonraki sahnede** (havuz odası, 124–129 sn arası deadpan tutuş) kullanılır; havuz akustiğiyle (fayans, ıslak, uzun yankı) yeniden işlenir.
+- 37–50: uzak kayıt + Ece'nin kendi kendine konuşması (yeni replik, kayıtla alay etmeyen).

@@ -102,6 +102,13 @@
      "emotion": "notr",
      "text": "Aaaaaaaa!",
      "tags": "[screaming]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "Biri bağırıyor... Oh be. Normal insanlar.",
+     "tags": "[nervous, relieved whisper]"
     }
    ]
   },
