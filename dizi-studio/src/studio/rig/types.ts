@@ -297,6 +297,14 @@ export type Look = {
   karMaske?: string;
   /** 7/24 B15: koruyucu başlık (kapüşon başı tamamen sarar, yüz yok): kumaş rengi, bant rengi, vizör rengi, filtre yanı (1 sağ, -1 sol) */
   koruyucu?: { renk: string; golge: string; bant: string; vizor?: string; filtre?: 1 | -1 };
+  /** 7/24 B15 (genel "tekinsiz insan" yüz parametre seti; rig/tekinsiz.tsx): her parça doğru adlandırılmış ama yanlış yapılmış.
+   *  gozKapak 0..1 (kapağın göz küresini örtme payı; düşük = pörtlek), gozBuyuk (göz akı ölçeği), bebek (göz bebeği/iris oranı; 0,12 = kalem ucu),
+   *  gozFark (bir gözün yükseklik farkı, rig birimi), agizGen (ağız çizgisinin yarı genişliği; 86 = kulaktan kulağa), dis "kare" | "yok",
+   *  kasY (kaş yüksekliği, 0 = normal yer, + = alnın ortasına), filtrum false (burun-dudak çukuru yok), esitParmak (eşit boy, tırnaksız el),
+   *  kirpmaz (hiç göz kırpmaz), kayikDugme (gömlek bir kayık iliklenmiş), kapaliCep (dikişi kapalı cep), saatAyar [akrep, yelkovan] (saat; saniye ibresi yok). */
+  tekinsiz?: { gozKapak?: number; gozBuyuk?: number; bebek?: number; gozFark?: number; agizGen?: number; dis?: "kare" | "yok"; kasY?: number; filtrum?: boolean; esitParmak?: boolean; kirpmaz?: boolean; kayikDugme?: boolean; kapaliCep?: boolean; saatAyar?: [number, number] };
+  /** kısa kollu (gömlek vb.): üst kol kumaş, ön kol ten (IK kollarda da) */
+  kisaKol?: boolean;
   /** eldiven rengi (eller bu renkte) */
   eldiven?: string;
   /** makyaj */
@@ -425,6 +433,8 @@ export type Pose = {
   /** 7/24 B15 koruyucu vizör: karşıdaki kişinin küçük, eğri yansıması (0..1 görünürlük); yansıyanın renkleri Look'tan değil sabit (saç/üst/alt) */
   vizorYansima?: number;
   vizorKisi?: { sac: string; ten: string; ust: string; alt: string; x?: number };
+  /** 7/24 B15 tekinsiz: alt çene menteşe gibi açılır 0..1 (hece hece kıpırdamaz) */
+  cene?: number;
   /** 7/24 B15: sırt görünüşü (yalnız yüzü kapalı karakterlerde: koruyucu başlık): vizör/filtre/önden ayrıntılar yerine sırt */
   sirt?: boolean;
   /** Kırmızı Düğme: kask vizöründe kayan yansımanın yatay kayması (px) */

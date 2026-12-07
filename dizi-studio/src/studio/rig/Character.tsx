@@ -5,6 +5,7 @@ import { GESTURES, type FullArm } from "./gestures";
 import { HairBack, HairFront } from "./hair";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
 import { KoruyucuBas, KoruyucuGovde, KoruyucuBacak } from "./koruyucu";
+import { TekinsizBas, TekinsizGovde } from "./tekinsiz";
 import { BilekEk, Gobek, TelefonYatay, YuzEk, KulaklikKablo, SacEk, PijamaBacak, Kask, KarMaske, KulakEk, MakyajAlt, MakyajUst, OnBoyun, SirtCanta, SlimeProp, TorsoDugme } from "./dugme";
 
 const SW = 4;
@@ -814,7 +815,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   }
   const shoulderOff = 72 * wx;
   const sleeve = sleeveColor(look);
-  const shortSleeve = SHORT_SLEEVES.has(out.type);
+  const shortSleeve = SHORT_SLEEVES.has(out.type) || !!look.kisaKol;
   const longCoat = LONG_COATS.has(out.type);
 
   const Arm = ({ side, a: a0 }: { side: "l" | "r"; a: FullArm }) => {
@@ -1268,6 +1269,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         ) : null}
         <TorsoDugme look={look} skin={skin} />
         <KoruyucuGovde look={look} sirt={!!pose.sirt} />
+        <TekinsizGovde look={look} />
         {look.earrings && look.hair.style !== "hijab" ? null : null}
       </g>
     );
@@ -1688,6 +1690,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       <KarMaske look={look} dx={dx} uid={uid} />
       <Kask look={look} dx={dx} uid={uid} yansima={pose.kaskYansima ?? 0} />
       <KoruyucuBas look={look} dx={dx} uid={uid} pose={pose} />
+      <TekinsizBas look={look} dx={dx} uid={uid} pose={pose} frame={frame} />
       {pose.yagmur ? (
         <g opacity={Math.min(1, pose.yagmur)}>
           {/* yağmurda ıslanmış baş: tepede damlalar, şakaktan süzülen su, çeneden damlayan damla */}

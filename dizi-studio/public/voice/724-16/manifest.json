@@ -1318,5 +1318,197 @@
    }
   ],
   "kaynak": "elevenlabs-mcp"
+ },
+ "i_60": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/Y_01.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Şşşşşh...",
+  "duration": 2.658,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Şşşşşh...",
+    "start": 0.06,
+    "end": 2.658
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 2.658,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_65": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_12.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Mmmh! Mmmh!",
+  "duration": 1.722,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Mmmh!",
+    "start": 0.06,
+    "end": 0.891
+   },
+   {
+    "w": "Mmmh!",
+    "start": 0.891,
+    "end": 1.722
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "M"
+   },
+   {
+    "t": 0.683,
+    "v": "L"
+   },
+   {
+    "t": 0.891,
+    "v": "X"
+   },
+   {
+    "t": 0.891,
+    "v": "M"
+   },
+   {
+    "t": 1.514,
+    "v": "L"
+   },
+   {
+    "t": 1.722,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_69": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/Y_02.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Durrr gitmee!",
+  "duration": 1.625,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Durrr",
+    "start": 0.06,
+    "end": 0.772
+   },
+   {
+    "w": "gitmee!",
+    "start": 0.772,
+    "end": 1.625
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 0.202,
+    "v": "U"
+   },
+   {
+    "t": 0.345,
+    "v": "L"
+   },
+   {
+    "t": 0.772,
+    "v": "X"
+   },
+   {
+    "t": 0.772,
+    "v": "L"
+   },
+   {
+    "t": 0.914,
+    "v": "I"
+   },
+   {
+    "t": 1.056,
+    "v": "L"
+   },
+   {
+    "t": 1.199,
+    "v": "M"
+   },
+   {
+    "t": 1.341,
+    "v": "E"
+   },
+   {
+    "t": 1.625,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_73": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_13.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Aaaaaaaa!",
+  "duration": 1.411,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Aaaaaaaa!",
+    "start": 0.06,
+    "end": 1.411
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "A"
+   },
+   {
+    "t": 1.411,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_77": {
+  "file": "ses/b15/uzak_hapsu_havuz.wav",
+  "text": "Hapşuuu! Çok yaşa.",
+  "duration": 3.7,
+  "words": [
+   {
+    "w": "Hapşuuu!",
+    "start": 0.0,
+    "end": 1.76
+   },
+   {
+    "w": "Çok",
+    "start": 2.31,
+    "end": 2.8
+   },
+   {
+    "w": "yaşa.",
+    "start": 2.8,
+    "end": 3.7
+   }
+  ]
  }
 }

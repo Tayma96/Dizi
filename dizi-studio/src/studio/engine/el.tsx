@@ -46,12 +46,18 @@ export const EL_POZ: Record<string, ElPoz> = {
 };
 
 /* anatomi (u) */
-const KOK: V2[] = [[-0.36, 1.02], [-0.12, 1.08], [0.12, 1.05], [0.34, 0.96]];   // parmak kökleri (avuç yüzü)
-const BOY = [0.85, 0.94, 0.88, 0.68];
-const GEN = [0.225, 0.235, 0.22, 0.19];
+const KOK0: V2[] = [[-0.36, 1.02], [-0.12, 1.08], [0.12, 1.05], [0.34, 0.96]];   // parmak kökleri (avuç yüzü)
+const BOY0 = [0.85, 0.94, 0.88, 0.68];
+const GEN0 = [0.225, 0.235, 0.22, 0.19];
 const ORAN = [0.46, 0.3, 0.24];
 const FLEKS = [55, 75, 45];
 const D2R = Math.PI / 180;
+/** TEKİNSİZ EL (yaratık; insan elinin bilinçli zıddı): beş parmak AYNI boyda, aynı kalınlıkta, tırnaksız; kökler tek hizada;
+ *  boğum kırışıkları birbirinin kopyası, avuç çizgisi yok. <ElAnatomik esit /> ya da <ElTip.Provider value={{ esit: true }}> (rig kolları). */
+export const ElTip = React.createContext<{ esit?: boolean }>({});
+const KOK_E: V2[] = [[-0.36, 1.05], [-0.12, 1.05], [0.12, 1.05], [0.36, 1.05]];
+const BOY_E = [0.86, 0.86, 0.86, 0.86];
+const GEN_E = [0.215, 0.215, 0.215, 0.215];
 
 type Parca = { noktalar: V2[]; gen: number[]; ust?: boolean; tirnak?: boolean; tirnakAci?: number };
 
@@ -114,8 +120,10 @@ let SAY = 0;
 export const ElAnatomik: React.FC<{
   x: number; y: number; aci: number; u: number; ten?: string; golge?: string; tirnak?: string; cizgi?: number; cizgiRenk?: string;
   poz?: string | ElPoz; ayna?: boolean; boy?: number; detay?: 0 | 1; katman?: "hepsi" | "arka" | "bas"; basHedef?: V2;
-  bilek?: number; bilekGen?: number; parmakKiv?: number;
-}> = ({ x, y, aci, u, ten = EL_TEN, golge = EL_GOLGE, tirnak = EL_TIRNAK, cizgi, cizgiRenk = EL_CIZGI, poz = "dogal", ayna = false, boy = 1, detay = 1, katman = "hepsi", basHedef, bilek = 0.5, bilekGen = 0.62, parmakKiv = 0 }) => {
+  bilek?: number; bilekGen?: number; parmakKiv?: number; esit?: boolean;
+}> = ({ x, y, aci, u, ten = EL_TEN, golge = EL_GOLGE, tirnak = EL_TIRNAK, cizgi, cizgiRenk = EL_CIZGI, poz = "dogal", ayna = false, boy = 1, detay = 1, katman = "hepsi", basHedef, bilek = 0.5, bilekGen = 0.62, parmakKiv = 0, esit: esitP }) => {
+  const esit = esitP ?? React.useContext(ElTip).esit ?? false;
+  const KOK = esit ? KOK_E : KOK0, BOY = esit ? BOY_E : BOY0, GEN = esit ? GEN_E : GEN0;
   const idRef = React.useRef(`elA${SAY++}`);
   const id = idRef.current;
   const pz: ElPoz = typeof poz === "string" ? EL_POZ[poz] ?? EL_POZ.dogal : poz;
@@ -159,7 +167,7 @@ export const ElAnatomik: React.FC<{
   const bA = (pz.bas.aci + 10) * D2R, acik = pz.bas.acik ?? 0.6;
   const T1: V2 = [T0[0] - Math.sin(bA) * (0.34 + 0.1 * acik), T0[1] + Math.cos(bA) * (0.34 + 0.1 * acik) * boy];
   let T2: V2, T3: V2;
-  const L1 = 0.33, L2 = 0.28;
+  const L1 = esit ? 0.44 : 0.33, L2 = esit ? 0.4 : 0.28;   // tekinsiz: başparmak da öbürleri kadar uzun
   if (basHedef) {
     T2 = ik2(T1, basHedef, L1, L2, 1);
     const d = Math.hypot(basHedef[0] - T2[0], basHedef[1] - T2[1]) || 1;
@@ -172,7 +180,7 @@ export const ElAnatomik: React.FC<{
     T3 = [T2[0] - Math.sin(a2) * L2 * c2, T2[1] + Math.cos(a2) * L2 * c2 * boy];
   }
   const basMeta = kapsul(T0, T1, 0.36, 0.27);
-  const basParca: Parca[] = [{ noktalar: [T1, T2], gen: [0.265, 0.25] }, { noktalar: [T2, T3], gen: [0.25, 0.225], tirnak: pz.yuz === "sirt" || !!basHedef, tirnakAci: Math.atan2(T3[1] - T2[1], T3[0] - T2[0]) }];
+  const basParca: Parca[] = [{ noktalar: [T1, T2], gen: [0.265, 0.25] }, { noktalar: [T2, T3], gen: [0.25, 0.225], tirnak: !esit && (pz.yuz === "sirt" || !!basHedef), tirnakAci: Math.atan2(T3[1] - T2[1], T3[0] - T2[0]) }];
 
   const parmakYol = parmaklar.flat().filter((p) => !p.ust).map((p) => kapsul(p.noktalar[0], p.noktalar[1], p.gen[0], p.gen[1]));
   const ustYol = parmaklar.flat().filter((p) => p.ust).map((p) => kapsul(p.noktalar[0], p.noktalar[1], p.gen[0], p.gen[1]));
@@ -238,8 +246,8 @@ export const ElAnatomik: React.FC<{
             <ellipse cx={0.02} cy={0.6 * boy} rx={0.22} ry={0.2 * boy} fill={golge} opacity={0.28} filter={`url(#${id}b)`} />
             <ellipse cx={-0.36} cy={0.34 * boy} rx={0.17} ry={0.24 * boy} fill="#fff4ea" opacity={0.3} filter={`url(#${id}b)`} />
             <ellipse cx={0.34} cy={0.42 * boy} rx={0.12} ry={0.26 * boy} fill="#fff4ea" opacity={0.22} filter={`url(#${id}b)`} />
-            {/* avuç çizgileri: kalp, akıl, hayat (ince, soluk) */}
-            <g fill="none" stroke={golge} strokeWidth={0.014} strokeLinecap="round" opacity={0.85} filter={`url(#${id}c)`}>
+            {/* avuç çizgileri: kalp, akıl, hayat (ince, soluk); tekinsiz elde YOK */}
+            <g fill="none" stroke={golge} strokeWidth={0.014} strokeLinecap="round" opacity={esit ? 0 : 0.85} filter={`url(#${id}c)`}>
               <path d={`M 0.47 ${0.8 * boy} C 0.3 ${0.86 * boy} 0.08 ${0.9 * boy} -0.2 ${0.95 * boy}`} />
               <path d={`M -0.5 ${0.76 * boy} C -0.25 ${0.7 * boy} 0.02 ${0.66 * boy} 0.32 ${0.56 * boy}`} />
               <path d={`M -0.48 ${0.74 * boy} C -0.3 ${0.6 * boy} -0.2 ${0.4 * boy} -0.16 ${0.08 * boy}`} />
@@ -295,8 +303,8 @@ export const ElAnatomik: React.FC<{
         </g>
       ) : null}
       {ayrinti}
-      {detay && arka ? tumParca.map((p, i) => (p.tirnak ? tirnakCiz(p, i) : null)) : null}
-      {!detay && arka && !avucYuz ? tumParca.map((p, i) => (p.tirnak ? <circle key={`n${i}`} cx={p.noktalar[1][0] - Math.cos(p.tirnakAci ?? 0) * p.gen[1] * 0.25} cy={p.noktalar[1][1] - Math.sin(p.tirnakAci ?? 0) * p.gen[1] * 0.25} r={p.gen[1] * 0.22} fill={tirnak} opacity={0.9} /> : null)) : null}
+      {detay && arka && !esit ? tumParca.map((p, i) => (p.tirnak ? tirnakCiz(p, i) : null)) : null}
+      {!detay && arka && !avucYuz && !esit ? tumParca.map((p, i) => (p.tirnak ? <circle key={`n${i}`} cx={p.noktalar[1][0] - Math.cos(p.tirnakAci ?? 0) * p.gen[1] * 0.25} cy={p.noktalar[1][1] - Math.sin(p.tirnakAci ?? 0) * p.gen[1] * 0.25} r={p.gen[1] * 0.22} fill={tirnak} opacity={0.9} /> : null)) : null}
       {on ? basParca.map((p, i) => (p.tirnak && detay ? tirnakCiz(p, 100 + i) : null)) : null}
     </g>
   );

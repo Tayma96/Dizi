@@ -23,6 +23,7 @@ import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
 import { kfYay, yaySim } from "./canli";
 import { El, EL_ANATOMIK_POZ, ik, Kol, type V2 } from "./Inserts13";
+import { ElTip } from "./el";
 import { Insert11, type Insert11Kind } from "./Inserts11";
 import { Insert14, type Insert14Kind } from "./Inserts14";
 import { Insert15, type Insert15Kind } from "./Inserts15";
@@ -105,7 +106,20 @@ const ikDogal = (S0: V2, T0: V2, L1: number, L2: number, merkezX: number): { E: 
   }
   return a.E[1] >= b.E[1] ? a : b;
 };
-const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string; elAci?: number; elOlcek?: number; elYaw?: number }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje, elAci, elOlcek = 1, elYaw }) => {
+/** kısa kol (gömlek): üst kolun yarısı kumaş, ağzı bol (B15 tekinsiz) */
+export const Kolluk: React.FC<{ S: V2; E: V2; w: number; renk: string }> = ({ S, E, w, renk }) => {
+  const M: V2 = [S[0] + (E[0] - S[0]) * 0.58, S[1] + (E[1] - S[1]) * 0.58];
+  const a = Math.atan2(M[1] - S[1], M[0] - S[0]), nx = -Math.sin(a) * w * 1.22, ny = Math.cos(a) * w * 1.22;
+  const d = `M ${S[0] + nx * 0.9} ${S[1] + ny * 0.9} L ${M[0] + nx} ${M[1] + ny} L ${M[0] - nx} ${M[1] - ny} L ${S[0] - nx * 0.9} ${S[1] - ny * 0.9} Z`;
+  return (
+    <g>
+      <path d={d} fill={renk} stroke={O} strokeWidth={w * 0.18} strokeLinejoin="round" />
+      <circle cx={S[0]} cy={S[1]} r={w * 1.08} fill={renk} />
+      <path d={`M ${M[0] + nx} ${M[1] + ny} L ${M[0] - nx} ${M[1] - ny}`} stroke="#00000033" strokeWidth={w * 0.3} />
+    </g>
+  );
+};
+const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manset?: string; el: string; poz?: string; ayna?: boolean; oje?: string; elAci?: number; elOlcek?: number; elYaw?: number; kolluk?: string }> = ({ S, E, H, w, renk, manset, el, poz, ayna, oje, elAci, elOlcek = 1, elYaw, kolluk }) => {
   // düz kemikler + yumuşak dirsek: üst kol ve ön kol düz, yalnız dirsek yuvarlatılır (tek eğri "makarna kol" olmaz, boy korunur)
   const l1 = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, l2 = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1;
   const r = Math.min(l1, l2) * 0.28;
@@ -122,6 +136,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
     <g>
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
+      {kolluk ? <Kolluk S={S} E={E} w={w} renk={kolluk} /> : null}
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
       {elYaw !== undefined ? (() => {
         // B13: dik el (başparmak üstte), parmaklar kameraya doğru; elYaw: yukarıdan bakışta dönüş (derece, + = parmaklar ekranın sağına).
@@ -641,7 +656,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,
-        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, vizorYansima: q.vizorYansima ? kfD1(q.vizorYansima, tg, 0) : undefined, vizorKisi: q.vizorKisi, sirt: q.sirt ? (typeof q.sirt === "boolean" ? q.sirt : kfD1(q.sirt, tg, 0) > 0.5) || undefined : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
+        kanSicra: q.kanSicra ? kfD1(q.kanSicra, tg, 0) || undefined : undefined, gozBandi: q.gozBandi ? kfD1(q.gozBandi, tg, 0) || undefined : undefined, mk: q.mk ? kfDuz(q.mk, tg, [0, 0, 0, 0, 0, 0, 0, 0, 0]) : undefined, opucuk: q.opucuk ? kfD1(q.opucuk, tg, 0) : undefined, sacDalga: q.sacDalga ? kfD1(q.sacDalga, tg, 0) : undefined, oksijen: q.oksijen ? kfD1(q.oksijen, tg, 0) : undefined, maskeBugu: q.maskeBugu ? kfD1(q.maskeBugu, tg, 0) : undefined, cene: q.cene ? kfD1(q.cene, tg, 0) : undefined, vizorYansima: q.vizorYansima ? kfD1(q.vizorYansima, tg, 0) : undefined, vizorKisi: q.vizorKisi, sirt: q.sirt ? (typeof q.sirt === "boolean" ? q.sirt : kfD1(q.sirt, tg, 0) > 0.5) || undefined : undefined, sivSik: q.sivSik ? kfD1(q.sivSik, tg, 0) : undefined, sivBeyaz: q.sivBeyaz ? kfD1(q.sivBeyaz, tg, 0) : undefined, sivBitti: q.sivBitti ? kfD1(q.sivBitti, tg, 0) : undefined, basParmak: q.basParmak ? kfD1(q.basParmak, tg, 0) : undefined, krem: q.krem ? (kfD1(q.krem, tg, 0) > 0.5 || undefined) : undefined, legRot: q.bacakRot ? (kfDuz(q.bacakRot, tg, [0, 0]) as [number, number]) : dogalBacak, diz: q.diz ? kfD1(q.diz, tg, 0) || undefined : undefined, isirik: q.isirik ? kfD1(q.isirik, tg, 0) || undefined : undefined,
   };
   const govde = (
     <div style={{ position: "absolute", left, top: top - parmak, transformOrigin: `${200 * S}px ${980 * S}px`, transform: tf }}>
@@ -652,7 +667,8 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
   const badi = look.outfit.type === "badi" || look.outfit.type === "atlet" || look.outfit.type === "elbiseSik" || look.outfit.type === "crop";   // kolsuz: IK kol ten rengi
-  const renk = badi ? look.skin : look.outfit.top, manset = badi ? undefined : look.outfit.topShade;
+  const renk = badi || look.kisaKol ? look.skin : look.outfit.top, manset = badi || look.kisaKol ? undefined : look.outfit.topShade;
+  const KOLLUK = look.kisaKol ? look.outfit.top : undefined;   // kısa kol: üst kolda kumaş
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
   const sideDraw = (side: "L" | "R") => {
     // omuz: rig'in kendi dönüşüm zincirinden (yürüyüş zıplaması, omuz silkme, yaş/boy, diz, sendeleme dahil); kol gövdeden kopmaz
@@ -716,16 +732,18 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 32 * S * k, E[1] - 8 * S * k]; }
         r = { E, H: [hx, hy] };
         kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (KOLLUK) kollar.push(<Kolluk key={`kl${side}`} S={omuz} E={E} w={w} renk={KOLLUK} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
-        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} kolluk={KOLLUK} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;
         const bukum = (Array.isArray(bk) ? basamak<number>(bk as [number, number][], tg, side === "L" ? 1 : -1) : bk ?? (side === "L" ? 1 : -1)) as 1 | -1;
         r = ik(omuz, [hx, hy], L1, L2, bukum);
         kollar.push(<Kol key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        if (KOLLUK) kollar.push(<Kolluk key={`kl${side}`} S={omuz} E={r.E} w={w} renk={KOLLUK} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
@@ -741,8 +759,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
     if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay") ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
-  sideDraw("L");
-  sideDraw("R");
+  // q.kolYokL / q.kolYokR [[t0,t1]]: o yanın kolu çizilmez (kol başka katmanda çiziliyor: ör. başkasının ağzını kapatan el)
+  if (!(q.kolYokL && aralik(q.kolYokL, tg))) sideDraw("L");
+  if (!(q.kolYokR && aralik(q.kolYokR, tg))) sideDraw("R");
   // kirli sepeti sağ kalçada (sağ kol sarar; el sepetin arkasında kalır)
   let sepet: React.ReactNode = null;
   const birak = q.sepetBirak as number[] | undefined;
@@ -844,7 +863,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const [hx2, hy2] = rot([left + 230 * S, top - parmak + 150 * S], [piv[0], piv[1] - parmak], egil);
     kafaE.push(<g key="kafa"><Esya n={kafa} x={hx2} y={hy2} s={S * 1.6} a={-28} /></g>);
   }
-  return { govde, on: <svg viewBox="-600 -200 2280 2320" width={2280} height={2320} style={{ position: "absolute", left: -600, top: -200, overflow: "visible" }}>{sepet}{kulakK}{cepte}{damlaOnce}{kollar}{esyalar}{damla}{kafaE}</svg> };
+  const onSvg = <svg viewBox="-600 -200 2280 2320" width={2280} height={2320} style={{ position: "absolute", left: -600, top: -200, overflow: "visible" }}>{sepet}{kulakK}{cepte}{damlaOnce}{kollar}{esyalar}{damla}{kafaE}</svg>;
+  // tekinsiz karakter (Look.tekinsiz.esitParmak): rig kollarının elleri eşit parmaklı, tırnaksız
+  return { govde, on: look.tekinsiz?.esitParmak ? <ElTip.Provider value={{ esit: true }}>{onSvg}</ElTip.Provider> : onSvg };
 };
 
 /* ------------------------------------------------------------------ sahne */

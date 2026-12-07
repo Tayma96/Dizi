@@ -27,6 +27,14 @@
  *   plan ekleri: bob (m; koşan kameranın adım sekmesi), ortu [[x,z],[x,z]] (geçit pervazları: duvar ötesindeki karakter yalnız geçitten görünür), kisiBlur {ad: [[t,px]]},
  *     karanlik: false (Ece'yi karartma), tip "el" + sahne "anahtar" (eldivenli avuç + anahtarlık insert'i; p.anahtar ile)
  *   anahtar: { el [[t, x, y]] (Ece'nin eli), dus [[t,0..1]] (düşüş), kapan [[t,0..1]] (eldivenin kapanması), acil [[t,0..1]] }
+ *   --- AŞAMA 3 (yaratık, delik, boru, havuz; hepsi genel modüller) ---
+ *   plan.tip "boru": POV boru kaydırağı (Boru3D), kamera boruKam(p.boru.yol, s): plan.s [[t,0..1]], plan.roll [[t,der]], plan.fov
+ *   plan.tip "havuz": havuz odası (HavuzOdasi, p.havuz props); plan.ust true -> p.ust tepeden yatan karakter (DuzKarakter)
+ *   p.ust: { id, q, yer [[t, x, y, size, rotDeg]] } (ekran px; ayak noktası + gövde ortası çevresinde dönüş)
+ *   p.delik: { t, ...Delik3D props } (backrooms duvarındaki ağız; t'den sonra çizilir; duvar alan.ek ile bölünmüş olmalı)
+ *   br.yanik [[x,z,titrek]]: ölü bölgede yanan tek armatür; p.fener.dus: kemerden düşme zamanı; p.fener.isik [[t,x,y,z,guc]]: yanan fenerin noktasal ışığı
+ *   kisiler[].isikW [[t,x,y,z]]: anahtar ışığın dünya noktası (fener alttan); kisiler[].esya {n, t0, t1, d:[dx,dy], s, a}: gövdeye 2D eşya
+ *   p.tutma: { kim, g [[t,0..1]], omuz:[dx,y,dz], agiz:y }: kim'in kolu Ece'nin ağzını kapatır (tekinsiz el, eşit parmaklar)
  * }
  * ===================================================================================== */
 import React from "react";
@@ -44,6 +52,11 @@ import { Telefon2D, YerdekiTelefon, TEL_W, TEL_H, type Ekran } from "./telefon2d
 import { TutanEl, AcikAvuc } from "./el2d";
 import { KumCozulme, kumCozulmeIsik } from "./kum";
 import { prm, kf, kf1, kfL, basamak, nz, type Prm, type V2 } from "./anahtar";
+import { HavuzOdasi, HAVUZ_KARAKTER_ISIK } from "./fps3d/HavuzOdasi";
+import { Boru3D, boruKam } from "./fps3d/Boru3D";
+import { Delik3D } from "./fps3d/Delik3D";
+import { karakter } from "./Inserts16";
+import { Aydinlat } from "./isik";
 
 export type Insert26Kind = "b16_br";
 export const INSERT26_KINDS: Insert26Kind[] = ["b16_br"];
@@ -95,7 +108,9 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   const kir = kf1(tel.kir, t, 0);
 
   // kamera (+ el kamerası nefesi)
-  const kv = (pl.kamL ? kfL : kf)(pl.kam, t, [0, 1.5, 0, 0, 0, 0, 60]);
+  const kv0 = (pl.kamL ? kfL : kf)(pl.kam, t, [0, 1.5, 0, 0, 0, 0, 60]);
+  const bk = pl.tip === "boru" && p.boru ? boruKam(p.boru.yol, kf1(pl.s, t, 0), { roll: kf1(pl.roll, t, 0), fov: (pl.fov as number) ?? 70, pitchEk: (pl.pitchEk as number) ?? 0 }) : null;
+  const kv = bk ? [bk.x, bk.y, bk.z, bk.yaw, bk.pitch, bk.roll, bk.fov] : kv0;
   const el = (pl.elde as number) ?? 0.25;
   const bob = ((pl.bob as number) ?? 0) * Math.abs(Math.sin(t * Math.PI * 3.33));   // koşan kamera: adım sekmesi (m)
   const k: Kam = { x: kv[0], y: kv[1] - bob, z: kv[2], yaw: kv[3] + el * nz(t * 0.7, 1), pitch: kv[4] + el * 0.7 * nz(t * 0.6, 2), roll: kv[5] + el * 0.4 * nz(t * 0.5, 3), fov: kv[6] };
@@ -117,15 +132,28 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   const telYuz = kf1(p.telYuz, t, 0);   // Ece'nin yüzüne vuran ekran ışığı (0..1)
   const sil = kfL(p.siluet, t, [0, 0, 0]);
   // aşama 2: yerleşim ekleri / ölü bölgeler (yalnız br.t'den sonra; aşama 1 aynen kalır)
-  const brV = p.br && t >= (p.br.t ?? 0) ? p.br : null;
+  const brV = p.br3 && t >= (p.br3.t ?? 0) ? p.br3 : p.br && t >= (p.br.t ?? 0) ? p.br : null;   // br3: aşama 3 yerleşimi (sapak uzar, delik)
   const olu = (brV?.olu as BROlu[] | undefined) ?? undefined;
-  const lambalar = React.useMemo(() => (olu ? brLambalar(olu) : undefined), [olu]);
+  const yanik = brV?.yanik as number[][] | undefined;
+  const lambalar = React.useMemo(() => (olu ? brLambalar(olu, yanik) : undefined), [olu, yanik]);
+  const fenIsik = p.fener?.isik && t >= (p.fener.isik[0]?.[0] ?? 999) ? kf(p.fener.isik, t, [0, 0, 0, 0]) : null;
+  const ekIsik2 = fenIsik && fenIsik[3] > 0.001 ? { p: [fenIsik[0], fenIsik[1], fenIsik[2]] as [number, number, number], renk: "#fff0d2", guc: fenIsik[3] } : null;
+  const delik: Prm | null = p.delik && t >= (p.delik.t ?? 0) ? p.delik : null;
   const kova: Prm | null = p.kova ?? null;
 
-  const sahne3d = (
+  const sahne3d = pl.tip === "boru" || pl.tip === "havuz" ? (
+    <AbsoluteFill style={{ filter: `contrast(0.95) saturate(1.02)${bgBlur > 0.05 ? ` blur(${bgBlur.toFixed(2)}px)` : ""}` }}>
+      <Sahne3D k={k} w={W} h={H} pozlama={(pl.pozlama as number) ?? 1.0}>
+        {pl.tip === "boru" ? <Boru3D yol={p.boru.yol} r={p.boru.r} gecis={p.boru.gecis} t={t} s={kf1(pl.s, t, 0)} guc={kf1(pl.guc, t, 1)} /> : <HavuzOdasi t={t} {...(p.havuz ?? {})} />}
+        <BREfekt w={W} h={H} bloom={(pl.bloom as number) ?? 0.2} />
+      </Sahne3D>
+    </AbsoluteFill>
+  ) : (
     <AbsoluteFill style={{ filter: `contrast(0.92) saturate(1.08) brightness(1.05)${bgBlur > 0.05 ? ` blur(${bgBlur.toFixed(2)}px)` : ""}` }}>
       <Sahne3D k={k} w={W} h={H} pozlama={1.0}>
-        <BackroomsGercek kam={{ x: k.x, z: k.z }} t={t} w={W} h={H} ek={ekIsik} alan={brV?.alan} olu={olu} />
+        <BackroomsGercek kam={{ x: k.x, z: k.z }} t={t} w={W} h={H} ek={ekIsik2 ?? ekIsik} alan={brV?.alan} olu={olu} yanik={yanik} />
+        {delik ? <Delik3D {...(delik as unknown as React.ComponentProps<typeof Delik3D>)} t={t} /> : null}
+        {fenIsik && p.fener?.yer && t < (p.fener.kalk ?? 999) ? <Fener3D w={p.fener.yer} /> : null}
         {fenYerde ? <Fener3D w={fenW} /> : null}
         {kova ? <Kova3D w={kova.w} devril={kf1(kova.devril, t, 0)} su={kf1(kova.su, t, 0)} kay={kf(kova.kay, t, [0, 0]) as [number, number]} /> : null}
         <BREfekt w={W} h={H} bloom={0.15} />
@@ -144,11 +172,22 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
     );
   }
 
+  if (pl.tip === "boru" || pl.tip === "havuz") {
+    return (
+      <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+        {sahne3d}
+        {pl.ust && p.ust ? <DuzKarakter u={pl.ustYer ? { ...p.ust, yer: pl.ustYer } : p.ust} t={t} f={f} fps={fps} t0={t0} W={W} H={H} /> : null}
+        {pl.karart ? <AbsoluteFill style={{ background: "#000", opacity: kf1(pl.karart, t, 0) }} /> : null}
+        <BRSonrasi gren={0.05} />
+      </AbsoluteFill>
+    );
+  }
   const kimlik = { ad: (tel.ad as string) ?? "", saat: (tel.saat as string) ?? "" };
   // tulumlular (ve ileride başka kişiler): dünya noktası + görünürlük
   const kisiler = ((p.kisiler as Prm[] | undefined) ?? [])
     .filter((c) => pl.kisiler !== false && kf1(c.gor, t, 1) > 0.5)
-    .map((c) => ({ ad: c.ad as string, id: (c.id as string) ?? "tulumlu", boy: (c.boy as number) ?? 1.8, w: kfL(c.w, t, [0, 0]) as V2, q: c.q as Prm }));
+    .map((c) => ({ ad: c.ad as string, id: (c.id as string) ?? "tulumlu", boy: (c.boy as number) ?? 1.8, w: kfL(c.w, t, [0, 0]) as V2, q: c.q as Prm,
+      isikW: c.isikW ? (kf(c.isikW, t, [0, 0, 0]) as [number, number, number]) : undefined, esya: c.esya as Prm | undefined }));
   const FILM = "contrast(0.92) saturate(1.08) brightness(1.05)";
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
@@ -162,24 +201,99 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
             return (
               <AbsoluteFill key={ad} style={{ filter: FILM }}>
                 <Karakter3D k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} id={c.id} w={c.w} q={c.q} boy={c.boy} blur={kf1(pl.kisiBlur?.[ad], t, 0)} pusId={`brPus16${ad}`}
-                  lambalar={lambalar} ortu={pl.ortu} karanlik={olu ? brKaranlik(c.w[0], c.w[1], olu) : 0} />
+                  lambalar={lambalar} ortu={pl.ortu} karanlik={olu ? brKaranlik(c.w[0], c.w[1], olu) * kf1(pl.karanlikK, t, 1) : 0} anahtarDunya={c.isikW}
+                  ekle={c.esya && t >= c.esya.t0 && t < (c.esya.t1 ?? 999) ? ({ ayak, size }) => (
+                    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><Esya n={c.esya!.n} x={ayak[0] + c.esya!.d[0] * size} y={ayak[1] + c.esya!.d[1] * size} s={(size / 1000) * (c.esya!.s ?? 0.4)} a={c.esya!.a ?? 0} /></svg>
+                  ) : undefined} />
               </AbsoluteFill>
             );
           }
           return (
         <AbsoluteFill key="ECE" style={{ filter: FILM }}>
           <Karakter3D k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} id="ece_crop_etek" w={eceW} q={p.ece} blur={eceBlur} pusId="brPus16"
-            lambalar={lambalar} ortu={pl.ortu} karanlik={olu && pl.karanlik !== false ? brKaranlik(eceW[0], eceW[1], olu) : 0}
+            lambalar={lambalar} ortu={pl.ortu} karanlik={olu && pl.karanlik !== false ? brKaranlik(eceW[0], eceW[1], olu) * kf1(pl.karanlikK, t, 1) : 0}
+            anahtarDunya={p.eceIsikW && t >= p.eceIsikW[0][0] ? (kf(p.eceIsikW, t, [0, 0, 0]) as [number, number, number]) : undefined}
             pratik={{ guc: 0.5 * telYuz }}
-            ekle={t >= (p.fener?.kemer ?? 999) ? ({ ayak, size }) => (
+            ekle={t >= (p.fener?.kemer ?? 999) && t < (p.fener?.dus ?? 999) ? ({ ayak, size }) => (
               // B14 el feneri, sönük, kemere (sağ kalça) sıkıştırılmış
               <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "brightness(0.95)" }}><Esya n="fenerKapali" x={ayak[0] + 0.055 * size} y={ayak[1] - 0.315 * size} s={(size / 1000) * 0.4} a={-10} /></svg>
             ) : undefined} />
         </AbsoluteFill>
           );
         })}
+      {p.tutma && pl.tutma !== false ? <Tutma k={k} W={W} H={H} t={t} u={p.tutma} kisiler={kisiler} eceW={eceW} karanlik={olu ? brKaranlik(eceW[0], eceW[1], olu) * kf1(pl.karanlikK, t, 1) : 0} /> : null}
       <BRSonrasi gren={0.05} />
     </AbsoluteFill>
+  );
+};
+
+/** TEPEDEN YATAN KARAKTER (genel): 2D rig, ekran px yer + dönüş (yatay düzlemde sırtüstü; kamera tepeden bakarken önden görünüş = yatış).
+ *  Su/zemin ışığı HAVUZ_KARAKTER_ISIK; yer [[t, x, y(ayak), size, rot]]. */
+const DuzKarakter: React.FC<{ u: Prm; t: number; f: number; fps: number; t0: number; W: number; H: number }> = ({ u, t, f, fps, t0, W, H }) => {
+  const y = kf(u.yer, t, [540, 1500, 1000, 0]);
+  const kc = karakter(u.id as string, { ...(u.q as Prm), yer: [[0, y[0], y[1], y[2]]] }, t, f, fps, -Math.round(t0 * fps));
+  if (!kc) return null;
+  const cx = y[0], cy = y[1] - 0.41 * y[2];
+  const ks = { ...HAVUZ_KARAKTER_ISIK, anahtar: { ...HAVUZ_KARAKTER_ISIK.anahtar, kaynak: [cx, cy - y[2]] as V2 } };
+  const su = kf1(u.su, t, 0);
+  return (
+    <AbsoluteFill style={{ transform: `rotate(${y[3].toFixed(2)}deg)`, transformOrigin: `${cx}px ${cy}px`, filter: `blur(${kf1(u.blur, t, 0).toFixed(2)}px)` }}>
+      {u.sac ? (
+        // suya yayılan saç: başın çevresinde dalgalı tutamlar (yatışı okutan ana ipucu), çok yavaş salınır
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 15 }, (_, i) => {
+            const hx = cx, hy = y[1] - 0.735 * y[2];
+            const a = ((-78 + (156 * i) / 14) * Math.PI) / 180 + 0.04 * Math.sin(t * 0.9 + i);
+            const L = (0.2 + 0.12 * Math.abs(Math.sin(i * 2.3))) * y[2];
+            const ex = hx + Math.sin(a) * L, ey = hy - Math.cos(a) * L;
+            const mx = hx + Math.sin(a + 0.25 * Math.sin(i * 1.7 + t * 0.6)) * L * 0.55, my = hy - Math.cos(a + 0.25 * Math.sin(i * 1.7 + t * 0.6)) * L * 0.55;
+            return <path key={i} d={`M ${hx} ${hy} Q ${mx} ${my} ${ex} ${ey}`} stroke={u.sac as string} strokeWidth={(0.028 - 0.0008 * Math.abs(i - 7)) * y[2]} strokeLinecap="round" fill="none" opacity={0.92} />;
+          })}
+        </svg>
+      ) : null}
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H }}>
+        <Aydinlat isik={ks} merkez={[cx, cy]} boy={y[2]} t={t}>{kc.govde}</Aydinlat>
+        {kc.on ? <Aydinlat isik={ks} merkez={[cx, cy]} boy={y[2]} t={t}>{kc.on}</Aydinlat> : null}
+      </div>
+      {su > 0.01 ? (
+        // sığ su: gövdenin kenarına vuran ince menisküs parıltısı (yalnız kenar; hale DEĞİL)
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.5 * su }}>
+          {[-1, 1].map((k) => <path key={k} d={`M ${cx + k * 0.115 * y[2]} ${cy - 0.3 * y[2]} Q ${cx + k * 0.15 * y[2]} ${cy} ${cx + k * 0.09 * y[2]} ${cy + 0.38 * y[2]}`} stroke="#f2ffff" strokeWidth={0.004 * y[2]} fill="none" strokeDasharray={`${0.03 * y[2]} ${0.02 * y[2]}`} strokeDashoffset={t * 40} />)}
+        </svg>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** TUTMA (genel): arkadaki kişinin kolu öndeki kişinin ağzını kapatır. Kol omuzdan ağza (ten, kısa kol), el ağızda (tekinsiz: eşit parmak).
+ *  u = { kim, g [[t,0..1]], omuz [dx, y, dz] (kim'in ayağına göre dünya), agiz y (Ece ağız yüksekliği m), titre px } */
+const Tutma: React.FC<{ k: Kam; W: number; H: number; t: number; u: Prm; kisiler: { ad: string; w: V2 }[]; eceW: V2; karanlik: number }> = ({ k, W, H, t, u, kisiler, eceW, karanlik }) => {
+  const g = kf1(u.g, t, 0);
+  const c = kisiler.find((x) => x.ad === u.kim);
+  if (g < 0.02 || !c) return null;
+  const P = izdus(k, W, H);
+  const om = (u.omuz as number[]) ?? [0.18, 1.4, 0.05];
+  const a = P([c.w[0] + om[0], om[1], c.w[1] + om[2]]);
+  const m = P([eceW[0], (u.agiz as number) ?? 1.45, eceW[1]]);
+  const ayak = P([eceW[0], 0, eceW[1]]), tepe = P([eceW[0], 1.62, eceW[1]]);
+  if (a.d < 0.1 || m.d < 0.1) return null;
+  const sz = ayak.s[1] - tepe.s[1];
+  const tr = ((u.titre as number) ?? 0) * kf1(u.titreG, t, 0);
+  const mx = m.s[0] + tr * nz(t * 13, 7), my = m.s[1] + tr * nz(t * 11, 8);
+  // dirsek: omuz-ağız arası, aşağı sarkık
+  const ex = a.s[0] + (mx - a.s[0]) * 0.45, ey = Math.max(a.s[1], my) + sz * 0.1;
+  const tx = a.s[0] + (ex - a.s[0]) * g, ty = a.s[1] + (ey - a.s[1]) * g;
+  const hx = ex + (mx - ex) * g, hy = ey + (my - ey) * g;
+  const aci = (Math.atan2(hy - ey, hx - ex) * 180) / Math.PI;
+  const kol = sz * 0.05;
+  const kr = Math.max(0, Math.min(1, karanlik));
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0, filter: `brightness(${(1 - 0.85 * kr).toFixed(3)})` }}>
+      <path d={`M ${a.s[0]} ${a.s[1]} L ${tx} ${ty} L ${hx} ${hy}`} stroke="#3d2a20" strokeWidth={kol + 5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${a.s[0]} ${a.s[1]} L ${tx} ${ty} L ${hx} ${hy}`} stroke="#e3ae88" strokeWidth={kol} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${tx} ${ty} L ${hx} ${hy}`} stroke="#cf9a76" strokeWidth={kol * 0.35} fill="none" strokeLinecap="round" opacity={0.6} transform={`translate(0 ${kol * 0.22})`} />
+      <ElAnatomik x={hx - Math.cos((aci * Math.PI) / 180) * sz * 0.03} y={hy} aci={(mx > a.s[0] ? 0 : 180) + (aci > 90 || aci < -90 ? -1 : 1) * 8} u={sz * 0.048} poz="bitisik" esit ten="#e3ae88" golge="#c08a68" detay={1} ayna={mx < a.s[0]} />
+    </svg>
   );
 };
 

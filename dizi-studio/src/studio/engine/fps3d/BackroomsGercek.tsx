@@ -99,7 +99,9 @@ gl_FragColor.rgb *= oluK;
 #endif`);
 };
 
-export const brArmatur = (olu?: BROlu[]): Armatur[] => {
+/** yanik [[x, z, titrek 0|1]]: ölü bölge içinde bile YANAN armatür (en yakın yuva): karanlık şeritte tek lamba (girinti vb.) */
+export type BRYanik = number[];
+export const brArmatur = (olu?: BROlu[], yanik?: BRYanik[]): Armatur[] => {
   const r = tohum(3131), a: Armatur[] = [];
   let i = 0;
   for (let gx = -8; gx <= 8; gx++) for (let gz = -13; gz <= 1; gz++) {
@@ -114,6 +116,7 @@ export const brArmatur = (olu?: BROlu[]): Armatur[] => {
   const s = yakin(4.5, -7.5); s.sonuk = true;
   // ölü bölge: baştan sönük (hiç yanmamış); titreme yok
   for (const o of olu ?? []) for (const l of a) if (icinde(o, l.x, l.z)) { l.sonuk = true; l.titrek = false; }
+  for (const y of yanik ?? []) { const l = yakin(y[0], y[1]); l.sonuk = false; l.titrek = !!y[2]; l.yas = Math.max(l.yas, 0.6); }
   return a;
 };
 
@@ -156,14 +159,16 @@ export type BRGProps = {
   alan?: BRAlan;
   /** ölü armatür bölgeleri */
   olu?: BROlu[];
+  /** ölü bölgede yanan tek tük armatürler [[x,z,titrek]] */
+  yanik?: BRYanik[];
 };
 
-export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek, alan, olu }: BRGProps) => {
-  const alanK = JSON.stringify(alan ?? null), oluK = JSON.stringify(olu ?? null);
+export const BackroomsGercek = ({ kam, t, w, h, guc = 1, bloom = 0.15, ek, alan, olu, yanik }: BRGProps) => {
+  const alanK = JSON.stringify(alan ?? null), oluK = JSON.stringify([olu ?? null, yanik ?? null]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const D = useMemo(() => brYerlesim(alan), [alanK]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const A = useMemo(() => brArmatur(olu), [oluK]);
+  const A = useMemo(() => brArmatur(olu, yanik), [oluK]);
   const U = useMemo(oluU, []);
   U.uOluN.value = Math.min(4, olu?.length ?? 0);
   (olu ?? []).slice(0, 4).forEach((o, i) => { U.uOlu.value[i].set(Math.min(o[0], o[2]), Math.min(o[1], o[3]), Math.max(o[0], o[2]), Math.max(o[1], o[3])); U.uOluP.value[i].set(o[4] ?? 0.06, o[5] ?? 1.2); });

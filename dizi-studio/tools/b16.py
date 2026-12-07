@@ -710,6 +710,187 @@ ANAHTAR = {"acil": [[0, 0], [R3(ta + 0.15), 0], [R3(ta + 0.6), 1]],
            "kapan": [[0, 0], [R3(ta + 1.15), 0], [R3(ta + 1.5), 1]],
            "avuc": [556, 1290]}
 
+# ================================================================ AŞAMA 3 (SON2 → SON3): TUTAN (tekinsiz insan), DELİK, BORU, HAVUZ ODASI
+# Ana oturum, 7 Aralık 2026 (görüntü yönetmeni aşama 3 modüllerini yazdı: tekinsiz.tsx, Delik3D, Boru3D, HavuzOdasi; burada yalnız kurgu).
+# Geometri: sapak (x −18,2..−16,4) güneye 22,5'e kadar uzatıldı; sonunda kare delik (x −17,6..−17,0, halı hizası). Tutan batı duvarının dibinde.
+# KAMERALAR HEP GÜNEYDE (Ece güneye koşar: yüzü kameraya, hareket yönü = gövde yönü).
+Z["CK"] = SON2                                           # yana çekiş (karanlıktan kol)
+Z["SS"] = R3(Z["CK"] + 2.0)                              # "Şşşşşh..." (kulağın dibinde)
+Z["BAK"] = R3(Z["SS"] + 3.15)                            # yavaşça döner: önce göz, sonra baş
+Z["IFS"] = R3(Z["BAK"] + 1.9)                            # ifşa: tek dolly zoom, ayna yutkunma
+Z["CIR"] = R3(Z["IFS"] + 2.5)                            # çırpınma ("Mmmh! Mmmh!")
+Z["FEN"] = R3(Z["CIR"] + 1.2)                            # fener kemerden düşer, halıya vurup yanar
+Z["KUR"] = R3(Z["CIR"] + 2.15)                           # kurtulur, güneye fırlar
+Z["DUR"] = R3(Z["KUR"] + 1.05)                           # "Durrr gitmee!" (yanan feneri göğsüne bastırmış)
+Z["DLK"] = R3(Z["DUR"] + soz_sonu("Y_02") + 0.15)        # POV: delik (tek çarpma zumu)
+Z["GIR"] = R3(Z["DLK"] + 0.75)                           # tünelin içinden: koşar, oturur, kayar
+Z["AA"] = R3(Z["GIR"] + 1.2)                             # "Aaaaaaaa!"
+Z["BORU"] = R3(Z["AA"] + 0.2)                            # POV boru (zifiri; kâğıttan fayansa)
+Z["HV"] = R3(Z["BORU"] + 3.3)                            # havuz odası: boş, sessiz
+Z["FIR"] = R3(Z["HV"] + 0.95)                            # tepeden: delikten fırlar, suda döne döne kayar
+Z["BONK"] = R3(Z["FIR"] + 1.2)                           # başı fayansa: bonk, fayans çatlar
+Z["HAP"] = R3(Z["BONK"] + 2.1)                           # uzaktan hapşırık + "Çok yaşa." (kullanıcı: bayıldıktan sonra)
+Z["ZIL"] = R3(Z["HAP"] + 5.5)                            # suyun altından gibi: kancadaki zil (boğuk)
+SON3 = R3(Z["ZIL"] + 3.3)
+LINES += [("SS", "Y_01"), ("MM", "E_12"), ("DUR", "Y_02"), ("AA", "E_13"), ("HAP", "HAP")]
+Z["MM"] = R3(Z["CIR"] + 0.1)
+DIS["HAP"] = {"file": "ses/b15/uzak_hapsu_havuz.wav", "dur": 5.7, "text": "Hapşuuu! Çok yaşa.", "zaman": [(0.0, 1.76), (2.31, 2.8), (2.8, 3.7)]}
+
+TY = (-17.95, -17.85)      # Tutan (batı duvarının dibi, karanlık girinti)
+EY = (-17.62, -18.12)      # Ece çekildiği yer (Tutan'ın önünde-sağında; sırtı ona)
+DLKW = (-17.3, -22.5)      # delik (sapağın güney ucu)
+FENY = (-17.48, -18.42)    # halıya düşen fener
+BR3 = {"t": R3(SON2 - 0.01),
+       "alan": {"bos": [[-18.15, -16.45, -22.45, -19.5]],
+                "ek": BR["alan"]["ek"] + [[-18.2, -19.8, -18.2, -22.5], [-16.4, -19.6, -16.4, -22.5], [-18.2, -22.5, -17.6, -22.5], [-17.0, -22.5, -16.4, -22.5]]},
+       # sapak: karanlık ama zifiri değil; tek yanan armatür güneyde (yüzlere 3/4 önden düşer)
+       "olu": [BR["olu"][0], [-21.0, -23.5, -15.3, -12.4, 0.07, 1.0]], "yanik": [[-16.8, -19.2, 0]]}
+DELIK = {"t": R3(SON2 - 0.01), "w": list(DLKW), "yon": [0, 1], "gen": 0.6, "yuk": 0.62, "taban": 0, "derin": 2.6, "egim": 0.55, "kaplama": "kagit", "guc": 1.0, "su": 1}
+
+# ---------- ECE (aşama 3)
+q["kos"][-1][1] = R3(Z["CK"] + 0.5)
+q["kos"] += [[R3(Z["KUR"] + 0.3), R3(Z["KUR"] + 1.2)], [Z["GIR"], R3(Z["GIR"] + 0.5)]]
+YOL += [(R3(Z["CK"] + 0.5), -17.15, -17.95), (R3(Z["CK"] + 0.78), *EY), (R3(Z["KUR"] + 0.15), *EY),
+        (R3(Z["KUR"] + 0.45), -17.35, -18.75), (R3(Z["KUR"] + 1.2), -16.95, -20.9),
+        (R3(Z["GIR"] - 0.01), -17.1, -20.6), (R3(Z["GIR"] + 0.5), -17.28, -21.75), (R3(Z["GIR"] + 1.15), -17.3, -22.3)]
+A(q, "duygu", Z["CK"] + 0.55, "sok"); A(q, "nefes", Z["CK"] + 0.55, 1.8)
+A(q, "duygu", Z["SS"] + 0.3, "korkmus")
+# eller Tutan'ın bileğinde (ağzındaki eli çekmeye çalışmaz: donmuş)
+H.jest(q, "elL", Z["CK"] + 0.62, H.GEVSEK_L, (-70, -640), sure=0.22); H.jest(q, "elR", Z["CK"] + 0.66, H.GEVSEK_R, (80, -650), sure=0.22)
+A(q, "elPozL", Z["CK"] + 0.7, "tut"); A(q, "elPozR", Z["CK"] + 0.7, "tut")
+# fısıltı: gözler yana kayar (kulağın dibindeki sese), yutkunur; yardım ediyor sanır: omuzlar düşer, gözler bir an kapanır
+A(q, "bak", Z["SS"] - 0.1, 0, 0, 0); A(q, "bak", Z["SS"] + 0.25, 0.55, 0.02, 0)
+A(q, "yutkun", Z["SS"] + 1.0, 0); A(q, "yutkun", Z["SS"] + 1.15, 1); A(q, "yutkun", Z["SS"] + 1.35, 0)
+A(q, "nefes", Z["SS"] + 2.2, 1.8); A(q, "nefes", Z["SS"] + 2.5, 0.7); A(q, "nefes", Z["BAK"], 1.0)
+A(q, "duygu", Z["SS"] + 2.35, "yorgun"); A(q, "goz", Z["SS"] + 2.35, 0); A(q, "goz", Z["SS"] + 2.5, 0.85); A(q, "goz", Z["SS"] + 2.95, 0.85); A(q, "goz", Z["SS"] + 3.1, 0)
+A(q, "egil", Z["SS"] + 2.3, 0); A(q, "egil", Z["SS"] + 2.6, 1.2); A(q, "egil", Z["IFS"], 1.2); A(q, "egil", Z["IFS"] + 0.3, -0.8)
+# yavaş dönüş: önce göz (yüze), sonra baş; rahatlama yüzünde donar
+H.don(q, Z["BAK"] + 0.1, (0.0, 0.02, 0.0), (0.85, 0.12, 0.75), sure=1.1)
+A(q, "duygu", Z["BAK"] + 1.0, "saskin"); A(q, "duygu", Z["IFS"] + 0.15, "sok")
+A(q, "yutkun", Z["IFS"] + 0.6, 0); A(q, "yutkun", Z["IFS"] + 0.75, 1); A(q, "yutkun", Z["IFS"] + 0.95, 0)
+A(q, "nefes", Z["IFS"] + 1.2, 1.0); A(q, "nefes", Z["IFS"] + 1.5, 2.2)
+# çırpınma: tekmeler, kıvranma (ayak noktası titrer), eller bileği iter
+A(q, "duygu", Z["CIR"], "korkmus")
+for i, tt in enumerate([0.0, 0.22, 0.45, 0.63, 0.88, 1.1, 1.36, 1.6, 1.85]):
+    s_ = 1 if i % 2 else -1
+    A(q, "elL", Z["CIR"] + tt, -70 + 35 * s_, -640 + 30 * s_); A(q, "elR", Z["CIR"] + tt + 0.08, 80 - 35 * s_, -650 - 25 * s_)
+    A(q, "tilt", Z["CIR"] + tt, 7 * s_)
+    YOL.append((R3(Z["CIR"] + tt + 0.1), EY[0] + 0.05 * s_, EY[1] - 0.03 * (i % 3)))
+A(q, "tilt", Z["KUR"] + 0.1, 0)
+YOL.sort(key=lambda r: r[0])
+H.jest(q, "elL", Z["KUR"] + 0.15, (-70, -640), H.GEVSEK_L, sure=0.25); H.jest(q, "elR", Z["KUR"] + 0.15, (80, -650), H.GEVSEK_R, sure=0.25)
+A(q, "elPozL", Z["KUR"] + 0.2, "rahat"); A(q, "elPozR", Z["KUR"] + 0.2, "rahat")
+# deliğe: oturur gibi, ayaklar önde (çocuk kaydırağı)
+A(q, "yerOtur", Z["GIR"] + 0.45, 0); A(q, "yerOtur", Z["GIR"] + 0.72, 1)
+A(q, "duygu", Z["GIR"], "korkmus")
+
+# ---------- TUTAN (genel karakter tipi "tekinsiz"): kıpırtısız; Ece'yi taklit eder (yutkunma yarım sn geç); gülümsemesi hiç bozulmaz
+qy = H.karakter("tekinsiz", dogal=0.4)
+qy["govdeYon"] = [[0, 360.0], [R3(Z["KUR"] + 0.3), 360.0], [R3(Z["KUR"] + 0.9), 372.0]]
+qy["kolYokR"] = [[R3(Z["CK"] + 0.4), R3(Z["KUR"] + 0.12)]]
+A(qy, "bak", 0, 0.45, 0.05, 0.25)                         # gözler Ece'de kilitli (bebekler minicik, kıpırtısız)
+A(qy, "bak", Z["IFS"] - 0.2, 0.45, 0.05, 0.25); A(qy, "bak", Z["IFS"] + 0.2, 0.08, 0.02, 0.0)   # ifşada kameraya (Ece'nin yüzüne) döner
+A(qy, "yutkun", Z["IFS"] + 1.1, 0); A(qy, "yutkun", Z["IFS"] + 1.3, 1); A(qy, "yutkun", Z["IFS"] + 1.55, 0)
+A(qy, "nefes", Z["IFS"] + 1.7, 1.0); A(qy, "nefes", Z["IFS"] + 2.0, 2.2)                        # nefesi de hızlanır (ayna)
+A(qy, "cene", 0, 0.0)
+_d0, _d1 = Z["DUR"] + 0.1, Z["DUR"] + soz_sonu("Y_02")
+A(qy, "cene", _d0 - 0.05, 0.0); A(qy, "cene", _d0 + 0.12, 0.85); A(qy, "cene", Z["DUR"] + 0.75, 0.8); A(qy, "cene", Z["DUR"] + 0.85, 0.45)
+A(qy, "cene", Z["DUR"] + 1.25, 1.0); A(qy, "cene", _d1 + 0.1, 0.95); A(qy, "cene", _d1 + 0.45, 0.0)
+# yanan feneri iki eliyle göğsüne bastırır
+H.jest(qy, "elL", Z["DUR"] - 0.4, H.GEVSEK_L, (-30, -600), sure=0.3); H.jest(qy, "elR", Z["DUR"] - 0.4, H.GEVSEK_R, (30, -600), sure=0.3)
+A(qy, "elPozL", Z["DUR"] - 0.2, "tut"); A(qy, "elPozR", Z["DUR"] - 0.2, "tut")
+A(qy, "tilt", Z["DUR"], 0); A(qy, "tilt", Z["DUR"] + 0.8, -6)
+H.bitir(qy)
+TUTAN = {"ad": "Y", "id": "tekinsiz", "boy": 1.84, "w": [[0, *TY], [R3(Z["KUR"] + 0.4), *TY], [R3(Z["KUR"] + 0.9), TY[0] + 0.12, TY[1] - 0.3]], "q": qy,
+         "gor": [[0, 0], [R3(Z["CK"] + 0.37), 0], [R3(Z["CK"] + 0.38), 1]],     # karanlık girintide görünmez: yalnız kol uzanınca
+         "isikW": [[0, -16.8, 2.5, -19.2], [R3(Z["FEN"] + 0.1), -16.8, 2.5, -19.2], [R3(Z["FEN"] + 0.14), FENY[0], 0.05, FENY[1]],
+                   [R3(Z["DUR"] - 0.26), FENY[0], 0.05, FENY[1]], [R3(Z["DUR"] - 0.25), TY[0] + 0.15, 1.2, TY[1] - 0.45]],
+         "esya": {"n": "fenerYuz", "t0": R3(Z["DUR"] - 0.25), "d": [0.0, -0.585], "s": 0.42, "a": 0}}
+KISILER.append(TUTAN)
+TUTMA = {"kim": "Y", "g": [[0, 0], [R3(Z["CK"] + 0.42), 0], [R3(Z["CK"] + 0.62), 1], [R3(Z["KUR"] + 0.02), 1], [R3(Z["KUR"] + 0.2), 0]],
+         "omuz": [0.19, 1.47, 0.02], "agiz": 1.45, "titre": 9, "titreG": [[0, 0], [R3(Z["CIR"] - 0.01), 0], [Z["CIR"], 1], [R3(Z["KUR"]), 1], [R3(Z["KUR"] + 0.05), 0]]}
+FENP_A3 = ({"dus": Z["FEN"], "yer": [FENY[0], FENY[1], 70], "kalk": R3(Z["DUR"] - 0.25),
+             "isik": [[R3(Z["FEN"] + 0.12), FENY[0], 0.06, FENY[1], 0.0], [R3(Z["FEN"] + 0.15), FENY[0], 0.06, FENY[1], 0.3],
+                      [R3(Z["DUR"] - 0.26), FENY[0], 0.06, FENY[1], 0.3], [R3(Z["DUR"] - 0.25), TY[0] + 0.12, 1.25, TY[1] - 0.25, 0.26],
+                      [Z["DLK"], TY[0] + 0.12, 1.25, TY[1] - 0.25, 0.26]]})
+ECE_ISIK = [[R3(Z["FEN"] + 0.14), FENY[0], 0.05, FENY[1]], [R3(Z["DUR"]), FENY[0], 0.05, FENY[1]]]
+
+# ---------- PLANLAR (aşama 3)
+# 1. ÇEKİŞ: güneyden, sapağın ekseni; Ece karanlıktan kameraya koşar, karanlık girintiden bir kol onu tek hamlede yana çeker
+plan("CK", Z["CK"], tip="3d", kam=[K2(Z["CK"], *kam(-17.25, 1.42, -20.7, -17.35, 1.15, -17.4, 44)), K2(Z["CK"] + 0.6, *kam(-17.25, 1.42, -20.7, -17.4, 1.15, -17.4, 44)),
+                                   K2(Z["CK"] + 0.75, *kam(-17.27, 1.41, -20.68, -17.62, 1.18, -17.8, 43)), K2(Z["SS"] - 0.45, *kam(-17.3, 1.42, -20.5, -17.7, 1.2, -17.9, 42))],
+     elde=0.35, kamL=True, karanlikK=[[0, 0.8]])
+# 2. FISILTI: yakın, 3/4; yüz kadrajın alt yarısında; üst kenarda Tutan'ın kulaktan kulağa kapalı ağız çizgisi (yalnız yanak) kesik
+plan("SS", R3(Z["SS"] - 0.45), tip="3d", kam=[K2(Z["SS"] - 0.45, *cer(EY, 1.50, 4200, 165, fov=34, yuzY=560)), K2(Z["BAK"], *cer(EY, 1.50, 4700, 165, fov=34, yuzY=540))],
+     elde=0.22, kamL=True, karanlikK=[[0, 0.55]])
+# 3. DÖNÜŞ: kamera yavaşça Tutan'ın tarafına kayar (negatif alan: baktığı yer boş karanlık)
+plan("BAK", Z["BAK"], tip="3d", kam=[K2(Z["BAK"], *cer(EY, 1.50, 4700, 165, fov=34, yuzY=540)), K2(Z["IFS"], *cer(EY, 1.50, 4300, 182, fov=34, yuzY=560, yan=-0.1))],
+     elde=0.2, kamL=True, karanlikK=[[0, 0.55]])
+# 4. İFŞA: Tutan'ın yüzü, tek dolly zoom (kamera geri, odak uzunluğu artar: yüz sabit, dünya üstlerine kapanır); Ece önde flu
+_yz = (TY[0], 1.66, TY[1])
+def _dz(d, fov):
+    ux, uz = -0.08, -1.0
+    n = math.hypot(ux, uz)
+    return kam(_yz[0] + ux / n * d, 1.62, _yz[2] + uz / n * d, *_yz, fov)
+plan("IFS", Z["IFS"], tip="3d", kam=[K2(Z["IFS"], *_dz(1.6, 40)), K2(Z["IFS"] + 0.5, *_dz(1.62, 39.6)), K2(Z["IFS"] + 2.3, *_dz(2.45, 26.9)), K2(Z["CIR"], *_dz(2.46, 26.8))],
+     elde=0.12, kamL=True, eceBlur=[[0, 7]], karanlikK=[[0, 0.5]])
+# 5. ÇIRPINMA: orta geniş, güneyden; el kamerası sarsılır
+plan("CIR", Z["CIR"], tip="3d", kam=[K2(Z["CIR"], *kam(-17.3, 1.35, -20.3, -17.75, 1.12, -18.0, 46)), K2(Z["KUR"], *kam(-17.32, 1.33, -20.2, -17.75, 1.1, -18.0, 46))],
+     elde=0.65, kamL=True, karanlikK=[[0, 0.55]])
+# 6. KURTULUŞ: Ece kameraya fırlar, yanından geçer; Tutan arkada, yerdeki fenerin ışığı onu alttan aydınlatır; kovalamaz, bir adım atar
+plan("KUR", Z["KUR"], tip="3d", kam=[K2(Z["KUR"], *kam(-17.85, 1.45, -21.3, -17.8, 1.2, -18.0, 42)), K2(Z["DUR"] - 0.25, *kam(-17.86, 1.44, -21.25, -17.85, 1.25, -18.0, 41))],
+     elde=0.4, kamL=True, karanlikK=[[0, 0.55]], tutma=False)
+# 7. "DURRR GİTMEE!": Tutan yakın, yanan fener göğsünde, ışık alttan (kare dişler, menteşe ağız, kırpılmayan gözler)
+plan("DUR", R3(Z["DUR"] - 0.25), tip="3d", ece=False, kam=[K2(Z["DUR"] - 0.25, *kam(-17.6, 1.5, -19.25, TY[0], 1.45, TY[1], 46)), K2(Z["DLK"], *kam(-17.62, 1.5, -19.15, TY[0], 1.47, TY[1], 44))],
+     elde=0.15, kamL=True, karanlikK=[[0, 0.45]], tutma=False)
+# 8. POV DELİK: tek çarpma zumu; ağzından camgöbeği ışık ve halıya sızan ince su
+plan("DLK", Z["DLK"], tip="3d", ece=False, kam=[K2(Z["DLK"], *kam(-17.05, 1.5, -20.6, DLKW[0], 0.32, DLKW[1], 58)), K2(Z["DLK"] + 0.28, *kam(-17.08, 1.47, -20.78, DLKW[0], 0.3, DLKW[1], 30)),
+                                                K2(Z["GIR"], *kam(-17.1, 1.46, -20.85, DLKW[0], 0.3, DLKW[1], 29))], elde=0.5, kamL=True, bob=0.03, tutma=False, karanlikK=[[0, 0.6]])
+# 9. TÜNELİN İÇİNDEN: Ece kameraya koşar, oturur, ayaklar önde kayar; gövdesi ağzı kapatınca karanlık
+plan("GIR", Z["GIR"], tip="3d", kam=[K2(Z["GIR"], *kam(-17.3, 0.32, -22.85, -17.3, 0.62, -19.0, 64)), K2(Z["AA"] + 0.2, *kam(-17.3, 0.3, -22.9, -17.3, 0.6, -19.0, 64))],
+     elde=0.2, kamL=True, ortu=[(-17.6, -22.5), (-17.0, -22.5)], tutma=False, karanlikK=[[0, 0.6]], kisiler=False,
+     karart=[[0, 0], [R3(Z["GIR"] + 0.95), 0], [R3(Z["GIR"] + 1.18), 1]])
+# 10. BORU (POV): zifiri; kâğıt fayansa döner; sonunda camgöbeği ağız büyür
+BORU = {"yol": [[0, 0, 0], [0, -0.55, -2.4], [0.7, -1.5, -4.8], [0.25, -2.6, -7.2], [-0.8, -3.4, -9.6], [-0.35, -4.4, -12.0], [0.3, -5.0, -14.0], [0.3, -5.15, -15.0]],
+        "r": 0.42, "gecis": [0.42, 0.68]}
+plan("BORU", Z["BORU"], tip="boru", s=[[Z["BORU"], 0.0], [R3(Z["BORU"] + 0.9), 0.14], [R3(Z["BORU"] + 2.3), 0.62], [R3(Z["HV"] - 0.05), 0.985]],
+     roll=[[Z["BORU"], 0], [R3(Z["BORU"] + 0.9), 18], [R3(Z["BORU"] + 1.6), -22], [R3(Z["BORU"] + 2.4), 26], [R3(Z["HV"]), -8]], fov=80, pitchEk=-5, elde=0.9, bloom=0.3)
+# 11–14. HAVUZ ODASI: geniş simetrik boş kare (bilinçli deadpan), sonra tepeden kıpırtısız plan
+HL = 16.0
+HZ = -13.35          # sol duvardaki delik (taban 1 m)
+CAM_UST = [0.0, 2.3, -14.75, 0.0, -89.5, 0.0, 62.0]
+CAM_YAKIN = [0.05, 1.3, -15.55, 0.0, -89.5, 0.0, 50.0]
+def _ust_px(cam, x, z, yuk=0.16):
+    d = cam[1] - yuk
+    ppm = 960 / (d * math.tan(math.radians(cam[6] / 2)))
+    return 540 + (x - cam[0]) * ppm, 960 + (z - cam[2]) * ppm, ppm
+EYOL = [(Z["FIR"], -1.5, -13.5, -90), (Z["FIR"] + 0.35, -0.95, -14.0, -48), (Z["FIR"] + 0.8, -0.42, -14.75, 6), (Z["BONK"], -0.2, -15.24, 28),
+        (Z["BONK"] + 0.12, -0.21, -15.12, 33), (Z["BONK"] + 0.5, -0.2, -15.15, 31), (SON3, -0.2, -15.15, 31)]
+def _yer(cam):
+    out = []
+    for t, x, z, rot in EYOL:
+        cx, cy, ppm = _ust_px(cam, x, z)
+        size = 1.62 * ppm / 0.8226
+        out.append([R3(t), round(cx, 1), round(cy + 0.41 * size, 1), round(size, 1), rot])
+    return out
+qu = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=1.0, dogal=0, elL=[[0, -250, -470]], elR=[[0, 260, -455]], elPozL=[[0, "rahat"]], elPozR=[[0, "rahat"]])
+A(qu, "duygu", 0, "sok"); A(qu, "duygu", Z["BONK"] + 0.1, "baygin")
+A(qu, "goz", Z["BONK"], 0); A(qu, "goz", Z["BONK"] + 0.12, 1.0)
+A(qu, "elL", Z["BONK"] + 0.1, -250, -470); A(qu, "elL", Z["BONK"] + 0.4, -300, -330); A(qu, "elR", Z["BONK"] + 0.1, 260, -455); A(qu, "elR", Z["BONK"] + 0.45, 320, -310)
+A(qu, "tilt", Z["BONK"] + 0.1, 0); A(qu, "tilt", Z["BONK"] + 0.6, -9)
+A(qu, "nefes", 0, 1.0)
+H.bitir(qu)
+UST = {"id": "ece_crop_etek", "q": qu, "yer": _yer(CAM_UST), "su": [[0, 1]], "sac": "#3a2418"}
+HALKA = [[R3(Z["FIR"] + 0.07 * i), round(-1.5 + (0.02 + 1.5) * min(1, i / 17) ** 0.8, 2), round(-13.5 + (-15.17 + 13.5) * min(1, i / 17) ** 0.8, 2), round(0.9 - 0.035 * i, 2)] for i in range(18)]
+HALKA += [[R3(Z["BONK"] + 0.05), 0.0, -15.8, 0.8], [R3(Z["BONK"] + 0.6), 0.0, -15.2, 0.35], [R3(Z["BONK"] + 1.4), 0.4, -14.6, 0.2]]
+HAVUZ = {"W": 3.6, "L": HL, "H": 2.5, "su": 0.1, "delik": {"z": HZ, "gen": 0.6, "yuk": 0.62, "taban": 1.0, "guc": 1.0},
+         "catlak": {"p": [0.0, 0.24, -HL], "t": Z["BONK"]}, "halkalar": HALKA,
+         "sicrama": [[Z["FIR"], -1.62, HZ, 1.0], [R3(Z["FIR"] + 0.32), -0.9, -14.0, 0.45], [Z["BONK"], 0.0, -15.9, 0.55]]}
+plan("HV", Z["HV"], tip="havuz", kam=[K2(Z["HV"], *kam(0.0, 1.25, 0.3, 0.0, 1.05, -10.0, 50))], elde=0.0, bloom=0.22)
+plan("FIR", Z["FIR"], tip="havuz", kam=[K2(Z["FIR"], *CAM_UST)], elde=0.0, ust=True, bloom=0.22)
+plan("ZIL", R3(Z["ZIL"] - 0.3), tip="havuz", kam=[K2(Z["ZIL"] - 0.3, *CAM_YAKIN), K2(SON3, 0.05, 1.22, -15.55, 0.0, -89.5, 0.0, 50.0)], elde=0.0, ust=True, ustYer=_yer(CAM_YAKIN), bloom=0.22,
+     karart=[[0, 0], [R3(SON3 - 0.35), 0], [SON3, 1]])
+
 # konuşma: manifest ağız işaretleri (sahne zamanı)
 q["konus"] = [{"t": R3(Z[ad] + 0.0), "cues": MAN[r]["mouth"]} for ad, r in LINES if r.startswith("E_")]
 H.dinle(q, [(Z["AR1"] + 2.8, Z["NEH"] - 0.2), (Z["AR2"], Z["LA"] - 0.2), (Z["AR3"] + 3.8, Z["KIR"] - 0.1)], tohum=16, bas=False)
@@ -755,7 +936,8 @@ FENP = {"w": list(FEN), "al": R3(Z["KALK"] + 0.4), "kemer": R3(Z["KALK"] + 1.35)
 SIL = [[0, 4.3, 1.28, 0], [Z["SIL"] - 0.05, 4.3, 1.28, 0], [Z["SIL"], 4.07, 1.34, 1], [Z["SIL"] + 1.0, 3.16, 1.64, 1], [Z["SIL"] + 1.05, 3.12, 1.65, 0]]
 
 FPS = {"kurgu": KURGU, "plan": PLAN, "ece": q, "eceW": ECEW, "tel": TELP, "el": EL, "fener": FENP, "siluet": SIL, "telYuz": q.pop("telYuz"),
-       "kisiler": KISILER, "br": BR, "kova": KOVAP, "anahtar": ANAHTAR}
+       "kisiler": KISILER, "br": BR, "kova": KOVAP, "anahtar": ANAHTAR,
+       "br3": BR3, "delik": DELIK, "tutma": TUTMA, "eceIsikW": ECE_ISIK, "boru": BORU, "havuz": HAVUZ, "ust": UST}
 
 
 # ---------------------------------------------------------------- SES (efektler; replikler ayrı vuruş)
@@ -836,6 +1018,35 @@ SFX += [
     E(Z["K2E"], "b9_kagit_kay", 0.3, sure=0.9), E(Z["K2E"] + 0.9, "b12p3s_surt", 0.3),
 ]
 
+FENP.update(FENP_A3)
+# ================================================================ AŞAMA 3: SES. Ortam 0,03–0,05. Havuzda sarı uğultu tamamen kesilir.
+SFX[0]["sure"] = R3(Z["HV"] - 0.02)
+SFX[0]["zarf"] += [[R3(Z["CK"] + 0.5), 0.12], [R3(Z["SS"]), 0.05], [R3(Z["DLK"]), 0.12], [R3(Z["HV"] - 0.3), 0.12], [R3(Z["HV"] - 0.02), 0]]
+SFX += [
+    E(Z["CK"], "adim_kosu_3", 0.3), E(Z["CK"] + 0.3, "adim_kosu_1", 0.28),
+    E(Z["CK"] + 0.45, "el_whoosh_kay", 0.3), E(Z["CK"] + 0.55, "el_kumas_dus", 0.45, sure=0.45), E(Z["CK"] + 0.6, "el_nefes_tutma", 0.4, sure=0.8),
+    E(Z["CK"] + 0.72, "b13_islak", 0.22, sure=0.4),                                   # topuklar ıslak halıda sürünür
+    E(Z["SS"] + 0.2, "b8y4_ece_nefes", 0.16, sure=1.6),                              # burundan hızlı nefes, ele çarpar
+    E(Z["SS"] + 1.0, "el_yutkunma", 0.3, sure=0.6),
+    E(Z["SS"] + 2.3, "b12s_nefes_ver", 0.3),                                          # rahatlama: uzun burun nefesi
+    E(Z["BAK"] + 0.2, "el_kumas_burus", 0.1, sure=0.5),
+    E(Z["IFS"] + 0.6, "el_yutkunma", 0.34, sure=0.6), E(Z["IFS"] + 1.1, "b16_yutkun_pes", 0.42),      # ayna: yarım sn sonra, pes ve ıslak
+    E(Z["IFS"] + 1.45, "b8y3_nefes_korku", 0.24, sure=1.0), E(Z["IFS"] + 1.95, "b12p3s_yaratik_nefes", 0.12, sure=0.6),
+    E(Z["CIR"] + 0.05, "b12p3s_kumas", 0.32, sure=2.0), E(Z["CIR"] + 0.3, "b10_tekme", 0.3), E(Z["CIR"] + 0.75, "b13_topuk_dusus", 0.32),
+    E(Z["CIR"] + 1.0, "el_kumas_firlat", 0.28, sure=0.4), E(Z["CIR"] + 1.55, "b10e_tekme", 0.26),
+    E(Z["FEN"], "esya_dusme", 0.36, sure=0.6), E(Z["FEN"] + 0.12, "b10p2_mandal_tik", 0.42),                       # fener halıya vurur, yanar
+    E(Z["KUR"], "el_whoosh_kay", 0.32), E(Z["KUR"] + 0.15, "b10_kayma", 0.26), E(Z["KUR"] + 0.45, "adim_kosu_2", 0.32), E(Z["KUR"] + 0.75, "adim_kosu_4", 0.3),
+    E(Z["KUR"] + 0.3, "b8y3_nefes_kosu", 0.3, sure=Z["AA"] - Z["KUR"] - 0.3),
+    E(Z["DLK"] - 0.3, "b16_su_sizinti", 0.14, sure=Z["AA"] - Z["DLK"] + 0.6, zarf=[[0, 0.4], [0.6, 1], [Z["AA"] - Z["DLK"] + 0.3, 1], [Z["AA"] - Z["DLK"] + 0.6, 0]]),
+    E(Z["DLK"] + 0.05, "adim_kosu_1", 0.3), E(Z["DLK"] + 0.4, "adim_kosu_3", 0.3),
+    E(Z["GIR"] + 0.15, "adim_kosu_2", 0.32), E(Z["GIR"] + 0.5, "b13_islak", 0.35, sure=0.5), E(Z["GIR"] + 0.72, "b10_kayma", 0.36),
+    E(Z["GIR"] + 0.95, "b16_boru_kayma", 0.42, sure=Z["HV"] - Z["GIR"] - 0.95, zarf=[[0, 0.5], [0.5, 1], [Z["HV"] - Z["GIR"] - 1.25, 1], [Z["HV"] - Z["GIR"] - 0.95, 0]]),
+    E(Z["HV"], "b16_havuz_ortam", 0.045, sure=R3(SON3 - Z["HV"]), zarf=[[0, 0], [0.3, 1], [SON3 - Z["HV"] - 0.4, 1], [SON3 - Z["HV"], 0]]),
+    E(Z["FIR"] - 0.05, "b16_sicrama", 0.5), E(Z["FIR"] + 0.1, "b16_su_kayma", 0.38, sure=1.1),
+    E(Z["BONK"], "b16_bonk_fayans", 0.55), E(Z["BONK"] + 0.25, "b16_dalga", 0.22),
+    E(Z["ZIL"], "b16_zil_boguk", 0.34),
+]
+
 
 def ek(t0):
     return {"kind": "b16_br", "text": [json.dumps({**FPS, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
@@ -851,7 +1062,7 @@ def replik(ad, r, cap=99.0):
     return {**m, "duration": round(soz_sonu(r), 3)}
 
 
-WHO = {"E": ("ece_crop_etek", "ECE"), "A": ("sabri", "TELEFON"), "U": ("adam724", "UZAKTAN"), "K": ("ece_crop_etek", "ECE")}
+WHO = {"E": ("ece_crop_etek", "ECE"), "A": ("sabri", "TELEFON"), "U": ("adam724", "UZAKTAN"), "K": ("ece_crop_etek", "ECE"), "Y": ("tekinsiz", "?"), "H": ("adam724", "UZAKTAN")}
 
 if __name__ == "__main__":
     import sfx_bol
@@ -862,7 +1073,7 @@ if __name__ == "__main__":
     CAP = {a: (BAS[b] - BAS[a] - 0.02) for a, b in zip(SIRA[:-1], SIRA[1:])}   # üst üste binme: arayan kaydı, Ece girince vuruşu bırakır (ses sürer)
     DURS = {ad: replik(ad, r, CAP.get(ad, 99))["duration"] for ad, r in LINES}
     kes = [t for t, _ in KURGU] + [R3(BAS[a] + DURS[a] + 0.25) for a in BAS]
-    sin = H.vurus_sinirlari([(BAS[a], BAS[a] + DURS[a]) for a in BAS], kes, SON2)
+    sin = H.vurus_sinirlari([(BAS[a], BAS[a] + DURS[a]) for a in BAS], kes, SON3)
     sin = sorted(set(H.fr(x) for x in sin))      # kare ızgarasına oturt (0 kareli vuruş olmasın)
     BAS = {a: H.fr(v) for a, v in BAS.items()}
     bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.02]
@@ -893,7 +1104,7 @@ if __name__ == "__main__":
     sah = {"id": "i", "set": "market_kapi", "time": "gece", "title": "Backrooms", "transition": "kesme", "cast": {}, "music": {"name": "yok"}, "beats": beats}
     ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 15, "title": "Bölüm 15", "endCard": False, "scenes": [sah]}
     json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print(f"toplam {SON2} sn (aşama 1 sonu {SON}); vuruş {len(beats)}; boyut {os.path.getsize(f'{K}/public/episodes/{EP}.json') // 1024} KB")
+    print(f"toplam {SON3} sn (aşama 1 sonu {SON}, aşama 2 sonu {SON2}); vuruş {len(beats)}; boyut {os.path.getsize(f'{K}/public/episodes/{EP}.json') // 1024} KB")
     print({k: v for k, v in Z.items()})
     for (t0, x0, z0), (t1, x1, z1) in zip(YOL[:-1], YOL[1:]):   # rig adım döngüsü ≈ 0,54 m/sn (330 px/sn, boy 1200); ±%35 ayak kaymaz
         v = math.hypot(x1 - x0, z1 - z0) / (t1 - t0)

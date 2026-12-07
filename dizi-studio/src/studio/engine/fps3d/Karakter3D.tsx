@@ -27,7 +27,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import type { Kam } from "./Kamera3D";
 import { izdus } from "./BRTest";
-import { brArmatur, BR_TAVAN, type BROlu } from "./BackroomsGercek";
+import { brArmatur, BR_TAVAN, type BROlu, type BRYanik } from "./BackroomsGercek";
 import CAST from "../../cast.json";
 import { karakter } from "../Inserts16";
 import { Aydinlat, DusenGolge, type KarakterIsik } from "../isik";
@@ -35,7 +35,7 @@ import { kf, type Prm, type V2 } from "../anahtar";
 
 export type Lamba3D = { x: number; y: number; z: number };
 
-export const brLambalar = (olu?: BROlu[]): Lamba3D[] => brArmatur(olu).filter((l) => !l.sonuk).map((l) => ({ x: l.x, y: BR_TAVAN, z: l.z }));
+export const brLambalar = (olu?: BROlu[], yanik?: BRYanik[]): Lamba3D[] => brArmatur(olu, yanik).filter((l) => !l.sonuk).map((l) => ({ x: l.x, y: BR_TAVAN, z: l.z }));
 
 /** backrooms: sarımsı floresan tavan, halıdan sekme, pus sarı */
 export const BR_KARAKTER_ISIK: Omit<KarakterIsik, "anahtar"> & { anahtar: Omit<NonNullable<KarakterIsik["anahtar"]>, "kaynak"> } = {
@@ -76,7 +76,9 @@ export const Karakter3D: React.FC<{
   pusId?: string;
   ortu?: [V2, V2];
   karanlik?: number;
-}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0 }) => {
+  /** anahtar ışığın dünya noktası (pratik kaynak: elde fener, deliğin ışığı); verilirse en yakın lamba yerine bu kullanılır */
+  anahtarDunya?: [number, number, number];
+}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0, anahtarDunya }) => {
   const idRef = React.useRef(pusId ?? `k3dPus${SAYAC++}`);
   const P = izdus(k, W, H);
   const a = P([w[0], 0, w[1]]), b = P([w[0], boy, w[1]]);
@@ -110,7 +112,10 @@ export const Karakter3D: React.FC<{
   const merkez: V2 = [a.s[0], a.s[1] - 0.47 * size];
   const L = lambalar ?? brLambalar();
   let kaynak: V2 = [merkez[0], merkez[1] - size];
-  if (L.length) {
+  if (anahtarDunya) {
+    const ls = P(anahtarDunya);
+    if (ls.d > 0) kaynak = ls.s;
+  } else if (L.length) {
     const en = L.reduce((m, l) => (Math.hypot(l.x - w[0], l.z - w[1]) < Math.hypot(m.x - w[0], m.z - w[1]) ? l : m));
     const ls = P([en.x, en.y, en.z]);
     if (ls.d > 0) kaynak = ls.s;
