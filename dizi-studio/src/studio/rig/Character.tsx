@@ -6,6 +6,7 @@ import { HairBack, HairFront } from "./hair";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
 import { KoruyucuBas, KoruyucuGovde, KoruyucuBacak } from "./koruyucu";
 import { TekinsizBas, TekinsizGovde } from "./tekinsiz";
+import { Sapka } from "./donem80";
 import { BilekEk, Gobek, TelefonYatay, YuzEk, KulaklikKablo, SacEk, PijamaBacak, Kask, KarMaske, KulakEk, MakyajAlt, MakyajUst, OnBoyun, SirtCanta, SlimeProp, TorsoDugme } from "./dugme";
 
 const SW = 4;
@@ -19,7 +20,7 @@ export const AGE = {
 } as const;
 const BUILD = { slim: 0.9, normal: 1, heavy: 1.24 } as const;
 
-const SHORT_SLEEVES = new Set(["tshirt", "dress", "police", "yerli", "atlet", "badi", "elbiseSik", "crop"]);
+const SHORT_SLEEVES = new Set(["tshirt", "dress", "police", "yerli", "atlet", "badi", "elbiseSik", "crop", "pestamal"]);
 const LONG_COATS = new Set(["coat", "labcoat"]);
 
 const useBlink = (seed: number) => {
@@ -845,7 +846,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <path d={upperD} fill={armFill} />
         {look.kil && shortSleeve ? <g stroke={look.hair.color} strokeWidth={2} opacity={0.5} strokeLinecap="round">{[0.15, 0.3, 0.45, 0.6, 0.75].map((q, i) => <path key={i} d={`M ${sx + (i % 2 ? 6 : -8)} ${355 + ul * q} l ${i % 2 ? 4 : -4} 6`} />)}</g> : null}
         {look.sargi && side === "l" ? <rect x={sx - 27} y={360 + ul * 0.55} width={54} height={30} rx={9} fill="#5f8a3a" stroke={OUT} strokeWidth={3} /> : null}
-        {shortSleeve && out.type !== "atlet" && out.type !== "badi" && out.type !== "elbiseSik" && out.type !== "crop" ? (
+        {shortSleeve && out.type !== "atlet" && out.type !== "pestamal" && out.type !== "badi" && out.type !== "elbiseSik" && out.type !== "crop" ? (
           <path d={`M ${sx - 24} 352 A 24 24 0 0 1 ${sx + 24} 352 L ${sx + 25} ${355 + ul * 0.45} L ${sx - 25} ${355 + ul * 0.45} Z`} fill={out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         ) : null}
         <g transform={`rotate(${a.fore * dir} ${sx} ${ey})`}>
@@ -977,7 +978,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   };
   const Legs = () => {
     const pants = out.bottom;
-    const skirt = out.type === "badi" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
+    const skirt = out.type === "badi" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
     const legFill = skirt ? skin : pants;
     if (pose.body === "sit") {
       return (
@@ -1129,7 +1130,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           />
         ) : null}
         {skirtGirl ? <path d={`M 170 610 L 150 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 230 610 L 250 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 200 612 L 200 ${t === "dress" ? (look.mini ? 698 : 840) : 768}`} stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} /> : null}
-        {t === "badi" ? <Badi look={look} /> : t === "elbiseSik" ? <ElbiseSik look={look} /> : t === "crop" ? <Crop look={look} /> : <path d={body} fill={t === "atlet" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
+        {t === "badi" ? <Badi look={look} /> : t === "elbiseSik" ? <ElbiseSik look={look} /> : t === "crop" ? <Crop look={look} /> : <path d={body} fill={t === "atlet" || t === "pestamal" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
         {look.hastaOnlugu ? (
           <g>
             {/* hasta önlüğü: bol kesim, V yaka, benek deseni, boyunda bağcık */}
@@ -1644,6 +1645,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {kapali ? null : <HairFront look={look} dx={yaw * 10 + strong * 30} />}
       {kapali ? null : <KulakEk look={look} dx={dx} />}
       {kapali ? null : <SacEk look={look} dx={dx} />}
+      {kapali ? null : <Sapka look={look} dx={dx} />}
       {pose.sacDagin ? (
         <g stroke={look.hair.color} strokeWidth={3.5} fill="none" strokeLinecap="round">
           <path d={`M ${150 + dx} 90 q -16 -14 -10 -30`} />

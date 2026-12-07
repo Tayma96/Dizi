@@ -60,6 +60,8 @@ export type Outfit =
   | "pijama"
   /** 7/24 B15: kapalı koruyucu tulum (iş güvenliği): dikişler gri bantlı, bol kumaş kırışığı, bilek/bilekte bant; logo/yazı YOK.
    *  Başlık için Look.koruyucu (kapüşon + koyu vizör + tek yan filtre) ile birlikte kullanılır. */
+  /** 7/24 B16: hamam peştamalı: çıplak üst gövde, belde (göbeğin altında) çizgili peştamal dize kadar, çıplak baldır; nalın = shoes. bottom = peştamal zemini, accent = çizgi */
+  | "pestamal"
   | "koruyucu";
 
 export type Emotion =
@@ -255,6 +257,12 @@ export type Look = {
   gozAlti?: boolean;
   /** kollarda/omuzlarda kıl */
   kil?: boolean;
+  /** 7/24 B16 (80'ler): şapka (fötr) */
+  sapka?: { renk: string; bant?: string };
+  /** 7/24 B16: ceket deseni: "kareli" (ekose kareler), "kadife" (dikey fitil) */
+  desen?: "kareli" | "kadife";
+  /** 7/24 B16: ıslak ten parlaklığı (hamam) */
+  islakTen?: boolean;
   /** giyside lekeler */
   leke?: boolean;
   /** üstünde cips kırıntıları */

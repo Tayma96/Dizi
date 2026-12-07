@@ -2,6 +2,7 @@ import React from "react";
 import { random, useCurrentFrame } from "remotion";
 import { OUT } from "./face";
 import type { Look } from "./types";
+import { Pestamal, CeketDesen, GobekKil } from "./donem80";
 
 /* =====================================================================================
  * Kırmızı Düğme (dosyalar `kd-*`, kadro id'leri `kd_*`): rig eklemeleri.
@@ -33,6 +34,8 @@ export const TorsoDugme: React.FC<{ look: Look; skin: string }> = ({ look, skin 
   const t = o.type;
   return (
     <g>
+      {t === "pestamal" ? <Pestamal look={look} /> : null}
+      {look.desen ? <CeketDesen look={look} /> : null}
       {t === "atlet" ? (
         <g>
           {/* kolsuz fitilli atlet: ince askılar, derin yuvarlak yaka; omuzlar ve göğüs üstü ten */}
@@ -171,7 +174,8 @@ export const Gobek: React.FC<{ look: Look; skin: string; uid: string }> = ({ loo
   const w = 16 * g, d = 20 * g;
   const Po = `M 122 466 C ${104 - w} 512 ${100 - w} 592 ${142} ${630 + d * 0.3} Q 200 ${650 + d * 0.4} 258 ${630 + d * 0.3} C ${300 + w} 592 ${296 + w} 512 278 466`;
   const P = `${Po} Z`;
-  const acik = look.gobekAcik;
+  const pest = o.type === "pestamal";
+  const acik = look.gobekAcik && !pest;
   return (
     <g>
       <defs>
@@ -179,7 +183,7 @@ export const Gobek: React.FC<{ look: Look; skin: string; uid: string }> = ({ loo
           <path d={`M 40 300 H 360 V ${610 - 14 * (look.kilo ?? 0)} Q 200 ${642 - 14 * (look.kilo ?? 0)} 40 ${610 - 14 * (look.kilo ?? 0)} Z`} />
         </clipPath>
       </defs>
-      <path d={P} fill={acik ? skin : o.top} />
+      <path d={P} fill={acik || pest ? skin : o.top} />
       <path d={Po} fill="none" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
       {acik ? (
         <g>
@@ -198,8 +202,9 @@ export const Gobek: React.FC<{ look: Look; skin: string; uid: string }> = ({ loo
           <path d="M 196 646 q 4 6 8 0" stroke={OUT} strokeWidth={3} fill="none" strokeLinecap="round" />
         </g>
       ) : null}
+      {pest ? <GobekKil look={look} g={g} /> : null}
       {/* hacim: sağda gölge hilali, solda üstte parlaklık */}
-      <path d={`M ${268 + w * 0.5} 490 C ${292 + w} 540 ${286 + w} 600 ${250} ${636} C ${274 + w * 0.5} 596 ${280 + w * 0.5} 540 ${268 + w * 0.5} 490 Z`} fill={o.topShade} opacity={0.55} />
+      <path d={`M ${268 + w * 0.5} 490 C ${292 + w} 540 ${286 + w} 600 ${250} ${636} C ${274 + w * 0.5} 596 ${280 + w * 0.5} 540 ${268 + w * 0.5} 490 Z`} fill={pest ? look.skinShade : o.topShade} opacity={pest ? 0.45 : 0.55} />
       <ellipse cx={164 - w * 0.4} cy={540} rx={20} ry={34} fill="#ffffff" opacity={0.25} transform={`rotate(18 ${164 - w * 0.4} 540)`} />
       {look.kilo ? (
         <g stroke={OUT} strokeWidth={2} fill="none" opacity={0.28} strokeLinecap="round">
