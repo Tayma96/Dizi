@@ -424,6 +424,8 @@ SFX = [
     E(Z["YUR"], "el_islak_adim", 0.32, sure=SON - Z["YUR"], zarf=[[0, 1], [Z["KOSE"] + 1.3 - Z["YUR"], 1], [Z["KOSE"] + 1.7 - Z["YUR"], 0.6]]),
 ]
 # köşede (sıçratma öncesi sükûnet) floresan 2 sn kısılır, bir adım sessiz
+# [D] Kısım 1 kapanışı: son sabit karede kadraj dışından tek bir maske nefesi (tulumlu yakında; aşama 2 ifşasına köprü)
+SFX.append(E(SON - 2.35, "b16_maske_nefes", 0.42))
 SFX[0]["zarf"] = [[0, 1], [Z["KOSE"] + 0.8, 1], [Z["KOSE"] + 1.4, 0.55], [SON, 0.55]]
 
 
