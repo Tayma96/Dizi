@@ -1,7 +1,8 @@
 # 7/24 B16 Parça 1: ses planı (dosyalar `724-17-*`)
 
 Ses yönetmeni, 7 Aralık 2026. Kaynak: `b16-p1-plan.md` (v2, Seçenek A, ~46,6 sn), `b16-senaryo.md`, rehberdeki "Kullanıcı kuralları – tutundurma ve ses", `b15-inceleme.md` §9.
-**Bu belge yalnız plan ve kuru tahmindir. Kredi harcanmadı, ses üretilmedi, render alınmadı.** B16 için kalıcı ses onayı yok: üretimden önce kuru çalıştırma ve kullanıcı onayı gerekir.
+**Durum (7 Aralık 2026, üretim yapıldı):** kullanıcı B16 için ses kredisi üst sınırını kaldırdı (onay sorulmaz, ≥300 kredi yedek, her 5 üretimde bakiye kontrolü). Bütün replikler ve alternatifleri ElevenLabs MCP ile **`eleven_v4`** modelinde üretildi (flow `zo5KsZbPypOOqH0qqCmZ`), Whisper ile seçildi, içe aktarıldı; efekt ve ortamlar ücretsiz üretildi. Render alınmadı. Seçim tablosu: §8. Gerçek harcama: §6.
+**Açılış kararı (kullanıcı):** A, ama **"15 saniye önce" yazısı YOK**. Flash-forward'dan kafa darbesine **geri sarma** ile dönülür: `ses/b16/geri_sarma.mp3` (1,4 sn, §4.5). Son kanca K1.
 
 **B15'ten alınan ders.** B15'in ilk seslerinde duygu etiketi yalnız `tags` alanındaydı (`[scared, trembling]` gibi tek bir genel etiket) ve kullanıcı "korku yok sinir yok" dedi. Düzeltmede (commit `a69e3d2`, `724-16-ses/takes2/`) her replik için 1–2 çekim üretildi, cümleye özel daha keskin etiketler kullanıldı (`[angry shout]`, `[stifled gasp]`, `[crying, pleading shout]`, B14'te `[furious, shouting]`), beden de sesin doruğuna kilitlendi (`b16.py`: "La ne derdii!"de gövde atılır, "lütfen"de çöker). Bu planda üç şey farklı yapılır:
 1. Etiket cümlenin **içine**, duygunun değiştiği kelimenin önüne konur (ör. `olabilir [voice cracking] miydi?`). Böylece duygu kelime düzeyinde yönlendirilir.
@@ -38,6 +39,8 @@ Sesler `mcp__ElevenLabs__creative_list_voices` (Türkçe filtre) ile seçildi; l
 ## 2. Replik tablosu
 
 Zaman = parça zaman çizelgesi (plan v2 §2). "Doruk" = sesin tepe noktası (klip içi sn → parça sn); görüntü yönetmeni yüz ve bedeni buna kilitler. Model `eleven_v3` (B15 ile aynı, 1 kredi/karakter, etiketler dahil). **t1 = birincil çekim**, t2/t3 = alternatifler.
+
+> **Üretimde değişti:** model **`eleven_v4`**. Etiketler v4 rehberine göre sadeleştirildi: tiresiz düz kelimeler (`high-pitched` → `high voice`), sahne yönergesi yok (`eyes down`, `staring at the ceiling`, `shaking her head` çıkarıldı), yalnız sesin nasıl çıkacağı yazıldı. Gönderilen tam metinler `724-17-ses/takes/` adlarıyla `public/episodes/724-17-ses.json` (`tags`, `take`) içinde. Her çağrı 2 varyasyon üretti (`a`/`b`), yani dosyalar `<id>_t<k><a|b>.mp3` (toplam 94 çekim).
 
 | id | karakter | voice_id | t1 (gönderilecek tam metin) | alternatif çekimler | hedef süre | doruk → görüntü |
 |---|---|---|---|---|---|---|
@@ -78,6 +81,7 @@ Zaman = parça zaman çizelgesi (plan v2 §2). "Doruk" = sesin tepe noktası (kl
 
 ### 2.3 Zaman uyarısı (genel yönetmene)
 Gerçekçi kibar tempoyla B_01 (~3,4), S_01 (~3,4, plan §3'teki duraklar zaten ~3,4 sn ediyor), T_01 (~2,9) ve E_05 (~2,1) hedeflerini aşar. Parça ~1,5–2 sn uzar (~48 sn). Konuşmasız aralıklar değişmez, K-c etkilenmez. Önceki bölümlerde olduğu gibi zaman çizelgesi **üretilen seslerin kelime zamanlarından** türetilir (`b16.py` düzeni); sesi hızlandırıp diksiyonu bozmayın.
+**Üretilen gerçek süreler (içe aktarılmış dosyalar):** B_01 3,85 · S_01 4,60 · T_01 4,08 · E_05 3,33 · E_02 2,69 · K_02 2,23. Hedeflerin üstündeki fark toplam ~+4 sn; parça ~50 sn'ye çıkabilir. Kesim önerisi gerekirse genel yönetmene: S_01'de "Vay… fay mı?" sonrası 0,2 sn duraklama kısaltılabilir (kurguda, sesi hızlandırmadan).
 
 ---
 
@@ -104,6 +108,7 @@ Gerçekçi kibar tempoyla B_01 (~3,4), S_01 (~3,4, plan §3'teki duraklar zaten 
 ### 4.1 Hamam (iç)
 | zaman | ses | süre | kaynak / komut | seviye (vol) | yankı (ıslak %) |
 |---|---|---|---|---|---|
+| ~0,45–1,85 | **GERİ SARMA** (yeni karar; "15 saniye önce" yazısının yerine) | 1,4 | `ses/b16/geri_sarma.mp3`: görüntü tersten akarken flash-forward'un üstüne biner; dosyanın sonundaki "tak" (1,27 sn) = kesme karesi, ardından 0,12 sn duruş | 0,5 | %12 (dosyada) |
 | 1,80 | boğuk zil kuyruğu | 0,3 | B15 dosyası `efekt/b16_zil_boguk` (son 0,3 sn, 40 ms sönüm) | 0,5 | 0 (su altı, kuru) |
 | 2,40 | **TOK** (alın, mermer kurna kenarı) | 0,2 | earshot `plate/ceramic` −6 yarım ton + `ses_kutuphanesi` 90 Hz kısa gövde vuruşu (30 ms) katmanı | 0,9 | %20, kuyruk 1,2 sn'de kesilir |
 | 2,40–4,40 | **kulak çınlaması** | **2,0** (sınır) | Yeni sentez `cinlama_b17()`: 6,3 kHz + 6,9 kHz sinüs (vuru), 2,0 sn, 0,15 sn'de açılır, 1,6 sn'den kapanır. Eski `cinlama.mp3`, `el_kulak_cinlama`, `b12p3s_cinlama` kullanılmaz | 0,35 | 0 (kafanın içi) |
@@ -171,6 +176,49 @@ Anons metni [D] ve onay bekliyor. **Varsayılan plan (0 kredi):**
 - Sokakta yalnız radyodan gelen müzik (diegetik).
 - Kapanış kartında (45,8–46,6) `jenerik_tema` motifinin son 0,8 sn'si (leitmotif, kilit an). Asılı kanca K1 sırasında (43,0–45,8) müzik yok: yalnız radyo cızırtısı kısık, yutkunma duyulsun.
 
+### 4.5 Üretilen dosyalar (7 Aralık 2026; hepsi ücretsiz, 0 kredi)
+Üretici: `tools/ses_kutuphanesi.py e_b16p1` (`/opt/tts/venv/bin/python tools/ses_kutuphanesi.py e_b16p1`). Bölüme özel olan yalnız bu tarif; araçlar genel ve parametreli olarak kütüphaneye girdi: `earshot()`, `kirp()`, `ilk_olay()`, `ir_mekan()`, `yankila()`, `bant_hizi()`, `geri_sarma()`, `cinlama()`, `kese()`, `damla()`, `yutkunma()`, `ten_sapir()`, `konusma_mirilti()`, `am_radyo()`, `makam_ezgi()`. Hamam yankısı efektlere **dosyada uygulandı** (öne çıkanların toplam süresi ≤1,8 sn; çınlama tam 2,0). Diyaloğun yankısı miks aşamasında `ses/b16/hamam_ir.wav` ile (`afir`) verilir. Kataloğa (`katalog.json`, kategori `b16`) ve `LISANSLAR.csv`'ye işlendi.
+
+| dosya (`public/ses/b16/`) | süre | kaynak ve lisans | plandan sapma |
+|---|---|---|---|
+| `geri_sarma` | 1,40 | kese sentezi + earshot `drink/pour`, `door/creak`, `splash/big` + B15 `b16_zil_boguk` → tersten, hızı 1,6×→7× artarak; perdesi 300→2600 Hz yükselen teyp vınlaması; 11 Hz bant titremesi; sonda "tak". Kendi sentezimiz + Earshot (MIT) | yeni (kullanıcı kararı) |
+| `zil_kuyruk` | 0,30 | B15 `efekt/b16_zil_boguk` son 0,3 sn | – |
+| `tok` | 1,20 | earshot `plate/ceramic` −6 yt + 90 Hz gövde, %20 yankı | – |
+| `cinlama` | 2,00 | sentez 6,3 + 6,9 kHz | **seviye 0,35 yerine 0,2 önerilir** (dosya tam ölçekli saf ton, tiz) |
+| `islak_parmak` | 0,50 | earshot `cloth/rustle` 2 kHz yüksek geçiren | – |
+| `kapi_gicirti` | 1,80 | earshot `door/creak` ilk 0,8 + yankı | – |
+| `kese` | 1,60 | `kese()` 4 vuruş + `b11e_sunger` dokusu | mikste 10,6'da kuru kesilir |
+| `tas1_sarr` | 1,70 | earshot `drink/pour` (1,6–2,3) + `splash/plunge` | – |
+| `tas_suzulme` | 1,20 | earshot `faucet/run` 1,2 kHz yüksek geçiren | – |
+| `sirt_surtunme` | 1,10 | `b12p3s_surt` −2 yt (earshot isteği anlamadı → plandaki yedek) | yedek kullanıldı |
+| `musluk_gicirti` | 1,40 | `b7_musluk_kapat` +2 yt | – |
+| `damla` | 1,50 | `damla()` sentezi, %50 yankı | – |
+| `tas_dalis` | 1,10 | earshot `splash/plunge` + `water/plop` | – |
+| `tas2_siril` | 1,30 | earshot `drink/pour` başlangıcı (Tas 1'den farklı bölüm) | – |
+| `gobek_slap` | 0,90 | earshot `hit/slap` −3 yt + `ten_sapir()` | earshot sözlü isteği yerine katalog sesi |
+| `kapi_itme` | 0,70 | earshot `knock/hollow` | – |
+| `ic_kapi_kut` | 1,30 | earshot `cupboard/shut` −4 yt | – |
+| `buhar_savrulma` | 1,00 | earshot `whoosh/heavy` (orta bölüm) | `whoosh/airy` katalogda yok |
+| `tas3_tin` | 1,60 | earshot `pot/clang` ilk vuruş, %40 yankı | – |
+| `dis_kapi_bam` | 0,30 | earshot `door/slam` + 35 ms yansıma, kuru | – |
+| `islak_taban` | 0,20 | `el_islak_adim` tek adım | – |
+| `korna_80ler` | 0,40 | earshot `car_horn/honk` +2 yt, 400–4000 Hz | – |
+| `egzoz_patpat` | 0,60 | earshot `car_engine/start` rölanti + 2× `balloon/burst` 250 Hz alçak geçiren | – |
+| `dolmus_gecis` | 0,80 | earshot `pass/car` 1,5 kHz alçak geçiren | – |
+| `baston` | 0,12 | earshot `crutch/tap` | – |
+| `file_canta` | 0,30 | earshot `cloth/rustle` (parmak sesinden farklı bölüm) | – |
+| `hasir_sandalye` | 0,40 | earshot `floor/creak` +4 yt | – |
+| `tespih` | 0,30 | earshot `tick/glass` ×3 farklı perde | – |
+| `yutkunma` | 0,38 | `yutkunma()` sentezi | – |
+| `hamam_ortam` (döngü) | 18,5 | oda_tonu (BigSoundBank #2458, CC0) + uzak su (earshot `faucet/run`, 800 Hz) + yankı | vol **0,04** |
+| `hamam_ortam_susuz` (döngü) | 18,5 | aynı, su katmanı yok | musluk kapandıktan sonra (12,0→): 0,025 → 0,015 |
+| `hamam_ortam_boguk` (döngü) | 18,5 | hamam_ortam 600 Hz alçak geçiren | çınlama sırasında (2,4–4,4) çapraz geçiş |
+| `sokak80_ortam` (döngü) | 18,5 | `sehir_kavsak` (#0608, 3 kHz alçak geçiren) + `kafe_kalabalik` (#2561, 1/3) + 35 ms yansıma; CC0 | vol **0,04** |
+| `radyo_80ler` | 4,60 | `makam_ezgi()` Hicaz dizisinde telli ezgi + `konusma_mirilti()` anlaşılmaz spiker + `am_radyo()`; tamamı kendi sentezimiz | **PD müzik yerine kendi ezgimiz** (`muzik_indir.py` dosyaları depoda yok; Hicaz ezgisi 80'ler dükkân radyosuna daha uygun). R_01 üretilmedi (anons onayı yok) |
+| `hamam_ir.wav` | 2,43 | `ir_mekan(2.4, 0.025, 5000, (0.011, 0.023, 0.037))` | – |
+
+**Çıkarılan:** martı (25,20). BigSoundBank'a bu ortamdan erişilemedi (vekil 403); earshot'ın "seagull" tarifi kedi miyavı + karga sesinden kurma, inandırıcı değil. Plandaki son seçenek uygulandı: çıkarıldı.
+
 ---
 
 ## 5. Miks notları
@@ -208,6 +256,7 @@ Hesap: `eleven_v3`, 1 kredi/karakter; etiketler dahil sayıldı (`elevenlabs.py`
 - [D] repliklerin hepsi reddedilirse (E_01, E_02, E_03, E_04, E_07, K_01, Y_01, Y_02, C_01 = 676 kredi) yalnız kullanıcı/onaylı replikler kalır: **1.930 kredi**.
 - Daha ucuz yol (önerilmez, kullanıcı "duygu aşırı önemli" dedi): yalnız t1 + kilit repliklerde t2 → ~1.650.
 - **Kalan kredi** (`mcp__ElevenLabs__account_get_usage`, 7 Aralık 2026): plan payg, 2.320 / 10.000 kullanılmış, **kalan 7.680**. Ses yuvası 4/3. Tahmin kalan kredinin ~%39'u. `tools/elevenlabs.py` hesap1/hesap2 bakiyesi ayrıca `durum` ile (ücretsiz) teyit edilir.
+- **GERÇEK HARCAMA (7 Aralık 2026): 4.872 kredi** (`account_get_usage`: 2.320 → 7.192 / 10.000; **kalan 2.808**). Tahminin ~1,9 katı, çünkü MCP `creative_generate_speech` her çağrıda **2 varyasyon** üretir (`generations_count` varsayılanı 2, talimat gereği değiştirilmedi) ve v4 de 1 kredi/karakter. 47 çağrı, 94 çekim, yeniden deneme yok. R_01 üretilmedi. Efekt, ortam ve müzik 0 kredi. Not: sayaç gecikmeli güncelleniyor; ara ölçümler eksik gösterdi, son okuma kendi hesabımızla birebir tuttu.
 - **Sıra:** (1) Kullanıcıya bu tahmin gösterilir ve onay alınır. (2) Önce `seslendir` kuru çalıştırma. (3) Yuva/erişim testi: Y_02 t1 (21 kredi). (4) Kilit repliklerin t1'leri. (5) Alternatifler. (6) Whisper. (7) Kullanıcı kulak seçimi. (8) Yalnız reddedilenler yeniden. Her adımın harcaması bildirilir.
 
 ---
@@ -219,3 +268,41 @@ Hesap: `eleven_v3`, 1 kredi/karakter; etiketler dahil sayıldı (`elevenlabs.py`
 4. E_05 "miydi"deki ses çatlaması ve E_08 sinir gülüşü: Ece'nin gecelik korkusu bu iki anda boşalıyor. Düz kalırlarsa yeniden üretilir.
 5. "wifi" telaffuzu (§2.2).
 6. Hamam yankısının oranı: diyalog netliği ile kubbe hissi arasındaki denge.
+7. (Üretim sonrası) E_01 su öksürüğü: Whisper sözsüz sesi yazıya dökemez; öksürük mü, gülme mi gibi duyuluyor? (Seçilen çekimde dört kısa patlama, 2,3 sn'de kırpıldı.)
+8. E_07 "Ööh!" modelde "Öğh! Öğh!" diye iki kez geldi; yalnız ilki kırpılarak alındı (0,95 sn). Tiksinti mi, kusma refleksi mi gibi duyuluyor?
+9. K_01: model "Hıııh!"ı iki kısa nefes olarak üretti; daha keskin olan ikincisi tek başına kırpıldı (0,80 sn).
+10. E_09: Whisper "yapıyosun" duydu; "suunn" uzatması yeterli mi? Yetmezse t2 ("yapıyorsun!", daha yükselen) yedek.
+11. Geri sarma (`ses/b16/geri_sarma.mp3`): teyp/VHS hissi mi veriyor, yoksa bilim kurgu "zaman yolculuğu" gibi mi? Gerekirse vınlama seviyesi düşürülür.
+12. Radyodaki Hicaz ezgisi ve anlaşılmaz spiker mırıltısı: dönem hissi veriyor mu?
+
+---
+
+## 8. Seçim tablosu (7 Aralık 2026)
+
+Yöntem: her çekim faster-whisper `small` ile yazıya döküldü (şüphelilerde `large-v3`), benzerlik, süre, ses zarfı ve perde (pyin) aralığıyla karşılaştırıldı. Duygu açısından en canlı olan seçildi, düz okuma seçilmedi; telaffuz hatası olanlar elendi. K-a kuralları uygulandı: gülme yalnız E_08, iç çekiş yalnız Y_01, keskin nefes yalnız K_01, keseleyen fısıldamaz (K_02 t3, K_03 t2b; ikisi de fısıltısız), E_06 (yükselen mahcubiyet) ile E_09 (inanmazlık) farklı melodide. Seçilenler `724-17-ses/gelen/<id>.mp3` (kırpılmış), içe aktarılmış hâli `724-17-ses/<id>.mp3` + `manifest.json` (−16 LUFS, kelime zamanı, dudak senkronu). Seçim listesi: `724-17-ses/takes/secim.json`. Doruk = içe aktarılmış dosyada ses yüksekliğinin (perde farklıysa perdenin de) tepe anı, klip içi sn.
+
+| id | seçilen çekim | süre (sn) | duygusal doruk (sn) | yüz/beden notu |
+|---|---|---|---|---|
+| K_01 | K_01_t2a (0,68–1,50 kırpıldı) | 0,80 | 0,27 | Tek keskin nefes: kollar 0,27'de kadraja fırlar, omuzlar kulağa çıkar |
+| E_01 | E_01_t1b (2,32'de kırpıldı) | 2,32 | 0,17 (ilk patlama, perde); 1,20 (en güçlü öksürük) | 0,17'de göğüs sarsılır, ağızdan su; 1,20'de öne katlanır. Dört patlama = dört göğüs sarsıntısı |
+| E_02 | E_02_t3a (t1a "kafım" duyuldu, elendi) | 2,69 | 2,27–2,35 ("kafam") | Nefes tutulmuş sessiz acı; "sss"de dişler sıkılı, "kafam"da iki el başı sıkar ve sesin tepesiyle omuzlar kulaklara çıkar |
+| E_03 | E_03_t1b | 1,10 | 0,56 ("mı") | Parmaklar gözün önünde, "Kan"da durur; alt dudak "mı bu"da titrer |
+| Y_01 | Y_01_t2a (iç çekişli) | 2,20 | 0,06 (iç çekişin başı) → 1,32 ("mis") | Kapı ardından. "Ohh"ta Ece'nin gözü kapıya kayar, "mis"te baş döner |
+| E_04 | E_04_t2b | 1,61 | 0,76 ("Hamam", perde) → 0,92 ("mı") | Kaş "Hamam"da kalkar, sesin tepesinde baş hafif yana eğilir. Fısıltı değil, şaşkın mırıltı (%35 yankı) |
+| K_02 | K_02_t3a (fısıltısız, alıngan) | 2,23 | 0,58–0,60 ("Kadınlar") | Vurgu ilk kelimede: "Kadınlar"da çene kalkar (alınma), "dündü"de göğse gömülür |
+| E_05 | E_05_t1a (ses çatlaması "miydi"de) | 3,33 | 2,35–2,64 ("miydi") | Burundan hava, kendi kendine mırıltı; "miydi"de ses çatlar, dudak köşesi acı acı kıvrılır |
+| E_06 | E_06_t1b | 2,17 | 1,42–1,54 (ikinci "pardon") | İkinci "pardon"da ses yükselir: kararsız adım + uzanan kol tam bu anda |
+| Y_02 | Y_02_t2b (tek "Hop!") | 0,61 | 0,24 | Göbek 0,24'te içe çekilir; "şlap"tan 0,1 sn sonra başlar |
+| E_07 | E_07_t1b (ilk "Öğh" kırpıldı) | 0,95 | 0,27 | Üst dudak kıvrılır, el bilekten silkelenir 0,27'de |
+| K_03 | K_03_t2b ("cık cık"sız temiz çekim) | 2,48 | 1,33–1,48 (ikinci "cıbıldak") | İkinci "cıbıldak"ta çene kapıyı işaret eder |
+| E_08 | E_08_t3a (yarı gülme yarı ağlama; parçadaki tek gülme) | 2,43 | 0,62 ("Nereye", ses) → 1,14 (perde) | Soluk soluğa; "Nereye"de göğüs inip kalkar, ağız güler göz korkar. 1,14'te sesin kırıldığı yer |
+| C_01 | C_01_t1b | 1,30 | 0,42–0,59 | Kadraj dışı, sokak yankısı mikste |
+| E_09 | E_09_t1b | 2,37 | 0,13 ("Şaka", perde) → 1,19 ("yapıyosun", ses) | Şakaktaki el "yapıyosun"un tepesinde (1,19) ilk kez iner |
+| B_01 | B_01_t1a | 3,85 | 2,70–2,76 ("üşümüyor") | "Hanımefendi"de kibar baş eğişi; "üşümüyor"da bakış kıyafete kayar ve hemen yüze döner |
+| T_01 | T_01_t2b (tek "hamamdan" doğru duyulan çekim) | 4,08 | 2,93 ("hamamdan") → 3,33 ("mi", perde) | "Yarabbi"de çanta göğse; "hamamdan"da dehşetin tepesi, baş geri çekilir; "mi"de Ece'nin ağzı açılır |
+| G_01 | G_01_t1b | 2,27 | 0,35 ("Turist") → 1,11 | Fısıltı, ağzı arkadaşının kulağına; "Ecnebi"de Ece göz → baş sırasıyla döner |
+| E_10 | E_10_t1b ("wifi" İngilizce okundu, "Wi-Fi" duyuldu) | 1,56 | 0,32 ("Abi") → 1,13 ("var", perde) | "Abi"de bir adım öne, avuç açık; "var mı"da umutla kaşlar kalkar |
+| S_01 | S_01_t3a ("Vay! Fay mı?" en canlı, perde aralığı en geniş) | 4,60 | 2,72 ("fay mı" sonrası perde tepesi) → 4,04 ("Rumca") | "Vay… fay mı?"da merakla öne eğilir; "Rumca"da yarım gülümseme açılır, Ece donuk |
+
+**Elenenler ve neden:** E_02_t1a ("kafım"), T_01'in diğer çekimleri ("hamandan"), K_03_t3 ("cibuldak"), K_03_t2a (metinde olmayan "cık cık" ekliyor), G_01_t2 ("iç nebi", "Tuiz"), E_03_t2 ("Kan mobo"), E_07_t2 (İngilizce "ugh"), E_05_t3 ve E_09_t3 (düz, perde aralığı 3–5 yarım ton), K_02_t2 (fısıltı; keseleyen için K_02_t3 tercih edildi).
+**Telaffuz:** "wifi" model tarafından İngilizce okundu (Whisper "Wi-Fi"); "vayfay" okunuş önerisine gerek kalmadı. "cıbıldak" K_03_t2b'de doğru. "Ecnebi" ve "Rumca" doğru.
