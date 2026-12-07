@@ -93,3 +93,20 @@ Kapsam büyük olduğu için iş üç aşamada yapılır. Her aşama kontak sayf
 - Uzak ses kaydı KALIR (önceki 'iptal' yanlış anlamaydı; dosyalar geri yüklendi). Kullanıcı bu konunun tekrar tekrar hatırlatılmasını istemiyor.
 - Hapşırık + "Çok yaşa" beğenildi: **bayılmadan sonraki sahnede** (havuz odası, 124–129 sn arası deadpan tutuş) kullanılır; havuz akustiğiyle (fayans, ıslak, uzun yankı) yeniden işlenir.
 - 37–50: uzak kayıt + Ece'nin kendi kendine konuşması (yeni replik, kayıtla alay etmeyen).
+
+## 9. Kullanıcı düzeltmesi 3 (7 Aralık 2026): DUYGU YOK
+Kullanıcı: "Korku yok sinir yok, nerde korkması lazım nerde sinirlenmesi lazım hiç birinde anlayamamışsın." Telefon kısmı ÖFKE, tek düze korku değil. Yapılacak (ses yeniden üretimi ~1.100 kredi, onay bekliyor; yüz/beden kredisiz):
+| replik | duygu | ses | yüz/beden |
+|---|---|---|---|
+| A... Alo | korku | titrek, fısıltıya yakın | gözler kocaman, el titrer |
+| Ne halısı? | şaşkın, sabır tükeniyor | "ne?" tonu, yükselir | kaşlar çatılır |
+| La ne derdii! | ÖFKE | bağırış | kaşlar çatık, telefona eğilir |
+| …polisi ara lütfen | çaresizlik | ses kırılır, yalvarır | omuzlar düşer |
+| Ğaaaa! | ÖFKE PATLAMASI | telefona tüm gücüyle | ağız açık, boyun gergin |
+| Ağ... | şok | boğazda kalan çığlık | donar |
+| Kimse yok muu? | korku | yarım ses | gözler kaçar |
+| Biri bağırıyor... Oh be. | rahatlama | nefes verir | omuz düşer, yarım gülümseme |
+| İnsan mıyız? | panik | dil sürçer | donmuş yüz |
+| Annanı sikim! | korku içinde refleks öfke | bağırış | geri sıçrar |
+| Alın sizin olsun… | panik, yalvarma | hızlı, titrek | eller ileri |
+Video dosyaları (`bolumler/724-16*.mp4`) commit edilmedi (kullanıcı durdurdu).
