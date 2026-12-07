@@ -67,3 +67,20 @@ Not: "muma" = "kuma" (yazım; telefon kuma dönüşmüştü).
 - İşleme: `tools/b16_uzak_ses.py` -> `public/ses/b15/uzak_koridor.wav`. Baş +4 dB öne, son -10 dB geri; hepsi "uzaklık" (hava sönümü + az doğrudan + sentetik backrooms yankısı; son bölüm daha ıslak/boğuk); son bölüm işlenmiş konuşmanın 5 dB altına oturtulur.
 - v2 (kullanıcı: "ilk 5-6 sn hiç anlaşılmıyor"): önce temizlik (`uzak_temiz.wav`: gürültü azaltma, 170 Hz alt kesim, 2,8 kHz +6 dB anlaşılırlık, 300 Hz -3 dB); konuşma bölümü çoğunlukla doğrudan (yankı 0,15, RT60 0,55 sn, 6,5 kHz'e kadar bant). Uzaklığı son bağırışlar (daha ıslak, RT60 1,1 sn, boğuk) taşır. Whisper ham kayıt kadar çözüyor.
 
+
+## Devamı 2 — kullanıcı metni (aynen, 7 Aralık 2026)
+> Gelen seslerin üstüne ece birileri var diye kendi kendine konuşup hafif bi rahatlar temkinli yürürken.
+> Bir anda ecenin karşısına backroomsdaki o sarı tulumlu oyuncu karakteri çıkar. Bir şey söylemez bakar bekler,
+> Ece:"insan mıyız?"
+> Deyince 2. Adam gelir aynı tulumla yüzleri görünmüyordur
+>
+> Ece geri geri korkarak yürürken arkasındanda bi tulumlu adam cıkar ona çarpar. Ece bi an döner annanı sikim der refleksle korkudan,
+>
+> "Alın sizin olsun soktumun marketi.. alın. alın." Der
+> Ece kaçmaya başlar o sarı koridorlarda yer yer karanlık boşluklarda can havliyle koşar
+>
+> Biri bir anda eceyi sapaktatken yana çeker ve ağzını kapatır "şşşşh"  der.
+>
+> Ece korkuyordur yutkunur ama yardım ediyor sanar anlık bi hafifler, sonra yavaşça yüzüne döner bakar pörtlek gözlü ağzı kulaklarına kadar açılan tuhaf bir insan, şu backroomsun mottosu var ya hani kör bi insana köpek çiz desen köpeği çizer ama detaylar gerçek köpek gibi midir? Mantığı onun gibi psikolojik korku vermemiz lazım.
+>
+> Ece görünce çırpınır kaçmaya çalışır, tam elinden kurtulur kaçarken o tutan şey durrr gitmee diye yalvarırcasına bağırır ece bir tünel gibi vücudunun sığacağı bir delik bulur aynı kaydırak gibi girer içeri ve kayar, o tünelin sonu başka bir backrooms odasına açılır aynı odayı yapma farklı seviyeler var ya ondan yap. en son hızla duvara çarpar ve bayılır.
