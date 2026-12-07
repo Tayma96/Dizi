@@ -57,3 +57,12 @@ Kapsam büyük olduğu için iş üç aşamada yapılır. Her aşama kontak sayf
 1. **Aşama 1 (0–52,5):** kanca (13 plan) ve yalnızlık. Altyapı: B16 bölüm bileşeni, 3D backrooms + 2D Ece, telefon, kum.
 2. **Aşama 2 (52,5–89):** tulumlular (yeni 2D model) ve kaçış (karanlık bölgeler, kova).
 3. **Aşama 3 (89–133):** yaratık (yeni 2D model), delik, tünel POV, havuz odası (yeni 3D set), son kare.
+
+## 5. Ses kuru tahmini (onay bekliyor)
+- **Sesler (MCP hesabı, kütüphane sesi, yuva gerekmez):**
+  - Ece: Nazlı `o9DOmAyPjfFu8AfoFAnM` (B1'den beri aynı ses).
+  - Yaratık: [D] "Muhittin Efecan Türk" `ewguNMqv2YxaWHVlNa45`. Genç yetişkin, sıcak, doğal, hafif melankolik bir erkek sesi. Korku sesin gerçekçiliğinden gelir; işleme yapılmaz.
+- **14 replik:** yaklaşık 260 karakter metin ve 210 karakter duygu etiketi; tek deneme ≈ 470 kredi.
+  - Kilit replikler iki kez denenir: "La ne derdii…", "Alın sizin olsun…", "Durrr gitmee!".
+  - **Tavan: 1.000 kredi.**
+- **Hesap:** MCP 10.000 / 10.000 boş. Proxy hesabı 23 kredi; kullanılmaz.
