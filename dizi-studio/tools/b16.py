@@ -89,15 +89,15 @@ Z["HEY"] = R3(Z["UZ"] + 7.75)                            # mikrofon dibi "Hey!":
 Z["UZ2"] = Z["HEY"]
 Z["YA"] = R3(Z["UZ"] + 9.05)                             # "Ya!": omuzlar gevşer
 Z["ONY"] = R3(Z["HEY"] - 0.35)                           # önden yakın
-Z["KEND"] = R3(Z["YA"] + 0.9)                            # kendi kendine konuşma (yer tutucu)
+Z["KEND"] = R3(Z["YA"] + 0.75)                           # kendi kendine: "Biri bağırıyor... Oh be. Normal insanlar." (E_14)
 Z["ON"] = R3(Z["KEND"] - 0.1)
 Z["SIL"] = R3(Z["KEND"] + 0.9)                           # arka planda 1 sn sarı tulumlu (sessiz)
-Z["KOSE"] = R3(Z["ON"] + 2.9)
+Z["KOSE"] = R3(max(Z["ON"] + 2.9, Z["KEND"] + soz_sonu("E_14") - 0.2))
 SON = R3(Z["KOSE"] + 2.6)
 
 # replik vuruşları: (ad, kim, ses kimliği, başlangıç=ses başı)
 LINES = [("ALO", "E_01"), ("AR1", "AR1"), ("NEH", "E_02"), ("AR2", "AR2"), ("LA", "E_03"), ("AR3", "AR3"), ("GA", "E_04"), ("AG", "E_05"),
-         ("KIMSE", "E_06"), ("UZ1", "UZ1"), ("UZ2", "UZ2"), ("KEND", "KEND")]
+         ("KIMSE", "E_06"), ("UZ1", "UZ1"), ("UZ2", "UZ2"), ("KEND", "E_14")]
 
 
 # ---------------------------------------------------------------- kamera yardımcıları
@@ -152,7 +152,7 @@ def yol_pos(t):
 
 # yürüyüş yolu (sesin yönüne, −z): ana salondan sol duvardaki kapısız geçide, geçitten içeri (köşe). ~0,5 m/sn (temkinli; rig adımı ≈0,54)
 GECIT = (-2.1, -7.05)
-_DUR = (-0.75, -5.6)       # "Hey!"de durduğu yer
+_DUR = (-0.9, -5.95)       # "Hey!"de durduğu yer
 YOL = [(Z["YUR"], W0[0], W0[1]), (Z["YUR"] + 0.6, W0[0] - 0.03, W0[1] - 0.25), (Z["HEY"] + 0.1, *_DUR), (Z["YA"] + 0.6, *_DUR),
        (Z["KOSE"] + 0.3, GECIT[0] + 0.35, GECIT[1] + 0.3), (SON, GECIT[0] - 0.55, GECIT[1] - 0.35)]
 
@@ -310,7 +310,9 @@ A(q, "duygu", Z["YA"] + 0.25, "notr")
 A(q, "nefes", Z["YA"] + 0.2, 1.6); A(q, "nefes", Z["YA"] + 0.7, 0.6); A(q, "nefes", Z["YA"] + 1.2, 1.0)
 A(q, "goz", Z["YA"] + 0.3, 0); A(q, "goz", Z["YA"] + 0.36, 1); A(q, "goz", Z["YA"] + 0.5, 0)
 # kendi kendine konuşma (yer tutucu, kaba dudak); ilk gülümseme kırıntısı; önüne, yere bakar (arka planda tulumlu geçer)
-A(q, "agzi", Z["KEND"] + 0.08, Z["KEND"] + 2.3)
+ohbe = Z["KEND"] + kelime("E_14", 2)
+A(q, "nefes", ohbe - 0.1, 1.5); A(q, "nefes", ohbe + 0.4, 0.7); A(q, "nefes", ohbe + 0.9, 1.0)   # "Oh be": omuzlar iner
+A(q, "duygu", ohbe, "mutlu"); A(q, "duygu", ohbe + 1.2, "notr")                                  # ilk gülümseme kırıntısı
 A(q, "bak", Z["KEND"] + 0.3, 0.05, 0.75, 0.02); A(q, "bak", Z["KOSE"] - 0.4, -0.4, 0.3, -0.04)
 # yürüyüş: temkinli ama umutlu; "Hey!"de durur, "Ya!"dan sonra devam
 q["yuru"] = [[Z["YUR"], Z["HEY"] + 0.1], [Z["YA"] + 0.6, SON]]
