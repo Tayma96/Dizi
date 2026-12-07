@@ -272,6 +272,17 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -26 -40 H 26 M -26 20 H 26" stroke="#7a828a" strokeWidth={2.5} />
       </g>
     );
+  if (n === "telefonArka16")  // B15 (724-16): yatay tutulan telefonun ARKASI (ekran oyuncunun yüzüne); üst kenardan ekran ışığı taşar. Orijin = sağ uç kavrama
+    return (
+      <g transform={tr}>
+        <rect x={-104} y={-27} width={114} height={54} rx={11} fill="#3a3f48" stroke={O} strokeWidth={3.5} />
+        <rect x={-96} y={-21} width={30} height={30} rx={8} fill="#2a2e35" stroke={O} strokeWidth={2} />
+        <circle cx={-87} cy={-12} r={4.5} fill="#0e1014" stroke="#6a7080" strokeWidth={1} />
+        <circle cx={-75} cy={-12} r={4.5} fill="#0e1014" stroke="#6a7080" strokeWidth={1} />
+        <circle cx={-87} cy={0} r={4.5} fill="#0e1014" stroke="#6a7080" strokeWidth={1} />
+        <path d="M -98 -28 H 4" stroke="#cfe6ff" strokeWidth={3} opacity={0.75} />
+      </g>
+    );
   if (n === "fenerKapali" || n === "fenerYuz")  // B14 (724-15): sönük fener (mercek koyu) / yüze dönük yanan fener (mercek yukarı-içe, parlar)
     return (
       <g transform={`${tr}${n === "fenerYuz" ? " rotate(-38)" : ""}`}>

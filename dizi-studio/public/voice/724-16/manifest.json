@@ -1,0 +1,805 @@
+{
+ "i_04": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_01.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "A... Alo",
+  "duration": 1.749,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "A...",
+    "start": 0.06,
+    "end": 0.482
+   },
+   {
+    "w": "Alo",
+    "start": 0.482,
+    "end": 1.749
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "A"
+   },
+   {
+    "t": 0.482,
+    "v": "X"
+   },
+   {
+    "t": 0.482,
+    "v": "A"
+   },
+   {
+    "t": 0.904,
+    "v": "L"
+   },
+   {
+    "t": 1.327,
+    "v": "O"
+   },
+   {
+    "t": 1.749,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_05": {
+  "file": "ses/b15/arayan1_tel.wav",
+  "text": "Mesaj gelmedi bana, halıları aldınız, ne zaman getireceğiniz hakkında, fiyatı ne hakkında.",
+  "duration": 4.592,
+  "words": [
+   {
+    "w": "Mesaj",
+    "start": 0.0,
+    "end": 0.66
+   },
+   {
+    "w": "gelmedi",
+    "start": 0.66,
+    "end": 1.04
+   },
+   {
+    "w": "bana,",
+    "start": 1.04,
+    "end": 1.3
+   },
+   {
+    "w": "halıları",
+    "start": 1.36,
+    "end": 1.76
+   },
+   {
+    "w": "aldınız,",
+    "start": 1.76,
+    "end": 2.22
+   },
+   {
+    "w": "ne",
+    "start": 2.22,
+    "end": 2.36
+   },
+   {
+    "w": "zaman",
+    "start": 2.36,
+    "end": 2.6
+   },
+   {
+    "w": "getireceğiniz",
+    "start": 2.6,
+    "end": 3.2
+   },
+   {
+    "w": "hakkında,",
+    "start": 3.2,
+    "end": 3.84
+   },
+   {
+    "w": "fiyatı",
+    "start": 4.04,
+    "end": 4.36
+   },
+   {
+    "w": "ne",
+    "start": 4.36,
+    "end": 4.5
+   },
+   {
+    "w": "hakkında.",
+    "start": 4.5,
+    "end": 4.94
+   }
+  ]
+ },
+ "i_06": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_02.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Ne halısı?",
+  "duration": 0.884,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Ne",
+    "start": 0.06,
+    "end": 0.266
+   },
+   {
+    "w": "halısı?",
+    "start": 0.266,
+    "end": 0.884
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 0.163,
+    "v": "E"
+   },
+   {
+    "t": 0.266,
+    "v": "X"
+   },
+   {
+    "t": 0.266,
+    "v": "L"
+   },
+   {
+    "t": 0.369,
+    "v": "A"
+   },
+   {
+    "t": 0.472,
+    "v": "L"
+   },
+   {
+    "t": 0.575,
+    "v": "I"
+   },
+   {
+    "t": 0.678,
+    "v": "L"
+   },
+   {
+    "t": 0.781,
+    "v": "I"
+   },
+   {
+    "t": 0.884,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_07": {
+  "file": "ses/b16/arayan2_koridor.wav",
+  "text": "Ama ben konuşmamı kesersen anlatamam ki derdimi.",
+  "duration": 2.689,
+  "words": [
+   {
+    "w": "Ama",
+    "start": 0.0,
+    "end": 0.34
+   },
+   {
+    "w": "ben",
+    "start": 0.34,
+    "end": 0.64
+   },
+   {
+    "w": "konuşmamı",
+    "start": 0.64,
+    "end": 1.82
+   },
+   {
+    "w": "kesersen",
+    "start": 1.82,
+    "end": 2.22
+   },
+   {
+    "w": "anlatamam",
+    "start": 2.22,
+    "end": 2.76
+   },
+   {
+    "w": "ki",
+    "start": 2.76,
+    "end": 2.96
+   },
+   {
+    "w": "derdimi.",
+    "start": 2.96,
+    "end": 3.18
+   }
+  ]
+ },
+ "i_08": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_03.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "La ne derdii! Benim derdim başımı almış, polisi ara lütfen",
+  "duration": 4.284,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "La",
+    "start": 0.06,
+    "end": 0.24
+   },
+   {
+    "w": "ne",
+    "start": 0.24,
+    "end": 0.419
+   },
+   {
+    "w": "derdii!",
+    "start": 0.419,
+    "end": 0.959
+   },
+   {
+    "w": "Benim",
+    "start": 0.959,
+    "end": 1.408
+   },
+   {
+    "w": "derdim",
+    "start": 1.408,
+    "end": 1.947
+   },
+   {
+    "w": "başımı",
+    "start": 1.947,
+    "end": 2.487
+   },
+   {
+    "w": "almış,",
+    "start": 2.487,
+    "end": 2.936
+   },
+   {
+    "w": "polisi",
+    "start": 2.936,
+    "end": 3.475
+   },
+   {
+    "w": "ara",
+    "start": 3.475,
+    "end": 3.745
+   },
+   {
+    "w": "lütfen",
+    "start": 3.745,
+    "end": 4.284
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 0.15,
+    "v": "A"
+   },
+   {
+    "t": 0.24,
+    "v": "X"
+   },
+   {
+    "t": 0.24,
+    "v": "L"
+   },
+   {
+    "t": 0.33,
+    "v": "E"
+   },
+   {
+    "t": 0.419,
+    "v": "X"
+   },
+   {
+    "t": 0.419,
+    "v": "L"
+   },
+   {
+    "t": 0.509,
+    "v": "E"
+   },
+   {
+    "t": 0.599,
+    "v": "L"
+   },
+   {
+    "t": 0.779,
+    "v": "I"
+   },
+   {
+    "t": 0.959,
+    "v": "X"
+   },
+   {
+    "t": 0.959,
+    "v": "M"
+   },
+   {
+    "t": 1.049,
+    "v": "E"
+   },
+   {
+    "t": 1.139,
+    "v": "L"
+   },
+   {
+    "t": 1.228,
+    "v": "I"
+   },
+   {
+    "t": 1.318,
+    "v": "M"
+   },
+   {
+    "t": 1.408,
+    "v": "X"
+   },
+   {
+    "t": 1.408,
+    "v": "L"
+   },
+   {
+    "t": 1.498,
+    "v": "E"
+   },
+   {
+    "t": 1.588,
+    "v": "L"
+   },
+   {
+    "t": 1.767,
+    "v": "I"
+   },
+   {
+    "t": 1.857,
+    "v": "M"
+   },
+   {
+    "t": 1.947,
+    "v": "X"
+   },
+   {
+    "t": 1.947,
+    "v": "M"
+   },
+   {
+    "t": 2.037,
+    "v": "A"
+   },
+   {
+    "t": 2.127,
+    "v": "L"
+   },
+   {
+    "t": 2.217,
+    "v": "I"
+   },
+   {
+    "t": 2.307,
+    "v": "M"
+   },
+   {
+    "t": 2.397,
+    "v": "I"
+   },
+   {
+    "t": 2.487,
+    "v": "X"
+   },
+   {
+    "t": 2.487,
+    "v": "A"
+   },
+   {
+    "t": 2.577,
+    "v": "L"
+   },
+   {
+    "t": 2.667,
+    "v": "M"
+   },
+   {
+    "t": 2.756,
+    "v": "I"
+   },
+   {
+    "t": 2.846,
+    "v": "L"
+   },
+   {
+    "t": 2.936,
+    "v": "X"
+   },
+   {
+    "t": 2.936,
+    "v": "M"
+   },
+   {
+    "t": 3.026,
+    "v": "O"
+   },
+   {
+    "t": 3.116,
+    "v": "L"
+   },
+   {
+    "t": 3.205,
+    "v": "I"
+   },
+   {
+    "t": 3.295,
+    "v": "L"
+   },
+   {
+    "t": 3.385,
+    "v": "I"
+   },
+   {
+    "t": 3.475,
+    "v": "X"
+   },
+   {
+    "t": 3.475,
+    "v": "A"
+   },
+   {
+    "t": 3.565,
+    "v": "L"
+   },
+   {
+    "t": 3.655,
+    "v": "A"
+   },
+   {
+    "t": 3.745,
+    "v": "X"
+   },
+   {
+    "t": 3.745,
+    "v": "L"
+   },
+   {
+    "t": 3.835,
+    "v": "U"
+   },
+   {
+    "t": 3.925,
+    "v": "L"
+   },
+   {
+    "t": 4.014,
+    "v": "F"
+   },
+   {
+    "t": 4.104,
+    "v": "E"
+   },
+   {
+    "t": 4.194,
+    "v": "L"
+   },
+   {
+    "t": 4.284,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_09": {
+  "file": "ses/b15/arayan3_tel.wav",
+  "text": "Çünkü benim sözümü kestiğin için anlamadın. Benim sözüm bitmeden konuştuğun…",
+  "duration": 5.36,
+  "words": [
+   {
+    "w": "Çünkü",
+    "start": 0.0,
+    "end": 0.48
+   },
+   {
+    "w": "benim",
+    "start": 0.48,
+    "end": 0.74
+   },
+   {
+    "w": "sözümü",
+    "start": 0.74,
+    "end": 1.52
+   },
+   {
+    "w": "kestiğin",
+    "start": 1.52,
+    "end": 2.04
+   },
+   {
+    "w": "için",
+    "start": 2.04,
+    "end": 2.2
+   },
+   {
+    "w": "anlamadın.",
+    "start": 2.2,
+    "end": 2.74
+   },
+   {
+    "w": "Benim",
+    "start": 2.86,
+    "end": 3.04
+   },
+   {
+    "w": "sözüm",
+    "start": 3.04,
+    "end": 3.42
+   },
+   {
+    "w": "bitmeden",
+    "start": 3.42,
+    "end": 4.04
+   },
+   {
+    "w": "konuştuğun…",
+    "start": 4.04,
+    "end": 5.36
+   }
+  ]
+ },
+ "i_11": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_04.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Ğaaaa!",
+  "duration": 1.026,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Ğaaaa!",
+    "start": 0.06,
+    "end": 1.026
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 0.253,
+    "v": "A"
+   },
+   {
+    "t": 1.026,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_15": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_05.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Ağ...",
+  "duration": 1.123,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Ağ...",
+    "start": 0.06,
+    "end": 1.123
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "A"
+   },
+   {
+    "t": 0.591,
+    "v": "L"
+   },
+   {
+    "t": 1.123,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_23": {
+  "key": "ice-aktarim",
+  "file": "voice/724-16-ses/E_06.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Kimse yok muu?",
+  "duration": 1.489,
+  "asrScore": null,
+  "heard": null,
+  "words": [
+   {
+    "w": "Kimse",
+    "start": 0.06,
+    "end": 0.71
+   },
+   {
+    "w": "yok",
+    "start": 0.71,
+    "end": 1.099
+   },
+   {
+    "w": "muu?",
+    "start": 1.099,
+    "end": 1.489
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.06,
+    "v": "L"
+   },
+   {
+    "t": 0.19,
+    "v": "I"
+   },
+   {
+    "t": 0.32,
+    "v": "M"
+   },
+   {
+    "t": 0.45,
+    "v": "L"
+   },
+   {
+    "t": 0.58,
+    "v": "E"
+   },
+   {
+    "t": 0.71,
+    "v": "X"
+   },
+   {
+    "t": 0.71,
+    "v": "I"
+   },
+   {
+    "t": 0.84,
+    "v": "O"
+   },
+   {
+    "t": 0.969,
+    "v": "L"
+   },
+   {
+    "t": 1.099,
+    "v": "X"
+   },
+   {
+    "t": 1.099,
+    "v": "M"
+   },
+   {
+    "t": 1.229,
+    "v": "U"
+   },
+   {
+    "t": 1.489,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "i_25": {
+  "file": "ses/b15/uzak_koridor.wav",
+  "text": "Doğunca bir daha doğurcak… Doğunca bir daha doğma yok değil mi? Yok.",
+  "duration": 5.84,
+  "words": [
+   {
+    "w": "Doğunca",
+    "start": 0.0,
+    "end": 0.94
+   },
+   {
+    "w": "bir",
+    "start": 0.94,
+    "end": 1.1
+   },
+   {
+    "w": "daha",
+    "start": 1.1,
+    "end": 1.22
+   },
+   {
+    "w": "doğurcak…",
+    "start": 1.22,
+    "end": 1.84
+   },
+   {
+    "w": "Doğunca",
+    "start": 2.66,
+    "end": 3.3
+   },
+   {
+    "w": "bir",
+    "start": 3.3,
+    "end": 3.44
+   },
+   {
+    "w": "daha",
+    "start": 3.44,
+    "end": 3.54
+   },
+   {
+    "w": "doğma",
+    "start": 3.54,
+    "end": 3.8
+   },
+   {
+    "w": "yok",
+    "start": 3.8,
+    "end": 3.94
+   },
+   {
+    "w": "değil",
+    "start": 3.94,
+    "end": 4.1
+   },
+   {
+    "w": "mi?",
+    "start": 4.1,
+    "end": 4.26
+   },
+   {
+    "w": "Yok.",
+    "start": 5.2,
+    "end": 5.84
+   }
+  ]
+ },
+ "i_28": {
+  "file": "ses/b16/sessiz.wav",
+  "text": "Hey! Ya!",
+  "duration": 1.85,
+  "words": [
+   {
+    "w": "Hey!",
+    "start": 0.0,
+    "end": 0.45
+   },
+   {
+    "w": "Ya!",
+    "start": 1.3,
+    "end": 1.85
+   }
+  ]
+ },
+ "i_30": {
+  "file": "ses/b16/sessiz.wav",
+  "text": "…",
+  "duration": 2.4,
+  "words": [
+   {
+    "w": "…",
+    "start": 0.0,
+    "end": 2.4
+   }
+  ]
+ }
+}

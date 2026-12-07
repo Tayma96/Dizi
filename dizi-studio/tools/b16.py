@@ -1,0 +1,449 @@
+"""7/24 Bölüm 15 (dosyalar 724-16-*) — bölüm üreteci, AŞAMA 1 (0 – ~55 sn): kanca (onaylı 13 plan) + yalnızlık / uzaktan hapşırık.
+Görüntü yönetmeni, 7 Aralık 2026. Motor: src/studio/engine/fps16.tsx ("b16_br": BackroomsGercek 3D + 2D Ece + 2D el insertleri).
+Metin/replikler: docs/diziler/724/b15-senaryo.md (aynen). Sesler: public/voice/724-16-ses (manifest; süreler buradan okunur).
+
+ZAMANLAMA TEK YERDEN: replik başları, kayıtların süresinden zincirle hesaplanır (Z sözlüğü). Bir süre değişirse (yeni çekim) her şey kayar.
+Dünya planı (metre; BackroomsGercek.brYerlesim ile aynı): Ece'nin ilk yeri W0 (0.25, -4.1), yüzü +z'ye (ilk kameraya) dönük.
+  Sol duvar x -2.4 (z 3..-6.6), geçit z -6.6..-7.6, sonra devam; Ece'nin arkasında (−z) uzun derin görüş; z -11'de yarım duvar (x -2.4..-0.7).
+  Hapşırık −z yönünden gelir: Ece arkasını döner (ters açı kamera −z'de, +z'ye bakar), sesin yönüne yürür; köşe: yarım duvarın ucu.
+yaw: 0 = −z'ye bakış, + = sola (−x); bakış yönü (−sin yaw, 0, −cos yaw).
+"""
+import json
+import math
+import os
+import sys
+
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hareket as H  # noqa: E402
+
+EP = "724-16"
+R3 = H.R3
+VF = 0.08                     # motor: ses vuruş başından 0,08 sn sonra başlar
+MAN = json.load(open(f"{K}/public/voice/724-16-ses/manifest.json"))
+
+
+def soz_sonu(r):
+    return MAN[r]["words"][-1]["end"]
+
+
+def kelime(r, i, uc=0):
+    w = MAN[r]["words"][i]
+    return w["start" if uc == 0 else "end"]
+
+
+# ---------------------------------------------------------------- dış kayıtlar (telefon hoparlörü, uzak ses)
+# kelime zamanları Whisper'dan (ses dosyası içinde), metin senaryodaki hâliyle (b15-senaryo.md)
+DIS = {
+    "AR1": {"file": "ses/b15/arayan1_tel.wav", "dur": 5.112, "text": "Mesaj gelmedi bana, halıları aldınız, ne zaman getireceğiniz hakkında, fiyatı ne hakkında.",
+            "zaman": [(0.0, 0.66), (0.66, 1.04), (1.04, 1.3), (1.36, 1.76), (1.76, 2.22), (2.22, 2.36), (2.36, 2.6), (2.6, 3.2), (3.2, 3.84), (4.04, 4.36), (4.36, 4.5), (4.5, 4.94)]},
+    "AR2": {"file": "ses/b16/arayan2_koridor.wav", "dur": 3.209, "text": "Ama ben konuşmamı kesersen anlatamam ki derdimi.",
+            "zaman": [(0.0, 0.34), (0.34, 0.64), (0.64, 1.82), (1.82, 2.22), (2.22, 2.76), (2.76, 2.96), (2.96, 3.18)]},
+    "AR3": {"file": "ses/b15/arayan3_tel.wav", "dur": 5.426, "text": "Çünkü benim sözümü kestiğin için anlamadın. Benim sözüm bitmeden konuştuğun…",
+            "zaman": [(0.0, 0.48), (0.48, 0.74), (0.74, 1.52), (1.52, 2.04), (2.04, 2.2), (2.2, 2.74), (2.86, 3.04), (3.04, 3.42), (3.42, 4.04), (4.04, 5.36)]},
+    # uzaktan ses (kullanıcının kaydı; uzak_koridor.wav 11,46 sn tam çalar). Altyazı: kaydın dedikleri (Whisper uzak_temiz + senaryo yazımı)
+    "UZ1": {"file": "ses/b15/uzak_koridor.wav", "dur": 11.46, "text": "Doğunca bir daha doğurcak… Doğunca bir daha doğma yok değil mi? Yok.",
+            "zaman": [(0.0, 0.94), (0.94, 1.1), (1.1, 1.22), (1.22, 1.84), (2.66, 3.3), (3.3, 3.44), (3.44, 3.54), (3.54, 3.8), (3.8, 3.94), (3.94, 4.1), (4.1, 4.26), (5.2, 5.84)]},
+    # aynı kaydın sonundaki mikrofon dibi bağırışları (ses UZ1 dosyasından gelir; bu vuruş yalnız altyazı, sessiz dosya)
+    "UZ2": {"file": "ses/b16/sessiz.wav", "dur": 2.5, "text": "Hey! Ya!", "zaman": [(0.0, 0.45), (1.3, 1.85)]},
+    # kendi kendine konuşma: kullanıcıdan gelecek (yer tutucu; sessiz)
+    "KEND": {"file": "ses/b16/sessiz.wav", "dur": 2.5, "text": "…", "zaman": [(0.0, 2.4)]},
+}
+for d in DIS.values():
+    assert len(d["text"].split()) == len(d["zaman"]), d["text"]
+
+# ---------------------------------------------------------------- ZAMAN ZİNCİRİ (ses başlangıçları)
+Z = {}
+Z["ALO"] = 3.40                                          # "A... Alo"
+Z["AR1"] = R3(Z["ALO"] + soz_sonu("E_01") + 0.15)        # arayan 1 (Alo bitince)
+Z["NEH"] = R3(Z["AR1"] + DIS["AR1"]["dur"] - 0.5)        # "Ne halısı?" son 0,5 sn üst üste
+Z["AR2"] = R3(Z["NEH"] + soz_sonu("E_02") + 0.12)
+Z["LA"] = R3(Z["AR2"] + DIS["AR2"]["dur"] - 0.5)         # "La ne derdii!..." son 0,5 sn üst üste
+Z["AR3"] = R3(Z["LA"] + soz_sonu("E_03") + 0.15)
+Z["KIR"] = R3(Z["AR3"] + DIS["AR3"]["dur"] + 0.1)        # kırmızı tuş
+Z["GA"] = R3(Z["KIR"] + 0.42)                            # "Ğaaaa!"
+Z["TUS"] = R3(Z["GA"] + soz_sonu("E_04") + 0.25)         # 112: omuz üstü
+Z["BIR1"] = R3(Z["TUS"] + 0.55)
+Z["BIR2"] = R3(Z["TUS"] + 1.2)
+Z["KUM"] = R3(Z["BIR2"] + 0.25)                          # ikinci "1"den hemen sonra köşeden ufalanma
+Z["KUMI"] = R3(Z["KUM"] + 0.3)                           # kum insertine kesme
+Z["AG"] = R3(Z["KUMI"] + 2.75)                           # "Ağ..." (boğazda kalan)
+Z["GEN13"] = R3(Z["AG"] + soz_sonu("E_05") - 0.15)       # çok geniş
+Z["AVUC"] = R3(Z["GEN13"] + 0.75)
+Z["KALK"] = R3(Z["AVUC"] + 1.5)
+Z["POVR"] = R3(Z["KALK"] + 1.55)
+Z["ECEL"] = R3(Z["POVR"] + 0.7)
+Z["POVL"] = R3(Z["ECEL"] + 0.65)
+Z["KIMSE0"] = R3(Z["POVL"] + 0.55)                       # nefes alır, vazgeçer
+Z["KIMSE"] = R3(Z["KIMSE0"] + 0.55)                      # "Kimse yok muu?" (yarım sesle)
+Z["BEK"] = R3(Z["KIMSE"] + soz_sonu("E_06") + 0.05)      # 1 sn kıpırtısız bekleyiş
+Z["UZ"] = R3(Z["BEK"] + 1.0)                             # uzaktan ses: sorusuna cevap gibi (uzak_koridor.wav)
+Z["UZ1"] = Z["UZ"]
+Z["DON"] = R3(Z["UZ"] + 0.55)                            # ters açı: sese dönmüş
+Z["DOGUR"] = R3(Z["UZ"] + 1.22)                          # "doğurcak": kaşlar kalkar
+Z["YUR"] = R3(Z["UZ"] + 2.7)                             # temkinli yürümeye başlar (sesin yönüne)
+Z["AYAK"] = R3(Z["YUR"] + 0.2)
+Z["YAN"] = R3(Z["AYAK"] + 2.1)
+Z["YOK"] = R3(Z["UZ"] + 5.2)                             # "Yok.": istemsiz kıpırtı
+Z["HEY"] = R3(Z["UZ"] + 7.75)                            # mikrofon dibi "Hey!": irkilip durur
+Z["UZ2"] = Z["HEY"]
+Z["YA"] = R3(Z["UZ"] + 9.05)                             # "Ya!": omuzlar gevşer
+Z["ONY"] = R3(Z["HEY"] - 0.35)                           # önden yakın
+Z["KEND"] = R3(Z["YA"] + 0.9)                            # kendi kendine konuşma (yer tutucu)
+Z["ON"] = R3(Z["KEND"] - 0.1)
+Z["SIL"] = R3(Z["KEND"] + 0.9)                           # arka planda 1 sn sarı tulumlu (sessiz)
+Z["KOSE"] = R3(Z["ON"] + 2.9)
+SON = R3(Z["KOSE"] + 2.6)
+
+# replik vuruşları: (ad, kim, ses kimliği, başlangıç=ses başı)
+LINES = [("ALO", "E_01"), ("AR1", "AR1"), ("NEH", "E_02"), ("AR2", "AR2"), ("LA", "E_03"), ("AR3", "AR3"), ("GA", "E_04"), ("AG", "E_05"),
+         ("KIMSE", "E_06"), ("UZ1", "UZ1"), ("UZ2", "UZ2"), ("KEND", "KEND")]
+
+
+# ---------------------------------------------------------------- kamera yardımcıları
+def kam(x, y, z, tx, ty, tz, fov, roll=0.0):
+    dx, dy, dz = tx - x, ty - y, tz - z
+    yaw = math.degrees(math.atan2(-dx, -dz))
+    pitch = math.degrees(math.atan2(dy, math.hypot(dx, dz)))
+    return [round(x, 3), round(y, 3), round(z, 3), round(yaw, 2), round(pitch, 2), roll, fov]
+
+
+def K2(t, *v):
+    return [R3(t), *v]
+
+
+W0 = (0.25, -4.1)          # Ece'nin ilk yeri (ayak)
+TEL = (0.36, -3.52, 18)    # halıdaki telefon (merkez x, z, dönüş)
+FEN = (-0.12, -3.62, 64)   # sönük fener (B14'ten), telefonun yanında
+
+PLAN, KURGU = {}, []
+
+
+def plan(ad, t, **kw):
+    PLAN[ad] = kw
+    KURGU.append([R3(t), ad])
+
+
+# ---------- çerçeveleme yardımcısı: ölçekten (hareket.OLCEK_RIG) kamera mesafesi; yüz kadrajın üst-orta bölgesinde (yuzY px)
+GOZ_DIZ, GOZ_AYAK = 1.14, 1.50          # göz yüksekliği: diz çökmüş (rig diz=1, ~0,36 m iner) / ayakta
+
+
+def cer(w, goz, olcek, yon, fov=38, yuzY=660, yan=0.0, kamY=None):
+    """w: Ece ayak (x,z); yon: kameranın Ece'ye göre açısı (0 = +z önü, 90 = +x yanı, 180 = −z arkası); yan: hedefi yatay kaydırma (m)"""
+    size = H.OLCEK_RIG.get(olcek, olcek) if isinstance(olcek, str) else olcek
+    ppm = size * 0.8226 / 1.62
+    d = 1920 / (ppm * 2 * math.tan(math.radians(fov / 2)))
+    r = math.radians(yon)
+    cx, cz = w[0] + d * math.sin(r), w[1] + d * math.cos(r)
+    dl = (960 - yuzY) / ppm
+    ky = goz - 0.04 if kamY is None else kamY
+    tx = w[0] + yan * math.cos(r)
+    tz = w[1] - yan * math.sin(r)
+    return kam(cx, ky, cz, tx, goz - dl, tz, fov)
+
+
+def yol_pos(t):
+    for (t0, x0, z0), (t1, x1, z1) in zip(YOL[:-1], YOL[1:]):
+        if t0 <= t <= t1:
+            u = (t - t0) / (t1 - t0)
+            return (x0 + (x1 - x0) * u, z0 + (z1 - z0) * u)
+    return (YOL[0][1], YOL[0][2]) if t < YOL[0][0] else (YOL[-1][1], YOL[-1][2])
+
+
+# yürüyüş yolu (sesin yönüne, −z): ana salondan sol duvardaki kapısız geçide, geçitten içeri (köşe). ~0,5 m/sn (temkinli; rig adımı ≈0,54)
+GECIT = (-2.1, -7.05)
+_DUR = (-0.75, -5.6)       # "Hey!"de durduğu yer
+YOL = [(Z["YUR"], W0[0], W0[1]), (Z["YUR"] + 0.6, W0[0] - 0.03, W0[1] - 0.25), (Z["HEY"] + 0.1, *_DUR), (Z["YA"] + 0.6, *_DUR),
+       (Z["KOSE"] + 0.3, GECIT[0] + 0.35, GECIT[1] + 0.3), (SON, GECIT[0] - 0.55, GECIT[1] - 0.35)]
+
+# ---------- KANCA
+# P1 halı seviyesi insert: telefon ekranı yukarı, "Sabri Abi arıyor"; üstte çömelmiş Ece'nin dizleri flu
+plan("P1", 0.0, tip="3d", kam=[K2(0, *kam(0.37, 0.25, -3.33, 0.36, 0.0, -3.56, 50)), K2(1.7, *kam(0.37, 0.235, -3.35, 0.36, 0.0, -3.56, 49))], elde=0.12, eceBlur=[[0, 7]])
+# P2 iki katman: önde flu telefon, arkada diz çökmüş Ece; netlik telefondan Ece'ye
+plan("P2", 1.7, tip="3d", kam=[K2(1.7, *kam(0.42, 0.12, -2.9, 0.27, 0.44, -4.1, 62)), K2(2.55, *kam(0.42, 0.125, -2.93, 0.27, 0.46, -4.1, 61))],
+     telBlur=[[1.7, 0], [1.9, 0], [2.2, 9]], eceBlur=[[1.7, 6], [1.9, 6], [2.2, 0]], bgBlur=[[1.7, 3.5], [2.2, 1.2]], elde=0.2)
+# P3 insert el: titreyen el, ilk kaydırma kayar, ikincide açılır, hoparlör
+plan("P3", 2.55, tip="el", sahne="al", kam=[K2(2.5, *kam(0.36, 0.55, -3.2, 0.36, 0.0, -3.9, 60))], bgBlur=[[2.5, 14]])
+# P4 yakın orta 3/4: telefon göğüste yatay, ekran ışığı çenede; "A... Alo"
+plan("P4", Z["ALO"] - VF, tip="3d", kam=[K2(Z["ALO"] - VF, *cer(W0, GOZ_DIZ, 2700, -35)), K2(Z["AR1"], *cer(W0, GOZ_DIZ, 2800, -33))], elde=0.3)
+# P5 tepki: arayan 1 boyunca yavaş içeri sürünme (korku -> şaşkınlık -> anlamama)
+plan("P5", Z["AR1"] - VF, tip="3d", kam=[K2(Z["AR1"] - VF, *cer(W0, GOZ_DIZ, 2600, 8)), K2(Z["NEH"], *cer(W0, GOZ_DIZ, 3100, 6))], elde=0.22, kamL=True)
+# P6 yakın, bir ölçek sıkı: "Ne halısı?"
+plan("P6", Z["NEH"] - VF, tip="3d", kam=[K2(Z["NEH"] - VF, *cer(W0, GOZ_DIZ, 3500, 4)), K2(Z["AR2"], *cer(W0, GOZ_DIZ, 3600, 4))], elde=0.3)
+# P7 çok geniş sabit: sonsuz koridorda minicik Ece; hoparlör sesi koridorda yankılanır
+P7KAM = kam(1.1, 1.75, 2.9, 0.25, 0.75, -4.1, 46)
+plan("P7", Z["AR2"] - VF, tip="3d", kam=[K2(Z["AR2"] - VF, *P7KAM)], elde=0.0)
+# P8 yakın: öfke + yalvarış
+plan("P8", Z["LA"] - VF, tip="3d", kam=[K2(Z["LA"] - VF, *cer(W0, GOZ_DIZ, 3200, -10)), K2(Z["AR3"], *cer(W0, GOZ_DIZ, 3400, -10))], elde=0.35)
+# P9 yakın: telefonu yüzünden uzaklaştırıp ekrana inanamayarak bakar
+plan("P9", Z["AR3"] - VF, tip="3d", kam=[K2(Z["AR3"] - VF, *cer(W0, GOZ_DIZ, 2700, 22)), K2(Z["KIR"], *cer(W0, GOZ_DIZ, 3100, 20))], elde=0.25, kamL=True)
+# P10a insert kırmızı tuş
+plan("P10a", Z["KIR"], tip="el", sahne="kirmizi", kam=[K2(Z["KIR"], *kam(0.36, 0.55, -3.2, 0.36, 0.0, -3.9, 60))], bgBlur=[[0, 14]])
+# P10b profil yakın: telefona "Ğaaaa!", çığlık koridorda yankılanıp söner
+plan("P10b", Z["GA"] - VF, tip="3d", kam=[K2(Z["GA"] - VF, *cer(W0, GOZ_DIZ, 3300, -62)), K2(Z["TUS"], *cer(W0, GOZ_DIZ, 3150, -60))], elde=0.45)
+# P11 omuz üstü: tuş takımı "1", "1"
+plan("P11", Z["TUS"], tip="el", sahne="tus", kam=[K2(Z["TUS"], *kam(0.25, 1.0, -4.3, 0.3, 0.0, -2.8, 60))], bgBlur=[[0, 12]])
+# P12 insert el: kum (alçak açı, altta halı)
+plan("P12", Z["KUMI"], tip="el", sahne="kum", kam=[K2(Z["KUMI"], *kam(0.3, 0.42, -3.2, 0.3, 0.05, -3.95, 62))], bgBlur=[[0, 7]])
+# P13 yakın -> çok geniş
+plan("P13a", Z["AG"] - VF, tip="3d", kam=[K2(Z["AG"] - VF, *cer(W0, GOZ_DIZ, 3500, 0)), K2(Z["GEN13"], *cer(W0, GOZ_DIZ, 3750, 0))], elde=0.15)
+plan("P13b", Z["GEN13"], tip="3d", kam=[K2(Z["GEN13"], *P7KAM)], elde=0.0)
+# ---------- YALNIZLIK
+plan("AVUC", Z["AVUC"], tip="el", sahne="avuc", kam=[K2(Z["AVUC"], *kam(0.3, 0.5, -3.3, 0.3, 0.0, -3.9, 60))], bgBlur=[[0, 12]])
+plan("KALK", Z["KALK"], tip="3d", kam=[K2(Z["KALK"], *cer(W0, 1.2, 1150, 0, fov=44, yuzY=560)), K2(Z["POVR"], *cer(W0, 1.3, 1150, 0, fov=44, yuzY=520))], elde=0.3, kamL=True)
+plan("POVR", Z["POVR"], tip="3d", ece=False, kam=[K2(Z["POVR"], 0.25, 1.52, -4.1, 40, -2, 0, 62), K2(Z["ECEL"], 0.25, 1.52, -4.1, 58, -2, 0, 62)], elde=0.4, kamL=True)
+plan("ECEL", Z["ECEL"], tip="3d", kam=[K2(Z["ECEL"], *cer(W0, GOZ_AYAK, 2500, 0)), K2(Z["POVL"], *cer(W0, GOZ_AYAK, 2560, 0))], elde=0.35)
+plan("POVL", Z["POVL"], tip="3d", ece=False, kam=[K2(Z["POVL"], 0.25, 1.52, -4.1, -10, -2, 0, 62), K2(Z["KIMSE0"], 0.25, 1.52, -4.1, -28, -2, 0, 62)], elde=0.4, kamL=True)
+plan("KIMSE", Z["KIMSE0"], tip="3d", kam=[K2(Z["KIMSE0"], *cer(W0, GOZ_AYAK, 2150, 6)), K2(Z["DON"], *cer(W0, GOZ_AYAK, 2450, 6))], elde=0.2, kamL=True)
+# ters açı: hapşırığın geldiği −z yönünden; Ece arkasını dönmüş, kameraya (sese) bakar
+plan("DON", Z["DON"], tip="3d", kam=[K2(Z["DON"], *cer(W0, GOZ_AYAK, 1600, 172)), K2(Z["AYAK"], *cer(W0, GOZ_AYAK, 2000, 172))], elde=0.3, kamL=True)
+# yürüyüş: ayak insert -> yan takip -> önden (arka planda tulumlu) -> köşe (geçit)
+_a0, _a1 = yol_pos(Z["AYAK"]), yol_pos(Z["YAN"])
+plan("AYAK", Z["AYAK"], tip="3d", kam=[K2(Z["AYAK"], *kam(_a0[0] - 0.9, 0.2, _a0[1] - 1.5, _a0[0], 0.16, _a0[1], 52)), K2(Z["YAN"], *kam(_a0[0] - 0.95, 0.2, _a0[1] - 1.55, _a1[0], 0.16, _a1[1], 52))], elde=0.3, kamL=True)
+_y0, _y1 = yol_pos(Z["YAN"]), yol_pos(Z["ONY"])
+plan("YAN", Z["YAN"], tip="3d", kam=[K2(Z["YAN"], *cer(_y0, GOZ_AYAK, 1450, 125, fov=42)), K2(Z["ONY"], *cer(_y1, GOZ_AYAK, 1450, 125, fov=42))], elde=0.35, kamL=True)
+# önden yakın: "Hey!"de durur, "Ya!"da gevşer
+plan("ONY", Z["ONY"], tip="3d", kam=[K2(Z["ONY"], *cer(_DUR, GOZ_AYAK, 2350, 210)), K2(Z["ON"], *cer(_DUR, GOZ_AYAK, 2600, 210))], elde=0.3, kamL=True)
+plan("ON", Z["ON"], tip="3d", siluet=True, kam=[K2(Z["ON"], *kam(-1.75, 1.42, -9.4, -0.15, 1.05, -4.4, 40)), K2(Z["KOSE"], *kam(-1.75, 1.42, -9.45, -0.3, 1.1, -4.6, 40))], elde=0.3, kamL=True)
+# köşe: kamera geçidin içinde, duvarın arkasında sabit (korku sıçratması: sükûnet + erteleme; vuruş aşama 2'de)
+plan("KOSE", Z["KOSE"], tip="3d", kam=[K2(Z["KOSE"], *kam(-3.75, 1.45, -8.55, -1.2, 1.15, -5.6, 46))], elde=0.0)
+
+# ---------------------------------------------------------------- ECE (oyunculuk)
+q = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=0.6, dogal=1, dogalAra=[[Z["KALK"] + 1.2, 999]], elLara=[[-99, 999]], elRara=[[-99, 999]])
+q["elL"], q["elR"] = [], []
+A = H.anahtar
+# çömelme (B14 sonu: "Yeteeer!" sonrası, eller kulaklarda) -> kalkış
+A(q, "diz", 0, 1); A(q, "diz", Z["KALK"] + 0.35, 1); A(q, "diz", Z["KALK"] + 1.1, 0)
+KUL_L, KUL_R = (-112, -525), (112, -525)        # çömelmişken kulak hizası (rig birimi, ayağa göre)
+GOGUS = (45, -425)                               # çömelmişken göğüs (telefon yatay, ağza yakın)
+A(q, "elL", 0, *KUL_L); A(q, "elR", 0, *KUL_R)
+# P2: elleri kulaklarından iner (önce göz telefona, sonra baş)
+H.jest(q, "elL", 1.78, KUL_L, (-118, -285), sure=0.35)
+H.jest(q, "elR", 1.82, KUL_R, (105, -300), sure=0.3)
+H.don(q, 1.9, (0, 0.35, 0), (0.1, 0.9, 0.05), sure=0.3)
+H.jest(q, "elR", 2.3, (105, -300), (45, -170), sure=0.22)          # telefona uzanır (kesme hareket üstünde)
+A(q, "elR", Z["ALO"] - 0.3, *GOGUS)
+A(q, "tutR", 0, None); A(q, "tutR", Z["ALO"] - 0.3, "telefonArka16")
+A(q, "duygu", 0, "korkmus")
+A(q, "bak", 0, 0, 0.35, 0)
+# P4 "A... Alo": bakış telefona (aşağı), titrek
+A(q, "bak", Z["ALO"] - 0.2, 0.15, 0.7, 0.06)
+A(q, "telYuz", 0, 0); A(q, "telYuz", Z["ALO"] - 0.3, 0); A(q, "telYuz", Z["ALO"], 0.8)
+# P5 tepki: korku -> şaşkınlık -> anlamama; "halıları"da gözü ıslak halıya kayar [D]
+hali = Z["AR1"] + DIS["AR1"]["zaman"][3][0]
+A(q, "duygu", Z["AR1"] + 0.9, "saskin")
+H.don(q, hali + 0.05, (0.15, 0.7, 0.06), (0.05, 1.0, 0.02), sure=0.35)
+H.don(q, hali + 1.0, (0.05, 1.0, 0.02), (0.1, 0.45, 0.04), sure=0.35)
+A(q, "duygu", Z["AR1"] + 3.2, "supheli")
+A(q, "goz", hali + 1.6, 0); A(q, "goz", hali + 1.66, 1); A(q, "goz", hali + 1.78, 0)
+# P6 "Ne halısı?": kaşlar çatık
+A(q, "duygu", Z["NEH"] - 0.1, "ofkeli")
+A(q, "bak", Z["NEH"], 0.12, 0.6, 0.05)
+# P8 "La ne derdii!": öfke -> "lütfen"de yalvarış (uzgun) [D]
+lutfen = Z["LA"] + kelime("E_03", -1)
+A(q, "duygu", Z["LA"], "ofkeli"); A(q, "duygu", lutfen - 0.1, "uzgun")
+H.jest(q, "elL", Z["LA"] + 0.5, (-118, -285), (-95, -390), sure=0.25)   # boştaki el vurguda kalkar
+H.jest(q, "elL", Z["LA"] + 2.3, (-95, -390), (-118, -285), sure=0.35)
+# P9 arayan 3: telefonu yüzünden uzaklaştırır, ekrana inanamayarak bakar; ağzı yarım açık, bir kez burnundan hıhlar [D]
+UZAK = (75, -350)
+H.jest(q, "elR", Z["AR3"] + 0.5, GOGUS, UZAK, sure=0.35)
+A(q, "duygu", Z["AR3"] + 0.6, "saskin")
+H.don(q, Z["AR3"] + 0.65, (0.12, 0.6, 0.05), (0.1, 0.85, 0.03), sure=0.3)
+A(q, "agzi", Z["AR3"] + 1.0, Z["AR3"] + 1.25)
+hih = Z["AR3"] + 3.2
+A(q, "tilt", hih - 0.05, 0); A(q, "tilt", hih + 0.08, -4); A(q, "tilt", hih + 0.4, 0)
+A(q, "duygu", hih + 0.5, "supheli")
+# P10: kapatır, telefona bağırır
+A(q, "duygu", Z["GA"] - 0.1, "ofkeli")
+H.jest(q, "elR", Z["GA"] - 0.25, UZAK, (60, -445), sure=0.2)
+A(q, "bak", Z["GA"] - 0.2, 0.25, 0.8, 0.08)
+# P12/P13: telefon kum olur; el boş kalır, avuç açık; "ağ" boğazda kalır
+A(q, "tutR", Z["KUM"] + 0.9, None)
+A(q, "telYuz", Z["KUM"], 0.8); A(q, "telYuz", Z["KUM"] + 0.6, 0)
+A(q, "telYuz", Z["AR3"] + 0.5, 0.8); A(q, "telYuz", Z["AR3"] + 0.9, 0.45); A(q, "telYuz", Z["GA"] - 0.25, 0.45); A(q, "telYuz", Z["GA"], 0.8)
+A(q, "duygu", Z["KUM"], "sok")
+A(q, "elPozR", Z["KUM"] + 0.9, "acik")
+A(q, "bak", Z["AG"] - 0.3, 0.12, 0.85, 0.04)
+A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.05, 0); A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.25, 1); A(q, "yutkun", Z["AG"] + soz_sonu("E_05") + 0.5, 0)
+# KALK: kalkarken feneri alır (sönük), kemerine sıkıştırır; mekanik
+tk = Z["KALK"]
+H.jest(q, "elR", tk - 0.1, (60, -445), (45, -110), sure=0.3)          # feneri almak için aşağı
+A(q, "tutR", tk + 0.4, "fenerKapali")
+H.jest(q, "elR", tk + 0.55, (45, -110), (65, -380), sure=0.35)
+H.jest(q, "elR", tk + 1.05, (65, -380), (100, -455), sure=0.25)        # kemere (ayağa kalkmış: bel hizası)
+A(q, "tutR", tk + 1.35, None)
+H.jest(q, "elR", tk + 1.4, (100, -455), H.GEVSEK_R, sure=0.3)
+H.jest(q, "elL", tk + 0.3, (-118, -285), H.GEVSEK_L, sure=0.4)
+A(q, "duygu", tk + 0.2, "korkmus")
+A(q, "bak", tk, 0.1, 0.8, 0.03); A(q, "bak", tk + 0.9, 0, 0.3, 0)
+# sağına (ekranda sol) bakar: önce göz, sonra baş
+H.don(q, tk + 1.3, (0, 0.3, 0), (-0.7, 0.1, -0.09), sure=0.3)
+# ECEL: soluna döner
+H.don(q, Z["ECEL"] + 0.05, (-0.7, 0.1, -0.09), (0.75, 0.1, 0.09), sure=0.3)
+A(q, "yutkun", Z["ECEL"] + 0.4, 0); A(q, "yutkun", Z["ECEL"] + 0.55, 1); A(q, "yutkun", Z["ECEL"] + 0.75, 0)
+# KIMSE: bağırmak için nefes alır (göğüs şişer, ağız açılır), vazgeçer (omuzlar iner), yarım sesle sorar [D]
+H.don(q, Z["KIMSE0"], (0.75, 0.1, 0.09), (0, 0.15, 0), sure=0.25)
+A(q, "nefes", Z["KIMSE0"], 1.0); A(q, "nefes", Z["KIMSE0"] + 0.3, 1.9); A(q, "nefes", Z["KIMSE0"] + 0.6, 0.7); A(q, "nefes", Z["KIMSE"] + 0.4, 1.0)
+A(q, "agzi", Z["KIMSE0"] + 0.15, Z["KIMSE0"] + 0.4)
+A(q, "duygu", Z["KIMSE0"] + 0.45, "uzgun"); A(q, "duygu", Z["KIMSE"] + 0.1, "korkmus")
+# BEK: 1 sn kıpırtısız (yalnız nefes), kulak kesilir, baş hafif yana
+A(q, "tilt", Z["BEK"], 0); A(q, "tilt", Z["BEK"] + 0.4, 5)
+# UZ: uzaktan ses -> irkilme zinciri: göz/kaş (0–2 kare), omuz/baş (3–6), el (6–10); başı omzunun üstünden arkaya (sesin yönü)
+tu = Z["UZ"] + 0.08
+A(q, "duygu", tu, "sok")
+A(q, "bak", tu, -0.8, 0.1, 0); A(q, "bak", tu + 0.18, -0.85, 0.05, -0.1)
+A(q, "tilt", tu + 0.1, 0)
+H.jest(q, "elR", tu + 0.22, H.GEVSEK_R, (45, -590), sure=0.2)          # endişede tek el göğse
+# DON (ters açı): sese dönmüş, kameraya (sesin yönüne) bakar; "doğurcak"ta kaşlar kalkar, sessizce "ne?" der gibi dudak [D]
+A(q, "bak", Z["DON"], 0.0, 0.05, 0); A(q, "duygu", Z["DON"] + 0.2, "korkmus")
+A(q, "duygu", Z["DOGUR"] + 0.1, "saskin")
+A(q, "agzi", Z["DOGUR"] + 0.55, Z["DOGUR"] + 0.75)
+A(q, "bak", Z["DOGUR"] + 0.9, 0.25, -0.05, 0.02); A(q, "bak", Z["DOGUR"] + 1.6, -0.15, 0.0, -0.01)
+H.jest(q, "elR", Z["YUR"] - 0.2, (45, -590), H.GEVSEK_R, sure=0.4)
+# "Yok.": yüzünde istemsiz kıpırtı (absürde gülmek üzere); sonra umutla hızlanır [D]
+A(q, "duygu", Z["YOK"] + 0.15, "notr"); A(q, "tilt", Z["YOK"] + 0.1, 0); A(q, "tilt", Z["YOK"] + 0.3, -3); A(q, "tilt", Z["YOK"] + 0.8, 0)
+# "Hey!": irkilip durur; "Ya!": omuzları gevşer (insan sesi, sıradan sinirlenme) [D]
+A(q, "duygu", Z["HEY"] + 0.05, "sok")
+A(q, "bak", Z["HEY"] + 0.05, 0.0, 0.1, 0)
+A(q, "nefes", Z["HEY"], 1.0); A(q, "nefes", Z["HEY"] + 0.15, 1.6)
+A(q, "duygu", Z["YA"] + 0.25, "notr")
+A(q, "nefes", Z["YA"] + 0.2, 1.6); A(q, "nefes", Z["YA"] + 0.7, 0.6); A(q, "nefes", Z["YA"] + 1.2, 1.0)
+A(q, "goz", Z["YA"] + 0.3, 0); A(q, "goz", Z["YA"] + 0.36, 1); A(q, "goz", Z["YA"] + 0.5, 0)
+# kendi kendine konuşma (yer tutucu, kaba dudak); ilk gülümseme kırıntısı; önüne, yere bakar (arka planda tulumlu geçer)
+A(q, "agzi", Z["KEND"] + 0.08, Z["KEND"] + 2.3)
+A(q, "bak", Z["KEND"] + 0.3, 0.05, 0.75, 0.02); A(q, "bak", Z["KOSE"] - 0.4, -0.4, 0.3, -0.04)
+# yürüyüş: temkinli ama umutlu; "Hey!"de durur, "Ya!"dan sonra devam
+q["yuru"] = [[Z["YUR"], Z["HEY"] + 0.1], [Z["YA"] + 0.6, SON]]
+A(q, "bak", Z["YUR"], 0, 0.2, 0)
+# konuşma: manifest ağız işaretleri (sahne zamanı)
+q["konus"] = [{"t": R3(Z[ad] + 0.0), "cues": MAN[r]["mouth"]} for ad, r in LINES if r.startswith("E_")]
+H.dinle(q, [(Z["AR1"] + 2.8, Z["NEH"] - 0.2), (Z["AR2"], Z["LA"] - 0.2), (Z["AR3"] + 3.8, Z["KIR"] - 0.1)], tohum=16, bas=False)
+H.bitir(q)
+ECEW = [[R3(t), x, z] for t, x, z in YOL]
+ECEW.insert(0, [0, W0[0], W0[1]])
+
+# ---------------------------------------------------------------- TELEFON / EL / FENER
+TELP = {
+    "w": list(TEL),
+    # titreşimle kayma (zil desenine uyumlu darbeler: 0,45 açık / 0,35 kapalı)
+    "kay": [[0, 0, 0, 0]] + [[R3(0.8 * i + u), round(0.004 * i + 0.004 * u / 0.45, 4), round(-0.002 * i, 4), round(0.6 * i + 0.6 * u / 0.45, 2)] for i in range(4) for u in (0.0, 0.45)],
+    "el": 2.45,                                   # halıdan alındı (P2'nin sonunda)
+    "ekran": [[0, "gelen"], [3.12, "acik"], [Z["KIR"] + 0.2, "bitti"], [Z["TUS"] - 0.1, "tus"]],
+    "acildi": 3.12, "hop": 3.3,
+    "kir": [[Z["KIR"], 0], [Z["KIR"] + 0.12, 0], [Z["KIR"] + 0.2, 1], [Z["KIR"] + 0.32, 0]],
+    "tus": [[0, ""], [Z["BIR1"] + 0.05, "1"], [Z["BIR2"] + 0.05, "11"]],
+    "basili": [[0, ""], [Z["BIR1"], "1"], [Z["BIR1"] + 0.14, ""], [Z["BIR2"], "1"], [Z["BIR2"] + 0.14, ""]],
+    "kum": Z["KUM"],
+    "isik": [[0, 1]],
+}
+EL = {
+    "titre": 7,
+    "kay": [[2.55, 0], [2.62, 0], [2.74, 0.32], [2.82, 0.05], [2.9, 0], [3.0, 0.6], [3.08, 1.0]],     # ilk kaydırma ıslak ekranda kayar [D]
+    # başparmak hedefi (telefon içi oran): kaydırma -> hoparlör -> (P10a) kırmızı -> (P11) "1"
+    "bp": [[2.55, 0.25, 0.87], [2.62, 0.26, 0.84], [2.74, 0.48, 0.85], [2.82, 0.3, 0.86], [2.9, 0.26, 0.84], [3.08, 0.78, 0.83],
+           [3.18, 0.72, 0.62], [3.26, 0.72, 0.59], [3.34, 0.74, 0.64],
+           [Z["KIR"], 0.62, 0.9], [Z["KIR"] + 0.15, 0.52, 0.84], [Z["KIR"] + 0.2, 0.52, 0.835], [Z["KIR"] + 0.34, 0.58, 0.88],
+           [Z["TUS"], 0.55, 0.6], [Z["BIR1"] - 0.08, 0.3, 0.31], [Z["BIR1"], 0.26, 0.31], [Z["BIR1"] + 0.15, 0.32, 0.36],
+           [Z["BIR2"] - 0.08, 0.3, 0.31], [Z["BIR2"], 0.26, 0.31], [Z["BIR2"] + 0.15, 0.34, 0.37], [Z["KUM"] + 0.4, 0.5, 0.55]],
+    "yer": {
+        "al": [[2.55, 520, 980, 1.22, 0], [3.4, 535, 960, 1.25, 0]],
+        "kirmizi": [[0, 540, 900, 1.45, 0]],
+        "tus": [[0, 610, 980, 1.05, 0], [Z["KUMI"], 620, 990, 1.06, 0]],
+        "kum": [[0, 560, 760, 0.95, 0]],
+    },
+    "sur": [[Z["AVUC"], 0], [Z["AVUC"] + 0.45, 0], [Z["AVUC"] + 0.65, 1], [Z["AVUC"] + 0.85, 0.3], [Z["AVUC"] + 1.05, 1], [Z["AVUC"] + 1.25, 0.4]],
+    "avucIz": [[Z["AVUC"], 540, 820, 1.3], [Z["KALK"], 540, 800, 1.36]],
+}
+FENP = {"w": list(FEN), "al": R3(Z["KALK"] + 0.4), "kemer": R3(Z["KALK"] + 1.35)}
+SIL = [[0, 3.6, 1.4, 0], [Z["SIL"] - 0.05, 3.6, 1.4, 0], [Z["SIL"], 2.4, 1.3, 1], [Z["SIL"] + 1.0, 0.2, 1.1, 1], [Z["SIL"] + 1.05, 0.1, 1.1, 0]]
+
+FPS = {"kurgu": KURGU, "plan": PLAN, "ece": q, "eceW": ECEW, "tel": TELP, "el": EL, "fener": FENP, "siluet": SIL, "telYuz": q.pop("telYuz")}
+
+
+# ---------------------------------------------------------------- SES (efektler; replikler ayrı vuruş)
+def E(t, isim, vol=0.5, **kw):
+    return {"name": isim if "/" in isim else f"efekt/{isim}", "at": R3(t), "volume": vol, **kw}
+
+
+SFX = [
+    E(0, "ortam/b8_floresan", 0.035, sure=SON),                         # sürekli floresan uğultusu (kısık)
+    E(0, "b16_zil", 0.42, sure=3.12, zarf=[[0, 1], [3.0, 1], [3.12, 0]]),
+    E(0, "b16_titresim", 0.3, sure=3.12, zarf=[[0, 1], [2.45, 1], [2.6, 0.5], [3.12, 0.4]]),
+    E(2.4, "b13_islak", 0.22, sure=0.4),                                 # dizinin ıslak halıda hışırtısı (uzanış)
+    E(2.62, "b16_kaydir_tik", 0.35), E(3.0, "b16_kaydir_tik", 0.4), E(3.27, "b16_hop_tik", 0.45),
+    E(1.75, "b12p3s_titrek_nefes", 0.32),
+    E(Z["KIR"] + 0.18, "b16_hop_tik", 0.5),
+    E(Z["BIR1"], "b16_tus1", 0.4), E(Z["BIR2"], "b16_tus1", 0.4),
+    E(Z["KUM"] + 0.05, "b16_kum", 0.32, sure=2.95, zarf=[[0, 0.6], [0.6, 1], [2.6, 1], [2.95, 0]]),   # ekran sessiz söner: elektronik ses YOK [D]
+    E(Z["AVUC"] + 0.2, "b8y4_ece_nefes", 0.22, sure=1.6),
+    E(Z["KALK"] + 0.3, "b13_islak", 0.25, sure=0.6), E(Z["KALK"] + 1.3, "b13_kemer", 0.3, sure=0.5),
+    E(Z["ECEL"] + 0.4, "el_yutkunma", 0.3, sure=0.6),
+    E(Z["KIMSE0"], "el_nefes_tutma", 0.3, sure=0.9),
+    E(Z["UZ"] + 0.12, "b8y3_nefes_korku", 0.28, sure=1.4),
+    E(Z["YUR"], "el_islak_adim", 0.32, sure=SON - Z["YUR"], zarf=[[0, 1], [Z["KOSE"] + 1.3 - Z["YUR"], 1], [Z["KOSE"] + 1.7 - Z["YUR"], 0.6]]),
+]
+# köşede (sıçratma öncesi sükûnet) floresan 2 sn kısılır, bir adım sessiz
+SFX[0]["zarf"] = [[0, 1], [Z["KOSE"] + 0.8, 1], [Z["KOSE"] + 1.4, 0.55], [SON, 0.55]]
+
+
+def ek(t0):
+    return {"kind": "b16_br", "text": [json.dumps({**FPS, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
+
+
+def replik(ad, r, cap=99.0):
+    """bölüm manifest girdisi: dosya, süre (konuşmanın bittiği yer; dosya uzun olsa da tam çalar), kelimeler, ağız"""
+    if r in DIS:
+        d = DIS[r]
+        w = [{"w": x, "start": a, "end": b} for x, (a, b) in zip(d["text"].split(), d["zaman"])]
+        return {"file": d["file"], "text": d["text"], "duration": round(min(d["zaman"][-1][1], cap), 3), "words": w}
+    m = MAN[r]
+    return {**m, "duration": round(soz_sonu(r), 3)}
+
+
+WHO = {"E": ("ece_crop_etek", "ECE"), "A": ("sabri", "TELEFON"), "U": ("adam724", "UZAKTAN"), "K": ("ece_crop_etek", "ECE")}
+
+if __name__ == "__main__":
+    import sfx_bol
+    for e in SFX:
+        assert os.path.exists(f"{K}/public/ses/{e['name']}.mp3"), e["name"]
+    BAS = {ad: R3(Z[ad] - VF) for ad, _ in LINES}
+    SIRA = sorted(BAS, key=BAS.get)
+    CAP = {a: (BAS[b] - BAS[a] - 0.02) for a, b in zip(SIRA[:-1], SIRA[1:])}   # üst üste binme: arayan kaydı, Ece girince vuruşu bırakır (ses sürer)
+    DURS = {ad: replik(ad, r, CAP.get(ad, 99))["duration"] for ad, r in LINES}
+    kes = [t for t, _ in KURGU] + [R3(BAS[a] + DURS[a] + 0.25) for a in BAS]
+    sin = H.vurus_sinirlari([(BAS[a], BAS[a] + DURS[a]) for a in BAS], kes, SON)
+    sin = sorted(set(H.fr(x) for x in sin))      # kare ızgarasına oturt (0 kareli vuruş olmasın)
+    BAS = {a: H.fr(v) for a, v in BAS.items()}
+    bl = [(a, b) for a, b in zip(sin[:-1], sin[1:]) if b - a > 0.02]
+    BOLUK = sfx_bol.bol(SFX, bl, K)
+    VD = f"{K}/public/voice/{EP}"
+    os.makedirs(VD, exist_ok=True)
+    rl = {v: a for a, v in BAS.items()}
+    rid = dict(LINES)
+    beats, man = [], {}
+    for j, (a, b) in enumerate(bl):
+        ad = rl.get(a)
+        if ad:
+            r = rid[ad]
+            m = replik(ad, r, CAP.get(ad, 99))
+            who, label = WHO[r[0]]
+            bb = {"type": "line", "who": who, "text": m["text"], "emotion": "notr", "gapAfter": round((b - a) - m["duration"], 4), "ekle": ek(a), "label": label,
+                  "sozBekle": True, "cumleBol": True}
+            if r == "UZ":
+                bb["cumleTek"] = True
+            man[f"i_{j + 1:02d}"] = m
+        else:
+            bb = {"type": "insert", "dur": R3(b - a), **ek(a)}
+        if BOLUK[j]:
+            bb["sfx"] = BOLUK[j]
+        beats.append(bb)
+    H.satir_kontrol(beats)
+    json.dump(man, open(f"{VD}/manifest.json", "w"), ensure_ascii=False, indent=1)
+    sah = {"id": "i", "set": "market_kapi", "time": "gece", "title": "Backrooms", "transition": "kesme", "cast": {}, "music": {"name": "yok"}, "beats": beats}
+    ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 15, "title": "Bölüm 15", "endCard": False, "scenes": [sah]}
+    json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"toplam {SON} sn; vuruş {len(beats)}; boyut {os.path.getsize(f'{K}/public/episodes/{EP}.json') // 1024} KB")
+    print({k: v for k, v in Z.items()})
+    for (t0, x0, z0), (t1, x1, z1) in zip(YOL[:-1], YOL[1:]):   # rig adım döngüsü ≈ 0,54 m/sn (330 px/sn, boy 1200); ±%35 ayak kaymaz
+        v = math.hypot(x1 - x0, z1 - z0) / (t1 - t0)
+        print(f"yürüyüş {t0:.1f}-{t1:.1f}: {v:.2f} m/sn" + ("  UYARI: ayak kayar" if not 0.35 < v < 0.73 else ""))

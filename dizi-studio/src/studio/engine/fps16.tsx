@@ -26,7 +26,7 @@ import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion"
 import { Sahne3D, type Kam } from "./fps3d/Kamera3D";
 import { BackroomsGercek, BREfekt, brArmatur, BR_TAVAN } from "./fps3d/BackroomsGercek";
 import { BRSonrasi, izdus } from "./fps3d/BRTest";
-import { karakter } from "./Inserts16";
+import { Esya, karakter } from "./Inserts16";
 import { Aydinlat, DusenGolge, type KarakterIsik } from "./isik";
 import { sstep } from "./bocek";
 
@@ -232,8 +232,15 @@ const TutanEl: React.FC<{ R: [number, number, number, number]; bp: V2; arka: boo
   if (arka) {
     // avuç ve bilek: sağ alttan girer, telefonun alt-sağ yarısının arkasında
     const d = `M ${x + w * 0.55} ${y + h * 0.62} C ${x + w * 0.95} ${y + h * 0.55} ${x + w * 1.18} ${y + h * 0.66} ${x + w * 1.16} ${y + h * 0.86} L ${x + w * 1.3} ${y + h * 1.4} L ${x + w * 0.42} ${y + h * 1.4} C ${x + w * 0.38} ${y + h * 1.1} ${x + w * 0.3} ${y + h * 0.95} ${x + w * 0.38} ${y + h * 0.8} Z`;
+    // parmaklar telefonun arkasından avuçtan sol kenara uzanır (telefon kumlaşınca gerçek bir kavrayış görünür); kivrim: boşalan el kapanır
+    const sol = x + w * (0.08 + 0.45 * kivrim);
+    const parmakAr = [0.3, 0.45, 0.6, 0.74].map((k, i) => {
+      const yy = y + h * (k + 0.03 * kivrim * i), kok = x + w * 0.86, gw = (50 - i * 4) * s;
+      return <Bogum key={i} a={[kok, yy + 12 * s]} b={[sol + 8 * s, yy]} w={gw} />;
+    });
     return (
       <g>
+        {parmakAr}
         <path d={d} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
         <path d={`M ${x + w * 0.62} ${y + h * 1.02} Q ${x + w * 0.9} ${y + h * 1.0} ${x + w * 1.05} ${y + h * 1.12}`} stroke={TEN_G} strokeWidth={10 * s} fill="none" opacity={0.7} />
       </g>
@@ -241,7 +248,7 @@ const TutanEl: React.FC<{ R: [number, number, number, number]; bp: V2; arka: boo
   }
   // önde: dört parmak ucu sol kenarı sarar (orta boğum dışarıda görünür), serçe alt kenarın altında; başparmak sağ alttan ekrana
   const uc = [0.3, 0.45, 0.6, 0.74].map((k, i) => {
-    const ky: V2 = [x + 10 * s, y + h * k];
+    const ky: V2 = [x + w * 0.45 * kivrim + 10 * s, y + h * (k + 0.03 * kivrim * i)];
     return zincir([ky[0] + 14 * s, ky[1] + 6 * s], 180 + 12 - i * 3, [0, 48 - 6 * kivrim, 40], [58 * s, 44 * s, 30 * s]).map(([px, py]) => [px, py] as V2);
   });
   const bpKok: V2 = [x + w * 1.02, y + h * 0.8];
@@ -298,7 +305,7 @@ const AcikAvuc: React.FC<{ c: V2; s: number; sur: number; t: number }> = ({ c, s
  *  u: çözülme ilerlemesi 0..1 (sol üst köşe -> sağ alt), dt: çözülme başlangıcından beri sn */
 const KumAkisi: React.FC<{ R: [number, number, number, number]; u: number; dt: number; yer: number; tohum?: string }> = ({ R, u, dt, yer }) => {
   const [x, y, w, h] = R;
-  const N = 1300;
+  const N = 2400;
   const g = 9000;   // px/sn² (yakın plan ölçeğinde yerçekimi)
   const out: React.ReactNode[] = [];
   let yigin = 0;
@@ -317,7 +324,7 @@ const KumAkisi: React.FC<{ R: [number, number, number, number]; u: number; dt: n
     const V = g * tt;
     if (Y > yer) { yigin++; continue; }
     const L = Math.min(90, V / 60);
-    const r = 1.6 + random(`kr${i}`) * 2.2;
+    const r = 2.0 + random(`kr${i}`) * 2.8;
     const renk = i % 4 === 0 ? "#8a7046" : i % 4 === 1 ? "#c4a86e" : "#a98d58";
     out.push(L > 3 ? <line key={i} x1={X} y1={Y - L} x2={X} y2={Y} stroke={renk} strokeWidth={r * 1.4} strokeLinecap="round" opacity={0.9} /> : <circle key={i} cx={X} cy={Y} r={r} fill={renk} />);
   }
@@ -366,7 +373,7 @@ const telDortgen = (P: (p: [number, number, number]) => { s: V2; d: number }, cx
 };
 
 /* ================================================================ Ece (2D rig, 3D ışığında) */
-const EceBR16: React.FC<{ k: Kam; W: number; H: number; t: number; f: number; fps: number; t0: number; w: [number, number]; q: Prm; tel: number; blur: number }> = ({ k, W, H, t, f, fps, t0, w, q, tel, blur }) => {
+const EceBR16: React.FC<{ k: Kam; W: number; H: number; t: number; f: number; fps: number; t0: number; w: [number, number]; q: Prm; tel: number; blur: number; kemer?: boolean }> = ({ k, W, H, t, f, fps, t0, w, q, tel, blur, kemer }) => {
   const P = izdus(k, W, H);
   const a = P([w[0], 0, w[1]]), b = P([w[0], 1.62, w[1]]);
   if (a.d < 0.2) return null;
@@ -399,6 +406,8 @@ const EceBR16: React.FC<{ k: Kam; W: number; H: number; t: number; f: number; fp
         </svg>
         <DusenGolge ayar={{ tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }} ayak={a.s}>{kc.govde}</DusenGolge>
         <Aydinlat isik={isik} merkez={merkez} boy={size} t={t}>{kc.govde}</Aydinlat>
+        {/* B14 el feneri, sönük, kemere (sağ kalça) sıkıştırılmış */}
+        {kemer ? <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "brightness(0.95)" }}><Esya n="fenerKapali" x={a.s[0] + 0.055 * size} y={a.s[1] - 0.315 * size} s={(size / 1000) * 0.4} a={-10} /></svg> : null}
         {kc.on ? <Aydinlat isik={isik} merkez={merkez} boy={size} t={t}>{kc.on}</Aydinlat> : null}
       </div>
     </AbsoluteFill>
@@ -415,7 +424,7 @@ const Siluet: React.FC<{ k: Kam; W: number; H: number; w: [number, number]; gor:
   const ad = Math.sin(t * 7.5) * 6;   // yürüyüş: bacaklar
   const pus = 1 - Math.exp(-((0.052 * a.d) ** 2));
   return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0, filter: `blur(${(2.2 + a.d * 0.12).toFixed(1)}px)`, opacity: gor }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0, filter: `blur(${(4 + a.d * 0.2).toFixed(1)}px)`, opacity: gor }}>
       <g transform={`translate(${x} ${y}) scale(${s})`}>
         <path d={`M -14 0 L ${-12 + ad} -78 L 12 -78 L ${14 - ad} 0 Z`} fill="#b08a1a" />
         <path d={`M -24 -76 Q -27 -132 -18 -142 L 18 -142 Q 27 -132 24 -76 Z`} fill="#d3a823" />
@@ -465,7 +474,7 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
   const telYerde = telW && t < (tel.el ?? 999);
   const fenW = p.fener?.w as [number, number, number] | undefined;
   const fenYerde = fenW && t < (p.fener?.al ?? 999);
-  const ekIsik = telYerde && ekran !== "sonuk" ? { p: [telW[0] + kay[0], 0.09, telW[1] + kay[1]] as [number, number, number], renk: "#b8d0ff", guc: 0.9 * telIsik } : null;
+  const ekIsik = telYerde && ekran !== "sonuk" ? { p: [telW[0] + kay[0], 0.09, telW[1] + kay[1]] as [number, number, number], renk: "#b8d0ff", guc: 0.12 * telIsik } : null;
 
   const eceW = kfL(p.eceW, t, [0.25, -4.1]) as V2;
   const eceVar = pl.ece !== false && p.ece;
@@ -509,7 +518,7 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
           </div>
         </AbsoluteFill>
       ) : null}
-      {eceVar ? <AbsoluteFill style={{ filter: "contrast(0.92) saturate(1.08) brightness(1.05)" }}><EceBR16 k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} w={eceW} q={p.ece} tel={telYuz} blur={eceBlur} /></AbsoluteFill> : null}
+      {eceVar ? <AbsoluteFill style={{ filter: "contrast(0.92) saturate(1.08) brightness(1.05)" }}><EceBR16 k={k} W={W} H={H} t={t} f={f} fps={fps} t0={t0} w={eceW} q={p.ece} tel={telYuz} blur={eceBlur} kemer={t >= (p.fener?.kemer ?? 999)} /></AbsoluteFill> : null}
       <BRSonrasi gren={0.05} />
     </AbsoluteFill>
   );
@@ -558,7 +567,7 @@ const ElInsert: React.FC<{ sahne: string; t: number; p: Prm; kay: number; ekran:
   };
   const sonuk = dt > 0.5 ? "sonuk" : ekran;
   const isik = dt > 0 ? Math.max(0, telIsik * (1 - dt / 0.6)) : telIsik;
-  const elGor = sahne !== "kum" || dt < 1.1;   // kum: el boşalınca parmaklar kapanır (çizim: yumruğa doğru)
+  const elGor = true;   // kum: el boşalınca parmaklar boşluğa kapanır (kivrim)
   return (
     <AbsoluteFill>
       {sahne === "tus" ? (
@@ -587,7 +596,7 @@ const ElInsert: React.FC<{ sahne: string; t: number; p: Prm; kay: number; ekran:
           {cephe >= 0 ? <polyline points={pencereKenar(cephe).join(" ")} fill="none" stroke="#a98d58" strokeWidth={14 * s} strokeDasharray={`${3 * s} ${5 * s}`} opacity={0.9} /> : null}
         </g>
         {cephe >= 0 ? <KumAkisi R={R} u={cephe} dt={dt} yer={1790} /> : null}
-        {elGor ? <TutanEl R={R} bp={bp} arka={false} kivrim={dt > 0.8 ? Math.min(1, (dt - 0.8) * 2) : 0} /> : null}
+        {elGor ? <TutanEl R={R} bp={bp} arka={false} /> : null}
       </svg>
       {/* ekranın ele ve havaya vurduğu soğuk ışık */}
       {sonuk !== "sonuk" ? <AbsoluteFill style={{ background: `radial-gradient(ellipse 48% 34% at ${(x + w / 2) / 10.8}% ${(y + h / 2) / 19.2}%, rgba(170,200,255,${0.1 * isik}), rgba(0,0,0,0) 70%)`, mixBlendMode: "screen" }} /> : null}
