@@ -99,3 +99,36 @@ export const KumCozulme: React.FC<{
     </>
   );
 };
+
+/** (B16 P2, GENEL) delikten/çatlaktan ince kum SIZINTISI: (x, y) çıkış noktası, boy = düşüş boyu (px), s = ölçek (rig birimi → px),
+ *  u = akış şiddeti 0..1 (0 = durur), t = zaman (sn). Ağızda hafif kabarma, ince kesintili şerit + seken taneler, dipte küçülmeyen yığın.
+ *  Kan yerine kum (çizgi film tonu): karakterin göğsündeki delik, kırık kavanoz, şişe dibi... SVG içinde kullanılır. */
+export const KumSizinti: React.FC<{ x: number; y: number; boy: number; s: number; u: number; t: number; renk?: [string, string]; tohum?: string }> = ({ x, y, boy, s, u, t, renk = ["#c4a86e", "#8a7046"], tohum = "ks" }) => {
+  if (u <= 0.003) return null;
+  const g = 1.6 * boy;                    // düşüş ivmesi (px/sn²): boy ~0,8 sn'de alınır
+  const N = 46;
+  const tane: React.ReactNode[] = [];
+  for (let i = 0; i < N; i++) {
+    const per = 0.8, ph = ((t + (i * per) / N + random(`${tohum}p${i}`) * 0.05) % per) / per;
+    const tt = ph * per;
+    const yy = 0.5 * g * tt * tt;
+    if (yy > boy) continue;
+    const xx = (random(`${tohum}x${i}`) - 0.5) * 3 * s + tt * 6 * s;   // hafif öne savrulur
+    if (random(`${tohum}u${i}`) > u + 0.15) continue;
+    tane.push(<circle key={i} cx={x + xx} cy={y + yy} r={(1.1 + random(`${tohum}r${i}`) * 1.1) * s} fill={i % 3 ? renk[0] : renk[1]} />);
+  }
+  const sw = (2.2 + 2.2 * u) * s;
+  const dal = 1 + 0.25 * Math.sin(t * 23) * Math.sin(t * 7.1);
+  return (
+    <g>
+      {/* ana şerit: yukarıda kalın, aşağıda incelip dağılır */}
+      <path d={`M ${x} ${y} Q ${x + 2 * s} ${y + boy * 0.35} ${x + 5 * s} ${y + boy * 0.92}`} stroke={renk[1]} strokeWidth={sw * 1.25 * dal} fill="none" strokeLinecap="round" opacity={0.55 * u} />
+      <path d={`M ${x} ${y} Q ${x + 2 * s} ${y + boy * 0.35} ${x + 5 * s} ${y + boy * 0.92}`} stroke={renk[0]} strokeWidth={sw * dal} fill="none" strokeLinecap="round" strokeDasharray={`${18 * s} ${4 * s}`} strokeDashoffset={-t * 260 * s} opacity={0.9 * u} />
+      {tane}
+      {/* ağızda kabaran kum */}
+      <ellipse cx={x} cy={y + 1.5 * s} rx={5 * s} ry={3 * s} fill={renk[0]} opacity={0.9 * Math.min(1, u * 2)} />
+      {/* dipte yığın (akış boyunca büyür) */}
+      <ellipse cx={x + 5 * s} cy={y + boy} rx={(10 + 14 * u) * s} ry={(3 + 3 * u) * s} fill={renk[1]} opacity={0.8} />
+    </g>
+  );
+};

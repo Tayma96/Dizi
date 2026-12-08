@@ -3200,8 +3200,8 @@
  },
  {
   "id": "sabri_genc",
-  "name": "Sabri (genç)",
-  "role": "7/24 B16 P2: 80'lerde 20'li yaşlarında Sabri, mahalle bakkalı, uzun boylu, yakışıklı. SES YER TUTUCUSU: görünüm alanları geçici (görüntü yönetmeni belirler); ses: sesler_elevenlabs.json sabri_genc",
+  "name": "Sabri",
+  "role": "7/24 B16 P2: 80'lerde 20'li yaşlarında Sabri, mahalle bakkalı; uzun boylu (dünya boyu 1,86 m), yakışıklı, geniş omuz. Yaşlı Sabri'nin ten/iris/yüz hattı (aynı kaş-burun çizimi) + koyu gür bıyık + 80'ler yana taralı gür saç; açık mavi gömlek (kollar dirseğe kadar sıvalı) üstünde bej bakkal önlüğü, deri kayışlı kol saati. Ses: sesler_elevenlabs.json sabri_genc (Metin)",
   "voice": "erkek",
   "gender": "m",
   "age": "adult",
@@ -3210,19 +3210,26 @@
   "skinShade": "#c08a64",
   "iris": "#2a1a10",
   "hair": {
-   "style": "shortMale",
-   "color": "#2a1e16",
-   "shade": "#1a120c"
+   "style": "slick",
+   "color": "#241a12",
+   "shade": "#3e2e22"
   },
   "facialHair": "mustache",
+  "sakalRenk": "#1e150e",
+  "sakalYogun": 1.2,
+  "yakisikli": true,
+  "omuzEn": 1.08,
   "outfit": {
-   "type": "cardigan",
-   "top": "#6a6a66",
-   "topShade": "#525250",
-   "bottom": "#3a3530",
+   "type": "apron",
+   "top": "#9fb8cc",
+   "topShade": "#7f98ac",
+   "bottom": "#3a3028",
    "shoes": "#2a1a10",
-   "accent": "#d8d0c0"
+   "accent": "#d8cfb6"
   },
+  "sivali": true,
+  "kisaKol": true,
+  "saat": "#4a2e1a",
   "blush": false
  }
 ]

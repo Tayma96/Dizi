@@ -1,0 +1,204 @@
+/* =====================================================================================
+ * "sahne2d" (GENEL): WebGL'siz 2D dünya sahnesi. SVG set dünya metresinde çizilir (izdusum2d), 2D rig karakterler Karakter3D ile
+ * AYNI kamerayla oturur; nesneler ve karakterler derinliğe göre sıralanır. 3D'nin kamera özgürlüğü (paralaks, alçak/3-4 açı, dolly),
+ * 2D'nin hızı (kare başı ~0,3–0,5 sn) ve çizgi kalitesi. B16 P2'de yazıldı; bölüme özel değil: yeni bölüm yalnız JSON yazar.
+ *
+ * p = {
+ *   t0, kurgu [[r, plan]],
+ *   plan: { ad: { set, kam [[r, x,y,z,yaw,pitch,roll,fov]], kamL? (doğrusal), elde (derece), sars [[r, genlik°]],
+ *          bgBlur [[r,px]] (yalnız set), kisiBlur {ad: [[r,px]]}, kisiler?: [ad], karart [[r,0..1]], beyaz [[r,0..1]],
+ *          flas [[r,0..1]] (sıcak patlama ışığı), ekran?: [{ tip, ... }] (ön plan insert çizimleri: "sise" | "anahtarlik"), gren?, vinyet? } },
+ *   set: varsayılan set; <set adı>: { set parametreleri (sets/*.tsx) }
+ *   kisiler: [{ ad, id, boy, w [[T,x,z]], q (karakter anahtarları), kesY?, gor [[T,0|1]], dEk? (derinlik payı), set?,
+ *              karanlik [[T,0..1]], isik? (KarakterIsik kısmi), golgeYok?,
+ *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
+ *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
+ *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
+ * }
+ * ===================================================================================== */
+import React from "react";
+import { AbsoluteFill, getInputProps, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { Karakter3D } from "./fps3d/Karakter3D";
+import { prm, kf, kf1, kfL, basamak, nz, type Prm, type V2 } from "./anahtar";
+import { kamera2d, type Kam, type Kamera2D, type V3 } from "./izdusum2d";
+import type { Isik2D, SetFn } from "../sets/set2d";
+import { bakkal80 } from "../sets/bakkal80";
+import { disCephe80 } from "../sets/dis80";
+import { KumSizinti } from "./kum";
+import { EkranSise, EkranAnahtarlik } from "./esya2d";
+
+export type Insert28Kind = "sahne2d";
+export const INSERT28_KINDS: Insert28Kind[] = ["sahne2d"];
+
+const SETLER: Record<string, SetFn> = { bakkal80, dis80: disCephe80 };
+
+const Tam: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }}>{children}</svg>
+);
+
+/** film sonrası: ince gren (her kare farklı tohum) + yumuşak vinyet (kenar renk kayması YOK: vücut kamerası değil) */
+const FilmSon: React.FC<{ f: number; gren: number; vinyet: number }> = ({ f, gren, vinyet }) => {
+  const sx = Math.floor(random(`fg${f}`) * 160), sy = Math.floor(random(`fh${f}`) * 160);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {gren > 0.002 ? (
+        <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity: gren * 6 }}>
+          <filter id={`s2g${f}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={1} seed={f % 89} /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect x={-sx} y={-sy} width="115%" height="115%" filter={`url(#s2g${f})`} />
+        </svg>
+      ) : null}
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 64% at 50% 46%, rgba(0,0,0,0) 48%, rgba(0,0,0,${(vinyet * 0.5).toFixed(3)}) 80%, rgba(0,0,0,${vinyet.toFixed(3)}) 100%)` }} />
+    </AbsoluteFill>
+  );
+};
+
+/** ekran noktalarının dışbükey zarfı (Andrew) -> SVG yol */
+const zarfYol = (pts: [number, number][]): string => {
+  if (pts.length < 3) return "";
+  const a = [...pts].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const cr = (o: number[], p: number[], q: number[]) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+  const alt: [number, number][] = [], ust: [number, number][] = [];
+  for (const p of a) { while (alt.length >= 2 && cr(alt[alt.length - 2], alt[alt.length - 1], p) <= 0) alt.pop(); alt.push(p); }
+  for (const p of [...a].reverse()) { while (ust.length >= 2 && cr(ust[ust.length - 2], ust[ust.length - 1], p) <= 0) ust.pop(); ust.push(p); }
+  const h = alt.slice(0, -1).concat(ust.slice(0, -1));
+  return `M ${h.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L ")} Z`;
+};
+
+/** ışık haritası: sahneyi karartır, kaynakların çevresi açık kalır (çarpma). Kaynaklar dünyada; kamera ile izdüşer. */
+const IsikHaritasi: React.FC<{ c: Kamera2D; karanlik: number; renk: string; kaynaklar: Isik2D[]; id: string }> = ({ c, karanlik, renk, kaynaklar, id }) => {
+  if (karanlik <= 0.005) return null;
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "multiply", pointerEvents: "none" }}>
+      <defs>
+        <radialGradient id={`${id}r`}><stop offset="0" stopColor="#fff" /><stop offset="0.3" stopColor="#fff" stopOpacity={0.8} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></radialGradient>
+        {[6, 14, 30].map((b) => <filter key={b} id={`${id}b${b}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={b} /></filter>)}
+      </defs>
+      <rect x={-200} y={-200} width={1480} height={2320} fill="#ffffff" />
+      <rect x={-200} y={-200} width={1480} height={2320} fill={renk} opacity={karanlik} />
+      {kaynaklar.map((k, i) => {
+        if (k.guc <= 0.005) return null;
+        if (k.tur === "nokta") {
+          const s = c.p(...k.p);
+          if (s[2] < 0.08) return null;
+          const r = Math.min(4000, k.r * c.olcek(s[2]));
+          return <ellipse key={i} cx={s[0]} cy={s[1]} rx={r} ry={r * (k.elips ?? 1)} fill={`url(#${id}r)`} opacity={Math.min(1, k.guc) * karanlik} style={{ mixBlendMode: "screen" }} />;
+        }
+        const d = k.zarf ? zarfYol(k.pts.map((v) => c.p(...v)).filter((v) => v[2] > 0.08).map((v) => [v[0], v[1]] as [number, number])) : c.q(k.pts);
+        if (!d) return null;
+        const b = (k.bulanik ?? 14) <= 8 ? 6 : (k.bulanik ?? 14) <= 20 ? 14 : 30;
+        return <path key={i} d={d} fill="#ffffff" opacity={Math.min(1, k.guc) * karanlik} filter={`url(#${id}b${b})`} style={{ mixBlendMode: "screen" }} />;
+      })}
+    </svg>
+  );
+};
+
+const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
+  const f = useCurrentFrame();
+  const { width: W, height: H, fps } = useVideoConfig();
+  const p = React.useMemo(() => prm(text), [text]);
+  const r = f / fps + ((p.t0 as number) ?? 0);
+  const T = r;
+  const ad = basamak<string>(p.kurgu, r, "");
+  const pl: Prm = p.plan?.[ad] ?? {};
+  const set: string = pl.set ?? p.set ?? "bakkal80";
+  const kv = (pl.kamL ? kfL : kf)(pl.kam, r, [0, 1.6, 4, 0, 0, 0, 50]);
+  const el = (pl.elde as number) ?? 0.15;
+  const sr = kf1(pl.sars, r, 0);
+  const k: Kam = {
+    x: kv[0], y: kv[1], z: kv[2],
+    yaw: kv[3] + el * nz(r * 0.7, 1) + sr * nz(r * 31, 7), pitch: kv[4] + el * 0.7 * nz(r * 0.6, 2) + sr * nz(r * 29, 8),
+    roll: kv[5] + el * 0.4 * nz(r * 0.5, 3) + sr * 0.6 * nz(r * 27, 9), fov: kv[6],
+  };
+  const c = kamera2d(k, W, H);
+  const S = (SETLER[set] ?? bakkal80)(c, T, f, p);
+  const bgBlur = kf1(pl.bgBlur, r, 0);
+  const KH = S.karakter;
+
+  const kisiler = ((p.kisiler as Prm[] | undefined) ?? [])
+    .filter((o) => (!pl.kisiler || (pl.kisiler as string[]).includes(o.ad)) && kf1(o.gor, T, 1) > 0.5 && (o.set ?? set) === set);
+  const ogeler: { d: number; n: React.ReactNode }[] = S.nesneler.map((o, i) => ({ d: o.d, n: <Tam key={`n${i}`}>{o.n}</Tam> }));
+  for (const o of kisiler) {
+    const w = kfL(o.w, T, [0, 0]) as V2;
+    const boy = (o.boy as number) ?? 1.62;
+    const taban = kf1(o.taban, T, 0);
+    let q: Prm = o.q ?? {};
+    // uzayan boyun: başın dünya hedefinden rig kayması (ayak + boydan; Karakter3D'nin ölçek hesabıyla aynı)
+    if (o.boyunW) {
+      const bw = kf(o.boyunW, T, [0, 0, 0, 0, 0]);
+      const a = c.p(w[0], taban, w[1]), b = c.p(w[0], taban + boy, w[1]);
+      const size = (a[1] - b[1]) / (0.8226 * (boy / 1.62)), Sx = size / 1000;
+      if (bw[0] !== 0 || bw[1] !== 0 || bw[2] !== 0) {
+        const t = c.p(bw[0], bw[1], bw[2]);
+        const sk = Math.max(0.3, Math.min(4, a[2] / Math.max(0.1, t[2])));
+        q = { ...q, boyun: [[0, (t[0] - a[0]) / Sx, (t[1] - (a[1] - 680 * Sx)) / Sx + 85 * (sk - 1), sk, bw[3]]] };
+      }
+    }
+    const kum: Prm | undefined = o.kum;
+    const ekle = kum ? (a: { ayak: V2; size: number }) => {
+      const s = a.size / 1000, nk = kum.nokta as V2;
+      const x = a.ayak[0] + nk[0] * s, y = a.ayak[1] + nk[1] * s;
+      const de = kf1(kum.delik, T, 0), ak = kf1(kum.akis, T, 0);
+      return (
+        <Tam>
+          {de > 0.01 ? <g opacity={de}>
+            <circle cx={x} cy={y} r={9 * s} fill="#2a1a10" />
+            <path d={`M ${x - 12 * s} ${y - 3 * s} l ${4 * s} ${-6 * s} l ${5 * s} ${3 * s} l ${6 * s} ${-5 * s} l ${4 * s} ${7 * s} l ${6 * s} ${2 * s}`} stroke="#5a4a3a" strokeWidth={2 * s} fill="none" />
+          </g> : null}
+          {ak > 0.01 ? <KumSizinti x={x} y={y + 6 * s} boy={((kum.boy as number) ?? 420) * s} s={s} u={ak} t={T} /> : null}
+        </Tam>
+      );
+    } : undefined;
+    const ys: Prm | undefined = o.yansima;
+    let d = c.d(w[0], 1.0, w[1]) + ((o.dEk as number) ?? 0);
+    let kirp: string | undefined;
+    let opak = 1;
+    let filt: string | undefined;
+    if (ys) {
+      const cam = ys.cam as V3[];
+      const pts = cam.map((v) => c.p(...v));
+      if (pts.some((v) => v[2] < 0.1)) continue;
+      kirp = `polygon(${pts.map((v) => `${v[0].toFixed(1)}px ${v[1].toFixed(1)}px`).join(", ")})`;
+      opak = kf1(ys.opak, T, 0.35);
+      if (opak < 0.01) continue;
+      filt = `blur(${(ys.bulanik as number) ?? 1.2}px) saturate(0.7) brightness(1.1)`;
+      d = Math.min(...cam.map((v) => c.d(...v))) - 0.002;
+    }
+    const kar = kf1(o.karanlik, T, 0);
+    ogeler.push({
+      d,
+      n: (
+        <div key={o.ad} style={{ position: "absolute", inset: 0, clipPath: kirp, opacity: opak, filter: filt }}>
+          <Karakter3D k={k} W={W} H={H} t={T} f={f} fps={fps} t0={0} id={o.id} w={w} q={q} boy={boy}
+            hazir={KH.hazir} isik={o.isik} pus={ys ? false : KH.pus ?? false} golge={ys || o.golgeYok ? false : KH.golge(w)} anahtarDunya={KH.anahtar(w)} pusId={`s2p_${o.ad}`}
+            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} />
+        </div>
+      ),
+    });
+  }
+  ogeler.sort((a, b) => b.d - a.d);
+  const isk = S.isik;
+  const flas = kf1(pl.flas, r, 0);
+  const gren = (pl.gren as number) ?? 0.045;
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <AbsoluteFill style={{ filter: S.film }}>
+        <AbsoluteFill style={{ filter: bgBlur > 0.05 ? `blur(${bgBlur.toFixed(2)}px)` : undefined }}>
+          <Tam>{S.arka}</Tam>
+        </AbsoluteFill>
+        {ogeler.map((o) => o.n)}
+        {S.on ? <Tam>{S.on}</Tam> : null}
+        {isk ? <IsikHaritasi c={c} karanlik={isk.karanlik} renk={isk.renk} kaynaklar={isk.kaynaklar} id={`ih${ad.replace(/\W/g, "")}`} /> : null}
+        {S.parlama ? <Tam style={{ mixBlendMode: "screen" }}>{S.parlama}</Tam> : null}
+        {((pl.ekran as Prm[] | undefined) ?? []).map((e, i) => (
+          e.tip === "sise" ? <EkranSise key={`e${i}`} e={e} r={r} T={T} /> : e.tip === "anahtarlik" ? <EkranAnahtarlik key={`e${i}`} e={e} r={r} T={T} /> : null
+        ))}
+      </AbsoluteFill>
+      {flas > 0.01 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,236,190,1), rgba(255,170,90,0.55) 60%, rgba(255,140,60,0.2))", opacity: flas, mixBlendMode: "screen" }} /> : null}
+      {pl.beyaz ? <AbsoluteFill style={{ background: "#fbf8f2", opacity: kf1(pl.beyaz, r, 0) }} /> : null}
+      {pl.karart ? <AbsoluteFill style={{ background: "#000", opacity: kf1(pl.karart, r, 0) }} /> : null}
+      <FilmSon f={f} gren={gren} vinyet={(pl.vinyet as number) ?? 0.42} />
+    </AbsoluteFill>
+  );
+};
+
+export const Insert28: React.FC<{ kind: Insert28Kind; dur: number; text?: string[] }> = ({ text }) => ((getInputProps() as { gorselYok?: boolean }).gorselYok ? null : <Sahne2DIns text={text} />);

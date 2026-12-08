@@ -358,6 +358,9 @@ export type Pose = {
   kosPh?: number;
   /** 7/24 B4: anime şok gözleri 0..1 (göz akı büyür, bebek nokta olur) */
   gozSok?: number;
+  /** 7/24 B16 P2 (GENEL): uzayan boyun. Baş (dx, dy) rig birimi kadar kayar, s ölçeğiyle büyür (kameraya yaklaşan baş),
+   *  boyun gövdeden başa S eğrili, incelen/kalınlaşan bir tüp olarak çizilir (kiv: S kıvrımının genliği, rig birimi; işaret yönü). */
+  boyun?: { dx: number; dy: number; s?: number; kiv?: number };
   /** yutkunma ilerlemesi 0..1 (dışı: yok) */
   yutkun?: number;
   /** önlüğü çıkarma ilerlemesi 0..1 (at kuyruğuna takılma dahil) */

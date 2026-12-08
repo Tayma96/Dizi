@@ -256,7 +256,7 @@ const isinMesafe = (o: V3, v: V3, bz: string, kapi: { mit: number; dk: number; s
 const CUCE_SAPKA = ["#c8302a", "#b02420", "#d43a2a", "#a8283a", "#c03a1e", "#b8342c"];
 const CUCE_PALTO = ["#2f5aa8", "#2a6a4a", "#5a3a8a", "#2f4a88", "#3a6a7a", "#6a4a2a"];
 /** cüce: govde/bas = kameraya göre açı (0 yüz bize, 180 sırt bize, + = kendi soluna dönük, ekranda sağa bakar). */
-const Cuce: React.FC<{ govde: number; bas: number; renk: number; t: number; ofs: number; adim?: number; kolR?: number; kolL?: number; egik?: number; etiket?: string | null; dip?: number; nefesYok?: boolean }> = ({ govde, bas: basA, renk, t, ofs, adim = 0, kolR = 8, kolL = 8, egik = 0, etiket, dip = 0, nefesYok }) => {
+export const Cuce: React.FC<{ govde: number; bas: number; renk: number; t: number; ofs: number; adim?: number; kolR?: number; kolL?: number; egik?: number; etiket?: string | null; dip?: number; nefesYok?: boolean }> = ({ govde, bas: basA, renk, t, ofs, adim = 0, kolR = 8, kolL = 8, egik = 0, etiket, dip = 0, nefesYok }) => {
   const gr = (govde * Math.PI) / 180, br = (basA * Math.PI) / 180;
   const gc = Math.cos(gr), gs = Math.sin(gr), bc = Math.cos(br), bs = Math.sin(br);
   const nef = nefesYok ? 0 : 0.35 * Math.sin(t * 2.1 + ofs);

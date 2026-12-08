@@ -17,13 +17,19 @@ const [ep, part, out, ...secs] = pos;
 const olcek = Number(opt.olcek ?? 0.3);
 const sutun = Number(opt.sutun ?? 8);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const cache = path.join(root, "out/kare_bundle");
+// KARE_PAKET=<dizin>: ayrı paket; public KOPYALANMAZ, sembolik bağlanır (disk dolu iken ~230 MB kazanç). Yoksa eski davranış.
+const cache = process.env.KARE_PAKET ? path.resolve(process.env.KARE_PAKET) : path.join(root, "out/kare_bundle");
+const hafif = !!process.env.KARE_PAKET;
 let serve;
 if ("yeniden" in opt || !fs.existsSync(path.join(cache, "index.html"))) {
-  serve = await bundle({ entryPoint: path.join(root, "src/index.ts"), outDir: cache, publicDir: path.join(root, "public") });
+  if (hafif) {
+    const bos = path.join(root, "out/.bos_public"); fs.mkdirSync(bos, { recursive: true });
+    serve = await bundle({ entryPoint: path.join(root, "src/index.ts"), outDir: cache, publicDir: bos });
+    fs.rmSync(path.join(cache, "public"), { recursive: true, force: true }); fs.symlinkSync(path.join(root, "public"), path.join(cache, "public"));
+  } else serve = await bundle({ entryPoint: path.join(root, "src/index.ts"), outDir: cache, publicDir: path.join(root, "public") });
 } else {
   serve = cache;
-  execSync(`cp -ru ${path.join(root, "public")}/. ${path.join(cache, "public")}/`);
+  if (!hafif) execSync(`cp -ru ${path.join(root, "public")}/. ${path.join(cache, "public")}/`);
 }
 const browser = await openBrowser("chrome", { browserExecutable: TAR, chromiumOptions: { gl: "swangle" } });
 const denetim = "denetim" in opt;

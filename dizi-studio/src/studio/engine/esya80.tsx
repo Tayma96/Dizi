@@ -99,5 +99,30 @@ export const esya80 = (n: string, x: number, y: number, s: number, a: number): R
         ))}
       </g>
     );
+  // B16 P2: cam su şişesi (80'ler, kapaklı; "Kaynak Suyu" uydurma etiket). suSise = kapalı, bulanık; suSiseAcik = kapak açık.
+  // Orijin = kavrama (şişe gövdesinin ortası), boyun YUKARI (−y). Boy ~150 birim (≈0,3 m).
+  if (n === "suSise" || n === "suSiseAcik")
+    return (
+      <g transform={tr}>
+        <path d="M -30 70 L -30 -20 Q -30 -40 -14 -52 L -12 -82 L 12 -82 L 14 -52 Q 30 -40 30 -20 L 30 70 Q 0 78 -30 70 Z" fill="#cfe0d4" stroke={O} strokeWidth={4} strokeLinejoin="round" opacity={0.95} />
+        <path d="M -26 66 L -26 -14 Q -26 -30 -12 -42 L 12 -42 Q 26 -30 26 -14 L 26 66 Q 0 72 -26 66 Z" fill="#b8a874" opacity={0.55} />
+        <ellipse cx={0} cy={62} rx={24} ry={6} fill="#8a7046" opacity={0.85} />
+        <rect x={-30} y={-6} width={60} height={34} fill="#e8dcb4" stroke={O} strokeWidth={3} />
+        <rect x={-30} y={-6} width={60} height={8} fill="#2f6fa8" />
+        <path d="M -20 12 h 40 M -16 20 h 32" stroke="#4a5a7a" strokeWidth={3} />
+        <path d="M -18 -30 Q -22 10 -20 56" stroke="#ffffff" strokeWidth={6} opacity={0.45} fill="none" strokeLinecap="round" />
+        {n === "suSise" ? <rect x={-14} y={-92} width={28} height={13} rx={2} fill="#c8c4b8" stroke={O} strokeWidth={3} /> : <ellipse cx={0} cy={-82} rx={12} ry={4} fill="#9ab0a4" stroke={O} strokeWidth={2.5} />}
+      </g>
+    );
+  // B16 P2: kâğıt çay paketi (uydurma marka yok; kırmızı-sarı kutu)
+  if (n === "cayPaket")
+    return (
+      <g transform={tr}>
+        <rect x={-34} y={-60} width={68} height={96} rx={3} fill="#c8302a" stroke={O} strokeWidth={4} />
+        <rect x={-34} y={-20} width={68} height={30} fill="#e8b830" />
+        <path d="M -20 -5 h 40" stroke="#5a2a10" strokeWidth={6} />
+        <path d="M -34 -60 L -26 -70 L 42 -70 L 34 -60" fill="#9a2420" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+      </g>
+    );
   return null;
 };

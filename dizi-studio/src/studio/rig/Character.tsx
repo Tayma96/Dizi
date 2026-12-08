@@ -10,6 +10,33 @@ import { Sapka, SirtBas, SirtGovde } from "./donem80";
 import { BilekEk, Gobek, TelefonYatay, YuzEk, KulaklikKablo, SacEk, PijamaBacak, Kask, KarMaske, KulakEk, MakyajAlt, MakyajUst, OnBoyun, SirtCanta, SlimeProp, TorsoDugme } from "./dugme";
 
 const SW = 4;
+/** 7/24 B16 P2 (GENEL): uzayan boyun tüpü. Taban (200, 334) -> baş pivotunun altı (200+dx, 296+dy); S eğrisi (kiv), kalınlık
+ *  tabanda 40, başta 40·s (perspektif). Önce dış çizgi geçişi, sonra ten; üstüne kiriş (tendon) gölgesi ve tabanda kırışıklar. */
+const UzunBoyun: React.FC<{ b: { dx: number; dy: number; s?: number; kiv?: number }; skin: string; shade: string }> = ({ b, skin, shade }) => {
+  const s = b.s ?? 1, kv = b.kiv ?? 0;
+  const P0: [number, number] = [200, 334], P3: [number, number] = [200 + b.dx, 300 + b.dy - 4 * s];
+  const L = Math.hypot(P3[0] - P0[0], P3[1] - P0[1]) || 1;
+  const nx = -(P3[1] - P0[1]) / L, ny = (P3[0] - P0[0]) / L;
+  const P1: [number, number] = [P0[0] + (P3[0] - P0[0]) * 0.3 + nx * kv, P0[1] - 60 + (P3[1] - P0[1]) * 0.3 + ny * kv];
+  const P2: [number, number] = [P0[0] + (P3[0] - P0[0]) * 0.7 - nx * kv, P0[1] + (P3[1] - P0[1]) * 0.7 - ny * kv + 40 * s];
+  const N = 22;
+  const pts = new Array(N + 1).fill(0).map((_, i) => {
+    const u = i / N, a = (1 - u) ** 3, c1 = 3 * (1 - u) ** 2 * u, c2 = 3 * (1 - u) * u * u, d = u ** 3;
+    return [a * P0[0] + c1 * P1[0] + c2 * P2[0] + d * P3[0], a * P0[1] + c1 * P1[1] + c2 * P2[1] + d * P3[1], 38 * (1 + (s - 1) * u)] as [number, number, number];
+  });
+  const seg = (w: (k: number) => number, c: string, op = 1, dx = 0) => pts.slice(1).map((p, i) => (
+    <path key={i} d={`M ${(pts[i][0] + dx * pts[i][2]).toFixed(1)} ${pts[i][1].toFixed(1)} L ${(p[0] + dx * p[2]).toFixed(1)} ${p[1].toFixed(1)}`} stroke={c} strokeWidth={w(p[2])} strokeLinecap="round" opacity={op} fill="none" />
+  ));
+  return (
+    <g>
+      {seg((k) => k + 2 * SW, OUT)}
+      {seg((k) => k, skin)}
+      {seg((k) => k * 0.22, shade, 0.55, 0.22)}
+      {seg((k) => k * 0.1, shade, 0.4, -0.25)}
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${186 + i * 2} ${318 - i * 12} q 14 6 28 0`} stroke={shade} strokeWidth={3} fill="none" opacity={0.6} />)}
+    </g>
+  );
+};
 const AHIZE_DX = 34, AHIZE_ROT = 22; // ahize yüzün yanında: üst uç kulakta, alt uç ağız köşesinin dışında
 
 export const AGE = {
@@ -1751,7 +1778,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const sTilt = -8 * sLean;
   const kah = GH.kah;
   const omzY = GH.omzY;
-  const headT = `translate(0 ${-omzY * 1.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
+  const byn = pose.boyun && (Math.abs(pose.boyun.dx) + Math.abs(pose.boyun.dy) > 0.5 || Math.abs((pose.boyun.s ?? 1) - 1) > 0.01) ? pose.boyun : undefined;
+  const headT = `${byn ? `translate(${byn.dx.toFixed(2)} ${byn.dy.toFixed(2)}) translate(200 300) scale(${(byn.s ?? 1).toFixed(4)}) translate(-200 -300) ` : ""}translate(0 ${-omzY * 1.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
 
   return (
     <svg
@@ -1813,6 +1841,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <OnBoyun look={look} />
           <KulaklikKablo look={look} />
           {yk > 0 ? <path d={`M 193 ${330 - 22 * yk} q 7 -7 14 0`} fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.9} /> : null}
+          {byn ? <UzunBoyun b={byn} skin={look.karMaske ?? skin} shade={look.skinShade} /> : null}
           {pose.isirik && pose.isirik > 0.05 ? (
             <g opacity={Math.min(1, pose.isirik * 1.5)}>
               <ellipse cx={212} cy={312} rx={20} ry={16} fill="#6a2a3a" opacity={0.45} />

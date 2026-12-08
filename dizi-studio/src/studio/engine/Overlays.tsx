@@ -12,6 +12,8 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
   const { fps } = useVideoConfig();
   if (tb.beat.type !== "line") return null;
   const beat = tb.beat;
+  // altyaziYok (opt-in, 7/24 B16 P2): sözsüz vokal (öğürme, kapalı ağız "ıhım") replik vuruşudur ama altyazı basılmaz
+  if ((beat as { altyaziYok?: boolean }).altyaziYok) return null;
   const words0 = tb.voice?.words?.length
     ? tb.voice.words
     : beat.text.split(" ").map((w, i, arr) => {
