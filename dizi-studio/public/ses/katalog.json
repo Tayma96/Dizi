@@ -244,6 +244,258 @@
   "loop": false,
   "desc": "7/24 B16 P1 (hamam + 80'ler sokak): B15 boğuk zilin son 0,3 sn'si (su altı, kuru)."
  },
+ "b16p2/ampul_sallanma": {
+  "file": "ses/b16p2/ampul_sallanma.mp3",
+  "category": "b16p2",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): patlamadan sonra sallanan ampulün zincir/duy tıkırtısı, 1,6 sn."
+ },
+ "b16p2/ampul_sonme": {
+  "file": "ses/b16p2/ampul_sonme.mp3",
+  "category": "b16p2",
+  "duration": 0.25,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): ampulün sönmesi: vızıltının kesildiği kuru 'cıt', 0,25 sn."
+ },
+ "b16p2/ampul_vizilti_dongu": {
+  "file": "ses/b16p2/ampul_vizilti_dongu.mp3",
+  "category": "b16p2",
+  "duration": 11.0,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): çıplak ampul/tabela sürekli vızıltısı döngüsü (50 Hz şebeke, 100 Hz harmonikli). Sürekli ortam: 0,03."
+ },
+ "b16p2/ampul_yanma_tik": {
+  "file": "ses/b16p2/ampul_yanma_tik.mp3",
+  "category": "b16p2",
+  "duration": 0.65,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): ampulün geri yanması 'tık' + vızıltı başlangıcı, 0,35 sn (her yanışta)."
+ },
+ "b16p2/anadol_gecis": {
+  "file": "ses/b16p2/anadol_gecis.mp3",
+  "category": "b16p2",
+  "duration": 2.2,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): ön planda soldan sağa geçen Anadol, 2,2 sn (earshot pass/car -3 yt, 1,8 kHz alçak geçiren, 31 Hz motor pırpırı). Mikste soldan sağa pan."
+ },
+ "b16p2/anahtar_singirti": {
+  "file": "ses/b16p2/anahtar_singirti.mp3",
+  "category": "b16p2",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): lider anahtarlığı uzatır, sallanan anahtar şıngırtısı, 1,0 sn (vuruş 33)."
+ },
+ "b16p2/bakkal_ic_ortam": {
+  "file": "ses/b16p2/bakkal_ic_ortam.mp3",
+  "category": "b16p2",
+  "duration": 18.5,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): bakkal içi ortam döngüsü: oda tonu (BigSoundBank #2458 CC0) + camdan boğuk 80'ler sokak (b16/sokak80_ortam, 900 Hz alçak geçiren) + uzak buzdolabı uğultusu. 0,04."
+ },
+ "b16p2/boyun_citirti_kisik": {
+  "file": "ses/b16p2/boyun_citirti_kisik.mp3",
+  "category": "b16p2",
+  "duration": 0.25,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): tek kısık eklem çıtırtısı (vuruş 14; b10p2_boyun_cit, 3,5 kHz alçak geçiren). Mikste −24 dB, 0,06 civarı."
+ },
+ "b16p2/boyun_uzama_gerilme": {
+  "file": "ses/b16p2/boyun_uzama_gerilme.mp3",
+  "category": "b16p2",
+  "duration": 1.3,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): boyun uzaması: çok kısık, alçak tonlu doku/eklem gerilmesi, 1,3 sn (karanlık aralarda yalnız biri, 0,05-0,08; abartısız). earshot floor/creak -9 yt + pembe gürültü."
+ },
+ "b16p2/buzdolabi_kapak": {
+  "file": "ses/b16p2/buzdolabi_kapak.mp3",
+  "category": "b16p2",
+  "duration": 1.2,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): buzdolabı kapak lastiği 'vık' + soğuk hava üflemesi, 0,9 sn (vuruş 15)."
+ },
+ "b16p2/buzdolabi_motor_dongu": {
+  "file": "ses/b16p2/buzdolabi_motor_dongu.mp3",
+  "category": "b16p2",
+  "duration": 11.0,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): ahşap kasalı eski buzdolabı kompresör uğultusu döngüsü. Sürekli: 0,03-0,04; karanlık aralarında (vuruş 18) tek ses, 0,06'ya kadar."
+ },
+ "b16p2/buzdolabi_tik": {
+  "file": "ses/b16p2/buzdolabi_tik.mp3",
+  "category": "b16p2",
+  "duration": 0.42,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): buzdolabı rölesi tek 'tık' (yaşlı Sabri yansıması anı, vuruş 11; kısık 0,2)."
+ },
+ "b16p2/cuce_adim_dongu": {
+  "file": "ses/b16p2/cuce_adim_dongu.mp3",
+  "category": "b16p2",
+  "duration": 8.0,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): lider cücenin ağır, küçük porselen adımları 'tık… tık…' (0,62 sn aralık), 8 sn, depo yankısı (vuruş 26-28; yaklaştıkça 0,15->0,35)."
+ },
+ "b16p2/cuce_egilme_gicirti": {
+  "file": "ses/b16p2/cuce_egilme_gicirti.mp3",
+  "category": "b16p2",
+  "duration": 0.95,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): lider geçerken öne eğilen cücelerin ince porselen gıcırtısı, 0,35 sn (birkaç kez, farklı anlarda)."
+ },
+ "b16p2/cuce_sira_tik": {
+  "file": "ses/b16p2/cuce_sira_tik.mp3",
+  "category": "b16p2",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): iki sıra cücenin aynı anda bir adım geri çekilmesi: 14 porselen tık neredeyse üst üste (vuruş 34)."
+ },
+ "b16p2/depo_damla": {
+  "file": "ses/b16p2/depo_damla.mp3",
+  "category": "b16p2",
+  "duration": 1.66,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): depo karanlığında tek damla (vuruş 25), uzun depo yankısı."
+ },
+ "b16p2/depo_kapi_pat": {
+  "file": "ses/b16p2/depo_kapi_pat.mp3",
+  "category": "b16p2",
+  "duration": 1.6,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): depo kapısı PAT diye açılıp duvara çarpar (çarpma + 90 ms sonra duvara vuruş), 0,6 sn + yankı (vuruş 24)."
+ },
+ "b16p2/depo_ortam": {
+  "file": "ses/b16p2/depo_ortam.mp3",
+  "category": "b16p2",
+  "duration": 18.5,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): depo içi neredeyse sessiz, büyük boş hacim tonu döngüsü (vuruş 25-34; 0,03). 'Hiçbir ses' anlarında da dijital sessizlik olmasın diye."
+ },
+ "b16p2/depo_takirti": {
+  "file": "ses/b16p2/depo_takirti.mp3",
+  "category": "b16p2",
+  "duration": 3.2,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): depodan düzensiz porselen-ahşap 'TAK… TAK-TAK', depo yankısı (vuruş 23). Kapalı kapı arkası: mikste 3 kHz alçak geçiren önerilir."
+ },
+ "b16p2/ece_adim_tahta": {
+  "file": "ses/b16p2/ece_adim_tahta.mp3",
+  "category": "b16p2",
+  "duration": 1.1,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): Ece'nin buzdolabına iki hızlı adımı (eski tahta döşeme), 0,8 sn (vuruş 13)."
+ },
+ "b16p2/isik_titreme_dizi": {
+  "file": "ses/b16p2/isik_titreme_dizi.mp3",
+  "category": "b16p2",
+  "duration": 6.9,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): vuruş 17-19 hazır ışık dizisi 6,6 sn: titreme, 4 sönüş (karanlık 7/9/6/10 kare) ve yanış, sonda tam yanma vızıltısı. Ayrı parçalar: ampul_sonme, ampul_yanma_tik."
+ },
+ "b16p2/kapi_cingirak": {
+  "file": "ses/b16p2/kapi_cingirak.mp3",
+  "category": "b16p2",
+  "duration": 2.2,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): dükkân kapısı itilir + yay üstündeki pirinç zil 'çıngır-çıngır' (6 vuruş, sönerek), 1,8 sn + dükkân yankısı. Kendi sentezimiz + earshot door/opening."
+ },
+ "b16p2/kum_akisi_dongu": {
+  "file": "ses/b16p2/kum_akisi_dongu.mp3",
+  "category": "b16p2",
+  "duration": 5.2,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): gömlekteki delikten akan ince kum (kum saati hışırtısı) döngüsü (vuruş 31-34; tezgâh arkasından: 0,08-0,12)."
+ },
+ "b16p2/parca_sonu_drone": {
+  "file": "ses/b16p2/parca_sonu_drone.mp3",
+  "category": "b16p2",
+  "duration": 6.0,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): parça sonu C altında yükselen, ÇÖZÜLMEYEN alçak drone (D2+D#2 yarım ton sürtünmesi + A2), 6 sn; karartmada kuru kesilir (final hissi yok). 0,12-0,18."
+ },
+ "b16p2/radyo_cizirti_kisilma": {
+  "file": "ses/b16p2/radyo_cizirti_kisilma.mp3",
+  "category": "b16p2",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): ışık titremeye başlarken radyo ezgisinin cızırtıya boğulup sönmesi, 2,0 sn (vuruş 18)."
+ },
+ "b16p2/radyo_saz_dongu": {
+  "file": "ses/b16p2/radyo_saz_dongu.mp3",
+  "category": "b16p2",
+  "duration": 8.5,
+  "loop": true,
+  "desc": "7/24 B16 P2 (Cin Bakkal): tezgâhtaki el radyosundan cızırtılı eski saz ezgisi döngüsü (Uşşak benzeri dizi, kendi sentezimiz, AM süzgeci). Seviye 0,03."
+ },
+ "b16p2/sise_acma_piss": {
+  "file": "ses/b16p2/sise_acma_piss.mp3",
+  "category": "b16p2",
+  "duration": 1.1,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): tezgâh açacağıyla şişe kapağı: metal 'tın' + 'pıss', 0,8 sn (vuruş 21)."
+ },
+ "b16p2/sise_alma": {
+  "file": "ses/b16p2/sise_alma.mp3",
+  "category": "b16p2",
+  "duration": 0.53,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): cam şişe raftan/kasadan alınırken tıngırtı, 0,4 sn."
+ },
+ "b16p2/sise_kum_girdap": {
+  "file": "ses/b16p2/sise_kum_girdap.mp3",
+  "category": "b16p2",
+  "duration": 3.0,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): şişedeki bulanık suda kumun girdapla çökmesi, cama sürten ince kum hışırtısı + çok kısık su çalkantısı, 3,0 sn (vuruş 16; 0,1-0,15)."
+ },
+ "b16p2/sise_tezgah_tok": {
+  "file": "ses/b16p2/sise_tezgah_tok.mp3",
+  "category": "b16p2",
+  "duration": 0.6,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): dolu cam şişenin ahşap tezgâha konması 'tok', 0,2 sn + oda."
+ },
+ "b16p2/tabanca_bam": {
+  "file": "ses/b16p2/tabanca_bam.mp3",
+  "category": "b16p2",
+  "duration": 2.4,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): minicik tabancadan boyuna göre absürt büyük BAM: tüfek + yakın patlama + 70 Hz gövde, depo yankısı, altında kısa çınlama (vuruş 30). Tepe −3 dB."
+ },
+ "b16p2/tabanca_cek_klik": {
+  "file": "ses/b16p2/tabanca_cek_klik.mp3",
+  "category": "b16p2",
+  "duration": 1.4,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): palto altından minicik tabanca: kumaş hışırtısı + ince horoz 'klik', 0,9 sn (vuruş 29)."
+ },
+ "b16p2/tabela_ampul_tik_vizz": {
+  "file": "ses/b16p2/tabela_ampul_tik_vizz.mp3",
+  "category": "b16p2",
+  "duration": 1.5,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): tabela kol lambası 'tık-vızz': şalter tıkı + bir kez titreyen 100 Hz ampul vızıltısı, 1,5 sn (kısık kullan, 0,15-0,25)."
+ },
+ "b16p2/tahta_dusus_tok": {
+  "file": "ses/b16p2/tahta_dusus_tok.mp3",
+  "category": "b16p2",
+  "duration": 1.46,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): dizleri bükülmeden tahta gibi geriye, tezgâh arkasına düşüş 'tok', 1,0 sn (vuruş 31)."
+ },
+ "b16p2/takvim_yaprak": {
+  "file": "ses/b16p2/takvim_yaprak.mp3",
+  "category": "b16p2",
+  "duration": 2.4,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): yaprak takvimden savrulup düşen 3 yaprağın hışırtısı, 2,0 sn."
+ },
+ "b16p2/yutkunma": {
+  "file": "ses/b16p2/yutkunma.mp3",
+  "category": "b16p2",
+  "duration": 0.38,
+  "loop": false,
+  "desc": "7/24 B16 P2 (Cin Bakkal): Ece'nin yakın yutkunması (vuruş 16, şişeye bakarken), 0,38 sn."
+ },
  "efekt/0_isirma": {
   "file": "ses/efekt/0_isirma.mp3",
   "category": "efekt",

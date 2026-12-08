@@ -6,8 +6,8 @@
   "emotion": "notr",
   "text": "cin mi bakkal?",
   "duration": 2.09,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.909,
+  "heard": "Jin mi bakkal?",
   "words": [
    {
     "w": "cin",
@@ -84,8 +84,8 @@
   "emotion": "alayci",
   "text": "Eeh be abi şaşırtmadın.",
   "duration": 3.448,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.973,
+  "heard": "Eh be abi, şaşırtmadın.",
   "words": [
    {
     "w": "Eeh",
@@ -191,8 +191,8 @@
   "emotion": "notr",
   "text": "ohh maşallah",
   "duration": 3.135,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.8,
+  "heard": "Oh, ma, ma, maşallah.",
   "words": [
    {
     "w": "ohh",
@@ -256,8 +256,8 @@
   "emotion": "mutlu",
   "text": "selaamm, sabri abi burda mı?",
   "duration": 3.082,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.93,
+  "heard": "Selam! Sabri abi burada mı?",
   "words": [
    {
     "w": "selaamm,",
@@ -376,8 +376,8 @@
   "emotion": "notr",
   "text": "buyur abla ne istersin?",
   "duration": 2.795,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Buyur abla ne istersin?",
   "words": [
    {
     "w": "buyur",
@@ -487,8 +487,8 @@
   "emotion": "mutlu",
   "text": "abla deme lazım olur",
   "duration": 2.717,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Abla deme, lazım olur.",
   "words": [
    {
     "w": "abla",
@@ -598,8 +598,8 @@
   "emotion": "notr",
   "text": "ıhım",
   "duration": 1.306,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.333,
+  "heard": "Hıhıhıhıhıhıhı",
   "words": [
    {
     "w": "ıhım",
@@ -634,8 +634,8 @@
   "emotion": "notr",
   "text": "öhöm sabri benim abla.",
   "duration": 3.082,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.875,
+  "heard": "Sabri benim abla.",
   "words": [
    {
     "w": "öhöm",
@@ -753,8 +753,8 @@
   "emotion": "notr",
   "text": "öğğ öğk",
   "duration": 1.881,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.533,
+  "heard": "Öğh! Öğh! Öğh!",
   "words": [
    {
     "w": "öğğ",
@@ -802,8 +802,8 @@
   "emotion": "notr",
   "text": "Su alıyım ben su",
   "duration": 1.802,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.667,
+  "heard": "Sual imbana sual",
   "words": [
    {
     "w": "Su",
@@ -885,8 +885,8 @@
   "emotion": "mutlu",
   "text": "başşımla beraber ablam başşımla beraber",
   "duration": 5.146,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.971,
+  "heard": "Başımla beraber ablam, başımla beraber.",
   "words": [
    {
     "w": "başşımla",
@@ -1061,8 +1061,8 @@
   "emotion": "notr",
   "text": "İğrençsin abiii",
   "duration": 2.273,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.846,
+  "heard": "İğrenç sinobi!",
   "words": [
    {
     "w": "İğrençsin",
@@ -1126,8 +1126,8 @@
   "emotion": "notr",
   "text": "Hığaaannneeööğğ",
   "duration": 2.247,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.316,
+  "heard": "Anni!",
   "words": [
    {
     "w": "Hığaaannneeööğğ",
@@ -1182,8 +1182,8 @@
   "emotion": "mutlu",
   "text": "Açayım mı ablam?",
   "duration": 1.489,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 1.0,
+  "heard": "Açayım mı ablam?",
   "words": [
    {
     "w": "Açayım",
@@ -1264,8 +1264,8 @@
   "emotion": "notr",
   "text": "Kapı çalınır bi kere.",
   "duration": 2.508,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.971,
+  "heard": "Kapı çalınır bir kere.",
   "words": [
    {
     "w": "Kapı",
@@ -1371,8 +1371,8 @@
   "emotion": "korkmus",
   "text": "saygılar efendim.",
   "duration": 3.5,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.75,
+  "heard": "S-s-saglash effendim.",
   "words": [
    {
     "w": "saygılar",
@@ -1468,8 +1468,8 @@
   "emotion": "bagiriyor",
   "text": "Der Schlüssel! Ins Lager! JETZT! Komm!",
   "duration": 4.441,
-  "asrScore": null,
-  "heard": null,
+  "asrScore": 0.966,
+  "heard": "Der Schlüssel ins lager jetzt komm",
   "words": [
    {
     "w": "Der",

@@ -1222,6 +1222,203 @@ def e_b16p1():
     save(C, "radyo_80ler", fade(rad, 0.3, 0.4), f"{R}: dükkân önü radyosu 4,6 sn: Hicaz dizisinde basit telli ezgi + anlaşılmaz spiker mırıltısı (ikisi de kendi sentezimiz), AM süzgeci, zayıf anten dalgalanması, cızırtı.")
 
 
+def e_b16p2():
+    """7/24 B16 P2 'Cin Bakkal': 80'ler bakkal içi + depo. Hepsi kendi sentezimiz + earshot (MIT) + önceki kendi dosyalarımız."""
+    R = "7/24 B16 P2 (Cin Bakkal)"
+    C = "b16p2"
+    os.makedirs(os.path.join(OUT, C), exist_ok=True)
+    ir_dukkan = ir_mekan(0.45, 0.006, 4500, (0.004, 0.009, 0.013), seed=8)      # küçük ahşap dükkân
+    ir_depo = ir_mekan(1.6, 0.02, 3000, (0.013, 0.029, 0.044), seed=9)          # uzun, boş depo koridoru
+    D = lambda x, w=0.2, k=0.5, mx=None: yankila(x, ir_dukkan, w, k, mx)
+    P = lambda x, w=0.4, k=1.4, mx=None: yankila(x, ir_depo, w, k, mx)
+    r = np.random.default_rng(16)
+
+    # --- S1 dış
+    pc = earshot("pass/car", seed=3)
+    an = lp(_perde(pc, -3), 1800, 3)                                    # eski, kalın Anadol motoru
+    an = kirp(an, 1.2, 3.4, 0.25, 0.4)
+    tt = t_(len(an) / SR)
+    an *= 1 + 0.25 * np.sin(2 * np.pi * 31 * tt)                        # 4 silindir pırpırı
+    save(C, "anadol_gecis", an, f"{R}: ön planda soldan sağa geçen Anadol, 2,2 sn (earshot pass/car -3 yt, 1,8 kHz alçak geçiren, 31 Hz motor pırpırı). Mikste soldan sağa pan.")
+    vz = _vizz(1.4, 100) * 0.35
+    vz = lp(vz, 2500)
+    tik = earshot("switch/wall")
+    ta = np.zeros(int(1.5 * SR))
+    place(ta, ilk_olay(tik)[: int(0.1 * SR)], 0.0)
+    g = np.ones(int(1.4 * SR)); g[int(0.12 * SR): int(0.2 * SR)] = 0.15  # bir kez titreyip yanar
+    place(ta, vz * g * np.minimum(1, t_(1.4) / 0.03), 0.04)
+    save(C, "tabela_ampul_tik_vizz", fade(ta, 0, 0.3), f"{R}: tabela kol lambası 'tık-vızz': şalter tıkı + bir kez titreyen 100 Hz ampul vızıltısı, 1,5 sn (kısık kullan, 0,15-0,25).")
+    vl = lp(_vizz(12, 100) * 0.3 + hp(noise(12), 4000) * 0.01, 2200)
+    save(C, "ampul_vizilti_dongu", loopable(vl, 1.0), f"{R}: çıplak ampul/tabela sürekli vızıltısı döngüsü (50 Hz şebeke, 100 Hz harmonikli). Sürekli ortam: 0,03.", loop=True)
+
+    # --- kapı çıngırağı (yaylı pirinç dükkân zili) + kapı
+    zil = np.zeros(int(1.8 * SR))
+    for i, at in enumerate((0.0, 0.07, 0.15, 0.26, 0.4, 0.58)):
+        f = 2350 * r.uniform(0.97, 1.03)
+        place(zil, bell(f, 1.2) * (0.9 ** i) * r.uniform(0.6, 1.0), at)
+    zil = hp(zil, 900)
+    kap = _perde(kirp(ilk_olay(earshot("door/opening")), 0, 1.1, 0.005, 0.2), -2)
+    save(C, "kapi_cingirak", D(mix(zil * 0.6, kap * 0.5), 0.15, 0.4), f"{R}: dükkân kapısı itilir + yay üstündeki pirinç zil 'çıngır-çıngır' (6 vuruş, sönerek), 1,8 sn + dükkân yankısı. Kendi sentezimiz + earshot door/opening.")
+
+    # --- radyo: Uşşak benzeri saz ezgisi (P1'den farklı), cızırtılı, AM; döngü + kısılma
+    ussak = [62, 64, 65, 67, 65, 64, 62, None, 69, 67, 65, 64, 65, 64, 62, None, 60, 62, 64, 65, 64, 62, 60, 62]
+    ez = makam_ezgi(ussak, 0.36, 9.0, oktav=1)
+    rad = am_radyo(ez / np.max(np.abs(ez)) * 0.7)
+    save(C, "radyo_saz_dongu", D(loopable(rad, 0.8), 0.12, 0.3), f"{R}: tezgâhtaki el radyosundan cızırtılı eski saz ezgisi döngüsü (Uşşak benzeri dizi, kendi sentezimiz, AM süzgeci). Seviye 0,03.", loop=True)
+    kis = rad[: int(2.0 * SR)].copy()
+    tt = t_(2.0)
+    kis = kis * np.clip(1 - tt / 1.4, 0, 1) ** 1.5 + bp(noise(2.0), 1500, 6000) * 0.25 * np.sin(np.pi * np.clip(tt / 2.0, 0, 1)) ** 2
+    save(C, "radyo_cizirti_kisilma", fade(kis, 0, 0.3), f"{R}: ışık titremeye başlarken radyo ezgisinin cızırtıya boğulup sönmesi, 2,0 sn (vuruş 18).")
+
+    # --- buzdolabı
+    tt = t_(12)
+    mot = sum((0.6 ** k) * np.sin(2 * np.pi * 50 * (k + 1) * tt + k) for k in range(6)) * 0.4 + lp(noise(12, "brown"), 300) * 0.6
+    mot *= 1 + 0.05 * np.sin(2 * np.pi * 0.3 * tt)
+    save(C, "buzdolabi_motor_dongu", loopable(lp(mot, 600), 1.0), f"{R}: ahşap kasalı eski buzdolabı kompresör uğultusu döngüsü. Sürekli: 0,03-0,04; karanlık aralarında (vuruş 18) tek ses, 0,06'ya kadar.", loop=True)
+    rt = _tik(400, 2500, 0.01, 0.12) * 0.8 + np.sin(2 * np.pi * 70 * t_(0.12)) * np.exp(-t_(0.12) / 0.03) * 0.6
+    save(C, "buzdolabi_tik", D(fade(rt, 0, 0.03), 0.2, 0.3), f"{R}: buzdolabı rölesi tek 'tık' (yaşlı Sabri yansıması anı, vuruş 11; kısık 0,2).")
+    vik = np.zeros(int(0.9 * SR))
+    tt = t_(0.18)
+    place(vik, bp(noise(0.18), 300, 1600) * np.sin(np.pi * tt / 0.18) * 0.7 + np.sin(2 * np.pi * (180 + 500 * tt) * tt) * np.exp(-tt / 0.08) * 0.4, 0.0)
+    place(vik, lp(noise(0.7, "pink"), 900) * np.exp(-t_(0.7) / 0.35) * 0.25, 0.12)
+    save(C, "buzdolabi_kapak", D(vik, 0.15, 0.3), f"{R}: buzdolabı kapak lastiği 'vık' + soğuk hava üflemesi, 0,9 sn (vuruş 15).")
+
+    # --- şişe, su, kum
+    cl = earshot("bottle/clink")
+    save(C, "sise_alma", D(kirp(ilk_olay(cl), 0, 0.4, 0.002, 0.1), 0.15, 0.3), f"{R}: cam şişe raftan/kasadan alınırken tıngırtı, 0,4 sn.")
+    tt = t_(3.0)
+    kum = np.zeros(len(tt))
+    for _ in range(900):
+        at = r.uniform(0, 2.9)
+        place(kum, _tik(2500, 9000, 0.0015, 0.01) * r.uniform(0.05, 0.3) * np.exp(-at / 1.5), at)
+    su = bp(earshot("drink/pour")[: int(3.0 * SR)], 200, 1200) * 0.15
+    gird = mix(kum, su * np.exp(-tt / 1.2)[: len(su)])
+    save(C, "sise_kum_girdap", fade(gird, 0.05, 0.6), f"{R}: şişedeki bulanık suda kumun girdapla çökmesi, cama sürten ince kum hışırtısı + çok kısık su çalkantısı, 3,0 sn (vuruş 16; 0,1-0,15).")
+    ac = ilk_olay(earshot("can/open"))[: int(0.5 * SR)]
+    tin = ilk_olay(earshot("tick/metal"))[: int(0.15 * SR)]
+    pis = np.zeros(int(0.8 * SR))
+    place(pis, tin * 0.6, 0.0)
+    place(pis, ac * 0.8, 0.05)
+    save(C, "sise_acma_piss", D(pis, 0.15, 0.3), f"{R}: tezgâh açacağıyla şişe kapağı: metal 'tın' + 'pıss', 0,8 sn (vuruş 21).")
+    tok = mix(ilk_olay(earshot("knock/table"))[: int(0.2 * SR)], ilk_olay(earshot("tick/glass"))[: int(0.2 * SR)] * 0.5)
+    save(C, "sise_tezgah_tok", D(fade(tok, 0, 0.05), 0.2, 0.4), f"{R}: dolu cam şişenin ahşap tezgâha konması 'tok', 0,2 sn + oda.")
+
+    # --- ışık söner-yanar (vuruş 17-19)
+    def yan():
+        y = np.zeros(int(0.35 * SR))
+        place(y, ilk_olay(earshot("switch/lamp"))[: int(0.08 * SR)] * 0.5, 0)
+        place(y, lp(_vizz(0.3, 100), 2500) * 0.25 * np.minimum(1, t_(0.3) / 0.02), 0.01)
+        return y
+    save(C, "ampul_yanma_tik", D(fade(yan(), 0, 0.1), 0.15, 0.3), f"{R}: ampulün geri yanması 'tık' + vızıltı başlangıcı, 0,35 sn (her yanışta).")
+    so = np.zeros(int(0.25 * SR))
+    place(so, _tik(300, 1500, 0.006, 0.05) * 0.5, 0)
+    place(so, lp(_vizz(0.06, 100), 2000) * 0.2 * np.linspace(1, 0, int(0.06 * SR)), 0)
+    save(C, "ampul_sonme", fade(so, 0, 0.05), f"{R}: ampulün sönmesi: vızıltının kesildiği kuru 'cıt', 0,25 sn.")
+    # tam dizi: senaryo 0:40-0:46,5 (17 vızz-tık; 18: 4 kez söner-yanar, karanlıklar 6-10 kare; 19 tam yanma)
+    dz = np.zeros(int(6.6 * SR))
+    place(dz, lp(_vizz(0.9, 100, gate_hz=18), 2500) * 0.2, 0.0)              # 17: titreme
+    t = 1.0
+    for kare in (7, 9, 6, 10):
+        place(dz, so * 0.9, t)
+        t += kare / 30
+        place(dz, yan(), t)
+        t += r.uniform(0.75, 0.95)
+    place(dz, lp(_vizz(1.2, 100), 2500) * 0.3 * np.minimum(1, t_(1.2) / 0.01), t)   # 19: tam yanma vızıltısı
+    save(C, "isik_titreme_dizi", D(fade(dz, 0.01, 0.4), 0.12, 0.3), f"{R}: vuruş 17-19 hazır ışık dizisi 6,6 sn: titreme, 4 sönüş (karanlık 7/9/6/10 kare) ve yanış, sonda tam yanma vızıltısı. Ayrı parçalar: ampul_sonme, ampul_yanma_tik.")
+
+    # --- boyun (abartısız, kısık)
+    cit = _yukle("ses/efekt/b10p2_boyun_cit.mp3")
+    save(C, "boyun_citirti_kisik", kirp(lp(ilk_olay(cit), 3500), 0, 0.25, 0.002, 0.08) * 0.5, f"{R}: tek kısık eklem çıtırtısı (vuruş 14; b10p2_boyun_cit, 3,5 kHz alçak geçiren). Mikste −24 dB, 0,06 civarı.")
+    cr = _perde(earshot("floor/creak", seed=5), -9)
+    tt = t_(1.3)
+    ger = lp(cr[: len(tt)], 1200) * np.sin(np.pi * tt / 1.3) ** 1.5
+    ger += bp(noise(1.3, "pink"), 120, 700) * 0.25 * np.sin(np.pi * tt / 1.3) ** 2   # et/kas gerilmesi
+    save(C, "boyun_uzama_gerilme", fade(ger, 0.1, 0.3), f"{R}: boyun uzaması: çok kısık, alçak tonlu doku/eklem gerilmesi, 1,3 sn (karanlık aralarda yalnız biri, 0,05-0,08; abartısız). earshot floor/creak -9 yt + pembe gürültü.")
+
+    # --- depo
+    def porselen(st=0, a=1.0):
+        return _perde(ilk_olay(earshot("plate/ceramic")), st)[: int(0.12 * SR)] * a
+    tk = np.zeros(int(2.0 * SR))
+    for at, st, a in ((0.0, -3, 1.0), (0.62, -1, 0.8), (0.78, -4, 0.9)):
+        place(tk, mix(porselen(st, a), ilk_olay(earshot("knock/hollow"))[: int(0.12 * SR)] * 0.5 * a), at)
+    save(C, "depo_takirti", P(lp(tk, 4000), 0.35, 1.2), f"{R}: depodan düzensiz porselen-ahşap 'TAK… TAK-TAK', depo yankısı (vuruş 23). Kapalı kapı arkası: mikste 3 kHz alçak geçiren önerilir.")
+    pat = mix(ilk_olay(earshot("door/slam")), np.concatenate([np.zeros(int(0.09 * SR)), ilk_olay(earshot("knock/table"))[: int(0.2 * SR)] * 0.8]))
+    save(C, "depo_kapi_pat", P(kirp(pat, 0, 0.6, 0.001, 0.1), 0.3, 1.0), f"{R}: depo kapısı PAT diye açılıp duvara çarpar (çarpma + 90 ms sonra duvara vuruş), 0,6 sn + yankı (vuruş 24).")
+    pg = earshot("page/turn")
+    yp = np.zeros(int(2.0 * SR))
+    for i, at in enumerate((0.1, 0.45, 0.9)):
+        place(yp, kirp(hp(pg, 1500), 0.1 * i, 0.1 * i + 0.5, 0.02, 0.15) * (0.7 - 0.15 * i), at)
+    save(C, "takvim_yaprak", D(yp, 0.15, 0.4), f"{R}: yaprak takvimden savrulup düşen 3 yaprağın hışırtısı, 2,0 sn.")
+    save(C, "depo_damla", P(damla(900, 2100), 0.55, 1.6), f"{R}: depo karanlığında tek damla (vuruş 25), uzun depo yankısı.")
+    ad = np.zeros(int(8.0 * SR))
+    for i in range(12):
+        place(ad, porselen(r.uniform(-5, -2), r.uniform(0.6, 0.9)), 0.2 + i * 0.62 + r.uniform(-0.03, 0.03))
+    save(C, "cuce_adim_dongu", P(lp(ad, 5000), 0.35, 0.8, 8.0), f"{R}: lider cücenin ağır, küçük porselen adımları 'tık… tık…' (0,62 sn aralık), 8 sn, depo yankısı (vuruş 26-28; yaklaştıkça 0,15->0,35).")
+    gi = _perde(earshot("floor/creak", seed=9), 9)
+    save(C, "cuce_egilme_gicirti", P(kirp(hp(gi, 1500), 0.1, 0.45, 0.02, 0.1) * 0.6, 0.3, 0.6), f"{R}: lider geçerken öne eğilen cücelerin ince porselen gıcırtısı, 0,35 sn (birkaç kez, farklı anlarda).")
+    sira = np.zeros(int(0.5 * SR))
+    for k in range(14):
+        place(sira, porselen(r.uniform(-4, 2), r.uniform(0.3, 0.6)), r.uniform(0, 0.035))
+    save(C, "cuce_sira_tik", P(sira, 0.35, 1.0), f"{R}: iki sıra cücenin aynı anda bir adım geri çekilmesi: 14 porselen tık neredeyse üst üste (vuruş 34).")
+
+    # --- tabanca
+    rus = kirp(earshot("cloth/rustle", seed=4), 0.05, 0.4, 0.02, 0.08) * 0.5
+    kl = ilk_olay(earshot("gun/reload"))
+    kl = kl[int(0.42 * SR): int(0.62 * SR)]
+    tb = np.zeros(int(0.9 * SR))
+    place(tb, rus, 0)
+    place(tb, _perde(kl, 3) * 0.8, 0.5)
+    save(C, "tabanca_cek_klik", P(tb, 0.2, 0.5), f"{R}: palto altından minicik tabanca: kumaş hışırtısı + ince horoz 'klik', 0,9 sn (vuruş 29).")
+    ex = ilk_olay(earshot("explosion/near"))
+    gs = ilk_olay(earshot("gunshot/rifle"))
+    tt = t_(0.6)
+    gov = np.sin(2 * np.pi * (70 - 30 * tt) * tt) * np.exp(-tt / 0.18)
+    bam = mix(gs[: int(1.2 * SR)] * 0.9, ex[: int(1.2 * SR)] * 0.7, gov * 1.2)
+    bam = P(bam, 0.35, 1.2)
+    bam = mix(bam, np.concatenate([np.zeros(int(0.15 * SR)), cinlama(4200, 4600, 1.2, 0.05, 0.6) * 0.06]))
+    save(C, "tabanca_bam", fade(bam, 0, 0.3), f"{R}: minicik tabancadan boyuna göre absürt büyük BAM: tüfek + yakın patlama + 70 Hz gövde, depo yankısı, altında kısa çınlama (vuruş 30). Tepe −3 dB.")
+    zn = np.zeros(int(1.6 * SR))
+    for i in range(5):
+        place(zn, _perde(ilk_olay(earshot("tick/metal", seed=i + 2))[: int(0.1 * SR)], r.uniform(-6, -2)) * 0.25 * (0.8 ** i), i * 0.28)
+    save(C, "ampul_sallanma", D(zn, 0.15, 0.4), f"{R}: patlamadan sonra sallanan ampulün zincir/duy tıkırtısı, 1,6 sn.")
+
+    # --- kum akışı, düşüş, anahtar
+    ks = np.zeros(int(6.0 * SR))
+    for _ in range(3000):
+        at = r.uniform(0, 5.95)
+        place(ks, _tik(1800, 8000, 0.001, 0.008) * r.uniform(0.05, 0.25), at)
+    ks = mix(ks, bp(noise(6.0, "pink"), 2000, 7000) * 0.05)
+    save(C, "kum_akisi_dongu", loopable(ks, 0.8), f"{R}: gömlekteki delikten akan ince kum (kum saati hışırtısı) döngüsü (vuruş 31-34; tezgâh arkasından: 0,08-0,12).", loop=True)
+    pf = ilk_olay(earshot("person/fall"))
+    tahta = mix(lp(pf[: int(1.0 * SR)], 1500) * 0.8, np.sin(2 * np.pi * 90 * t_(0.25)) * np.exp(-t_(0.25) / 0.06) * 0.7)
+    save(C, "tahta_dusus_tok", D(fade(tahta, 0, 0.2), 0.2, 0.5), f"{R}: dizleri bükülmeden tahta gibi geriye, tezgâh arkasına düşüş 'tok', 1,0 sn (vuruş 31).")
+    ky = earshot("keys/bunch", seed=2)
+    save(C, "anahtar_singirti", P(kirp(ky, 0.3, 1.3, 0.03, 0.25) * 0.7, 0.2, 0.5), f"{R}: lider anahtarlığı uzatır, sallanan anahtar şıngırtısı, 1,0 sn (vuruş 33).")
+    st = earshot("step/floorboard")
+    ec = np.zeros(int(0.8 * SR))
+    place(ec, ilk_olay(st)[: int(0.3 * SR)] * 0.8, 0)
+    place(ec, ilk_olay(earshot("step/floorboard", seed=4))[: int(0.3 * SR)] * 0.7, 0.36)
+    save(C, "ece_adim_tahta", D(ec, 0.15, 0.3), f"{R}: Ece'nin buzdolabına iki hızlı adımı (eski tahta döşeme), 0,8 sn (vuruş 13).")
+    save(C, "yutkunma", yutkunma(0.38, 7), f"{R}: Ece'nin yakın yutkunması (vuruş 16, şişeye bakarken), 0,38 sn.")
+
+    # --- ortamlar (0,03-0,05)
+    n = int(20 * SR)
+    oda = _yukle("ses/ortam/oda_tonu.mp3")
+    oda = np.resize(oda, n) / (np.max(np.abs(oda)) or 1)
+    sok = _yukle("ses/b16/sokak80_ortam.mp3")
+    sok = lp(np.resize(sok, n), 900, 3) / (np.max(np.abs(sok)) or 1)
+    ic = D(mix(oda * 0.7, sok * 0.35, np.resize(lp(mot, 600), n) * 0.25), 0.2, 0.0)
+    save(C, "bakkal_ic_ortam", loopable(ic, 1.5), f"{R}: bakkal içi ortam döngüsü: oda tonu (BigSoundBank #2458 CC0) + camdan boğuk 80'ler sokak (b16/sokak80_ortam, 900 Hz alçak geçiren) + uzak buzdolabı uğultusu. 0,04.", loop=True, stereo_width=0.4)
+    dep = P(mix(oda * 0.5, lp(noise(20, "brown"), 120) * 0.3), 0.5, 0.0)
+    save(C, "depo_ortam", loopable(lp(dep, 2500), 1.5), f"{R}: depo içi neredeyse sessiz, büyük boş hacim tonu döngüsü (vuruş 25-34; 0,03). 'Hiçbir ses' anlarında da dijital sessizlik olmasın diye.", loop=True, stereo_width=0.5)
+
+    # --- parça sonu (çözülmeyen alt drone, müzik değil): Almanca çağrının altında + yaşlı Sabri el sallar
+    tt = t_(6.0)
+    dr = (np.sin(2 * np.pi * midi(38) * tt) + 0.5 * np.sin(2 * np.pi * midi(39) * tt) + 0.3 * np.sin(2 * np.pi * midi(45) * tt)) * np.minimum(1, tt / 2.5)
+    dr = lp(dr + bp(noise(6.0, "pink"), 60, 400) * 0.4, 800)
+    save(C, "parca_sonu_drone", fade(dr, 0.5, 0.15), f"{R}: parça sonu C altında yükselen, ÇÖZÜLMEYEN alçak drone (D2+D#2 yarım ton sürtünmesi + A2), 6 sn; karartmada kuru kesilir (final hissi yok). 0,12-0,18.")
+
+
 if __name__ == "__main__":
     want = set(sys.argv[1:])
     jobs = {
@@ -1229,6 +1426,7 @@ if __name__ == "__main__":
         "ortam": [a_all],
         "efekt": [e_all, e_b10p2, e_b10p2_ense],
         "b16": [e_b16p1],
+        "b16p2": [e_b16p2],
     }
     cat_path = os.path.join(OUT, "katalog.json")
     if os.path.exists(cat_path):
