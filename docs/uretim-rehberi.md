@@ -371,3 +371,26 @@ Kullanıcı şikâyeti: "el var ama kol yok", eklemlerde boşluk/deformasyon.
 - **Zorlama sayfası:** `npx remotion still src/index.ts UzuvTest ...` (9 zor poz: yürüme, koşu, omuz düşük, ezilme, yere oturma, diz, çocuk, genç, önden kol).
 - **Bölüm denetimi:** `node tools/kareler.mjs <bölüm> <parça> - --denetim [--aralik=0-44/0.5]` → lastik kol (parça boyu tasarımdan %15+ farklı) ve hedefe yetişmeyen el listesi, saniyeleriyle. Teslimden önce çalıştır.
 - **Duruş kuralları (kullanıcı: "kollar hep yay gibi", 6 Aralık 2026):** (1) kol tek eğri değil, düz kemik + dirsek; (2) kol asla %100 gerilmez (erişim %96, hafif büküm kalır); (3) dirsek yerçekimiyle aşağıda (el yüze gitse de "tavuk kanadı" yok); (4) sarkan rig kolu hafif bükük (fore −11°), dümdüz cetvel değil; (5) boştaki el "rahat" (parmaklar bitişik, hafif kıvrık), açık el yalnız `elPoz: "acik"` ile. Önce/sonra: `docs/diziler/724/raporlar/kol-durus-once.png` / `kol-durus-sonra.png`.
+
+## Çok setli 3D sahne + zaman bükme: `sahne3d` (B16, 7 Aralık 2026; GENEL)
+Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools/b17.py`) yazar. Motor: `engine/fps17.tsx` (`ekle.kind: "sahne3d"`).
+- **İki zaman:** r = kurgu (vuruş) zamanı, T = hikâye zamanı. `zaman [[r, T]]` verilirse dünya (karakterler, kapılar, araçlar, buhar, yürüyüş ve göz kırpma döngüleri) T'de oynar. Böylece **GERİ SARMA** geçişi tek parametre olur: zaman eğrisi geri akar, `geriSar [[r, 0..1]]` görüntü katmanını açar (`engine/geriSar.tsx`: doygunluk düşer, soğuk-beyaz yıkama, yukarı akan ışık çizgileri, vinyet; yazı yok, ≤1 sn; ses `ses/b16/geri_sarma.mp3`).
+- **Plan alanları:** `set` (hamam/sokak/havuz), `kam`/`kamL`, `elde`, `sars`, `bgBlur`, `kisiBlur`, `kisiler` (bu plana girenler), `beyaz` (buhar beyazlaması), `karart`.
+  - `gecis {set, u, kam?}`: ikinci set üstte; `kam` ile kendi kamerası olur. Kesmesiz set değişimi: Ece ekranda sabit kalır, dünya değişir.
+  - `ust` + `ustYer`: tepeden yatan kişi (DuzKarakter).
+  - `insert: "parmak"|"avuc"` + `el {c, sur, kan, tane, titre}`.
+- **Kişi:** `{ad, id, boy, w [[T,x,z]], q, taban [[T,y]], yat [[T,°]], kesY, gor, set}`.
+  - `taban`: yükseklik (taşın üstü, pencere).
+  - `yat`: kalça çevresinde ekran dönüşü (−90: baş solda).
+  - `kesY`: dünya yüksekliğinin altını kırpar (pencereden sarkan teyze).
+  - `set`: kişi yalnız o sette çizilir.
+- **Setler** (`engine/fps3d/`):
+  - `Hamam3D`: sıcaklık, göbek taşı, mermer kurnalar + pirinç musluklar (`musluk[]` akış), fil gözü ışık sütunları ve buhar, ıslak mermer yansıması, halvet (kapısı `halvetAci`), çıkış kapısı (`cikisAci`).
+  - `Sokak80`: 80'ler İstanbul sokağı (Arnavut kaldırımı, cumbalı binalar, dükkânlar, `tabelaYer` uydurma tabelalar, `pencereler`, `sandalyeler` hasır sandalye, hamam binası + kapısı). `Arac80` taksi (s131), sahin, anadol, m124 (`duman`), dolmuş; logo yok, plaka uydurma.
+  - Dokular: `doku4.ts`.
+- **Rig:**
+  - Kıyafet `pestamal` (çıplak gövde, bele bağlı çizgili peştamal, kıl, ıslak ten; `rig/donem80.tsx`).
+  - `look.sapka` (fötr), `look.desen` (kareli/kadife).
+  - **Sırt görünümü** (`SirtBas`/`SirtGovde`): Karakter3D'de kamera ~110°'den fazla arkadaysa her karakterde otomatik; `q.sirtYok` kapatır.
+- **Eşyalar** (`engine/esya80.tsx`): tas, tasDolu, tasDok, tasSuz, tasBos (`esyaAci` ile döner; su ekranda dikey akar), kese, gazete, baston, tespih, file, simitTabla.
+- **Hareket kütüphanesi:** `hareket.kam3(x,y,z, tx,ty,tz, fov)` hedefe bakan kamera; `cer3(w, goz, olcek, yon, …, taban)` kişiyi ölçekte çeker; `govde_yon(a,b)`.

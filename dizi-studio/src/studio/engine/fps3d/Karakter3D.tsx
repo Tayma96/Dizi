@@ -78,12 +78,17 @@ export const Karakter3D: React.FC<{
   karanlik?: number;
   /** anahtar ışığın dünya noktası (pratik kaynak: elde fener, deliğin ışığı); verilirse en yakın lamba yerine bu kullanılır */
   anahtarDunya?: [number, number, number];
-}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0, anahtarDunya }) => {
+  /** B16: taban yüksekliği (m; seki, basamak, pencere); yat: yatış açısı (derece, ekranda leğen çevresinde; w = leğen noktası);
+   *  kesY: bu dünya yüksekliğinin altı çizilmez (pencere denizliği, tezgâh, göbek taşı arkası) */
+  taban?: number; yat?: number; kesY?: number;
+}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0, anahtarDunya, taban = 0, yat = 0, kesY }) => {
   const idRef = React.useRef(pusId ?? `k3dPus${SAYAC++}`);
   const P = izdus(k, W, H);
-  const a = P([w[0], 0, w[1]]), b = P([w[0], boy, w[1]]);
-  if (a.d < 0.2) return null;
-  const size = (a.s[1] - b.s[1]) / (0.8226 * (boy / 1.62));
+  const a0 = P([w[0], taban, w[1]]), b = P([w[0], taban + boy, w[1]]);
+  if (a0.d < 0.2) return null;
+  const size = (a0.s[1] - b.s[1]) / (0.8226 * (boy / 1.62));
+  // yatan: w leğen noktası; ayak leğenin 0,47·size altında çizilir, sonra leğen çevresinde yat° döndürülür
+  const a = yat ? { ...a0, s: [a0.s[0], a0.s[1] + 0.47 * size] as V2 } : a0;
   // görünüş: gövde yönü ile kameraya bakış arasındaki açı (s = sin, c = cos); baş 0,2 sn önden gider
   const gor = (tt: number) => {
     const yk = q.govdeYon as number[][] | undefined;
@@ -97,7 +102,8 @@ export const Karakter3D: React.FC<{
   const gG = gor(t), gB = gor(t + 0.2);
   let q2: Prm = q;
   let sx = 1;
-  const sirtOlur = !!(CAST as { id: string; koruyucu?: unknown }[]).find((c) => c.id === id)?.koruyucu;
+  // B16: rig artık her karakterin sırtını çizer (donem80 SirtBas/SirtGovde); q.sirtYok ile kapatılır
+  const sirtOlur = !q.sirtYok || !!(CAST as { id: string; koruyucu?: unknown }[]).find((c) => c.id === id)?.koruyucu;
   if (gG && gB) {
     const sinir = Math.sin(55 * D2R);
     const sirt = sirtOlur && gG.c < -0.35;
@@ -137,13 +143,18 @@ export const Karakter3D: React.FC<{
       kirp = a1.d > 0 && a2.d > 0 ? `inset(0px ${Math.max(0, W - xr).toFixed(1)}px 0px ${Math.max(0, xl).toFixed(1)}px)` : "inset(0px 0px 0px 100%)";
     }
   }
+  if (kesY !== undefined) {
+    const ky = P([w[0], kesY, w[1]]).s[1];
+    kirp = `inset(0px 0px ${Math.max(0, H - ky).toFixed(1)}px 0px)`;
+  }
+  const yatT = yat ? `rotate(${yat.toFixed(2)}deg)` : undefined;
   const kr = Math.max(0, Math.min(1, karanlik));
   const golge2 = golge && kr > 0.01 ? { ...golge, koyu: (golge.koyu ?? 0.42) * (1 - kr) } : golge;
   const pusO = pus ? Math.min(pus.ust ?? 0.6, (1 - Math.exp(-((pus.k * a.d) ** 2))) * 1.6 + 0.04) : 0;
   const fid = idRef.current;
   return (
     <AbsoluteFill style={{ filter: `blur(${(Math.max(0, (a.d - uzakBlur[0]) * uzakBlur[1]) + blur).toFixed(2)}px)${kr > 0.01 ? ` brightness(${(1 - 0.9 * kr).toFixed(3)}) saturate(${(1 - 0.5 * kr).toFixed(3)})` : ""}`, clipPath: kirp }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: pus ? `url(#${fid})` : undefined }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: pus ? `url(#${fid})` : undefined, transform: yatT, transformOrigin: `${a0.s[0]}px ${a0.s[1]}px` }}>
         {pus ? (
           <svg width={0} height={0} style={{ position: "absolute" }}>
             <filter id={fid} colorInterpolationFilters="sRGB">
@@ -153,7 +164,7 @@ export const Karakter3D: React.FC<{
             </filter>
           </svg>
         ) : null}
-        {golge2 ? <DusenGolge ayar={golge2} ayak={a.s}>{kc.govde}</DusenGolge> : null}
+        {golge2 && !yat ? <DusenGolge ayar={golge2} ayak={a.s}>{kc.govde}</DusenGolge> : null}
         <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.govde}</g> : kc.govde}</Aydinlat>
         {ekle ? ekle({ ayak: a.s, size }) : null}
         {kc.on ? <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.on}</g> : kc.on}</Aydinlat> : null}

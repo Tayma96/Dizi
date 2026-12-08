@@ -13,6 +13,7 @@
  *   ucan: [{n: eşya, t0, t1, a:[x,y], b:[x,y], h: yükseklik, don: tur}] (havada uçan eşya)
  *   yerde: [{n, t, x, y}] (t'den sonra yerde duran eşya)
  * ===================================================================================== */
+import { esya80 } from "./esya80";
 import React from "react";
 import { AbsoluteFill, Sequence, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { castById } from "../cast";
@@ -156,6 +157,8 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
 /* ------------------------------------------------------------------ eşyalar (el ölçeğinde, s = karakter ölçeği) */
 export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: number }> = ({ n, x, y, s, a = 0 }) => {
   const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)})`;
+  const e80 = esya80(n, x, y, s, a);   // B16: tas, kese, gazete, baston, tespih, file, simitTabla
+  if (e80) return <>{e80}</>;
   if (n === "paraCanta" || n === "paraCantaAcik") {
     // B10 P4: canavarın siyah para çantası, SAPINDAN elde (orijin = kavrama noktası); sap tek parça halka. Rig birimi (~0,5 m en)
     const acik = n === "paraCantaAcik";
@@ -757,7 +760,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     // çorap bilekten (lastikten) tutulur, aşağı sarkar; kot belinden tutulur
     const dy = tut?.startsWith("paraCanta") ? -4 * S : tut === "deste" ? 6 * S : tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
-    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay") ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
+    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay" || tut.startsWith("tas")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
   // q.kolYokL / q.kolYokR [[t0,t1]]: o yanın kolu çizilmez (kol başka katmanda çiziliyor: ör. başkasının ağzını kapatan el)
   if (!(q.kolYokL && aralik(q.kolYokL, tg))) sideDraw("L");

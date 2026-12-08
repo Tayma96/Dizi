@@ -109,3 +109,78 @@ export const Sapka: React.FC<{ look: Look; dx: number }> = ({ look, dx }) => {
     </g>
   );
 };
+
+/* ---------------------------------------------------------------- SIRT (arkadan görünüş, GENEL)
+ * pose.sirt (koruyucu olmayan her karakter): yüz ve gövde önü örtülür; başın arkası (saç tipine göre), ense, sırt (kürek kemikleri,
+ * omurga; peştamalda çıplak sırt + bel rulosu, göbek yanlardan taşar), giyimlide düz sırt + orta dikiş. Karakter3D kamera gövdenin
+ * arkasına geçince (açı > ~110°) otomatik açar. */
+export const SirtBas: React.FC<{ look: Look; skin: string }> = ({ look, skin }) => {
+  const st = look.hair.style, hc = look.hair.color, hs = look.hair.shade;
+  const uzun = ["longWavy", "longStraight", "braids", "perma", "kabarik", "curly", "ponytail", "bun", "hijab"].includes(st);
+  return (
+    <g>
+      <rect x={168} y={290} width={64} height={60} fill={skin} stroke={OUT} strokeWidth={SW} />
+      <ellipse cx={110} cy={212} rx={14} ry={22} fill={skin} stroke={OUT} strokeWidth={SW} />
+      <ellipse cx={290} cy={212} rx={14} ry={22} fill={skin} stroke={OUT} strokeWidth={SW} />
+      <ellipse cx={200} cy={200} rx={88} ry={108} fill={skin} stroke={OUT} strokeWidth={SW} />
+      {st === "bald" ? <ellipse cx={176} cy={150} rx={30} ry={18} fill="#ffffff" opacity={0.22} /> : null}
+      {st === "balding" ? (
+        <g>
+          <path d="M 114 190 Q 118 268 200 286 Q 282 268 286 190 Q 280 232 200 244 Q 120 232 114 190 Z" fill={hc} stroke={OUT} strokeWidth={3} />
+          <ellipse cx={186} cy={140} rx={34} ry={20} fill="#ffffff" opacity={0.2} />
+        </g>
+      ) : null}
+      {st !== "bald" && st !== "balding" && !uzun ? (
+        <g>
+          <path d="M 112 196 Q 104 92 200 90 Q 296 92 288 196 Q 286 262 236 286 Q 200 276 164 286 Q 114 262 112 196 Z" fill={hc} stroke={OUT} strokeWidth={SW} />
+          <path d="M 150 120 Q 200 104 250 120" stroke={hs} strokeWidth={5} fill="none" opacity={0.6} />
+        </g>
+      ) : null}
+      {uzun ? (
+        <g>
+          {st === "bun" ? <circle cx={200} cy={118} r={44} fill={hc} stroke={OUT} strokeWidth={SW} /> : null}
+          <path d={st === "bun" || st === "ponytail" ? "M 110 200 Q 104 92 200 88 Q 296 92 290 200 Q 284 280 230 300 Q 200 292 170 300 Q 116 280 110 200 Z"
+            : "M 108 200 Q 100 86 200 84 Q 300 86 292 200 Q 304 330 322 450 Q 262 478 200 470 Q 138 478 78 450 Q 96 330 108 200 Z"} fill={hc} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {st === "ponytail" ? <path d="M 186 230 Q 170 330 196 420 Q 214 330 214 230 Z" fill={hc} stroke={OUT} strokeWidth={3} /> : null}
+          <g stroke={hs} strokeWidth={4} fill="none" opacity={0.55}>
+            <path d="M 150 120 Q 132 260 120 430 M 200 100 Q 196 280 200 460 M 250 120 Q 268 260 282 430" />
+          </g>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+export const SirtGovde: React.FC<{ look: Look; skin: string }> = ({ look, skin }) => {
+  const o = look.outfit, sh = look.skinShade;
+  const ciplak = o.type === "pestamal" || o.type === "atlet" || o.type === "badi" || o.type === "crop";
+  const g = look.gobek ?? 0, w = 16 * g, d = 20 * g;
+  return (
+    <g>
+      <path d={GOVDE} fill={ciplak ? skin : o.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+      {g > 0 ? <path d={`M 122 466 C ${104 - w} 512 ${100 - w} 592 142 ${630 + d * 0.3} Q 200 ${650 + d * 0.4} 258 ${630 + d * 0.3} C ${300 + w} 592 ${296 + w} 512 278 466 Z`} fill={ciplak ? skin : o.top} stroke={OUT} strokeWidth={SW} /> : null}
+      {g > 0 ? <path d={`M 126 476 Q 200 500 274 476`} fill="none" /> : null}
+      {ciplak ? (
+        <g stroke={sh} fill="none" strokeLinecap="round">
+          <path d="M 200 350 Q 196 470 200 600" strokeWidth={4} opacity={0.6} />
+          <path d="M 146 380 Q 160 440 186 432 M 254 380 Q 240 440 214 432" strokeWidth={4} opacity={0.55} />
+          {g > 0 ? <path d={`M ${116 - w * 0.6} 560 Q 136 580 150 566 M ${284 + w * 0.6} 560 Q 264 580 250 566`} strokeWidth={4} opacity={0.6} /> : null}
+          {look.kil ? <path d="M 140 360 l -2 -7 M 150 356 l -1 -7 M 250 356 l 1 -7 M 260 360 l 2 -7" stroke={look.hair.color} strokeWidth={2.2} opacity={0.6} /> : null}
+          {look.islakTen ? <path d="M 160 400 Q 170 470 166 540" stroke="#ffffff" strokeWidth={6} opacity={0.22} /> : null}
+        </g>
+      ) : (
+        <path d="M 200 344 V 626" stroke={o.topShade} strokeWidth={4} opacity={0.6} />
+      )}
+      {o.type === "crop" ? <path d="M 132 340 Q 200 322 268 340 Q 290 372 280 462 Q 200 478 120 462 Q 110 372 132 340 Z" fill={o.top} stroke={OUT} strokeWidth={SW} /> : null}
+      {o.type === "crop" && (o as { alt?: string }).alt !== "sort" ? <path d="M 148 522 Q 200 532 252 522 Q 288 590 300 690 Q 200 712 100 690 Q 112 590 148 522 Z" fill={o.bottom ?? "#1e1c24"} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" /> : null}
+      {o.type === "pestamal" ? (
+        <g>
+          <path d="M 112 600 Q 200 616 288 600 L 298 792 Q 200 810 102 792 Z" fill={o.bottom ?? "#c8433a"} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {[124, 150, 176, 224, 250, 276].map((x, i) => <path key={i} d={`M ${x} 604 L ${x + (x - 200) * 0.06} 800`} stroke={o.accent ?? "#f2ece0"} strokeWidth={i % 3 === 1 ? 10 : 5} opacity={0.85} />)}
+          <path d="M 110 598 Q 200 616 290 598 L 291 616 Q 200 634 109 616 Z" fill={o.bottom ?? "#c8433a"} stroke={OUT} strokeWidth={3} />
+          <path d="M 96 590 H 310 V 640 Q 200 660 96 640 Z" fill="#000" opacity={0.15} />
+        </g>
+      ) : null}
+    </g>
+  );
+};

@@ -198,3 +198,12 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - Öne çıkan hiçbir sözsüz ses/efekt 2 sn'yi geçmez (kulak çınlaması dahil). Ortam döngüleri 0,03–0,05 kısık kalır.
 - Diyalogsuz an en fazla 4 sn; ölü sahne yok.
 - Ses duygusu ve tepki en önemli iş: kilit repliklerde 2–3 farklı duygu çekimi, en canlısı seçilir; yüz/beden sesin doruğuna kilitlenir; dinleyen de tepki verir.
+
+## 16. Hamam + 80'ler sokağı (B16 P1 görüntü yönetmeni, 7 Aralık 2026)
+- **Soğuk açılışta geri sarma:** sonuç anı (amcaların dönüşü, kapanma) yarıda kesilir, ≤1 sn geri sarma, hikâye baştan. "x saniye önce" yazısı kullanılmaz; zamanı görüntü anlatır.
+- **Kesmesiz set geçişi:** kahraman ekranda aynı yerde, aynı ölçekte kalır; buhar beyazlaması altında dünya değişir (`gecis` + `beyaz`). Yeni setin kamerası eski kareyle aynı yönde kurulur (baş yine kadrajın üstünde).
+- **Sessizlik sahnesi:** sesler tek tek kesilir, her kesilme ayrı bir kısa planla gösterilir (göz açılır, baş döner, musluk kapanır). Ardından geniş, kahramanın sırtı ön planda. Komedi durağı: göz kalkar ve iner, sonra replik gelir.
+- **Koşan şaka (tas ×3):** her seferinde farklı biçim (keyifle tam dökme, deadpan omza süzme, boş tas + tek kaş kalkışı). Kaş kalkışı parçada bir kez kullanılır.
+- **Çıplaklık yok:** peştamal bele bağlı; kapanma jesti (bir kol göğüste, öbür el peştamalın üstünde) `kolSerbest` ile.
+- **Yatan karakter:** `yat` ekran dönüşüdür. Onu gören kameralar aynı yönden bakmalı (baş hep aynı tarafta kalsın, 180° kuralı).
+- **Paranoyak pan (POV):** göz hizasında; ilk durak uzun (0,5 sn), duraklar kısalır (0,2), savrulmalar hızlanır; her durakta tek bir dönem ayrıntısı.

@@ -313,3 +313,32 @@ def yan_bak_kam(q, t, kam, kisi, hedef, boy=1.62, hizli=False, son=None):
     else:
         don(q, t, a, v)
     return v
+
+
+# ------------------------------------------------------------------ 3D sahne (fps16/fps17 "sahne3d") kamera yardımcıları (B16, genel)
+def kam3(x, y, z, tx, ty, tz, fov, roll=0.0):
+    """Kamera3D anahtarı: konum + bakılan nokta -> [x, y, z, yaw, pitch, roll, fov] (yaw 0 = −z'ye bakış, + = sola)."""
+    dx, dy, dz = tx - x, ty - y, tz - z
+    yaw = math.degrees(math.atan2(-dx, -dz))
+    pitch = math.degrees(math.atan2(dy, math.hypot(dx, dz)))
+    return [round(x, 3), round(y, 3), round(z, 3), round(yaw, 2), round(pitch, 2), roll, fov]
+
+
+def cer3(w, goz, olcek, yon, fov=38, yuzY=660, yan=0.0, kamY=None, taban=0.0):
+    """Bir kişiyi (ayak dünya noktası w=(x,z), göz yüksekliği goz m) istenen ölçekte çeken 3D kamera.
+    yon: kameranın kişiye göre yatay açısı (0 = kişinin +z yanı, 90 = +x yanı). Kişi govdeYon=g ile duruyorsa ÖNDEN çekim yon = g + 180
+    (3/4 için ±25..40). yuzY: gözün ekran yüksekliği (px, 1920'lik). olcek: hareket.OLCEK_RIG adı ya da rig boyu."""
+    size = OLCEK_RIG.get(olcek, olcek) if isinstance(olcek, str) else olcek
+    ppm = size * 0.8226 / 1.62
+    d = 1920 / (ppm * 2 * math.tan(math.radians(fov / 2)))
+    r = math.radians(yon)
+    cx, cz = w[0] + d * math.sin(r), w[1] + d * math.cos(r)
+    dl = (960 - yuzY) / ppm
+    g = goz + taban
+    ky = g - 0.04 if kamY is None else kamY
+    return kam3(cx, ky, cz, w[0] + yan * math.cos(r), g - dl, w[1] - yan * math.sin(r), fov)
+
+
+def govde_yon(a, b):
+    """a noktasından b'ye bakan gövdenin yaw'ı (Kamera3D kuralı: 0 = −z'ye bakar, + = sola)."""
+    return round(math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))), 2)

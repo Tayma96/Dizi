@@ -229,12 +229,12 @@ const B16BR: React.FC<{ text?: string[] }> = ({ text }) => {
 
 /** TEPEDEN YATAN KARAKTER (genel): 2D rig, ekran px yer + dönüş (yatay düzlemde sırtüstü; kamera tepeden bakarken önden görünüş = yatış).
  *  Su/zemin ışığı HAVUZ_KARAKTER_ISIK; yer [[t, x, y(ayak), size, rot]]. */
-const DuzKarakter: React.FC<{ u: Prm; t: number; f: number; fps: number; t0: number; W: number; H: number }> = ({ u, t, f, fps, t0, W, H }) => {
+export const DuzKarakter: React.FC<{ u: Prm; t: number; f: number; fps: number; t0: number; W: number; H: number; hazir?: typeof HAVUZ_KARAKTER_ISIK }> = ({ u, t, f, fps, t0, W, H, hazir = HAVUZ_KARAKTER_ISIK }) => {
   const y = kf(u.yer, t, [540, 1500, 1000, 0]);
   const kc = karakter(u.id as string, { ...(u.q as Prm), yer: [[0, y[0], y[1], y[2]]] }, t, f, fps, -Math.round(t0 * fps));
   if (!kc) return null;
   const cx = y[0], cy = y[1] - 0.41 * y[2];
-  const ks = { ...HAVUZ_KARAKTER_ISIK, anahtar: { ...HAVUZ_KARAKTER_ISIK.anahtar, kaynak: [cx, cy - y[2]] as V2 } };
+  const ks = { ...hazir, anahtar: { ...hazir.anahtar, kaynak: [cx, cy - y[2]] as V2 } };
   const su = kf1(u.su, t, 0);
   return (
     <AbsoluteFill style={{ transform: `rotate(${y[3].toFixed(2)}deg)`, transformOrigin: `${cx}px ${cy}px`, filter: `blur(${kf1(u.blur, t, 0).toFixed(2)}px)` }}>

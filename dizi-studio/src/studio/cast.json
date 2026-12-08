@@ -2797,5 +2797,395 @@
     0
    ]
   }
+ },
+ {
+  "id": "amca_kese",
+  "name": "Keseleyen Amca",
+  "role": "7/24 B16: hamamda kese yapan göbekli amca, 58; utangaç",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "heavy",
+  "skin": "#efc9a8",
+  "skinShade": "#d6a886",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "balding",
+   "color": "#3a302a",
+   "shade": "#8a8078"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "pestamal",
+   "top": "#e9c6a6",
+   "topShade": "#cfa482",
+   "bottom": "#b8322c",
+   "shoes": "#8a5a32",
+   "accent": "#f0e6d4"
+  },
+  "gobek": 1.25,
+  "kil": true,
+  "islakTen": true,
+  "kalinKas": true,
+  "boy": 0.97
+ },
+ {
+  "id": "amca_yatan",
+  "name": "Yatan Amca",
+  "role": "7/24 B16: göbek taşında yatan amca, 63",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "heavy",
+  "skin": "#e6bc98",
+  "skinShade": "#c99a74",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "bald",
+   "color": "#5a5048",
+   "shade": "#8a8078"
+  },
+  "facialHair": "mustache",
+  "sakalRenk": "#cfc8bc",
+  "outfit": {
+   "type": "pestamal",
+   "top": "#e9c6a6",
+   "topShade": "#cfa482",
+   "bottom": "#2a5a8a",
+   "shoes": "#8a5a32",
+   "accent": "#e8e2d4"
+  },
+  "gobek": 1.55,
+  "kil": true,
+  "islakTen": true,
+  "genisBurun": true,
+  "boy": 0.98
+ },
+ {
+  "id": "amca_tas",
+  "name": "Tas Döken Amca",
+  "role": "7/24 B16: kurnada tas döken deadpan amca, 66",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e2b894",
+  "skinShade": "#c4946e",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "shortMale",
+   "color": "#c8c2b8",
+   "shade": "#9a948c"
+  },
+  "facialHair": "mustache",
+  "sakalRenk": "#e0dad0",
+  "outfit": {
+   "type": "pestamal",
+   "top": "#e9c6a6",
+   "topShade": "#cfa482",
+   "bottom": "#7a2a5a",
+   "shoes": "#8a5a32",
+   "accent": "#e8d8a8"
+  },
+  "gobek": 0.85,
+  "kil": true,
+  "islakTen": true,
+  "agirKapak": true,
+  "boy": 0.95
+ },
+ {
+  "id": "bey80",
+  "name": "Yaşlı Bey",
+  "role": "7/24 B16: 80'ler, fötr şapkalı kibar İstanbul beyefendisi, 75",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "slim",
+  "skin": "#e9c6a6",
+  "skinShade": "#cfa482",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "balding",
+   "color": "#e6e2da",
+   "shade": "#c8c2b8"
+  },
+  "facialHair": "mustache",
+  "sakalRenk": "#ece8e0",
+  "glasses": "#6a5a4a",
+  "sapka": {
+   "renk": "#5a4a3c",
+   "bant": "#2a221c"
+  },
+  "outfit": {
+   "type": "suit",
+   "top": "#6e6458",
+   "topShade": "#544b42",
+   "bottom": "#5c544a",
+   "shoes": "#2a1e16",
+   "accent": "#8a2a2a"
+  },
+  "icGomlek": "#f2eee4",
+  "cepMendil": "#e8e0d0",
+  "boy": 0.95
+ },
+ {
+  "id": "teyze80",
+  "name": "Teyze",
+  "role": "7/24 B16: 80'ler, perma saçlı vatkalı teyze, 60",
+  "voice": "yasli_kadin",
+  "gender": "f",
+  "age": "old",
+  "build": "normal",
+  "skin": "#f0cdb0",
+  "skinShade": "#d8ae8e",
+  "iris": "#4a3a2a",
+  "blush": true,
+  "hair": {
+   "style": "perma",
+   "color": "#6a3a24",
+   "shade": "#9a5a3a"
+  },
+  "outfit": {
+   "type": "suit",
+   "top": "#2e6a6a",
+   "topShade": "#215050",
+   "bottom": "#3a3a44",
+   "shoes": "#3a2a20",
+   "accent": "#e8d8a8"
+  },
+  "omuzEn": 1.14,
+  "earrings": "#d8b060",
+  "boy": 0.92
+ },
+ {
+  "id": "genc80",
+  "name": "Fısıldayan Genç",
+  "role": "7/24 B16: 80'ler, kadife ceketli bıyıklı genç, 22",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#e8c0a0",
+  "skinShade": "#cc9e7c",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "kabarik",
+   "color": "#2a1a12",
+   "shade": "#4a3020"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#7a4a2a",
+   "topShade": "#5e381e",
+   "bottom": "#3a3a46",
+   "shoes": "#2a1e16",
+   "accent": "#e8d8a8"
+  },
+  "desen": "kadife",
+  "icGomlek": "#e8d6a0",
+  "boy": 1.0
+ },
+ {
+  "id": "esnaf80",
+  "name": "Bakkal",
+  "role": "7/24 B16: 80'ler, önlüklü güler yüzlü bakkal, 50",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "heavy",
+  "skin": "#e9c6a6",
+  "skinShade": "#cfa482",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "balding",
+   "color": "#2a2420",
+   "shade": "#5a5048"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "apron",
+   "top": "#c8c0a8",
+   "topShade": "#a8a088",
+   "bottom": "#4a4238",
+   "shoes": "#2a2018",
+   "accent": "#e8e2d0"
+  },
+  "boy": 0.96
+ },
+ {
+  "id": "kareli80",
+  "name": "Gazete Okuyan",
+  "role": "7/24 B16: 80'ler, kareli ceketli bıyıklı adam",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e9c6a6",
+  "skinShade": "#cfa482",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "shortMale",
+   "color": "#1e1814",
+   "shade": "#3a2e26"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "suit",
+   "top": "#8a6a44",
+   "topShade": "#6a5032",
+   "bottom": "#4a3e32",
+   "shoes": "#2a1e16",
+   "accent": "#3a2a1a"
+  },
+  "desen": "kareli",
+  "boy": 1.0
+ },
+ {
+  "id": "perma80",
+  "name": "Vatkalı Kadın",
+  "role": "7/24 B16: 80'ler, perma saç, vatkalı ceket",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f2cfb2",
+  "skinShade": "#dab092",
+  "iris": "#4a3a2a",
+  "blush": true,
+  "hair": {
+   "style": "perma",
+   "color": "#3a2418",
+   "shade": "#6a4030"
+  },
+  "outfit": {
+   "type": "suit",
+   "top": "#b03a5a",
+   "topShade": "#8a2a44",
+   "bottom": "#2a2a34",
+   "shoes": "#1a1a1a",
+   "accent": "#f0e0c0"
+  },
+  "omuzEn": 1.18,
+  "earrings": "#e8d8a0",
+  "boy": 0.97
+ },
+ {
+  "id": "simitci80",
+  "name": "Simitçi",
+  "role": "7/24 B16: 80'ler simitçi",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#dcae88",
+  "skinShade": "#bc8e68",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "shortMale",
+   "color": "#1a1410",
+   "shade": "#3a2a20"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "apron",
+   "top": "#ecece4",
+   "topShade": "#ccccc4",
+   "bottom": "#3a3a40",
+   "shoes": "#2a2018",
+   "accent": "#ecece4"
+  },
+  "boy": 0.98
+ },
+ {
+  "id": "gazeteci80",
+  "name": "Gazeteci Çocuk",
+  "role": "7/24 B16: 80'ler gazeteci çocuk",
+  "voice": "cocuk",
+  "gender": "m",
+  "age": "child",
+  "build": "slim",
+  "skin": "#e8c0a0",
+  "skinShade": "#cc9e7c",
+  "iris": "#4a3a2a",
+  "blush": false,
+  "hair": {
+   "style": "shortMale",
+   "color": "#2a1a12",
+   "shade": "#4a3020"
+  },
+  "outfit": {
+   "type": "sweater",
+   "top": "#6a7a4a",
+   "topShade": "#525e38",
+   "bottom": "#4a3a30",
+   "shoes": "#2a1e16"
+  },
+  "sapka": {
+   "renk": "#4a4a52",
+   "bant": "#3a3a40"
+  }
+ },
+ {
+  "id": "teyze80b",
+  "name": "Penceredeki Teyze",
+  "role": "7/24 B16: 80'ler, camdan sarkan tülbentli teyze",
+  "voice": "yasli_kadin",
+  "gender": "f",
+  "age": "old",
+  "build": "heavy",
+  "skin": "#efc8a8",
+  "skinShade": "#d4a886",
+  "iris": "#4a3a2a",
+  "hair": {
+   "style": "hijab",
+   "color": "#e8e0c8",
+   "shade": "#c8bea4"
+  },
+  "outfit": {
+   "type": "cardigan",
+   "top": "#6a4a6a",
+   "topShade": "#523a52",
+   "bottom": "#4a4040",
+   "shoes": "#2a2420",
+   "accent": "#e8dcc8"
+  },
+  "blush": true,
+  "boy": 0.9
+ },
+ {
+  "id": "genc80b",
+  "name": "Gencin Arkadaşı",
+  "role": "7/24 B16: 80'ler, gömlekli genç",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e2b894",
+  "skinShade": "#c4946e",
+  "iris": "#3a2a1a",
+  "hair": {
+   "style": "curly",
+   "color": "#1a120c",
+   "shade": "#3a2a1e"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "shirt",
+   "top": "#c8b48a",
+   "topShade": "#a8946a",
+   "bottom": "#3a4a6a",
+   "shoes": "#2a1e16"
+  },
+  "blush": false,
+  "boy": 1.0
  }
 ]

@@ -6,7 +6,7 @@ import { HairBack, HairFront } from "./hair";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
 import { KoruyucuBas, KoruyucuGovde, KoruyucuBacak } from "./koruyucu";
 import { TekinsizBas, TekinsizGovde } from "./tekinsiz";
-import { Sapka } from "./donem80";
+import { Sapka, SirtBas, SirtGovde } from "./donem80";
 import { BilekEk, Gobek, TelefonYatay, YuzEk, KulaklikKablo, SacEk, PijamaBacak, Kask, KarMaske, KulakEk, MakyajAlt, MakyajUst, OnBoyun, SirtCanta, SlimeProp, TorsoDugme } from "./dugme";
 
 const SW = 4;
@@ -1755,6 +1755,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             <g transform={omzY ? `translate(0 ${-omzY * 0.6})` : undefined}>
             <Torso />
             <Gobek look={look} skin={skin} uid={uid} />
+            {pose.sirt && !look.koruyucu ? <SirtGovde look={look} skin={skin} /> : null}
             {pose.yagmur ? (
               <g opacity={Math.min(1, pose.yagmur) * 0.85}>
                 {/* ıslak omuzlar ve yaka: kumaş koyulaşır */}
@@ -1825,6 +1826,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <g transform={bodyT}>
           <g transform={headT}>
             <Head />
+            {pose.sirt && !look.koruyucu ? <SirtBas look={look} skin={skin} /> : null}
             {takil > 0 ? (
               <path d={`M 252 124 C 284 ${100 - 30 * takil} ${268 - 6 * cekis} ${44 - 34 * takil - 10 * cekis} 238 ${34 - 30 * takil - 14 * cekis} C 234 ${54 - 20 * takil} 250 94 240 128 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={4} strokeLinejoin="round" opacity={Math.min(1, takil * 1.5)} />
             ) : null}
