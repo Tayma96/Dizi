@@ -954,7 +954,11 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     return (
       <g>
         {parts.map(({ side, kx, ky, w, h0, h1 }) => (
-          <path key={`u${side}`} d={`M ${h0} 600 L ${h1} 600 L ${kx + w} ${ky} L ${kx - w} ${ky} Z`} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          // uyluk: kalçadan dize; dış yanı kaslı kavis (kalçada geniş, dize doğru incelir), baldırın arkasından taşar
+          <path key={`u${side}`} d={side < 0
+            ? `M ${h1} 600 L ${h0} 600 Q ${h0 - 14} ${(600 + ky) / 2} ${kx - w - 4} ${ky + 18} L ${kx + w - 6} ${ky + 18} Z`
+            : `M ${h0} 600 L ${h1} 600 Q ${h1 + 14} ${(600 + ky) / 2} ${kx + w + 4} ${ky + 18} L ${kx - w + 6} ${ky + 18} Z`}
+            fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         ))}
         {out.type === "pestamal" ? (() => {
           // peştamal oturunca uylukların üstüne örtülür, dizlerin arasından sarkar (kumaş bel rulosundan dizlere)
@@ -969,14 +973,18 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         })() : null}
         {parts.map(({ side, kx, ky, fx, fy, w }) => (
           <g key={`s${side}`}>
-            <path d={`M ${kx - w} ${ky} L ${kx + w} ${ky} L ${fx + w * 0.86} ${fy} L ${fx - w * 0.86} ${fy} Z`} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-            <path d={`M ${kx + side * w * 0.45} ${ky + 20} L ${fx + side * w * 0.4} ${fy - 6}`} stroke="#00000030" strokeWidth={5} />
+            {/* baldır (B16 P1 düzeltme): diz kapağı baldırla TEK parça yuvarlak üst; kaval kemiği bileğe doğru incelir, dış yanda
+                hafif baldır kası. Ayrı çizgili diz topu YOK (kukla gibi görünüyordu). */}
+            <path d={`M ${kx - w} ${ky + 14} Q ${kx - w} ${ky - 18} ${kx} ${ky - 20} Q ${kx + w} ${ky - 18} ${kx + w} ${ky + 14}`
+              + ` Q ${kx + w + (side > 0 ? 6 : 1)} ${ky + (fy - ky) * 0.4} ${fx + w * 0.62} ${fy - 4} L ${fx - w * 0.62} ${fy - 4}`
+              + ` Q ${kx - w - (side < 0 ? 6 : 1)} ${ky + (fy - ky) * 0.4} ${kx - w} ${ky + 14} Z`} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            <path d={`M ${kx + side * w * 0.5} ${ky + 26} Q ${kx + side * w * 0.62} ${ky + (fy - ky) * 0.45} ${fx + side * w * 0.35} ${fy - 10}`} stroke="#00000026" strokeWidth={6} fill="none" strokeLinecap="round" />
           </g>
         ))}
         {parts.map(({ side, kx, ky, w }) => (
           <g key={`d${side}`} opacity={Math.min(1, k * 3)}>
-            <ellipse cx={kx} cy={ky + 4} rx={w + 3} ry={16 + 10 * k} fill={pants} stroke={OUT} strokeWidth={SW} />
-            <path d={`M ${kx - w * 0.55} ${ky + 2} Q ${kx} ${ky - 8 - 4 * k} ${kx + w * 0.55} ${ky + 2}`} stroke="#ffffff" strokeWidth={4} opacity={0.18} fill="none" />
+            <path d={`M ${kx - w * 0.5} ${ky - 6} Q ${kx} ${ky - 16} ${kx + w * 0.5} ${ky - 6}`} stroke="#ffffff" strokeWidth={5} opacity={0.22} fill="none" strokeLinecap="round" />
+            <path d={`M ${kx - w * 0.45} ${ky + 16} Q ${kx} ${ky + 22} ${kx + w * 0.45} ${ky + 16}`} stroke="#00000022" strokeWidth={4} fill="none" strokeLinecap="round" />
           </g>
         ))}
         {parts.map(({ side, fx, fy }) => (
