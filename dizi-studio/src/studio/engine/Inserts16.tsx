@@ -669,7 +669,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   // IK kollar (ekran/dünya koordinatında): omuz rig (200 ± 72·wx, 352)
   const kollar: React.ReactNode[] = [];
   const esyalar: React.ReactNode[] = [];
-  const badi = look.outfit.type === "badi" || look.outfit.type === "atlet" || look.outfit.type === "elbiseSik" || look.outfit.type === "crop";   // kolsuz: IK kol ten rengi
+  const badi = ["badi", "atlet", "elbiseSik", "crop", "pestamal"].includes(look.outfit.type);   // kolsuz (peştamal dahil: çıplak kol): IK kol ten rengi
   const renk = badi || look.kisaKol ? look.skin : look.outfit.top, manset = badi || look.kisaKol ? undefined : look.outfit.topShade;
   const KOLLUK = look.kisaKol ? look.outfit.top : undefined;   // kısa kol: üst kolda kumaş
   const L1 = 140 * S, L2 = 124 * S, w = 20 * S;
