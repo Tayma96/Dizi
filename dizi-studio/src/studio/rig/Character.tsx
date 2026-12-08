@@ -169,9 +169,9 @@ const Crop: React.FC<{ look: Look }> = ({ look }) => {
       {/* derin kalp yaka: göğüs üstü ten, ortada dekolte çizgisi */}
       <path d="M 131 341 Q 200 322 269 341 Q 278 352 272 366 L 256 374 Q 250 406 228 410 Q 210 412 200 426 Q 190 412 172 410 Q 150 406 144 374 L 128 366 Q 122 352 131 341 Z" fill={skin} />
       <path d="M 144 374 Q 150 406 172 410 Q 190 412 200 426 Q 210 412 228 410 Q 250 406 256 374" fill="none" stroke={OUT} strokeWidth={3.5} />
-      <path d="M 200 398 Q 197 410 200 424" stroke={sh} strokeWidth={4} fill="none" strokeLinecap="round" />
-      <path d="M 178 396 Q 188 404 196 400 M 222 396 Q 212 404 204 400" stroke={sh} strokeWidth={3.5} fill="none" opacity={0.7} strokeLinecap="round" />
-      <path d="M 164 360 Q 200 376 236 360" stroke={sh} strokeWidth={4} fill="none" opacity={0.45} />
+      {look.temizGovde ? null : <path d="M 200 398 Q 197 410 200 424" stroke={sh} strokeWidth={4} fill="none" strokeLinecap="round" />}
+      <path d="M 178 396 Q 188 404 196 400 M 222 396 Q 212 404 204 400" stroke={sh} strokeWidth={3.5} fill="none" opacity={look.temizGovde ? 0.3 : 0.7} strokeLinecap="round" />
+      {look.temizGovde ? null : <path d="M 164 360 Q 200 376 236 360" stroke={sh} strokeWidth={4} fill="none" opacity={0.45} />}
       <path d="M 146 374 L 158 332 M 254 374 L 242 332" stroke={ust} strokeWidth={6} strokeLinecap="round" />
       <path d="M 124 458 Q 200 474 276 458" stroke={ustG} strokeWidth={5} fill="none" />
       <path d="M 254 384 Q 272 430 264 466" stroke={ustG} strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
@@ -1420,10 +1420,17 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {look.facialHair === "stubble" || look.facialHair === "beard" ? (
         <path d={look.facialHair === "beard" ? `M 128 236 Q 132 300 200 314 Q 268 300 272 236 Q 250 262 200 268 Q 150 262 128 236 Z` : `M 128 236 Q 132 300 200 314 Q 268 300 272 236 Q 250 276 200 282 Q 150 276 128 236 Z`} fill={look.facialHair === "beard" ? look.hair.color : "#5a4a44"} opacity={look.facialHair === "beard" ? 1 : 0.22} stroke={look.facialHair === "beard" ? OUT : "none"} strokeWidth={3} />
       ) : null}
+      {look.allikK !== undefined ? (
+        <g opacity={blushAmt * 0.7} filter="blur(3px)">
+          <ellipse cx={150 + dx} cy={240} rx={19 * look.allikK} ry={10 * look.allikK} fill="#f2a09a" />
+          <ellipse cx={250 + dx} cy={240} rx={19 * look.allikK} ry={10 * look.allikK} fill="#f2a09a" />
+        </g>
+      ) : (
       <g opacity={blushAmt}>
         <ellipse cx={148 + dx} cy={238} rx={19} ry={10} fill="#ef8f8a" />
         <ellipse cx={252 + dx} cy={238} rx={19} ry={10} fill="#ef8f8a" />
       </g>
+      )}
       <MakyajAlt look={look} dx={dx} />
       {/* B10,5 makyaj: FAR (gül-kahve, göz kapağında; gözlerin altında çizilir) */}
       {(pose.mk?.[2] ?? 0) > 0.01 ? [160, 240].map((ex, i) => { const k = pose.mk![2]; const x = ex + dx; return <path key={`far${i}`} d={`M ${x - 31} ${190} Q ${x} ${164} ${x + 31} ${190} Q ${x} ${181} ${x - 31} ${190} Z`} fill="#c88a90" opacity={0.3 * k} />; }) : null}
@@ -1565,7 +1572,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         );
       })() : null}
       {look.facialHair === "mustache" || look.facialHair === "beard" ? (
-        look.biyikTip === "duz"
+        look.biyikTip === "ince"
+          ? <path d={`M ${162 + dx} 262 Q ${180 + dx} 254 ${200 + dx} 258 Q ${220 + dx} 254 ${238 + dx} 262 Q ${232 + dx} 266 ${220 + dx} 264 Q ${210 + dx} 263 ${200 + dx} 265 Q ${190 + dx} 263 ${180 + dx} 264 Q ${168 + dx} 266 ${162 + dx} 262 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={2.2} />
+          : look.biyikTip === "duz"
           ? <path d={`M ${154 + dx} 262 Q ${176 + dx} 250 ${200 + dx} 254 Q ${224 + dx} 250 ${246 + dx} 262 Q ${238 + dx} 272 ${222 + dx} 270 Q ${210 + dx} 268 ${200 + dx} 271 Q ${190 + dx} 268 ${178 + dx} 270 Q ${162 + dx} 272 ${154 + dx} 262 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
           : <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
       ) : null}

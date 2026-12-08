@@ -118,7 +118,7 @@ YON_S_E = H.govde_yon(SB1, EYS)
 
 
 # ================================================================ ECE (dış)
-ed = H.karakter("ece_crop_etek", mk=H.MK_ECE, islak=[[0, 0.35]])
+ed = H.karakter("ece_crop_etek", mk=H.MK_ECE, islak=[[0, 0.35]], lookEk={"gozAltiYok": True, "allikK": 0.6, "temizGovde": True})
 EDW = [[0, *ED0]]
 A(ed, "govdeYon", 0, -90)
 t_var = R3(0.0 + math.hypot(ED1[0] - ED0[0], ED1[1] - ED0[1]) / 0.78)
@@ -154,7 +154,7 @@ ed["konus"] = [{"t": R3(Z["S1_01"]), "cues": MAN["S1_01"]["mouth"]}, {"t": R3(Z[
 H.bitir(ed)
 
 # ================================================================ ECE (iç)
-e = H.karakter("ece_crop_etek", mk=H.MK_ECE, islak=[[0, 0.3]])
+e = H.karakter("ece_crop_etek", mk=H.MK_ECE, islak=[[0, 0.3]], lookEk={"gozAltiYok": True, "allikK": 0.6, "temizGovde": True})
 EW = [[0, *EI0], [Z["IC"], *EI0]]
 A(e, "govdeYon", 0, 180)
 t1 = R3(Z["IC"] + 0.1 + math.hypot(EI1[0] - EI0[0], EI1[1] - EI0[1]) / 0.6)

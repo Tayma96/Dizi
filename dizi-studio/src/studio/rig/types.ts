@@ -161,7 +161,13 @@ export type Look = {
   iris: string;
   facialHair?: "mustache" | "beard" | "stubble" | "goatee" | "kisaSakal";
   /** B16 P2 (opt-in): bıyık biçimi; "duz" = düz, uçları hafif kalkık gür bıyık (kemer bıyık yüzü asık gösteriyordu). Yoksa eski kemer. */
-  biyikTip?: "duz";
+  biyikTip?: "duz" | "ince";
+  /** B16 P2 (opt-in): göz altı çizgisi çizilmez (genç/güzel yakın plan) */
+  gozAltiYok?: boolean;
+  /** B16 P2 (opt-in): allık ölçeği (1 = eski; 0.6 = küçük ve yumuşak, kenarı bulanık) */
+  allikK?: number;
+  /** B16 P2 (opt-in): crop üstte göğüs/köprücük gölge çizgileri çizilmez (yakın planda temiz ten) */
+  temizGovde?: boolean;
   /** kısa sakal yoğunluğu 0..1 (kisaSakal; varsayılan 0,75) */
   sakalYogun?: number;
   /** sakal rengi (varsayılan saç rengi) */

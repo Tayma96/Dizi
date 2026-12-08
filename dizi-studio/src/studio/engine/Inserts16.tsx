@@ -18,7 +18,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { castById } from "../cast";
 import { Character, omuzRig } from "../rig/Character";
-import type { ArmPose, Emotion, MouthCue, Pose } from "../rig/types";
+import type { ArmPose, Emotion, Look, MouthCue, Pose } from "../rig/types";
 import { Banyo724BG, Banyo724FG } from "../sets/banyo724";
 import { Ev724BG, Ev724FG, Ev724SalonBG, Ev724SalonFG } from "../sets/ev724";
 import { sstep } from "./bocek";
@@ -591,6 +591,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
   // B12 P1: ayakkabı/terlik geçersiz kılma (q.terlik = renk)
   if (q.terlik) look = { ...look, terlik: q.terlik as string };
+  if (q.lookEk) look = { ...look, ...(q.lookEk as Partial<Look>) };   // B16 P2 (genel, opt-in): sahneye özel görünüş eki (gozAltiYok, allikK ...)
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
