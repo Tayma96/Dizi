@@ -91,9 +91,9 @@
     "v": "X"
    }
   ],
-  "duration": 2.097
+  "duration": 2.351
  },
- "i_07": {
+ "i_08": {
   "file": "voice/724-17-ses/E_02.mp3",
   "text": "Ahh… sss… kafam…",
   "words": [
@@ -161,7 +161,7 @@
   ],
   "duration": 2.743
  },
- "i_08": {
+ "i_11": {
   "file": "voice/724-17-ses/E_03.mp3",
   "text": "Kan mı bu?",
   "words": [
@@ -225,7 +225,7 @@
   ],
   "duration": 1.149
  },
- "i_10": {
+ "i_14": {
   "file": "voice/724-17-ses/Y_01.mp3",
   "text": "Ohh… mis gibi…",
   "words": [
@@ -297,7 +297,7 @@
   ],
   "duration": 2.247
  },
- "i_13": {
+ "i_17": {
   "file": "voice/724-17-ses/E_04.mp3",
   "text": "Hamam mı bu…?",
   "words": [
@@ -369,103 +369,103 @@
   ],
   "duration": 1.646
  },
- "i_20": {
+ "i_24": {
   "file": "voice/724-17-ses/K_02.mp3",
   "text": "kadınlar günü dündü",
   "words": [
    {
     "w": "kadınlar",
-    "start": 0.06,
-    "end": 1.101
+    "start": 0.05,
+    "end": 0.68
    },
    {
     "w": "günü",
-    "start": 1.101,
-    "end": 1.622
+    "start": 0.72,
+    "end": 1.3
    },
    {
     "w": "dündü",
-    "start": 1.622,
-    "end": 2.273
+    "start": 2.45,
+    "end": 3.0
    }
   ],
   "mouth": [
    {
-    "t": 0.06,
+    "t": 0.05,
     "v": "L"
    },
    {
-    "t": 0.19,
+    "t": 0.129,
     "v": "A"
    },
    {
-    "t": 0.32,
+    "t": 0.208,
     "v": "L"
    },
    {
-    "t": 0.45,
+    "t": 0.286,
     "v": "I"
    },
    {
-    "t": 0.581,
+    "t": 0.365,
     "v": "L"
    },
    {
-    "t": 0.841,
+    "t": 0.523,
     "v": "A"
    },
    {
-    "t": 0.971,
+    "t": 0.601,
     "v": "L"
    },
    {
-    "t": 1.101,
+    "t": 0.68,
     "v": "X"
    },
    {
-    "t": 1.101,
+    "t": 0.72,
     "v": "L"
    },
    {
-    "t": 1.231,
+    "t": 0.865,
     "v": "U"
    },
    {
-    "t": 1.361,
+    "t": 1.01,
     "v": "L"
    },
    {
-    "t": 1.492,
+    "t": 1.155,
     "v": "U"
    },
    {
-    "t": 1.622,
+    "t": 1.3,
     "v": "X"
    },
    {
-    "t": 1.622,
+    "t": 2.45,
     "v": "L"
    },
    {
-    "t": 1.752,
+    "t": 2.56,
     "v": "U"
    },
    {
-    "t": 1.882,
+    "t": 2.67,
     "v": "L"
    },
    {
-    "t": 2.143,
+    "t": 2.89,
     "v": "U"
    },
    {
-    "t": 2.273,
+    "t": 3.0,
     "v": "X"
    }
   ],
-  "duration": 2.273
+  "duration": 3.109
  },
- "i_23": {
+ "i_27": {
   "file": "voice/724-17-ses/E_05.mp3",
   "text": "daha korkunç bi hikaye olabilir miydi?",
   "words": [
@@ -644,7 +644,7 @@
   ],
   "duration": 3.37
  },
- "i_26": {
+ "i_30": {
   "file": "voice/724-17-ses/E_06.mp3",
   "text": "pardon pardonnn",
   "words": [
@@ -711,7 +711,7 @@
   ],
   "duration": 2.22
  },
- "i_29": {
+ "i_33": {
   "file": "voice/724-17-ses/Y_02.mp3",
   "text": "Hoop!",
   "words": [
@@ -741,7 +741,7 @@
   ],
   "duration": 0.653
  },
- "i_30": {
+ "i_35": {
   "file": "voice/724-17-ses/E_07.mp3",
   "text": "Ööh!",
   "words": [
@@ -767,7 +767,7 @@
   ],
   "duration": 0.993
  },
- "i_32": {
+ "i_37": {
   "file": "voice/724-17-ses/K_03.mp3",
   "text": "cıbıldak cıbıldak girmiş bide",
   "words": [
@@ -908,7 +908,7 @@
   ],
   "duration": 2.508
  },
- "i_36": {
+ "i_41": {
   "file": "voice/724-17-ses/E_08.mp3",
   "text": "nereye düştük lan öyle",
   "words": [
@@ -1025,7 +1025,7 @@
   ],
   "duration": 2.482
  },
- "i_39": {
+ "i_44": {
   "file": "voice/724-17-ses/C_01.mp3",
   "text": "Gazeteee!",
   "words": [
@@ -1065,9 +1065,9 @@
     "v": "X"
    }
   ],
-  "duration": 1.03
+  "duration": 1.332
  },
- "i_40": {
+ "i_45": {
   "file": "voice/724-17-ses/E_09.mp3",
   "text": "Şaka yapıyosuunn",
   "words": [
@@ -1142,7 +1142,7 @@
   ],
   "duration": 2.403
  },
- "i_41": {
+ "i_48": {
   "file": "voice/724-17-ses/B_01.mp3",
   "text": "Hanımefendi, affedersiniz… üşümüyor musunuz efendim?",
   "words": [
@@ -1358,9 +1358,9 @@
     "v": "X"
    }
   ],
-  "duration": 3.822
+  "duration": 3.892
  },
- "i_42": {
+ "i_50": {
   "file": "voice/724-17-ses/T_01.mp3",
   "text": "Aman Yarabbi… kızım, hamamdan böyle mi çıkılır?",
   "words": [
@@ -1578,9 +1578,9 @@
     "v": "X"
    }
   ],
-  "duration": 4.007
+  "duration": 4.127
  },
- "i_43": {
+ "i_52": {
   "file": "voice/724-17-ses/G_01.mp3",
   "text": "Turist herhalde. Ecnebi.",
   "words": [
@@ -1680,7 +1680,7 @@
   ],
   "duration": 2.325
  },
- "i_44": {
+ "i_55": {
   "file": "voice/724-17-ses/E_10.mp3",
   "text": "Abi wifi var mı?",
   "words": [
@@ -1769,7 +1769,7 @@
   ],
   "duration": 1.593
  },
- "i_45": {
+ "i_57": {
   "file": "voice/724-17-ses/S_01.mp3",
   "text": "Efendim? Vay… fay mı? O ne demek kızım, Rumca mı?",
   "words": [
