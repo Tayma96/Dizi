@@ -103,7 +103,11 @@ export const disCephe80: SetFn = (c, T, f, p) => {
   // bakkal cephesi (kuzeyde): market724dis donem80, cephe düzlemine (disP → dünya) oturtulur; zemin çizilmez
   if (ileri[1] < 0.3) {
     const S = 5 / 900;
-    const af = c.af([-540 * S, 1.5 + 1050 * S, FZ], [1, 0, 0], [0, -1, 0]);
+    // çapa: kameranın bakış ışınının cephe düzlemini kestiği nokta (afin hata kadraj kenarına itilir)
+    const pr = (c.k.pitch * Math.PI) / 180, fz = -Math.cos(yawR) * Math.cos(pr), fxx = -Math.sin(yawR) * Math.cos(pr), fyy = Math.sin(pr);
+    const tt = fz < -0.05 ? (FZ - c.k.z) / fz : 4;
+    const ox = -540 * S, oy = 1.5 + 1050 * S;
+    const af = c.af([ox, oy, FZ], [1, 0, 0], [0, -1, 0], [c.k.x + fxx * tt - ox, oy - (c.k.y + fyy * tt)]);
     if (af) arka.push(
       <g key="cephe" transform={af}>
         <g transform={`scale(${S})`}>

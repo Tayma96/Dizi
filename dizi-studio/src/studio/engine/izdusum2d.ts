@@ -8,7 +8,7 @@
  *   c.q(pts)           -> SVG path ("M..Z") ya da "" (yakın düzlem kırpması yapılır; kameranın arkasındaki köşe bozulmaz)
  *   c.cz(a, b)         -> çizgi path
  *   c.d(x, y, z)       -> derinlik (sıralama için)
- *   c.af(o, u, v)      -> SVG matrix(...) : yerel 2D çizimi (birim: metre, x sağ, y AŞAĞI) dünyadaki düzleme oturtur
+ *   c.af(o, u, v, capa?) -> SVG matrix(...) : yerel 2D çizimi (birim: metre, x sağ, y AŞAĞI) dünyadaki düzleme oturtur
  *                          (o = sol üst köşe, u = sağa birim vektör, v = aşağı birim vektör). Küçük yüzeylerde (tabela, takvim, etiket)
  *                          afin yaklaşım yeterli; büyük duvarlar c.q ile çizilir.
  *   c.olcek(d)         -> 1 m'nin d uzaklıktaki px karşılığı
@@ -65,7 +65,16 @@ export const kamera2d = (k: Kam, W = 1080, H = 1920) => {
     return `M ${s[0].toFixed(1)} ${s[1].toFixed(1)} L ${e[0].toFixed(1)} ${e[1].toFixed(1)}`;
   };
   const d = (x: number, y: number, z: number) => cam(x, y, z)[2];
-  const af = (o: V3, u: V3, v: V3): string | null => {
+  const af = (o: V3, u: V3, v: V3, capa?: [number, number]): string | null => {
+    if (capa) {
+      // büyük düzlem (cephe): afin, düzlemin KADRAJ ORTASINA düşen noktasında (capa: yerel a, b) yerel türevle kurulur -> hata kenarlara itilir
+      const e = 0.05, [a, b] = capa;
+      const A: V3 = [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b, o[2] + u[2] * a + v[2] * b];
+      const Q0 = p(...A), Q1 = p(A[0] + u[0] * e, A[1] + u[1] * e, A[2] + u[2] * e), Q2 = p(A[0] + v[0] * e, A[1] + v[1] * e, A[2] + v[2] * e);
+      if (Q0[2] < YAKIN * 2 || Q1[2] < YAKIN * 2 || Q2[2] < YAKIN * 2) return null;
+      const m11 = (Q1[0] - Q0[0]) / e, m12 = (Q1[1] - Q0[1]) / e, m21 = (Q2[0] - Q0[0]) / e, m22 = (Q2[1] - Q0[1]) / e;
+      return `matrix(${m11.toFixed(3)} ${m12.toFixed(3)} ${m21.toFixed(3)} ${m22.toFixed(3)} ${(Q0[0] - m11 * a - m21 * b).toFixed(2)} ${(Q0[1] - m12 * a - m22 * b).toFixed(2)})`;
+    }
     const P0 = p(...o), P1 = p(o[0] + u[0], o[1] + u[1], o[2] + u[2]), P2 = p(o[0] + v[0], o[1] + v[1], o[2] + v[2]);
     if (P0[2] < YAKIN * 2 || P1[2] < YAKIN * 2 || P2[2] < YAKIN * 2) return null;
     return `matrix(${(P1[0] - P0[0]).toFixed(3)} ${(P1[1] - P0[1]).toFixed(3)} ${(P2[0] - P0[0]).toFixed(3)} ${(P2[1] - P0[1]).toFixed(3)} ${P0[0].toFixed(2)} ${P0[1].toFixed(2)})`;

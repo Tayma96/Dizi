@@ -113,10 +113,12 @@ export const bakkal80: SetFn = (c, T, f, p) => {
       const adim = kf1(L.adim, T, 0);
       const kol = basamak<LiderKol>(L.kol, T, "arka");
       let agiz = kf1(L.agiz, T, 0);
-      for (const kk of (L.konus ?? []) as { t: number; cues: { start: number; end: number; value: string }[] }[]) {
+      for (const kk of (L.konus ?? []) as { t: number; cues: { t: number; v: string }[] }[]) {
         const tt = T - kk.t;
-        const cue = kk.cues.find((q) => tt >= q.start && tt < q.end);
-        if (cue) agiz = "X".includes(cue.value) ? 0.05 : "BF".includes(cue.value) ? 0.25 : "AH".includes(cue.value) ? 0.95 : "CDE".includes(cue.value) ? 0.6 : 0.45;
+        if (tt < 0 || !kk.cues.length || tt > kk.cues[kk.cues.length - 1].t + 0.15) continue;
+        let v = kk.cues[0].v;
+        for (const q of kk.cues) { if (q.t <= tt) v = q.v; else break; }
+        agiz = "XMBP".includes(v) ? 0.05 : "AD".includes(v) ? 0.95 : "ECOÖ".includes(v) ? 0.65 : 0.4;
       }
       return { t: T, adim, kol, kolR: kf1(L.kolR, T, 10), kolL: kf1(L.kolL, T, 10), agiz, egil: kf1(L.egil, T, 0), cene: kf1(L.cene, T, 0), cek: kf1(L.cek, T, 1), sal: kf1(L.sal, T, 0) * Math.sin(T * 6.5), golgeMod, ates: kfL(L.ates, T, [0])[0] };
     };

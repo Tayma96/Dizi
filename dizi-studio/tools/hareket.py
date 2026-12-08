@@ -342,3 +342,23 @@ def cer3(w, goz, olcek, yon, fov=38, yuzY=660, yan=0.0, kamY=None, taban=0.0):
 def govde_yon(a, b):
     """a noktasından b'ye bakan gövdenin yaw'ı (Kamera3D kuralı: 0 = −z'ye bakar, + = sola)."""
     return round(math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))), 2)
+
+
+def bak3(kam, hedefler, fov=None, yuzY=700, pay=0.12, oran=9 / 16, fov_min=24, fov_max=70):
+    """(B16 P2, genel) Kamera konumu verilir, hedef noktalar (baş/göz dünya noktaları [(x, y, z), ...]) kadraja oturtulur:
+    yatayda hedeflerin açısal ortası kadraj ortasına; dikeyde hedeflerin ortalama yüksekliği ekranda yuzY'ye; fov verilmezse
+    hedefler yatay genişliğin (1 - 2*pay)'ına sığacak kadar (9:16'da yatay görüş dar: iki kişi DERİNLİKTE sahnelenir).
+    Dönüş: kam3 anahtarı [x, y, z, yaw, pitch, roll, fov]."""
+    x, y, z = kam
+    acilar = [math.degrees(math.atan2(-(p[0] - x), -(p[2] - z))) for p in hedefler]
+    ref = acilar[0]
+    acilar = [ref + ((a - ref + 180) % 360 - 180) for a in acilar]
+    yaw = (max(acilar) + min(acilar)) / 2
+    yay = (max(acilar) - min(acilar)) / 2
+    if fov is None:
+        th = math.tan(math.radians(yay)) / max(0.05, 1 - 2 * pay) if yay > 0.01 else math.tan(math.radians(fov_min / 2)) * oran
+        fov = max(fov_min, min(fov_max, 2 * math.degrees(math.atan(th / oran))))
+    F = 960 / math.tan(math.radians(fov / 2))
+    el = sum(math.degrees(math.atan2(p[1] - y, math.hypot(p[0] - x, p[2] - z))) for p in hedefler) / len(hedefler)
+    pitch = el - math.degrees(math.atan((960 - yuzY) / F))
+    return [round(x, 3), round(y, 3), round(z, 3), round(yaw, 2), round(pitch, 2), 0.0, round(fov, 1)]
