@@ -397,7 +397,8 @@ export type Pose = {
   /** zemin gölgesini çizme (yerde yatarken) */
   golgesiz?: boolean;
   /** Lip sync: viseme cues (seconds) starting at frame `from` of the current sequence */
-  speech?: { cues: MouthCue[]; from: number };
+  /** t: konuşmanın başından beri geçen süre (sn). Verilirse `from` yerine kullanılır (bölünmüş/zaman eğrili sahnelerde kare sayacı hikâye zamanıyla eşleşmez). */
+  speech?: { cues: MouthCue[]; from: number; t?: number };
   /** Random mouth flaps when no cues are available */
   talk?: [number, number][];
   tears?: number;

@@ -729,7 +729,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const tk = Math.max(0, Math.min(1, pose.taklit ?? 0));
   const lookY = (pose.lookY ?? 0) + 0.3 * (pose.yutkun !== undefined && pose.yutkun > 0 && pose.yutkun < 1 ? Math.sin(Math.PI * pose.yutkun) : 0);
   const eyeOpenBase = (look.agirKapak ? 0.84 : 1) * face.eyeOpen * (1 - Math.max(blink, pose.eyesClosed ?? 0, hcK > 0 ? 0.48 * hcK + 0.4 * hcSpaz + 0.14 * hcVer : 0));
-  const time = pose.speech ? (frame - pose.speech.from) / fps : -1;
+  const time = pose.speech ? (pose.speech.t ?? (frame - pose.speech.from) / fps) : -1;
   let vis: Viseme | null = pose.speech ? currentViseme(pose.speech.cues, time) : null;
   if (!vis && pose.talk && pose.talk.some(([a, b]) => frame >= a && frame < b)) {
     const opts: Viseme[] = ["A", "E", "L", "O", "M", "I", "L", "A"];

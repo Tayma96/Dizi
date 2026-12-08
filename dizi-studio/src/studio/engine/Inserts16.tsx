@@ -626,11 +626,11 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   })() : undefined;
   const emo = basamak<string>(q.duygu, tg, "notr") as Emotion;
   // konuşma: manifest ağız işaretleri (sahne zamanında başlar)
-  let speech: { cues: MouthCue[]; from: number } | undefined;
+  let speech: { cues: MouthCue[]; from: number; t?: number } | undefined;
   for (const k of q.konus ?? []) {
     const bas = k.t as number, cues = k.cues as MouthCue[];
     const son = bas + (cues.length ? cues[cues.length - 1].t + 0.3 : 0);
-    if (tg >= bas && tg < son) speech = { cues, from: t0f + Math.round(bas * fps) };
+    if (tg >= bas && tg < son) speech = { cues, from: t0f + Math.round(bas * fps), t: tg - bas };   // ağız hikâye zamanından (bölünmüş vuruşlarda da doğru)
   }
   const ozelL = !!q.elL && aralik(q.elLara ?? [[-99, 99]], tg), ozelR = !!q.elR && aralik(q.elRara ?? [[-99, 99]], tg);
   const kolL = kf(q.kolL, tg, [6, 0]), kolR = kf(q.kolR, tg, [6, 0]);
