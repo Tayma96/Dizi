@@ -29,3 +29,10 @@ Ece hamamdan çıkar apar topar "nereye düştük lan öyle" der. Etrafa bakar, 
 - Açılış A, ama "15 saniye önce" yazısı YOK: flashback gibi geri sarılarak kafa darbesine dönülür.
 - Son: K1 (telefon arar, avucunda kum).
 - Ses kredisi: B16 için üst limit yok, onay sorulmaz (hesap yedeği korunur, harcama bildirilir).
+
+## Yön değişikliği (kullanıcı, 8 Aralık 2026)
+- İzlenme/etkileşim son 2–3 bölümde ~%90 düştü; teşhis: "Korkunç Bir Film" çizgisinden sapma (efsane/atmosfer > şaka), ölü diyalog, yapmacık tekrar eden küfür.
+- Karar: 80'ler efsane değil komedi mekânı; marketin 80'lerdeki hâline bağlanır.
+- **Mekân: "7/24 Cin Bakkal"** (marketin 80'ler hâli). Ece tabelayı görür: "Cin mi? Şaşırtmadı." (kullanıcı repliği, konum onayı bekliyor).
+- **Bakkal: Sabri'nin 20 yaşındaki yakışıklı hâli** (dizinin "Sabri Abi ne saklıyor?" sorusuna bağ).
+- Kalan parçalar 2D katmanlı derinlik (parallax) ile; 3D mekân yok (render 3–4 kat uzamıştı).
