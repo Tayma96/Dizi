@@ -255,3 +255,9 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **Yakışıklı genç erkek:** `biyikTip: "ince"` (uçları hafif yukarı, ağız çizgisinin üstünde), `gozAltiYok`, kabarık saç; şüphe bakışı ≤0,5 sn, sonra gülümseme. Mutlu yüzde konuşurken ağız köşeleri yukarı (motor).
 - **Kadın karakter yakın plan:** `lookEk: {gozAltiYok, allikK: 0.6, temizGovde}`: göz altı çizgisi yok, küçük yumuşak allık, boyun/göğüs çizgileri temiz.
 - **Boştaki el:** tezgâha yaslanan karakterin serbest eli belde (`BEL_R` + `dirsekDisR` 0,7) ya da tezgâhta; havada asılı el yok.
+
+## Verimlilik (kullanıcı, 8 Aralık 2026)
+B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyordu; B16 P2'de görüntü işi tek başına 300+ girdiye çıktı ve kullanıcı çok kızdı. Kural:
+- Parça başına yeni altyapı/çerçeve kurulmaz; mevcut set, insert ve rig kullanılır, yalnız şart olan küçük efekt eklenir.
+- Hedef: bir parçanın görüntüsü ≤ ~60 girdi. Komutlar birleştirilir; kontrol tek kontak sayfasıyla yapılır; tur tur deneme yapılmaz.
+- Önce tek sahnelik örnek (1–2 tur), sonra durmadan tam üretim.
