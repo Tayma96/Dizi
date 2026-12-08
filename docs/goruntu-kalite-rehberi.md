@@ -196,7 +196,7 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - İzleyicinin %50'si ilk 3 sn'de kaçıyor: 0–3 sn'de net ses + hareket + yüz; yavaş açılış/establishing ilk 3 sn'ye konmaz (soğuk açılış ya da doğrudan olay).
 - Aynı ses ve aynı tepki (nefes, inleme, gülme, efekt, yüz/beden tepkisi) bir parçada tekrar kullanılmaz; varyasyon verilir.
 - Öne çıkan hiçbir sözsüz ses/efekt 2 sn'yi geçmez (kulak çınlaması dahil). Ortam döngüleri 0,03–0,05 kısık kalır.
-- Diyalogsuz an en fazla 4 sn; ölü sahne yok.
+- ~~Diyalogsuz an en fazla 4 sn~~ **İPTAL (kullanıcı, 8 Aralık 2026):** "parça çok ruhsuz olmuş, her şey oldu bittiye geliyor". Sahneler nefes alır: tepki, bakış, sessizlik tutulur; ölçü saniye değil, anlamlı oyunculuktur (boş bekleme değil).
 - Ses duygusu ve tepki en önemli iş: kilit repliklerde 2–3 farklı duygu çekimi, en canlısı seçilir; yüz/beden sesin doruğuna kilitlenir; dinleyen de tepki verir.
 
 ## 16. Hamam + 80'ler sokağı (B16 P1 görüntü yönetmeni, 7 Aralık 2026)
@@ -230,3 +230,10 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **Kamera yolu engelden geçmez:** hareketli kamera anahtarları arasında sütun/duvar içine girerse tek karelik beyaz/boş kare çıkar. Yolun ortası da kontrol edilir.
 - **Sessizlik tablosu:** donmuş anı Ece'nin sırtından (saç duvarı) değil, karşı taraftan, ön planda bir amca ve arkada kapıda Ece olacak şekilde çek.
 - **Denetim:** kontak sayfası her 5 karede bir alınır (`yogun.sh`). Donuk aralık (>1,5 sn aynı poz), poz sıçraması ve havada kalan uzuv böyle bulunur.
+
+## B16 P1 tempo düzeltmesi (kullanıcı, 8 Aralık 2026)
+- **"Max 4 sn diyalogsuz" kuralı kaldırıldı.** Hızlı kurgu sahneyi ruhsuzlaştırıyor. Her vuruş arasında tepki payı bırakılır: yeni mekân ilk kez görülürken ~2 sn, utanç verici sessizlik ~2 sn, replikten sonra dinleyenin yüzü 1–1,5 sn. Sessizlik boş değildir: göz kaçırma, omuz, damla sesi gibi küçük ayrıntılarla doldurulur.
+- **Duygulu replikte nefes/huff payı:** ses yeniden üretilirken repliğin içinde duygu boşluğu (ör. "Kadınlar günü… (hıh) dündü") bırakılabilir; oyunculuk kelime zamanlarına bağlanır: vurgu kelimesinde baş, nefeste omuz kalkıp iner + baş hışımla döner + el göğse bastırır, son kelimede göz ucuyla süzme.
+- **Fiziksel komedi gerçekçi kurulur:** kör yürüyüşte kişi bir şeye "yapışmaz"; küçük adımlar → çarpma ve geri sekme → durup el yavaşça tutunacak yer arar (iki kez durur) → yüzeye konar → bir kez "pat" → donar → parmak arasından yavaşça bakar → iğrenme → el geri çekilir. Ekran sarsıntısı yok.
+- **Kamera duvarın dışında kalmaz:** kapalı odada (halvet) önden plan için kamera odanın içinde, karşı köşeye konur; kişiye en az ~1,3 m mesafe.
+- **Buhar/sis detayları boğmaz:** hamam buharı 0,45 civarı; mekân ayrıntıları okunmalı.

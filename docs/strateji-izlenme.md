@@ -104,7 +104,7 @@ Sürüm 2 · 1 Aralık 2026. Bu belge kalıcı. Her yeni parça bu belgedeki sü
 - **B1 · 0,0 sn:** karakter yüzü + hareket + ses + okunur yazı birlikte. Siyah ekran, logo ya da kararmayla açılış yok.
 - **B2 · ilk 3 sn:** tek, net bir soru kurulur ("ne oldu? / kim bu? / girecek mi?").
 - **B3 · kapak sözü:** kapak karesi ve ilk satır yazısı videonun gerçekten verdiği anı vaat eder. Yalan kanca yok.
-- **B4 · değişim:** 2–3 sn'de bir yeni bilgi, duygu ya da çekim. Bilinçli korku sessizliği dışında 4 sn'den uzun durgunluk yok (CLAUDE.md'deki "4 sn ölü sessizlik yok" kuralıyla aynı).
+- **B4 · değişim:** 2–3 sn'de bir yeni bilgi, duygu ya da çekim. (4 sn sınırı kullanıcı kararıyla 8 Aralık 2026'da kaldırıldı: tepki ve sessizlik tutulur, boş bekleme yapılmaz.)
 - **B5 · basamak:** her vuruş bir öncekinden büyük. Orta noktada ters köşe.
 - **B6 · süre:** parça 15–30 sn. Uzun sahne bölünür, bölüm noktası asılı son olur. Bölümün tamamı ayrıca YouTube'a uzun derleme olarak gider.
 - **B7 · son 3 sn:** asılı son ya da döngü. Kapanış kartı ≤1 sn, seri yazısı köşede.
@@ -121,7 +121,7 @@ Her parça 7 kapıdan geçer. Bir kapı geçilmeden sonrakine geçilmez.
 | Kapı | İş | Çıktı | Kim |
 |---|---|---|---|
 | **K1 · Senaryo** | Kullanıcı metni; senarist yardımcısı rolü (ana oturum): 2 kanca alternatifi, saniye saniye vuruş tablosu, gönderim anı, asılı son | `docs/diziler/<dizi>/bXX-pY-senarist.md` | kullanıcı + ana oturum |
-| **K2 · Kâğıt testi** | Vuruş tablosunda 4 sn'yi aşan boşluk var mı? İlk kare tek başına anlaşılıyor mu? B1–B12 kontrolü | tablo üstüne ✓ işaretleri | ana oturum |
+| **K2 · Kâğıt testi** | Vuruş tablosunda boş (oyunculuksuz) bekleme var mı? Tepkilere nefes payı bırakıldı mı? İlk kare tek başına anlaşılıyor mu? B1–B12 kontrolü | tablo üstüne ✓ işaretleri | ana oturum |
 | **K3 · Ses** | Kuru çalıştırma → kredi bildirimi → üretim → Whisper kontrolü | ses JSON + rapor | ana oturum |
 | **K4 · Görüntü** | Kontak sayfası (0; 0,5; 1; 2; 3 sn + her vuruş), düzeltme | `raporlar/*.png` | ana oturum |
 | **K5 · Render** | Render, −14 LUFS, süre kontrolü (eski dosyanın üstüne yazmadan) | `bolumler/*.mp4` | ana oturum |
