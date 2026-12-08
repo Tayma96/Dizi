@@ -508,7 +508,7 @@ plan("D5", Z["KAPI"], set="dis80", kam=[K2(Z["KAPI"], *kam(-0.75, 1.8, -1.75, 0.
 
 # S2 iç -------------------------------------------------------------------------------------------------
 # 6: iç establishing (ön duvar köşesinden, yüksek): Sabri sırtı dönük rafta (solda), Ece kadraja sağdan girer
-C6 = B((0.3, 1.95, 0.1), [ebas(EI1), sbas(SB0)], pay=0.07)
+C6 = B((0.3, 1.95, 0.1), [sbas(SB0), (-0.6, 1.2, 3.0)], pay=0.15, yuzY=760)
 plan("I6", Z["IC"], kam=[K2(Z["IC"], *C6), K2(Z["POV"], C6[0], C6[1] - 0.05, C6[2] + 0.08, *C6[3:])], elde=0.25)
 # 7a: Ece POV: omuzlardan yüze yavaş dikey pan
 POVP = (EI1[0] + 0.03, 1.5, EI1[1] + 0.1)
@@ -517,19 +517,19 @@ plan("I7", Z["POV"], kam=[K2(Z["POV"], *kam(*POVP, SB0[0] - 0.15, 0.95, SB0[1], 
 CE7 = cerb(EI1, 2400, 180 + 180 + 35, fov=34, yuzY=640)
 plan("I7b", Z["EYO"], kam=[K2(Z["EYO"], *CE7), K2(Z["YAS"], CE7[0], CE7[1], CE7[2] + 0.05, *CE7[3:])], elde=0.25, bgBlur=[[0, 1.5]], kisiBlur={"S": [[0, 2]]})
 # 8: iki kişilik, derinlikte (ön/güney-doğu: Sabri solda arkada, Ece sağda önde)
-C8 = B((1.3, 1.55, 0.25), [ebas(EYS, 1.38), sbas(SB1)], pay=0.1, yuzY=720)
+C8 = B((1.25, 1.55, 0.15), [ebas(EYS, 1.38), sbas(SB1)], pay=0.2, yuzY=720, fov_max=72)
 plan("I8", R3(Z["YAS"] + 0.3), kam=[K2(Z["YAS"] + 0.3, *C8), K2(Z["TAKIL"], C8[0] + 0.03, C8[1], C8[2] + 0.12, *C8[3:])], elde=0.25)
 # 9: karşı çekim, Ece'nin sağ omzu üstünden Sabri (takılma + "buyur abla")
 u = ((SB1[0] - EYS[0]) / 1.55, (SB1[1] - EYS[1]) / 1.55)
 nn = (u[1], -u[0])
-OSC = (EYS[0] - 0.75 * u[0] + 0.3 * nn[0], 1.58, EYS[1] - 0.75 * u[1] + 0.3 * nn[1])
+OSC = (EYS[0] - 0.62 * u[0] + 0.17 * nn[0], 1.56, EYS[1] - 0.62 * u[1] + 0.17 * nn[1])
 OS = B(OSC, [sbas(SB1, 1.66)], fov=32, yuzY=640)
 plan("I9", Z["TAKIL"], kam=[K2(Z["TAKIL"], *OS), K2(Z["S2_04"], OS[0] + 0.03, OS[1], OS[2] + 0.06, *OS[3:])], elde=0.25, kisiBlur={"E": [[0, 2.5]]})
 # 10: Ece yakın-orta, 3/4 (Sabri'nin tarafından)
 CE10 = kam(1.95, 1.55, 2.6, EYS[0], 1.42, EYS[1], 32)
 plan("I10", R3(Z["S2_04"] - 0.1), kam=[K2(Z["S2_04"] - 0.1, *CE10), K2(Z["S2_06"] - 0.3, CE10[0] - 0.03, CE10[1], CE10[2] - 0.05, *CE10[3:])], elde=0.25, kisiBlur={"S": [[0, 3]]}, bgBlur=[[0, 1.2]])
 # 11: Sabri orta; buzdolabı camı sağ üçte birde (yaşlı yansıma 4 kare); Ece kadrajın sağ kenarında bulanık
-C11 = B((1.3, 1.6, 0.9), [sbas(SB1, 1.6), (0.5, 1.15, 3.5)], pay=0.06, yuzY=760)
+C11 = B((1.15, 1.6, 0.6), [sbas(SB1, 1.6), (0.55, 1.15, 3.5)], pay=0.2, yuzY=760)
 plan("I11", R3(Z["S2_06"] - 0.3), kam=[K2(Z["S2_06"] - 0.3, *C11), K2(Z["DONAR"], C11[0] + 0.02, C11[1], C11[2] + 0.1, *C11[3:])], elde=0.2, kisiBlur={"E": [[0, 2]]})
 # 12: Ece yakın (bölümün ilk yakını): donar -> öğürür (negatif taraftan, Sabri kadraj dışında)
 CE12 = cerb(EYS, 3300, YON_E_S - 15 + 180 - 38, fov=30, yuzY=650, goz=1.38)
@@ -559,27 +559,27 @@ plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18)], elde=0.0)
 C19 = B((0.66, 1.55, 1.95), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=32, yuzY=720)
 plan("S19", R3(Z["S3_01"] - 0.05), kam=[K2(Z["S3_01"] - 0.05, *C19), K2(Z["NORMAL"], C19[0], C19[1], C19[2] + 0.04, *C19[3:])], elde=0.2, sars=[[Z["S3_01"] - 0.05, 0], [Z["S3_01"], 0.6], [Z["S3_01"] + 0.4, 0]])
 # 21: geniş, yandan-önden: Sabri tezgâhta şişeyi açar
-C21 = B((2.2, 1.5, 0.55), [ebas(EBZ), sbas(SB1), (0.85, 1.0, 2.2)], pay=0.08, yuzY=760)
+C21 = B((2.2, 1.5, 0.55), [ebas(EBZ), sbas(SB1), (0.85, 1.0, 2.2)], pay=0.18, yuzY=760, fov_max=72)
 plan("S21", Z["NORMAL"], kam=[K2(Z["NORMAL"], *C21), K2(Z["ECEORTA"], C21[0] - 0.03, C21[1], C21[2] + 0.12, *C21[3:])], elde=0.25)
 # 22: Ece orta: bir şey diyecek
 CE22 = cerb(ETZ, 1900, YTZ + 180 - 30, fov=36, yuzY=640)
 plan("S22", Z["ECEORTA"], kam=[K2(Z["ECEORTA"], *CE22), K2(Z["TAK"], CE22[0] - 0.03, CE22[1], CE22[2] - 0.04, *CE22[3:])], elde=0.25, bgBlur=[[0, 1.2]])
 # S4 ----------------------------------------------------------------------------------------------------
 # 23: ikili geniş: depo kapısı arka planda sağda
-C23 = B((1.75, 1.6, 0.25), [ebas(ETZ), sbas(SB1), (-1.15, 1.2, 4.2)], pay=0.06, yuzY=820)
+C23 = B((1.7, 1.6, 0.15), [ebas(ETZ), sbas(SB1), (-1.15, 1.2, 4.2)], pay=0.16, yuzY=820, fov_max=74)
 plan("D23", Z["TAK"], kam=[K2(Z["TAK"], *C23), K2(Z["PAT"], C23[0] - 0.05, C23[1], C23[2] + 0.12, *C23[3:])], elde=0.2)
 # 24: depo kapısı orta, sabit -> PAT
 plan("D24", R3(Z["PAT"] - 0.9), kam=[K2(Z["PAT"] - 0.9, *kam(-0.95, 1.3, 1.6, -1.15, 1.1, 4.2, 44))], elde=0.0, sars=[[Z["PAT"], 0], [Z["PAT"] + 0.05, 0.9], [Z["PAT"] + 0.5, 0]])
 # 25: Ece'nin omzu üstünden, yavaş itme: ışık sütunu, sıra sıra cüceler
 C25a = kam(1.12, 1.56, 1.95, -1.15, 0.85, 6.5, 32)
-C25b = kam(0.95, 1.5, 2.2, -1.15, 0.8, 6.5, 28)
+C25b = kam(1.02, 1.5, 2.15, -1.15, 0.8, 6.5, 30)
 plan("D25", Z["DEPO"], kam=[K2(Z["DEPO"], *C25a), K2(Z["GOLGE"], *C25b)], kamL=True, elde=0.15, kisiBlur={"E": [[0, 2.5]]})
 # 26a: önce gölge: uzak duvar, geniş
 plan("D26", Z["GOLGE"], kam=[K2(Z["GOLGE"], *kam(-1.15, 1.0, 3.6, -1.15, 1.45, 9.4, 34)), K2(Z["LIDER"], *kam(-1.15, 0.95, 3.9, -1.15, 1.25, 9.4, 34))], elde=0.15)
 # 26b: alçak açı, cüce göz hizası: minicik lider ışık sütununda kameraya
 plan("D26b", Z["LIDER"], kam=[K2(Z["LIDER"], *kam(-1.15, 0.38, 4.35, -1.15, 0.55, 7.5, 40)), K2(Z["BEKLE"], *kam(-1.15, 0.38, 4.3, -1.15, 0.5, 7.0, 40))], elde=0.2)
 # 27: ikili orta, kapı arka planda (lider hâlâ uzakta)
-C27 = B((1.55, 1.58, 0.75), [ebas(ETZ), sbas(SB1), (-1.15, 1.0, 4.2)], pay=0.06, yuzY=780)
+C27 = B((1.45, 1.58, 0.45), [ebas(ETZ), sbas(SB1), (-1.15, 1.0, 4.2)], pay=0.16, yuzY=780, fov_max=74)
 plan("D27", Z["BEKLE"], kam=[K2(Z["BEKLE"], *C27)], elde=0.2)
 # 28: Sabri orta (göz hizası)
 CS28 = kam(0.85, 1.62, 1.35, SB1[0], 1.58, SB1[1], 34)
@@ -587,12 +587,12 @@ plan("D28", R3(Z["ESIK"] - 0.15), kam=[K2(Z["ESIK"] - 0.15, *CS28)], elde=0.2, k
 # 29: lider yakın-orta, alçak açı, arkasında dev gölge
 plan("D29", Z["TABANCA"], kam=[K2(Z["TABANCA"], *kam(-1.0, 0.32, 3.5, -1.15, 0.62, 4.42, 40)), K2(Z["BAM"], *kam(-1.02, 0.32, 3.55, -1.15, 0.62, 4.42, 39))], elde=0.15)
 # 30: BAM: geniş, üçü bir arada
-C30 = B((1.9, 1.35, 0.3), [ebas(ETZ), sbas(SB1), (-1.15, 0.6, 4.42)], pay=0.06, yuzY=820)
+C30 = B((1.8, 1.35, 0.15), [ebas(ETZ), sbas(SB1), (-1.15, 0.6, 4.42)], pay=0.16, yuzY=820, fov_max=74)
 plan("D30", Z["BAM"], kam=[K2(Z["BAM"], *C30)], elde=0.2, flas=[[Z["BAM"] - 0.01, 0], [Z["BAM"], 0.85], [Z["BAM"] + 0.08, 0]], sars=[[Z["BAM"], 0], [Z["BAM"] + 0.03, 1.2], [Z["BAM"] + 0.6, 0]])
 # 31: Sabri orta: kum -> mahcup -> düşüş (geniş)
 CS31 = kam(0.95, 1.55, 1.6, SB1[0], 1.4, SB1[1], 32)
 plan("D31", Z["KUM"], kam=[K2(Z["KUM"], *CS31), K2(Z["DUS"] - 0.1, CS31[0] + 0.03, CS31[1], CS31[2] + 0.1, *CS31[3:])], elde=0.2)
-C31b = B((2.3, 1.45, 0.55), [ebas(ETZ), sbas(SB1, 1.0)], pay=0.1, yuzY=820)
+C31b = B((2.1, 1.45, 0.3), [ebas(ETZ), sbas(SB1, 1.0)], pay=0.2, yuzY=820, fov_max=72)
 plan("D31b", R3(Z["DUS"] - 0.05), kam=[K2(Z["DUS"] - 0.05, *C31b)], elde=0.2)
 # 32: Ece orta, 3/4, alçak lidere yukarıdan bakış
 CE32 = cerb(ETZ, 1900, YLD + 180 - 32, fov=36, yuzY=620)
@@ -605,7 +605,7 @@ plan("D34", Z["S4_03"], kam=[K2(Z["S4_03"], *kam(-0.85, 0.42, 3.75, -1.15, 0.58,
 # 34b: Ece'nin omzu üstünden depo koridoru: cüceler bir adım geri, lider döner yürür
 plan("D34b", R3(Z["S4_03"] + 2.05), kam=[K2(Z["S4_03"] + 2.05, *kam(1.12, 1.56, 1.95, -1.15, 0.7, 6.0, 30))], elde=0.15, kisiBlur={"E": [[0, 2.5]]})
 # SON (C): Ece yakın-orta; buzdolabı camı solunda: yaşlı Sabri el sallar -> kısa karartma
-CEN = B((0.42, 1.46, 0.95), [ebas(EDP), (0.75, 1.3, 3.5)], fov=38, yuzY=720)
+CEN = B((0.42, 1.46, 0.85), [ebas(EDP), ebas(ETZ), (0.75, 1.3, 3.5)], pay=0.18, yuzY=720)
 plan("SON", Z["SONECE"], kam=[K2(Z["SONECE"], *CEN), K2(SON, CEN[0], CEN[1], CEN[2] + 0.18, *CEN[3:])], elde=0.2,
      karart=[[0, 0], [R3(SON - 0.35), 0], [R3(SON - 0.05), 1]])
 KURGU.sort()
@@ -769,7 +769,7 @@ def kadraj():
                     continue
                 gor = -100 < b[0] < 1180 and -100 < b[1] < 1950
                 satir.append(f"{ks['ad']}:baş({b[0]:.0f},{b[1]:.0f}) ayak({a[0]:.0f},{a[1]:.0f}) boy{a[1] - b[1]:.0f}" + ("" if gor else " DIŞARIDA"))
-            print(f"{ad:5s} {t:6.2f}  " + " | ".join(satir))
+            print(f"{ad:5s} {t:6.2f} fov{k[6]:5.1f} " + " | ".join(satir))
 
 
 if "--kadraj" in sys.argv:
