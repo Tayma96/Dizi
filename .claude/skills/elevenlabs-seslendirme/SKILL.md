@@ -14,6 +14,7 @@ Tüm komutlar `dizi-studio/` içinden çalıştırılır.
 3. **Hesap sırası:** önce **hesap1** (≈6.000 kredi) bitirilir, sonra **hesap2** (≈60.000). Sıra `.elevenlabs.json`'daki sıradır.
 4. **Anahtarlar sohbete yazılmaz ve repoya girmez.** `.elevenlabs.json` ve `.elevenlabs-durum.json` git dışıdır.
 5. **Önbelleği koru.** Aynı replik iki kez ödenmez. Yeniden üretim sadece `--yeniden id,id` ile ve bilinçli yapılır; her yeniden üretim kredi harcar.
+7. **Önce analiz, sonra tek atış (kullanıcı, 8 Aralık 2026):** her replik üretilmeden önce duygu/alt metin/tempo/vurgu/nefes analizi yazılır ve etiketler buna göre seçilir; replik başına tek üretim. Yeniden çekim yalnız açık hata (yanlış kelime, ters duygu, süreye sığmama) varsa, en fazla 1 kez ve gerekçesiyle. Bir replik için 5-6 deneme yapılmaz.
 6. **Senaryo yazılmaz.** Bu skill yalnızca onaylanmış bölüm JSON'larını seslendirir.
 
 ## 1. Anahtarı bağlama (bir kez)

@@ -19,7 +19,8 @@
      "emotion": "notr",
      "text": "cin mi bakkal?",
      "okunus": "cin... mi bakkal?",
-     "tags": "[puzzled, half-whispered, disbelieving, to herself]"
+     "tags": "[puzzled, half-whispered, disbelieving, to herself]",
+     "take": "S1_01_t1b"
     },
     {
      "type": "line",
@@ -28,7 +29,8 @@
      "emotion": "alayci",
      "text": "Eeh be abi şaşırtmadın.",
      "okunus": "Eeeh be abi... şaşırtmadın.",
-     "tags": "[exhales through nose, weary, wry smile]"
+     "tags": "[exhales through nose, weary, wry smile]",
+     "take": "S1_02_t1a (aralar 0,12 sn'ye sıkıştırıldı)"
     }
    ]
   },
@@ -45,7 +47,8 @@
      "emotion": "notr",
      "text": "ohh maşallah",
      "okunus": "ohhh... maşallah",
-     "tags": "[breathy, low, admiring, to herself]"
+     "tags": "[breathy, low, admiring, to herself]",
+     "take": "S2_01_t1a"
     },
     {
      "type": "line",
@@ -54,7 +57,8 @@
      "emotion": "mutlu",
      "text": "selaamm, sabri abi burda mı?",
      "okunus": "selaaammm, sabri abi burda mı?",
-     "tags": "[flirty, sing-song]"
+     "tags": "[flirty, sing-song]",
+     "take": "S2_02_t1a"
     },
     {
      "type": "line",
@@ -63,7 +67,8 @@
      "emotion": "notr",
      "text": "buyur abla ne istersin?",
      "okunus": "buyur... abla, ne istersin?",
-     "tags": "[warm young shopkeeper, tiny hesitation]"
+     "tags": "[warm young shopkeeper, tiny hesitation]",
+     "take": "S2_03_t1a"
     },
     {
      "type": "line",
@@ -72,7 +77,8 @@
      "emotion": "mutlu",
      "text": "abla deme lazım olur",
      "okunus": "abla deme... lazım olur",
-     "tags": "[flirty, slow, teasing]"
+     "tags": "[flirty, slow, teasing]",
+     "take": "S2_04_t1a"
     },
     {
      "type": "line",
@@ -82,7 +88,8 @@
      "text": "ıhım",
      "okunus": "Ihım.",
      "tags": "[coy little throat clear, mouth closed]",
-     "agiz": "kapali"
+     "agiz": "kapali",
+     "take": "S2_05_t1b (iki hece arası 0,4 sn kesildi)"
     },
     {
      "type": "line",
@@ -91,7 +98,8 @@
      "emotion": "notr",
      "text": "öhöm sabri benim abla.",
      "okunus": "[short cough] Öhöm. [flatly] Sabri benim abla.",
-     "tags": ""
+     "tags": "",
+     "take": "S2_06_t1a"
     },
     {
      "type": "line",
@@ -102,7 +110,8 @@
      "okunus": "Hmmk... hhmmgk!",
      "tags": "[gagging, dry heave twice, mouth closed]",
      "agiz": "kapali",
-     "altyazi_yok": true
+     "altyazi_yok": true,
+     "take": "S2_07_t1b (0-1,85 sn: iki kasılma)"
     },
     {
      "type": "line",
@@ -111,7 +120,8 @@
      "emotion": "notr",
      "text": "Su alıyım ben su",
      "okunus": "Su alıyım ben, su.",
-     "tags": "[flustered, quick, changing the subject]"
+     "tags": "[flustered, quick, changing the subject]",
+     "take": "S2_08_t1a"
     },
     {
      "type": "line",
@@ -120,7 +130,8 @@
      "emotion": "mutlu",
      "text": "başşımla beraber ablam başşımla beraber",
      "okunus": "Başşşımla beraber ablam... başşşımla... beraber.",
-     "tags": "[old-style street vendor, drawn-out sh, slowing down]"
+     "tags": "[old-style street vendor, drawn-out sh, slowing down]",
+     "take": "S2_09_t1a"
     },
     {
      "type": "line",
@@ -129,7 +140,8 @@
      "emotion": "notr",
      "text": "İğrençsin abiii",
      "okunus": "İğrençsin abiiii",
-     "tags": "[muttering through teeth, rising and cracking at the end]"
+     "tags": "[muttering through teeth, rising and cracking at the end]",
+     "take": "S2_10_t1a"
     }
    ]
   },
@@ -146,7 +158,9 @@
      "emotion": "notr",
      "text": "Hığaaannneeööğğ",
      "okunus": "Hığaaannneeööğğ!",
-     "tags": "[sharp terrified gasp, reflex scream, choking]"
+     "tags": "[gasps]",
+     "take": "S3_01_t2b (yeniden çekim; nefes-çığlık arası 0,18 sn kesildi)",
+     "not": "İlk çekimde (t1a/t1b) '[sharp terrified gasp, reflex scream, choking]' etiketi fazladan çığlık üretti (3+ sn); sade etiketle yeniden çekildi."
     },
     {
      "type": "line",
@@ -154,7 +168,8 @@
      "vurus": "20 (0:46,5-0:48)",
      "emotion": "mutlu",
      "text": "Açayım mı ablam?",
-     "tags": "[warm, helpful, as if nothing happened]"
+     "tags": "[warm, helpful, as if nothing happened]",
+     "take": "S3_02_t1a"
     }
    ]
   },
@@ -171,7 +186,8 @@
      "emotion": "notr",
      "text": "Kapı çalınır bi kere.",
      "okunus": "[sighs] Kapı çalınır bi kere.",
-     "tags": "[weary shopkeeper]"
+     "tags": "[weary shopkeeper]",
+     "take": "S4_01_t1a (2,05 sn'den: model etiket süresinde repliği bir kez fazladan söylemişti)"
     },
     {
      "type": "line",
@@ -180,7 +196,8 @@
      "emotion": "korkmus",
      "text": "saygılar efendim.",
      "okunus": "[gulps] saygılar... efendim.",
-     "tags": "[trembling, polite, last word almost whispered]"
+     "tags": "[trembling, polite, last word almost whispered]",
+     "take": "S4_02_t1a"
     },
     {
      "type": "line",
@@ -190,7 +207,8 @@
      "text": "Der Schlüssel! Ins Lager! JETZT! Komm!",
      "okunus": "Der Schlüssel! ... Ins Lager! ... JETZT! ... Komm!",
      "altyazi_tr": "Anahtar! Depoya! HEMEN! Gel!",
-     "tags": "[German, fervent, ambitious, hammering each word]"
+     "tags": "[German, fervent, ambitious, hammering each word]",
+     "take": "S4_03_t1a"
     }
    ]
   }
