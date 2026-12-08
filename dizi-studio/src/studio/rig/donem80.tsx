@@ -143,11 +143,13 @@ export const SirtBas: React.FC<{ look: Look; skin: string }> = ({ look, skin }) 
       {/* şapkalı kel/seyrek: şapka tepeyi örter, arkada brimin altından enseye kadar saç görünür (bant tek başına göz bağı gibi duruyordu) */}
       {(st !== "bald" && st !== "balding" && !uzun) || (st === "balding" && look.sapka) ? (
         <g>
-          <path d="M 112 196 Q 104 92 200 90 Q 296 92 288 196 Q 286 262 236 286 Q 200 276 164 286 Q 114 262 112 196 Z" fill={hc} stroke={OUT} strokeWidth={SW} />
+          {/* şapkalıda saç enseye kadar inmez: kulak altı hizasında biter, altında ense teni (tüm baş beyaz bere gibi okunuyordu) */}
+          <path d={look.sapka ? "M 112 196 Q 104 92 200 90 Q 296 92 288 196 Q 290 228 268 240 Q 200 252 132 240 Q 110 228 112 196 Z"
+            : "M 112 196 Q 104 92 200 90 Q 296 92 288 196 Q 286 262 236 286 Q 200 276 164 286 Q 114 262 112 196 Z"} fill={hc} stroke={OUT} strokeWidth={SW} />
           <path d="M 150 120 Q 200 104 250 120" stroke={hs} strokeWidth={5} fill="none" opacity={0.6} />
           {/* arkadan saç dokusu: ense kesimine inen tel çizgileri (açık/beyaz saç ten gibi okunmasın) */}
           <g stroke={hs} strokeWidth={4} fill="none" opacity={0.9} strokeLinecap="round">
-            {[128, 150, 172, 194, 216, 238, 260].map((x, n) => <path key={x} d={`M ${x + (x - 200) * 0.1} ${150 + (n % 2) * 14} Q ${x} ${215} ${x + (200 - x) * 0.12} ${268 - Math.abs(x - 200) * 0.25}`} />)}
+            {[128, 150, 172, 194, 216, 238, 260].map((x, n) => <path key={x} d={`M ${x + (x - 200) * 0.1} ${150 + (n % 2) * 14} Q ${x} ${look.sapka ? 205 : 215} ${x + (200 - x) * 0.12} ${(look.sapka ? 238 : 268) - Math.abs(x - 200) * 0.2}`} />)}
           </g>
           <path d="M 120 236 Q 200 300 280 236" stroke={OUT} strokeWidth={3} fill="none" opacity={0.25} />
         </g>

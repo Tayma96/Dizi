@@ -235,9 +235,19 @@ A(o, "duygu", 0, "korkmus"); A(o, "duygu", Z["E_08"] - 0.1, "dehset"); A(o, "duy
 A(o, "gozKis", 0, 0, 0); A(o, "gozKis", Z["BAM"] + 0.3, 0.6, 0.6); A(o, "gozKis", Z["E_08"] - 0.15, 0, 0); A(o, "gozKis", Z["E_09"], 0, 0)
 A(o, "elL", 0, *GEV_L); A(o, "elR", 0, -45, -790); A(o, "elPozR", 0, "rahat")                  # parmak uçları şakakta
 A(o, "elR", Z["BAM"] + 0.2, 100, -790); A(o, "elR", Z["E_08"], 98, -800)
-A(o, "elR", Z["E_09"] + 0.25, 98, -800); A(o, "elR", Z["E_09"] + 0.75, *GEV_R)               # el ilk kez iner
+# "Şaka yapıyosuunn": inanmazlık: iki avuç yukarı açılır, baş iki yana, yarım adım geri yaslanır (donuk penguen duruşu yerine)
+A(o, "elR", Z["E_09"] + 0.1, 98, -800); H.jest(o, "elR", Z["E_09"] + 0.15, [98, -800], [205, -610], sure=0.3); A(o, "elPozR", Z["E_09"] + 0.15, "acik")
+H.jest(o, "elL", Z["E_09"] + 0.25, list(GEV_L), [-205, -610], sure=0.3); A(o, "elPozL", Z["E_09"] + 0.25, "acik")
+for k_, v_ in enumerate((-5, 5, -4)):
+    A(o, "tilt", Z["E_09"] + 0.4 + 0.25 * k_, v_)
+A(o, "tilt", Z["E_09"] + 1.3, 0); A(o, "egil", Z["E_09"], 0); A(o, "egil", Z["E_09"] + 0.4, -5); A(o, "egil", Z["B_01"] - 0.2, 0)
+A(o, "elR", Z["B_01"] - 0.45, 205, -610); A(o, "elR", Z["B_01"] - 0.1, *GEV_R); A(o, "elL", Z["B_01"] - 0.45, -205, -610); A(o, "elL", Z["B_01"] - 0.1, *GEV_L)
+A(o, "elPozR", Z["B_01"] - 0.1, "rahat"); A(o, "elPozL", Z["B_01"] - 0.1, "rahat")
 A(o, "nefes", 0, 1.8); A(o, "nefes", Z["E_09"], 1.0)
 A(o, "bak", 0, 0, 0.1, 0); A(o, "bak", Z["E_08"], 0.1, 0.05, 0.03)
+# "nereye düştük lan öyle": paranoyak tarama: göz sola, sağa, tabelalara; baş gözü izler; ağırlık bir ayaktan ötekine
+A(o, "bak", Z["E_08"] + 0.7, -0.45, 0.1, -0.2); A(o, "bak", Z["E_08"] + 1.3, -0.45, 0.1, -0.2); A(o, "bak", Z["E_08"] + 1.7, 0.45, 0.2, 0.22); A(o, "bak", Z["E_08"] + 2.3, 0.4, 0.25, 0.2)
+A(o, "govdeYon", Z["E_08"] + 0.6, -12); A(o, "govdeYon", Z["E_08"] + 1.6, 14); A(o, "govdeYon", Z["PAN"], 0)
 # yaşlı bey (sağdan gelir): Ece ona döner (göz -> baş -> gövde), utanır, kollarını kavuşturur
 BEYW = (1.05, 3.4)
 H.don(o, Z["B_01"] - 0.2, (0.1, 0.05, 0.03), (-0.5, 0.05, -0.25), sure=0.35)
