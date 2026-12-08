@@ -61,3 +61,4 @@ Görüntü yönetmenide bunlara dikkat etsin.
 Herkes için doğaçlama serbest.
 
 Onaylanan korku fikirleri (Claude önerisi, kullanıcı: "olur ama aşırı belli etmeden"): (1) buzdolabı camında yaşlı Sabri yansıması — ince, bir anlık; (2) "başşımla beraber"de fazla eğilen baş + çıtırtı — ince; (3) bulanık/kumlu su + ışık gidip gelme — biraz belli; ardından boyun uzaması jumpscare (kullanıcı).
+- Kullanıcı (8 Ara): "O lider cücenin nutuk sahnesinde sinematik çok hoştu meselâ" → lider cücenin girişi B14 miting sahnesinin (Sahne 3, `docs/diziler/724/b14-senaryo.md` §Sahne 3) sinematik diliyle kurulur (karanlık, tek/sert ışık, sıra sıra cüceler, aşağıdan açı, ağır giriş); sahne fikri kopyalanmaz, dili taşınır.
