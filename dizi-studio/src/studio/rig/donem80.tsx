@@ -123,6 +123,8 @@ export const SirtBas: React.FC<{ look: Look; skin: string }> = ({ look, skin }) 
       <ellipse cx={110} cy={212} rx={14} ry={22} fill={skin} stroke={OUT} strokeWidth={SW} />
       <ellipse cx={290} cy={212} rx={14} ry={22} fill={skin} stroke={OUT} strokeWidth={SW} />
       <ellipse cx={200} cy={200} rx={88} ry={108} fill={skin} stroke={OUT} strokeWidth={SW} />
+      {/* arkadan çene/sakal/bıyık görünmez: alt yüz bölgesi ense teniyle örtülür (sakal hilali sızmasın) */}
+      <path d="M 108 220 Q 112 330 200 336 Q 288 330 292 220 Z" fill={skin} />
       {st === "bald" ? <ellipse cx={176} cy={150} rx={30} ry={18} fill="#ffffff" opacity={0.22} /> : null}
       {st === "balding" ? (
         <g>
@@ -147,6 +149,7 @@ export const SirtBas: React.FC<{ look: Look; skin: string }> = ({ look, skin }) 
           </g>
         </g>
       ) : null}
+      {look.sapka ? <Sapka look={look} dx={0} /> : null}
     </g>
   );
 };

@@ -208,3 +208,14 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **Yatan karakter:** `yat` ekran dönüşüdür. Onu gören kameralar aynı yönden bakmalı (baş hep aynı tarafta kalsın, 180° kuralı).
 - **Paranoyak pan (POV):** göz hizasında; ilk durak uzun (0,5 sn), duraklar kısalır (0,2), savrulmalar hızlanır; her durakta tek bir dönem ayrıntısı.
 - **Figüranlar ana kadroya ve birbirine benzemez (kullanıcı düzeltmesi, 8 Aralık 2026: "Bu amcaların hepsi niye Sabri abiye benziyor?"):** aynı sahnedeki her figür siluetinden (boy, kilo, omuz, göbek) ve yüzünden (saç tipi, kaş, sakal/bıyık, burun, yüz şekli) ayrı tanınmalı. Ten tonları belirgin farklı olmalı. Ana kadroda bir kişiye özgü kombinasyon (ör. Sabri: yaşlı + şişman + dazlak + bıyık) figürde kullanılmaz. Bıyık gibi ayırt edici bir özellik sahnede tek kişide kalır. Yeni figürler Kadro sayfasında ana kadroyla yan yana denetlenir: `npx remotion still src/index.ts Kadro x.png --props='{"ids":[...]}'`.
+
+## B16 P1 inceleme düzeltmeleri (8 Aralık 2026, kullanıcı: "animasyon, duruş, eklem, vücut bütünlüğü doğru mu?")
+- **Islaklık = ince ten parlaması**, damla şekli YOK (anime ter damlası sayılır). `q.islak` artık yalnız önden iki dar ışık çizgisi çizer; arkadan (sirt) hiçbir şey çizmez (eskiden başın arkasında gri daire + damlalar görünüyordu).
+- **Arkadan görünüş (SirtBas):** sakal/bıyık/çene arkadan sızmaz (alt yüz ense teniyle örtülür); şapka arkadan da çizilir.
+- **Yerde oturuş (YerBacak):** etek/peştamal/crop/badi altında bacak ten rengi; peştamal oturunca uylukları örter. Oturan sette kıyafet bacağa pantolon rengi basmaz.
+- **3D sette `otur` (sandalye) pozu güvenilmez:** ayakta görünüp kollar diz hedefinde çaprazlanıyor. 3D sokakta oturan karakter yerine ayakta (dogal=1) kullan ya da kontak karesiyle doğrula.
+- **Yan/profil dönüşte el hedefi gövde ortasına çekilirse kol yatay kırılır** (teyze): konuşan karakteri durunca 3/4 çevir, eller önde ya da yanda.
+- **Yatan karakter:** eller göbeğin üstünde (gövdeden kopuk görünmesin); el hedefi gövde genişliğinin dışına konmaz.
+- **Kadraj denetimi:** ilk karede ön planda bulanık kafa/saç lekesi yok; repliği söyleyen karakter kadrajda; boş buhar/duvar karesi yok (ölü kare); karakterin sırtı kadrajı kapatmaz (kamera en az ~1,5 m geride).
+- **İfade sesle uyumlu:** sinir gülüşünde yüz korku (mutlu değil); inanmazlıkta şok; acı alaycılık replik sonunda.
+- **Render:** swangle tek GPU sürecinde çalışır, `--concurrency` hızlandırmaz. Kareleri 4 ayrı `remotion render --frames=a-b --concurrency=1` sürecine böl, sonra birleştir (4 çekirdek = ~4 kat hız). Arka plan görevleri 2 saatte kesilir; uzun işleri böl.

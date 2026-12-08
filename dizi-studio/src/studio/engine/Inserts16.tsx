@@ -828,16 +828,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       </g>,
     );
   }
+  // ıslaklık (q.islak 0..1): GERÇEKÇİ, anime damlası YOK (kullanıcı kuralı). Yalnız önden görünüşte yanak/alında ince ıslak ten
+  // parlaması (iki dar ışık çizgisi) ve çene altında tek, ten renginde akan iz. Arkadan (sirt) hiçbir şey çizilmez.
   const isl = kf1(q.islak, tg, 0);
   const damla: React.ReactNode[] = [];
-  if (isl > 0.02) {
+  const sirtMi = !!q.sirt && (typeof q.sirt === "boolean" ? q.sirt : kfD1(q.sirt, tg, 0) > 0.5);
+  if (isl > 0.02 && !sirtMi) {
     const [fx, fy] = rot([left + 200 * S, top - parmak + 215 * S], [piv[0], piv[1] - parmak], egil);
-    [[-46, -40, 0.0], [38, -30, 0.35], [-20, 30, 0.6], [24, 50, 0.15], [0, 95, 0.8], [-58, 20, 0.5]].forEach(([dx, dy0, ph], i) => {
-      const u = (tg * 0.55 + ph) % 1;
-      const yy = fy + (dy0 + 70 * u) * S, xx = fx + dx * S;
-      damla.push(<path key={i} d={`M ${xx} ${yy - 9 * S} q ${-6 * S} ${10 * S} 0 ${15 * S} q ${6 * S} ${-5 * S} 0 ${-15 * S} z`} fill="#d8f0ff" stroke="#6fa8cf" strokeWidth={1.4 * S} opacity={isl * (u < 0.85 ? 0.9 : (1 - u) * 6)} />);
-    });
-    damla.push(<ellipse key="parla" cx={fx} cy={fy - 10 * S} rx={70 * S} ry={60 * S} fill="#ffffff" opacity={0.08 * isl} />);
+    damla.push(<g key="islak" opacity={isl}>
+      <path d={`M ${fx - 52 * S} ${fy + 4 * S} q ${-6 * S} ${22 * S} ${-2 * S} ${44 * S}`} stroke="#ffffff" strokeWidth={4 * S} strokeLinecap="round" fill="none" opacity={0.28} />
+      <path d={`M ${fx + 30 * S} ${fy - 78 * S} q ${18 * S} ${-4 * S} ${30 * S} ${6 * S}`} stroke="#ffffff" strokeWidth={3.5 * S} strokeLinecap="round" fill="none" opacity={0.22} />
+    </g>);
   }
   // kızaran kulak (kadrajın solundaki kulak; kulak çekmeden sonra): rig (110,238)
   const kz = kf1(q.kulak, tg, 0);

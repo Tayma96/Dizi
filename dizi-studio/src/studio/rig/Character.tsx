@@ -937,7 +937,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   /** 7/24 B6 (opt-in): popo üstü yere çökme. k=0 ayakta bacaklar, k=1 yerde: uyluklar kalçadan dizlere yukarı (göbeğin
    *  önünde), baldırlar dizden öndeki ayaklara iner, ayakkabılar burunları kameraya dönük. Gövdeden sonra çizilir. */
   const YerBacak = ({ k }: { k: number }) => {
-    const pants = out.bottom;
+    // yerde oturuş: etek/peştamal/badi/crop altında bacak ÇIPLAK (ten); yalnız pantolonlu kıyafette pantolon rengi
+    const ciplakBacak = ["badi", "elbiseSik", "crop", "pestamal", "dress", "hostes", "yerli"].includes(out.type);
+    const pants = ciplakBacak ? skin : out.bottom;
     const F = 985 - 345 * k;
     const shoe = out.shoes === "skin" ? skin : out.shoes;
     const parts = [-1, 1].map((side) => {
@@ -954,6 +956,17 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {parts.map(({ side, kx, ky, w, h0, h1 }) => (
           <path key={`u${side}`} d={`M ${h0} 600 L ${h1} 600 L ${kx + w} ${ky} L ${kx - w} ${ky} Z`} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
         ))}
+        {out.type === "pestamal" ? (() => {
+          // peştamal oturunca uylukların üstüne örtülür, dizlerin arasından sarkar (kumaş bel rulosundan dizlere)
+          const L = parts[0], R = parts[1];
+          const d = `M 108 600 Q 200 616 292 600 L ${R.kx + R.w + 8} ${R.ky + 14} Q 200 ${R.ky + 40} ${L.kx - L.w - 8} ${L.ky + 14} Z`;
+          return (
+            <g>
+              <path d={d} fill={out.bottom ?? "#c8433a"} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+              {[0.2, 0.4, 0.6, 0.8].map((u, n) => <path key={n} d={`M ${108 + 184 * u} 606 L ${L.kx - L.w + (R.kx + R.w - L.kx + L.w) * u} ${L.ky + 22}`} stroke={out.accent ?? "#f2ece0"} strokeWidth={n % 2 ? 9 : 5} opacity={0.8} />)}
+            </g>
+          );
+        })() : null}
         {parts.map(({ side, kx, ky, fx, fy, w }) => (
           <g key={`s${side}`}>
             <path d={`M ${kx - w} ${ky} L ${kx + w} ${ky} L ${fx + w * 0.86} ${fy} L ${fx - w * 0.86} ${fy} Z`} fill={pants} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
@@ -978,7 +991,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   };
   const Legs = () => {
     const pants = out.bottom;
-    const skirt = out.type === "badi" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
+    const skirt = out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
     const legFill = skirt ? skin : pants;
     if (pose.body === "sit") {
       return (
