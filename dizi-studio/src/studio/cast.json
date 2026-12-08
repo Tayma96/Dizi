@@ -2801,21 +2801,21 @@
  {
   "id": "amca_kese",
   "name": "Keseleyen Amca",
-  "role": "7/24 B16: hamamda kese yapan göbekli amca, 58; utangaç",
+  "role": "7/24 B16: hamamda kese yapan göbekli amca, 48; utangaç (Sabri'ye benzemez: gür siyah dalgalı saç, birleşik kalın kaş, bıyıksız kirli sakal, yuvarlak al yanaklı yüz)",
   "voice": "erkek",
   "gender": "m",
-  "age": "old",
+  "age": "adult",
   "build": "heavy",
-  "skin": "#efc9a8",
-  "skinShade": "#d6a886",
+  "skin": "#f3c6a8",
+  "skinShade": "#dca184",
   "iris": "#4a3a2a",
-  "blush": false,
+  "blush": true,
   "hair": {
-   "style": "balding",
-   "color": "#3a302a",
-   "shade": "#8a8078"
+   "style": "curly",
+   "color": "#16110d",
+   "shade": "#2e241c"
   },
-  "facialHair": "mustache",
+  "facialHair": "stubble",
   "outfit": {
    "type": "pestamal",
    "top": "#e9c6a6",
@@ -2824,31 +2824,33 @@
    "shoes": "#8a5a32",
    "accent": "#f0e6d4"
   },
-  "gobek": 1.25,
+  "gobek": 1.2,
   "kil": true,
   "islakTen": true,
   "kalinKas": true,
-  "boy": 0.97
+  "boy": 0.96,
+  "sakalYogun": 0.55,
+  "sakalRenk": "#2a2018",
+  "yuzSekli": "dolgun"
  },
  {
   "id": "amca_yatan",
   "name": "Yatan Amca",
-  "role": "7/24 B16: göbek taşında yatan amca, 63",
+  "role": "7/24 B16: göbek taşında yatan çok şişman amca, 63 (tamamen kel, bıyıksız, gıdılı, esmer, gri göğüs kılı)",
   "voice": "erkek",
   "gender": "m",
   "age": "old",
   "build": "heavy",
-  "skin": "#e6bc98",
-  "skinShade": "#c99a74",
+  "skin": "#c68a5e",
+  "skinShade": "#a56d46",
   "iris": "#4a3a2a",
   "blush": false,
   "hair": {
    "style": "bald",
-   "color": "#5a5048",
-   "shade": "#8a8078"
+   "color": "#a8a49c",
+   "shade": "#8a857c"
   },
-  "facialHair": "mustache",
-  "sakalRenk": "#cfc8bc",
+  "sakalRenk": "#b8b2a8",
   "outfit": {
    "type": "pestamal",
    "top": "#e9c6a6",
@@ -2857,31 +2859,34 @@
    "shoes": "#8a5a32",
    "accent": "#e8e2d4"
   },
-  "gobek": 1.55,
+  "gobek": 1.7,
   "kil": true,
   "islakTen": true,
   "genisBurun": true,
-  "boy": 0.98
+  "boy": 0.97,
+  "yuzSekli": "dolgun",
+  "kilo": 1.35,
+  "omuzEn": 1.12
  },
  {
   "id": "amca_tas",
   "name": "Tas Döken Amca",
-  "role": "7/24 B16: kurnada tas döken deadpan amca, 66",
+  "role": "7/24 B16: kurnada tas döken deadpan amca, 66 (uzun, zayıf, kısa beyaz saç, iri burun, ince beyaz bıyık, uzun yüz)",
   "voice": "erkek",
   "gender": "m",
   "age": "old",
-  "build": "normal",
-  "skin": "#e2b894",
-  "skinShade": "#c4946e",
+  "build": "slim",
+  "skin": "#e0bf98",
+  "skinShade": "#c09f7c",
   "iris": "#4a3a2a",
   "blush": false,
   "hair": {
-   "style": "shortMale",
-   "color": "#c8c2b8",
-   "shade": "#9a948c"
+   "style": "buzz",
+   "color": "#efede8",
+   "shade": "#c8c4bc"
   },
   "facialHair": "mustache",
-  "sakalRenk": "#e0dad0",
+  "sakalRenk": "#f2f0ea",
   "outfit": {
    "type": "pestamal",
    "top": "#e9c6a6",
@@ -2890,11 +2895,16 @@
    "shoes": "#8a5a32",
    "accent": "#e8d8a8"
   },
-  "gobek": 0.85,
+  "gobek": 0.75,
   "kil": true,
   "islakTen": true,
   "agirKapak": true,
-  "boy": 0.95
+  "boy": 1.08,
+  "sakalYogun": 0.45,
+  "yuzSekli": "net",
+  "genisBurun": true,
+  "omuzEn": 0.9,
+  "kilo": 0.85
  },
  {
   "id": "bey80",
