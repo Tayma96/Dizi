@@ -219,3 +219,14 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **Kadraj denetimi:** ilk karede ön planda bulanık kafa/saç lekesi yok; repliği söyleyen karakter kadrajda; boş buhar/duvar karesi yok (ölü kare); karakterin sırtı kadrajı kapatmaz (kamera en az ~1,5 m geride).
 - **İfade sesle uyumlu:** sinir gülüşünde yüz korku (mutlu değil); inanmazlıkta şok; acı alaycılık replik sonunda.
 - **Render:** swangle tek GPU sürecinde çalışır, `--concurrency` hızlandırmaz. Kareleri 4 ayrı `remotion render --frames=a-b --concurrency=1` sürecine böl, sonra birleştir (4 çekirdek = ~4 kat hız). Arka plan görevleri 2 saatte kesilir; uzun işleri böl.
+
+### B16 P1 ikinci inceleme (8 Aralık 2026, "tepkiler, duruşlar, animasyonlar")
+- **Yerde oturan bacak (`YerBacak`, motor):** diz ayrı çizgili top DEĞİL; diz kapağı baldırla tek parça yuvarlak üst, kaval bileğe incelir, uyluk dış kavisle baldırın arkasından taşar. Eski hâli "tahta kukla" gibiydi.
+- **Replik sırasında beden oynar:** 2 sn'den uzun replikte yalnız ağız oynamaz. En az bir el jesti (yüzü sıvazlama, ele bel, avuçla gösterme), bir baş/gövde hareketi (geri atma, omuz çevirme) ve bakış değişimi olur. Alınan karakter omzunu çevirir, burnu havada yana bakar, sonunda göz ucuyla süzer.
+- **Tepki planı 3/4:** dinleyen konuşana gövdesini yarım (%60) döner. Kamera açısını değiştirmek tek başına yetmez; 2D figür kameraya döner, `govdeYon` de değişmelidir.
+- **El pozu sıfırlanır:** "tut" (kavrama) pozu iş bitince "rahat"a döner. Yoksa sarkan el sahne boyunca yumruk/pençe kalır.
+- **Arkadan çekimde el başta kalmaz:** ön kol saçın arkasında kaldığı için el havada yumruk gibi görünür. El iner ya da plan değişir.
+- **Dokunma eylemi = kameraya dönük el:** 2D kolun derinliği yoktur. Dokunulan şey kameradan bakınca karakterin hangi yanındaysa o el uzanır, gerekirse eller yer değiştirir. Dokunuş karede açıkça görünmeli; gövde dokunulan şeyin önünü kapatmamalı.
+- **Kamera yolu engelden geçmez:** hareketli kamera anahtarları arasında sütun/duvar içine girerse tek karelik beyaz/boş kare çıkar. Yolun ortası da kontrol edilir.
+- **Sessizlik tablosu:** donmuş anı Ece'nin sırtından (saç duvarı) değil, karşı taraftan, ön planda bir amca ve arkada kapıda Ece olacak şekilde çek.
+- **Denetim:** kontak sayfası her 5 karede bir alınır (`yogun.sh`). Donuk aralık (>1,5 sn aynı poz), poz sıçraması ve havada kalan uzuv böyle bulunur.
