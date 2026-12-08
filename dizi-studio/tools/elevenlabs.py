@@ -317,7 +317,7 @@ def lines_from_episode(script):
                 emo = "notr"
             if who not in cast:
                 raise SystemExit(f"Bilinmeyen karakter: {who}")
-            out.append({"id": f"{sc['id']}_{i + 1:02d}", "who": who, "emotion": emo, "text": b["text"], "okunus": b.get("okunus"), "tags": b.get("tags", ""), "hiz": b.get("hiz"), "fx": b.get("fx"), "stab": b.get("stab")})
+            out.append({"id": f"{sc['id']}_{i + 1:02d}", "who": who, "emotion": emo, "text": b["text"], "okunus": b.get("okunus"), "tags": b.get("tags", ""), "hiz": b.get("hiz"), "fx": b.get("fx"), "stab": b.get("stab"), "agiz": b.get("agiz")})
     return out
 
 
@@ -614,6 +614,22 @@ def cmd_replikler(args):
     say(f"Toplam ≈ {int(tot * COST.get(args.model, 1.0))} kredi (model {args.model}).")
 
 
+def konusma_araliklari(path, dur, esik=-38, en_kisa=0.12):
+    """Klipteki sesli aralıklar [(başla, bit)]; dudak senkronu sessiz aralarda ağzı kapalı tutar."""
+    det = subprocess.run(["ffmpeg", "-i", path, "-af", f"silencedetect=n={esik}dB:d={en_kisa}", "-f", "null", "-"], capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", det)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", det)]
+    sessiz = list(zip(st, en + [dur] * (len(st) - len(en))))
+    segs, t = [], 0.0
+    for a, b in sessiz:
+        if a - t > 0.03:
+            segs.append((round(t, 3), round(a, 3)))
+        t = b
+    if dur - t > 0.03:
+        segs.append((round(t, 3), round(dur, 3)))
+    return segs or [(0.06, dur)]
+
+
 def cmd_ice_aktar(args):
     script = json.load(open(args.bolum, encoding="utf-8"))
     ep = script["episode"]
@@ -629,24 +645,42 @@ def cmd_ice_aktar(args):
         out_rel = f"voice/{ep}/{l['id']}.mp3"
         lead, dur = postprocess(src, os.path.join(ROOT, "public", out_rel))
         # konuşma aralığına harf uzunluğuyla orantılı kelime zamanları (Whisper ile kontrol: tools/ses_kontrol.py)
-        det = subprocess.run(["ffmpeg", "-i", os.path.join(ROOT, "public", out_rel), "-af", "silencedetect=n=-40dB:d=0.25", "-f", "null", "-"], capture_output=True, text=True).stderr
-        ends = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", det)]
-        speech_end = ends[-1] if ends and ends[-1] > dur * 0.5 else dur
+        segs = konusma_araliklari(os.path.join(ROOT, "public", out_rel), dur)
         words_txt = l["text"].split()
         lens = [max(1, len(re.sub(r"[^\w]", "", w))) for w in words_txt]
-        t, words = 0.06, []
+        toplam = sum(b - a for a, b in segs)
+
+        def gercek(u):  # konuşma zamanı (0..toplam) -> gerçek zaman; sessiz aralar atlanır
+            for a, b in segs:
+                if u <= b - a:
+                    return a + u
+                u -= b - a
+            return segs[-1][1]
+        u, words, harfler = 0.0, [], []
         for w, ln in zip(words_txt, lens):
-            d = (speech_end - 0.06) * ln / sum(lens)
-            words.append({"w": w, "start": round(t, 3), "end": round(t + d, 3)})
-            t += d
+            d = toplam * ln / sum(lens)
+            words.append({"w": w, "start": round(gercek(u + 1e-6), 3), "end": round(gercek(u + d), 3)})
+            letters = [c for c in lower_tr(w) if c in VIS]
+            for i, c in enumerate(letters):  # harfler konuşma zamanında dağıtılır: sessiz aralara harf düşmez
+                harfler.append((gercek(u + d * i / max(1, len(letters)) + 1e-6), VIS[c]))
+            harfler.append((gercek(u + d), "X"))
+            u += d
         cues = []
-        for w in words:
-            letters = [c for c in lower_tr(w["w"]) if c in VIS]
-            step = (w["end"] - w["start"]) / max(1, len(letters))
-            for i, c in enumerate(letters):
-                if not cues or cues[-1]["v"] != VIS[c]:
-                    cues.append({"t": round(w["start"] + i * step, 3), "v": VIS[c]})
-            cues.append({"t": w["end"], "v": "X"})
+        if l.get("agiz") == "kapali":
+            # vokal efekt (öğürme, kapalı ağız 'ıhım', öksürük): dudaklar kapalı ('M') ses boyunca, sessizlikte dinlenme
+            for a0, b0 in segs:
+                cues += [{"t": round(a0, 3), "v": "M"}, {"t": round(b0, 3), "v": "X"}]
+        else:
+            # cümle içi sessiz aralarda (≥0,12 sn: nefes, duraksama) ağız kapanır, sonra kaldığı harften açılır
+            for a0, b0 in zip([x[1] for x in segs[:-1]], [x[0] for x in segs[1:]]):
+                harfler.append((a0, "X"))
+            for t_c, v in sorted(harfler, key=lambda h: h[0]):
+                if cues and cues[-1]["v"] == v:
+                    continue
+                if cues and abs(cues[-1]["t"] - t_c) < 1e-3:
+                    cues[-1] = {"t": round(t_c, 3), "v": v}
+                    continue
+                cues.append({"t": round(t_c, 3), "v": v})
         manifest[l["id"]] = {"key": "ice-aktarim", "file": out_rel, "voice": "elevenlabs:mcp", "emotion": l["emotion"], "text": l["text"], "duration": round(dur, 3), "asrScore": None, "heard": None, "words": words, "mouth": cues, "kaynak": "elevenlabs-mcp"}
         n += 1
         say(f"+ {l['id']} {dur:.2f}s")

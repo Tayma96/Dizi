@@ -287,6 +287,15 @@
    "speed": 1.0
   }
  },
+ "lider_cuce724": {
+  "voice_id": "j9K9HnBcmgA6xNWqjlX0",
+  "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
+  "ad": "lider cüce (B14; Emin epic sesi, Almanca)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "mert724": {
   "voice_id": "Q5n6GDIjpN0pLOlycRFT",
   "sahip": "d15b5f11de5640f579a48f778534ee62a52ecdfa33b371a6cd4a68c22e676454",
@@ -333,6 +342,15 @@
    "speed": 1.0
   }
  },
+ "sabri_genc": {
+  "voice_id": "BNkroKARSuyiEkGFk3RC",
+  "sahip": "",
+  "ad": "Metin - Calm Narrator (genç Sabri, B16 P2; sıcak bariton)",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
  "sabri_sahte": {
   "voice_id": "MuOq11XzQTthwLhmGZ2V",
   "sahip": "9e46ff55f2d9efaf1ab7b5acbc5f3415a7280d5a01ce1b2f69c05d327fdf36d4",
@@ -373,6 +391,15 @@
   "voice_id": "rtnDjO8siSxeTEeTVczO",
   "sahip": "17a07ad7a7633c080be4e938b96e37fc2b9d0e5b7c634d43e5047b37d8539e63",
   "ad": "rtnDjO8siSxeTEeTVczO",
+  "ayar": {
+   "similarity_boost": 0.8,
+   "speed": 1.0
+  }
+ },
+ "soluk724": {
+  "voice_id": "t2OF8bTMamJQneB9gk1S",
+  "sahip": "0f72f4518c796f68cb32cf2fc34f02645c8524672cedb14ee4dfbcfe8d72616f",
+  "ad": "soluk adam (B13 gece müşterisi; baba_dg sesi)",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0
@@ -427,24 +454,6 @@
   "voice_id": "8eSMFxjAUgbRqmAkLPBt",
   "sahip": "dc06dff134bdbdd1b16741be55c3d8748ef86c3ec2622ad1281157d49c8dc110",
   "ad": "8eSMFxjAUgbRqmAkLPBt",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
- "soluk724": {
-  "voice_id": "t2OF8bTMamJQneB9gk1S",
-  "sahip": "0f72f4518c796f68cb32cf2fc34f02645c8524672cedb14ee4dfbcfe8d72616f",
-  "ad": "soluk adam (B13 gece müşterisi; baba_dg sesi)",
-  "ayar": {
-   "similarity_boost": 0.8,
-   "speed": 1.0
-  }
- },
- "lider_cuce724": {
-  "voice_id": "j9K9HnBcmgA6xNWqjlX0",
-  "sahip": "5864e5226f7b49dd6eb1815c8e324ea47deb439980e19ef4f3fa2435b9c9615f",
-  "ad": "lider cüce (B14; Emin epic sesi, Almanca)",
   "ayar": {
    "similarity_boost": 0.8,
    "speed": 1.0
