@@ -475,6 +475,7 @@ KISILER = [
     {"ad": "ED", "id": "ece_crop_etek", "boy": 1.62, "w": EDW, "q": ed, "set": "dis80", "taban": [[0, 0.15]]},
     {"ad": "E", "id": "ece_crop_etek", "boy": 1.62, "w": EW, "q": e, "set": "bakkal80"},
     {"ad": "S", "id": "sabri_genc", "boy": 1.86, "w": SW_, "q": s, "set": "bakkal80", "boyunW": BW, "taban": TABAN_S, "kesY": 0.97,
+     "isik": {"dolgu": 0.68}, "parlak": [[0, 1.3]],   # yüz buğday tonunda okunsun: gölge yüzde değil köşelerde
      "kum": {"nokta": [18, -690], "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
              "akis": [[0, 0], [R3(Z["BAM"] + 0.15), 0], [R3(Z["BAM"] + 0.5), 0.6], [R3(Z["KUM"] + 0.8), 1.0], [R3(Z["DUS"]), 0.8]], "boy": 300}},
     {"ad": "SR", "id": "sabri_genc", "boy": 1.86, "w": [[0, 0.62, 4.25]], "q": sr, "set": "bakkal80", "gor": SRGOR, "golgeYok": True,

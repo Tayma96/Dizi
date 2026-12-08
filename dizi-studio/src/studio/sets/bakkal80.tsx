@@ -24,7 +24,7 @@ const O = "#2a1a12";
 const RX = 2.8, RZ = 4.2, TAV = 3.0;
 const DX1 = -2.1, DX2 = -0.2, DZ = 9.4, DTAV = 2.6;   // depo
 const KX1 = -1.6, KX2 = -0.7, KH = 2.05;              // depo kapısı
-const AMPUL: V3 = [0.6, 2.45, 2.1];
+const AMPUL: V3 = [1.1, 2.45, 2.45];   // tezgâhın üstünde: Sabri ve tezgâha yaslanan müşteri aynı ampulle aydınlanır (ten tonları tutarlı)
 const YAZI = "Georgia, 'Times New Roman', serif";
 
 type C = Kamera2D;

@@ -10,7 +10,7 @@
  *          flas [[r,0..1]] (sıcak patlama ışığı), ekran?: [{ tip, ... }] (ön plan insert çizimleri: "sise" | "anahtarlik"), gren?, vinyet? } },
  *   set: varsayılan set; <set adı>: { set parametreleri (sets/*.tsx) }
  *   kisiler: [{ ad, id, boy, w [[T,x,z]], q (karakter anahtarları), kesY?, gor [[T,0|1]], dEk? (derinlik payı), set?,
- *              karanlik [[T,0..1]], isik? (KarakterIsik kısmi), golgeYok?,
+ *              karanlik [[T,0..1]], parlak [[T,çarpan]] (CSS brightness, ışık haritasından önce), isik? (KarakterIsik kısmi), golgeYok?,
  *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
  *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
  *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
@@ -164,6 +164,9 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       d = Math.min(...cam.map((v) => c.d(...v))) - 0.002;
     }
     const kar = kf1(o.karanlik, T, 0);
+    // kişi parlaklığı (ışık haritasından önce): uzak/arka ışıktaki yüz ten tonunu korusun (1 = değişmez)
+    const pk = kf1(o.parlak, T, 1);
+    if (Math.abs(pk - 1) > 0.005) filt = `${filt ?? ""} brightness(${pk.toFixed(3)})`.trim();
     ogeler.push({
       d,
       n: (
