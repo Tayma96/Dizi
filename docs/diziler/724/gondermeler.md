@@ -5,4 +5,4 @@ Kurallar: her gönderme kullanıcının yazdığı gibi AYNEN kaydedilir; nerede
 
 | # | Gönderme (aynen) | Tarih | Kullanıldı |
 |---|---|---|---|
-| 1 | Baaşşımla beraber abi başşımlar beraber | 8 Ara 2026 | — |
+| 1 | Baaşşımla beraber abi başşımlar beraber | 8 Ara 2026 | B16 P2 (genç Sabri: "başşımla beraber ablam başşımla beraber") |

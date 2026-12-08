@@ -36,3 +36,14 @@ Ece hamamdan çıkar apar topar "nereye düştük lan öyle" der. Etrafa bakar, 
 - **Mekân: "7/24 Cin Bakkal"** (marketin 80'ler hâli). Ece tabelayı görür: "Cin mi? Şaşırtmadı." (kullanıcı repliği, konum onayı bekliyor).
 - **Bakkal: Sabri'nin 20 yaşındaki yakışıklı hâli** (dizinin "Sabri Abi ne saklıyor?" sorusuna bağ).
 - Kalan parçalar 2D katmanlı derinlik (parallax) ile; 3D mekân yok (render 3–4 kat uzamıştı).
+
+## Parça 2 — kullanıcının metni (aynen, 8 Aralık 2026) · DURUM: HAZIRDA (korku unsuru eklenecek)
+Kullanıcı: P1'deki "vay fay mı" esprisini kendisi kırpacak.
+
+2. Parçada ece yürür cin bakkalın önüne gelir(önceki bölümlerde dıştan çekilmişi vardı onun adını cin bakkal olarak değişip etrafını 80lere döndürde uğraşma).(3d renderle uğraşma 2d çiz güzel kamera açısıyla 3d gibi hissettir, 0.5 saniye olursa daha da hızlı olsun kare başına)
+Ece bakkalı görünce tuhaf şekilde şaşırmış duyguyla:"cin mi bakkal?" Der, Klasik sabri abi işte dercesine "Eeh be abi şaşırtmadın."  Dedikten sonra bakkala girer. Bakkalda 20li yaşlardaki sabri vardır yakışıklıdır boylu poslu, ece yavaşça sabri abinin gençliğini görür "ohh maşallah" der hayrancasına, "selaamm, sabri abi burda mı?" Der cilveli şekilde, sabri:"buyur abla ne istersin?" Ece:"abla deme lazım olur(ıhım diye tıksırır)" der cilveli.
+Sabri öhöm diye öksürerek "sabri benim abla." Der. Ece kusar gibi öğürür.  "Su alıyım ben su" der. Sabri:"başşımla beraber ablam başşımla beraber"der sokak satıcısı gibi ş'leri vurgulayıp sağ elini kalbine götürüp başını yana aşağı doğru eyerek (mahalle abisi esnafı gibi). "İğrençsin abiii" der ece kendi kendine.
+
+(Hazırda kalsın, korku unsuru eklememız lazım buralarda artık.çok durağan olcak yoksa)
+
+Teknik kararlar (kullanıcı): mekân = önceki bölümlerdeki market dış çekimi (`src/studio/sets/market724dis.tsx`), tabela "Cin Bakkal", çevre 80'ler; 3D YOK, 2D + kamera açısıyla derinlik; hedef kare başı ≤0,5 sn.
