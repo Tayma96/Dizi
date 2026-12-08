@@ -198,8 +198,8 @@ for i in range(5):
     t = Z["E_06"] + 0.3 + 0.55 * i
     A(e, "elR", t, 170 + 18 * (i % 2), -600 + 25 * ((i + 1) % 2))
 A(e, "bak", Z["E_06"], 0.0, 0.05, 0.0)
-EW += [[R3(Z["E_06"] + 0.05), *EES], [R3(Z["SLAP"] - 0.05), *ETOK]]
-e["yuru"].append([R3(Z["E_06"] + 0.05), R3(Z["SLAP"] - 0.05)])
+EW += [[R3(Z["E_06"] - 0.4), *EES], [R3(Z["SLAP"] - 0.05), *ETOK]]
+e["yuru"].append([R3(Z["E_06"] - 0.4), R3(Z["SLAP"] - 0.05)])
 # göbek: sağ avuç aşağı ileri -> "şlap" -> eli yanmış gibi çeker, silkeler
 A(e, "elR", Z["SLAP"] - 0.35, 200, -560); A(e, "elR", Z["SLAP"], 225, -480); A(e, "elR", Z["SLAP"] + 0.12, 220, -490)
 H.jest(e, "elR", Z["Y_02"] + 0.15, [220, -490], [210, -660], sure=0.18, hazirlik=0.0)
@@ -418,14 +418,24 @@ A(eq, "egil", Z["AVUC"], 9); A(eq, "egil", Z["AVUC"] + 0.5, 15); A(eq, "bak", Z[
 # pan figürleri
 kq80 = H.karakter("kareli80", dogal=0, otur=[[0, 999]], tutL=[[0, "gazete"]], tutR=[[0, "gazete"]], elL=[[0, -90, -600]], elR=[[0, 90, -600]])
 A(kq80, "govdeYon", 0, 200); A(kq80, "duygu", 0, "dusunceli"); A(kq80, "bak", 0, 0, -0.4, 0)
+A(kq80, "elR", SP + 0.9, 90, -600); A(kq80, "elR", SP + 1.15, -20, -640); A(kq80, "elR", SP + 1.45, 90, -600)   # sayfa çevirir
+A(kq80, "bak", SP + 1.6, 0.4, -0.1, 0.2); A(kq80, "bak", SP + 2.4, 0, -0.4, 0)                                  # gazetenin üstünden süzer
 pq = H.karakter("perma80", dogal=0)
 A(pq, "govdeYon", 0, -90); A(pq, "duygu", 0, "notr")
+# pan figürleri donmuş heykel değil (B16 P1 inceleme): yürür, sayfa çevirir, gazete sallar, pencereden takip eder
+pq["dogal"] = 1; pq["yuru"] = [[R3(SP - 0.4), R3(SP + 3.6)]]
+A(pq, "bak", 0, 0, 0, 0); A(pq, "bak", SP + 1.2, 0.5, 0.0, 0.25)
 cq = H.karakter("simitci80", dogal=0, tutR=[[0, "simitTabla"]], elR=[[0, 60, -920]], elL=[[0, -128, -436]])
 A(cq, "govdeYon", 0, 90); A(cq, "duygu", 0, "notr")
+cq["dogal"] = 1; cq["yuru"] = [[R3(SP - 0.6), R3(SP + 3.6)]]
 zq = H.karakter("gazeteci80", dogal=0, tutL=[[0, "gazete"]], elL=[[0, -150, -560]])
 A(zq, "govdeYon", 0, 20); A(zq, "duygu", 0, "mutlu")
+zq["dogal"] = 1
+for i in range(4):
+    A(zq, "elL", SP + 0.3 + 0.7 * i, -150, -560); A(zq, "elL", SP + 0.6 + 0.7 * i, -175, -760)   # gazeteyi havada sallar
 w8 = H.karakter("teyze80b", dogal=1, elL=[[0, -170, -560]], elR=[[0, 170, -560]])
 A(w8, "govdeYon", 0, 160); A(w8, "duygu", 0, "supheli"); A(w8, "bak", 0, -0.2, -0.3, -0.1)
+A(w8, "bak", SP + 2.0, -0.2, -0.3, -0.1); A(w8, "bak", SP + 2.5, 0.25, -0.35, 0.12); A(w8, "egil", SP + 2.0, 0); A(w8, "egil", SP + 2.6, 8)   # pencereden eğilip takip eder
 
 def el_kaydir(q_, dy):
     """rig groundShift telafisi: el hedefleri ayak kökenine göre; gövde oturuşta/diz çökmede aşağı iner -> eller de inmeli"""
@@ -482,8 +492,8 @@ KISILER = [
     {"ad": "G2", "id": "genc80b", "boy": 1.72, "w": [[0, -3.15, 3.55]], "q": g2, "set": "sokak"},
     {"ad": "N", "id": "esnaf80", "boy": 1.7, "w": [[0, *ESN]], "q": eq, "set": "sokak"},
     {"ad": "KR", "id": "kareli80", "boy": 1.72, "w": [[0, -7.4, -4.35]], "q": kq80, "set": "sokak"},
-    {"ad": "P", "id": "perma80", "boy": 1.6, "w": [[0, -1.6, -4.05], [SP + 4.5, 1.4, -4.05]], "q": pq, "set": "sokak"},
-    {"ad": "SM", "id": "simitci80", "boy": 1.68, "w": [[0, -1.2, -3.75], [SP + 4.5, -4.4, -3.75]], "q": cq, "set": "sokak"},
+    {"ad": "P", "id": "perma80", "boy": 1.6, "w": [[0, -1.6, -4.05], [SP - 0.4, -1.6, -4.05], [SP + 3.6, 1.0, -4.05]], "q": pq, "set": "sokak"},
+    {"ad": "SM", "id": "simitci80", "boy": 1.68, "w": [[0, -1.0, -3.75], [SP - 0.6, -1.0, -3.75], [SP + 3.6, -3.8, -3.75]], "q": cq, "set": "sokak"},
     {"ad": "Ç", "id": "gazeteci80", "boy": 1.3, "w": [[0, 6.8, -3.6]], "q": zq, "set": "sokak"},
     {"ad": "W", "id": "teyze80b", "boy": 1.56, "w": [[0, 6.0, 5.25]], "q": w8, "taban": [[0, 2.35]], "kesY": 3.22, "set": "sokak"},
 ]
