@@ -1,0 +1,198 @@
+{
+ "series": "724",
+ "seriesTitle": "7/24",
+ "episode": "724-17-p2-ses",
+ "episodeNo": 16,
+ "title": "B16 P2 replikleri (Cin Bakkal; MCP ile üretim)",
+ "not": "Yalnız ses içe aktarımı için asgari liste (P1 724-17-ses düzeni). Sahne id'leri çekim senaryosu b16-p2-senaryo.md S1-S4; 'vurus' = senaryodaki vuruş no ve süre penceresi. Sesler: ece724 = Nazlı (o9DOmAyPjfFu8AfoFAnM), sabri_genc = Metin (BNkroKARSuyiEkGFk3RC), lider_cuce724 = Emin epic (j9K9HnBcmgA6xNWqjlX0). Model eleven_v4. text = altyazı/dudak metni (kullanıcı replikleri harfi harfine); okunus = yalnız seslendirmeye giden okuma (aynı kelimeler, yalnız noktalama/uzatma). tags = gönderilen ses etiketleri. agiz=kapali: vokal efekt, dudak senkronu kapalı ağız. altyazi_tr: Almanca repliğin Türkçe altyazısı. take = seçilen çekim (takes/).",
+ "scenes": [
+  {
+   "id": "S1",
+   "set": "market724dis",
+   "time": "aksam",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "3 (0:04-0:06)",
+     "emotion": "notr",
+     "text": "cin mi bakkal?",
+     "okunus": "cin... mi bakkal?",
+     "tags": "[puzzled, half-whispered, disbelieving, to herself]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "4 (0:06-0:09)",
+     "emotion": "alayci",
+     "text": "Eeh be abi şaşırtmadın.",
+     "okunus": "Eeeh be abi... şaşırtmadın.",
+     "tags": "[exhales through nose, weary, wry smile]"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "set": "bakkal80ic",
+   "time": "aksam",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "7 (0:14-0:17)",
+     "emotion": "notr",
+     "text": "ohh maşallah",
+     "okunus": "ohhh... maşallah",
+     "tags": "[breathy, low, admiring, to herself]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "8 (0:17-0:20)",
+     "emotion": "mutlu",
+     "text": "selaamm, sabri abi burda mı?",
+     "okunus": "selaaammm, sabri abi burda mı?",
+     "tags": "[flirty, sing-song]"
+    },
+    {
+     "type": "line",
+     "who": "sabri_genc",
+     "vurus": "9 (0:20-0:22)",
+     "emotion": "notr",
+     "text": "buyur abla ne istersin?",
+     "okunus": "buyur... abla, ne istersin?",
+     "tags": "[warm young shopkeeper, tiny hesitation]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "10 (0:22-0:24,3)",
+     "emotion": "mutlu",
+     "text": "abla deme lazım olur",
+     "okunus": "abla deme... lazım olur",
+     "tags": "[flirty, slow, teasing]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "10 sonu (0:24,3-0:25)",
+     "emotion": "notr",
+     "text": "ıhım",
+     "okunus": "Ihım.",
+     "tags": "[coy little throat clear, mouth closed]",
+     "agiz": "kapali"
+    },
+    {
+     "type": "line",
+     "who": "sabri_genc",
+     "vurus": "11 (0:25-0:28)",
+     "emotion": "notr",
+     "text": "öhöm sabri benim abla.",
+     "okunus": "[short cough] Öhöm. [flatly] Sabri benim abla.",
+     "tags": ""
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "12 (0:28,5-0:30,5)",
+     "emotion": "notr",
+     "text": "öğğ öğk",
+     "okunus": "Hmmk... hhmmgk!",
+     "tags": "[gagging, dry heave twice, mouth closed]",
+     "agiz": "kapali",
+     "altyazi_yok": true
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "13 (0:30,5-0:32)",
+     "emotion": "notr",
+     "text": "Su alıyım ben su",
+     "okunus": "Su alıyım ben, su.",
+     "tags": "[flustered, quick, changing the subject]"
+    },
+    {
+     "type": "line",
+     "who": "sabri_genc",
+     "vurus": "14 (0:32-0:35,5)",
+     "emotion": "mutlu",
+     "text": "başşımla beraber ablam başşımla beraber",
+     "okunus": "Başşşımla beraber ablam... başşşımla... beraber.",
+     "tags": "[old-style street vendor, drawn-out sh, slowing down]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "15 (0:35,5-0:37)",
+     "emotion": "notr",
+     "text": "İğrençsin abiii",
+     "okunus": "İğrençsin abiiii",
+     "tags": "[muttering through teeth, rising and cracking at the end]"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "set": "bakkal80ic",
+   "time": "aksam",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "19 (0:45,5-0:46,5)",
+     "emotion": "notr",
+     "text": "Hığaaannneeööğğ",
+     "okunus": "Hığaaannneeööğğ!",
+     "tags": "[sharp terrified gasp, reflex scream, choking]"
+    },
+    {
+     "type": "line",
+     "who": "sabri_genc",
+     "vurus": "20 (0:46,5-0:48)",
+     "emotion": "mutlu",
+     "text": "Açayım mı ablam?",
+     "tags": "[warm, helpful, as if nothing happened]"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "set": "bakkal80ic",
+   "time": "aksam",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "who": "sabri_genc",
+     "vurus": "28 (1:09-1:11)",
+     "emotion": "notr",
+     "text": "Kapı çalınır bi kere.",
+     "okunus": "[sighs] Kapı çalınır bi kere.",
+     "tags": "[weary shopkeeper]"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "vurus": "32 (1:18-1:21)",
+     "emotion": "korkmus",
+     "text": "saygılar efendim.",
+     "okunus": "[gulps] saygılar... efendim.",
+     "tags": "[trembling, polite, last word almost whispered]"
+    },
+    {
+     "type": "line",
+     "who": "lider_cuce724",
+     "vurus": "34 sonrası, parça sonu C (~3-4 sn)",
+     "emotion": "bagiriyor",
+     "text": "Der Schlüssel! Ins Lager! JETZT! Komm!",
+     "okunus": "Der Schlüssel! ... Ins Lager! ... JETZT! ... Komm!",
+     "altyazi_tr": "Anahtar! Depoya! HEMEN! Gel!",
+     "tags": "[German, fervent, ambitious, hammering each word]"
+    }
+   ]
+  }
+ ]
+}
