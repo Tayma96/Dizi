@@ -47,3 +47,17 @@ Sabri öhöm diye öksürerek "sabri benim abla." Der. Ece kusar gibi öğürür
 (Hazırda kalsın, korku unsuru eklememız lazım buralarda artık.çok durağan olcak yoksa)
 
 Teknik kararlar (kullanıcı): mekân = önceki bölümlerdeki market dış çekimi (`src/studio/sets/market724dis.tsx`), tabela "Cin Bakkal", çevre 80'ler; 3D YOK, 2D + kamera açısıyla derinlik; hedef kare başı ≤0,5 sn.
+
+## Parça 2 — korku unsuru (kullanıcı, aynen, 8 Aralık 2026) · DURUM: ÜRETİME GİRDİ
+Bunlar olur ama aşırı belli edecek şekilde yapmamak lazım, 3. Belki biraz belli  edilebilir,  ışıklar gidip geldikten sonra sabrinin boynu uzayarak başı eceye kadar uzanıyor, ufak bir jumpscare olabilir,
+Sonra depodan takırtı gelsin sabri ve ece depoya göz ucuyla baksın dikkat oraya gitsin, depo kapısı pat diye sonuna kadar açılsın esrarengiz şekilde, yavaştan belli olmaya baslasın kapının arkasında sağdan ve soldan paralel şekilde cüceler kralın geçiş yolu gibi dizilmiş olsun ortaya dönüş şekilde, ortadan da yavaş yavaş lider cüce(adolf hitler cüce) yürüyerek gelsin elleri arkada birleştirmiş kendinden emin.
+Belinden tabancasını çıkarıp sabriyi vursun.
+Ece korkarak:" saygılar efendim." Desin.
+Cüce marketin anahtarını uzatıp eceyi depoya çağırsın.
+
+1-10 bölümler arasındaki o kaliteyi istiyorum,  3d muhabbetlerine girme. Geçmişteki ve şimdiki motor sayesinde token tasarrufları yap.
+Senarist yardımcısı ve ses yönetmenini devreye sok; hisler, tepkiler, ağızlar ve aklıma gelmeyen tüm alanlarda iyice kusursuz iş çıkarılmasını sağlasın artık hataya tahammülüm kalmadı.
+Görüntü yönetmenide bunlara dikkat etsin.
+Herkes için doğaçlama serbest.
+
+Onaylanan korku fikirleri (Claude önerisi, kullanıcı: "olur ama aşırı belli etmeden"): (1) buzdolabı camında yaşlı Sabri yansıması — ince, bir anlık; (2) "başşımla beraber"de fazla eğilen baş + çıtırtı — ince; (3) bulanık/kumlu su + ışık gidip gelme — biraz belli; ardından boyun uzaması jumpscare (kullanıcı).
