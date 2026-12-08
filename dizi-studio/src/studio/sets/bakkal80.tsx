@@ -242,8 +242,8 @@ export const bakkal80: SetFn = (c, T, f, p) => {
       let i = 0;
       while (x < 2.68) {
         const tip = (r * 7 + i * 3) % 5;
-        const w = tip === 0 ? 0.11 : tip === 1 ? 0.08 : tip === 2 ? 0.13 : 0.09;
-        const h = tip === 0 ? 0.24 : tip === 1 ? 0.18 : tip === 2 ? 0.16 : tip === 3 ? 0.27 : 0.12;
+        const w = 0.8 * (tip === 0 ? 0.11 : tip === 1 ? 0.08 : tip === 2 ? 0.13 : 0.09);   // gerçek ölçek (çay paketi ~9 cm)
+        const h = 0.8 * (tip === 0 ? 0.24 : tip === 1 ? 0.18 : tip === 2 ? 0.16 : tip === 3 ? 0.27 : 0.12);
         const renk = URUN_RENK[(r * 3 + i * 5) % URUN_RENK.length];
         const z1 = RZ - 0.28;
         if (tip === 1 || tip === 4) {
@@ -258,10 +258,10 @@ export const bakkal80: SetFn = (c, T, f, p) => {
             </g>
           ), `u${r}${i}`));
         } else {
-          raf.push(<g key={`u${r}${i}`}>{Kutu(c, x, x + w, y, y + h, z1, z1 + 0.18, { tum: renk, ust: "#e8dcc0" }, 1.4)}</g>);
+          raf.push(<g key={`u${r}${i}`}>{Kutu(c, x, x + w, y, y + h, z1, z1 + 0.14, { tum: renk, ust: "#e8dcc0" }, 1.2)}</g>);
           if (tip === 0) raf.push(Dz(c, [x + w, y + h * 0.7, z1 - 0.002], ARKA_U, ASAGI, <g><rect x={0} y={0} width={w * 100} height={h * 22} fill="#f2e6c0" /><text x={w * 50} y={h * 17} textAnchor="middle" fontFamily={YAZI} fontWeight={700} fontSize={h * 16} fill="#5a1a10">ÇAY</text></g>, `ut${r}${i}`));
         }
-        x += w + 0.025;
+        x += w + 0.018;
         i++;
       }
     });
@@ -464,11 +464,11 @@ export const bakkal80: SetFn = (c, T, f, p) => {
   // ================================================================ IŞIK
   const kay: Isik2D[] = [];
   const tit = amp * (0.96 + 0.04 * Math.sin(T * 47) * Math.sin(T * 13));
-  kay.push({ tur: "nokta", p: ampul, r: 3.4, guc: 1.0 * tit });
+  kay.push({ tur: "nokta", p: ampul, r: 3.0, guc: 1.05 * tit });
   kay.push({ tur: "nokta", p: [ampul[0], 0.2, ampul[2]], r: 2.6, guc: 0.55 * tit, elips: 0.5 });
   // vitrinden soğuk akşam dolgusu
-  kay.push({ tur: "poli", pts: [[0.2, 0.85, 0.05], [2.5, 0.85, 0.05], [2.7, 0.0, 1.6], [0.0, 0.0, 1.6]], guc: 0.35, bulanik: 30 });
-  kay.push({ tur: "poli", pts: [[-1.2, 0, 0.05], [-0.3, 0, 0.05], [0.0, 0, 1.4], [-1.4, 0, 1.4]], guc: 0.3, bulanik: 30 });
+  kay.push({ tur: "poli", pts: [[0.2, 0.85, 0.05], [2.5, 0.85, 0.05], [2.7, 0.0, 1.6], [0.0, 0.0, 1.6]], guc: 0.22, bulanik: 30 });
+  kay.push({ tur: "poli", pts: [[-1.2, 0, 0.05], [-0.3, 0, 0.05], [0.0, 0, 1.4], [-1.4, 0, 1.4]], guc: 0.18, bulanik: 30 });
   if (ileri[1] < 0.35) kay.push({ tur: "poli", pts: [[-12, -1, -8], [12, -1, -8], [12, 12, -8], [-12, 12, -8]], guc: 1, bulanik: 6 });
   // buzdolabı iç ışığı (soğuk); kapı açıkken önüne düşer
   // kamera buzdolabının içindeyse iç ışık kadrajı kaplar (beyaz patlama): yalnız ağızdan odaya düşen soğuk ışık kalır
@@ -483,7 +483,7 @@ export const bakkal80: SetFn = (c, T, f, p) => {
     kay.push({ tur: "poli", pts: [[-1.9, 0, DZ - 0.01], [-0.42, 0, DZ - 0.01], [-0.42, 1.7, DZ - 0.01], [-1.9, 1.7, DZ - 0.01]], guc: 0.85 * g, bulanik: 14 });
     kay.push({ tur: "poli", pts: [[KX1, 0, RZ], [KX2, 0, RZ], [KX2, KH, RZ], [KX1, KH, RZ], [-1.9, 0, DZ], [-0.42, 0, DZ], [-0.42, 1.7, DZ], [-1.9, 1.7, DZ]], guc: 0.75 * g, bulanik: 14, zarf: true });
   }
-  const karanlik = Math.max(0, (0.42 + 0.5 * (1 - amp)) * (1 - namlu));
+  const karanlik = Math.max(0, (0.53 + 0.42 * (1 - amp)) * (1 - namlu));
   const parlama: React.ReactNode[] = [];
   // ampul halesi
   {
@@ -518,11 +518,11 @@ export const bakkal80: SetFn = (c, T, f, p) => {
     arka: <g>{arka}</g>,
     nesneler: nes,
     on,
-    isik: { karanlik, renk: amp > 0.3 ? "#1a1420" : "#0c1220", kaynaklar: kay },
+    isik: { karanlik, renk: amp > 0.3 ? "#1c130e" : "#0c1220", kaynaklar: kay },
     parlama: <g>{parlama}</g>,
     karakter: {
       hazir: acikIsik
-        ? { anahtar: { renk: "#fff0d8", guc: 0.55, yumusak: 1.4, genis: 0.9, golge: "#7a5a3a" }, dolgu: 0.55, kenar: { aci: -100, renk: "#c8daff", guc: 0.2 }, sekme: { aci: 90, renk: "#c8a878", guc: 0.25 }, hacim: 0.25, ortam: "#e8dcc4" }
+        ? { anahtar: { renk: "#ffe8cc", guc: 0.62, yumusak: 1.3, genis: 0.85, golge: "#6a4a2e" }, dolgu: 0.42, kenar: { aci: -100, renk: "#c8daff", guc: 0.2 }, sekme: { aci: 90, renk: "#c8a878", guc: 0.25 }, hacim: 0.25, ortam: "#e8dcc4" }
         : { anahtar: { renk: "#d8ecff", guc: 0.5, yumusak: 1.2, genis: 0.8, golge: "#2a3448" }, dolgu: 0.2, kenar: { aci: -90, renk: "#dff0ff", guc: 0.5 }, hacim: 0.4, ortam: "#5a6a84" },
       anahtar: () => (acikIsik ? ampul : [0.5, 1.2, 3.4]),
       golge: (w) => {

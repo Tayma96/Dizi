@@ -97,6 +97,7 @@ KURGU, PLAN = [], {}
 def plan(ad, t, **kw):
     KURGU.append([R3(t), ad])
     kw.setdefault("set", "bakkal80")
+    if kw["set"] == "bakkal80": kw.setdefault("vinyet", 0.62)   # tek ampul: köşeler karanlık
     PLAN[ad] = kw
 
 
@@ -171,7 +172,7 @@ EW += [[R3(Z["YAS"]), *EI1], [t2, *EYS]]
 e["yuru"].append([R3(Z["YAS"]), t2])
 A(e, "govdeYon", Z["YAS"], 180); A(e, "govdeYon", t2, YON_E_S - 15)
 A(e, "egil", t2 - 0.1, 0); A(e, "egil", t2 + 0.25, 7)
-H.jest(e, "elR", t2 - 0.15, H.GEVSEK_R, [150, -545], sure=0.25)
+H.jest(e, "elR", t2 - 0.15, H.GEVSEK_R, list(H.BEL_R), sure=0.3); A(e, "dirsekDisR", t2 - 0.15, 0); A(e, "dirsekDisR", t2 + 0.2, 0.7)
 A(e, "elPozR", t2 - 0.15, "rahat")
 H.jest(e, "elL", Z["S2_02"] + 0.35, H.GEVSEK_L, [-95, -760], sure=0.3)
 A(e, "elPozL", Z["S2_02"] + 0.35, "acik")
@@ -187,7 +188,7 @@ A(e, "goz", Z["DONAR"] + 0.15, 0); A(e, "goz", Z["DONAR"] + 0.25, -0.2)
 A(e, "egil", Z["S2_07"] - 0.05, 7); A(e, "egil", Z["S2_07"] + 0.25, 12); A(e, "egil", Z["S2_07"] + 0.6, 9); A(e, "egil", Z["S2_07"] + 0.9, 13); A(e, "egil", Z["S2_07"] + 1.5, 6)
 H.jest(e, "elL", Z["S2_07"] - 0.1, H.GEVSEK_L, [-25, -650], sure=0.18)
 A(e, "elPozL", Z["S2_07"] - 0.1, "acik")
-A(e, "elR", Z["S2_07"] - 0.1, 150, -545); A(e, "elR", Z["S2_07"] + 0.3, 120, -480)
+A(e, "elR", Z["S2_07"] - 0.1, *H.BEL_R); A(e, "elR", Z["S2_07"] + 0.3, 120, -480); A(e, "dirsekDisR", Z["S2_07"] - 0.1, 0.7); A(e, "dirsekDisR", Z["S2_07"] + 0.3, 0.2)
 A(e, "yanak", Z["S2_07"], 0); A(e, "yanak", Z["S2_07"] + 0.15, 0.5); A(e, "yanak", Z["S2_07"] + 0.5, 0.2); A(e, "yanak", Z["S2_07"] + 0.75, 0.5); A(e, "yanak", Z["S2_07"] + 1.3, 0)
 # "Su alıyım": hızla döner, eliyle buzdolabını gösterir, yürür
 A(e, "elL", Z["S2_08"], -25, -650); H.jest(e, "elL", Z["S2_08"] + 0.05, [-25, -650], [-230, -600], sure=0.2)
@@ -322,7 +323,7 @@ s["yuru"] = [[t_s1, R3(t_s1 + 0.9)]]
 A(s, "govdeYon", t_s1 + 0.9, YON_S_E)
 # "Sabri abi" lafında takılma: yarım saniye kırpmadan bakış (supheli), sonra esnaf gülümsemesi
 sab = Z["S2_02"] + W["S2_02"]["sabri"][0]
-A(s, "duygu", sab, "mutlu"); A(s, "duygu", sab + 0.1, "supheli")
+A(s, "duygu", sab, "mutlu"); A(s, "duygu", sab + 0.1, "supheli"); A(s, "duygu", sab + 0.6, "mutlu")
 A(s, "duygu", Z["S2_03"] + 0.15, "mutlu")
 A(s, "tilt", Z["S2_03"] + 0.2, 0); A(s, "tilt", Z["S2_03"] + 0.6, 3); A(s, "tilt", Z["S2_03"] + 2.2, 0)
 H.jest(s, "elR", Z["S2_03"] + 0.3, H.GEVSEK_R, [170, -560], sure=0.3); A(s, "elPozR", Z["S2_03"] + 0.3, "acik")
@@ -517,16 +518,16 @@ plan("I7", Z["POV"], kam=[K2(Z["POV"], *kam(*POVP, SB0[0] - 0.15, 0.95, SB0[1], 
 CE7 = cerb(EI1, 2400, 180 + 180 + 35, fov=34, yuzY=640)
 plan("I7b", Z["EYO"], kam=[K2(Z["EYO"], *CE7), K2(Z["YAS"], CE7[0], CE7[1], CE7[2] + 0.05, *CE7[3:])], elde=0.25, bgBlur=[[0, 1.5]], kisiBlur={"S": [[0, 2]]})
 # 8: iki kişilik, derinlikte (ön/güney-doğu: Sabri solda arkada, Ece sağda önde)
-C8 = B((1.25, 1.55, 0.15), [ebas(EYS, 1.38), sbas(SB1)], pay=0.27, yuzY=720, fov_max=72)
+C8 = B((1.4, 1.55, 0.75), [ebas(EYS, 1.38), sbas(SB1)], pay=0.2, yuzY=700, fov_max=72)
 plan("I8", R3(Z["YAS"] + 0.3), kam=[K2(Z["YAS"] + 0.3, *C8), K2(Z["TAKIL"], C8[0] + 0.03, C8[1], C8[2] + 0.12, *C8[3:])], elde=0.25)
 # 9: karşı çekim, Ece'nin sağ omzu üstünden Sabri (takılma + "buyur abla")
 u = ((SB1[0] - EYS[0]) / 1.55, (SB1[1] - EYS[1]) / 1.55)
 nn = (u[1], -u[0])
 OSC = (EYS[0] - 0.62 * u[0] + 0.17 * nn[0], 1.56, EYS[1] - 0.62 * u[1] + 0.17 * nn[1])
-OS = B(OSC, [sbas(SB1, 1.66)], fov=32, yuzY=640)
-plan("I9", Z["TAKIL"], kam=[K2(Z["TAKIL"], *OS), K2(Z["S2_04"], OS[0] + 0.03, OS[1], OS[2] + 0.06, *OS[3:])], elde=0.25, kisiBlur={"E": [[0, 2.5]]})
+OS = B(OSC, [sbas(SB1, 1.66)], fov=34, yuzY=660)
+plan("I9", Z["TAKIL"], kam=[K2(Z["TAKIL"], *OS), K2(Z["S2_04"], OS[0] + 0.03, OS[1], OS[2] + 0.06, *OS[3:])], elde=0.25, kisiBlur={"E": [[0, 2.5]]}, bgBlur=[[0, 2.0]])
 # 10: Ece yakın-orta, 3/4 (Sabri'nin tarafından)
-CE10 = kam(1.95, 1.55, 2.6, EYS[0], 1.42, EYS[1], 32)
+CE10 = B((1.95, 1.52, 2.6), [(EYS[0] + 0.05, 1.5, EYS[1] - 0.05)], fov=42, yuzY=680)
 plan("I10", R3(Z["S2_04"] - 0.1), kam=[K2(Z["S2_04"] - 0.1, *CE10), K2(Z["S2_06"] - 0.3, CE10[0] - 0.03, CE10[1], CE10[2] - 0.05, *CE10[3:])], elde=0.25, kisiBlur={"S": [[0, 3]]}, bgBlur=[[0, 1.2]])
 # 11: Sabri orta; buzdolabı camı sağ üçte birde (yaşlı yansıma 4 kare); Ece kadrajın sağ kenarında bulanık
 C11 = B((1.15, 1.6, 0.6), [sbas(SB1, 1.6), (0.55, 1.15, 3.5)], pay=0.2, yuzY=760)
