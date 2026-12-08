@@ -125,17 +125,31 @@ export const SirtBas: React.FC<{ look: Look; skin: string }> = ({ look, skin }) 
       <ellipse cx={200} cy={200} rx={88} ry={108} fill={skin} stroke={OUT} strokeWidth={SW} />
       {/* arkadan çene/sakal/bıyık görünmez: alt yüz bölgesi ense teniyle örtülür (sakal hilali sızmasın) */}
       <path d="M 108 220 Q 112 330 200 336 Q 288 330 292 220 Z" fill={skin} />
+      {/* ense: başın alt çizgisi çene gibi okunmasın; kafatası boyna geniş bir enseyle iner (B16 P1 inceleme) */}
+      <path d="M 128 250 Q 150 300 160 352 L 240 352 Q 250 300 272 250 Z" fill={skin} />
+      <path d="M 132 262 Q 152 304 160 352 M 268 262 Q 248 304 240 352" stroke={OUT} strokeWidth={SW} fill="none" strokeLinecap="round" />
+      <path d="M 186 300 Q 200 306 214 300" stroke="#00000022" strokeWidth={4} fill="none" />
       {st === "bald" ? <ellipse cx={176} cy={150} rx={30} ry={18} fill="#ffffff" opacity={0.22} /> : null}
-      {st === "balding" ? (
+      {st === "balding" && !look.sapka ? (
         <g>
-          <path d="M 114 190 Q 118 268 200 286 Q 282 268 286 190 Q 280 232 200 244 Q 120 232 114 190 Z" fill={hc} stroke={OUT} strokeWidth={3} />
+          {/* kel: arkadan kulaktan kulağa YATAY saç bandı (gülümseme hilali değil; o arkadan bakınca sakallı yüz gibi okunuyordu) */}
+          <path d="M 112 176 Q 200 196 288 176 L 290 232 Q 200 256 110 232 Z" fill={hc} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <g stroke={hs} strokeWidth={3} opacity={0.5}>
+            {[130, 152, 174, 196, 218, 240, 262].map((x) => <path key={x} d={`M ${x} ${188 + Math.abs(x - 200) * -0.05} l 2 30`} />)}
+          </g>
           <ellipse cx={186} cy={140} rx={34} ry={20} fill="#ffffff" opacity={0.2} />
         </g>
       ) : null}
-      {st !== "bald" && st !== "balding" && !uzun ? (
+      {/* şapkalı kel/seyrek: şapka tepeyi örter, arkada brimin altından enseye kadar saç görünür (bant tek başına göz bağı gibi duruyordu) */}
+      {(st !== "bald" && st !== "balding" && !uzun) || (st === "balding" && look.sapka) ? (
         <g>
           <path d="M 112 196 Q 104 92 200 90 Q 296 92 288 196 Q 286 262 236 286 Q 200 276 164 286 Q 114 262 112 196 Z" fill={hc} stroke={OUT} strokeWidth={SW} />
           <path d="M 150 120 Q 200 104 250 120" stroke={hs} strokeWidth={5} fill="none" opacity={0.6} />
+          {/* arkadan saç dokusu: ense kesimine inen tel çizgileri (açık/beyaz saç ten gibi okunmasın) */}
+          <g stroke={hs} strokeWidth={4} fill="none" opacity={0.9} strokeLinecap="round">
+            {[128, 150, 172, 194, 216, 238, 260].map((x, n) => <path key={x} d={`M ${x + (x - 200) * 0.1} ${150 + (n % 2) * 14} Q ${x} ${215} ${x + (200 - x) * 0.12} ${268 - Math.abs(x - 200) * 0.25}`} />)}
+          </g>
+          <path d="M 120 236 Q 200 300 280 236" stroke={OUT} strokeWidth={3} fill="none" opacity={0.25} />
         </g>
       ) : null}
       {uzun ? (

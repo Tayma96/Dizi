@@ -391,8 +391,15 @@ TW = [[0, -6.0, 4.05], [R3(Z["B_01"] + 0.5), -6.0, 4.05], [R3(Z["T_01"] + 0.25),
 tq["yuru"] = [[R3(Z["B_01"] + 0.5), R3(Z["T_01"] + 0.25)]]
 A(tq, "govdeYon", 0, -90); A(tq, "govdeYon", Z["T_01"] + 0.25, -90); A(tq, "govdeYon", Z["T_01"] + 0.6, -25)   # durunca Ece'ye 3/4 döner (profilde kol yatay kırılıyordu)
 A(tq, "duygu", 0, "igrenmis")
-A(tq, "elR", 0, 128, -436); A(tq, "elR", Z["T_01"] + 0.2, 128, -436); A(tq, "elR", Z["T_01"] + 0.55, -20, -420); A(tq, "elL", Z["T_01"] + 0.3, -122, -430)         # çanta yanda sarkık kalır (göğse çekme yan dönüşte kolu yatay kırıyordu)
+A(tq, "elR", 0, 128, -436); A(tq, "elR", Z["T_01"] + 0.2, 128, -436); A(tq, "elL", Z["T_01"] + 0.3, -122, -430)         # çanta yanda sarkık kalır (göğse çekme yan dönüşte kolu yatay kırıyordu)
 A(tq, "egil", Z["T_01"] + 0.2, 0); A(tq, "egil", Z["T_01"] + 0.7, -5)
+T1, TD = Z["T_01"], DUR["T_01"]
+A(tq, "elR", T1 + 0.8, 35, -590); A(tq, "elPozR", T1 + 0.8, "acik")          # eli yakasında
+for k_, v_ in enumerate((-6, 6, -5, 4)):
+    A(tq, "tilt", T1 + 0.9 + 0.22 * k_, v_)                                                                         # cık cık: baş iki yana
+A(tq, "tilt", T1 + 1.9, 0)
+A(tq, "elR", T1 + TD * 0.5, 35, -590); A(tq, "elR", T1 + TD * 0.62, 170, -590)                                     # "kızım": avuç Ece'ye
+A(tq, "elR", T1 + TD + 0.4, 170, -590); A(tq, "elR", T1 + TD + 0.8, 128, -436); A(tq, "elPozR", T1 + TD + 0.8, "rahat")
 A(tq, "bak", Z["T_01"] + 0.6, 0.0, -0.3, 0); A(tq, "bak", Z["T_01"] + 1.4, 0.0, 0.05, 0)
 # gençler
 gq = H.karakter("genc80", dogal=1)
@@ -409,11 +416,26 @@ A(eq, "govdeYon", 0, H.govde_yon(ESN, (0.5, 2.5)))
 A(eq, "duygu", 0, "notr"); A(eq, "goz", 0, 0.4)
 for i in range(int((SON - Z["SOKAK"]) / 0.9)):
     tt = Z["SOKAK"] + 0.9 * i
+    if Z["S_01"] - 0.6 < tt < Z["ARA"]:
+        continue                                                            # konuşurken tespih durur, el jest yapar
     A(eq, "elR", tt, 128, -436); A(eq, "elR", tt + 0.45, 136, -456)
 A(eq, "govdeYon", Z["E_10"] + 0.2, H.govde_yon(ESN, (0.5, 2.5))); A(eq, "govdeYon", Z["E_10"] + 0.7, H.govde_yon(ESN, (SE2[0] + 1.0, SE2[1])))
 A(eq, "goz", Z["E_10"] + 0.3, 0.4); A(eq, "goz", Z["E_10"] + 0.45, 0)
 A(eq, "duygu", Z["S_01"], "dusunceli")
 A(eq, "egil", Z["S_01"], 0); A(eq, "egil", Z["S_01"] + 0.4, 9); A(eq, "tilt", Z["S_01"], 0); A(eq, "tilt", Z["S_01"] + 0.4, -8)
+# "Efendim? Vay... fay mı? O ne demek kızım, Rumca mı?": avucunu kulağına siper eder, gözlerini kısar; "o ne demek"te tespihli eli
+# avuç yukarı Ece'ye açılır; "Rumca mı"da omuzlar kalkar, iki avuç açık, baş yana (B16 P1 inceleme: 4 sn donuk vesikalık yerine)
+S1, SD = Z["S_01"], DUR["S_01"]
+H.jest(eq, "elL", S1 + 0.05, [-128, -436], [-130, -705], sure=0.3); A(eq, "elPozL", S1 + 0.05, "acik")
+A(eq, "gozKis", S1, 0, 0); A(eq, "gozKis", S1 + 0.3, 0.5, 0.5); A(eq, "gozKis", S1 + SD * 0.4, 0.5, 0.5); A(eq, "gozKis", S1 + SD * 0.45, 0, 0)
+A(eq, "duygu", S1 + SD * 0.25, "saskin"); A(eq, "duygu", S1 + SD * 0.5, "dusunceli")
+A(eq, "elL", S1 + SD * 0.42, -130, -705); A(eq, "elL", S1 + SD * 0.55, -128, -436)
+A(eq, "elR", S1 + SD * 0.4, 128, -436); A(eq, "elR", S1 + SD * 0.55, 200, -600); A(eq, "elPozR", S1 + SD * 0.55, "acik")
+A(eq, "elL", S1 + SD * 0.72, -128, -436); A(eq, "elL", S1 + SD * 0.82, -195, -590)
+A(eq, "omuzDus", S1 + SD * 0.7, 0); A(eq, "omuzDus", S1 + SD * 0.82, -0.7); A(eq, "omuzDus", S1 + SD + 0.3, 0)
+A(eq, "tilt", S1 + SD * 0.75, -8); A(eq, "tilt", S1 + SD * 0.9, 6); A(eq, "tilt", S1 + SD + 0.3, 0)
+A(eq, "elR", S1 + SD + 0.25, 200, -600); A(eq, "elR", S1 + SD + 0.6, 128, -436); A(eq, "elL", S1 + SD + 0.3, -195, -590); A(eq, "elL", S1 + SD + 0.65, -128, -436)
+A(eq, "elPozR", S1 + SD + 0.6, "rahat"); A(eq, "elPozL", S1 + SD + 0.65, "rahat")
 A(eq, "egil", Z["AVUC"], 9); A(eq, "egil", Z["AVUC"] + 0.5, 15); A(eq, "bak", Z["AVUC"], 0, -0.5, 0)
 # pan figürleri
 kq80 = H.karakter("kareli80", dogal=0, otur=[[0, 999]], tutL=[[0, "gazete"]], tutR=[[0, "gazete"]], elL=[[0, -90, -600]], elR=[[0, 90, -600]])
@@ -661,7 +683,7 @@ plan("SOGUK", R3(Z["G_01"] + 1.35), set="sokak", kam=[K2(Z["G_01"] + 1.35, *CGE)
 CN = kam(0.9, 1.5, 1.45, 2.6, 1.2, 4.3, 44)
 # WIFI: Ece kadrajda (eskisi boş duvara bakıyordu): esnafa yürüyen Ece yandan izlenir (yan takip, 3/4)
 plan("WIFI", R3(Z["E_10"] - 0.4), set="sokak", kam=[K2(Z["E_10"] - 0.4, *kam(-1.4, 1.5, 2.4, 0.6, 1.2, 3.95, 42)), K2(Z["S_01"], *kam(-0.6, 1.5, 2.5, 1.6, 1.2, 4.05, 42))], elde=0.35)
-CN2 = cer(ESN, 1.2, "orta", H.govde_yon(ESN, (SE2[0] + 1.0, SE2[1])) + 180 - 30, fov=38, yuzY=640)
+CN2 = cer(ESN, 1.2, "orta", H.govde_yon(ESN, (SE2[0] + 1.0, SE2[1])) + 180 - 50, fov=36, yuzY=660)
 plan("ESNAF", R3(Z["S_01"] - 0.05), set="sokak", kam=[K2(Z["S_01"] - 0.05, *CN2), K2(Z["ARA"], CN2[0] + 0.04, CN2[1], CN2[2] + 0.04, *CN2[3:])], elde=0.25, kisiBlur={"O": [[0, 2]]})
 # K1: Ece yakın-orta (arar), avuç insert, yutkunur; esnaf eğilir
 EK1 = (SE2[0] + 1.0, SE2[1] + 0.02)
