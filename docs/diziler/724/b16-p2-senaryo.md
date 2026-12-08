@@ -41,7 +41,7 @@ Hedef süre: **~88 sn**. Görüntü: 2D katmanlı derinlik (parallax), 3D yok.
 | 16 | 0:37–0:40 | — | Cam şişe su alır (uydurma etiket "Kaynak Suyu" **[D]**), ışığa kaldırır: su **bulanık**, dipte kum, yavaş girdapla çöker. Ece `supheli`, sonra kendi avucuna bakar (P1 kumu) **[D]**. Yutkunur. | Şişe yakın (Ece'nin gözü şişenin arkasında, bulanık) | Kumun cama sürtmesi, çok kısık hışırtı | [M] |
 | 17 | 0:40–0:41 | — | Ampul titrer; Ece gözüyle yukarı bakar (baş sabit). | Yakın-orta, alttan | "vızz-tık" | |
 | 18 | 0:41–0:45,5 | — | **KORKU 3:** ışık 4 kez söner-yanar (karanlık aralar 6–10 kare). Her yanışta Ece'nin omzu üstünden, arka planda Sabri'nin başı biraz daha yakın; boyun tezgâhtan S kıvrımıyla uzamış. Yüz hep aynı esnaf gülümsemesi, göz kırpmaz. Ece nefesini tutarak yavaşça döner (göz→baş). | Ece yakın-orta, sabit kamera (kıpırtısızlık gerilimi taşır) | Karanlıkta yalnız buzdolabı motoru; her yanışta ampul "tık". Müzik YOK, radyo cızırtıyla kısılır **[D]** | [KR] |
-| 19 | 0:45,5–0:46,5 | ECE: "Hassiktir!" **[D]** | Son yanış: Sabri'nin başı yüzünün 15 cm yanında. Ece yarım sıçrar, şişeyi göğsüne bastırır (`dehset`). Çığlık değil, tek nefeste. | Aynı ölçek değil: iki baş yan yana, sıkı iki kişilik | Ece'nin keskin nefesi; jumpscare "patlama" sesi YOK, yalnız ampulün tam yanma vızıltısı | [KR] jumpscare |
+| 19 | 0:45,5–0:46,5 | ECE: **"Hığaaannneeööğğ"** (kullanıcı: refleks; korkudan "hııoğğ" ile "anne" birleşir) | Son yanış: Sabri'nin başı yüzünün 15 cm yanında. Ece yarım sıçrar, şişeyi göğsüne bastırır (`dehset`). Tek nefeste, içe çekilen nefesle başlayıp "anne"ye kırılan, kontrolsüz refleks ses. | Aynı ölçek değil: iki baş yan yana, sıkı iki kişilik | Ece'nin keskin nefesi; jumpscare "patlama" sesi YOK, yalnız ampulün tam yanma vızıltısı | [KR] jumpscare |
 | 20 | 0:46,5–0:48 | SABRİ (baş, burnunun dibinde): "Açayım mı ablam?" **[D]** | Dümdüz, yardımsever esnaf (`mutlu`). | Aynı kare, 1 sn tutulur | — | [G] korku→saçma |
 | 21 | 0:48–0:51 | — | Işık sabitlenir. KESME: Sabri tezgâhın arkasında, boyu normal; **şişe onun elinde** **[D]**. Tezgâh kenarındaki açacakla açar (kurulumun ödemesi), şişeyi tezgâha koyar, eliyle "buyur" işareti. Ece kendi boş ellerine bakar (`sok`), sonra P1'deki kafa darbesine dokunur (halüsinasyon mu?) **[D]**. | Geniş, yandan (eksen) | "pıss" kapak, şişenin tezgâha "tok" | [M] |
 | 22 | 0:51–0:53 | — | Ece ağzını açar, nefes alır, bir şey diyecek… | Ece orta | — | |
@@ -75,7 +75,8 @@ Hedef süre: **~88 sn**. Görüntü: 2D katmanlı derinlik (parallax), 3D yok.
 - **"başşımla beraber ablam başşımla beraber"** (Sabri): sokak satıcısı, ş'ler uzatılır ("başşşımla"), ikinci tekrarda ritim yavaşlar (fazla eğilen başla eşleşir). Mahalle abisi esnaf.
 - **"İğrençsin abiii"** (Ece): dişlerin arasından, kendi kendine; "abiii" yükselip kırılır.
 - **"saygılar efendim."** (Ece): korkmuş, titrek, kibarlığa sığınan; önce yutkunma, "efendim" neredeyse fısıltı.
-- [D] replikler: "Hassiktir!" (tek nefes, yarı fısıltı-yarı haykırış) · "Açayım mı ablam?" (normal, sıcak, hiçbir şey olmamış gibi) · "Kapı çalınır bi kere." (bıkkın esnaf, iç çekişle).
+- **"Hığaaannneeööğğ"** (Ece, kullanıcı): içe çekilen keskin nefesle "hı" başlar, "aaannne" ağlamaklı yükselir, "eööğğ" gırtlakta öğürür gibi düşer; ~1 sn, refleks, oyunculuk değil.
+- [D] replikler: "Açayım mı ablam?" (normal, sıcak, hiçbir şey olmamış gibi) · "Kapı çalınır bi kere." (bıkkın esnaf, iç çekişle).
 
 ## Lider cüce
 Sözsüz (varsayılan). Bütün etkiyi duruş, yavaşlık ve tabanca/anahtar jesti taşır. Gerçek nutuk, ideoloji, selam, gamalı haç yok (B14'teki selam bu parçada TEKRARLANMAZ). Seçenek: anahtarı uzatırken tek kelime Almanca **"Komm."** **[D]** (altyazı: "Gel.").
@@ -97,7 +98,7 @@ Sözsüz (varsayılan). Bütün etkiyi duruş, yavaşlık ve tabanca/anahtar jes
 4. Yaşlı yansımada buzdolabı motoru "tık"ı; öğürmeye Sabri'nin kırgın tepkisi.
 5. Buzdolabı içinden çekim, soğuk buhar; Sabri'nin başının geç düzelmesi.
 6. "Kaynak Suyu" etiketi; Ece'nin avucuna bakması; radyonun cızırtıyla kısılması.
-7. Replik: "Hassiktir!" (bölümün tek küfrü).
+7. ~~"Hassiktir!"~~ kullanıcı reddetti (önceki 5 bölümde vardı); yerine kullanıcının "Hığaaannneeööğğ" refleks sesi.
 8. Replik: "Açayım mı ablam?"; şişenin bir anda Sabri'nin elinde olması; açacak ödemesi; Ece'nin kafa darbesine dokunması.
 9. Sabri'nin depoya "biliyormuş gibi" yorgun bakışı; takvim yapraklarının savrulması; damla sesi.
 10. Lider girişi B14 miting sahnesinin sinematik diliyle (kullanıcı notu, 8 Aralık): zifiri karanlık + tek sert ışık sütunu + ışıkta toz + alçak açı + sessizlik → ani eylem; yeni fikirler: önce duvara düşen dev gölge, sonra minicik lider (karşıtlık esprisi); gölgede tabancanın iri görünmesi; namlu alevinde bir karelik cüce yüzleri. Cücelerin lider geçerken eğilmesi; uzun yürüyüş + Sabri'nin saate bakması + Ece'nin şişeyi bırakması.
@@ -111,3 +112,9 @@ Mevcut: `market724dis` (tabela metni değişir), Ece, B14 cüceleri + lider (`cu
 ## Kullanıcıya karar noktaları (en fazla 2)
 1. **Sabri'nin "ölümü":** kan yerine **kum akması** (P1 avuç kumu + bulanık su ile bağlanır, sonraki bölüme gizem bırakır) mı, yoksa kum olmadan klasik çizgi film düşüşü mü?
 2. **Parça sonu:** A (anahtara uzanan el), B (yerde yalnız kum ve gömlek) ya da C ("Komm." + yansımada el sallayan yaşlı Sabri)?
+
+## Kullanıcı kararları (8 Aralık 2026)
+1. Jumpscare tepkisi: **"Hığaaannneeööğğ"** (kullanıcının sesi; korkunun "hııoğğ"u ile "anne" birleşir, refleks). "Hassiktir!" çıkarıldı.
+2. Sabri'nin ölümü: **delikten kum akar** (kan yok).
+3. Parça sonu: **C**. Lider, B14'teki gibi **heyecanlı, hırslı, yüksek sesli, vurgulu Almanca** kısa bir çağrı yapar (yalnız anahtar/depo/"gel" üstüne; ideoloji, gerçek nutuk alıntısı, selam, gamalı haç YOK; altyazıda Türkçesi). Ardından buzdolabı camında yaşlı Sabri el sallar. **Bu bölüm sonu değil, parça sonu:** kapanış "final" gibi olmaz (müzik çözülmez, karartma kısa; P3 depodan devam eder).
+   - [D] Almanca çağrı taslağı (ses yönetmeni son hâlini verir, ~3–4 sn): "Der Schlüssel! ... Das Lager! ... JETZT! Komm!" (altyazı: "Anahtar! ... Depo! ... HEMEN! Gel!").
