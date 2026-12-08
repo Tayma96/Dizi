@@ -46,10 +46,11 @@ Z["KALK"] = R3(Z["E_03"] + DUR["E_03"] + 0.15)
 Z["Y_01"] = R3(Z["KALK"] + 0.45)
 Z["KAPI"] = R3(Z["KALK"] + 1.35)                  # omuz üstü kapıya
 Z["YUR1"] = R3(Z["KALK"] + 0.85)                  # kapıya yürür
-Z["IT"] = R3(Z["YUR1"] + 2.45)                    # kapıyı iter
+Z["IT"] = R3(Z["YUR1"] + 2.5)                    # kapıyı iter
 Z["SALON"] = R3(Z["IT"] + 0.2)
 Z["TAS1"] = R3(Z["SALON"] + 0.35)
 Z["E_04"] = R3(Z["SALON"] + 1.15)
+Z["ESIK"] = R3(Z["E_04"] + 0.35)
 Z["DON1"] = R3(Z["E_04"] + DUR["E_04"] + 0.1)     # kese donar (ses)
 KAP = R3(Z["DON1"] + 0.12)                        # keseleyen döner, kapanmaya başlar (açılışta görülen an)
 Z["CUT1"] = Z["DON1"]                             # tas amca gözünü açar
@@ -121,7 +122,7 @@ e = H.karakter("ece_crop_etek", mk=H.MK_ECE, islak=[[0, 1.0], [Z["SOKAK"], 1.0],
 EW = [[0, *EL0], [Z["YUR1"], *EL0]]
 A(e, "govdeYon", 0, 0)
 # yatıyor -> TOK'ta doğrulur (yerde oturuş) -> kurnaya tutunup kalkar
-A(e, "yat", 0, 84); A(e, "yat", Z["TOKP"], 84); A(e, "yat", Z["TOK"] - 0.04, 6); A(e, "yat", Z["TOK"] + 0.06, -4); A(e, "yat", Z["TOK"] + 0.25, 0)
+A(e, "egil", 0, -38); A(e, "egil", Z["TOKP"] + 0.05, -38); A(e, "egil", Z["TOK"] - 0.04, -6); A(e, "egil", Z["TOK"] + 0.05, -12)   # sırtüstüden doğrulur, başı kurnaya
 A(e, "yerOtur", 0, 1); A(e, "yerOtur", Z["KALK"] + 0.1, 1); A(e, "yerOtur", Z["KALK"] + 0.75, 0)
 A(e, "duygu", 0, "baygin"); A(e, "duygu", Z["GOZ"], "dehset"); A(e, "duygu", Z["TOK"], "aci"); A(e, "duygu", Z["KAN"] + 0.2, "korkmus")
 A(e, "duygu", Z["KALK"] + 0.4, "supheli"); A(e, "duygu", Z["SALON"] + 0.4, "dusunceli"); A(e, "duygu", Z["REAK"], "yorgun")
@@ -143,15 +144,15 @@ A(e, "elL", Z["KALK"], -105, -800); A(e, "elL", Z["KALK"] + 0.25, -70, -770)    
 A(e, "elR", Z["KALK"], 70, -640); A(e, "elR", Z["KALK"] + 0.3, 250, -560); A(e, "elR", Z["KALK"] + 0.8, *GEV_R)   # kurnaya dayanıp kalkar
 A(e, "elPozR", Z["KALK"] + 0.8, "rahat")
 A(e, "tilt", 0, -9); A(e, "tilt", Z["GOZ"], -9); A(e, "tilt", Z["GOZ"] + 0.15, 4); A(e, "tilt", Z["E_01"] + 0.2, -3); A(e, "tilt", Z["E_01"] + 0.6, 3)
-A(e, "egil", Z["TOK"] + 0.1, 0); A(e, "egil", Z["TOK"] + 0.4, 14); A(e, "egil", Z["E_02"] + 1.4, 8); A(e, "egil", Z["E_02"] + 2.2, 13)  # öne kapanır, sallanır
+A(e, "egil", Z["TOK"] + 0.12, -4); A(e, "egil", Z["TOK"] + 0.45, 14); A(e, "egil", Z["E_02"] + 1.4, 8); A(e, "egil", Z["E_02"] + 2.2, 13)  # öne kapanır, sallanır
 A(e, "egil", Z["KALK"] + 0.2, 6); A(e, "egil", Z["KALK"] + 0.8, 0)
 # sendeleme (azalarak): kalkış, eşik
 for t0, g in ((Z["KALK"] + 0.75, 1.0), (Z["SALON"] + 0.1, 0.6)):
     A(e, "sendeleK", t0, 0); A(e, "sendeleK", t0 + 0.35 * g + 0.2, 0.5 * g); A(e, "sendeleK", t0 + 0.9, 0)
 # kapıya yürüyüş, kapıyı itme (sağ el ileri), eşiğe adım
-EW += [[R3(Z["YUR1"] + 0.3), EL0[0] - 0.02, EL0[1] - 0.12], [R3(Z["IT"] - 0.05), *EKAP], [R3(Z["IT"] + 0.45), *EKAP], [R3(Z["E_04"] + 0.1), *EES]]
+EW += [[R3(Z["YUR1"] + 0.3), EL0[0] - 0.02, EL0[1] - 0.2], [R3(Z["IT"] - 0.05), *EKAP], [R3(Z["IT"] + 0.45), *EKAP], [R3(Z["ESIK"]), *EES]]
 A(e, "yuru", Z["YUR1"], Z["IT"] - 0.05) if False else None
-e["yuru"] = [[R3(Z["YUR1"]), R3(Z["IT"] - 0.05)], [R3(Z["IT"] + 0.45), R3(Z["E_04"] + 0.1)]]
+e["yuru"] = [[R3(Z["YUR1"]), R3(Z["IT"] - 0.05)], [R3(Z["IT"] + 0.45), R3(Z["ESIK"])]]
 H.jest(e, "elR", Z["IT"] - 0.3, GEV_R, [150, -640], sure=0.25)
 A(e, "elPozR", Z["IT"] - 0.3, "acik"); A(e, "elPozR", Z["IT"] + 0.6, "rahat"); A(e, "elR", Z["IT"] + 0.6, *GEV_R)
 A(e, "elL", Z["IT"] + 0.6, -70, -770)
@@ -215,7 +216,7 @@ A(o, "elR", Z["E_09"] + 0.25, 98, -800); A(o, "elR", Z["E_09"] + 0.75, *GEV_R)  
 A(o, "nefes", 0, 1.8); A(o, "nefes", Z["E_09"], 1.0)
 A(o, "bak", 0, 0, 0.1, 0); A(o, "bak", Z["E_08"], 0.1, 0.05, 0.03)
 # yaşlı bey (sağdan gelir): Ece ona döner (göz -> baş -> gövde), utanır, kollarını kavuşturur
-BEYW = (1.25, 3.95)
+BEYW = (1.05, 3.4)
 H.don(o, Z["B_01"] - 0.2, (0.1, 0.05, 0.03), (-0.5, 0.05, -0.25), sure=0.35)
 A(o, "govdeYon", Z["B_01"] + 0.1, 0); A(o, "govdeYon", Z["B_01"] + 0.6, -70)
 A(o, "bak", Z["B_01"] + 0.6, 0.0, 0.1, 0)
@@ -397,6 +398,17 @@ A(zq, "govdeYon", 0, 20); A(zq, "duygu", 0, "mutlu")
 w8 = H.karakter("teyze80b", dogal=1, elL=[[0, -170, -560]], elR=[[0, 170, -560]])
 A(w8, "govdeYon", 0, 160); A(w8, "duygu", 0, "supheli"); A(w8, "bak", 0, -0.2, -0.3, -0.1)
 
+def el_kaydir(q_, dy):
+    """rig groundShift telafisi: el hedefleri ayak kökenine göre; gövde oturuşta/diz çökmede aşağı iner -> eller de inmeli"""
+    for k_ in ("elL", "elR"):
+        q_[k_] = [[r_[0], r_[1], round(r_[2] + dy(r_[0]), 1)] for r_ in q_.get(k_, [])]
+
+
+def _yo(t):
+    a_, b_ = Z["KALK"] + 0.1, Z["KALK"] + 0.75
+    return 345 if t <= a_ else 0 if t >= b_ else 345 * (b_ - t) / (b_ - a_)
+
+
 # konuşma ağızları (hikâye zamanı = r)
 SAHIP = {"E": [e, o], "K": [kq], "Y": [yq], "B": [bq], "T": [tq], "G": [gq], "S": [eq], "C": [zq]}
 for ad, r in LINES:
@@ -410,6 +422,9 @@ H.dinle(bq, [(Z["T_01"], SON)], tohum=19)
 H.dinle(eq, [(Z["E_10"], Z["S_01"])], tohum=20)
 for q_ in (e, o, kq, yq, sq, bq, tq, gq, g2, eq, kq80, pq, cq, zq, w8):
     H.bitir(q_)
+el_kaydir(e, _yo)
+el_kaydir(sq, lambda t: 345)
+el_kaydir(kq, lambda t: 185)
 
 # ---------------------------------------------------------------- ÜST (tepeden) ECE: havuz -> hamam geçişinde ekranda SABİT kalır
 eu = H.karakter("ece_crop_etek", mk=H.MK_ECE, sacDagin=1.0, dogal=0, elL=[[0, -300, -330]], elR=[[0, 320, -310]], islak=[[0, 1]])
@@ -426,7 +441,7 @@ CAM_UST = [-0.6, 1.22, 5.95, 0.0, -89.5, 0.0, 50.0]   # halvet: aynı ölçek, a
 
 # ---------------------------------------------------------------- KİŞİLER
 KISILER = [
-    {"ad": "E", "id": "ece_crop_etek", "boy": 1.62, "w": EW, "q": e, "gor": EGOR, "set": "hamam", "yat": e.pop("yat")},
+    {"ad": "E", "id": "ece_crop_etek", "boy": 1.62, "w": EW, "q": e, "gor": EGOR, "set": "hamam"},
     {"ad": "EU", "id": "ece_crop_etek", "boy": 1.62, "w": [[0, 0, 0]], "q": eu, "set": "yok"},
     {"ad": "K", "id": "amca_kese", "boy": 1.7, "w": [[0, *KW]], "q": kq, "taban": [[0, 0.45]], "set": "hamam"},
     {"ad": "Y", "id": "amca_yatan", "boy": 1.68, "w": [[0, *YW]], "q": yq, "taban": [[0, 0.62]], "yat": YYAT, "set": "hamam"},
@@ -484,8 +499,8 @@ GERISAR = [[0, 0], [R3(Z["GERI"] - 0.04), 0], [R3(Z["GERI"] + 0.06), 1], [R3(Z["
 
 # AÇILIŞ: keseleyenin omzunun üstünden (sırtı flu), Ece eşikte net
 fK = (-math.sin(math.radians(YON_K)), -math.cos(math.radians(YON_K)))     # keseleyenin baktığı yön
-oc = (KW[0] - 0.75 * fK[0] + 0.3 * fK[1], KW[1] - 0.75 * fK[1] - 0.3 * fK[0])
-plan("OPEN1", 0, kam=[K2(0, *kam(oc[0], 1.42, oc[1], EES[0], 1.42, EES[1], 34)), K2(0.55, *kam(oc[0] + 0.03, 1.42, oc[1] + 0.05, EES[0], 1.44, EES[1], 33))],
+oc = (KW[0] - 1.35 * fK[0] + 0.32 * fK[1], KW[1] - 1.35 * fK[1] - 0.32 * fK[0])
+plan("OPEN1", 0, kam=[K2(0, *kam(oc[0], 1.62, oc[1], EES[0], 1.3, EES[1], 30)), K2(0.55, *kam(oc[0] + 0.03, 1.62, oc[1] + 0.05, EES[0], 1.32, EES[1], 29))],
      kisiBlur={"K": [[0, 7]]}, elde=0.25)
 CK = cer(KW, 1.08, "orta", YON_K + 180 - 32, fov=36, yuzY=640, taban=0.45)
 plan("OPEN2", Z["OPEN2"], kam=[K2(Z["OPEN2"], *CK), K2(Z["GERI"], CK[0] + 0.08 * math.sin(math.radians(YON_K)), CK[1], CK[2] + 0.08 * math.cos(math.radians(YON_K)), *CK[3:])],
@@ -517,7 +532,7 @@ plan("KALK", Z["KALK"], kam=[K2(Z["KALK"], *CKK), K2(Z["KAPI"], CKK[0], CKK[1] +
 plan("KAPI", Z["KAPI"], kam=[K2(Z["KAPI"], *kam(EL0[0] + 0.35, 1.55, EL0[1] + 0.75, EKAP[0], 1.2, 4.1, 40)), K2(Z["IT"], *kam(EKAP[0] + 0.3, 1.58, EKAP[1] + 0.95, EKAP[0], 1.3, 3.0, 42))],
      elde=0.4, kisiler=["E"], kisiBlur={"E": [[0, 1.5]]})
 # SALON: genişin içinde Ece'nin sırtı (kadraj kenarında); kimse görmedi
-CS = kam(EKAP[0] + 0.55, 1.7, EKAP[1] + 1.25, 0.2, 0.75, -0.6, 50)
+CS = kam(-0.72, 1.7, 5.95, -0.3, 0.8, -1.0, 48)
 plan("SALON", Z["SALON"], kam=[K2(Z["SALON"], *CS), K2(Z["E_04"], CS[0] - 0.05, CS[1], CS[2] - 0.35, *CS[3:])], elde=0.25)
 # E_04: yakın orta, eşikte, yüzünde sıcak ışık
 CE = cer(EES, 1.5, "orta", 180 + 20, fov=38, yuzY=650)
@@ -525,12 +540,12 @@ plan("E04", R3(Z["E_04"] - 0.05), kam=[K2(Z["E_04"] - 0.05, *CE), K2(Z["DON1"], 
 # sesler tek tek kesilir
 CSY = cer(SW, 0.95, "yakin", YON_S + 180 - 25, fov=38, yuzY=640)
 plan("CUT1", Z["CUT1"], kam=[K2(Z["CUT1"], *CSY)], elde=0.15, kisiler=["S"])
-CY = kam(YW[0] - 0.9, 1.35, YW[1] + 1.15, YW[0] - 0.85, 0.75, YW[1] - 0.1, 36)
+CY = kam(YW[0] - 0.5, 1.75, YW[1] + 2.0, YW[0] - 0.5, 0.75, YW[1], 36)
 plan("CUT2", Z["CUT2"], kam=[K2(Z["CUT2"], *CY)], elde=0.12, kisiler=["Y", "K"], kisiBlur={"K": [[0, 6]]})
 KUR0 = (-4.2 + 0.16, -1.0)
-plan("CUT3", Z["CUT3"], kam=[K2(Z["CUT3"], *kam(KUR0[0] + 0.85, 0.95, KUR0[1] + 0.25, KUR0[0] + 0.05, 0.8, KUR0[1], 30))], elde=0.1, kisiler=["S"], kisiBlur={"S": [[0, 3]]})
+plan("CUT3", Z["CUT3"], kam=[K2(Z["CUT3"], *kam(KUR0[0] + 0.85, 0.95, KUR0[1] + 0.25, KUR0[0] + 0.05, 0.8, KUR0[1], 30))], elde=0.1, kisiler=[])
 # SESSİZLİK: geniş, Ece'nin ıslak sırtı ön planda; üç amca bakıyor
-CW = kam(EES[0] + 0.25, 1.62, EES[1] + 0.85, 0.0, 0.85, -0.2, 46)
+CW = kam(-0.85, 1.65, 5.15, -0.1, 0.85, -0.6, 46)
 plan("SESSIZ", Z["SESSIZ"], kam=[K2(Z["SESSIZ"], *CW), K2(Z["BAKIS"], CW[0] + 0.02, CW[1], CW[2] - 0.12, *CW[3:])], elde=0.0)
 # keseleyen: orta (kapanmış), arkada flu tas amca
 CK2 = cer(KW, 1.08, "orta", YON_K + 180 + 8, fov=36, yuzY=640, taban=0.45)
@@ -557,7 +572,7 @@ for i in range(5):
     PK.append(K2(t, *cer(w, 1.5, "genis_orta", 180 + 28, fov=40, yuzY=600)))
 plan("E06", R3(Z["E_06"] - 0.05), kam=PK, elde=0.35)
 # göbek: orta iki kişi (Ece + yatan), yandan
-CG = kam(ETOK[0] + 1.6, 1.25, ETOK[1] + 0.9, ETOK[0] - 0.2, 0.95, ETOK[1] - 0.45, 40)
+CG = kam(ETOK[0] + 2.5, 1.45, ETOK[1] + 1.5, ETOK[0] - 0.2, 0.95, ETOK[1] - 0.45, 40)
 plan("SLAP", R3(Z["SLAP"] - 0.25), kam=[K2(Z["SLAP"] - 0.25, *CG), K2(Z["KAC"], CG[0] - 0.05, CG[1], CG[2] - 0.08, *CG[3:])], elde=0.3, sars=[[0, 0], [R3(Z["SLAP"]), 0], [R3(Z["SLAP"] + 0.02), 0.6], [R3(Z["SLAP"] + 0.2), 0]])
 # kaçış: geniş, çıkış kapısı; kapı kapanır, buhar savrulur -> pan keseleyene
 CKC = kam(-1.6, 1.7, -0.9, 1.0, 1.15, 4.0, 50)
@@ -597,12 +612,12 @@ plan("TEYZE", R3(Z["T_01"] - 0.05), set="sokak", kam=[K2(Z["T_01"] - 0.05, *kam(
 CO2 = cer(SE2, 1.5, "yakin", 60 + 180 - 25, fov=36, yuzY=650)
 plan("OFKE", R3(Z["T_01"] + 2.35), set="sokak", kam=[K2(Z["T_01"] + 2.35, *CO2)], elde=0.3, bgBlur=[[0, 1.2]])
 # genç: arkada fısıldar (Ece'nin omzunun üstünden, gençler net)
-CG1 = kam(SE2[0] + 0.55, 1.55, SE2[1] + 0.35, -2.85, 1.55, 3.45, 34)
+CG1 = kam(-1.25, 1.6, 2.3, -2.85, 1.5, 3.5, 34)
 plan("GENC", R3(Z["G_01"] + 0.05), set="sokak", kam=[K2(Z["G_01"] + 0.05, *CG1)], elde=0.3, kisiBlur={"O": [[0, 5]], "T": [[0, 4]]})
-CGE = cer(SE2, 1.5, "yakin", 60 + 180 + 30, fov=36, yuzY=650)
+CGE = cer(SE2, 1.5, "yakin", 60 + 180 - 5, fov=36, yuzY=650)
 plan("SOGUK", R3(Z["G_01"] + 1.35), set="sokak", kam=[K2(Z["G_01"] + 1.35, *CGE)], elde=0.25, bgBlur=[[0, 1.2]])
 # esnaf: Ece adım atar (3/4), esnaf orta
-CN = kam(1.6, 1.45, 1.8, 3.4, 1.15, 4.4, 42)
+CN = kam(0.9, 1.5, 1.45, 2.6, 1.2, 4.3, 44)
 plan("WIFI", R3(Z["E_10"] - 0.4), set="sokak", kam=[K2(Z["E_10"] - 0.4, *CN), K2(Z["S_01"], CN[0] + 0.3, CN[1], CN[2] + 0.1, *CN[3:])], elde=0.35)
 CN2 = cer(ESN, 1.2, "orta", H.govde_yon(ESN, (SE2[0] + 1.0, SE2[1])) + 180 - 30, fov=38, yuzY=640)
 plan("ESNAF", R3(Z["S_01"] - 0.05), set="sokak", kam=[K2(Z["S_01"] - 0.05, *CN2), K2(Z["ARA"], CN2[0] + 0.04, CN2[1], CN2[2] + 0.04, *CN2[3:])], elde=0.25, kisiBlur={"O": [[0, 2]]})
