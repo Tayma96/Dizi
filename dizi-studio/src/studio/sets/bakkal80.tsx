@@ -336,11 +336,24 @@ export const bakkal80: SetFn = (c, T, f, p) => {
     g.push(<g key="ter">{Kutu(c, 1.12, 1.42, 0.95, 1.03, 2.12, 2.4, { tum: "#c8c0a8", on: "#b8b098" }, 1.6)}</g>);
     g.push(Bb(c, [1.27, 1.03, 2.26], <g><rect x={-2} y={-14} width={4} height={14} fill="#6a6a62" /><ellipse cx={0} cy={-15} rx={13} ry={3.2} fill="#d8b868" stroke={O} strokeWidth={0.6} /><circle cx={0} cy={-6} r={5} fill="#f4f0e4" stroke={O} strokeWidth={0.6} /><path d="M 0 -6 l 3 -3" stroke="#b8302a" strokeWidth={0.6} /></g>, "terB"));
     [[1.55, "#c8302a"], [1.66, "#e8b830"], [1.77, "#3a8a4a"]].forEach(([x, r], i) => g.push(Bb(c, [x as number, 0.95, 2.48], <g><rect x={-4.6} y={-16} width={9.2} height={16} rx={1.6} fill="#dfe8e0" stroke={O} strokeWidth={0.5} opacity={0.9} /><rect x={-4} y={-11} width={8} height={10.5} rx={1} fill={r as string} opacity={0.8} /><rect x={-5} y={-17.5} width={10} height={2.4} rx={0.8} fill="#c8a850" stroke={O} strokeWidth={0.4} /></g>, `kv${i}`)));
-    g.push(<g key="def">{P(c, [[1.48, 0.951, 2.05], [1.78, 0.951, 2.05], [1.78, 0.951, 2.25], [1.48, 0.951, 2.25]], "#3a4a6a", O, 1.5)}{P(c, [[1.5, 0.953, 2.07], [1.76, 0.953, 2.07], [1.76, 0.953, 2.12], [1.5, 0.953, 2.12]], "#e8e0c8", 0)}</g>);
+    g.push(<g key="def">{P(c, [[1.9, 0.951, 2.05], [2.2, 0.951, 2.05], [2.2, 0.951, 2.25], [1.9, 0.951, 2.25]], "#3a4a6a", O, 1.5)}{P(c, [[1.92, 0.953, 2.07], [2.18, 0.953, 2.07], [2.18, 0.953, 2.12], [1.92, 0.953, 2.12]], "#e8e0c8", 0)}</g>);
     const rd = kf1(s.radyo, T, 1);
-    g.push(<g key="rad">{Kutu(c, 2.48, 2.64, 0.95, 1.07, 2.32, 2.46, { tum: "#8a3a2a", on: "#9a4a32", ust: "#6a2a1e" }, 1.6)}</g>);
-    g.push(Dz(c, [2.635, 1.06, 2.315], ARKA_U, ASAGI, <g><rect x={1} y={1} width={14} height={9} fill="#c8b890" stroke={O} strokeWidth={0.4} />{new Array(6).fill(0).map((_, i) => <path key={i} d={`M ${2 + i * 2.3} 2 v 7`} stroke="#8a7a58" strokeWidth={0.4} />)}<rect x={9} y={3} width={4.5} height={2.4} fill={rd > 0.5 ? "#ffcf6a" : "#5a4a30"} /></g>, "radY"));
-    { const d = c.cz([2.62, 1.07, 2.44], [2.5, 1.38, 2.52]); if (d) g.push(<path key="ant" d={d} stroke="#8a8a88" strokeWidth={1.6} />); }
+    // 80'ler masa radyosu (ahşap kasa, kumaş hoparlör, kadran camı, iki düğme, sap, anten): tezgâhın doğu ucunda, ön kenara yakın
+    {
+      const rx1 = 1.45, rx2 = 1.79, ry2 = 0.95 + 0.21, rz1 = 2.06, rz2 = 2.22;
+      g.push(<g key="rad">{Kutu(c, rx1, rx2, 0.95, ry2, rz1, rz2, { tum: "#6a3a22", on: "#7a4428", ust: "#5a2e1a" }, 1.6)}</g>);
+      g.push(Dz(c, [rx2, ry2 - 0.015, rz1 - 0.002], ARKA_U, ASAGI, <g>
+        <rect x={2} y={1.5} width={14} height={15} rx={1.5} fill="#b8a27a" stroke={O} strokeWidth={0.5} />
+        {new Array(7).fill(0).map((_, i) => <path key={i} d={`M 3 ${3 + i * 2} h 12`} stroke="#8a7452" strokeWidth={0.5} />)}
+        <rect x={18} y={2} width={13} height={7} rx={1} fill={rd > 0.5 ? "#ffd88a" : "#4a3a26"} stroke={O} strokeWidth={0.5} />
+        {new Array(6).fill(0).map((_, i) => <path key={`d${i}`} d={`M ${19.5 + i * 2} 3 v 2`} stroke="#6a4a20" strokeWidth={0.35} />)}
+        <path d="M 26 2.5 v 6" stroke="#c0282a" strokeWidth={0.6} />
+        <circle cx={21} cy={13} r={2.4} fill="#e8dcc0" stroke={O} strokeWidth={0.5} /><circle cx={28} cy={13} r={2.4} fill="#e8dcc0" stroke={O} strokeWidth={0.5} />
+      </g>, "radY"));
+      { const d = c.cz([rx1 + 0.05, ry2, (rz1 + rz2) / 2], [rx1 + 0.05, ry2 + 0.05, (rz1 + rz2) / 2]); const d2 = c.cz([rx2 - 0.05, ry2, (rz1 + rz2) / 2], [rx2 - 0.05, ry2 + 0.05, (rz1 + rz2) / 2]); const d3 = c.cz([rx1 + 0.05, ry2 + 0.05, (rz1 + rz2) / 2], [rx2 - 0.05, ry2 + 0.05, (rz1 + rz2) / 2]);
+        if (d && d2 && d3) g.push(<path key="sap" d={`${d} ${d2} ${d3}`} stroke="#2a1a12" strokeWidth={2.2} fill="none" />); }
+      { const d = c.cz([rx2 - 0.03, ry2, rz2 - 0.03], [rx2 + 0.08, ry2 + 0.36, rz2 + 0.06]); if (d) g.push(<path key="ant" d={d} stroke="#9a9a98" strokeWidth={1.4} />); }
+    }
     // açık şişe tezgâhta (vuruş 21'den sonra)
     if (kf1(s.tezgahSise, T, 0) > 0.5) g.push(Bb(c, [1.2, 0.95, 2.18], <g><path d="M -3 0 L -3 -11 Q -3 -14 -1.4 -15.4 L -1.2 -19 L 1.2 -19 L 1.4 -15.4 Q 3 -14 3 -11 L 3 0 Z" fill="#cfe0d4" stroke={O} strokeWidth={0.5} /><rect x={-3} y={-8} width={6} height={3.4} fill="#e8dcb4" /><rect x={-3} y={-8} width={6} height={0.8} fill="#2f6fa8" /><rect x={-2.6} y={-3} width={5.2} height={2.6} fill="#9a8458" opacity={0.7} /></g>, "sise"));
     nes.push({ d: c.d(1.8, 0.6, 2.3), n: <g>{g}</g>, ad: "tezgah" });
@@ -412,6 +425,15 @@ export const bakkal80: SetFn = (c, T, f, p) => {
       for (let b = 0; b < 4; b++) g.push(Bb(c, [x1 + 0.07 + b * 0.1, y1 + 0.3, z1 + 0.08], <g><path d="M -2.6 0 L -2.6 -6 Q -2.6 -8 -1.2 -9 L -1 -13 L 1 -13 L 1.2 -9 Q 2.6 -8 2.6 -6 L 2.6 0 Z" fill="#5aa06a" stroke={O} strokeWidth={0.4} /><rect x={-1.3} y={-14} width={2.6} height={1.4} fill="#c8c4b8" /></g>, `gb${i}${b}`));
     });
     nes.push({ d: c.d(-2.3, 0.4, 3.6), n: <g>{g}</g>, ad: "kasa" });
+    // tezgâhın önünde, doğu ucunda yere konmuş iki gazoz kasası (biri dolu, üstteki boş şişeli)
+    const g2: React.ReactNode[] = [];
+    [0, 1].forEach((kat) => {
+      const x1 = 2.15, z1 = 1.45, y1 = kat * 0.3;
+      g2.push(<g key={`yk${kat}`}>{Kutu(c, x1, x1 + 0.44, y1, y1 + 0.28, z1, z1 + 0.5, { tum: kat ? "#d0a030" : "#c8302a", on: kat ? "#b88a22" : "#b82820", ust: "#2a1a12" }, 2)}</g>);
+      g2.push(Dz(c, [x1 + 0.44, y1 + 0.2, z1 - 0.002], ARKA_U, ASAGI, <g><text x={22} y={10} textAnchor="middle" fontFamily={YAZI} fontStyle="italic" fontWeight={700} fontSize={9} fill="#f4ecd8">Gazoz</text></g>, `ykt${kat}`));
+      for (let b = 0; b < 4; b++) g2.push(Bb(c, [x1 + 0.07 + b * 0.1, y1 + 0.28, z1 + 0.06], <g><path d="M -2.6 0 L -2.6 -6 Q -2.6 -8 -1.2 -9 L -1 -13 L 1 -13 L 1.2 -9 Q 2.6 -8 2.6 -6 L 2.6 0 Z" fill={kat ? "#cfe0d4" : "#5aa06a"} stroke={O} strokeWidth={0.4} opacity={kat ? 0.8 : 1} /><rect x={-1.3} y={-14} width={2.6} height={1.4} fill="#c8c4b8" /></g>, `yb${kat}${b}`));
+    });
+    nes.push({ d: c.d(2.37, 0.3, 1.7), n: <g>{g2}</g>, ad: "kasa2" });
     const cv: React.ReactNode[] = [];
     [[-2.45, 1.55, "#d8c8a0"], [-2.15, 1.85, "#e0d0a8"]].forEach(([x, z, r], i) => cv.push(Bb(c, [x as number, 0, z as number], <g><path d="M -18 0 Q -22 -30 -14 -48 Q -6 -56 0 -52 Q 8 -58 14 -48 Q 22 -30 18 0 Z" fill={r as string} stroke={O} strokeWidth={0.8} /><path d="M -14 -48 Q 0 -40 14 -48" stroke="#a89870" strokeWidth={1} fill="none" /><text x={0} y={-22} textAnchor="middle" fontFamily={YAZI} fontSize={6} fill="#6a4a2a" fontWeight={700}>BULGUR</text><path d="M -10 -45 Q 0 -35 10 -45 Q 0 -44 -10 -45" fill="#c8a868" /></g>, `cv${i}`)));
     nes.push({ d: c.d(-2.3, 0.3, 1.7), n: <g>{cv}</g>, ad: "cuval" });
@@ -475,7 +497,7 @@ export const bakkal80: SetFn = (c, T, f, p) => {
   const kamBuz = c.k.z > 3.45 && c.k.z < 4.15 && c.k.x > 0.05 && c.k.x < 0.95;
   if (!kamBuz) kay.push({ tur: "poli", pts: [[0.12, 0.25, 3.49], [0.88, 0.25, 3.49], [0.88, 1.7, 3.49], [0.12, 1.7, 3.49]], guc: 0.85, bulanik: 6 });
   kay.push({ tur: "nokta", p: kamBuz ? [0.5, 1.2, 3.0] : [0.5, 1.0, 3.3], r: kamBuz ? 1.1 : 0.9 + 1.3 * buzA, guc: kamBuz ? 0.35 : 0.25 + 0.6 * buzA });
-  if (s.radyo !== undefined || true) kay.push({ tur: "nokta", p: [2.56, 1.02, 2.3], r: 0.15, guc: 0.6 * kf1(s.radyo, T, 1) });
+  if (s.radyo !== undefined || true) kay.push({ tur: "nokta", p: [1.8, 1.1, 2.04], r: 0.15, guc: 0.6 * kf1(s.radyo, T, 1) });
   // depo ışık sütunu (kapı açıkken): kapı deliği + zemin yamuğu + uzak duvar yaması (ekranda dışbükey zarf)
   if (depoA > 0.05) {
     const g = Math.min(1, depoA * 1.5) * (0.35 + 0.65 * tit);

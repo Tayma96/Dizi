@@ -394,3 +394,12 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
   - **Sırt görünümü** (`SirtBas`/`SirtGovde`): Karakter3D'de kamera ~110°'den fazla arkadaysa her karakterde otomatik; `q.sirtYok` kapatır.
 - **Eşyalar** (`engine/esya80.tsx`): tas, tasDolu, tasDok, tasSuz, tasBos (`esyaAci` ile döner; su ekranda dikey akar), kese, gazete, baston, tespih, file, simitTabla.
 - **Hareket kütüphanesi:** `hareket.kam3(x,y,z, tx,ty,tz, fov)` hedefe bakan kamera; `cer3(w, goz, olcek, yon, …, taban)` kişiyi ölçekte çeker; `govde_yon(a,b)`.
+
+## 2D dünya-metre sahne motoru (B16 P2, 8 Aralık 2026; GENEL)
+- **`engine/sahne2d.tsx`** (Insert28): `p.sahne2d` = { set, kam [[t,x,y,z,yaw,pitch,roll,fov]], kisiler[...], gren?, vinyet?, bgBlur?, kisiBlur?, ekran? }. Karakterler 2D rig ile dünya konumundan izdüşümlenir; `gor` 0/1 (doğrusal ara değer, basamak için çift anahtar), `yansima {cam, opak, bulanik}`, `lookEk` (Look alanlarını karakter anahtarından ezer).
+- **`engine/izdusum2d.ts`**: `c.p/c.d/c.q/c.cz/c.af(o,u,v,capa?)`; `capa` = görüş merkezinin düzlemdeki noktasında yerel afin (uzak cephe yazılarında kayma olmaz).
+- **Setler:** `sets/bakkal80.tsx` (80'ler bakkal: raflar, camlı buzdolabı + iç kamera, terazi, kavanozlar, masa radyosu, gazoz kasaları, depo + ışık sütunu, tek ampul), `sets/dis80.tsx` (80'ler sokak cephesi + tabela), `set2d.ts` (Kutu, P, Bb, Dz yardımcıları).
+- **Eşya/karakter:** `cuce2d.tsx` (Lider2D, cüce kalabalığı), `esya2d.tsx` (EkranSise, EkranAnahtarlik insert'leri), `kum.tsx` KumSizinti (mermi deliğinden kum).
+- **Look bayrakları (opt-in):** `biyikTip: "ince"|"duz"`, `gozAltiYok`, `allikK`, `temizGovde`; `pose.boyun` (uzun boyun). Altyazı: replik başına `altyaziYok`.
+- **Kamera yardımcısı:** `tools/hareket.py` `bak3(kam, hedefler, fov=None, yuzY=700, pay=0.12)`: baş hedeflerini 9:16'ya sığdırır.
+- **Hızlı kare:** `KARE_PAKET=out/<paket> node tools/kareler.mjs <id> 0 <out.png> <sn...> [--yeniden] [--olcek=] [--sutun=]` (kod değişince `--yeniden`).

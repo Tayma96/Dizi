@@ -287,7 +287,8 @@ const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: 
     }
     // konuşurken ağız köşeleri duygudan gelir: üzgün/korkmuş/acılı yüzde köşeler aşağıda kalır (sırıtma olmaz)
     const dn = rest === "frown" || rest === "wavy" ? 1 : rest === "tight" || rest === "flat" ? 0.6 : rest === "line" ? 0.35 : 0;
-    const cyK = cy + 7 * dn; // köşeler
+    const up = rest === "smile" || rest === "grin" ? 1 : 0; // mutlu yüzde konuşurken köşeler hafif yukarı
+    const cyK = cy + 7 * dn - 4 * up; // köşeler
     const w = s.w * (1 - 0.18 * dn);
     return (
       <g>
@@ -307,7 +308,7 @@ const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: 
   const stroke = { fill: "none", stroke: OUT, strokeWidth: 4.5, strokeLinecap: "round" as const };
   switch (rest) {
     case "smile":
-      return <path d={`M ${cx - 17} ${cy - 3} Q ${cx} ${cy + 12} ${cx + 17} ${cy - 3}`} {...stroke} />;
+      return <path d={`M ${cx - 18} ${cy - 5} Q ${cx} ${cy + 12} ${cx + 18} ${cy - 5}`} {...stroke} />;
     case "grin":
       return (
         <g>

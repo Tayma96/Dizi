@@ -244,3 +244,14 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - **Sokakta vesikalık plan yok:** konuşan karakter 3/4 ve hafif alçak açıdan; el başta uzun süre kalmaz (dokunur, bırakır). İki kişilik planda iki kişi de kadrajda tam görünür (biri ötekinin sırtıyla örtülmez); gerekirse kamera geri çekilip görüş açısı açılır.
 - **Kapı ardından mekân açılışı:** kamera duvarın arkasından/içinden değil, mekânın içinden kapıya doğru (Ece kapıda, önde işine devam eden insanlar).
 - **Dudak senkronu hikâye zamanından (kullanıcı, 8 Aralık 2026: "kimsenin ağzı hareket etmiyor").** Bölünmüş vuruşlu 3D sahnelerde (fps17, `t0` + `zaman` eğrisi) `Character` ağız zamanını kendi kare sayacından alıyordu; vuruş başında sayaç sıfırlandığı için ağız kapalı kalıyor ya da tek pozda donuyordu. `karakter()` artık `speech.t = tg − başlangıç` verir, `Character` bunu kullanır. **Teslim öncesi zorunlu kontrol:** her konuşan karakter için replik ortasından ardışık 3–4 kare; ağız şekli değişmiyorsa teslim edilmez.
+
+## 17. 2D dünya-metre sahne (B16 P2 "Cin Bakkal", görüntü yönetmeni, 8 Aralık 2026)
+- **Kadraj önce hesaplanır:** 9:16'da yatay görüş dar; iki kişilik planı yan yana değil **derinlikte** kur (biri önde, biri arkada). Kamera `hareket.bak3(kam, [baş hedefleri], fov, yuzY, pay)` ile kurulur; üreteçteki `--kadraj` denetimi her planda kişinin kadraj içinde olup olmadığını yazar.
+- **Orta-yakın planda baş üstü payı:** hedef noktası göz yüksekliği (Ece ~1,5 m), `yuzY` 640–700. Göğüs hizası hedeflenirse saç kesilir.
+- **Omuz üstü:** bakılan kişiye nişan al, öndekinin saçı/omzu `kisiBlur` ile bulanık ön plan; arka plan `bgBlur` ile yumuşak (alan derinliği). İki başa birden nişan almak OTS'yi bozar.
+- **Raf ürünleri gerçek ölçüde** (çay paketi ~9 cm genişlik): yakın planda kutular kafadan büyük görünmesin.
+- **Tek ampul aydınlatma:** ortam karanlığı yüksek (0,53), ana nokta ışık kısa yarıçaplı (3 m), vitrin dolgusu kısık, vinyet 0,6; ana ışık rengi nötre yakın sıcak (#ffe8cc). Ten kaymaz.
+- **Cam yansıması:** normal yansıma çok soluk ve yüzsüz (opaklık ~0,1, bulanık 4); tanınabilir figür yalnız korku anında (4 kare). `gor` anahtarları motor tarafında **doğrusal** ara değerlenir: 0/1 geçişini basamağa çevir (üreteçte `basamak()`), yoksa figür yarı yolda görünür.
+- **Yakışıklı genç erkek:** `biyikTip: "ince"` (uçları hafif yukarı, ağız çizgisinin üstünde), `gozAltiYok`, kabarık saç; şüphe bakışı ≤0,5 sn, sonra gülümseme. Mutlu yüzde konuşurken ağız köşeleri yukarı (motor).
+- **Kadın karakter yakın plan:** `lookEk: {gozAltiYok, allikK: 0.6, temizGovde}`: göz altı çizgisi yok, küçük yumuşak allık, boyun/göğüs çizgileri temiz.
+- **Boştaki el:** tezgâha yaslanan karakterin serbest eli belde (`BEL_R` + `dirsekDisR` 0,7) ya da tezgâhta; havada asılı el yok.

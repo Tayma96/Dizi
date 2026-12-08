@@ -1573,7 +1573,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       })() : null}
       {look.facialHair === "mustache" || look.facialHair === "beard" ? (
         look.biyikTip === "ince"
-          ? <path d={`M ${162 + dx} 262 Q ${180 + dx} 254 ${200 + dx} 258 Q ${220 + dx} 254 ${238 + dx} 262 Q ${232 + dx} 266 ${220 + dx} 264 Q ${210 + dx} 263 ${200 + dx} 265 Q ${190 + dx} 263 ${180 + dx} 264 Q ${168 + dx} 266 ${162 + dx} 262 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={2.2} />
+          ? <path d={`M ${167 + dx} 251 Q ${183 + dx} 249 ${200 + dx} 255 Q ${217 + dx} 249 ${233 + dx} 251 Q ${226 + dx} 258 ${214 + dx} 258 Q ${206 + dx} 257 ${200 + dx} 259 Q ${194 + dx} 257 ${186 + dx} 258 Q ${174 + dx} 258 ${167 + dx} 251 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={1.8} />
           : look.biyikTip === "duz"
           ? <path d={`M ${154 + dx} 262 Q ${176 + dx} 250 ${200 + dx} 254 Q ${224 + dx} 250 ${246 + dx} 262 Q ${238 + dx} 272 ${222 + dx} 270 Q ${210 + dx} 268 ${200 + dx} 271 Q ${190 + dx} 268 ${178 + dx} 270 Q ${162 + dx} 272 ${154 + dx} 262 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
           : <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />

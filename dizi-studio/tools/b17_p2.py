@@ -189,7 +189,7 @@ A(e, "egil", Z["S2_07"] - 0.05, 7); A(e, "egil", Z["S2_07"] + 0.25, 12); A(e, "e
 H.jest(e, "elL", Z["S2_07"] - 0.1, H.GEVSEK_L, [-25, -650], sure=0.18)
 A(e, "elPozL", Z["S2_07"] - 0.1, "acik")
 A(e, "elR", Z["S2_07"] - 0.1, *H.BEL_R); A(e, "elR", Z["S2_07"] + 0.3, 120, -480); A(e, "dirsekDisR", Z["S2_07"] - 0.1, 0.7); A(e, "dirsekDisR", Z["S2_07"] + 0.3, 0.2)
-A(e, "yanak", Z["S2_07"], 0); A(e, "yanak", Z["S2_07"] + 0.15, 0.5); A(e, "yanak", Z["S2_07"] + 0.5, 0.2); A(e, "yanak", Z["S2_07"] + 0.75, 0.5); A(e, "yanak", Z["S2_07"] + 1.3, 0)
+# (yanak şişmesi kaldırıldı: ışık altında gri disk gibi okunuyordu; öğürme el + eğilme ile)
 # "Su alıyım": hızla döner, eliyle buzdolabını gösterir, yürür
 A(e, "elL", Z["S2_08"], -25, -650); H.jest(e, "elL", Z["S2_08"] + 0.05, [-25, -650], [-230, -600], sure=0.2)
 A(e, "elL", Z["S2_08"] + 0.9, *H.GEVSEK_L); A(e, "elPozL", Z["S2_08"] + 0.9, "rahat")
@@ -409,14 +409,23 @@ for i in range(4):
     A(so, "elR", Z["SONECE"] + 1.75 + i * 0.3, 220, -920); A(so, "elR", Z["SONECE"] + 1.9 + i * 0.3, 130, -900)
 H.bitir(sr); H.bitir(so)
 f4 = 4 / 30
+def basamak(k):
+    """gor anahtarları motor tarafında doğrusal ara değerlenir (kf1 > 0.5): her değişimi 1 ms'lik basamağa çevir"""
+    o = [list(k[0])]
+    for t, v in k[1:]:
+        o += [[R3(t - 0.001), o[-1][1]], [t, v]]
+    return o
+
+
 SRGOR = [[0, 0], [R3(Z["S2_06"] - 0.6), 1], [R3(Z["YASLI"]), 0], [R3(Z["YASLI"] + f4), 1], [R3(Z["DONAR"] + 1.0), 0]]
 SOGOR = [[0, 0], [R3(Z["YASLI"]), 1], [R3(Z["YASLI"] + f4), 0], [R3(Z["SONECE"] + 1.1), 1]]
+SRGOR, SOGOR = basamak(SRGOR), basamak(SOGOR)
 
 # ================================================================ LİDER + CÜCELER (set parametreleri)
 LX = -1.15
 LW = [[0, LX, 8.7], [R3(Z["GOLGE"] - 1.0), LX, 8.7], [R3(Z["ESIK"]), LX, 4.42], [R3(Z["DONUS"]), LX, 4.42], [R3(Z["DONUS"] + 3.0), LX, 6.3]]
 lid = {
-    "w": LW, "gor": [[0, 0], [R3(Z["DEPO"] + 1.5), 1]],
+    "w": LW, "gor": basamak([[0, 0], [R3(Z["GOLGE"] - 1.0), 1]]),   # D25'te yalnız cüce sırası; lider gölgeyle gelir
     "adim": [[0, 0], [R3(Z["GOLGE"] - 1.0), 0], [R3(Z["GOLGE"] - 0.7), 1], [R3(Z["ESIK"] - 0.3), 1], [R3(Z["ESIK"]), 0], [R3(Z["DONUS"] + 0.2), 0], [R3(Z["DONUS"] + 0.5), 1]],
     "kol": [[0, "arka"], [R3(Z["TABANCA"] + 0.2), "tabanca"], [R3(Z["ANAHTAR"] - 0.4), "bel"], [R3(Z["ANAHTAR"] + 0.15), "anahtar"]],
     "cek": [[0, 0], [R3(Z["TABANCA"] + 0.2), 0], [R3(Z["TABANCA"] + 0.75), 1], [R3(Z["ANAHTAR"] - 0.4), 0], [R3(Z["ANAHTAR"] - 0.05), 1], [R3(Z["ANAHTAR"] + 0.15), 0], [R3(Z["ANAHTAR"] + 0.6), 1]],
@@ -469,7 +478,7 @@ KISILER = [
      "kum": {"nokta": [18, -690], "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
              "akis": [[0, 0], [R3(Z["BAM"] + 0.15), 0], [R3(Z["BAM"] + 0.5), 0.6], [R3(Z["KUM"] + 0.8), 1.0], [R3(Z["DUS"]), 0.8]], "boy": 300}},
     {"ad": "SR", "id": "sabri_genc", "boy": 1.86, "w": [[0, 0.62, 4.25]], "q": sr, "set": "bakkal80", "gor": SRGOR, "golgeYok": True,
-     "yansima": {"cam": CAM, "opak": [[0, 0.34]], "bulanik": 1.2}},
+     "yansima": {"cam": CAM, "opak": [[0, 0.1]], "bulanik": 4.0}},   # normal yansıma: çok soluk, yüzsüz,
     {"ad": "SO", "id": "sabri", "boy": 1.8, "w": [[0, 0.78, 4.3]], "q": so, "set": "bakkal80", "gor": SOGOR, "golgeYok": True,
      "yansima": {"cam": CAM, "opak": [[0, 0.38], [R3(Z["SONECE"] + 1.1), 0.0], [R3(Z["SONECE"] + 1.5), 0.42]], "bulanik": 1.0}},
 ]
@@ -533,7 +542,7 @@ plan("I10", R3(Z["S2_04"] - 0.1), kam=[K2(Z["S2_04"] - 0.1, *CE10), K2(Z["S2_06"
 C11 = B((1.15, 1.6, 0.6), [sbas(SB1, 1.6), (0.55, 1.15, 3.5)], pay=0.2, yuzY=760)
 plan("I11", R3(Z["S2_06"] - 0.3), kam=[K2(Z["S2_06"] - 0.3, *C11), K2(Z["DONAR"], C11[0] + 0.02, C11[1], C11[2] + 0.1, *C11[3:])], elde=0.2, kisiBlur={"E": [[0, 2]]})
 # 12: Ece yakın (bölümün ilk yakını): donar -> öğürür (negatif taraftan, Sabri kadraj dışında)
-CE12 = B((2.0, 1.48, 2.45), [(EYS[0] + 0.07, 1.5, EYS[1] - 0.08)], fov=30, yuzY=700)
+CE12 = B((2.0, 1.48, 2.45), [(EYS[0] + 0.1, 1.42, EYS[1] - 0.2)], fov=36, yuzY=700)
 plan("I12", Z["DONAR"], kam=[K2(Z["DONAR"], *CE12), K2(Z["S2_08"], CE12[0] - 0.03, CE12[1], CE12[2] + 0.02, *CE12[3:])], elde=0.3, bgBlur=[[0, 2]])
 # 13: orta, hareketle pan sağa (buzdolabına)
 C13a = kam(1.6, 1.5, 0.3, 0.92, 1.2, 1.9, 40)
@@ -572,11 +581,11 @@ plan("D23", Z["TAK"], kam=[K2(Z["TAK"], *C23), K2(Z["PAT"], C23[0] - 0.05, C23[1
 # 24: depo kapısı orta, sabit -> PAT
 plan("D24", R3(Z["PAT"] - 0.9), kam=[K2(Z["PAT"] - 0.9, *kam(-0.95, 1.3, 1.6, -1.15, 1.1, 4.2, 44))], elde=0.0, sars=[[Z["PAT"], 0], [Z["PAT"] + 0.05, 0.9], [Z["PAT"] + 0.5, 0]])
 # 25: Ece'nin omzu üstünden, yavaş itme: ışık sütunu, sıra sıra cüceler
-C25a = kam(1.12, 1.56, 1.95, -1.15, 0.85, 6.5, 32)
-C25b = kam(1.02, 1.5, 2.15, -1.15, 0.8, 6.5, 30)
+C25a = kam(-0.55, 1.6, 2.0, -1.15, 0.9, 6.5, 32)
+C25b = kam(-0.6, 1.55, 2.3, -1.15, 0.85, 6.5, 30)
 plan("D25", Z["DEPO"], kam=[K2(Z["DEPO"], *C25a), K2(Z["GOLGE"], *C25b)], kamL=True, elde=0.15, kisiBlur={"E": [[0, 2.5]]})
 # 26a: önce gölge: uzak duvar, geniş
-plan("D26", Z["GOLGE"], kam=[K2(Z["GOLGE"], *kam(-1.15, 1.0, 3.6, -1.15, 1.45, 9.4, 34)), K2(Z["LIDER"], *kam(-1.15, 0.95, 3.9, -1.15, 1.25, 9.4, 34))], elde=0.15)
+plan("D26", Z["GOLGE"], kam=[K2(Z["GOLGE"], *kam(-1.15, 1.0, 3.6, -1.15, 2.0, 9.4, 34)), K2(Z["LIDER"], *kam(-1.15, 0.95, 3.9, -1.15, 1.25, 9.4, 34))], elde=0.15)
 # 26b: alçak açı, cüce göz hizası: minicik lider ışık sütununda kameraya
 plan("D26b", Z["LIDER"], kam=[K2(Z["LIDER"], *kam(-1.15, 0.38, 4.35, -1.15, 0.55, 7.5, 40)), K2(Z["BEKLE"], *kam(-1.15, 0.38, 4.3, -1.15, 0.5, 7.0, 40))], elde=0.2)
 # 27: ikili orta, kapı arka planda (lider hâlâ uzakta)
@@ -586,7 +595,7 @@ plan("D27", Z["BEKLE"], kam=[K2(Z["BEKLE"], *C27)], elde=0.2)
 CS28 = kam(0.85, 1.62, 1.35, SB1[0], 1.58, SB1[1], 34)
 plan("D28", R3(Z["ESIK"] - 0.15), kam=[K2(Z["ESIK"] - 0.15, *CS28)], elde=0.2, kisiBlur={"E": [[0, 2.5]]})
 # 29: lider yakın-orta, alçak açı, arkasında dev gölge
-plan("D29", Z["TABANCA"], kam=[K2(Z["TABANCA"], *kam(-1.0, 0.32, 3.5, -1.15, 0.62, 4.42, 40)), K2(Z["BAM"], *kam(-1.02, 0.32, 3.55, -1.15, 0.62, 4.42, 39))], elde=0.15)
+plan("D29", Z["TABANCA"], kam=[K2(Z["TABANCA"], *kam(-0.98, 0.34, 3.3, -1.15, 0.32, 4.42, 40)), K2(Z["BAM"], *kam(-1.0, 0.34, 3.36, -1.15, 0.32, 4.42, 39))], elde=0.15)
 # 30: BAM: geniş, üçü bir arada
 C30 = B((1.8, 1.35, 0.15), [ebas(ETZ), sbas(SB1), (-1.15, 0.6, 4.42)], pay=0.16, yuzY=820, fov_max=74)
 plan("D30", Z["BAM"], kam=[K2(Z["BAM"], *C30)], elde=0.2, flas=[[Z["BAM"] - 0.01, 0], [Z["BAM"], 0.85], [Z["BAM"] + 0.08, 0]], sars=[[Z["BAM"], 0], [Z["BAM"] + 0.03, 1.2], [Z["BAM"] + 0.6, 0]])
@@ -602,9 +611,9 @@ plan("D32", Z["S4_02"] - 0.1, kam=[K2(Z["S4_02"] - 0.1, *CE32), K2(Z["ANAHTAR"],
 plan("D33", Z["ANAHTAR"], kam=[K2(Z["ANAHTAR"], *kam(-0.9, 0.7, 3.8, ETZ[0], 1.45, ETZ[1], 40))], elde=0.2, bgBlur=[[0, 7]], kisiBlur={"E": [[0, 6]], "S": [[0, 6]]},
      ekran=[{"tip": "anahtarlik", "c": [[Z["ANAHTAR"], 520, 740, 1.05], [R3(Z["S4_03"]), 530, 760, 1.08]], "sal": [[Z["ANAHTAR"], 9], [R3(Z["S4_03"]), 4]], "el": "cuce"}])
 # 34a: lider bağırır (alçak, yakın-orta)
-plan("D34", Z["S4_03"], kam=[K2(Z["S4_03"], *kam(-0.85, 0.42, 3.75, -1.15, 0.58, 4.42, 36))], elde=0.15)
+plan("D34", Z["S4_03"], kam=[K2(Z["S4_03"], *kam(-0.82, 0.4, 3.4, -1.15, 0.3, 4.42, 40))], elde=0.15)
 # 34b: Ece'nin omzu üstünden depo koridoru: cüceler bir adım geri, lider döner yürür
-plan("D34b", R3(Z["S4_03"] + 2.05), kam=[K2(Z["S4_03"] + 2.05, *kam(1.12, 1.56, 1.95, -1.15, 0.7, 6.0, 30))], elde=0.15, kisiBlur={"E": [[0, 2.5]]})
+plan("D34b", R3(Z["S4_03"] + 2.05), kam=[K2(Z["S4_03"] + 2.05, *kam(-0.5, 1.55, 2.1, -1.15, 0.45, 5.4, 36))], elde=0.15, kisiBlur={"E": [[0, 2.5]]})
 # SON (C): Ece yakın-orta; buzdolabı camı solunda: yaşlı Sabri el sallar -> kısa karartma
 CEN = B((0.42, 1.46, 0.85), [ebas(EDP), ebas(ETZ), (0.75, 1.3, 3.5)], pay=0.18, yuzY=720)
 plan("SON", Z["SONECE"], kam=[K2(Z["SONECE"], *CEN), K2(SON, CEN[0], CEN[1], CEN[2] + 0.18, *CEN[3:])], elde=0.2,
