@@ -160,6 +160,8 @@ export type Look = {
   hair: { style: HairStyle; color: string; shade: string; /** perdeli: saç uçlarının rengi */ uc?: string };
   iris: string;
   facialHair?: "mustache" | "beard" | "stubble" | "goatee" | "kisaSakal";
+  /** B16 P2 (opt-in): bıyık biçimi; "duz" = düz, uçları hafif kalkık gür bıyık (kemer bıyık yüzü asık gösteriyordu). Yoksa eski kemer. */
+  biyikTip?: "duz";
   /** kısa sakal yoğunluğu 0..1 (kisaSakal; varsayılan 0,75) */
   sakalYogun?: number;
   /** sakal rengi (varsayılan saç rengi) */

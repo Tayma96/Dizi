@@ -352,7 +352,8 @@ export const bakkal80: SetFn = (c, T, f, p) => {
     g.push(<g key="kasa">{Kutu(c, X1, X2, 0, Y2, Z1, Z2, { tum: "#8a5a32", on: "#9a6a3e", ust: "#7a4e2a" }, 2.8)}</g>);
     // iç (cam/delik): aydınlık, raflar, şişeler
     const ic: V3[] = [[0.12, 0.25, Z1 - 0.002], [0.88, 0.25, Z1 - 0.002], [0.88, 1.7, Z1 - 0.002], [0.12, 1.7, Z1 - 0.002]];
-    const icD = c.q(ic);
+    const kamIc = c.k.z > 3.45 && c.k.z < 4.15 && c.k.x > 0.05 && c.k.x < 0.95;   // kamera dolabın içinde: iç panel/raflar çizilmez (ön plan katmanı çizer)
+    const icD = kamIc ? null : c.q(ic);
     const isik = 0.55 + 0.45 * amp;
     if (icD) {
       g.push(<path key="ic" d={icD} fill={`rgba(${Math.round(200 + 40 * isik)},${Math.round(220 + 30 * isik)},255,1)`} stroke={O} strokeWidth={2} />);
@@ -379,7 +380,7 @@ export const bakkal80: SetFn = (c, T, f, p) => {
       if (pd) kap.push(<path key="pr" d={pd} fill="#ffffff" opacity={0.22} />);
       const pd2 = c.q([m(0.5, 1.7), m(0.56, 1.7), m(0.38, 0.6), m(0.32, 0.6)]);
       if (pd2) kap.push(<path key="pr2" d={pd2} fill="#ffffff" opacity={0.16} />);
-      kap.push(Dz(c, m(0.12, 1.78), [(ex - X1) / 0.9, 0, (ez - Z1) / 0.9], ASAGI, <text x={33} y={7} textAnchor="middle" fontFamily={YAZI} fontStyle="italic" fontWeight={700} fontSize={7.5} fill="#c8302a" opacity={0.85}>Buz Gibi</text>, "bgY"));
+      kap.push(Dz(c, m(0.88, 1.78), [-(ex - X1) / 0.9, 0, -(ez - Z1) / 0.9], ASAGI, <text x={33} y={7} textAnchor="middle" fontFamily={YAZI} fontStyle="italic" fontWeight={700} fontSize={7.5} fill="#c8302a" opacity={0.85}>Buz Gibi</text>, "bgY"));
       // kulp
       const kl = c.cz(m(0.9, 1.15), m(0.9, 0.85));
       if (kl) kap.push(<path key="kl" d={kl} stroke="#c8c4b8" strokeWidth={4} strokeLinecap="round" />);
@@ -444,6 +445,15 @@ export const bakkal80: SetFn = (c, T, f, p) => {
       <g>
         <defs><filter id="bk80ob"><feGaussianBlur stdDeviation={14} /></filter></defs>
         {acik ? <path d={`M -200 -200 H 1280 V 2120 H -200 Z ${acik}`} fill="#cfdcea" fillRule="evenodd" /> : null}
+        {/* ekran uzayında ön plan: iki yanda bulanık şişeler + alt raf teli (alan derinliği), soğuk ton */}
+        <g filter="url(#bk80ob)">
+          {[[-40, 1, "#4f8f60"], [120, 1.15, "#c8dccc"], [930, 1.1, "#4f8f60"], [1080, 0.95, "#c8dccc"]].map(([x, k, r], i) => (
+            <g key={`ekb${i}`} transform={`translate(${x} 2000) scale(${k})`}><path d="M -110 0 L -110 -560 Q -110 -680 -50 -740 L -40 -960 L 40 -960 L 50 -740 Q 110 -680 110 -560 L 110 0 Z" fill={r as string} opacity={0.85} /><rect x={-110} y={-420} width={220} height={130} fill="#e8d8a8" opacity={0.8} /></g>
+          ))}
+          <rect x={-100} y={1760} width={1280} height={40} fill="#9aa6b0" opacity={0.9} />
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => <rect key={`tl${i}`} x={i * 100 - 20} y={1700} width={14} height={260} fill="#8a96a0" opacity={0.6} />)}
+        </g>
+        <rect x={-200} y={-200} width={1480} height={2320} fill="#9cc8ff" opacity={0.1} />
         <g filter="url(#bk80ob)">
           {[[-0.0, 0.92], [0.13, 0.95], [0.86, 0.9], [0.99, 0.93]].map(([x, y], i) => Bb(c, [0.06 + x * 0.88, 1.08, 3.62 + (i % 2) * 0.05], <g><path d="M -3.2 0 L -3.2 -14 Q -3.2 -17 -1.5 -18.5 L -1.2 -24 L 1.2 -24 L 1.5 -18.5 Q 3.2 -17 3.2 -14 L 3.2 0 Z" fill={i % 2 ? "#5aa06a" : "#d8e8dc"} opacity={0.9} /></g>, `ob${i}`))}
         </g>
@@ -461,8 +471,10 @@ export const bakkal80: SetFn = (c, T, f, p) => {
   kay.push({ tur: "poli", pts: [[-1.2, 0, 0.05], [-0.3, 0, 0.05], [0.0, 0, 1.4], [-1.4, 0, 1.4]], guc: 0.3, bulanik: 30 });
   if (ileri[1] < 0.35) kay.push({ tur: "poli", pts: [[-12, -1, -8], [12, -1, -8], [12, 12, -8], [-12, 12, -8]], guc: 1, bulanik: 6 });
   // buzdolabı iç ışığı (soğuk); kapı açıkken önüne düşer
-  kay.push({ tur: "poli", pts: [[0.12, 0.25, 3.49], [0.88, 0.25, 3.49], [0.88, 1.7, 3.49], [0.12, 1.7, 3.49]], guc: 0.85, bulanik: 6 });
-  kay.push({ tur: "nokta", p: [0.5, 1.0, 3.3], r: 0.9 + 1.3 * buzA, guc: 0.25 + 0.6 * buzA });
+  // kamera buzdolabının içindeyse iç ışık kadrajı kaplar (beyaz patlama): yalnız ağızdan odaya düşen soğuk ışık kalır
+  const kamBuz = c.k.z > 3.45 && c.k.z < 4.15 && c.k.x > 0.05 && c.k.x < 0.95;
+  if (!kamBuz) kay.push({ tur: "poli", pts: [[0.12, 0.25, 3.49], [0.88, 0.25, 3.49], [0.88, 1.7, 3.49], [0.12, 1.7, 3.49]], guc: 0.85, bulanik: 6 });
+  kay.push({ tur: "nokta", p: kamBuz ? [0.5, 1.2, 3.0] : [0.5, 1.0, 3.3], r: kamBuz ? 1.1 : 0.9 + 1.3 * buzA, guc: kamBuz ? 0.35 : 0.25 + 0.6 * buzA });
   if (s.radyo !== undefined || true) kay.push({ tur: "nokta", p: [2.56, 1.02, 2.3], r: 0.15, guc: 0.6 * kf1(s.radyo, T, 1) });
   // depo ışık sütunu (kapı açıkken): kapı deliği + zemin yamuğu + uzak duvar yaması (ekranda dışbükey zarf)
   if (depoA > 0.05) {

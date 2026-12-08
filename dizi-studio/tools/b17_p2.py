@@ -184,13 +184,13 @@ A(e, "bak", Z["S2_04"] + 0.8, 0.3, 0.05, 0.12); A(e, "bak", Z["S2_05"], 0.1, 0.1
 # donar -> şok -> öğürür (el ağza, gövde öne kırılır), Sabri kırgın
 A(e, "duygu", Z["DONAR"], "mutlu"); A(e, "duygu", Z["DONAR"] + 0.2, "sok"); A(e, "duygu", Z["S2_07"], "igrenmis")
 A(e, "goz", Z["DONAR"] + 0.15, 0); A(e, "goz", Z["DONAR"] + 0.25, -0.2)
-A(e, "egil", Z["S2_07"] - 0.05, 7); A(e, "egil", Z["S2_07"] + 0.25, 22); A(e, "egil", Z["S2_07"] + 0.6, 14); A(e, "egil", Z["S2_07"] + 0.9, 24); A(e, "egil", Z["S2_07"] + 1.5, 8)
-H.jest(e, "elL", Z["S2_07"] - 0.1, H.GEVSEK_L, [-30, -700], sure=0.18)
+A(e, "egil", Z["S2_07"] - 0.05, 7); A(e, "egil", Z["S2_07"] + 0.25, 12); A(e, "egil", Z["S2_07"] + 0.6, 9); A(e, "egil", Z["S2_07"] + 0.9, 13); A(e, "egil", Z["S2_07"] + 1.5, 6)
+H.jest(e, "elL", Z["S2_07"] - 0.1, H.GEVSEK_L, [-25, -650], sure=0.18)
 A(e, "elPozL", Z["S2_07"] - 0.1, "acik")
 A(e, "elR", Z["S2_07"] - 0.1, 150, -545); A(e, "elR", Z["S2_07"] + 0.3, 120, -480)
-A(e, "yanak", Z["S2_07"], 0); A(e, "yanak", Z["S2_07"] + 0.15, 1); A(e, "yanak", Z["S2_07"] + 0.5, 0.3); A(e, "yanak", Z["S2_07"] + 0.75, 1); A(e, "yanak", Z["S2_07"] + 1.3, 0)
+A(e, "yanak", Z["S2_07"], 0); A(e, "yanak", Z["S2_07"] + 0.15, 0.5); A(e, "yanak", Z["S2_07"] + 0.5, 0.2); A(e, "yanak", Z["S2_07"] + 0.75, 0.5); A(e, "yanak", Z["S2_07"] + 1.3, 0)
 # "Su alıyım": hızla döner, eliyle buzdolabını gösterir, yürür
-A(e, "elL", Z["S2_08"], -30, -700); H.jest(e, "elL", Z["S2_08"] + 0.05, [-30, -700], [-230, -600], sure=0.2)
+A(e, "elL", Z["S2_08"], -25, -650); H.jest(e, "elL", Z["S2_08"] + 0.05, [-25, -650], [-230, -600], sure=0.2)
 A(e, "elL", Z["S2_08"] + 0.9, *H.GEVSEK_L); A(e, "elPozL", Z["S2_08"] + 0.9, "rahat")
 A(e, "egil", Z["S2_08"], 4); A(e, "egil", Z["S2_08"] + 0.3, 0)
 A(e, "duygu", Z["S2_08"], "mahcup")
@@ -517,7 +517,7 @@ plan("I7", Z["POV"], kam=[K2(Z["POV"], *kam(*POVP, SB0[0] - 0.15, 0.95, SB0[1], 
 CE7 = cerb(EI1, 2400, 180 + 180 + 35, fov=34, yuzY=640)
 plan("I7b", Z["EYO"], kam=[K2(Z["EYO"], *CE7), K2(Z["YAS"], CE7[0], CE7[1], CE7[2] + 0.05, *CE7[3:])], elde=0.25, bgBlur=[[0, 1.5]], kisiBlur={"S": [[0, 2]]})
 # 8: iki kişilik, derinlikte (ön/güney-doğu: Sabri solda arkada, Ece sağda önde)
-C8 = B((1.25, 1.55, 0.15), [ebas(EYS, 1.38), sbas(SB1)], pay=0.2, yuzY=720, fov_max=72)
+C8 = B((1.25, 1.55, 0.15), [ebas(EYS, 1.38), sbas(SB1)], pay=0.27, yuzY=720, fov_max=72)
 plan("I8", R3(Z["YAS"] + 0.3), kam=[K2(Z["YAS"] + 0.3, *C8), K2(Z["TAKIL"], C8[0] + 0.03, C8[1], C8[2] + 0.12, *C8[3:])], elde=0.25)
 # 9: karşı çekim, Ece'nin sağ omzu üstünden Sabri (takılma + "buyur abla")
 u = ((SB1[0] - EYS[0]) / 1.55, (SB1[1] - EYS[1]) / 1.55)
@@ -532,7 +532,7 @@ plan("I10", R3(Z["S2_04"] - 0.1), kam=[K2(Z["S2_04"] - 0.1, *CE10), K2(Z["S2_06"
 C11 = B((1.15, 1.6, 0.6), [sbas(SB1, 1.6), (0.55, 1.15, 3.5)], pay=0.2, yuzY=760)
 plan("I11", R3(Z["S2_06"] - 0.3), kam=[K2(Z["S2_06"] - 0.3, *C11), K2(Z["DONAR"], C11[0] + 0.02, C11[1], C11[2] + 0.1, *C11[3:])], elde=0.2, kisiBlur={"E": [[0, 2]]})
 # 12: Ece yakın (bölümün ilk yakını): donar -> öğürür (negatif taraftan, Sabri kadraj dışında)
-CE12 = cerb(EYS, 3300, YON_E_S - 15 + 180 - 38, fov=30, yuzY=650, goz=1.38)
+CE12 = B((2.0, 1.48, 2.45), [(EYS[0] + 0.07, 1.5, EYS[1] - 0.08)], fov=30, yuzY=700)
 plan("I12", Z["DONAR"], kam=[K2(Z["DONAR"], *CE12), K2(Z["S2_08"], CE12[0] - 0.03, CE12[1], CE12[2] + 0.02, *CE12[3:])], elde=0.3, bgBlur=[[0, 2]])
 # 13: orta, hareketle pan sağa (buzdolabına)
 C13a = kam(1.6, 1.5, 0.3, 0.92, 1.2, 1.9, 40)
@@ -542,7 +542,7 @@ plan("I13", Z["S2_08"] - 0.05, kam=[K2(Z["S2_08"] - 0.05, *C13a), K2(Z["BUZ"] + 
 CS14 = kam(1.2, 1.62, 1.3, SB1[0] - 0.05, 1.52, SB1[1], 34)
 plan("I14", R3(Z["S2_09"] - 0.15), kam=[K2(Z["S2_09"] - 0.15, *CS14), K2(Z["AC"], CS14[0] - 0.04, CS14[1], CS14[2] + 0.12, *CS14[3:])], elde=0.2, kisiBlur={"E": [[0, 4]]})
 # 15: buzdolabının içinden Ece
-plan("I15", Z["AC"], kam=[K2(Z["AC"], *kam(0.5, 1.12, 3.85, 0.5, 1.4, 2.6, 44)), K2(Z["SISE"], *kam(0.5, 1.12, 3.82, 0.5, 1.42, 2.6, 42))], elde=0.15)
+plan("I15", Z["AC"], kam=[K2(Z["AC"], *kam(0.48, 1.05, 4.0, 0.5, 1.45, 2.88, 46)), K2(Z["SISE"], *kam(0.48, 1.05, 3.95, 0.5, 1.47, 2.88, 44))], elde=0.15)
 # S3 ----------------------------------------------------------------------------------------------------
 # 16: şişe yakın (insert): Ece'nin gözü şişenin arkasında, bulanık
 C16 = kam(EBZ[0] - 0.05, 1.48, EBZ[1] - 0.75, EBZ[0], 1.55, EBZ[1], 38)

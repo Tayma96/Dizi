@@ -1565,7 +1565,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         );
       })() : null}
       {look.facialHair === "mustache" || look.facialHair === "beard" ? (
-        <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
+        look.biyikTip === "duz"
+          ? <path d={`M ${154 + dx} 262 Q ${176 + dx} 250 ${200 + dx} 254 Q ${224 + dx} 250 ${246 + dx} 262 Q ${238 + dx} 272 ${222 + dx} 270 Q ${210 + dx} 268 ${200 + dx} 271 Q ${190 + dx} 268 ${178 + dx} 270 Q ${162 + dx} 272 ${154 + dx} 262 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
+          : <path d={`M ${160 + dx} 274 Q ${200 + dx} 246 ${240 + dx} 274 Q ${224 + dx} 268 ${200 + dx} 264 Q ${176 + dx} 268 ${160 + dx} 274 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} />
       ) : null}
       {look.facialHair === "goatee" ? <path d={`M ${186 + dx} 292 Q ${200 + dx} 312 ${214 + dx} 292 L ${210 + dx} 302 Q ${200 + dx} 306 ${190 + dx} 302 Z`} fill={look.hair.color} stroke={OUT} strokeWidth={3} /> : null}
       {look.korkunc ? (
