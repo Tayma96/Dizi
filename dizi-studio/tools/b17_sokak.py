@@ -9,6 +9,7 @@ SURE = 3.0
 DIS = {**g["DIS"],
        "araba": [{"x": [[0, -11], [2.4, 10]], "z": 1.6, "renk": "#c8642a", "egzoz": [[0, 0.8], [2.4, 0.3]]},
                  {"x": [[0, 12], [3.0, -6]], "z": 3.0, "renk": "#e8e0cc", "yon": -1}],
+       "pankart": [{"x0": -1.4, "x1": 3.8, "y0": 3.0, "y1": 4.2, "z": 4.7, "metin": "MUTLU YILLAR 1980", "ampul": True}],
        "park": [{"x": 3.8, "z": 3.4, "renk": "#7a8a5a", "yon": -1}, {"x": -4.6, "z": 3.4, "renk": "#e8e0cc", "yon": -1}]}
 PLAN = {"SK": {"set": "dis80", "kam": [K2(0, *kam(-2.2, 1.75, -4.4, 1.2, 1.6, 7.0, 74)), K2(SURE, *kam(-1.7, 1.75, -4.4, 1.9, 1.6, 7.0, 72))], "kamL": True, "elde": 0.25, "kisiler": []}}
 SAHNE = {"kurgu": [[0, "SK"]], "plan": PLAN, "set": "dis80", "dis80": DIS, "bakkal80": g["DEP"], "kisiler": []}

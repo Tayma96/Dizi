@@ -5,7 +5,8 @@
  *   z −5..−2.15, bordür −2.15..−2.0 (h 0.15), asfalt −2..4.5, karşı kaldırım 4.5..7, karşı cephe z 7 (güneye bakınca görünür).
  *   Cephe çizimi düz bir düzlemdir: kamera cepheye ±25° içinde baktığında doğrudur (paralaks gerçek 3D ön plandan gelir).
  * Parametreler (p.dis80): ampul [[T,0..1]] (tabela kol lambası; doğrusal), kapi [[T,0..1]] (ahşap kapı içeri açılır), zil [[T,0..1]],
- *   araba [{ x [[T, x]], z, renk?, egzoz? [[T,0..1]] }], park [{ x, z, renk }], gok?: "aksam"
+ *   araba [{ x [[T, x]], z, renk?, egzoz? [[T,0..1]] }], park [{ x, z, renk }], gok?: "aksam",
+ *   pankart [{ x0, x1, y0, y1, z, metin, renk?, yazi?, ampul? }] (direkler arası bez yazı + yılbaşı ampul dizisi)
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
@@ -144,6 +145,39 @@ export const disCephe80: SetFn = (c, T, f, p) => {
     const h = c.p(L[0] - 1.1, 5.6, L[2]);
     if (h[2] > 0.1) { const r = 0.16 * c.olcek(h[2]); g.push(<g key="bas"><path d={`M ${h[0] - r * 1.4} ${h[1] - r * 0.4} Q ${h[0]} ${h[1] - r * 1.6} ${h[0] + r * 1.4} ${h[1] - r * 0.4} Z`} fill="#3a3a38" stroke={O} strokeWidth={2} /><ellipse cx={h[0]} cy={h[1]} rx={r * 0.8} ry={r * 0.45} fill="#ffe2a0" /></g>); }
     nes.push({ d: c.d(L[0], 1.5, L[2]), n: <g>{g}</g>, ad: "lamba" });
+  }
+  // pankart (GENEL): iki direk arasına gerili bez yazı + isteğe bağlı renkli ampul dizisi (yılbaşı vb.)
+  //   p.dis80.pankart [{ x0, x1, y0, y1, z, metin, renk?, yazi?, ampul?: true }]
+  for (const [i, pk] of ((s.pankart ?? []) as Prm[]).entries()) {
+    const { x0, x1, y0, y1, z } = pk as { x0: number; x1: number; y0: number; y1: number; z: number };
+    const g: React.ReactNode[] = [];
+    for (const x of [x0 - 0.25, x1 + 0.25]) {
+      const a1 = c.p(x, 0.15, z), a2 = c.p(x, y1 + 0.3, z);
+      if (a1[2] > 0.1 && a2[2] > 0.1) g.push(<line key={`d${x}`} x1={a1[0]} y1={a1[1]} x2={a2[0]} y2={a2[1]} stroke="#4a4640" strokeWidth={Math.max(2, 0.06 * c.olcek(a1[2]))} />);
+    }
+    for (const [ya, yb] of [[y1, y1 + 0.25], [y0, y0 + 0.05]]) {
+      for (const [xa, xb] of [[x0 - 0.25, x0], [x1, x1 + 0.25]]) {
+        const q1 = c.p(xa, yb, z), q2 = c.p(xb, ya, z);
+        if (q1[2] > 0.1 && q2[2] > 0.1) g.push(<line key={`i${xa}${ya}`} x1={q1[0]} y1={q1[1]} x2={q2[0]} y2={q2[1]} stroke="#2a2420" strokeWidth={1.5} />);
+      }
+    }
+    const kose = [c.p(x0, y0, z), c.p(x1, y0, z), c.p(x1, y1, z), c.p(x0, y1, z)];
+    if (kose.every((k) => k[2] > 0.1)) {
+      const sal = Math.sin(T * 1.7 + i) * 0.04;
+      const d = `M ${kose[0][0]} ${kose[0][1]} Q ${(kose[0][0] + kose[1][0]) / 2} ${(kose[0][1] + kose[1][1]) / 2 + (0.12 + sal) * c.olcek(kose[0][2])} ${kose[1][0]} ${kose[1][1]} L ${kose[2][0]} ${kose[2][1]} Q ${(kose[2][0] + kose[3][0]) / 2} ${(kose[2][1] + kose[3][1]) / 2 + (0.08 + sal) * c.olcek(kose[2][2])} ${kose[3][0]} ${kose[3][1]} Z`;
+      g.push(<path key="bez" d={d} fill={pk.renk ?? "#c0302a"} stroke={O} strokeWidth={2} />);
+      const m = c.p((x0 + x1) / 2, (y0 + y1) / 2, z), gen = Math.hypot(kose[1][0] - kose[0][0], kose[1][1] - kose[0][1]), yuk = Math.abs(kose[3][1] - kose[0][1]);
+      g.push(<text key="y" x={m[0]} y={m[1] + yuk * 0.2 + (0.06 + sal) * c.olcek(m[2])} textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontWeight={700} fontSize={yuk * 0.58} fill={pk.yazi ?? "#f6ecd2"} textLength={gen * 0.86} lengthAdjust="spacingAndGlyphs">{String(pk.metin ?? "")}</text>);
+    }
+    if (pk.ampul) {
+      const renk = ["#ff4a3a", "#ffd23a", "#3ad06a", "#3a8aff", "#ff7ad0"];
+      const n = 26, xa = x0 - 2.2, xb = x1 + 2.2;
+      const pts: [number, number, number][] = [];
+      for (let j = 0; j <= n; j++) { const u = j / n, x = xa + (xb - xa) * u, y = y1 + 0.75 - Math.sin(u * Math.PI * 3) ** 2 * 0.35; const q = c.p(x, y, z - 0.05); if (q[2] > 0.1) pts.push(q); }
+      if (pts.length > 1) g.push(<polyline key="tel" points={pts.map((q) => `${q[0]},${q[1]}`).join(" ")} fill="none" stroke="#2a2420" strokeWidth={1.4} />);
+      pts.forEach((q, j) => { const yan = (Math.floor(T * 2.2) + j) % 3 !== 0; const r = Math.max(2, 0.07 * c.olcek(q[2])); g.push(<circle key={`a${j}`} cx={q[0]} cy={q[1] + r} r={r} fill={yan ? renk[j % renk.length] : "#4a4038"} opacity={yan ? 1 : 0.8} />); if (yan) g.push(<circle key={`h${j}`} cx={q[0]} cy={q[1] + r} r={r * 2.6} fill={renk[j % renk.length]} opacity={0.22} />); });
+    }
+    nes.push({ d: c.d((x0 + x1) / 2, (y0 + y1) / 2, z), n: <g>{g}</g>, ad: `pankart${i}` });
   }
   // park etmiş araba (karşı tarafta) + geçen araba(lar)
   for (const [i, a] of ((s.park ?? []) as Prm[]).entries()) nes.push({ d: c.d(a.x, 0.8, a.z), n: Araba(c, a.x, a.z, a.renk ?? "#e8e0cc", a.yon ?? 1, `p${i}`, 0), ad: `park${i}` });
