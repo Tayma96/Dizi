@@ -6,7 +6,8 @@
  *   Cephe çizimi düz bir düzlemdir: kamera cepheye ±25° içinde baktığında doğrudur (paralaks gerçek 3D ön plandan gelir).
  * Parametreler (p.dis80): ampul [[T,0..1]] (tabela kol lambası; doğrusal), kapi [[T,0..1]] (ahşap kapı içeri açılır), zil [[T,0..1]],
  *   araba [{ x [[T, x]], z, renk?, egzoz? [[T,0..1]] }], park [{ x, z, renk }], gok?: "aksam",
- *   pankart [{ x0, x1, y0, y1, z, metin, renk?, yazi?, ampul? }] (direkler arası bez yazı + yılbaşı ampul dizisi)
+ *   pankart [{ x0, x1, y0, y1, z, metin, renk?, yazi?, ampul? }] (direkler arası bez yazı + yılbaşı ampul dizisi),
+ *   vitrin [{ x, y, metin ("\\n" satır), boy, renk?, stil?: kar|kagit|boya }] (karşı cephe yazıları), vitrinAmpul [{x0,x1,y0,y1}], cam [{x,h}] (çam), kar? (kar tanesi sayısı)
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
@@ -98,6 +99,40 @@ export const disCephe80: SetFn = (c, T, f, p) => {
       const af = c.af([b as number, 3.05, KZ - 0.04], [-1, 0, 0], [0, -1, 0]);
       if (af) kc.push(<g key={`ty${i}`} transform={af}><text x={((b as number) - (a as number)) / 2} y={0.42} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={0.38} fill="#8a2a1a">{ad as string}</text></g>);
     });
+    // vitrin/kepenk yazıları ve süsleri (GENEL): p.dis80.vitrin [{ x, y (üst kenar), metin, boy (m), renk?, stil?: "kar"|"kagit"|"boya", genis? (kağıt eni) }]
+    for (const [i, v] of ((s.vitrin ?? []) as Prm[]).entries()) {
+      const af = c.af([v.x as number, v.y as number, KZ - 0.05], [-1, 0, 0], [0, -1, 0]);
+      if (!af) continue;
+      const b = (v.boy as number) ?? 0.4, st = (v.stil as string) ?? "boya";
+      const satir = String(v.metin).split("\n");
+      const en = (v.genis as number) ?? Math.max(...satir.map((x) => x.length)) * b * 0.62 + 0.3;
+      kc.push(<g key={`vy${i}`} transform={af}>
+        {st === "kagit" ? <rect x={-en / 2} y={-0.12} width={en} height={satir.length * b * 1.15 + 0.24} fill="#f4ecd4" stroke={O} strokeWidth={0.02} transform={`rotate(${(random(`vk${i}`) - 0.5) * 4})`} /> : null}
+        {satir.map((x, j) => <text key={j} x={0} y={b * 0.9 + j * b * 1.15} textAnchor="middle" fontFamily={st === "kar" ? "'Brush Script MT', 'Comic Sans MS', cursive" : "Georgia, serif"} fontStyle={st === "kar" ? "italic" : undefined}
+          fontWeight={700} fontSize={b} fill={(v.renk as string) ?? (st === "kar" ? "#ffffff" : "#b0201a")} stroke={st === "kar" ? "#d8e8ff" : undefined} strokeWidth={st === "kar" ? 0.012 : undefined} opacity={st === "kar" ? 0.95 : 1}>{x}</text>)}
+      </g>);
+    }
+    // vitrin çevresi ampul dizisi: p.dis80.vitrinAmpul [{ x0, x1, y0, y1 }] (yanıp söner)
+    for (const [i, v] of ((s.vitrinAmpul ?? []) as Prm[]).entries()) {
+      const { x0, x1, y0, y1 } = v as { x0: number; x1: number; y0: number; y1: number };
+      const yol: [number, number][] = [];
+      const n = 34;
+      for (let j = 0; j < n; j++) { const u = j / n * 2 * (x1 - x0 + y1 - y0); let x: number, y: number; const W_ = x1 - x0, H_ = y1 - y0;
+        if (u < W_) { x = x0 + u; y = y1; } else if (u < W_ + H_) { x = x1; y = y1 - (u - W_); } else if (u < 2 * W_ + H_) { x = x1 - (u - W_ - H_); y = y0; } else { x = x0; y = y0 + (u - 2 * W_ - H_); }
+        yol.push([x, y]); }
+      const renk = ["#ff4a3a", "#ffd23a", "#3ad06a", "#3a8aff", "#ff7ad0"];
+      yol.forEach(([x, y], j) => { const q = c.p(x, y, KZ - 0.06); if (q[2] < 0.1) return; const yan = (Math.floor(T * 2.6) + j + i) % 3 !== 0, r = Math.max(1.6, 0.05 * c.olcek(q[2]));
+        kc.push(<circle key={`va${i}${j}`} cx={q[0]} cy={q[1]} r={r} fill={yan ? renk[j % 5] : "#4a4038"} />); if (yan) kc.push(<circle key={`vh${i}${j}`} cx={q[0]} cy={q[1]} r={r * 2.4} fill={renk[j % 5]} opacity={0.2} />); });
+    }
+    // vitrindeki çam (ampullü): p.dis80.cam [{ x, h }]
+    for (const [i, v] of ((s.cam ?? []) as Prm[]).entries()) {
+      const x = v.x as number, h = (v.h as number) ?? 1.6;
+      for (let k = 0; k < 3; k++) { const yb = 0.25 + k * h * 0.28, yt = yb + h * 0.45, e = (h * 0.42) * (1 - k * 0.28);
+        const d = c.q([[x - e, yb, KZ - 0.06], [x + e, yb, KZ - 0.06], [x, yt, KZ - 0.06]]); if (d) kc.push(<path key={`cm${i}${k}`} d={d} fill={["#1e5a32", "#24683a", "#2c7442"][k]} stroke={O} strokeWidth={1.5} />); }
+      for (let j = 0; j < 9; j++) { const q = c.p(x + (random(`cb${i}${j}`) - 0.5) * h * 0.55, 0.4 + random(`cy${i}${j}`) * h * 0.75, KZ - 0.07); if (q[2] < 0.1) continue;
+        const yan = (Math.floor(T * 3) + j) % 2 === 0; kc.push(<circle key={`cb${i}${j}`} cx={q[0]} cy={q[1]} r={Math.max(1.5, 0.045 * c.olcek(q[2]))} fill={yan ? ["#ffd23a", "#ff4a3a", "#3a8aff"][j % 3] : "#5a4a2a"} />); }
+      const yz = c.p(x, 0.3 + h * 0.95, KZ - 0.07); if (yz[2] > 0.1) kc.push(<circle key={`yz${i}`} cx={yz[0]} cy={yz[1]} r={Math.max(2, 0.07 * c.olcek(yz[2]))} fill="#ffe27a" />);
+    }
     arka.push(<g key="kc">{kc}</g>);
     arka.push(<g key="kk">{P(c, [[-30, 0.12, AZ], [30, 0.12, AZ], [30, 0.12, KZ], [-30, 0.12, KZ]], "#6a6460")}{P(c, [[-30, 0, AZ], [30, 0, AZ], [30, 0.12, AZ], [-30, 0.12, AZ]], "#7a7670", 1)}</g>);
   }
@@ -208,5 +243,10 @@ export const disCephe80: SetFn = (c, T, f, p) => {
       pus: false,
     },
     film: "saturate(1.02)",
+    on: s.kar ? <g key="kar">{Array.from({ length: (s.kar as number) | 0 }, (_, j) => {   // hafif kar (ekran uzayı, derinlikli: büyük = yakın, hızlı)
+      const dz = 0.35 + random(`kz${j}`) * 0.65, hiz = 60 + 140 * dz, x0 = random(`kx${j}`) * 1180 - 50;
+      const y = ((random(`ky${j}`) * 2100 + T * hiz) % 2100) - 90, x = x0 + Math.sin(T * (0.8 + dz) + j) * 18 * dz;
+      return <circle key={j} cx={x} cy={y} r={1.6 + 4.2 * dz} fill="#f4f6ff" opacity={0.35 + 0.5 * dz} />;
+    })}</g> : undefined,
   };
 };
