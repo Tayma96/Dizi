@@ -9,7 +9,7 @@
 import React from "react";
 import { random } from "remotion";
 import { KuyuKiz } from "./kuyukiz2d";
-import { kf, kf1, type Prm } from "./anahtar";
+import { kf1, type Prm } from "./anahtar";
 import { YAN_TV, yanP } from "../sets/market724yan";
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));

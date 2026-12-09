@@ -21,6 +21,7 @@ import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 import { AkisEkran, AkisCatlak } from "./akis2d";
 import { KuyuKiz } from "./kuyukiz2d";
+import { SuFiltre, SuCam, TelKiz, KavraArka, KavraOn, EkranYansima } from "./telkiz2d";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
 import { Aydinlat, DusenGolge, FilmKatmani, IsikHavuzu, PratikIsik, IsikHuzmesi, Pus, KURULUM, type KarakterIsik, type DusenGolgeAyar, type FilmAyar, type HavuzKaynak, type TitremeTuru } from "./isik";
 import { kameraDeger, elKamerasi, darbeler, kadraj, KameraCtx, Katman, type KamAnahtar, type KamNesne, type KamDurum } from "./kamera";
@@ -203,6 +204,9 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
   const A = p.akis as Prm | undefined;
   const sh = A ? (p.elTitre ?? 0.3) : 1;
   const cikis = kf1(p.cikis, tg, 0), catlak = kf1(p.catlak, tg, 0);
+  const suG = A ? kf1(p.su, tg, 0) : 0;
+  const KQ = (A ? p.kiz : undefined) as Prm | undefined;   // B17: ekrandan çıkan kız (telkiz2d)
+  const kavra = KQ ? kf1(KQ.kavra, tg, 0) : 0;
   const KOL = (p.kolRenk ?? HIRKA) as string;
   const yazi = tg >= t3 ? "112" : tg >= t2 ? "11" : tg >= t1 ? "1" : "";
   const basNe = (tt: number) => tg >= tt && tg < tt + 0.16;
@@ -233,6 +237,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         <filter id="b12tbl2"><feGaussianBlur stdDeviation="10" /></filter>
         <radialGradient id="b12ekIs" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={ekranIs} stopOpacity={0.5} /><stop offset="1" stopColor={ekranIs} stopOpacity={0} /></radialGradient>
         <linearGradient id="b12parmak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={TENG} /><stop offset="0.45" stopColor={TEN} /><stop offset="1" stopColor="#f6d6bc" /></linearGradient>
+        {A ? <SuFiltre id="b12su" g={suG} t={tg} /> : null}
         <clipPath id="b12ekran"><rect x={PH.x + 18} y={PH.y + 18} width={PH.w - 36} height={PH.h - 36} rx={PH.r - 16} /></clipPath>
       </defs>
       {A ? (
@@ -275,7 +280,9 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         {/* ekran */}
         <g clipPath="url(#b12ekran)">
           <rect x={PH.x} y={PH.y} width={PH.w} height={PH.h} fill={ar ? "#0d1f15" : "#0c0e14"} />
-          {A ? <g transform={`translate(${PH.x} ${PH.y})`}><AkisEkran w={PH.w} h={PH.h} t={tg} f={f} a={A} /></g> : null}
+          {A ? <g transform={`translate(${PH.x} ${PH.y})`} filter={suG > 0.01 ? "url(#b12su)" : undefined}><AkisEkran w={PH.w} h={PH.h} t={tg} f={f} a={A} /></g> : null}
+          {A && (suG > 0.01 || p.suHalka) ? <g transform={`translate(${PH.x} ${PH.y})`}><SuCam g={suG} t={tg} halkalar={(p.suHalka ?? []) as number[][]} w={PH.w} h={PH.h} /></g> : null}
+          {A && p.yansima ? <g transform={`translate(${PH.x} ${PH.y})`}><EkranYansima g={kf1(p.yansima, tg, 0)} tg={tg} f={f} w={PH.w} h={PH.h} tv={basamak<number>(p.yansimaTv, tg, 5)} tvT={tg} tvG={kf1(p.yansimaTvG, tg, 0)} /></g> : null}
           {A ? null : <>{/* duvar kâğıdı: küçük Ece ve annesi (sıcak, bulanık, soluk) */}
           <g filter="url(#b12tbl2)" opacity={ar ? 0.12 : 0.22}>
             <rect x={PH.x} y={PH.y + 500} width={PH.w} height={760} fill="#c88a5a" />
@@ -285,7 +292,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
             <path d="M 600 1260 Q 660 1140 720 1260 Z" fill="#ff8fb3" />
           </g></>}
           {/* durum çubuğu: saat, sinyal, pil */}
-          <text x={PH.x + 70} y={PH.y + 72} fontFamily="Arial" fontWeight={700} fontSize={34} fill="#ffffff">19:47</text>
+          <text x={PH.x + 70} y={PH.y + 72} fontFamily="Arial" fontWeight={700} fontSize={34} fill="#ffffff">{basamak<string>(p.telSaat, tg, "19:47")}</text>
           {[0, 1, 2, 3].map((i) => <rect key={i} x={PH.x + 420 + i * 14} y={PH.y + 70 - 8 - i * 6} width={9} height={8 + i * 6} rx={2} fill="#ffffff" opacity={i < 3 ? 1 : 0.4} />)}
           <rect x={PH.x + 490} y={PH.y + 46} width={50} height={24} rx={6} fill="none" stroke="#ffffff" strokeWidth={3} />
           <rect x={PH.x + 494} y={PH.y + 50} width={24} height={16} rx={3} fill="#ffffff" />
@@ -338,6 +345,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         </g>
         {/* ön kamera deliği */}
         <circle cx={540} cy={PH.y + 46} r={13} fill="#000" stroke="#1a1c22" strokeWidth={3} />
+        {KQ ? <g transform={`translate(${PH.x} ${PH.y})`}><TelKiz q={KQ} tg={tg} w={PH.w} h={PH.h} /></g> : null}
         {catlak > 0 ? <g clipPath="url(#b12ekran)"><AkisCatlak cx={PH.x + PH.w * 0.5} cy={PH.y + PH.h * 0.5} c={catlak} r={520} /></g> : null}
         {/* sol başparmak: sol kenar boyunca, ucu çerçeveye biner */}
         <path d={`M 196 1500 Q 170 1320 214 1150 Q 232 1110 262 1128 Q 284 1150 274 1220 Q 262 1360 284 1480 Z`} fill={TEN} stroke={O} strokeWidth={6} strokeLinejoin="round" />
@@ -366,8 +374,11 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         const parmak = `M ${P2(C, W0 / 2, 0)} L ${P2(B, W1 / 2, 0)} L ${P2(B, -W1 / 2, 0)} L ${P2(C, -W0 / 2, 0)} A ${W0 / 2} ${W0 / 2} 0 0 1 ${P2(C, W0 / 2, 0)} Z`;
         const el = `M ${P2(B, W1 / 2 + 6, -60)} Q ${P2(B, 260, 40)} ${P2(B, 300, 420)} L ${P2(B, -330, 520)} Q ${P2(B, -300, 120)} ${P2(B, -W1 / 2, -40)} Z`;
         const kol = `M ${P2(B, 330, 330)} L ${P2(B, -360, 430)} L ${P2(B, -420, 1300)} L ${P2(B, 420, 1300)} Z`;
+        const UU: [number, number] = [ux, uy];
+        const kavU = (KQ?.kavraU as number | undefined) ?? 230;
         return (
           <g>
+            <KavraArka C={C} u={UU} W={W0} k={kavra} U={kavU} t={tg} />
             <path d={kol} fill={KOL} stroke={O} strokeWidth={7} strokeLinejoin="round" />
             <path d={`M ${P2(B, 330, 360)} L ${P2(B, -360, 460)}`} stroke={HIRKAG} strokeWidth={34} />
             <path d={el} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
@@ -390,6 +401,13 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
             {/* ekran ışığı parmağın ekrana bakan kenarına */}
             <path d={`M ${P2(C, -W0 / 2 + 6, 10)} L ${P2(B, -W1 / 2 + 6, -40)}`} stroke={ekranIs} strokeWidth={10} opacity={0.4} strokeLinecap="round" />
             {temas ? <ellipse cx={px - ux * 4} cy={py - uy * 4} rx={46} ry={30} fill={ekranIs} opacity={0.18} /> : null}
+            {p.oje ? <path d={`M ${P2(C, 26, 10)} Q ${P2(C, 30, 70)} ${P2(C, 22, 112)} Q ${P2(C, 0, 120)} ${P2(C, -22, 112)} Q ${P2(C, -30, 70)} ${P2(C, -26, 10)} Q ${P2(C, 0, -8)} ${P2(C, 26, 10)} Z`} fill={p.oje as string} stroke="#5a1a28" strokeWidth={3} /> : null}
+            {p.oje ? <path d={`M ${P2(C, -10, 28)} L ${P2(C, -12, 90)}`} stroke="#ffffff" strokeWidth={6} opacity={0.6} strokeLinecap="round" /> : null}
+            {kf1(p.islak, tg, 0) > 0.01 ? <g opacity={kf1(p.islak, tg, 0)}>
+              <path d={`M ${P2(C, -18, 40)} Q ${P2(C, -26, 200)} ${P2(C, -22, 330)}`} stroke="#ffffff" strokeWidth={7} opacity={0.55} fill="none" strokeLinecap="round" />
+              {[0.25, 0.5, 0.8].map((v, i) => <circle key={i} cx={px + ux * LF * v * 0.6 + nx * (i - 1) * 22} cy={py + uy * LF * v * 0.6 + ny * (i - 1) * 22} r={6 + i * 2} fill="#dff0f6" opacity={0.5} />)}
+            </g> : null}
+            <KavraOn C={C} u={UU} W={W0} k={kavra} U={kavU} t={tg} />
           </g>
         );
       })()}

@@ -248,7 +248,7 @@ export const Market724YanReyon: React.FC<{ raflar?: number[][] }> = ({ raflar = 
     </g>
   );
 };
-export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number; icKara?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0, icKara = 0 }) => {
+export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number; icKara?: number; flTek?: number[] }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0, icKara = 0, flTek }) => {
   const [ex, ez] = kenar(acik);
   const a = kanatAci(acik);
   // depo ışığı (aralıkta bile parlak); B13: icKara (0..1) depo içi zifiri karanlık (ampul sönük), kapı kanadı yine görünür
@@ -318,8 +318,8 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
       {[[-0.6, 0.3], [-0.6, -1.5], [1.5, 0.3], [-1.6, -3.4], [3.0, -1.5], [3.0, -3.4]].map(([X, Z], i) => (
         <g key={`fl${i}`}>
           <path d={qY(2.99, X - 0.16, X + 0.16, Z, Z + 1.1)} fill="#f4f6f6" stroke="#9aa2a6" strokeWidth={3} />
-          <path d={qY(2.98, X - 0.09, X + 0.09, Z + 0.05, Z + 1.05)} fill="#ffffff" opacity={fl} />
-          <path d={qY(2.98, X - 0.35, X + 0.35, Z - 0.15, Z + 1.25)} fill="#ffffff" opacity={0.3 * fl} filter="url(#yanBl)" />
+          <path d={qY(2.98, X - 0.09, X + 0.09, Z + 0.05, Z + 1.05)} fill="#ffffff" opacity={fl * (flTek?.[i] ?? 1)} />
+          <path d={qY(2.98, X - 0.35, X + 0.35, Z - 0.15, Z + 1.25)} fill="#ffffff" opacity={0.3 * fl * (flTek?.[i] ?? 1)} filter="url(#yanBl)" />
         </g>
       ))}
       {/* arka duvar */}

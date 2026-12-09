@@ -11,7 +11,7 @@
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
-import { KuyuKiz } from "./kuyukiz2d";
+import { KuyuKiz, KuyuBacak } from "./kuyukiz2d";
 import { HalkaYayin } from "./halka2d";
 import { Character } from "../rig/Character";
 import { castById } from "../cast";
@@ -23,8 +23,9 @@ const sst = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
 
 type Video = { tur: string; ad?: string; yazi?: string; fiyat?: string; renk?: string; begeni?: string };
 
-const Araba: React.FC<{ w: number; h: number; t: number; renk: string; fiyat?: string }> = ({ w, h, t, renk, fiyat }) => {
-  const kx = Math.sin(t * 0.6) * 10;
+const Araba: React.FC<{ w: number; h: number; t: number; renk: string; fiyat?: string; alarm?: number }> = ({ w, h, t, renk, fiyat, alarm = 0 }) => {
+  const kx = Math.sin(t * 0.6) * 10 + (alarm > 0.5 ? Math.sin(t * 40) * 3 : 0);
+  const yan = alarm > 0.5 && Math.floor(t * 4) % 2 === 0;
   return (
     <g>
       <defs>
@@ -43,7 +44,9 @@ const Araba: React.FC<{ w: number; h: number; t: number; renk: string; fiyat?: s
         <path d="M -250 -8 L 270 -14" stroke="#fff" strokeWidth={3} opacity={0.5} />
         {[-170, 175].map((x) => <g key={x}><circle cx={x} cy={38} r={50} fill="#0c0c0e" stroke="#000" strokeWidth={4} /><circle cx={x} cy={38} r={30} fill="#9aa0aa" /><circle cx={x} cy={38} r={8} fill="#333" />
           {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M ${x} 38 L ${x + 28 * Math.cos(k * 1.256 + t * 3)} ${38 + 28 * Math.sin(k * 1.256 + t * 3)}`} stroke="#555" strokeWidth={5} />)}</g>)}
-        <rect x={262} y={-20} width={20} height={9} rx={3} fill="#fff6c8" />
+        <rect x={262} y={-20} width={20} height={9} rx={3} fill={yan ? "#ffb020" : "#fff6c8"} />
+        <rect x={-268} y={-16} width={14} height={9} rx={3} fill={yan ? "#ffb020" : "#8a1010"} />
+        {yan ? <g><circle cx={272} cy={-16} r={46} fill="#ffb020" opacity={0.35} /><circle cx={-262} cy={-12} r={40} fill="#ffb020" opacity={0.3} /></g> : null}
       </g>
       {fiyat ? <g><rect x={30} y={h * 0.27} width={w - 60} height={92} rx={18} fill="#000" opacity={0.55} /><text x={w / 2} y={h * 0.27 + 64} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={54} fill="#ffe14a">{fiyat}</text></g> : null}
     </g>
@@ -62,6 +65,25 @@ const Villa: React.FC<{ w: number; h: number; t: number }> = ({ w, h, t }) => (
     <path d={`M 30 ${h * 0.66} L ${w - 30} ${h * 0.66} L ${w - 10} ${h * 0.86} L 10 ${h * 0.86} Z`} fill="#3ac8e8" stroke="#2a8aa8" strokeWidth={4} />
     {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${60 + i * 100 + Math.sin(t * 2 + i) * 10} ${h * 0.72 + i * 18} q 30 -8 60 0`} stroke="#ffffff" strokeWidth={4} opacity={0.6} fill="none" />)}
     {[[60, 0.36], [w - 70, 0.34]].map(([x, y], i) => <g key={i}><path d={`M ${x} ${h * 0.62} L ${x + 8} ${h * y}`} stroke="#6a4a2a" strokeWidth={12} />{[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M ${x + 8} ${h * y} q ${-60 + k * 30} ${-20 + Math.abs(k - 2) * 10} ${-80 + k * 40} ${30}`} stroke="#2a7a3a" strokeWidth={14} fill="none" strokeLinecap="round" />)}</g>)}
+  </g>
+);
+
+/** gece manzaralı çatı katı: cam duvar, şehir ışıkları, aydınlatılmış teras havuzu, mor-altın */
+const Cati: React.FC<{ w: number; h: number; t: number }> = ({ w, h, t }) => (
+  <g>
+    <defs><linearGradient id="ctG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#120a2a" /><stop offset="0.55" stopColor="#3a1a5a" /><stop offset="1" stopColor="#120a20" /></linearGradient></defs>
+    <rect width={w} height={h} fill="url(#ctG)" />
+    {new Array(70).fill(0).map((_, i) => <rect key={i} x={(i * 53) % w} y={h * 0.4 + ((i * 37) % 160)} width={4 + (i % 3) * 2} height={3} fill={i % 4 ? "#ffd27a" : "#9ad0ff"} opacity={0.45 + 0.4 * Math.sin(t * 2 + i)} />)}
+    {new Array(9).fill(0).map((_, i) => <rect key={`b${i}`} x={i * 70 - 10} y={h * 0.36 - 90 * ((i * 7) % 5) / 5} width={58} height={300} fill="#1a1030" opacity={0.85} />)}
+    {/* cam duvar çerçeveleri */}
+    {[0.18, 0.5, 0.82].map((u, i) => <rect key={`c${i}`} x={w * u - 5} y={0} width={10} height={h * 0.66} fill="#0a0612" />)}
+    <rect y={h * 0.66} width={w} height={h * 0.34} fill="#2a1a36" />
+    <path d={`M 20 ${h * 0.72} L ${w - 20} ${h * 0.72} L ${w} ${h * 0.92} L 0 ${h * 0.92} Z`} fill="#3ad0e8" opacity={0.85} />
+    {[0, 1, 2, 3].map((i) => <path key={`d${i}`} d={`M ${40 + i * 130 + Math.sin(t * 2 + i) * 12} ${h * 0.76 + i * 22} q 40 -10 80 0`} stroke="#ffffff" strokeWidth={4} opacity={0.5} fill="none" />)}
+    <ellipse cx={w * 0.5} cy={h * 0.82} rx={w * 0.4} ry={30} fill="#ffe08a" opacity={0.18} />
+    {/* altın sarkıt lamba */}
+    <path d={`M ${w * 0.7} 0 L ${w * 0.7} ${h * 0.2}`} stroke="#c8a050" strokeWidth={3} />
+    <circle cx={w * 0.7} cy={h * 0.22} r={34} fill="#ffd27a" opacity={0.9} /><circle cx={w * 0.7} cy={h * 0.22} r={90} fill="#ffd27a" opacity={0.15} />
   </g>
 );
 
@@ -168,7 +190,7 @@ const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: numb
         {/* kız */}
         <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
           <ellipse cx={0} cy={0} rx={26} ry={4} fill="#000" opacity={0.25} />
-          <KuyuKiz poz="ayak" t={don ? 3.3 : tk} adim={don ? 0.25 : (tk * 0.62) % 1} egik={egik} kolR={0.04} kolL={0.04} ad={`kv${i}`} />
+          <KuyuKiz poz="ayak" t={don ? 3.3 : tk} adim={don ? 0.25 : (tk * 0.62) % 1} egik={egik} kolR={kf1(v.kol, tg, 0.04)} kolL={kf1(v.kol, tg, 0.04)} goz={kf1(v.goz, tg, 0)} cene={kf1(v.cene, tg, 0)} damla={1} ad={`kv${i}`} />
         </g>
         <rect width={w} height={h} fill="#9fb2aa" opacity={0.1} />
       </g>
@@ -206,6 +228,7 @@ const CocukVideo: React.FC<{ w: number; h: number; t: number; tg: number; v: Prm
   const kim = castById((v.kim as string) ?? "cocuk724");
   const goz = kf1(v.goz, tg, 0) > 0.5;
   const sz = 2350;
+  const kac = kf1(v.kac, tg, 0), bak = kf1(v.bak, tg, 0);   // B17: göz ucuyla bacağa bakar, gülüşü donar, kadrajdan kayar
   return (
     <g>
       <defs><linearGradient id={`cvG${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a3c78" /><stop offset="0.45" stopColor="#e86a5a" /><stop offset="0.7" stopColor="#ffb870" /><stop offset="1" stopColor="#ffd8a0" /></linearGradient></defs>
@@ -213,8 +236,8 @@ const CocukVideo: React.FC<{ w: number; h: number; t: number; tg: number; v: Prm
       <circle cx={w * 0.24} cy={h * 0.62} r={70} fill="#fff0c0" opacity={0.85} />
       <rect y={h * 0.64} width={w} height={h * 0.36} fill="#2a2440" opacity={0.85} />
       {new Array(12).fill(0).map((_, k) => <rect key={k} x={k * 54} y={h * 0.6 - 30 * random(`cb${k}`)} width={40} height={200} fill="#1e1a32" />)}
-      <g transform={`translate(${w / 2 - sz * 0.2} ${h * 0.12})`}>
-        <Character look={kim} size={sz} pose={{ emotion: "alayci", lookX: 0.05, lookY: 0, tilt: kf1(v.egik, tg, -4) + Math.sin(t * 1.4) * 1.5, gozKis: goz ? [0, 1] : [0, 0], golgesiz: true, hideLegs: true, seed: 17 + i }} />
+      <g transform={`translate(${w / 2 - sz * 0.2 - kac * kac * w * 1.1} ${h * 0.12 + kac * 40}) rotate(${-kac * 8} ${sz * 0.2} ${sz * 0.5})`}>
+        <Character look={kim} size={sz} pose={{ emotion: bak > 0.6 ? "saskin" : "alayci", lookX: 0.05 + 0.5 * bak, lookY: 0.45 * bak, tilt: kf1(v.egik, tg, -4) + Math.sin(t * 1.4) * 1.5, gozKis: goz ? [0, 1] : [0, 0], golgesiz: true, hideLegs: true, seed: 17 + i }} />
       </g>
       {/* balkon korkuluğu (ön plan) */}
       <rect y={h * 0.86} width={w} height={14} fill="#0e0c18" />
@@ -227,7 +250,7 @@ const CocukVideo: React.FC<{ w: number; h: number; t: number; tg: number; v: Prm
 /** ekran içi: kaydırılan videolar + arayüz */
 export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a: Prm }> = ({ w, h, t, f, a }) => {
   const kay0 = kf1(a.kay, t, 0), kfr = kay0 - Math.floor(kay0);
-  const kay = Math.floor(kay0) + (kfr === 0 ? 0 : 1 - Math.pow(1 - kfr, 3) * (1 + 0.6 * kfr));
+  const kay = a.kayDuz ? kay0 : Math.floor(kay0) + (kfr === 0 ? 0 : 1 - Math.pow(1 - kfr, 3) * (1 + 0.6 * kfr));
   const vids = (a.videolar ?? []) as Video[];
   const kq = a.koridor as Prm | undefined;
   const yak = kq ? kf1(kq.yak, t, 0) : 0, cam = kq ? kf1(kq.cam, t, 0) : 0;
@@ -251,7 +274,9 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
   );
   const ciz = (v: Video, i: number) => {
     const tt = t + i * 3.1;
-    return v.tur === "araba" ? <Araba w={w} h={h} t={tt} renk={v.renk ?? "#d81e1e"} fiyat={v.fiyat} />
+    const vv = v as unknown as Prm;
+    return v.tur === "araba" ? <Araba w={w} h={h} t={tt} renk={v.renk ?? "#d81e1e"} fiyat={v.fiyat} alarm={kf1(vv.alarm, t, 0)} />
+      : v.tur === "cati" ? <Cati w={w} h={h} t={tt} />
       : v.tur === "villa" ? <Villa w={w} h={h} t={tt} />
       : v.tur === "dans" ? <Dans w={w} h={h} t={tt} />
       : v.tur === "kuyu" ? <KuyuVideo w={w} h={h} t={tt} tg={t} f={f} v={v as unknown as Prm} i={i} />
@@ -268,6 +293,17 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
       {[i0, i0 + 1].filter((i) => i >= 0 && i < vids.length).map((i) => (
         <g key={i} transform={`translate(0 ${(i - kay) * h})`}>{ciz(vids[i], i)}{vids[i].tur === "koridor" && cam > 0.5 ? null : ui(vids[i], i)}</g>
       ))}
+      {/* B17: komşu videoya sarkan bacak (video katmanına bağlı; v.bacak [[T,0..1]], v.bacakX, v.bacakS, v.bacakKiv) */}
+      {[i0, i0 + 1].filter((i) => i >= 0 && i < vids.length).map((i) => {
+        const vq = vids[i] as unknown as Prm;
+        const bg = kf1(vq.bacak, t, 0);
+        if (bg <= 0.01) return null;
+        const bx = (vq.bacakX ?? 0.62) * w, bs = vq.bacakS ?? 9;
+        return <g key={`b${i}`} transform={`translate(${bx} ${(i - kay) * h - 120 + 160 * bg}) scale(${bs})`}><KuyuBacak t={t} kiv={kf1(vq.bacakKiv, t, 14)} kipir={1} ad={`ab${i}`} /></g>;
+      })}
+      {/* hız çizgileri (en fazla bir kez): a.hiz [[T,0..1]] */}
+      {kf1(a.hiz, t, 0) > 0.01 ? <g opacity={kf1(a.hiz, t, 0)}>{new Array(22).fill(0).map((_, k) => { const x = random(`hz${k}`) * w, L = 200 + random(`hzl${k}`) * 500, y = ((random(`hzy${k}`) * h + t * 4000) % (h + L)) - L;
+        return <path key={k} d={`M ${x} ${y} L ${x} ${y + L}`} stroke="#ffffff" strokeWidth={2 + random(`hzw${k}`) * 5} opacity={0.5} strokeLinecap="round" />; })}</g> : null}
       {/* uzun basış menüsü */}
       {menu > 0.01 ? (
         <g fontFamily={SANS}>

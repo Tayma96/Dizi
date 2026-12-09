@@ -1,0 +1,142 @@
+{
+ "series": "724",
+ "episode": "724-18-ses",
+ "not": "B17 replikleri, ElevenLabs bağlayıcısı (eleven_v4), akış xR9nzM23DaT30akrsLgq, 468 kredi. who=kiz724/teyze80 yalnız doğrulama için; Samara modülle çizilir.",
+ "scenes": [
+  {
+   "id": "V",
+   "set": "tel724",
+   "time": "gece",
+   "cast": {},
+   "not": "Sahne 1-2 vitrin/kaydırma (Ece, ses o9DOmAyPjfFu8AfoFAnM)",
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "mutlu",
+     "text": "Bu iyiymiş.",
+     "okunus": "[impressed] Bu iyiymiş.",
+     "tags": "[impressed]",
+     "take": "E1 md2713e0XVGdctj7WNZo"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "mutlu",
+     "text": "Bu da iyiymiş...",
+     "okunus": "[dreamy] Bu da iyiymiş...",
+     "tags": "[dreamy]",
+     "take": "E2 OGWNw73CUNDO0hZCk5NJ"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "heyecanli",
+     "text": "Ooo, bu da iyi!",
+     "okunus": "[excited] Ooo, bu da iyi!",
+     "tags": "[excited]",
+     "take": "E3 CxtDwsNEOrO58hX9rWln"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "igrenme",
+     "text": "Iyy... bu neymiş be.",
+     "okunus": "[disgusted] Iyy... bu neymiş be.",
+     "tags": "[disgusted]",
+     "take": "E4 NHU48GvHZqocXygA47qF"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "mutlu",
+     "text": "Uuu... bu daha iyiymiş.",
+     "okunus": "[flirty] Uuu... bu daha iyiymiş.",
+     "tags": "[flirty]",
+     "take": "E5 SpBjmTD0Hm6KQbWssb4s"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "kizgin",
+     "text": "Yeter be kadın!",
+     "okunus": "[fed up, shouting] Yeter be KADIN!",
+     "tags": "[fed up, shouting]",
+     "take": "E6 jInGlBLrNlBKoZdcnBPv"
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "set": "tel724",
+   "time": "gece",
+   "cast": {},
+   "not": "Sahne 3-4 parmak/kaydırma",
+   "beats": [
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "korku",
+     "text": "Lan!",
+     "okunus": "[startled, gasps] Lan!",
+     "tags": "[startled, gasps]",
+     "take": "E7 T8RhfAMEXhGrrFPdYeDI"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "kizgin",
+     "text": "Hıaa! Hıaa! Hıaa! Hıaa!",
+     "okunus": "[straining] Hıaa! [pause] [angry] Hıaa! [pause] [gritted teeth] HIAA! [pause] [triumphant] Hıaaa!",
+     "tags": "4 vuruş: inatçı/kızgın/dişli/zafer",
+     "take": "E8 C94fvo6QWqaFaTepGHR6 (vuruşlar: 0.16-0.84, 1.52-2.20, 3.68-4.36, 4.96-6.00)"
+    },
+    {
+     "type": "line",
+     "who": "kiz724",
+     "emotion": "uzgun",
+     "text": "Hıkk...",
+     "okunus": "[whimpering, in pain] Hıkk...",
+     "tags": "[whimpering, in pain]",
+     "take": "S1 RtndAV25XH3FqbfujxjX (ses 3svfamWEHSN9U9bBYWGK, Samara)"
+    },
+    {
+     "type": "line",
+     "who": "kiz724",
+     "emotion": "uzgun",
+     "text": "Yeter... kaydırma... yeter!",
+     "okunus": "[exhausted, crying] Yeter... kaydırma... YETER!",
+     "tags": "[exhausted, crying]",
+     "take": "S2 rf3II1BddiD4ecEC23hm (Samara)"
+    },
+    {
+     "type": "line",
+     "who": "ece724",
+     "emotion": "alayci",
+     "text": "Hihi... Sürtük seni!",
+     "okunus": "[giggles] Hihi... [smug, teasing] Sürtük seni!",
+     "tags": "[giggles] / [smug, teasing]",
+     "take": "E10 1P0i8dYAbtZ7EAioPxSc"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "set": "ev724",
+   "time": "gece",
+   "cast": {},
+   "not": "Sahne 6 bel",
+   "beats": [
+    {
+     "type": "line",
+     "who": "teyze80",
+     "emotion": "uzgun",
+     "text": "Ahh, belimm! Ihh...",
+     "okunus": "[elderly voice, groaning] Ahh, belimm! [whimpers] Ihh...",
+     "tags": "[elderly voice, groaning] / [whimpers]",
+     "take": "S3 vbLmLevFupbOAutRJX4T (ses fM0UmX0B08tG6kSsMe7F, Samara-teyze sesi)"
+    }
+   ]
+  }
+ ]
+}

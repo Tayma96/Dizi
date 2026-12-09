@@ -1,0 +1,261 @@
+/* =====================================================================================
+ * TELEFON CAMI VE EKRANDAN ÇIKAN KIZ (2D, GENEL; B17 "Kaydırma"). b12 `Telefon` (p.akis açıkken) bunları çizer.
+ * Koordinat: TELEFON YEREL (ekran sol üst = 0,0; w 600, h 1270; AkisEkran ile aynı). Kavrama: MUTLAK (parmak ucu ekran px).
+ *  p.su [[T,0..1]]       cam su yüzeyine döner: içerik dalgalanır (feTurbulence + feDisplacementMap, akar), boncuk damlalar birikir
+ *  p.suHalka [[t,x,y,g]] o anda (x,y)'den yayılan su halkası (g güç)
+ *  p.kiz = {
+ *    el [[T,x,y,u,aci,cik]]  ekrandan çıkan SAĞ el: camdaki çıkış noktası (x,y), avuç genişliği u, parmak yönü aci (° , 0 = yukarı, saat yönü),
+ *                            cik 0..1 (0 camın altında; parmak uçları, el, bilek sırayla çıkar; camın altında kalan kısım soluk ve dalgalı)
+ *    elPoz [[T,0|1|2|3]]     0 doğal uzanış · 1 boşluğu yoklar (parmaklar sırayla oynar) · 2 üst kenara takılı (parmaklar kenara kıvrık, ezik) · 3 silkeleme
+ *    kavra [[T,0..1]]        Ece'nin işaret parmağını sarar (parmak parmak, kesik); 0 bırakır
+ *    asil {g [[T,0..1]] görünürlük, x, y?, s, kivR, kivL, bas, ufle, siper, gerR, gerL, cene, agiz, dis, sacDag [[T,v]] ...}  üst kenardan asılı üst gövde
+ *    konus [{t, cues}]       asılıyken ağız (manifest ağız işaretleri; ses gelince aynı kaynaktan)
+ *    sacUc [[T,0..1]]        saç uçları ekranın alt kenarından taşar, telefonun altından damlar
+ *    sacGer [[T,y,kop]]      bir tutam saç üst kenardan y'ye kadar lastik gibi gerilir; kop 0..1 koptu (yukarı toplanır)
+ *    kizar [[T,0..1]]        sıkışan parmak uçları kızarır
+ *  }
+ *  p.yansima [[T,0..1]]  ekran kararır; camda Ece'nin yüzü ve omzunun üstünde arkadaki TV yansır (tv [[T,mod]]: 5 karlı, 6 halka)
+ * ===================================================================================== */
+import React from "react";
+import { random } from "remotion";
+import { ElAnatomik, type ElPoz } from "./el";
+import { KuyuKiz, KuyuSac, KuyuDamla, KUYU_RENK, KUYU_KAVRA, kuyuYokla } from "./kuyukiz2d";
+import { HalkaYayin } from "./halka2d";
+import { Character } from "../rig/Character";
+import { castById } from "../cast";
+import { kf, kf1, basamak, type Prm } from "./anahtar";
+
+const { TEN, TEN_K, TIRNAK, O } = KUYU_RENK;
+const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const D2R = Math.PI / 180;
+type V2 = [number, number];
+
+/** ağız açıklığı (0..1), manifest ağız işaretlerinden (viseme) */
+export const agizAc = (konus: Prm[] | undefined, t: number): number => {
+  for (const k of konus ?? []) {
+    const cues = (k.cues ?? []) as { t: number; v: string }[];
+    const u = t - (k.t as number);
+    if (u < 0 || !cues.length || u > cues[cues.length - 1].t + 0.2) continue;
+    let v = "X";
+    for (const c of cues) if (c.t <= u) v = c.v;
+    return ({ A: 0.95, E: 0.6, I: 0.35, O: 0.75, U: 0.45, M: 0, L: 0.3, F: 0.2, X: 0 } as Record<string, number>)[v] ?? 0.4;
+  }
+  return 0;
+};
+
+/* ------------------------------------------------------------------ cam su yüzeyi */
+export const SuFiltre: React.FC<{ id: string; g: number; t: number }> = ({ id, g, t }) => (
+  <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency={`${0.009 + 0.0015 * Math.sin(t * 0.7)} ${0.013 + 0.002 * Math.sin(t * 0.53)}`} numOctaves={2} seed={7} result="n" />
+    <feOffset in="n" dx={(t * 46) % 400} dy={(t * 31) % 400} result="n2" />
+    <feDisplacementMap in="SourceGraphic" in2="n2" scale={34 * g} xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+);
+
+/** camın üstünde boncuk damlalar + yayılan halkalar (telefon yerel) */
+export const SuCam: React.FC<{ g: number; t: number; halkalar: number[][]; w: number; h: number }> = ({ g, t, halkalar, w, h }) => {
+  const n = Math.floor(46 * cl(g));
+  return (
+    <g>
+      {g > 0.01 ? <rect width={w} height={h} fill="#7a96a4" opacity={0.1 * g} style={{ mixBlendMode: "multiply" }} /> : null}
+      {halkalar.map(([t0, x, y, gg], i) => {
+        const u = t - t0;
+        if (u < 0 || u > 1.6) return null;
+        return <g key={`h${i}`}>{[0, 0.22, 0.44].map((d, j) => {
+          const uu = u - d;
+          if (uu <= 0) return null;
+          const r = 30 + 330 * Math.pow(uu / 1.6, 0.7);
+          const op = (gg ?? 1) * (1 - uu / 1.6) * 0.55;
+          return <g key={j}><circle cx={x} cy={y} r={r} fill="none" stroke="#ffffff" strokeWidth={5} opacity={op} /><circle cx={x} cy={y + 4} r={r} fill="none" stroke="#000" strokeWidth={4} opacity={op * 0.5} /></g>;
+        })}</g>;
+      })}
+      {new Array(n).fill(0).map((_, i) => {
+        const x = 30 + random(`sb${i}`) * (w - 60), y = 70 + random(`sby${i}`) * (h - 140);
+        const r = 5 + 15 * Math.pow(random(`sbr${i}`), 2);
+        const ak = random(`sbk${i}`) > 0.86 ? ((t * 40 * (0.5 + random(`sbv${i}`))) % 200) : 0;     // bazıları süzülür
+        return <g key={i} transform={`translate(${x} ${y + ak})`}>
+          <ellipse cx={0} cy={0} rx={r} ry={r * 1.08} fill="#cfe2ea" opacity={0.18} />
+          <path d={`M ${-r * 0.8} ${r * 0.25} Q 0 ${r * 1.15} ${r * 0.8} ${r * 0.25}`} stroke="#000" strokeWidth={Math.max(1.5, r * 0.18)} fill="none" opacity={0.32} />
+          <circle cx={-r * 0.35} cy={-r * 0.38} r={r * 0.26} fill="#fff" opacity={0.9} />
+          {ak > 0 ? <path d={`M 0 ${-r} L 0 ${-r - ak * 0.6}`} stroke="#dff0f6" strokeWidth={r * 0.5} opacity={0.12} strokeLinecap="round" /> : null}
+        </g>;
+      })}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ ekrandan çıkan el (telefon yerel) */
+const POZLAR = (k: number, t: number): ElPoz =>
+  k < 0.5 ? { parmak: [{ yay: -10, kiv: 0.16 }, { yay: -3, kiv: 0.12 }, { yay: 5, kiv: 0.15 }, { yay: 13, kiv: 0.22 }], bas: { aci: 50, kiv: 0.15, acik: 0.75 }, yuz: "sirt" }
+    : k < 1.5 ? kuyuYokla(1, t)
+    : k < 2.5 ? KUYU_KAVRA
+    : { parmak: [{ yay: -16, kiv: 0.05 }, { yay: -5, kiv: 0.04 }, { yay: 7, kiv: 0.05 }, { yay: 18, kiv: 0.08 }], bas: { aci: 62, kiv: 0.05, acik: 1 }, yuz: "sirt" };
+
+export const CikanEl: React.FC<{ x: number; y: number; u: number; aci: number; cik: number; poz: number; t: number; kizar?: number; ad: string }> = ({ x, y, u, aci, cik, poz, t, kizar = 0, ad }) => {
+  // aci: parmak yönü (0 = yukarı). El, çıkış noktasından parmak yönünde dışarı kayar; bilek çıkınca ön kol kameraya doğru açılır.
+  const silk = poz > 2.5 ? Math.sin(t * 26) * 9 : 0;
+  const a = aci + silk;
+  const r = (a - 90) * D2R;                       // ekranda parmak yönü
+  const dx = Math.cos(r), dy = Math.sin(r);
+  const L = u * 2.2;                              // bilekten parmak ucuna
+  const c = cl(cik);
+  const ileri = -L + (L + u * 1.3) * c;           // bileğin çıkış noktasına göre konumu (parmak yönünde)
+  const W: V2 = [x + dx * ileri, y + dy * ileri];
+  const elPoz = POZLAR(poz, t);
+  const kiv = poz > 1.5 && poz < 2.5 ? 0.35 : 0;
+  const el = (renk: string, gol: string, tir: string) => <ElAnatomik x={W[0]} y={W[1]} aci={a - 90} u={u} ten={renk} golge={gol} tirnak={tir} cizgi={Math.max(2.5, u * 0.022)} cizgiRenk={O} poz={elPoz} ayna detay={1} uzun={1.16} ince={0.9} parmakKiv={kiv} boy={poz > 1.5 && poz < 2.5 ? 0.82 : 1} bilekGen={0.58} />;
+  // camın düzlemi: çıkış noktasından geçen, parmak yönüne dik çizgi; öndeki kısım dışarıda (net), arkası camın altında (soluk, dalgalı)
+  const nx = -dy, ny = dx, B = 3000;
+  const on = `M ${x + nx * B} ${y + ny * B} L ${x - nx * B} ${y - ny * B} L ${x - nx * B + dx * B} ${y - ny * B + dy * B} L ${x + nx * B + dx * B} ${y + ny * B + dy * B} Z`;
+  const arka = `M ${x + nx * B} ${y + ny * B} L ${x - nx * B} ${y - ny * B} L ${x - nx * B - dx * B} ${y - ny * B - dy * B} L ${x + nx * B - dx * B} ${y + ny * B - dy * B} Z`;
+  // ön kol (bilek dışarıdaysa): çıkış noktasından bileğe, kameraya doğru genişler
+  const onKol = ileri > 0 ? (() => {
+    const w0 = u * 0.5, w1 = u * 0.6;
+    return <g>
+      <path d={`M ${x + nx * w0 / 2} ${y + ny * w0 / 2} L ${W[0] + nx * w1 / 2} ${W[1] + ny * w1 / 2} L ${W[0] - nx * w1 / 2} ${W[1] - ny * w1 / 2} L ${x - nx * w0 / 2} ${y - ny * w0 / 2} Z`} fill={TEN} stroke={O} strokeWidth={Math.max(2.5, u * 0.022)} strokeLinejoin="round" />
+      <path d={`M ${x + nx * w0 * 0.25} ${y + ny * w0 * 0.25} L ${W[0] + nx * w1 * 0.28} ${W[1] + ny * w1 * 0.28}`} stroke="#e8f0f2" strokeWidth={u * 0.03} opacity={0.55} />
+      <path d={`M ${x * 0.5 + W[0] * 0.5 - nx * w1 * 0.15} ${y * 0.5 + W[1] * 0.5 - ny * w1 * 0.15} q ${dx * 20} ${dy * 20} ${dx * 40 + nx * 6} ${dy * 40 + ny * 6}`} stroke={TEN_K} strokeWidth={u * 0.012} fill="none" opacity={0.7} />
+    </g>;
+  })() : null;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`ceO${ad}`}><path d={on} /></clipPath>
+        <clipPath id={`ceA${ad}`}><path d={arka} /></clipPath>
+      </defs>
+      <g clipPath={`url(#ceA${ad})`} opacity={0.38} style={{ filter: "blur(3px)" }}>{el("#8aa4b0", "#5a7480", "#2a2a30")}</g>
+      <g clipPath={`url(#ceO${ad})`}>{onKol}{el(TEN, TEN_K, TIRNAK)}</g>
+      {/* ıslak parlaklık: çıkış noktasında su halkası (yüzeyi delen el) */}
+      <ellipse cx={x} cy={y} rx={u * 0.75} ry={u * 0.3} transform={`rotate(${a} ${x} ${y})`} fill="none" stroke="#e8f6ff" strokeWidth={4} opacity={0.5 * c * (1 - 0.5 * c)} />
+      {kizar > 0.01 ? <g opacity={kizar * 0.5} style={{ mixBlendMode: "multiply" }}>{[0, 1, 2, 3].map((i) => { const p: V2 = [W[0] + dx * L * 0.95 + nx * u * (0.36 - i * 0.24), W[1] + dy * L * 0.95 + ny * u * (0.36 - i * 0.24)]; return <circle key={i} cx={p[0]} cy={p[1]} r={u * 0.16} fill="#d0606a" />; })}</g> : null}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ Ece'nin işaret parmağını saran el (MUTLAK ekran px) */
+/** C: parmak ucu merkezi, u: parmak boyunca uçtan köke birim yön, W: parmak genişliği, k: sarma 0..1 (parmak parmak), U: kızın avuç genişliği */
+export const KavraArka: React.FC<{ C: V2; u: V2; W: number; k: number; U: number; t: number }> = ({ C, u, W, k, U, t }) => {
+  if (k <= 0.001) return null;
+  const n: V2 = [-u[1], u[0]];
+  const s = 70 + 90;                                    // avuç merkezi uçtan bu kadar geride
+  const P: V2 = [C[0] + u[0] * s + n[0] * (W * 0.55 + U * 0.38), C[1] + u[1] * s + n[1] * (W * 0.55 + U * 0.38)];
+  const aci = (Math.atan2(-n[1], -n[0]) * 180) / Math.PI;   // parmaklar parmağın karşı kenarına
+  const bilek: V2 = [P[0] + n[0] * U * 0.62, P[1] + n[1] * U * 0.62];
+  return (
+    <g opacity={cl(k * 4)}>
+      {/* ön kol: camdan (sol aşağı) bileğe */}
+      <path d={`M ${bilek[0] + n[0] * 420 - u[0] * 60} ${bilek[1] + n[1] * 420 - u[1] * 60} L ${bilek[0] - u[0] * U * 0.3} ${bilek[1] - u[1] * U * 0.3} L ${bilek[0] + u[0] * U * 0.3} ${bilek[1] + u[1] * U * 0.3} L ${bilek[0] + n[0] * 420 + u[0] * 120} ${bilek[1] + n[1] * 420 + u[1] * 120} Z`} fill={TEN} stroke={O} strokeWidth={5} strokeLinejoin="round" />
+      <ElAnatomik x={bilek[0]} y={bilek[1]} aci={aci} u={U} ten={TEN} golge={TEN_K} tirnak={TIRNAK} cizgi={5} cizgiRenk={O}
+        poz={{ parmak: [{ yay: -4, kiv: 0.5 }, { yay: -1, kiv: 0.52 }, { yay: 2, kiv: 0.55 }, { yay: 5, kiv: 0.6 }], bas: { aci: 40, kiv: 0.3 + 0.1 * Math.sin(t * 3), acik: 0.5 }, yuz: "avuc" }}
+        detay={1} uzun={1.16} ince={0.9} bilekGen={0.58} />
+    </g>
+  );
+};
+export const KavraOn: React.FC<{ C: V2; u: V2; W: number; k: number; U: number; t: number }> = ({ C, u, W, k, U, t }) => {
+  if (k <= 0.001) return null;
+  const n: V2 = [-u[1], u[0]];
+  const parmak = [{ s: 92, g: 0.215 }, { s: 92 + U * 0.24, g: 0.225 }, { s: 92 + U * 0.47, g: 0.21 }, { s: 92 + U * 0.68, g: 0.18 }];
+  return (
+    <g>
+      {parmak.map(({ s, g }, i) => {
+        // her parmak kendi sırasıyla, kesik kesik sarar
+        const ki = cl((k - i * 0.16) / 0.42);
+        const kq = Math.floor(ki * 6) / 6;
+        if (kq <= 0.01) return null;
+        const w = U * g;
+        const A: V2 = [C[0] + u[0] * s + n[0] * (W / 2 + w * 0.6), C[1] + u[1] * s + n[1] * (W / 2 + w * 0.6)];
+        const span = W + w * 1.1;
+        const E: V2 = [A[0] - n[0] * span * kq + u[0] * 18 * kq, A[1] - n[1] * span * kq + u[1] * 18 * kq];
+        const M: V2 = [(A[0] + E[0]) / 2 - u[0] * 14 * kq, (A[1] + E[1]) / 2 - u[1] * 14 * kq];
+        const d = `M ${A[0]} ${A[1]} Q ${M[0]} ${M[1]} ${E[0]} ${E[1]}`;
+        const ang = Math.atan2(E[1] - M[1], E[0] - M[0]);
+        const sk = 0.6 * Math.sin(t * 7 + i);           // ince seğirme
+        return (
+          <g key={i} transform={`translate(${u[0] * sk} ${u[1] * sk})`}>
+            <path d={d} stroke={O} strokeWidth={w + 9} strokeLinecap="round" fill="none" />
+            <path d={d} stroke={TEN} strokeWidth={w} strokeLinecap="round" fill="none" />
+            {/* boğum kırışıkları + ıslak parlaklık */}
+            {[0.42, 0.72].map((v, j) => {
+              const q: V2 = [A[0] + (E[0] - A[0]) * v, A[1] + (E[1] - A[1]) * v];
+              if (v > kq) return null;
+              return <path key={j} d={`M ${q[0] + u[0] * w * 0.38} ${q[1] + u[1] * w * 0.38} Q ${q[0] - n[0] * 6} ${q[1] - n[1] * 6} ${q[0] - u[0] * w * 0.38} ${q[1] - u[1] * w * 0.38}`} stroke={TEN_K} strokeWidth={3.5} fill="none" />;
+            })}
+            <path d={`M ${A[0] - u[0] * w * 0.22} ${A[1] - u[1] * w * 0.22} Q ${M[0] - u[0] * w * 0.25} ${M[1] - u[1] * w * 0.25} ${E[0] - u[0] * w * 0.2} ${E[1] - u[1] * w * 0.2}`} stroke="#eef6f8" strokeWidth={4} fill="none" opacity={0.6} />
+            {/* kırık, morarmış tırnak */}
+            <g transform={`translate(${E[0]} ${E[1]}) rotate(${(ang * 180) / Math.PI})`}>
+              <path d={`M ${-w * 0.42} ${-w * 0.28} L ${-w * 0.02} ${-w * 0.3} L ${w * 0.06} ${-w * 0.12} L ${-w * 0.04} ${w * 0.02} L ${w * 0.05} ${w * 0.2} L ${-w * 0.42} ${w * 0.26} Z`} fill={TIRNAK} stroke={O} strokeWidth={2.5} strokeLinejoin="round" />
+              <path d={`M ${-w * 0.36} ${-w * 0.16} L ${-w * 0.1} ${-w * 0.18}`} stroke="#8a7a86" strokeWidth={2} opacity={0.7} />
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ kız katmanı (telefon yerel, cam ÜSTÜNDE) */
+export const TelKiz: React.FC<{ q: Prm; tg: number; w: number; h: number }> = ({ q, tg, w, h }) => {
+  const out: React.ReactNode[] = [];
+  // saç uçları alt kenardan taşar
+  const su = kf1(q.sacUc, tg, 0);
+  if (su > 0.01) out.push(<g key="su" transform={`translate(${w * 0.46} ${h - 40}) scale(7)`}><KuyuSac x={0} y={0} gen={34} boy={6 + 18 * su} t={tg} n={30} tohum="tsu" on /><KuyuDamla uclar={[[-8, 16 + 16 * su], [2, 20 + 18 * su], [10, 15 + 14 * su]]} t={tg} tohum="tsd" g={su} boy={60} /></g>);
+  // gerilen saç tutamı (üst kenar -> y), koparsa yukarı toplanır
+  if (q.sacGer) {
+    const [gy, kop] = kf(q.sacGer, tg, [0, 0]);
+    if (gy > 1) {
+      const top = 18, x0 = w * 0.42, boy = (gy - top) * (1 - kop * kop);
+      const ince = 1 - 0.65 * cl(boy / 700);
+      const s: React.ReactNode[] = [];
+      for (let i = 0; i < 14; i++) {
+        const r = random(`sg${i}`), xs = x0 + (r - 0.5) * 90 * ince + (kop > 0 ? Math.sin(tg * 30 + i) * 14 * kop : 0);
+        s.push(<path key={i} d={`M ${x0 + (r - 0.5) * 150} ${top} Q ${xs + (r - 0.5) * 40} ${top + boy * 0.5} ${xs} ${top + boy}`} stroke={i % 4 === 1 ? "#2a2e34" : "#07080a"} strokeWidth={(3 + 5 * random(`sgw${i}`)) * ince} fill="none" strokeLinecap="round" />);
+      }
+      out.push(<g key="sg">{s}</g>);
+    }
+  }
+  // asılı üst gövde
+  const A = q.asil as Prm | undefined;
+  if (A) {
+    const g = kf1(A.g, tg, 0);
+    if (g > 0.01) {
+      const v = (k: string, d = 0) => kf1(A[k], tg, d);
+      const konusAgiz = agizAc(q.konus, tg);
+      out.push(
+        <g key="as" opacity={cl(g * 3)} transform={`translate(${v("x", w / 2)} ${v("y", 18)}) scale(${v("s", 18)})`}>
+          <KuyuKiz poz="asil" t={tg} kivR={v("kivR", 0.5)} kivL={v("kivL", 0.5)} bas={v("bas")} ufle={v("ufle")} siper={v("siper")} gerR={v("gerR")} gerL={v("gerL")}
+            cene={v("cene")} agiz={Math.max(v("agiz"), konusAgiz)} dis={v("dis")} sacDag={v("sacDag")} damla={v("damla", 1)} goz={v("goz")} govdeSon={v("govdeSon", 60)} ad="tas" />
+        </g>,
+      );
+    }
+  }
+  // ekrandan çıkan sağ el
+  if (q.el) {
+    const [x, y, u, aci, cik] = kf(q.el, tg, [w / 2, h / 2, 200, 0, 0]);
+    if (cik > 0.001 && kf1(q.kavra, tg, 0) < 0.02) out.push(<CikanEl key="el" x={x} y={y} u={u} aci={aci} cik={cik} poz={basamak<number>(q.elPoz, tg, 0)} t={tg} kizar={kf1(q.kizar, tg, 0)} ad="tke" />);
+  }
+  return <g>{out}</g>;
+};
+
+/* ------------------------------------------------------------------ kararan ekranda yansıma (telefon yerel) */
+export const EkranYansima: React.FC<{ g: number; tg: number; f: number; w: number; h: number; tv: number; tvT: number; tvG: number }> = ({ g, tg, f, w, h, tv, tvT, tvG }) => {
+  if (g <= 0.01) return null;
+  const ece = castById("ece_sivil");
+  return (
+    <g>
+      <rect width={w} height={h} fill="#050608" opacity={cl(g * 1.3)} />
+      <g opacity={0.42 * g} style={{ filter: "blur(3px)" }}>
+        {/* omzunun üstünde, arkadaki TV (aynalı) */}
+        {tvG > 0.01 ? <g transform={`translate(${w * 0.08} ${h * 0.12}) scale(1.55)`} opacity={tvG}>
+          <rect x={-4} y={-4} width={168} height={98} fill="#101114" />
+          <HalkaYayin mod={tv} tt={tvT} f={f} uid="yns" />
+        </g> : null}
+        {tvG > 0.01 ? <ellipse cx={w * 0.08 + 124} cy={h * 0.12 + 70} rx={240} ry={160} fill="#cfe0ff" opacity={0.12 * tvG} /> : null}
+        {/* Ece'nin yüzü (aynalı, ekrana eğik bakar) */}
+        <g transform={`translate(${w * 1.02} ${h * 0.2}) scale(-1 1)`}>
+          <Character look={ece} size={1500} pose={{ emotion: "alayci", lookX: 0.05, lookY: 0.5, tilt: 4, golgesiz: true, hideLegs: true, seed: 3 }} />
+        </g>
+      </g>
+      <path d={`M 40 80 L 220 80 L 40 560 Z`} fill="#ffffff" opacity={0.05 * g} />
+    </g>
+  );
+};

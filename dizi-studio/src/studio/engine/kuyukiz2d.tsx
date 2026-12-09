@@ -329,3 +329,8 @@ export const KuyuBacak: React.FC<{ t: number; kiv?: number; kipir?: number; sal?
   );
 };
 export const KUYU_RENK = { TEN, TEN_G, TEN_K, TIRNAK, TIRNAK_K, SAC, GEC, O };
+/** dışarıdan kullanım (telefon/TV katmanları): ıslak saç tutamları ve saç ucu damlaları */
+export const KuyuSac = Sac;
+export const KuyuDamla = Damlalar;
+export const KUYU_KAVRA = KAVRA;
+export const kuyuYokla = yokla;
