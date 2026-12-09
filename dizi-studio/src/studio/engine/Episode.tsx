@@ -534,7 +534,7 @@ const SceneView: React.FC<{ ts: TScene; colors: Record<string, string> }> = ({ t
             <InsertShot kind={b.beat.kind} text={b.beat.text} dur={b.dur} />
           ) : null}
           {b.beat.ekle ? <InsertShot kind={b.beat.ekle.kind as never} text={b.beat.ekle.text} dur={b.dur} /> : null}
-          {b.beat.type === "line" && b.beat.ekle ? <KaraokeSubtitle tb={b} speakerName={b.beat.label !== undefined ? b.beat.label || undefined : castById(b.beat.who).name} speakerColor={colors[b.beat.who]} alt={(b.beat as { altyazi?: string }).altyazi === "alt" || (scene as { altyazi?: string }).altyazi === "alt"} /> : null}
+          {b.beat.type === "line" && b.beat.ekle && !b.beat.tasma ? <KaraokeSubtitle tb={b} speakerName={b.beat.label !== undefined ? b.beat.label || undefined : castById(b.beat.who).name} speakerColor={colors[b.beat.who]} alt={(b.beat as { altyazi?: string }).altyazi === "alt" || (scene as { altyazi?: string }).altyazi === "alt"} /> : null}
           {b.beat.etiket ? <CornerLabel text={b.beat.etiket} /> : null}
           {b.beat.fade ? <FadeOverlay mode={b.beat.fade} dur={b.dur} /> : null}
           {b.beat.gozAc ? <GozAc d={Math.round(b.beat.gozAc * fps)} /> : null}
