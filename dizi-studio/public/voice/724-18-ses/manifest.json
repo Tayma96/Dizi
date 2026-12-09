@@ -1,0 +1,897 @@
+{
+ "V_01": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_01.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "mutlu",
+  "text": "Bu iyiymiş.",
+  "duration": 1.515,
+  "asrScore": 0.941,
+  "heard": "Bu yiymiş.",
+  "words": [
+   {
+    "w": "Bu",
+    "start": 0.0,
+    "end": 0.279
+   },
+   {
+    "w": "iyiymiş.",
+    "start": 0.279,
+    "end": 1.515
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "M"
+   },
+   {
+    "t": 0.14,
+    "v": "U"
+   },
+   {
+    "t": 0.279,
+    "v": "I"
+   },
+   {
+    "t": 0.837,
+    "v": "M"
+   },
+   {
+    "t": 0.977,
+    "v": "I"
+   },
+   {
+    "t": 1.116,
+    "v": "L"
+   },
+   {
+    "t": 1.221,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "V_02": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_02.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "mutlu",
+  "text": "Bu da iyiymiş...",
+  "duration": 1.672,
+  "asrScore": 0.842,
+  "heard": "Buda imiş.",
+  "words": [
+   {
+    "w": "Bu",
+    "start": 0.0,
+    "end": 0.304
+   },
+   {
+    "w": "da",
+    "start": 0.304,
+    "end": 0.608
+   },
+   {
+    "w": "iyiymiş...",
+    "start": 0.608,
+    "end": 1.672
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "M"
+   },
+   {
+    "t": 0.152,
+    "v": "U"
+   },
+   {
+    "t": 0.304,
+    "v": "L"
+   },
+   {
+    "t": 0.456,
+    "v": "A"
+   },
+   {
+    "t": 0.608,
+    "v": "I"
+   },
+   {
+    "t": 1.216,
+    "v": "M"
+   },
+   {
+    "t": 1.368,
+    "v": "I"
+   },
+   {
+    "t": 1.52,
+    "v": "L"
+   },
+   {
+    "t": 1.672,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "V_03": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_03.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "heyecanli",
+  "text": "Ooo, bu da iyi!",
+  "duration": 1.959,
+  "asrScore": 0.842,
+  "heard": "Ooo! Buda'yı!",
+  "words": [
+   {
+    "w": "Ooo,",
+    "start": 0.0,
+    "end": 0.496
+   },
+   {
+    "w": "bu",
+    "start": 0.496,
+    "end": 0.827
+   },
+   {
+    "w": "da",
+    "start": 0.827,
+    "end": 1.158
+   },
+   {
+    "w": "iyi!",
+    "start": 1.158,
+    "end": 1.959
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "O"
+   },
+   {
+    "t": 0.496,
+    "v": "M"
+   },
+   {
+    "t": 0.662,
+    "v": "U"
+   },
+   {
+    "t": 0.827,
+    "v": "L"
+   },
+   {
+    "t": 0.992,
+    "v": "A"
+   },
+   {
+    "t": 1.158,
+    "v": "I"
+   },
+   {
+    "t": 1.615,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "V_04": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_04.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Iyy... bu neymiş be.",
+  "duration": 2.351,
+  "asrScore": 0.741,
+  "heard": "Üfff, bu neymiş be?",
+  "words": [
+   {
+    "w": "Iyy...",
+    "start": 0.0,
+    "end": 0.447
+   },
+   {
+    "w": "bu",
+    "start": 0.447,
+    "end": 0.745
+   },
+   {
+    "w": "neymiş",
+    "start": 0.745,
+    "end": 1.85
+   },
+   {
+    "w": "be.",
+    "start": 1.85,
+    "end": 2.351
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "I"
+   },
+   {
+    "t": 0.447,
+    "v": "M"
+   },
+   {
+    "t": 0.596,
+    "v": "U"
+   },
+   {
+    "t": 0.745,
+    "v": "L"
+   },
+   {
+    "t": 0.894,
+    "v": "E"
+   },
+   {
+    "t": 0.925,
+    "v": "X"
+   },
+   {
+    "t": 1.254,
+    "v": "I"
+   },
+   {
+    "t": 1.403,
+    "v": "M"
+   },
+   {
+    "t": 1.552,
+    "v": "I"
+   },
+   {
+    "t": 1.701,
+    "v": "L"
+   },
+   {
+    "t": 1.85,
+    "v": "M"
+   },
+   {
+    "t": 1.999,
+    "v": "E"
+   },
+   {
+    "t": 2.117,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "V_05": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_05.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "mutlu",
+  "text": "Uuu... bu daha iyiymiş.",
+  "duration": 2.482,
+  "asrScore": 0.733,
+  "heard": "Ooo, Buda Hayymiş.",
+  "words": [
+   {
+    "w": "Uuu...",
+    "start": 0.0,
+    "end": 0.465
+   },
+   {
+    "w": "bu",
+    "start": 0.465,
+    "end": 0.776
+   },
+   {
+    "w": "daha",
+    "start": 0.776,
+    "end": 1.396
+   },
+   {
+    "w": "iyiymiş.",
+    "start": 1.396,
+    "end": 2.482
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "U"
+   },
+   {
+    "t": 0.465,
+    "v": "M"
+   },
+   {
+    "t": 0.621,
+    "v": "U"
+   },
+   {
+    "t": 0.776,
+    "v": "L"
+   },
+   {
+    "t": 0.931,
+    "v": "A"
+   },
+   {
+    "t": 1.086,
+    "v": "L"
+   },
+   {
+    "t": 1.241,
+    "v": "A"
+   },
+   {
+    "t": 1.396,
+    "v": "I"
+   },
+   {
+    "t": 2.017,
+    "v": "M"
+   },
+   {
+    "t": 2.172,
+    "v": "I"
+   },
+   {
+    "t": 2.327,
+    "v": "L"
+   },
+   {
+    "t": 2.482,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "V_06": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/V_06.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Yeter be kadın!",
+  "duration": 1.306,
+  "asrScore": 1.0,
+  "heard": "Yeter be kadın!",
+  "words": [
+   {
+    "w": "Yeter",
+    "start": 0.0,
+    "end": 0.42
+   },
+   {
+    "w": "be",
+    "start": 0.42,
+    "end": 0.589
+   },
+   {
+    "w": "kadın!",
+    "start": 0.589,
+    "end": 1.009
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "I"
+   },
+   {
+    "t": 0.084,
+    "v": "E"
+   },
+   {
+    "t": 0.168,
+    "v": "L"
+   },
+   {
+    "t": 0.252,
+    "v": "E"
+   },
+   {
+    "t": 0.336,
+    "v": "L"
+   },
+   {
+    "t": 0.42,
+    "v": "M"
+   },
+   {
+    "t": 0.505,
+    "v": "E"
+   },
+   {
+    "t": 0.589,
+    "v": "L"
+   },
+   {
+    "t": 0.673,
+    "v": "A"
+   },
+   {
+    "t": 0.757,
+    "v": "L"
+   },
+   {
+    "t": 0.841,
+    "v": "I"
+   },
+   {
+    "t": 0.925,
+    "v": "L"
+   },
+   {
+    "t": 1.009,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "P_01": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/P_01.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Lan!",
+  "duration": 1.306,
+  "asrScore": 0.222,
+  "heard": "Hıh, bak!",
+  "words": [
+   {
+    "w": "Lan!",
+    "start": 0.0,
+    "end": 1.055
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "L"
+   },
+   {
+    "t": 0.243,
+    "v": "A"
+   },
+   {
+    "t": 0.27,
+    "v": "X"
+   },
+   {
+    "t": 0.812,
+    "v": "L"
+   },
+   {
+    "t": 1.055,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "P_02": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/P_02.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "notr",
+  "text": "Hıaa! Hıaa! Hıaa! Hıaa!",
+  "duration": 6.008,
+  "asrScore": 0.105,
+  "heard": "Yer... Güvvvb.... Güvveell.. Heeeh",
+  "words": [
+   {
+    "w": "Hıaa!",
+    "start": 0.0,
+    "end": 1.586
+   },
+   {
+    "w": "Hıaa!",
+    "start": 1.586,
+    "end": 3.069
+   },
+   {
+    "w": "Hıaa!",
+    "start": 3.069,
+    "end": 4.15
+   },
+   {
+    "w": "Hıaa!",
+    "start": 4.15,
+    "end": 6.008
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "L"
+   },
+   {
+    "t": 0.27,
+    "v": "I"
+   },
+   {
+    "t": 0.541,
+    "v": "A"
+   },
+   {
+    "t": 0.933,
+    "v": "X"
+   },
+   {
+    "t": 1.586,
+    "v": "L"
+   },
+   {
+    "t": 1.856,
+    "v": "I"
+   },
+   {
+    "t": 2.017,
+    "v": "X"
+   },
+   {
+    "t": 2.529,
+    "v": "A"
+   },
+   {
+    "t": 3.069,
+    "v": "L"
+   },
+   {
+    "t": 3.339,
+    "v": "I"
+   },
+   {
+    "t": 3.61,
+    "v": "A"
+   },
+   {
+    "t": 4.15,
+    "v": "L"
+   },
+   {
+    "t": 4.399,
+    "v": "X"
+   },
+   {
+    "t": 4.929,
+    "v": "I"
+   },
+   {
+    "t": 5.2,
+    "v": "A"
+   },
+   {
+    "t": 5.697,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "P_03": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/P_03.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "uzgun",
+  "text": "Hıkk...",
+  "duration": 2.273,
+  "asrScore": 0.0,
+  "heard": "Öf! Öf!",
+  "words": [
+   {
+    "w": "Hıkk...",
+    "start": 0.0,
+    "end": 2.273
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "L"
+   },
+   {
+    "t": 0.445,
+    "v": "I"
+   },
+   {
+    "t": 0.89,
+    "v": "L"
+   },
+   {
+    "t": 0.925,
+    "v": "X"
+   },
+   {
+    "t": 1.586,
+    "v": "L"
+   },
+   {
+    "t": 1.998,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "P_04": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/P_04.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "uzgun",
+  "text": "Yeter... kaydırma... yeter!",
+  "duration": 3.866,
+  "asrScore": 1.0,
+  "heard": "Yeter! Kaydırma! Yeter!",
+  "words": [
+   {
+    "w": "Yeter...",
+    "start": 0.0,
+    "end": 0.998
+   },
+   {
+    "w": "kaydırma...",
+    "start": 0.998,
+    "end": 2.594
+   },
+   {
+    "w": "yeter!",
+    "start": 2.594,
+    "end": 3.592
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "I"
+   },
+   {
+    "t": 0.2,
+    "v": "E"
+   },
+   {
+    "t": 0.399,
+    "v": "L"
+   },
+   {
+    "t": 0.599,
+    "v": "E"
+   },
+   {
+    "t": 0.798,
+    "v": "L"
+   },
+   {
+    "t": 0.998,
+    "v": "L"
+   },
+   {
+    "t": 1.197,
+    "v": "A"
+   },
+   {
+    "t": 1.397,
+    "v": "I"
+   },
+   {
+    "t": 1.596,
+    "v": "L"
+   },
+   {
+    "t": 1.796,
+    "v": "I"
+   },
+   {
+    "t": 1.996,
+    "v": "L"
+   },
+   {
+    "t": 2.195,
+    "v": "M"
+   },
+   {
+    "t": 2.395,
+    "v": "A"
+   },
+   {
+    "t": 2.594,
+    "v": "I"
+   },
+   {
+    "t": 2.794,
+    "v": "E"
+   },
+   {
+    "t": 2.993,
+    "v": "L"
+   },
+   {
+    "t": 3.193,
+    "v": "E"
+   },
+   {
+    "t": 3.392,
+    "v": "L"
+   },
+   {
+    "t": 3.592,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "P_05": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/P_05.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "alayci",
+  "text": "Hihi... Sürtük seni!",
+  "duration": 3.082,
+  "asrScore": 0.833,
+  "heard": "Sürtük seni.",
+  "words": [
+   {
+    "w": "Hihi...",
+    "start": 0.0,
+    "end": 0.744
+   },
+   {
+    "w": "Sürtük",
+    "start": 0.744,
+    "end": 2.053
+   },
+   {
+    "w": "seni!",
+    "start": 2.053,
+    "end": 3.082
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "L"
+   },
+   {
+    "t": 0.186,
+    "v": "I"
+   },
+   {
+    "t": 0.372,
+    "v": "L"
+   },
+   {
+    "t": 0.558,
+    "v": "I"
+   },
+   {
+    "t": 0.744,
+    "v": "L"
+   },
+   {
+    "t": 0.93,
+    "v": "U"
+   },
+   {
+    "t": 1.116,
+    "v": "L"
+   },
+   {
+    "t": 1.401,
+    "v": "X"
+   },
+   {
+    "t": 1.681,
+    "v": "U"
+   },
+   {
+    "t": 1.867,
+    "v": "L"
+   },
+   {
+    "t": 2.053,
+    "v": "L"
+   },
+   {
+    "t": 2.239,
+    "v": "E"
+   },
+   {
+    "t": 2.425,
+    "v": "L"
+   },
+   {
+    "t": 2.611,
+    "v": "I"
+   },
+   {
+    "t": 2.755,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ },
+ "B_01": {
+  "key": "ice-aktarim",
+  "file": "voice/724-18-ses/B_01.mp3",
+  "voice": "elevenlabs:mcp",
+  "emotion": "uzgun",
+  "text": "Ahh, belimm! Ihh...",
+  "duration": 3.553,
+  "asrScore": 0.632,
+  "heard": "Ah, delim.",
+  "words": [
+   {
+    "w": "Ahh,",
+    "start": 0.0,
+    "end": 0.695
+   },
+   {
+    "w": "belimm!",
+    "start": 0.695,
+    "end": 2.299
+   },
+   {
+    "w": "Ihh...",
+    "start": 2.299,
+    "end": 3.553
+   }
+  ],
+  "mouth": [
+   {
+    "t": 0.0,
+    "v": "A"
+   },
+   {
+    "t": 0.232,
+    "v": "L"
+   },
+   {
+    "t": 0.695,
+    "v": "M"
+   },
+   {
+    "t": 0.927,
+    "v": "E"
+   },
+   {
+    "t": 1.158,
+    "v": "L"
+   },
+   {
+    "t": 1.39,
+    "v": "I"
+   },
+   {
+    "t": 1.622,
+    "v": "M"
+   },
+   {
+    "t": 1.762,
+    "v": "X"
+   },
+   {
+    "t": 2.067,
+    "v": "M"
+   },
+   {
+    "t": 2.299,
+    "v": "I"
+   },
+   {
+    "t": 2.316,
+    "v": "X"
+   },
+   {
+    "t": 2.802,
+    "v": "L"
+   },
+   {
+    "t": 3.232,
+    "v": "X"
+   }
+  ],
+  "kaynak": "elevenlabs-mcp"
+ }
+}
