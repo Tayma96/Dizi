@@ -187,11 +187,13 @@ const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: numb
         </g>
         {/* sis bandı */}
         <rect y={hz - 110} width={w} height={220} fill={`url(#kvS${i})`} />
-        {/* kız */}
-        <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
+        {/* kız: v.sur [[T,0|1]] açıkken videonun alt kenarına doğru dirsekleri üstünde sürünür (v.surYak büyür, v.cene/dis çene ve dişler) */}
+        {kf1(v.sur, tg, 0) > 0.5 ? <g transform={`translate(${w / 2} ${h * 0.985}) scale(${6.5 + 4.5 * kf1(v.surYak, tg, 0)})`}>
+          <KuyuKiz poz="sur" t={tk} cik={1} emek={(tk * 1.25) % 1} emekG={1} cene={kf1(v.cene, tg, 0)} dis={kf1(v.dis, tg, 0)} sacDag={kf1(v.sacDag, tg, 0)} sark={0.25} damla={1} kipir={1} ad={`kvs${i}`} />
+        </g> : <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
           <ellipse cx={0} cy={0} rx={26} ry={4} fill="#000" opacity={0.25} />
           <KuyuKiz poz="ayak" t={don ? 3.3 : tk} adim={don ? 0.25 : (tk * 0.62) % 1} egik={egik} kolR={kf1(v.kol, tg, 0.04)} kolL={kf1(v.kol, tg, 0.04)} goz={kf1(v.goz, tg, 0)} cene={kf1(v.cene, tg, 0)} damla={1} ad={`kv${i}`} />
-        </g>
+        </g>}
         <rect width={w} height={h} fill="#9fb2aa" opacity={0.1} />
       </g>
       {/* VHS: tarama, kayan bant, yırtılma, renk kayması, gren, vinyet */}
