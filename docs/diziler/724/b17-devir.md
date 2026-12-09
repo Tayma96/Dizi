@@ -20,3 +20,8 @@ Senaryo ve kullanıcı kararları: `docs/diziler/724/b17-senaryo.md` (son A, Hal
 3. TV yakın: karlı ekran → halka; Ece yutkunur (yakın, TV ışığı arkadan); kız eli TV'den çıkar (alçak açı, Ece önde).
 4. Düşüş: KÜT, ardından kumanda kafasına.
 5. Son A: kız yüzüstü "...Bir şey deme." / Ece "Demiyorum." (omuzları gülmekten titrer).
+
+## Durum (9 Aralık 2026, oturum sonu)
+- HAZIR: TV kısmı (`tools/b18.py test` → `public/episodes/724-18-test.json`, 24 sn): karlı yayın → halka → kuyu → kız camda → duvar TV'sinden çıkar → düşer (KÜT) → kumanda kafasına → yüzüstü; Ece'nin yutkunması, göz→baş dönüşü, gülme titremesi. Kontak: `out/b18k/k2.jpg` (git dışı).
+- Yeni genel modüller: `engine/kuyukiz2d.tsx` (KuyuKiz: ayak/sur/yat), `engine/halka2d.tsx` (HalkaYayin mod 5–8 + kuyuKizDugum, `p.kuyuKiz`), `engine/akis2d.tsx` (AkisEkran: kısa video akışı araba/villa/koridor/dans + uzun basış menüsü + bildirim; AkisCatlak). b8_market: `p.tvMod`, `p.tvYak`, `p.tvKar`.
+- SIRADA: (1) b12.tsx `Telefon`'u genelleştir: `p.akis` verilirse ekranda `<AkisEkran>`, parmak yolu `p.parmak`, arka plan market (bulanık raf+floresan); koridor videosunda kız ekrandan çıkar (KuyuKiz sur, ekran kırpmasız) + `AkisCatlak`. (2) b18.py'de telefon beat'leri (kind b12_acil) + açılış yan geniş plan (Ece telefon `tutR`) + sırıtma (alayci) + telefonu ters çevirme; TV beat'iyle birleştir → `724-18`. (3) Alçak açıda Ece yüzü: yaw ≈ −0.3, kamera X 0.75 → hedef X 0.45. (4) Ses efektleri (parazit, damla, KÜT, kumanda) + ElevenLabs replikleri (kullanıcı onayı GEREKLİ, ~150–250 kredi; kızın sesi seçilmedi). (5) Ağız kontrolü, render, `bolumler/724-18.mp4`.

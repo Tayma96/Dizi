@@ -144,8 +144,7 @@ const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, ad = "ks" 
       <defs><clipPath id={id}><rect x={-80} y={esik} width={160} height={200} /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {/* sırt kamburu + gecelik (başın arkasında) */}
-        <path d={`M-20,-30 Q-14,-52 0,-54 Q14,-52 20,-30 Q0,-26 -20,-30 Z`} fill={GEC} stroke={O} strokeWidth={0.8} />
-        <path d="M-10,-44 Q-4,-36 -8,-30 M9,-48 Q12,-38 8,-31" fill="none" stroke={GEC_G} strokeWidth={1.3} opacity={0.7} />
+        {c > 0.75 ? <g opacity={cl((c - 0.75) * 4)}><path d={`M-19,-30 Q-13,-42 0,-43 Q13,-42 19,-30 Q0,-27 -19,-30 Z`} fill={GEC_G} stroke={O} strokeWidth={0.8} /><path d="M-9,-38 Q-4,-34 -7,-30 M8,-40 Q11,-35 7,-31" fill="none" stroke={GEC_K} strokeWidth={1.2} opacity={0.7} /></g> : null}
         {/* kollar (örümcek gibi dışa kırık dirsek) */}
         <Kol a={omR} b={dR} c={elR} k={3.4} />
         <Kol a={omL} b={dL} c={elL} k={3.4} />
@@ -192,17 +191,26 @@ const Yat: React.FC<KuyuKizProps> = ({ t, nefes = 1, kipir = 0, ad = "ky" }) => 
       <El x={-7} y={31} aci={95} tohum={`${ad}r`} kipir={kipir} />
       <Kol a={[30, -17]} b={[56, -28]} c={[82, -24]} k={3.4} />
       <El x={83} y={-24} aci={-80} yay={-1} tohum={`${ad}l`} kipir={kipir} />
-      {/* baş (ense yukarı) + mürekkep gibi dağılmış saç */}
-      <ellipse cx={11} cy={0} rx={11} ry={9.5} fill={SAC} />
-      {Array.from({ length: 46 }).map((_, i) => {
-        const a = Math.PI * 0.55 + (i / 45) * Math.PI * 0.9 + (random(`${ad}a${i}`) - 0.5) * 0.15;
-        const L = 26 + random(`${ad}L${i}`) * 26;
-        const sal = Math.sin(t * 0.6 + i) * 0.6;
-        const ex = 11 + Math.cos(a) * L, ey = Math.sin(a) * L * 1.15;
-        const mx = 11 + Math.cos(a + 0.18 * (random(`${ad}m${i}`) - 0.5)) * L * 0.55 + sal, my = Math.sin(a) * L * 0.6;
-        return <path key={i} d={`M11,${0} Q${mx},${my} ${ex},${ey}`} stroke={i % 6 === 1 ? SAC_P : SAC} strokeWidth={1.6 + random(`${ad}w${i}`) * 2.2} fill="none" strokeLinecap="round" />;
+      {/* baş (ense yukarı) + yere dökülmüş ıslak saç kütlesi (mürekkep birikintisi gibi, başın önüne ve yanlarına yayılır) */}
+      {(() => {
+        const n = 28, pts: string[] = [];
+        for (let i = 0; i <= n; i++) {
+          const a = Math.PI * 0.42 + (i / n) * Math.PI * 1.16;
+          const r = 30 + 9 * Math.sin(i * 1.7 + 0.5) + 6 * random(`${ad}hr${i}`) + 4 * Math.sin(t * 0.5 + i) * 0.2;
+          pts.push(`${(12 + Math.cos(a) * r * 1.05).toFixed(1)},${(Math.sin(a) * r * 0.95).toFixed(1)}`);
+        }
+        return <path d={`M 26,-14 L ${pts.join(" L ")} L 26,14 Z`} fill={SAC} stroke="#000" strokeWidth={0.6} strokeLinejoin="round" />;
+      })()}
+      {Array.from({ length: 22 }).map((_, i) => {
+        const a = Math.PI * 0.5 + (i / 21) * Math.PI + (random(`${ad}a${i}`) - 0.5) * 0.2;
+        const L = 32 + random(`${ad}L${i}`) * 14;
+        const ex = 12 + Math.cos(a) * L * 1.05, ey = Math.sin(a) * L * 0.95;
+        const mx = 12 + Math.cos(a + 0.25) * L * 0.75, my = Math.sin(a + 0.25) * L * 0.7;
+        return <path key={i} d={`M ${12 + Math.cos(a) * 20},${Math.sin(a) * 18} Q ${mx},${my} ${ex},${ey}`} stroke={i % 4 === 1 ? SAC_P : SAC} strokeWidth={1.2 + random(`${ad}w${i}`) * 1.4} fill="none" strokeLinecap="round" />;
       })}
-      <path d="M2,-6 Q11,-12 20,-6 Q24,0 20,6 Q11,12 2,6 Z" fill={SAC} />
+      {Array.from({ length: 9 }).map((_, i) => <path key={`p${i}`} d={`M ${-10 + i * 3},${-16 + i * 4} q ${-4 - i},${2 + i * 0.5} ${-8 - i * 1.5},${6}`} stroke={SAC_P} strokeWidth={0.8} fill="none" opacity={0.6} />)}
+      <ellipse cx={14} cy={0} rx={12} ry={10} fill={SAC} />
+      <path d="M8,-3 Q14,-6 20,-2" stroke={SAC_P} strokeWidth={0.9} fill="none" />
     </g>
   );
 };

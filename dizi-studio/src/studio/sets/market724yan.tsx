@@ -9,6 +9,7 @@
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
+import { HalkaYayin } from "../engine/halka2d";
 
 /** B10: kamera artık parametrik (yanKamAyarla): konum + hedef (pitch hedef yüksekliğinden) + odak + ufuk; varsayılan B8/B9 yan açısı */
 const VARS = { x: 1.9, y: 1.45, z: -3.4, hx: 1.0, hy: 1.45, hz: 1.0, f: 1600, vx: 540, vy: 900, roll: 0 };
@@ -124,13 +125,15 @@ export const kapiAltGolge = (k: number[]): [number, number, number][] => {
 };
 /** B9 P2: duvar televizyonu (tezgâh ile depo kapısı arası, kazı kazan standının üstü): ekran dünya kutusu */
 export const YAN_TV = { X0: 0.04, X1: 0.68, Y0: 2.215, Y1: 2.575, Z: 1.8 };
-const TvMini: React.FC<{ mod: number; tt: number; frame: number }> = ({ mod, tt, frame }) => {
+const TvMini: React.FC<{ mod: number; tt: number; frame: number; yak?: number }> = ({ mod, tt, frame, yak = 0 }) => {
   const { X0, X1, Y0, Y1, Z } = YAN_TV;
   const ol = (X1 - X0) / 160;   // yerel 160 × 90 birim
   const tr = zMatris(Z - 0.001, X0, Y1, ol);
   const fl = 0.9 + 0.1 * Math.sin(frame * 1.7) * Math.sin(frame * 0.31);
   let ic: React.ReactNode;
-  if (mod < 0.5) {
+  if (mod > 4.5) {
+    ic = <HalkaYayin mod={mod} tt={tt} f={frame} yak={yak} uid="mini" />;   // B17: karlı ekran / halka / kuyu / kız camda
+  } else if (mod < 0.5) {
     // gece köprü kamerası: lacivert gök, kemer ışıkları, akan araba ışıkları
     ic = (<g>
       <rect width={160} height={90} fill="#0e1a34" />
@@ -171,7 +174,7 @@ const TvMini: React.FC<{ mod: number; tt: number; frame: number }> = ({ mod, tt,
     </g>
   );
 };
-export const yanTvRenk = (mod: number) => (mod < 0.5 ? "#5a7ad8" : mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#c050ff");
+export const yanTvRenk = (mod: number) => (mod > 4.5 ? "#dce8ff" : mod < 0.5 ? "#5a7ad8" : mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#c050ff");
 
 /** B10: doğu duvarında giriş: iki sürgülü cam kanat (acik 0..1), dışarıda gece sokağı + sodyum lamba, üstte LED saat */
 const GirisKapi: React.FC<{ acik: number; fl: number; saat: string; gun?: number }> = ({ acik, fl, saat, gun = 0 }) => {
@@ -386,11 +389,11 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
           <g>
             <path d={qZ(WZ - 0.005, 0.27, 0.45, 2.3, 2.5)} fill="#3a3e44" stroke="#1a1c20" strokeWidth={2} />
             <path d={qZ(WZ - 0.004, X0 - 0.02, X1 + 0.02, Y0 - 0.03, Y1 + 0.02)} fill="#000" opacity={0.22} filter="url(#yanBl3)" transform="translate(6 10)" />
-            {tv[0] > 3.5 ? null : <g style={{ mixBlendMode: "screen" }}><circle cx={cx} cy={cy} r={260} fill={yanTvRenk(tv[0])} opacity={0.2 * fl2} filter="url(#yanBl)" /></g>}
+            {tv[0] > 3.5 && tv[0] < 4.5 ? null : <g style={{ mixBlendMode: "screen" }}><circle cx={cx} cy={cy} r={260} fill={yanTvRenk(tv[0])} opacity={0.2 * fl2} filter="url(#yanBl)" /></g>}
             <path d={qZ(Z, X0 - 0.022, X1 + 0.022, Y0 - 0.022, Y1 + 0.022)} fill="#141518" stroke="#050506" strokeWidth={3} />
             <path d={qZ(Z - 0.0005, X0 - 0.022, X1 + 0.022, Y0 - 0.022, Y0 - 0.012)} fill="#2a2c30" />
-            <circle cx={yanP(X1 + 0.008, Y0 - 0.016, Z - 0.001)[0]} cy={yanP(X1 + 0.008, Y0 - 0.016, Z - 0.001)[1]} r={2} fill={tv[0] > 3.5 ? "#ff7a20" : "#ff3030"} />
-            <TvMini mod={tv[0]} tt={tv[1]} frame={frame} />
+            <circle cx={yanP(X1 + 0.008, Y0 - 0.016, Z - 0.001)[0]} cy={yanP(X1 + 0.008, Y0 - 0.016, Z - 0.001)[1]} r={2} fill={tv[0] > 3.5 && tv[0] < 4.5 ? "#ff7a20" : "#ff3030"} />
+            <TvMini mod={tv[0]} tt={tv[1]} frame={frame} yak={tv[2]} />
           </g>
         );
       })() : null}

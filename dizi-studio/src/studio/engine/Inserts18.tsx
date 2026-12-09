@@ -21,6 +21,7 @@ import { EkmekReyonu, Market724BG, Market724FG, SokakSabah } from "../sets/marke
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
 import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
+import { kuyuKizDugum } from "./halka2d";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
@@ -426,7 +427,11 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   const saat = basamak<string>(p.saat, tg, "19:07");
   // B9 P2: duvar TV'si yayın akışı (sahne zamanı): jen (jenerik), sp (spiker), term [t0, t1] (termal görüntü)
   const tvY = p.tvYayin as Prm | undefined;
-  const tvDurum: number[] | undefined = tvY ? (tvY.kapat !== undefined && tg >= tvY.kapat ? [4, tg - tvY.kapat] : tg < tvY.jen ? [0, tg] : tg < tvY.sp ? [1, tg - tvY.jen] : tvY.term && tg >= tvY.term[0] && tg < tvY.term[1] ? [3, tg - tvY.term[0]] : [2, tg - tvY.sp]) : undefined;
+  // B17 (genel): p.tvMod [[T, mod]] basamak akışı (mod 5 karlı, 6 halka, 7 kuyu [p.tvYak], 8 kız camda; 4 kapalı) — tvYayin'den önceliklidir
+  const tvModK = p.tvMod as [number, number][] | undefined;
+  let tvModD: number[] | undefined;
+  if (tvModK && tvModK.length) { let i = -1; for (let j = 0; j < tvModK.length; j++) if (tvModK[j][0] <= tg) i = j; if (i >= 0) tvModD = [tvModK[i][1], tg - tvModK[i][0], kf1(p.tvYak, tg, 0)]; }
+  const tvDurum: number[] | undefined = tvModD ?? (tvY ? (tvY.kapat !== undefined && tg >= tvY.kapat ? [4, tg - tvY.kapat] : tg < tvY.jen ? [0, tg] : tg < tvY.sp ? [1, tg - tvY.jen] : tvY.term && tg >= tvY.term[0] && tg < tvY.term[1] ? [3, tg - tvY.term[0]] : [2, tg - tvY.sp]) : undefined);
 
   let sahne: React.ReactNode = null;
   if (view === "dis") {
@@ -523,6 +528,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
     { const yd = yaratikDugum(p, tg); if (yd) liste.push({ n: yd.n, d: yanD(yd.X, yd.Z), arka: tezArkasi(yd.X, yd.Z) }); }
+    { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z) }); }
     for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
     { const cn = cantaTasinan(p, tg); if (cn) liste.push({ n: <SVG key="cantaT"><CantaW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(cn.X, cn.Z) - 0.03, arka: tezArkasi(cn.X, cn.Z) }); }
@@ -660,7 +666,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   } else if (view === "tv" && tvDurum) {
     // B9 P2: duvar televizyonu yakın plan; spiker rig'i ekran koordinatında (960×540), dudak senkronu sahne zamanından
     const sp = K.spiker ? karakter("spiker", K.spiker, tg, f, fps, t0f) : null;
-    sahne = <TvEkran mod={tvDurum[0]} tt={tvDurum[1]} f={f} tg={tg} spiker={sp ? <>{sp.govde}{sp.on}</> : null} />;
+    sahne = <TvEkran mod={tvDurum[0]} tt={tvDurum[1]} f={f} tg={tg} yak={tvDurum[2] ?? 0} kar={p.tvKar ? kf1(p.tvKar, tg, 0) : 0} spiker={sp ? <>{sp.govde}{sp.on}</> : null} />;
   } else if (view === "tepe") {
     // B8 (yeni) P4: raflar arası koridor TEPEDEN (kuşbakışı): karo zemin, iki yanda rafların üstü, floresan; yerde kadın
     sahne = (

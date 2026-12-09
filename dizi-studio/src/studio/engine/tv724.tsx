@@ -8,6 +8,7 @@
 import React from "react";
 import { random } from "remotion";
 import { Aslan } from "./aslan724";
+import { HalkaYayin } from "./halka2d";
 
 const SANS = "Arial, 'Helvetica Neue', sans-serif";
 const SW = 960, SH = 540;
@@ -119,13 +120,16 @@ const Termal: React.FC<{ f: number; tt: number }> = ({ f, tt }) => {
   );
 };
 
-export const TvEkran: React.FC<{ mod: number; tt: number; f: number; spiker?: React.ReactNode; tg: number }> = ({ mod, tt, f, spiker, tg }) => {
+export const TvEkran: React.FC<{ mod: number; tt: number; f: number; spiker?: React.ReactNode; tg: number; yak?: number; kar?: number }> = ({ mod, tt, f, spiker, tg, yak = 0, kar = 0 }) => {
   // kamera: Ece'nin aşağıdan bakışı; çok yavaş itiş + el titremesi
   const it = 1 + 0.025 * Math.min(1, Math.max(0, tg % 30) / 30);
   const sx = 3 * Math.sin(tg * 1.3), sy = 2.5 * Math.sin(tg * 1.7 + 1);
-  const renk = mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#b050ff";
+  const renk = mod > 4.5 ? "#dce8ff" : mod < 1.5 ? "#ff3040" : mod < 2.5 ? "#4a90ff" : "#b050ff";
   let ic: React.ReactNode;
-  if (mod < 1.5) {
+  if (mod > 4.5) {
+    // B17: karlı ekran / halka / kuyu / kız camda (halka2d, 160×90 birim)
+    ic = <svg viewBox="0 0 160 90" width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><HalkaYayin mod={mod} tt={tt} f={f} yak={yak} uid="tvb" /></svg>;
+  } else if (mod < 1.5) {
     // jenerik: kırmızı zemin, beyaz şerit süpürür, SON DAKİKA yazısı kayarak gelir, ışık parlaması
     const u = Math.min(1, tt / 0.5), v = Math.min(1, Math.max(0, (tt - 0.25) / 0.4));
     ic = (
@@ -167,6 +171,7 @@ export const TvEkran: React.FC<{ mod: number; tt: number; f: number; spiker?: Re
       <div style={{ position: "absolute", inset: 0, transform: `translate(${sx}px, ${sy}px) scale(${it})`, transformOrigin: "540px 640px" }}>
         {/* duvar: yukarı doğru kararır; TV ışığı duvara vurur */}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #8e9496 0%, #b8bdbf 45%, #c6cbcc 100%)" }} />
+        {kar > 0.01 ? <div style={{ position: "absolute", inset: 0, background: "#05070c", opacity: kar }} /> : null}
         <div style={{ position: "absolute", left: -200, top: 120, width: 1480, height: 1060, background: `radial-gradient(ellipse at 50% 50%, ${renk}55 0%, ${renk}00 65%)`, mixBlendMode: "screen", opacity: 0.85 + 0.15 * Math.sin(f * 0.9) }} />
         {/* kazı kazan standının üstü (sarı), alt kenarda */}
         <div style={{ position: "absolute", left: 120, top: 1500, width: 520, height: 500, background: "#f2c830", border: "6px solid #6a5010" }} />
