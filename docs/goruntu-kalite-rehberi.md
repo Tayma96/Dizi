@@ -261,3 +261,7 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - Parça başına yeni altyapı/çerçeve kurulmaz; mevcut set, insert ve rig kullanılır, yalnız şart olan küçük efekt eklenir.
 - Hedef: bir parçanın görüntüsü ≤ ~60 girdi. Komutlar birleştirilir; kontrol tek kontak sayfasıyla yapılır; tur tur deneme yapılmaz.
 - Önce tek sahnelik örnek (1–2 tur), sonra durmadan tam üretim.
+
+## 18. 2D'ye dönüş ve kalıcı kalite ilkesi (kullanıcı, 9 Aralık 2026)
+- **3D sahne YOK.** B14–B16'da eklenen 3D FPS/3D set kaliteyi düşürdü. Ölçü B1–B10. Derinlik ve kamera açıları 2D çizimle (paralaks katmanları, ölçek, alçak/üst açı, omuz üstü, 3/4, profil) kurulur.
+- Her parçada kendiliğinden denetlenir: efektler, geçişler, vücut bütünlüğü/uyumu, akış, animasyon, tepkiler, duygular, hissiyat; ayrıca ışık/renk sürekliliği, perspektif/ölçek, kostüm/eşya sürekliliği, el anatomisi, ağız senkronu, okunurluk, ölü an, 180°.
