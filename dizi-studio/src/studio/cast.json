@@ -3231,5 +3231,35 @@
   "kisaKol": true,
   "saat": "#4a2e1a",
   "blush": false
+ },
+ {
+  "id": "cocuk724",
+  "name": "Videodaki çocuk",
+  "role": "7/24 B17: akıştaki yakışıklı çocuk (yalnız telefon videosunda; özgün)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e9bf98",
+  "skinShade": "#cf9f78",
+  "iris": "#5a3a22",
+  "hair": {
+   "style": "curly",
+   "color": "#2a1c14",
+   "shade": "#1a110b"
+  },
+  "facialHair": "stubble",
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "outfit": {
+   "type": "tshirt",
+   "top": "#f4f2ee",
+   "topShade": "#d8d4cc",
+   "bottom": "#2a3040",
+   "shoes": "#e8e8e8"
+  },
+  "blush": false,
+  "yakisikli": true,
+  "gozAltiYok": true
  }
 ]

@@ -4,11 +4,17 @@
  *     kay [[T, sıra]] (kesirli: 1.3 = 1. videodan 2.'ye %30 kaydı), videolar [{ tur: "araba"|"villa"|"koridor"|"dans", ad, yazi, fiyat?, renk?, begeni? }],
  *     koridor { yak [[T,0..1]] (kız yaklaşır), cam [[T,0|1]] (kız camda), catlak [[T,0..1]] },
  *     menu [[T,0..1]] (uzun basış menüsü), sec [[T,0|1]] ("İlgilenmiyorum" seçildi), bildirim [[T,0..1]] }
+ *  Video türleri (B17 v4, genel): "kuyu" (dikey VHS: sisli çayır + taş kuyu, kuyu kızı kesik kesik yaklaşır; v.yak [[T,0..1]], v.egik [[T,°]],
+ *     v.don [[T,0|1]] (kız donar, saç durur), v.bozul [[T,0..1]] ek bozulma) · "halka" (yatay eski kayıt: siyah bant + halka, gren) ·
+ *     "cocuk" (gün batımı balkonunda rig karakter; v.kim (cast id), v.goz [[T,0|1]] göz kırpma, v.egik)
  *  <AkisCatlak w h c />  camdaki örümcek ağı çatlağı (ekranın üstünde, kırpmasız)
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
 import { KuyuKiz } from "./kuyukiz2d";
+import { HalkaYayin } from "./halka2d";
+import { Character } from "../rig/Character";
+import { castById } from "../cast";
 import { kf1, type Prm } from "./anahtar";
 
 const SANS = "Inter, 'Helvetica Neue', Arial, sans-serif";
@@ -119,6 +125,105 @@ const Koridor: React.FC<{ w: number; h: number; t: number; f: number; yak: numbe
   );
 };
 
+
+/** dikey VHS kuyu videosu: kız sürekli değil KESİK KESİK (8 kare/sn) ilerler; yaklaştıkça bozulma artar; donunca saç da durur (çimen sallanmaya devam eder) */
+const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: number; v: Prm; i: number }> = ({ w, h, t, tg, f, v, i }) => {
+  const don = kf1(v.don, tg, 0) > 0.5;
+  const yak0 = cl(kf1(v.yak, tg, 0));
+  const kq = Math.floor(f / 4);                                       // 7,5 kare/sn kesiklik
+  const yk = don ? yak0 : Math.floor(yak0 * 40 + (random(`kv${i}${kq}`) > 0.85 ? 0.6 : 0)) / 40;
+  const e = Math.pow(yk, 1.6);
+  const s = 0.95 + 13 * Math.pow(e, 2.4);
+  const hz = h * 0.585;
+  const ay = hz + e * h * 1.05;
+  const tk = don ? 0 : Math.floor(t * 7.5) / 7.5;                      // kızın kendi zamanı (donunca sabit)
+  const egik = kf1(v.egik, tg, 9);
+  const bozul = cl(0.12 + 0.55 * yk * yk + kf1(v.bozul, tg, 0));
+  const ruz = Math.sin(t * 1.3);
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`kvG${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d8783" /><stop offset="0.5" stopColor="#a9b2ae" /><stop offset="0.52" stopColor="#56615a" /><stop offset="1" stopColor="#2c342f" /></linearGradient>
+        <radialGradient id={`kvV${i}`} cx="0.5" cy="0.48" r="0.72"><stop offset="0.45" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.78} /></radialGradient>
+        <linearGradient id={`kvS${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8d2ce" stopOpacity={0} /><stop offset="0.5" stopColor="#c8d2ce" stopOpacity={0.42} /><stop offset="1" stopColor="#c8d2ce" stopOpacity={0} /></linearGradient>
+      </defs>
+      <g style={{ filter: "saturate(0.22) contrast(1.18) brightness(0.92)" }}>
+        <rect width={w} height={h} fill={`url(#kvG${i})`} />
+        {/* ağaç sırası: kara, dişli siluet */}
+        <path d={`M0 ${hz - 40} ${new Array(25).fill(0).map((_, k) => `L${k * 26} ${hz - 30 - 70 * random(`kt${k}`)} L${k * 26 + 13} ${hz - 22 - 30 * random(`ku${k}`)}`).join(" ")} L${w} ${hz - 30} L${w} ${hz + 6} L0 ${hz + 6} Z`} fill="#1e2420" />
+        {/* çimen: rüzgârda eğilen saplar (kız donsa da sallanır) */}
+        {new Array(90).fill(0).map((_, k) => { const gx = random(`kg${k}`) * w, gy = hz + 14 + Math.pow(random(`kh${k}`), 1.4) * (h - hz), L = 10 + (gy - hz) * 0.09;
+          return <path key={k} d={`M${gx} ${gy} q${2 + ruz * 4} ${-L * 0.6} ${4 + ruz * L * 0.35} ${-L}`} stroke="#3a443c" strokeWidth={1.4 + (gy - hz) * 0.006} fill="none" />; })}
+        {/* taş kuyu: kapağı yarı kaymış */}
+        <g transform={`translate(${w / 2} ${hz + 4})`}>
+          <path d="M -62 -40 L -62 8 Q 0 24 62 8 L 62 -40 Z" fill="#5d625c" stroke="#1c1e1b" strokeWidth={2} />
+          {new Array(7).fill(0).map((_, k) => <path key={k} d={`M ${-62 + k * 20.6} -40 L ${-62 + k * 20.6} 12`} stroke="#383c37" strokeWidth={1.4} />)}
+          {[-24, -8].map((y, k) => <path key={k} d={`M -62 ${y} Q 0 ${y + 10} 62 ${y}`} stroke="#383c37" strokeWidth={1.2} fill="none" />)}
+          <ellipse cx={0} cy={-40} rx={64} ry={15} fill="#6c716a" stroke="#1c1e1b" strokeWidth={2} />
+          <ellipse cx={0} cy={-40} rx={52} ry={10} fill="#050605" />
+          <path d="M -40 -50 L 46 -58 L 70 -44 L -14 -36 Z" fill="#7a7e76" stroke="#1c1e1b" strokeWidth={2} />
+        </g>
+        {/* sis bandı */}
+        <rect y={hz - 110} width={w} height={220} fill={`url(#kvS${i})`} />
+        {/* kız */}
+        <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
+          <ellipse cx={0} cy={0} rx={26} ry={4} fill="#000" opacity={0.25} />
+          <KuyuKiz poz="ayak" t={don ? 3.3 : tk} adim={don ? 0.25 : (tk * 0.62) % 1} egik={egik} kolR={0.04} kolL={0.04} ad={`kv${i}`} />
+        </g>
+        <rect width={w} height={h} fill="#9fb2aa" opacity={0.1} />
+      </g>
+      {/* VHS: tarama, kayan bant, yırtılma, renk kayması, gren, vinyet */}
+      {new Array(Math.ceil(h / 7)).fill(0).map((_, k) => <rect key={`s${k}`} y={k * 7} width={w} height={2} fill="#000" opacity={0.16} />)}
+      <rect y={((f * 9) % (h + 300)) - 150} width={w} height={60} fill="#ffffff" opacity={0.05 + 0.05 * bozul} />
+      {(() => {
+        const sec = Math.floor(f / 2);
+        if (random(`kvq${i}${sec}`) > bozul) return null;
+        const n = 1 + Math.floor(random(`kvn${sec}`) * (2 + 4 * bozul));
+        return <g>{new Array(n).fill(0).map((_, k) => { const y = random(`kvy${sec}_${k}`) * h, hh = 6 + random(`kvh${sec}_${k}`) * 46, dx = (random(`kvx${sec}_${k}`) - 0.5) * 70 * bozul;
+          return <g key={k}><rect x={dx} y={y} width={w} height={hh} fill="#d8e8e0" opacity={0.1} /><rect x={dx - 9} y={y} width={w} height={3} fill="#ff2a40" opacity={0.45} /><rect x={dx + 9} y={y + hh} width={w} height={3} fill="#2af0ff" opacity={0.45} /></g>; })}
+          {random(`kvd${sec}`) < 0.1 * bozul ? <rect width={w} height={h} fill="#000" opacity={0.9} /> : null}</g>;
+      })()}
+      {new Array(140).fill(0).map((_, k) => <rect key={`g${k}`} x={random(`kgx${f}_${k}`) * w} y={random(`kgy${f}_${k}`) * h} width={2 + random(`kgw${k}`) * 3} height={2} fill={k % 2 ? "#fff" : "#000"} opacity={0.3} />)}
+      <rect width={w} height={h} fill={`url(#kvV${i})`} />
+    </g>
+  );
+};
+
+/** yatay eski kayıt (siyah bantlı): ortada titreyen beyaz halka */
+const HalkaVideo: React.FC<{ w: number; h: number; t: number; f: number; i: number }> = ({ w, h, t, f, i }) => {
+  const sc = w / 160, vy = h * 0.42 - 45 * sc;
+  return (
+    <g>
+      <rect width={w} height={h} fill="#020203" />
+      <g transform={`translate(0 ${vy}) scale(${sc})`}><HalkaYayin mod={6} tt={t} f={f} uid={`ak${i}`} /></g>
+      {new Array(50).fill(0).map((_, k) => <rect key={k} x={random(`ahx${f}_${k}`) * w} y={random(`ahy${f}_${k}`) * h} width={3} height={2} fill="#fff" opacity={0.12} />)}
+    </g>
+  );
+};
+
+/** gün batımı balkonunda yakışıklı çocuk (rig karakter, bel üstü) */
+const CocukVideo: React.FC<{ w: number; h: number; t: number; tg: number; v: Prm; i: number }> = ({ w, h, t, tg, v, i }) => {
+  const kim = castById((v.kim as string) ?? "cocuk724");
+  const goz = kf1(v.goz, tg, 0) > 0.5;
+  const sz = 2350;
+  return (
+    <g>
+      <defs><linearGradient id={`cvG${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a3c78" /><stop offset="0.45" stopColor="#e86a5a" /><stop offset="0.7" stopColor="#ffb870" /><stop offset="1" stopColor="#ffd8a0" /></linearGradient></defs>
+      <rect width={w} height={h} fill={`url(#cvG${i})`} />
+      <circle cx={w * 0.24} cy={h * 0.62} r={70} fill="#fff0c0" opacity={0.85} />
+      <rect y={h * 0.64} width={w} height={h * 0.36} fill="#2a2440" opacity={0.85} />
+      {new Array(12).fill(0).map((_, k) => <rect key={k} x={k * 54} y={h * 0.6 - 30 * random(`cb${k}`)} width={40} height={200} fill="#1e1a32" />)}
+      <g transform={`translate(${w / 2 - sz * 0.2} ${h * 0.12})`}>
+        <Character look={kim} size={sz} pose={{ emotion: "alayci", lookX: 0.05, lookY: 0, tilt: kf1(v.egik, tg, -4) + Math.sin(t * 1.4) * 1.5, gozKis: goz ? [0, 1] : [0, 0], golgesiz: true, hideLegs: true, seed: 17 + i }} />
+      </g>
+      {/* balkon korkuluğu (ön plan) */}
+      <rect y={h * 0.86} width={w} height={14} fill="#0e0c18" />
+      {new Array(9).fill(0).map((_, k) => <rect key={k} x={20 + k * 70} y={h * 0.86} width={10} height={h * 0.14} fill="#0e0c18" />)}
+      <rect width={w} height={h} fill="#ff9a5a" opacity={0.08} />
+    </g>
+  );
+};
+
 /** ekran içi: kaydırılan videolar + arayüz */
 export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a: Prm }> = ({ w, h, t, f, a }) => {
   const kay0 = kf1(a.kay, t, 0), kfr = kay0 - Math.floor(kay0);
@@ -149,6 +254,9 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
     return v.tur === "araba" ? <Araba w={w} h={h} t={tt} renk={v.renk ?? "#d81e1e"} fiyat={v.fiyat} />
       : v.tur === "villa" ? <Villa w={w} h={h} t={tt} />
       : v.tur === "dans" ? <Dans w={w} h={h} t={tt} />
+      : v.tur === "kuyu" ? <KuyuVideo w={w} h={h} t={tt} tg={t} f={f} v={v as unknown as Prm} i={i} />
+      : v.tur === "halka" ? <HalkaVideo w={w} h={h} t={tt} f={f} i={i} />
+      : v.tur === "cocuk" ? <CocukVideo w={w} h={h} t={tt} tg={t} v={v as unknown as Prm} i={i} />
       : <Koridor w={w} h={h} t={t} f={f} yak={yak} cam={cam} />;
   };
   return (
