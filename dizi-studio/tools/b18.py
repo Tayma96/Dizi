@@ -115,13 +115,83 @@ ORTAK = {
 }
 
 
+# ---------------------------------------------------------------- TELEFON yakın planı (b12_acil "telefon" + akis2d) — yerel zaman
+T = {"S1": 2.3, "S2": 5.0, "S3": 7.6, "YAK": 8.3, "CAM": 12.1, "CAT": 12.3, "CIK": 13.0, "PANIK": 14.7, "GERI": 16.6, "BAGIR": 17.0,
+     "BAS": 18.6, "SEC": 19.7, "SON": 21.4}
+def kaydir(t0, a, b, d=0.32):
+    return [[R3(t0), a], [R3(t0 + d), b]]
+KAY = [[0, 0]] + kaydir(T["S1"], 0, 1) + kaydir(T["S2"], 1, 2) + kaydir(T["S3"], 2, 3) + kaydir(T["PANIK"], 3, 4, 0.22) + kaydir(T["GERI"], 4, 3, 0.3) + kaydir(T["SEC"] + 0.3, 3, 4, 0.3)
+def surukle(t0, d=0.32):   # parmak: aşağıdan yukarı hızlı kaydırma
+    return [[R3(t0 - 0.25), 700, 1330], [R3(t0 - 0.05), 640, 1260], [R3(t0 + d * 0.8), 610, 640], [R3(t0 + d + 0.25), 760, 1420]]
+PARMAK = [[0, 760, 1420]] + surukle(T["S1"]) + surukle(T["S2"]) + surukle(T["S3"]) + \
+    [[R3(T["PANIK"] - 0.12), 660, 1300], [T["PANIK"], 620, 1250], [R3(T["PANIK"] + 0.2), 600, 520], [R3(T["PANIK"] + 0.5), 820, 1500]] + \
+    [[R3(T["GERI"] - 0.3), 640, 520], [R3(T["GERI"] - 0.05), 620, 560], [R3(T["GERI"] + 0.28), 640, 1300], [R3(T["GERI"] + 0.6), 800, 1460]] + \
+    [[R3(T["BAS"] - 0.3), 560, 1000], [T["BAS"], 540, 940], [R3(T["BAS"] + 0.6), 542, 942], [R3(T["SEC"] - 0.25), 470, 1290], [T["SEC"], 450, 1266], [R3(T["SEC"] + 0.4), 800, 1480], [T["SON"], 820, 1500]]
+TEMAS = [[R3(t - 0.05), R3(t + 0.3)] for t in (T["S1"], T["S2"], T["S3"], T["PANIK"], T["GERI"])] + [[T["BAS"], R3(T["BAS"] + 0.62)], [T["SEC"], R3(T["SEC"] + 0.1)]]
+TEL = {
+    "kurgu": [[0, "telefon"]], "titre": {"telefon": 0.8},
+    "cam": {"telefon": [[0, 540, 960, 1.0], [T["S3"], 540, 960, 1.0], [T["CAM"], 540, 880, 1.14], [R3(T["PANIK"] - 0.02), 540, 860, 1.22], [T["PANIK"], 540, 960, 1.0], [T["SON"], 540, 960, 1.04]]},
+    "akis": {"kay": KAY,
+             "videolar": [{"tur": "araba", "ad": "@gece.garaj", "yazi": "sabah 7'de bu arabayla çıkmak 🔥", "fiyat": "₺14.750.000", "renk": "#d81e1e", "begeni": "84,1B"},
+                          {"tur": "araba", "ad": "@hiz.tutkusu", "yazi": "0-100: 2,8 sn", "fiyat": "₺38.900.000", "renk": "#e8b020", "begeni": "212B"},
+                          {"tur": "villa", "ad": "@bodrum.yasam", "yazi": "sonsuzluk havuzu + gün batımı", "begeni": "67,3B"},
+                          {"tur": "koridor", "ad": "@...", "yazi": "", "begeni": "0"},
+                          {"tur": "dans", "ad": "@minik.dansci", "yazi": "yeni akım 💃 #dans", "begeni": "1,2M"}],
+             "koridor": {"yak": [[0, 0], [T["YAK"], 0], [R3(T["CAM"] - 0.1), 1]], "cam": [[0, 0], [T["CAM"], 0], [R3(T["CAM"] + 0.01), 1]]},
+             "menu": [[0, 0], [T["BAS"] + 0.4, 0], [R3(T["BAS"] + 0.65), 1], [R3(T["SEC"] + 0.15), 1], [R3(T["SEC"] + 0.35), 0]],
+             "sec": [[0, 0], [T["SEC"], 0], [R3(T["SEC"] + 0.01), 1]],
+             "bildirim": [[0, 0], [R3(T["SEC"] + 0.3), 0], [R3(T["SEC"] + 0.5), 1], [R3(T["SON"] - 0.3), 1], [T["SON"], 0]]},
+    "parmak": PARMAK, "temas": TEMAS, "elTitre": 0.3, "kolRenk": "#34363e",
+    "catlak": [[0, 0], [T["CAT"], 0], [R3(T["CAT"] + 0.12), 0.35], [R3(T["CAT"] + 0.5), 0.4], [R3(T["CAT"] + 0.62), 0.85]],
+    "cikis": [[0, 0], [T["CIK"], 0], [R3(T["CIK"] + 0.5), 0.3], [R3(T["CIK"] + 0.9), 0.32], [R3(T["PANIK"] - 0.05), 0.78], [R3(T["PANIK"] + 0.1), 0],
+              [R3(T["GERI"] + 0.3), 0], [R3(T["GERI"] + 0.42), 0.5], [R3(T["BAGIR"] + 1.2), 0.55], [R3(T["BAS"] - 0.1), 0.55], [R3(T["BAS"] + 0.3), 0]],
+    "cikisGoz": [[0, 0], [R3(T["CIK"] + 1.0), 0], [R3(T["CIK"] + 1.3), 1]],
+    "flor": [[0, 1], [T["CAM"], 1], [R3(T["CAM"] + 0.2), 0.3], [T["PANIK"], 0.3], [R3(T["PANIK"] + 0.3), 1]],
+    "karart": [[0, 0], [T["YAK"], 0], [T["CAM"], 0.6], [T["PANIK"], 0.6], [R3(T["PANIK"] + 0.3), 0]],
+}
+
+
+def ece_kisa(sure, duy, bak, elR, egil=2):
+    q = {"id": "ece_sivil", "lookEk": {"sivilce": False}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": 0.4, "tutR": [[0, "telefon"]], "elPozR": [[0, "tut"]], "elPozL": [[0, "tut"]]}
+    q["yerW"] = [[0, EX, EZ, 1.62, 0], [sure, EX, EZ, 1.62, 0]]
+    q["duygu"], q["bak"], q["elR"] = duy, bak, elR
+    q["elL"] = [[0, -50, -480], [sure, -50, -480]]
+    q["egil"] = [[0, egil]]
+    q["nefes"] = [[0, 1.2]]
+    q["goz"] = [[0, 0], [1.2, 0], [1.26, 1], [1.34, 0]]
+    return q
+
+
+def market_kisa(sure, ece, kam):
+    d = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": kam, "kar": {"yan": {"ece": ece}},
+         "flor": [[0, 1.0]], "saat": [[0, "03:11"]], "tvMod": [[0, 4]], "titre": {"yan": 1.0}}
+    return {"type": "insert", "dur": sure, "kind": "b8_market", "text": [json.dumps(d, ensure_ascii=False, separators=(",", ":"))]}
+
+
+# açılış: Ece tezgâhta telefona gömülmüş (orta plan, hafif itiş)
+ACILIS = market_kisa(2.4, ece_kisa(2.4, [[0, "mutlu"]], [[0, 0.05, 0.75, 0.0]], [[0, 50, -480], [2.4, 50, -480]]),
+                     [[0, 0.85, 1.45, -0.95, EX, 1.45, 1.4, 1550, 0], [2.4, 0.8, 1.45, -0.8, EX, 1.45, 1.4, 1650, 0]])
+# sırıtma: "ilgilenmiyorum" sonrası yakın; gıcıklık yaptığı için sırıtır, telefonu ters bırakır
+_SR = 2.6
+_q = ece_kisa(_SR, [[0, "supheli"], [0.35, "alayci"]], [[0, 0.05, 0.75, 0.0], [0.9, 0.05, 0.75, 0.0], [1.3, 0.35, 0.1, 0.15], [_SR, 0.35, 0.1, 0.15]],
+              [[0, 50, -480], [1.5, 50, -480], [2.0, 112, -430], [_SR, 112, -420]])
+_q["tutR"] = [[0, "telefon"], [2.0, None]]; _q["elPozR"] = [[0, "tut"], [2.0, "acik"]]; _q["elL"] = [[0, -50, -480], [1.4, -50, -480], [1.9, -118, -430], [_SR, -118, -430]]
+SIRIT = market_kisa(_SR, _q, [[0, 0.5, 1.5, 0.05, EX, 1.52, EZ, 1900, 0], [_SR, 0.49, 1.5, 0.1, EX, 1.52, EZ, 1950, 0]])
+
+
+def tel():
+    return {"type": "insert", "dur": T["SON"], "kind": "b12_acil", "text": [json.dumps(TEL, ensure_ascii=False, separators=(",", ":"))]}
+
+
 def yan(t0):
     return {"kind": "b8_market", "text": [json.dumps({**ORTAK, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
 
 
 if __name__ == "__main__":
     beats = [{"type": "insert", "dur": SURE, **yan(0)}]
-    sah = {"id": "k", "set": "market_kapi", "time": "gece", "title": "Kaydırma · TV", "transition": "kesme", "cast": {},
+    if not (len(sys.argv) > 2 and sys.argv[2] == "tv"):
+        beats = [ACILIS, tel(), SIRIT] + beats
+    sah = {"id": "k", "set": "market_kapi", "time": "gece", "title": "Kaydırma", "transition": "kesme", "cast": {},
            "ambience": {"name": "ortam/b8_market_gece", "volume": 0.04}, "music": {"name": "yok"}, "beats": beats}
     ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 17, "title": "Bölüm 17 · Kaydırma", "endCard": False, "scenes": [sah]}
     json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, separators=(",", ":"))

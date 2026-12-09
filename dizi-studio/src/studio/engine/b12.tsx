@@ -19,6 +19,8 @@ import { sstep } from "./bocek";
 import { El, Kol } from "./Inserts13";
 import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
+import { AkisEkran, AkisCatlak } from "./akis2d";
+import { KuyuKiz } from "./kuyukiz2d";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
 import { Aydinlat, DusenGolge, FilmKatmani, IsikHavuzu, PratikIsik, IsikHuzmesi, Pus, KURULUM, type KarakterIsik, type DusenGolgeAyar, type FilmAyar, type HavuzKaynak, type TitremeTuru } from "./isik";
 import { kameraDeger, elKamerasi, darbeler, kadraj, KameraCtx, Katman, type KamAnahtar, type KamNesne, type KamDurum } from "./kamera";
@@ -197,21 +199,26 @@ const tusXY = (n: string): V2 => {
 const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
   const [t1, t2, t3, tAra] = (p.tuslar ?? [99, 99, 99, 99]) as number[];
   const tDamla = (p.damla ?? 99) as number;
+  // GENEL (opt-in): p.akis -> ekranda kısa video akışı (akis2d), market arka planı, p.parmak yolu, p.cikis (kız ekrandan çıkar), p.catlak, p.elTitre, p.kolRenk
+  const A = p.akis as Prm | undefined;
+  const sh = A ? (p.elTitre ?? 0.3) : 1;
+  const cikis = kf1(p.cikis, tg, 0), catlak = kf1(p.catlak, tg, 0);
+  const KOL = (p.kolRenk ?? HIRKA) as string;
   const yazi = tg >= t3 ? "112" : tg >= t2 ? "11" : tg >= t1 ? "1" : "";
   const basNe = (tt: number) => tg >= tt && tg < tt + 0.16;
   const ar = tg >= tAra + 0.12;
   // titreme: el ve telefon (panik), parmak ayrı fazda
-  const tx = 3.2 * Math.sin(f * 1.9) + 2 * Math.sin(f * 3.3 + 1), ty = 2.6 * Math.sin(f * 2.3 + 2) + 1.6 * Math.sin(f * 4.1);
+  const tx = sh * (3.2 * Math.sin(f * 1.9) + 2 * Math.sin(f * 3.3 + 1)) + 9 * cikis * Math.sin(f * 5.1), ty = sh * (2.6 * Math.sin(f * 2.3 + 2) + 1.6 * Math.sin(f * 4.1)) + 9 * cikis * Math.sin(f * 4.3);
   const bas = [t1, t2, t3, tAra].some((tt) => tg >= tt && tg < tt + 0.08) ? 4 : 0;   // dokunma geri bildirimi (telefon hafif geri itilir)
   // parmak ucu yolu: 1 -> (4'e kayar, düzeltir) -> 1 -> 2 -> yeşil
   const [a1, a2] = tusXY("1"), [b1, b2] = tusXY("2"), [c1, c2] = tusXY("4");
   const yesil: V2 = [540, 1470];
-  const yol: KF = [[0, 980, 2050], [t1 - 0.3, a1, a2 - 30], [t1 - 0.06, a1, a2], [t1 + 0.1, a1 + 6, a2 - 26], [t2 - 0.3, c1 + 10, c2 - 40], [t2 - 0.2, c1 + 6, c2 - 10], [t2 - 0.08, a1, a2 - 30], [t2, a1, a2], [t2 + 0.12, a1 + 10, a2 - 30],
+  const yol: KF = (p.parmak as KF) ?? [[0, 980, 2050], [t1 - 0.3, a1, a2 - 30], [t1 - 0.06, a1, a2], [t1 + 0.1, a1 + 6, a2 - 26], [t2 - 0.3, c1 + 10, c2 - 40], [t2 - 0.2, c1 + 6, c2 - 10], [t2 - 0.08, a1, a2 - 30], [t2, a1, a2], [t2 + 0.12, a1 + 10, a2 - 30],
     [t3 - 0.08, b1, b2 - 30], [t3, b1, b2], [t3 + 0.12, b1 + 10, b2 - 40], [tAra - 0.12, yesil[0] - 30, yesil[1] - 80], [tAra, yesil[0] - 30, yesil[1] - 20], [tAra + 0.14, yesil[0] - 50, yesil[1] - 10], [tAra + 0.55, 1060, 2150]];
   const [px0, py0] = kf(yol, tg, [980, 2050]);
-  const ftx = 3 * Math.sin(f * 2.7 + 0.5), fty = 2.5 * Math.sin(f * 2.1 + 1.5);
+  const ftx = sh * 3 * Math.sin(f * 2.7 + 0.5), fty = sh * 2.5 * Math.sin(f * 2.1 + 1.5);
   const px = px0 + ftx, py = py0 + fty;
-  const temas = [t1, t2, t3, tAra].some((tt) => tg >= tt - 0.02 && tg < tt + 0.1);
+  const temas = A ? ((p.temas ?? []) as number[][]).some(([a, b]) => tg >= a && tg < b) : [t1, t2, t3, tAra].some((tt) => tg >= tt - 0.02 && tg < tt + 0.1);
   const tuslar = [["1", ""], ["2", "ABC"], ["3", "DEF"], ["4", "GHI"], ["5", "JKL"], ["6", "MNO"], ["7", "PQRS"], ["8", "TUV"], ["9", "WXYZ"], ["*", ""], ["0", "+"], ["#", ""]];
   const damU = tg - tDamla;
   const dx = 470, dy = 1060;   // damlanın ekrana düştüğü yer ("5" tuşunun solu)
@@ -228,7 +235,18 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         <linearGradient id="b12parmak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={TENG} /><stop offset="0.45" stopColor={TEN} /><stop offset="1" stopColor="#f6d6bc" /></linearGradient>
         <clipPath id="b12ekran"><rect x={PH.x + 18} y={PH.y + 18} width={PH.w - 36} height={PH.h - 36} rx={PH.r - 16} /></clipPath>
       </defs>
-      {/* arka plan: karanlık oda, odak dışı (peri ışıkları, yerdeki banknotlar, kapı ışığı) */}
+      {A ? (
+        <g>{/* market gece: floresan, raflar, soğuk dolap ışığı (odak dışı) */}
+          <rect x={-600} y={-400} width={2280} height={2720} fill="#1c2226" />
+          <g filter="url(#b12tbl)">
+            {[0, 1, 2].map((i) => <rect key={i} x={-200 + i * 520} y={40 + i * 30} width={380} height={30} fill="#e8fff8" opacity={kf1(p.flor, tg, 1) * (0.7 + 0.3 * (random(`fl${Math.floor(f / 2)}${i}`) > 0.1 ? 1 : 0))} />)}
+            {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <rect key={`${r}${c}`} x={-80 + c * 150} y={420 + r * 330} width={120} height={150} fill={["#c83a3a", "#e8b83a", "#3a8ac8", "#5aa84a", "#e86a2a", "#8a5ac8"][(r * 3 + c) % 6]} opacity={0.42} />))}
+            {[0, 1, 2, 3].map((r) => <rect key={r} x={-200} y={580 + r * 330} width={1500} height={22} fill="#8a9a9a" opacity={0.5} />)}
+            <rect x={860} y={300} width={260} height={1500} fill="#bff0ff" opacity={0.22} />
+          </g>
+          <rect x={-600} y={-400} width={2280} height={2720} fill="#0a1418" opacity={0.35 + 0.5 * kf1(p.karart, tg, 0)} />
+        </g>
+      ) : <g>
       <rect x={-600} y={-400} width={2280} height={2720} fill="#1a1626" />
       <g filter="url(#b12tbl)">
         {new Array(9).fill(0).map((_, i) => <circle key={i} cx={-60 + i * 150} cy={160 + 40 * Math.sin(i)} r={44} fill="#ffd890" opacity={0.35} />)}
@@ -242,9 +260,10 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         <path d="M -200 -200 Q 40 -120 80 220 L -200 300 Z" fill="#4a3022" />
         <ellipse cx={120} cy={140} rx={80} ry={140} fill="#cfe0ff" opacity={0.4} />
       </g>
+      </g>}
       <g transform={`translate(${tx} ${ty + bas}) rotate(-4 540 940)`}>
         {/* sol el (arkada): avuç ve bilek, hırka kolu */}
-        <path d={`M 120 1660 Q 60 1900 20 2200 L 420 2200 Q 420 1960 470 1760 Z`} fill={HIRKA} stroke={O} strokeWidth={7} />
+        <path d={`M 120 1660 Q 60 1900 20 2200 L 420 2200 Q 420 1960 470 1760 Z`} fill={KOL} stroke={O} strokeWidth={7} />
         <path d={`M 100 1720 Q 270 1770 450 1730`} stroke={HIRKAG} strokeWidth={26} fill="none" />
         <path d={`M 205 1160 Q 150 1330 160 1520 Q 168 1650 250 1712 Q 360 1770 470 1730 Q 560 1690 600 1600 L 600 1440 Z`} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
         <path d={`M 176 1450 Q 200 1600 300 1680`} stroke={TENG} strokeWidth={6} fill="none" opacity={0.8} />
@@ -256,21 +275,22 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         {/* ekran */}
         <g clipPath="url(#b12ekran)">
           <rect x={PH.x} y={PH.y} width={PH.w} height={PH.h} fill={ar ? "#0d1f15" : "#0c0e14"} />
-          {/* duvar kâğıdı: küçük Ece ve annesi (sıcak, bulanık, soluk) */}
+          {A ? <g transform={`translate(${PH.x} ${PH.y})`}><AkisEkran w={PH.w} h={PH.h} t={tg} f={f} a={A} /></g> : null}
+          {A ? null : <>{/* duvar kâğıdı: küçük Ece ve annesi (sıcak, bulanık, soluk) */}
           <g filter="url(#b12tbl2)" opacity={ar ? 0.12 : 0.22}>
             <rect x={PH.x} y={PH.y + 500} width={PH.w} height={760} fill="#c88a5a" />
             <circle cx={470} cy={980} r={110} fill="#f0c8a8" /><path d="M 360 960 Q 470 820 590 960 Q 560 900 470 890 Q 380 900 360 960 Z" fill="#4a3022" />
             <path d="M 330 1260 Q 470 1060 610 1260 Z" fill="#8a4a5a" />
             <circle cx={660} cy={1080} r={70} fill="#f2ccb0" /><path d="M 590 1060 Q 660 960 730 1060 Q 660 1010 590 1060 Z" fill="#3a2418" />
             <path d="M 600 1260 Q 660 1140 720 1260 Z" fill="#ff8fb3" />
-          </g>
+          </g></>}
           {/* durum çubuğu: saat, sinyal, pil */}
           <text x={PH.x + 70} y={PH.y + 72} fontFamily="Arial" fontWeight={700} fontSize={34} fill="#ffffff">19:47</text>
           {[0, 1, 2, 3].map((i) => <rect key={i} x={PH.x + 420 + i * 14} y={PH.y + 70 - 8 - i * 6} width={9} height={8 + i * 6} rx={2} fill="#ffffff" opacity={i < 3 ? 1 : 0.4} />)}
           <rect x={PH.x + 490} y={PH.y + 46} width={50} height={24} rx={6} fill="none" stroke="#ffffff" strokeWidth={3} />
           <rect x={PH.x + 494} y={PH.y + 50} width={24} height={16} rx={3} fill="#ffffff" />
           <rect x={PH.x + 541} y={PH.y + 53} width={4} height={10} rx={2} fill="#ffffff" />
-          {ar ? (
+          {A ? null : ar ? (
             <g>
               <text x={540} y={560} textAnchor="middle" fontFamily="Arial" fontWeight={300} fontSize={130} fill="#ffffff" letterSpacing={14}>112</text>
               <text x={540} y={650} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={50} fill="#ff6a5a">ACİL ÇAĞRI</text>
@@ -318,6 +338,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         </g>
         {/* ön kamera deliği */}
         <circle cx={540} cy={PH.y + 46} r={13} fill="#000" stroke="#1a1c22" strokeWidth={3} />
+        {catlak > 0 ? <g clipPath="url(#b12ekran)"><AkisCatlak cx={PH.x + PH.w * 0.5} cy={PH.y + PH.h * 0.5} c={catlak} r={520} /></g> : null}
         {/* sol başparmak: sol kenar boyunca, ucu çerçeveye biner */}
         <path d={`M 196 1500 Q 170 1320 214 1150 Q 232 1110 262 1128 Q 284 1150 274 1220 Q 262 1360 284 1480 Z`} fill={TEN} stroke={O} strokeWidth={6} strokeLinejoin="round" />
         <path d={`M 224 1160 Q 238 1134 258 1142 Q 268 1160 262 1196 Q 240 1200 224 1160 Z`} fill="#f6dcc8" stroke={TENG} strokeWidth={2} />
@@ -347,7 +368,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         const kol = `M ${P2(B, 330, 330)} L ${P2(B, -360, 430)} L ${P2(B, -420, 1300)} L ${P2(B, 420, 1300)} Z`;
         return (
           <g>
-            <path d={kol} fill={HIRKA} stroke={O} strokeWidth={7} strokeLinejoin="round" />
+            <path d={kol} fill={KOL} stroke={O} strokeWidth={7} strokeLinejoin="round" />
             <path d={`M ${P2(B, 330, 360)} L ${P2(B, -360, 460)}`} stroke={HIRKAG} strokeWidth={34} />
             <path d={el} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
             {/* kıvrık orta parmağın boğumu (işaret parmağının yanında) */}
@@ -372,6 +393,14 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
           </g>
         );
       })()}
+      {/* ekrandan çıkan kız (opt-in p.cikis 0..1): kırpmasız, kameraya doğru büyür; baş ve el telefon çerçevesini aşar */}
+      {cikis > 0.001 ? (
+        <g transform={`translate(${tx} ${ty}) rotate(-4 540 940)`}>
+          <g transform={`translate(${PH.x + PH.w / 2} ${PH.y + PH.h * 0.86 + 260 * cikis}) scale(${8.4 * (1 + 1.15 * cikis * cikis)})`}>
+            <KuyuKiz poz="sur" t={tg} cik={0.76} goz={kf1(p.cikisGoz, tg, 0)} kipir={1} ad="tlk" />
+          </g>
+        </g>
+      ) : null}
       {/* düşen gözyaşı (ekrana inerken) */}
       {damU > -0.14 && damU < 0 ? <ellipse cx={dx + tx} cy={dy - 900 * (-damU / 0.14)} rx={10} ry={22} fill="#dff2ff" opacity={0.7} /> : null}
     </SVG>
