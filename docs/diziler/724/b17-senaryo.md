@@ -1,96 +1,57 @@
-# 7/24 Bölüm 17 (dosyalar `724-18-*`): taslak senaryo v2
+# 7/24 Bölüm 17 (dosyalar `724-18-*`): "Kaydırma" (taslak v3)
 
-Durum: 9 Aralık 2026, TASLAK. Kullanıcı: "Ece direkt 2026 günümüz markette gece vardiyasında olsun. Korkunç komik bi bölüm yapmalıyız." (Ton isteği bir önceki mesajdan: "Korkunç Bir Film" edası.)
-1980 devamı olan v1 taslağı iptal edildi; git geçmişinde duruyor.
-Bu metnin tamamı senarist taslağıdır **[D]**. Kullanıcı onaylayana ya da değiştirene dek kesin değildir.
+Durum: 9 Aralık 2026. Kitle 25 yaş altı.
+Kullanıcı kararları:
+- kurallar ve geçmiş bölümler yok,
+- eski replikler kullanılmaz,
+- önce korku, sonra ters köşeyle gülme.
 
-**Ton:** korku-parodi. Gerilim gerçekten kurulur, şaka zirvede patlar. Yalnız tür klişeleri parodilenir:
-- ilk ölen kural bozucu,
-- ekrana bağıran seyirci,
-- tuz çemberi,
-- sessiz kalma sahnesi.
+v1 (1980) ve v2 (kurallar) iptal edildi; ikisi de git geçmişinde.
 
-Başka filmlerden sahne kopyalanmaz.
-**Motor:** B1'in 4 kuralı. Üç parçanın her biri bir kuralı sınar.
-1. Kapı kendiliğinden açılırsa "hoş geldiniz" deme.
-2. Depo çağırırsa gitme.
-3. Saygısızlık yapma, tartışmaya girme.
-4. Kepenkler kapanırsa sessizce bekle.
+## Kullanıcının metni (aynen)
+> Son kötü, ilk fikir güzel, ece sosyal medyada gezerken lüks arabalara da baksın bu alınır be falan derken o videoya denk gelsin, o bahsettiğin ilgilenmşyorum a ekledikten sonra ece  gıcıklık yaptım diye sırıtır 😀 sonra arkasındaki tvde o halka filmindeki halka belirir, ece bi an yutkunur kız elini tvden çıkarır, tvden cıkarken tv duabrda yukarda olduğundan kız aşağı düşer.
 
-**Süre:** 3 parça, yaklaşık 3 dk.
+Önceki önerinin onaylanan kısmı ("ilk fikir"):
+- videoda koridordaki kız yaklaşır,
+- ekran çatlar, el ve baş telefondan çıkar,
+- Ece refleksle kaydırır, dans eden çocuk videosu gelir,
+- geri kaydırır: kız "BENİ KAYDIRMA!"
+- Ece kızı "ilgilenmiyorum"a ekler.
 
-## PARÇA 1: "Canlı yayın" (~60 sn) · kural 1 ve kural 2
-1. Saat 02.51. Ece kasada, ayakkabısını silker; içinden kum dökülür. Bakar, bakar.
-   ECE: "...Neyse. Hiç sormuyorum." (B16'ya tek göz kırpma; açıklama yok.)
-2. İçeri bir yayıncı girer: selfie çubuğu, halka ışık, telefonda canlı yayın.
-   YAYINCI: "Evet beyler! Efsane 7/24 market, saat üçe dokuz dakika! Kuralları tek tek bozuyoruz! Beğeni kırk bine çıkarsa depoya giriyorum!"
-   ECE: "Abi bir şey alacaksan al."
-   Yayıncı kasadaki kural kâğıdını kameraya tutar, alayla okur: "Kapı kendiliğinden açılırsa hoş geldiniz deme... Ahahah."
-3. Saat 03.00. Otomatik kapı kendiliğinden açılır; rüzgâr girer, dışarıda kimse yok. Yayıncı kamerayı kapıya çevirir.
-   YAYINCI: "Hoş geldinizzz!"
-   Floresan bir kez göz kırpar. Yayıncı yok. Yerde selfie çubuğu fırıldak gibi dönüyor, halka ışık yanık, yayın sürüyor.
-4. Ece telefonu alır. Canlı sohbet akar:
-   "abi nerdesin" · "kurgu" · "❤️❤️❤️" · "ABLA ARKANA BAK"
-   Ece arkasına döner; kimse yok. Sohbet: "şaka :)" · "ahahahah"
-   ECE: "Siz de mi lan?!"
-   İzleyici sayısı 1,2 binden 38 bine fırlar.
-5. Ece raftan 1 kilo tuz kapar, depo kapısının önüne çizgi çeker (tuz çemberi klişesi). Paketi okur: "Yüzde elli az sodyumlu."
-   ECE: "...Yarım koruyor herhalde."
-6. Depodan yayıncının sesi gelir, fısıltıyla: "Beyler... burası efsane... abone olmayı unutmayın..."
-   Sonra Sabri'nin sesi: "Ece. Gel bakayım."
-   Ece donar. Sohbet tek ağızdan: "ÇAĞIRIRSA GİTME" · "ÇAĞIRIRSA GİTME" · "ÇAĞIRIRSA GİTME" (izleyiciler kuralı biliyor). **(parça sonu)**
+Buzdolabı camları sonu iptal edildi.
 
-## PARÇA 2: "Müşteri her zaman haklıdır" (~65 sn) · kural 3
-7. Ece Sabri'yi görüntülü arar. Sabri evinde, pijamalı, uyku bandı alnında.
-   SABRİ: "Saat kaç kızım?"
-   ECE: "Abi depodan sen çağırıyorsun beni."
-   SABRİ: "Ben evdeyim."
-   Sabri'nin arkasındaki karanlık koridordan Ece'nin sesi gelir: "Sabri abi... gel bakayım."
-   Sabri yavaşça koridora döner. İkisi ekrandan birbirine bakar.
-   SABRİ: "...Kapatıyorum." Kapatır.
-8. Kasada çok kibar, fazla düzgün bir müşteri belirir. Takım elbise, gülümsemesi hiç bozulmuyor, hiç göz kırpmıyor. Tezgâha yarısı yenmiş bir paket cips koyar.
-   MÜŞTERİ: "Bunu iade etmek istiyorum. Bayat."
-   ECE: "Abi yarısını yemişsin."
-   MÜŞTERİ (gülümseme genişler): "Benimle tartışıyor musunuz?"
-   Ece kâğıttaki 3. kurala bakar (yakın: "Tartışmaya girme!"), yutkunur.
-   ECE: "...Haklısınız efendim."
-9. Müşteri kızdırmak için tırmandırır. Ece her seferinde "Haklısınız efendim" der; gerçekçi mikro mimik: çene kasılır, burun deliği açılır, gülümseme donar.
-   - Temassız kart okuyucuyu yalar: "Kirli."
-   - Sakızı kasa camına yapıştırır.
-   - Yayın telefonuna eğilip izleyicilere: "Bu kız işini bilmiyor."
-   - Sohbet: "ABLA SAKIN" · "tartışma tartışma" · "ben olsam dalardım"
-10. Doruk: müşteri fısıldar: "Annen de böyle mi çalışıyor?"
-    Ece'nin gözü seğirir. Hiçbir şey demeden dondurma dolabını açar, kafasını içine sokar, dolabın içine bağırır (sis bulutu, boğuk çığlık). Kapağı kapatır, saçını düzeltir, döner.
-    ECE (tatlı tatlı): "Başka bir arzunuz?"
-11. Müşterinin gülümsemesi yavaşça söner. Tek kelime etmeden çıkar. Gölgesi ise tezgâhın önünde iki saniye daha kalır, sonra sahibinin arkasından süzülerek gider. Ece gölgeye bakar.
-    ECE: "...İyi akşamlar." **(parça sonu)**
+## Çekim akışı (~70 sn). [D] = doğaçlama, kullanıcıya bildirilir
+1. **(0–12 sn) Kaydırma.** Gece, boş market, Ece kasada telefonda. Ekranda lüks araba videoları (markasız, özgün çizim).
+   - ECE: "Bu alınır be." (kullanıcı)
+   - [D] Bir sonraki videoda bir başka araba, fiyatı yazıyor. ECE: "Bu da alınır... yetmiş yılda."
+   - [D] Bir de havuzlu villa. ECE (baş parmağı hızlanır): "Bu da alınır. Bir sonraki hayatta."
+2. **(12–30 sn) Korku.** O videoya denk gelir. Karanlık koridor, uzakta bir kız.
+   - Ece kaydırmayı bırakır. Kız her saniye yaklaşır, sonunda ekran camına dayanır.
+   - Cam çatlar. Islak, solgun el telefondan çıkar; ardından baş. Saçlar Ece'nin parmaklarına değer.
+   - [D] Ses: marketin uğultusu tamamen kesilir, yalnız telefonun cızırtısı ve damlayan su kalır.
+3. **(30–42 sn) Ters köşe 1.**
+   - Ece panikle yukarı kaydırır. Kız bir sonraki videoya gider; ekranda dans eden bir çocuk var, müzik patlar.
+   - Sessizlik. Ece yavaşça geri kaydırır. Kız beline kadar dışarıda, aşırı sinirli: "BENİ KAYDIRMA!"
+   - Ece kızı "ilgilenmiyorum"a ekler, telefon sessizleşir. **Ece gıcıklık yaptım diye sırıtır** (kullanıcı).
+   - [D] Telefonu tezgâha ekran aşağı bırakır, iki parmağıyla iter.
+4. **(42–55 sn) Korku 2.**
+   - Arkasında duvara yüksekte asılı televizyon kendiliğinden açılır: karlı ekran, ortasında beyaz bir halka belirir (kullanıcı). Kendi çizimimiz; filmin karesi birebir kopyalanmaz.
+   - Ece bir an yutkunur (kullanıcı).
+   - [D] Ece yavaşça döner. Önce yalnız gözleri, sonra başı. Televizyonun ışığı yüzüne vurur.
+   - Kız elini televizyondan çıkarır (kullanıcı). [D] Parmaklar ekranın kenarını kavrar, baş ve omuzlar ağır ağır çıkar, saç aşağı sarkar.
+5. **(55–65 sn) Ters köşe 2.**
+   - Televizyon duvarda yukarıda olduğu için kız çıkarken aşağı düşer (kullanıcı).
+   - [D] Düşüş: bir an havada asılı kalır, sonra yüzüstü yere: KÜT. Peşinden kumanda düşer, kafasına çarpar.
+6. **(65–70 sn) Son.** [D] Aşağıdaki seçeneklerden biri.
 
-## PARÇA 3: "Sessizlik" (~55 sn) · kural 4
-12. Kepenkler bir anda iner: GÜM GÜM GÜM. Karanlık; yalnız buzdolaplarının ışığı var. Ece kâğıda bakar: "Sessizce açılmasını bekle." Nefesini tutar.
-    Dışarıdan kepengin üstünde bir şey sürtünerek ilerler, Ece'nin olduğu yeri takip eder.
-13. Sessizlik sınavı: her şey aynı anda ses çıkarmaya başlar, Ece hepsini sessizce susturur.
-    - Yayın telefonu bağış uyarısı verir; robot ses yüksek sesle okur: "Kerem elli lira bağışladı: ABLA DEPOYA GİR!" Ece telefonu ters çevirip cebine gömer.
-    - Kendi telefonu titrer: "Annem". Ece sessizce reddeder; anne hemen yine arar.
-    - Raftan bir kola kutusu düşer, yuvarlanır; Ece ayağıyla durdurur.
-    - Ece'nin aksırığı gelir. Burnunu kıstırır, gözleri yaşarır, tutar... tutar...
-14. Sürtünme kasanın tam önünde durur. Uzun sessizlik. Aksırık geçer. Kepenkler yavaşça kalkar; sabah mavisi ışık.
-15. Kaldırımda yayıncı duruyor, yayın açık, sırtı kameraya dönük. Yavaşça döner; yüzü aynı, gülümsemesi fazla geniş.
-    YAYINCI: "Beyler... buldum onu."
-    Telefonu Ece'ye çevirir. Ekranda izleyici sayısı: **1**. Tek izleyicinin adı: **sabri_can_1980**. Kararır. **(bölüm sonu)**
-
-## Karar noktaları (kullanıcı)
-1. **Açılıştaki kum.** Ayakkabıdan kum dökülmesi B16'ya tek bağ. Seçenekler:
-   - (a) kalsın,
-   - (b) hiç değinilmesin, temiz başlangıç.
-2. **Son.** "sabri_can_1980" izleyicisi mi, yoksa 1980'e bağ kurmayan bir son mu (ör. izleyici sayısı 1, adı "depo")?
+## Son seçenekleri (karar: kullanıcı)
+- **A:** Kız yüzüstü, kıpırtısız. Ece tezgâhın üstünden eğilir. KIZ (yere gömülü sesle): "...Bir şey deme." ECE (dudağını ısırarak): "Demiyorum." Ece'nin omuzları gülmekten titrer.
+- **B:** Kız sürünerek yaklaşmaya çalışır (klasik korku sürünüşü) ama market zemini yeni silinmiş; kayar, yerinde patinaj çeker. Ece sessizce "Islak zemin" uyarı tabelasını yanına koyar.
+- **C:** Kız doğrulur, saçları yüzünde, ağır ağır kalkar. Korku geri gelir. Sonra belini tutar: "Ay belim..." Topallayarak televizyonun altına gider, yukarı bakar, geri dönmenin yolunu arar. Ece ona sandalye uzatır.
 
 ## Üretim notu
-- 2D motor, B1–B13 market seti (`market724`).
-- Mevcut kadro: Ece (yelek), Sabri ev hâli.
-- Yeni karakterler: yayıncı (genç erkek), takım elbiseli müşteri.
-- Yeni genel modüller:
-  - telefon ekranı katmanında canlı sohbet akışı,
-  - görüntülü arama ekranı,
-  - sahibinden ayrılan gölge.
-- Ses: yaklaşık 30 replik, ~900 karakter, yani ~900 kredi. Bağış uyarısı için robot ses gerekir.
-- B17 için kredi onayı henüz verilmedi.
+- 2D motor, mevcut market seti; duvara yüksekte asılı tüplü olmayan düz televizyon eklenir.
+- Telefon ekranı yakın planı gerekir. Ekranda kaydırılan videolar: araba, villa, dans eden çocuk, koridordaki kız.
+- Yeni kız karakteri bize ait bir tasarım (Samara değil): kendi kıyafeti ve saç hattı, ıslak görünüş.
+- Yeni genel modüller: ekrandan çıkan karakter (telefon ve televizyon için ortak parametreli maske), cam çatlağı.
+- Ses: yaklaşık 8–10 kısa replik, tahminen 150–250 kredi. Kredi onayı yok.
