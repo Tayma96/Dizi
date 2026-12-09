@@ -15,6 +15,7 @@
  *    boy: +y yönünde izdüşüm (0..1; el kameraya dönünce kısalır); detay: 0 (orta plan: siluet + boğum izi) | 1 (insert: gölge, çizgiler, tırnak);
  *    poz: EL_POZ adı ya da ElPoz nesnesi; katman: "hepsi" | "arka" (başparmak hariç) | "bas" (yalnız başparmağın ön parçaları);
  *    basHedef: başparmak ucunun YEREL hedefi (u) (ekran -> yerel için elYerel()).
+ *    uzun / ince (B17, genel): parmak boyu / kalınlığı çarpanı (uzun parmaklı yaratık ya da korku eli; insan oranı 1).
  *  EL_POZ: dogal (referans fotoğraf: hafif ayrık, hafif kıvrık), acik, rahat (yanda sarkan), bitisik (düz el), avucIc, yumruk, tut (sap tutan),
  *          telefon (telefonu arkadan saran: parmaklar sol kenarı sarar, sırayla kısalır).
  * ===================================================================================== */
@@ -120,8 +121,8 @@ let SAY = 0;
 export const ElAnatomik: React.FC<{
   x: number; y: number; aci: number; u: number; ten?: string; golge?: string; tirnak?: string; cizgi?: number; cizgiRenk?: string;
   poz?: string | ElPoz; ayna?: boolean; boy?: number; detay?: 0 | 1; katman?: "hepsi" | "arka" | "bas"; basHedef?: V2;
-  bilek?: number; bilekGen?: number; parmakKiv?: number; esit?: boolean;
-}> = ({ x, y, aci, u, ten = EL_TEN, golge = EL_GOLGE, tirnak = EL_TIRNAK, cizgi, cizgiRenk = EL_CIZGI, poz = "dogal", ayna = false, boy = 1, detay = 1, katman = "hepsi", basHedef, bilek = 0.5, bilekGen = 0.62, parmakKiv = 0, esit: esitP }) => {
+  bilek?: number; bilekGen?: number; parmakKiv?: number; esit?: boolean; uzun?: number; ince?: number;
+}> = ({ x, y, aci, u, ten = EL_TEN, golge = EL_GOLGE, tirnak = EL_TIRNAK, cizgi, cizgiRenk = EL_CIZGI, poz = "dogal", ayna = false, boy = 1, detay = 1, katman = "hepsi", basHedef, bilek = 0.5, bilekGen = 0.62, parmakKiv = 0, esit: esitP, uzun = 1, ince = 1 }) => {
   const esit = esitP ?? React.useContext(ElTip).esit ?? false;
   const KOK = esit ? KOK_E : KOK0, BOY = esit ? BOY_E : BOY0, GEN = esit ? GEN_E : GEN0;
   const idRef = React.useRef(`elA${SAY++}`);
@@ -149,7 +150,7 @@ export const ElAnatomik: React.FC<{
   /* ---- parmaklar */
   const parmaklar = pz.parmak.map((pa, i) => {
     const k: V2 = [KOK[i][0], KOK[i][1] * boy];
-    return parmakZincir(k, pa.yay, Math.min(1, pa.kiv + parmakKiv), BOY[i], GEN[i], boy, pz.yuz);
+    return parmakZincir(k, pa.yay, Math.min(1, pa.kiv + parmakKiv), BOY[i] * uzun, GEN[i] * ince, boy, pz.yuz);
   });
   /* ---- perdeler: komşu parmaklar arasında U biçimli deri (boğum hattının üstünde) */
   const perde: string[] = [];
