@@ -50,22 +50,22 @@ Z["YASLI"] = R3(Z["S2_06"] + W["S2_06"]["benim"][0] + 0.05)   # yaşlı yansıma
 Z["DONAR"] = R3(Z["S2_06"] + DUR["S2_06"] + 0.1)              # gülümseme donar
 Z["S2_07"] = R3(Z["DONAR"] + 0.45)                            # öğürme
 Z["S2_08"] = R3(Z["S2_07"] + DUR["S2_07"] + 0.1)
-Z["BUZ"] = R3(Z["S2_08"] + 0.35)                              # buzdolabına yürür
-Z["S2_09"] = R3(Z["S2_08"] + DUR["S2_08"] + 0.25)
-Z["FAZLA"] = R3(Z["S2_09"] + 2.94)   # ikinci "başşımla"
-Z["S2_10"] = R3(Z["S2_09"] + DUR["S2_09"] + 0.1)
+Z["BUZ"] = R3(Z["S2_08"] + DUR["S2_08"] + 0.25 + DUR["S2_09"] + 0.15)   # Sabri'nin "başşımla"sı bitince yürür                              # buzdolabına yürür
+Z["S2_09"] = R3(Z["S2_08"] + DUR["S2_08"] + 0.1)            # hemen, hevesle
+Z["FAZLA"] = R3(Z["S2_09"] + 1.37)   # ikinci "başşımla"
+Z["S2_10"] = R3(Z["BUZ"] + 1.95)
 Z["AC"] = R3(Z["S2_10"] - 0.25)                               # kapağı açar (içeriden çekim)
 Z["SISE"] = R3(Z["S2_10"] + DUR["S2_10"] + 0.1)               # şişe insert'i
 Z["AMP"] = R3(Z["SISE"] + 2.9)                                # ampul titrer, gözler yukarı
 Z["KAR"] = R3(Z["AMP"] + 1.0)                                 # karanlık dizisi
-SON_KAR = [(0.0, 0.24), (0.95, 0.3), (1.95, 0.24), (2.85, 0.33)]   # (karanlığın başı, süresi) KAR'a göre
-Z["S3_01"] = R3(Z["KAR"] + 2.85 + 0.33 + 0.05)                # son yanış: baş yüzünün dibinde
+SON_KAR = [(0.0, 0.5), (1.15, 0.6), (2.35, 0.55), (3.45, 0.75)]   # (karanlığın başı, süresi) KAR'a göre
+Z["S3_01"] = R3(Z["KAR"] + 3.45 + 0.75 + 0.05)                # son yanış: baş yüzünün dibinde
 Z["S3_02"] = R3(Z["S3_01"] + DUR["S3_01"] + 0.1)
 Z["NORMAL"] = R3(Z["S3_02"] + DUR["S3_02"] + 0.2)             # ışık sabit; Sabri tezgâhta, şişe onun elinde
 Z["ECEORTA"] = R3(Z["NORMAL"] + 3.0)
 Z["TAK"] = R3(Z["ECEORTA"] + 1.3)                             # depodan takırtı
 Z["PAT"] = R3(Z["TAK"] + 2.3)                                 # kapı çarpar
-Z["DEPO"] = R3(Z["PAT"] + 0.75)                               # depo içi: ışık sütunu, cüceler
+Z["DEPO"] = R3(Z["PAT"] + 3.6)                                # kapı gıcırtıyla yavaş açılır                               # depo içi: ışık sütunu, cüceler
 Z["GOLGE"] = R3(Z["DEPO"] + 3.1)                              # dev gölge
 Z["LIDER"] = R3(Z["GOLGE"] + 2.3)                             # alçak açı: minicik lider
 Z["BEKLE"] = R3(Z["LIDER"] + 3.0)                             # bitmeyen yürüyüş
@@ -197,7 +197,8 @@ A(e, "egil", Z["S2_08"], 4); A(e, "egil", Z["S2_08"] + 0.3, 0)
 A(e, "duygu", Z["S2_08"], "mahcup")
 A(e, "elR", Z["BUZ"] - 0.2, 120, -480); A(e, "elR", Z["BUZ"] + 0.1, *H.GEVSEK_R)
 YBZ = H.govde_yon(EYS, EBZ)
-A(e, "govdeYon", Z["S2_08"] - 0.05, YON_E_S - 15); A(e, "govdeYon", Z["S2_08"] + 0.3, YBZ)
+A(e, "govdeYon", Z["S2_08"] - 0.05, YON_E_S - 15); A(e, "govdeYon", Z["BUZ"] - 0.35, YON_E_S - 15); A(e, "govdeYon", Z["BUZ"] + 0.05, YBZ)
+A(e, "duygu", Z["S2_09"] + 0.9, "igrenmis")
 t3 = R3(Z["BUZ"] + math.hypot(EBZ[0] - EYS[0], EBZ[1] - EYS[1]) / 0.75)
 EW += [[R3(Z["BUZ"]), *EYS], [t3, *EBZ]]
 e["yuru"].append([R3(Z["BUZ"]), t3])
@@ -228,8 +229,8 @@ e["kirpmaz"] = [[R3(Z["KAR"]), R3(Z["S3_01"])]]
 A(e, "duygu", Z["S3_01"] - 0.05, "dehset"); A(e, "goz", Z["S3_01"], -0.3)
 A(e, "elR", Z["S3_01"] - 0.05, 70, -600); H.jest(e, "elR", Z["S3_01"], [70, -600], [40, -610], sure=0.12, hazirlik=0)
 H.jest(e, "elL", Z["S3_01"], H.GEVSEK_L, [-20, -600], sure=0.14, hazirlik=0); A(e, "elPozL", Z["S3_01"], "acik")
-A(e, "omuzDus", Z["S3_01"], 0); A(e, "omuzDus", Z["S3_01"] + 0.12, -1.0); A(e, "omuzDus", Z["S3_02"] + 0.6, -0.4)
-A(e, "egil", Z["S3_01"], 0); A(e, "egil", Z["S3_01"] + 0.12, -6); A(e, "egil", Z["S3_02"], -3)
+A(e, "omuzDus", Z["S3_01"] - 0.06, 0); A(e, "omuzDus", Z["S3_01"] + 0.04, -1.35); A(e, "omuzDus", Z["S3_02"] + 0.6, -0.4)
+A(e, "egil", Z["S3_01"] - 0.06, 0); A(e, "egil", Z["S3_01"] + 0.05, -11); A(e, "tilt", Z["S3_01"] - 0.06, 0); A(e, "tilt", Z["S3_01"] + 0.06, 9); A(e, "tilt", Z["S3_02"] + 0.4, 2); A(e, "egil", Z["S3_02"], -3)
 A(e, "bak", Z["S3_01"] + 0.05, -0.5, 0.0, -0.3)
 A(e, "duygu", Z["S3_02"] + 0.3, "sok")
 # NORMAL: elleri boş (şişe Sabri'de); boş ellerine bakar, sonra kafa darbesine dokunur (P1)
@@ -257,8 +258,8 @@ A(e, "duygu", Z["ECEORTA"] + 0.6, "kararli")
 A(e, "duygu", Z["TAK"] + 0.1, "korkmus")
 A(e, "bak", Z["TAK"] + 0.15, 0.1, 0.0, 0.0); A(e, "bak", Z["TAK"] + 0.25, -0.6, 0.05, 0.0)
 A(e, "bak", Z["PAT"] - 0.1, -0.6, 0.05, 0.0); A(e, "bak", Z["PAT"] + 0.05, -0.55, 0.0, -0.3)
-A(e, "omuzDus", Z["PAT"], 0); A(e, "omuzDus", Z["PAT"] + 0.08, -0.9); A(e, "omuzDus", Z["PAT"] + 0.9, -0.3)
-A(e, "duygu", Z["PAT"], "sok"); A(e, "duygu", Z["DEPO"] + 0.5, "korkmus")
+A(e, "omuzDus", Z["PAT"], 0); A(e, "omuzDus", Z["PAT"] + 0.25, -0.45); A(e, "omuzDus", Z["PAT"] + 2.2, -0.7)
+A(e, "duygu", Z["PAT"] + 0.15, "supheli"); A(e, "duygu", Z["PAT"] + 1.6, "korkmus"); A(e, "duygu", Z["DEPO"] + 0.5, "korkmus")
 YDP = H.govde_yon(ETZ, (-1.15, 4.2))
 A(e, "govdeYon", Z["PAT"] + 0.2, YTZ); A(e, "govdeYon", Z["PAT"] + 0.9, YDP)
 # bekleme: ağırlık öbür ayağa, şişeyi sessizce tezgâha bırakır
@@ -352,7 +353,11 @@ A(s, "egil", Z["FAZLA"] + 0.35, 7); A(s, "egil", Z["FAZLA"] + 1.3, 7)
 A(s, "tilt", Z["S2_10"] + 0.9, 3); A(s, "egil", Z["S2_10"] + 0.9, 0); A(s, "tilt", Z["S2_10"] + 1.4, 0)
 A(s, "elR", Z["S2_10"] + 0.2, -45, -575); A(s, "elR", Z["S2_10"] + 0.6, *H.GEVSEK_R); A(s, "elPozR", Z["S2_10"] + 0.6, "rahat")
 # KARANLIK: boyun uzar (S kıvrımı), baş Ece'ye yaklaşır; yüz hep aynı esnaf gülümsemesi, kırpmaz
-A(s, "duygu", Z["KAR"], "mutlu")
+A(s, "duygu", Z["KAR"], "sahteGulus")   # gözler gülmez: insan olmadığı belli
+A(s, "duygu", Z["NORMAL"], "mutlu")
+for _i, (_a, _d) in enumerate(SON_KAR):
+    A(s, "tilt", Z["KAR"] + _a + 0.05, [-8, -16, -24, -31][_i])
+A(s, "tilt", Z["NORMAL"] - 0.02, -31); A(s, "tilt", Z["NORMAL"], 0)
 EH = (EBZ[0], 1.56, EBZ[1])     # Ece'nin başı
 BW = [[0, 0, 0, 0, 0], [R3(Z["KAR"]), 0, 0, 0, 0]]
 yak = [(1.3, 1.82, 3.0, 0.4), (1.05, 1.74, 2.94, 0.7), (0.86, 1.66, 2.88, 0.9), (0.68, 1.6, 2.82, 1.0)]
@@ -390,6 +395,7 @@ A(s, "bak", Z["ESIK"], 0.5, 0.45, 0.3)
 # BAM -> göğsüne bakar (delik), parmağını deliğe tutar, Ece'ye mahcup yarım gülümseme, tahta gibi geriye düşer
 A(s, "goz", Z["BAM"], 0); A(s, "goz", Z["BAM"] + 0.04, 1); A(s, "goz", Z["BAM"] + 0.3, 0)
 A(s, "duygu", Z["BAM"] + 0.05, "sok")
+A(s, "egil", Z["BAM"], 0); A(s, "egil", Z["BAM"] + 0.06, -10); A(s, "egil", Z["BAM"] + 0.45, -4); A(s, "egil", Z["DUS"] - 0.06, 0)
 A(s, "bak", Z["BAM"] + 0.4, 0.0, 0.9, 0.0); A(s, "tilt", Z["BAM"] + 0.4, 0)
 H.jest(s, "elR", Z["KUM"] - 0.1, H.GEVSEK_R, [-30, -640], sure=0.3); A(s, "elPozR", Z["KUM"] - 0.1, "isaret")
 A(s, "bak", Z["KUM"] + 1.0, 0.0, 0.9, 0.0); H.don(s, Z["KUM"] + 1.2, (0.0, 0.9, 0.0), (-0.35, 0.05, -0.2), sure=0.35)
@@ -439,9 +445,9 @@ lid = {
     "konus": [{"t": R3(Z["S4_03"]), "cues": MAN["S4_03"]["mouth"]}],
 }
 DEP = {
-    "ampul": [[0, 1]], "depoAci": [[0, 0], [R3(Z["PAT"] - 0.02), 0], [R3(Z["PAT"] + 0.12), 1.05], [R3(Z["PAT"] + 0.22), 0.97], [R3(Z["PAT"] + 0.32), 1]],
-    "takvim": [[0, 0], [R3(Z["PAT"] + 0.05), 0], [R3(Z["PAT"] + 2.4), 1]],
-    "toz": [[0, 0.2], [R3(Z["PAT"]), 0.2], [R3(Z["PAT"] + 0.3), 0.9], [R3(Z["LIDER"]), 0.55], [R3(Z["BAM"]), 0.55], [R3(Z["BAM"] + 0.1), 1.0], [R3(Z["BAM"] + 2.0), 0.6]],
+    "ampul": [[0, 1]], "depoAci": [[0, 0], [R3(Z["PAT"]), 0], [R3(Z["PAT"] + 0.12), 0.07], [R3(Z["PAT"] + 1.1), 0.09], [R3(Z["PAT"] + 2.1), 0.45], [R3(Z["PAT"] + 3.4), 1]],
+    "takvim": [[0, 0]],
+    "toz": [[0, 0.2], [R3(Z["PAT"] + 1.1), 0.2], [R3(Z["PAT"] + 3.4), 0.8], [R3(Z["LIDER"]), 0.55], [R3(Z["BAM"]), 0.55], [R3(Z["BAM"] + 0.1), 1.0], [R3(Z["BAM"] + 2.0), 0.6]],
     "tozHiz": [[0, 1], [R3(Z["BAM"]), 1], [R3(Z["BAM"] + 0.1), 6], [R3(Z["BAM"] + 1.5), 1.5]],
     "buzKapi": [[0, 0], [R3(Z["AC"]), 0], [R3(Z["AC"] + 0.45), 0.9], [R3(Z["NORMAL"] - 0.02), 0.9], [R3(Z["NORMAL"]), 0]],
     "buhar": [[0, 0], [R3(Z["AC"] + 0.2), 0], [R3(Z["AC"] + 0.6), 1], [R3(Z["AC"] + 2.5), 0.3], [R3(Z["NORMAL"]), 0]],
@@ -476,7 +482,7 @@ KISILER = [
     {"ad": "E", "id": "ece_crop_etek", "boy": 1.62, "w": EW, "q": e, "set": "bakkal80"},
     {"ad": "S", "id": "sabri_genc", "boy": 1.86, "w": SW_, "q": s, "set": "bakkal80", "boyunW": BW, "taban": TABAN_S, "kesY": 0.97,
      "isik": {"dolgu": 0.68}, "parlak": [[0, 1.3]],   # yüz buğday tonunda okunsun: gölge yüzde değil köşelerde
-     "kum": {"nokta": [18, -690], "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
+     "kum": {"nokta": [14, -545], "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
              "akis": [[0, 0], [R3(Z["BAM"] + 0.15), 0], [R3(Z["BAM"] + 0.5), 0.6], [R3(Z["KUM"] + 0.8), 1.0], [R3(Z["DUS"]), 0.8]], "boy": 300}},
     {"ad": "SR", "id": "sabri_genc", "boy": 1.86, "w": [[0, 0.62, 4.25]], "q": sr, "set": "bakkal80", "gor": SRGOR, "golgeYok": True,
      "yansima": {"cam": CAM, "opak": [[0, 0.1]], "bulanik": 4.0}},   # normal yansıma: çok soluk, yüzsüz,
@@ -565,7 +571,7 @@ CE17 = cerb(EBZ, 2700, 0 + 180 + 180 - 20, fov=40, yuzY=760, kamY=1.12)
 plan("S17", Z["AMP"], kam=[K2(Z["AMP"], *CE17)], elde=0.2)
 # 18: karanlık dizisi: sabit, kıpırtısız; Ece sağda, Sabri'nin başı soldan karanlıkta yaklaşır
 C18 = B((0.72, 1.52, 1.25), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=40, yuzY=700)
-plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18)], elde=0.0)
+plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18), K2(R3(Z["S3_01"] - 0.05), C18[0], C18[1], C18[2] + 0.35, *C18[3:])], elde=0.0)   # karanlıkta ağır itme
 # 19-20: sıkı iki kişilik (baş yüzünün dibinde) + "Açayım mı ablam?"
 C19 = B((0.66, 1.55, 1.95), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=32, yuzY=720)
 plan("S19", R3(Z["S3_01"] - 0.05), kam=[K2(Z["S3_01"] - 0.05, *C19), K2(Z["NORMAL"], C19[0], C19[1], C19[2] + 0.04, *C19[3:])], elde=0.2, sars=[[Z["S3_01"] - 0.05, 0], [Z["S3_01"], 0.6], [Z["S3_01"] + 0.4, 0]])
@@ -580,7 +586,7 @@ plan("S22", Z["ECEORTA"], kam=[K2(Z["ECEORTA"], *CE22), K2(Z["TAK"], CE22[0] - 0
 C23 = B((1.7, 1.6, 0.15), [ebas(ETZ), sbas(SB1), (-1.15, 1.2, 4.2)], pay=0.16, yuzY=820, fov_max=74)
 plan("D23", Z["TAK"], kam=[K2(Z["TAK"], *C23), K2(Z["PAT"], C23[0] - 0.05, C23[1], C23[2] + 0.12, *C23[3:])], elde=0.2)
 # 24: depo kapısı orta, sabit -> PAT
-plan("D24", R3(Z["PAT"] - 0.9), kam=[K2(Z["PAT"] - 0.9, *kam(-0.95, 1.3, 1.6, -1.15, 1.1, 4.2, 44))], elde=0.0, sars=[[Z["PAT"], 0], [Z["PAT"] + 0.05, 0.9], [Z["PAT"] + 0.5, 0]])
+plan("D24", R3(Z["PAT"] - 0.9), kam=[K2(Z["PAT"] - 0.9, *kam(-0.95, 1.3, 1.6, -1.15, 1.1, 4.2, 44)), K2(R3(Z["DEPO"] - 0.05), *kam(-0.95, 1.3, 1.6, -1.15, 1.1, 4.2, 33))], elde=0.0)   # gerilim: yavaş zum
 # 25: Ece'nin omzu üstünden, yavaş itme: ışık sütunu, sıra sıra cüceler
 C25a = kam(-0.55, 1.6, 2.0, -1.15, 0.9, 6.5, 32)
 C25b = kam(-0.6, 1.55, 2.3, -1.15, 0.85, 6.5, 30)
@@ -653,9 +659,12 @@ SFX += [E(Z["YASLI"] - 0.02, "buzdolabi_tik", 0.2), E(Z["BUZ"], "ece_adim_tahta"
         E(Z["KAR"] - 0.3, "radyo_cizirti_kisilma", 0.05), E(Z["AMP"], "ampul_sonme", 0.25), E(Z["AMP"] + 0.55, "ampul_yanma_tik", 0.22)]
 for a0, d0 in SON_KAR:
     SFX += [E(Z["KAR"] + a0, "ampul_sonme", 0.22), E(Z["KAR"] + a0 + d0, "ampul_yanma_tik", 0.25)]
-SFX += [E(Z["KAR"] + 1.3, "boyun_uzama_gerilme", 0.06),
+for _a, _d in SON_KAR:
+    SFX += [E(Z["KAR"] + _a + 0.1, "boyun_uzama_gerilme", 0.28), E(Z["KAR"] + _a + _d - 0.12, "boyun_citirti_kisik", 0.35)]
+SFX += [E(Z["KAR"] - 0.2, "parca_sonu_drone", 0.22, sure=R3(Z["S3_01"] - Z["KAR"] + 0.4)),
         E(Z["NORMAL"] + 0.62, "sise_acma_piss", 0.3), E(Z["NORMAL"] + 1.15, "sise_tezgah_tok", 0.3),
-        E(Z["TAK"], "depo_takirti", 0.3), E(Z["PAT"], "depo_kapi_pat", 0.6), E(Z["PAT"] + 0.15, "takvim_yaprak", 0.2)]
+        E(Z["TAK"], "depo_takirti", 0.3), E(Z["PAT"], "cuce_sira_tik", 0.25), E(Z["PAT"] + 1.05, "b13_kapi_gicirti", 0.4, d="efekt"),
+        E(Z["PAT"] - 0.3, "parca_sonu_drone", 0.14, sure=R3(Z["DEPO"] - Z["PAT"] + 0.6))]
 SFX += dongu("depo_ortam", Z["DEPO"], Z["TABANCA"], 0.03) + dongu("depo_ortam", Z["BAM"] + 0.5, SON, 0.03)
 SFX += [E(Z["DEPO"] + 2.1, "depo_damla", 0.2), E(Z["GOLGE"] - 0.9, "cuce_adim_dongu", 0.15, sure=R3(Z["ESIK"] - Z["GOLGE"] + 0.9), zarf=[[0, 0.5], [3, 1], [R3(Z["ESIK"] - Z["GOLGE"] + 0.9), 2.3]]),
         E(Z["LIDER"] + 0.4, "cuce_egilme_gicirti", 0.1), E(Z["LIDER"] + 1.6, "cuce_egilme_gicirti", 0.1),

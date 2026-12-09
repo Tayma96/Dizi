@@ -18,8 +18,8 @@
      "vurus": "3 (0:04-0:06)",
      "emotion": "notr",
      "text": "cin mi bakkal?",
-     "okunus": "cin... mi bakkal?",
-     "tags": "[puzzled, half-whispered, disbelieving, to herself]",
+     "okunus": "Cin mi bakkal?",
+     "tags": "[surprised, quick, disbelieving]",
      "take": "S1_01_t1b"
     },
     {
@@ -129,8 +129,8 @@
      "vurus": "14 (0:32-0:35,5)",
      "emotion": "mutlu",
      "text": "başşımla beraber ablam başşımla beraber",
-     "okunus": "Başşşımla beraber ablam... başşşımla... beraber.",
-     "tags": "[old-style street vendor, drawn-out sh, slowing down]",
+     "okunus": "Başşımla beraber ablam, başşımla beraber!",
+     "tags": "[eager, quick, cheerful street vendor, helpful]",
      "take": "S2_09_t1a"
     },
     {
