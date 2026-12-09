@@ -329,14 +329,10 @@ V[7]["surYak"] = [[0, 0], [T["C4b"], 0.1], [T["ASIL"], 1]]
 V[7]["cene"] = [[0, 0], [T["C4bR"], 0], [T["C4bT"], 0.7]]
 V[7]["dis"] = [[0, 0], [T["C4bR"], 0], [T["C4bT"], 1]]
 V[7]["sacDag"] = [[0, 0], [T["C4b"], 0.3], [T["ASIL"], 0.6]]
-# 4c: bacak çocuğun videosuna sarkar; çocuk göz ucuyla bakar, gülüşü donar, kayarak çıkar
-V[10]["bacak"] = [[0, 0], [SW[2] + 0.15, 0], [SW[2] + 0.4, 1], [T["C4f"], 1], [T["C4f"] + 0.6, 0]]
-V[10]["bacakX"] = 0.66
+# 4c: çocuk videosunda asılı Samara'yı göz ucuyla görür, gülüşü donar, kayarak çıkar
+# (komşu videoya sarkan bacak denendi: asılı gövdenin arkasında okunmuyordu, çıkarıldı)
 V[10]["bak"] = [[0, 0], [SW[2] + 0.5, 0], [SW[2] + 0.62, 1]]
 V[10]["kac"] = [[0, 0], [SW[2] + 0.85, 0], [SW[2] + 1.25, 1]]
-V[11]["bacak"] = [[0, 0], [SW[3] + 0.12, 0], [SW[3] + 0.3, 1], [T["C4f"] + 0.2, 1], [T["C4f"] + 0.8, 0]]
-V[11]["bacakX"] = 0.5
-V[11]["bacakKiv"] = [[0, 30], [SW[3] + 0.5, 8]]
 V[11]["alarm"] = [[0, 0], [SW[3] + 0.32, 0], [SW[3] + 0.33, 1], [SW[3] + 1.25, 1], [SW[3] + 1.26, 0]]
 for v in V:
     for k, x in list(v.items()):
@@ -369,7 +365,7 @@ kiz["kavra"] = [[R3(a), b] for a, b in sorted(dict((k[0], k[1]) for k in kv).ite
 kiz["sacUc"] = [[0, 0], [T["ELC"] + 1.2, 0], [T["ELC"] + 2.1, 0.8], [T["CEK"] + 0.4, 0.9], [T["C4b"], 0]]
 # 4c-4f: asılı üst gövde (üst kenardan)
 G = [[0, 0], [T["ASIL"] - 0.3, 0], [T["ASIL"], 1], [T["C4f"] + 0.3, 1], [T["C4f"] + 1.0, 0]]
-asil = {"g": G, "x": [[0, 300]], "s": [[0, 15.5]],
+asil = {"g": G, "x": [[0, 300]], "s": [[0, 13.5]],
         # sınıra varırken aşağıdan yukarı çekilir; her kaydırmada yukarı sürüklenir
         "y": [[0, 18], [T["ASIL"] - 0.3, 260], [T["ASIL"], 30], [SW[0], 30], [SW[0] + 0.2, 4], [SW[0] + 0.5, 14], [SW[1] + 0.15, 0], [T["SACKOP"], 0], [T["SACKOP"] + 0.15, 16], [SON, 16]],
         "kivR": [[0, 0.6], [SW[0], 0.6], [SW[0] + 0.15, 1.0]], "kivL": [[0, 0.3], [SW[0], 0.3], [SW[0] + 0.15, 1.0]],
@@ -523,8 +519,8 @@ A(e, "duygu", T["C4bR"], "ofkeli"); A(e, "egil", T["C4bR"], 7); A(e, "egil", T["
 # 4c: her "Hıaa!"da omuz ileri atılır, saç dağılır
 for i, (a, b) in enumerate(C4c):
     h = HIT[i]
-    A(e, "egil", h - 0.12, 5); A(e, "egil", h + 0.02, 13 + i); A(e, "egil", h + 0.3, 7)
-    A(e, "tilt", h + 0.02, (-1) ** i * (4 + i))
+    A(e, "egil", h - 0.12, 4); A(e, "egil", h + 0.02, 8 + 0.7 * i); A(e, "egil", h + 0.3, 6)   # 3-4° öne atılım (13° baş kadrajdan çıkıyordu)
+    A(e, "tilt", h + 0.02, -1.5 if i % 2 == 0 else -4)   # pozitif tilt tüm gövdeyi sağa yatırıyor, yakında baş kadrajdan çıkar
     A(e, "sacDagin", h + 0.05, 0.35 + 0.15 * (i + 1))
 A(e, "gozKis", HIT[0] - 0.1, 0.5, 0.5); A(e, "gozKis", HIT[3] + 0.2, 0.6, 0.6)
 # 4d: dinler (Samara "yeter..."): kaşlar kalkar, sonra yavaş yavaş keyiflenir
@@ -533,7 +529,7 @@ A(e, "duygu", T["C4d"] + 0.2, "saskin"); A(e, "duygu", T["DINLE"] + 0.45, "suphe
 A(e, "tilt", T["DINLE"], 0); A(e, "tilt", T["DINLE"] + 0.6, 6)
 # 4e: kötü kız sırıtışı: tek dudak köşesi, tek kaş; burundan kıkırdar; "Sürtük seni!"
 A(e, "duygu", T["C4e"], "alayci")
-A(e, "sirit", 0, 0); A(e, "sirit", T["C4e"] + 0.05, 0); A(e, "sirit", T["C4e"] + 0.3, 1); A(e, "sirit", ve("P_05"), 1); A(e, "sirit", ve("P_05") + 0.4, 0.4)
+# NOT: rig "sirit" B9'un kulaklara uzanan canavar gülüşüdür, sırıtma DEĞİL; tek köşe sırıtma = duygu "alayci"
 A(e, "gozKis", T["C4e"], 0.2, 0.45)
 A(e, "tilt", T["C4e"], 6); A(e, "tilt", T["C4e"] + 0.4, 10)
 A(e, "bak", T["C4e"] + 0.1, 0.18, 0.6, 0.12)      # göz ucuyla süzer
@@ -544,7 +540,6 @@ A(e, "egil", L["P_05"] + 0.2, 4); A(e, "egil", L["P_05"] + 0.5, 6); A(e, "egil",
 A(e, "elL", T["C4f"] + 0.6, -30, TEL_Y); A(e, "elL", T["KARAR"] + 0.6, -40, -470)
 A(e, "elR", T["C4f"] + 0.6, 30, TEL_Y + 10); A(e, "elR", T["KARAR"] + 0.6, 120, -430); A(e, "elPozR", T["KARAR"] + 0.5, "rahat")
 A(e, "duygu", T["KARAR"], "mutlu"); A(e, "bak", T["KARAR"] + 0.4, 0.0, 0.3, 0.0)
-A(e, "sirit", T["KARAR"] + 0.3, 0.3); A(e, "sirit", T["C5a"] + 1.2, 0)
 A(e, "egil", T["KARAR"], 2); A(e, "tilt", T["KARAR"], 3)
 # --- 5a: floresanlar sönerken: önce fark etmez, son ışık sönünce kıpırdamaz, nefesi yavaşlar
 A(e, "duygu", T["SONDUR"][3], "supheli"); A(e, "bak", T["SONDUR"][4], -0.15, 0.1, 0.0)
@@ -627,7 +622,7 @@ kes(T["C4bR"], "M", "4b zorlanır"); kcek(T["C4bR"], T["C4bT"], *yakin(2100, 220
 kes(T["C4bT"], "T", "4b sınıra varır"); tcam(T["C4bT"], C4c[0][0], (540, 960, 1.06), (540, 940, 1.1))
 for i, (a, b) in enumerate(C4c):
     kes(a, "M", f"4c Hıaa {i + 1}")
-    kcek(a, b, (0.5 - 0.04 * i, 1.4, 0.1, EX, 1.42, EZ, 1900 + 120 * i, 3 * (-1) ** i), (0.5 - 0.04 * i, 1.4, 0.16, EX, 1.42, EZ, 1950 + 120 * i, 3 * (-1) ** i))
+    kcek(a, b, (0.5 - 0.03 * i, 1.4, 0.1, EX + 0.03, 1.41, EZ, 1750 + 100 * i, -2), (0.5 - 0.03 * i, 1.4, 0.16, EX + 0.03, 1.41, EZ, 1800 + 100 * i, -2))
     son = C4c[i + 1][0] if i < 3 else T["C4d"] + 0.9
     kes(b, "T", f"4c sonuç {i + 1}"); tcam(b, son, (540, 960, 1.0), (540, 960, 1.02))
 kes(T["C4d"] + 0.9, "T", "4d yeter"); tcam(T["C4d"] + 0.9, T["DINLE"], (540, 820, 1.16), (540, 800, 1.2))
