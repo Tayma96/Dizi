@@ -115,9 +115,9 @@ ORTAK = {
 }
 
 
-# ---------------------------------------------------------------- TELEFON yakın planı (b12_acil "telefon" + akis2d) — yerel zaman
-T = {"S1": 2.3, "S2": 5.0, "S3": 7.6, "YAK": 8.3, "CAM": 12.1, "CAT": 12.3, "CIK": 13.0, "PANIK": 14.7, "GERI": 16.6, "BAGIR": 17.0,
-     "BAS": 18.6, "SEC": 19.7, "SON": 21.4}
+# ---------------------------------------------------------------- TELEFON bölümü: telefon yakını (b12_acil + akis2d) ile Ece tepki yakınları kesişir (gerçek zaman: telefon saati kesmelerde de akar)
+T = {"S1": 2.9, "S2": 5.4, "S3": 7.6, "YAK": 8.1, "CAM": 12.1, "CAT": 12.3, "CIK": 13.0, "PANIK": 14.7, "GERI": 16.6, "BAGIR": 17.0,
+     "BAS": 19.8, "SEC": 20.9, "SON": 22.6}
 def kaydir(t0, a, b, d=0.32):
     return [[R3(t0), a], [R3(t0 + d), b]]
 KAY = [[0, 0]] + kaydir(T["S1"], 0, 1) + kaydir(T["S2"], 1, 2) + kaydir(T["S3"], 2, 3) + kaydir(T["PANIK"], 3, 4, 0.22) + kaydir(T["GERI"], 4, 3, 0.3) + kaydir(T["SEC"] + 0.3, 3, 4, 0.3)
@@ -130,7 +130,9 @@ PARMAK = [[0, 760, 1420]] + surukle(T["S1"]) + surukle(T["S2"]) + surukle(T["S3"
 TEMAS = [[R3(t - 0.05), R3(t + 0.3)] for t in (T["S1"], T["S2"], T["S3"], T["PANIK"], T["GERI"])] + [[T["BAS"], R3(T["BAS"] + 0.62)], [T["SEC"], R3(T["SEC"] + 0.1)]]
 TEL = {
     "kurgu": [[0, "telefon"]], "titre": {"telefon": 0.8},
-    "cam": {"telefon": [[0, 540, 960, 1.0], [T["S3"], 540, 960, 1.0], [T["CAM"], 540, 880, 1.14], [R3(T["PANIK"] - 0.02), 540, 860, 1.22], [T["PANIK"], 540, 960, 1.0], [T["SON"], 540, 960, 1.04]]},
+    "cam": {"telefon": [[0, 540, 960, 1.0], [T["S3"], 540, 960, 1.0], [T["CAM"], 540, 880, 1.14], [R3(T["PANIK"] - 0.02), 540, 860, 1.22], [T["PANIK"], 540, 960, 1.0],
+                        [T["BAGIR"], 540, 960, 1.0], [R3(T["BAGIR"] + 0.15), 540, 900, 1.12], [R3(T["BAS"] - 0.4), 540, 900, 1.12], [T["BAS"], 540, 960, 1.0], [T["SON"], 540, 960, 1.04]]},
+    "sars": [[0, 0], [T["CAT"], 0], [R3(T["CAT"] + 0.02), 0.55], [R3(T["CAT"] + 0.3), 0], [T["BAGIR"], 0], [R3(T["BAGIR"] + 0.02), 0.35], [R3(T["BAGIR"] + 0.5), 0]],
     "akis": {"kay": KAY,
              "videolar": [{"tur": "araba", "ad": "@gece.garaj", "yazi": "sabah 7'de bu arabayla çıkmak 🔥", "fiyat": "₺14.750.000", "renk": "#d81e1e", "begeni": "84,1B"},
                           {"tur": "araba", "ad": "@hiz.tutkusu", "yazi": "0-100: 2,8 sn", "fiyat": "₺38.900.000", "renk": "#e8b020", "begeni": "212B"},
@@ -144,43 +146,78 @@ TEL = {
     "parmak": PARMAK, "temas": TEMAS, "elTitre": 0.3, "kolRenk": "#34363e",
     "catlak": [[0, 0], [T["CAT"], 0], [R3(T["CAT"] + 0.12), 0.35], [R3(T["CAT"] + 0.5), 0.4], [R3(T["CAT"] + 0.62), 0.85]],
     "cikis": [[0, 0], [T["CIK"], 0], [R3(T["CIK"] + 0.5), 0.3], [R3(T["CIK"] + 0.9), 0.32], [R3(T["PANIK"] - 0.05), 0.78], [R3(T["PANIK"] + 0.1), 0],
-              [R3(T["GERI"] + 0.3), 0], [R3(T["GERI"] + 0.42), 0.5], [R3(T["BAGIR"] + 1.2), 0.55], [R3(T["BAS"] - 0.1), 0.55], [R3(T["BAS"] + 0.3), 0]],
+              [R3(T["GERI"] + 0.3), 0], [R3(T["GERI"] + 0.42), 0.5], [R3(T["BAGIR"] + 0.05), 0.62], [R3(T["BAGIR"] + 0.4), 0.55], [R3(T["BAS"] - 0.1), 0.55], [R3(T["BAS"] + 0.3), 0]],
     "cikisGoz": [[0, 0], [R3(T["CIK"] + 1.0), 0], [R3(T["CIK"] + 1.3), 1]],
     "flor": [[0, 1], [T["CAM"], 1], [R3(T["CAM"] + 0.2), 0.3], [T["PANIK"], 0.3], [R3(T["PANIK"] + 0.3), 1]],
     "karart": [[0, 0], [T["YAK"], 0], [T["CAM"], 0.6], [T["PANIK"], 0.6], [R3(T["PANIK"] + 0.3), 0]],
 }
 
 
-def ece_kisa(sure, duy, bak, elR, egil=2):
-    q = {"id": "ece_sivil", "lookEk": {"sivilce": False}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": 0.4, "tutR": [[0, "telefon"]], "elPozR": [[0, "tut"]], "elPozL": [[0, "tut"]]}
+def ece_kisa(sure, duy, bak, elR, egil=2, **ek):
+    q = {"id": "ece_sivil", "lookEk": {"sivilce": False}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": 0.4,
+         "tutR": [[0, "telefon"]], "elPozR": [[0, "tut"]], "elPozL": [[0, "tut"]]}
     q["yerW"] = [[0, EX, EZ, 1.62, 0], [sure, EX, EZ, 1.62, 0]]
     q["duygu"], q["bak"], q["elR"] = duy, bak, elR
     q["elL"] = [[0, -50, -480], [sure, -50, -480]]
-    q["egil"] = [[0, egil]]
+    q["egil"] = egil if isinstance(egil, list) else [[0, egil]]
     q["nefes"] = [[0, 1.2]]
     q["goz"] = [[0, 0], [1.2, 0], [1.26, 1], [1.34, 0]]
+    q.update(ek)
     return q
 
 
-def market_kisa(sure, ece, kam):
+def market_kisa(sure, ece, kam, flor=1.0):
     d = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": kam, "kar": {"yan": {"ece": ece}},
-         "flor": [[0, 1.0]], "saat": [[0, "03:11"]], "tvMod": [[0, 4]], "titre": {"yan": 1.0}}
+         "flor": flor if isinstance(flor, list) else [[0, flor]], "saat": [[0, "03:11"]], "tvMod": [[0, 4]], "titre": {"yan": 1.0}}
     return {"type": "insert", "dur": sure, "kind": "b8_market", "text": [json.dumps(d, ensure_ascii=False, separators=(",", ":"))]}
 
 
+ELT = [[0, 50, -480]]            # telefonu tutan el (göğüs altı)
+BAKT = [[0, 0.05, 0.75, 0.0]]    # gözler telefonda
+YAKIN = lambda d, f0, f1, roll=0: [[0, 0.5, 1.47, 0.05, EX, 1.47, EZ, f0, roll], [d, 0.49, 1.47, 0.1, EX, 1.47, EZ, f1, roll]]
+ON = lambda d, f0, f1: [[0, EX, 1.5, 0.1, EX, 1.5, EZ, f0, 0], [d, EX, 1.5, 0.12, EX, 1.5, EZ, f1, 0]]   # tam önden (bilinçli deadpan)
+
 # açılış: Ece tezgâhta telefona gömülmüş (orta plan, hafif itiş)
-ACILIS = market_kisa(2.4, ece_kisa(2.4, [[0, "mutlu"]], [[0, 0.05, 0.75, 0.0]], [[0, 50, -480], [2.4, 50, -480]]),
-                     [[0, 0.85, 1.45, -0.95, EX, 1.45, 1.4, 1550, 0], [2.4, 0.8, 1.45, -0.8, EX, 1.45, 1.4, 1650, 0]])
+ACILIS = market_kisa(2.0, ece_kisa(2.0, [[0, "mutlu"]], BAKT, ELT, tilt=[[0, 4]]),
+                     [[0, 0.85, 1.45, -0.95, EX, 1.45, 1.4, 1550, 0], [2.0, 0.8, 1.45, -0.8, EX, 1.45, 1.4, 1650, 0]])
+# TEPKİLER (telefon saatinin şu aralıklarını kaplar)
+TEPKI = {
+    # "Bu alınır be." — hayran, dudak ucunda gülümseme, baş yana
+    (1.4, 2.6): (ece_kisa(1.2, [[0, "mutlu"], [0.5, "gulen"]], [[0, 0.05, 0.75, 0.0], [0.6, 0.1, 0.6, 0.05]], ELT, tilt=[[0, 4], [0.6, 9]], egil=[[0, 2], [0.6, 4]]), YAKIN(1.2, 1750, 1820)),
+    # koridor videosu: gülümseme söner, kaşlar çatılır, telefona doğru eğilir (ağır itiş)
+    (9.0, 10.4): (ece_kisa(1.4, [[0, "supheli"], [0.7, "dusunceli"]], BAKT, [[0, 50, -480], [1.4, 50, -520]], egil=[[0, 2], [1.4, 9]], gozKis=[[0, 0, 0], [1.0, 0.45, 0.45]], tilt=[[0, 0], [1.4, -5]]),
+                  YAKIN(1.4, 1800, 2250)),
+    # çatlama: geriye sıçrar, telefonu gövdeden uzaklaştırır, nefesi kesilir
+    (12.45, 13.05): (ece_kisa(0.6, [[0, "saskin"], [0.08, "dehset"]], [[0, 0.05, 0.75, 0.0], [0.1, 0.05, 0.5, 0.0]], [[0, 50, -520], [0.12, 120, -440]], egil=[[0, 9], [0.1, -7]],
+                            gozSok=[[0, 0], [0.1, 1]], nefes=[[0, 1.2], [0.1, 4.6]], goz=[[0, 0]]), YAKIN(0.6, 2250, 2150, -2)),
+    # dans videosu: nefesini verir, bir an rahatlar, sonra kuşkuyla telefona bakar
+    (15.6, 16.5): (ece_kisa(0.9, [[0, "korkmus"], [0.35, "yorgun"], [0.7, "supheli"]], BAKT, [[0, 120, -460], [0.9, 60, -490]], egil=[[0, -5], [0.5, 2]],
+                            nefes=[[0, 4.6], [0.4, 0.6], [0.9, 1.4]], goz=[[0, 0], [0.3, 0], [0.36, 1], [0.46, 0]]), YAKIN(0.9, 1650, 1700)),
+    # "BENİ KAYDIRMA!" sonrası: donuk, iki yavaş göz kırpma (tam önden deadpan)
+    (18.5, 19.5): (ece_kisa(1.0, [[0, "sok"], [0.5, "soguk"]], [[0, 0.0, 0.3, 0.0]], ELT, egil=[[0, -3], [1.0, 0]],
+                            goz=[[0, 0], [0.3, 0], [0.4, 1], [0.55, 0], [0.75, 0], [0.85, 1], [1.0, 0]]), ON(1.0, 1900, 1930)),
+}
 # sırıtma: "ilgilenmiyorum" sonrası yakın; gıcıklık yaptığı için sırıtır, telefonu ters bırakır
 _SR = 2.6
 _q = ece_kisa(_SR, [[0, "supheli"], [0.35, "alayci"]], [[0, 0.05, 0.75, 0.0], [0.9, 0.05, 0.75, 0.0], [1.3, 0.35, 0.1, 0.15], [_SR, 0.35, 0.1, 0.15]],
-              [[0, 50, -480], [1.5, 50, -480], [2.0, 112, -430], [_SR, 112, -420]])
+              [[0, 50, -480], [1.5, 50, -480], [2.0, 112, -430], [_SR, 112, -420]], tilt=[[0, 0], [0.4, 6]])
 _q["tutR"] = [[0, "telefon"], [2.0, None]]; _q["elPozR"] = [[0, "tut"], [2.0, "acik"]]; _q["elL"] = [[0, -50, -480], [1.4, -50, -480], [1.9, -118, -430], [_SR, -118, -430]]
 SIRIT = market_kisa(_SR, _q, [[0, 0.5, 1.5, 0.05, EX, 1.52, EZ, 1900, 0], [_SR, 0.49, 1.5, 0.1, EX, 1.52, EZ, 1950, 0]])
 
 
-def tel():
-    return {"type": "insert", "dur": T["SON"], "kind": "b12_acil", "text": [json.dumps(TEL, ensure_ascii=False, separators=(",", ":"))]}
+def tel(t0, dur):
+    return {"type": "insert", "dur": R3(dur), "kind": "b12_acil", "text": [json.dumps({**TEL, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
+
+
+def telefon_bolumu():
+    out, t = [], 0.0
+    for (a, b), (q, kam) in sorted(TEPKI.items()):
+        if a > t:
+            out.append(tel(t, a - t))
+        out.append(market_kisa(R3(b - a), q, kam, flor=0.35 if a > T["CAM"] else 1.0))
+        t = b
+    out.append(tel(t, T["SON"] - t))
+    return out
 
 
 def yan(t0):
@@ -190,7 +227,7 @@ def yan(t0):
 if __name__ == "__main__":
     beats = [{"type": "insert", "dur": SURE, **yan(0)}]
     if not (len(sys.argv) > 2 and sys.argv[2] == "tv"):
-        beats = [ACILIS, tel(), SIRIT] + beats
+        beats = [ACILIS] + telefon_bolumu() + [SIRIT] + beats
     sah = {"id": "k", "set": "market_kapi", "time": "gece", "title": "Kaydırma", "transition": "kesme", "cast": {},
            "ambience": {"name": "ortam/b8_market_gece", "volume": 0.04}, "music": {"name": "yok"}, "beats": beats}
     ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 17, "title": "Bölüm 17 · Kaydırma", "endCard": False, "scenes": [sah]}

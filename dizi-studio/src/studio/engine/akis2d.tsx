@@ -105,6 +105,15 @@ const Koridor: React.FC<{ w: number; h: number; t: number; f: number; yak: numbe
         <g transform={`translate(${w / 2} ${h * 0.86}) scale(8.4)`}><KuyuKiz poz="sur" t={t} cik={1} goz={0} ad="akc" /></g>
       )}
       <rect width={w} height={h} fill="#4a6a60" opacity={0.12} />
+      {/* bozulma: yaklaştıkça artan yatay yırtılmalar, renk kayması, kare düşmesi */}
+      {(() => {
+        const g = 0.05 + 0.35 * yk + 0.4 * cam, sec = Math.floor(f / 2);
+        if (random(`akq${sec}`) > g) return null;
+        const n = 2 + Math.floor(random(`akn${sec}`) * 4);
+        return <g>{new Array(n).fill(0).map((_, i) => { const y = random(`aqy${sec}_${i}`) * h, hh = 8 + random(`aqh${sec}_${i}`) * 50, dx = (random(`aqx${sec}_${i}`) - 0.5) * 60;
+          return <g key={i}><rect x={dx} y={y} width={w} height={hh} fill="#cfe8e0" opacity={0.12} /><rect x={dx - 8} y={y} width={w} height={3} fill="#ff2a40" opacity={0.5} /><rect x={dx + 8} y={y + hh} width={w} height={3} fill="#2af0ff" opacity={0.5} /></g>; })}
+          {random(`akd${sec}`) < 0.12 * g ? <rect width={w} height={h} fill="#000" opacity={0.85} /> : null}</g>;
+      })()}
       {new Array(60).fill(0).map((_, i) => <rect key={i} x={random(`akg${f}_${i}`) * w} y={random(`aky${f}_${i}`) * h} width={3} height={2} fill="#fff" opacity={0.25} />)}
     </g>
   );
@@ -112,7 +121,8 @@ const Koridor: React.FC<{ w: number; h: number; t: number; f: number; yak: numbe
 
 /** ekran içi: kaydırılan videolar + arayüz */
 export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a: Prm }> = ({ w, h, t, f, a }) => {
-  const kay = kf1(a.kay, t, 0);
+  const kay0 = kf1(a.kay, t, 0), kfr = kay0 - Math.floor(kay0);
+  const kay = Math.floor(kay0) + (kfr === 0 ? 0 : 1 - Math.pow(1 - kfr, 3) * (1 + 0.6 * kfr));
   const vids = (a.videolar ?? []) as Video[];
   const kq = a.koridor as Prm | undefined;
   const yak = kq ? kf1(kq.yak, t, 0) : 0, cam = kq ? kf1(kq.cam, t, 0) : 0;
@@ -123,6 +133,7 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
       <rect y={h - 330} width={w} height={330} fill="url(#akAlt)" />
       <text x={34} y={h - 196} fontWeight={800} fontSize={32} fill="#fff">{v.ad ?? "@kullanici"}</text>
       <text x={34} y={h - 150} fontWeight={500} fontSize={27} fill="#fff" opacity={0.92}>{v.yazi ?? ""}</text>
+      <rect x={0} y={h - 8} width={w} height={4} fill="#fff" opacity={0.25} /><rect x={0} y={h - 8} width={w * (((t + i * 1.7) / (4 + i)) % 1)} height={4} fill="#fff" opacity={0.85} />
       <text x={34} y={h - 108} fontWeight={500} fontSize={22} fill="#fff" opacity={0.7}>♪ orijinal ses · {v.ad ?? ""}</text>
       {[["♥", v.begeni ?? "12,4B", 0], ["●●●", "318", 1], ["➦", "Paylaş", 2]].map(([ik, sayi, k]) => (
         <g key={k as number} transform={`translate(${w - 64} ${h * 0.5 + (k as number) * 130})`}>
