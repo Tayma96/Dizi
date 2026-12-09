@@ -265,3 +265,18 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 ## 18. 2D'ye dönüş ve kalıcı kalite ilkesi (kullanıcı, 9 Aralık 2026)
 - **3D sahne YOK.** B14–B16'da eklenen 3D FPS/3D set kaliteyi düşürdü. Ölçü B1–B10. Derinlik ve kamera açıları 2D çizimle (paralaks katmanları, ölçek, alçak/üst açı, omuz üstü, 3/4, profil) kurulur.
 - Her parçada kendiliğinden denetlenir: efektler, geçişler, vücut bütünlüğü/uyumu, akış, animasyon, tepkiler, duygular, hissiyat; ayrıca ışık/renk sürekliliği, perspektif/ölçek, kostüm/eşya sürekliliği, el anatomisi, ağız senkronu, okunurluk, ölü an, 180°.
+
+## 19. B17 "Kaydırma" dersleri (görüntü yönetmeni, 9 Aralık 2026)
+- **Rig adları yanıltıcı olabilir:**
+  - `isirik` zombi ısırığıdır, dudak ısırma değil; dudak ısırma için `duygu: "mahcup"` kullanılır.
+  - `sirit` B9'un kulaklara uzanan canavar gülüşüdür; sırıtma `duygu: "alayci"` ile yapılır.
+  - Yeni bir anahtar kullanmadan önce rig'deki tanımına bak.
+- **Işık renk tonu beyaza yakın olur** (#dfe6f4 gibi); doygun ton cildi yeşile ya da leylaka çevirir. Güç 0,4-0,6.
+- **Yakın planda rig birimi (Inserts16, elGoreli):** göz ≈ −740, çene ≈ −650, göğüs ≈ −560, bel ≈ −450, kulak ≈ (110, −690). Telefon göğüs hizasında (−555) tutulur; daha yukarıda tutan kol yüzün üstünden geçer.
+- **Yakın planda kamera roll ±2° üstüne çıkmaz.** Roll +3, yakın planda başı kadrajdan atıyordu. Gövde `tilt`'i de küçük tutulur.
+- **Sırt görünüşü (`sirt`):** gövdenin önündeki eller ve eşya görünmez; kollar yanlara alınır. Yoksa telefon sırtın üstünde, kulakta gibi çizilir.
+- **Elde tutulan eşya havada durmaz:** tutan parmaklar eşyanın üstünde görünür (`telefonArka` + `ten`).
+- **POV telefon elleri** `engine/telefonEl.tsx`'ten gelir (`IsaretEl`, `TutanEl`); yeni el çizilmez. Kavrama (`KavraOn/Arka`) parmak genişliğiyle ölçeklenir.
+- **Küçük ayrıntı ekranda okunmuyorsa** (sıkışan saç, bacak), kamera o noktaya itilir ve ayrıntıya kontrast verilir (ıslak parıltı, ezik iz). Kalabalık kadrajda okunmayan şaka çıkarılır ya da yeri değiştirilir.
+- **Tekrarlı ünlem replikleri** ("Hıaa! Hıaa!") altyazıda tek tek belirir (`biriktir`).
+- **Motor (tsx) değişikliğinden sonra** kareler `--yeniden` ile alınır; paket bayat kalırsa değişiklik görünmez.

@@ -403,3 +403,20 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
 - **Look bayrakları (opt-in):** `biyikTip: "ince"|"duz"`, `gozAltiYok`, `allikK`, `temizGovde`; `pose.boyun` (uzun boyun). Altyazı: replik başına `altyaziYok`.
 - **Kamera yardımcısı:** `tools/hareket.py` `bak3(kam, hedefler, fov=None, yuzY=700, pay=0.12)`: baş hedeflerini 9:16'ya sığdırır.
 - **Hızlı kare:** `KARE_PAKET=out/<paket> node tools/kareler.mjs <id> 0 <out.png> <sn...> [--yeniden] [--olcek=] [--sutun=]` (kod değişince `--yeniden`).
+
+## Telefon akışı ve ekrandan çıkan kız (B17 "Kaydırma", 9 Aralık 2026; GENEL)
+- **Telefon:** b12 `Telefon` (`kind: b12_acil`, mod "telefon").
+  - `p.akis`: dikey video akışı (akis2d): `videolar[{tur: araba|villa|cati|halka|kuyu|cocuk|dans, ...}]`, `kay` (kaydırma), `kayDuz`, `hiz` (hız çizgisi).
+  - Akıştaki videolara özel anahtarlar: kuyu videoda `yak/don/goz/egik/bozul/kol/sur`, çocuk videoda `bak/kac`, araba videoda `alarm`, ayrıca `bacak`.
+  - `p.elA: true`: anatomik POV eller (`engine/telefonEl.tsx`: `IsaretEl`, `TutanEl`, `isaretGeom`).
+  - Diğerleri: `p.parmak [[T,x,y]]`, `p.temas`, `p.oje`, `p.telSaat`.
+- **Cam ve kız (`engine/telkiz2d.tsx`):**
+  - `p.su`, `p.suHalka`: cam su yüzeyine döner.
+  - `p.kiz.el`, `elPoz`, `kavra`, `kizar`, `asil{...}`, `konus`, `sacUc`.
+  - `sacGer` (+`sacGerX`): saç tutamı üst kenara sıkışır.
+  - `bacakSik` (+`bacakSikX/S`): bacak alt kenara takılır.
+  - `p.yansima`: kararan ekranda Ece ve TV yansır.
+- **Kız çizimi (`engine/kuyukiz2d.tsx`):** `KuyuKiz` pozları `ayak | sur | asil | yat`. `goz` saç yarığından tek göz gösterir (`Sac.aralikX`). `KuyuBacak` tek bacaktır.
+- **Su (`engine/su2d.tsx`, market yan seti):** `su724{kaynak, yer, damlalar, golcuk, iz, yansit, ekran, sicra}`: TV'den damla, gölcük, TV yansıması.
+- **Altyazı:** line vuruşunda `biriktir: true` olunca kelimeler ses anında eklenir.
+- **Ses-esnek kurgu kalıbı** (`tools/b18.py`): `REPLIK` sözlüğü + manifest süreleri; olaylar `at/ws/we/ve` ile repliklere göre konur; ağız ve altyazı aynı manifestten gelir. Yeni bölümlerde aynı kalıp kullanılır.
