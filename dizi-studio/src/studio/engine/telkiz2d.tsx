@@ -11,7 +11,8 @@
  *    asil {g [[T,0..1]] görünürlük, x, y?, s, kivR, kivL, bas, ufle, siper, gerR, gerL, cene, agiz, dis, sacDag [[T,v]] ...}  üst kenardan asılı üst gövde
  *    konus [{t, cues}]       asılıyken ağız (manifest ağız işaretleri; ses gelince aynı kaynaktan)
  *    sacUc [[T,0..1]]        saç uçları ekranın alt kenarından taşar, telefonun altından damlar
- *    sacGer [[T,y,kop]]      bir tutam saç üst kenardan y'ye kadar lastik gibi gerilir; kop 0..1 koptu (yukarı toplanır)
+ *    sacGer [[T,y,kop]]      bir tutam saç üst kenara (kayan dikişe) sıkışır, y'ye kadar lastik gibi gerilip incelir (dikişte ezik iz); kop 0..1 koptu; sacGerX (0..1)
+ *    bacakSik [[T,g,ger]]    gecelik altından inen bacak ekranın alt kenarına takılı (bilek kenarın altında, ezik baldır); ger kaydırmada gerilme; bacakSikX
  *    kizar [[T,0..1]]        sıkışan parmak uçları kızarır
  *  }
  *  p.yansima [[T,0..1]]  ekran kararır; camda Ece'nin yüzü ve omzunun üstünde arkadaki TV yansır (tv [[T,mod]]: 5 karlı, 6 halka)
@@ -19,7 +20,7 @@
 import React from "react";
 import { random } from "remotion";
 import { ElAnatomik, type ElPoz } from "./el";
-import { KuyuKiz, KuyuSac, KuyuDamla, KUYU_RENK, KUYU_KAVRA, kuyuYokla } from "./kuyukiz2d";
+import { KuyuKiz, KuyuSac, KuyuDamla, KuyuBacak, KUYU_RENK, KUYU_KAVRA, kuyuYokla } from "./kuyukiz2d";
 import { HalkaYayin } from "./halka2d";
 import { Character } from "../rig/Character";
 import { castById } from "../cast";
@@ -206,18 +207,55 @@ export const TelKiz: React.FC<{ q: Prm; tg: number; w: number; h: number }> = ({
   // saç uçları alt kenardan taşar
   const su = kf1(q.sacUc, tg, 0);
   if (su > 0.01) out.push(<g key="su" transform={`translate(${w * 0.46} ${h - 40}) scale(7)`}><KuyuSac x={0} y={0} gen={34} boy={6 + 18 * su} t={tg} n={30} tohum="tsu" on /><KuyuDamla uclar={[[-8, 16 + 16 * su], [2, 20 + 18 * su], [10, 15 + 14 * su]]} t={tg} tohum="tsd" g={su} boy={60} /></g>);
-  // gerilen saç tutamı (üst kenar -> y), koparsa yukarı toplanır
+  // gerilen saç tutamı: üst kenara (kayan videonun dikiş çizgisine) SIKIŞIR; dikişte tutam ezilip tek demete incelir
+  // (ezik iz: kenarda yassı koyu bant + iki parlak kırışık), aşağıda başa doğru açılır; kop: koptu, kenara doğru toplanır
   if (q.sacGer) {
     const [gy, kop] = kf(q.sacGer, tg, [0, 0]);
     if (gy > 1) {
-      const top = 18, x0 = w * 0.42, boy = (gy - top) * (1 - kop * kop);
-      const ince = 1 - 0.65 * cl(boy / 700);
+      const top = 18, x0 = w * ((q.sacGerX as number | undefined) ?? 0.42), boy = (gy - top) * (1 - kop * kop);
+      const ger = cl((gy - top) / 600);                                   // gerilme: uzadıkça incelir
+      const ince = 1 - 0.3 * ger;
       const s: React.ReactNode[] = [];
-      for (let i = 0; i < 14; i++) {
-        const r = random(`sg${i}`), xs = x0 + (r - 0.5) * 90 * ince + (kop > 0 ? Math.sin(tg * 30 + i) * 14 * kop : 0);
-        s.push(<path key={i} d={`M ${x0 + (r - 0.5) * 150} ${top} Q ${xs + (r - 0.5) * 40} ${top + boy * 0.5} ${xs} ${top + boy}`} stroke={i % 4 === 1 ? "#2a2e34" : "#07080a"} strokeWidth={(3 + 5 * random(`sgw${i}`)) * ince} fill="none" strokeLinecap="round" />);
+      for (let i = 0; i < 16; i++) {
+        const r = random(`sg${i}`), r2 = random(`sgb${i}`);
+        const xt = x0 + (r - 0.5) * 20;                                     // dikişte sıkışık demet
+        const xs = x0 + (r - 0.5) * 170 * (0.6 + 0.4 * (1 - ger)) + (kop > 0 ? Math.sin(tg * 30 + i) * 14 * kop : 0);
+        const xm = x0 + (r - 0.5) * 110 + (r2 - 0.5) * 30;               // dikişin hemen altında yelpaze gibi açılır                    // gergin: orta kısım düz ve dar
+        s.push(<path key={i} d={`M ${xt} ${top} Q ${xm} ${top + boy * 0.3} ${xs} ${top + boy}`} stroke={i % 4 === 1 ? "#2a2e34" : "#07080a"} strokeWidth={(5 + 7 * random(`sgw${i}`)) * ince} fill="none" strokeLinecap="round" />);
+        // ıslak, gergin tel parıltısı: koyu videoda tutamı okutur
+        if (i % 3 === 0) s.push(<path key={`h${i}`} d={`M ${xt + 1} ${top + 4} Q ${xm + 1} ${top + boy * 0.3} ${xs + 1} ${top + boy * 0.92}`} stroke="#8a96a2" strokeWidth={1.6} fill="none" opacity={0.75 * (1 - kop)} />);
       }
+      // gerginlik parıltısı (ıslak, gergin tel)
+      s.push(<path key="p" d={`M ${x0 - 3} ${top + 6} Q ${x0 - 4} ${top + boy * 0.5} ${x0 + 10} ${top + boy * 0.9}`} stroke="#6a7480" strokeWidth={1.4} fill="none" opacity={0.55 * (1 - kop)} />);
+      // ezik iz: dikişte yassılmış demet
+      if (kop < 0.5) s.push(<g key="ez" opacity={1 - kop * 2}>
+        <rect x={x0 - 20} y={top - 5} width={40} height={12} rx={4} fill="#050607" />
+        <path d={`M ${x0 - 12} ${top + 6} Q ${x0} ${top + 9 + 3 * ger} ${x0 + 12} ${top + 6}`} stroke="#4a525c" strokeWidth={1.6} fill="none" />
+        <path d={`M ${x0 - 10} ${top - 2} l 20 0`} stroke="#8a949e" strokeWidth={1} opacity={0.6} />
+      </g>);
       out.push(<g key="sg">{s}</g>);
+    }
+  }
+  // sıkışan bacak: gecelik altından inen bacak, ekranın ALT kenarına takılı (ayak bileği kenarın altında, kenar baldırı ezer);
+  // bacakSik [[T, g, ger]] (ger: kaydırmada gerilip boşalır), bacakSikX (0..1)
+  if (q.bacakSik) {
+    const [bg, bger] = kf(q.bacakSik, tg, [0, 0]);
+    if (bg > 0.01) {
+      const bx = w * ((q.bacakSikX as number | undefined) ?? 0.84), bs = (q.bacakSikS as number | undefined) ?? 8;
+      const uz = 1 + 0.22 * bger;                                         // gerilme: dikey uzama
+      const y0 = h - 56 * bs * uz;                                        // bilek tam alt kenarda
+      out.push(<g key="bs" opacity={cl(bg * 2)}>
+        <defs><clipPath id="tkBacak"><rect x={0} y={0} width={w} height={h - 2} /></clipPath>
+          <linearGradient id="tkBacakG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.18" stopColor="#fff" stopOpacity={1} /></linearGradient>
+          <mask id="tkBacakM"><rect x={0} y={y0 - 40} width={w} height={h} fill="url(#tkBacakG)" /></mask></defs>
+        <g clipPath="url(#tkBacak)" mask="url(#tkBacakM)">
+          <g transform={`translate(${bx} ${y0}) scale(${bs} ${bs * uz})`}><KuyuBacak t={tg} kiv={4 + 3 * Math.sin(tg * 7) * (1 - bger)} kipir={1} sal={0.3} ad="tkb" /></g>
+        </g>
+        {/* kenarın ezdiği baldır: yassı şişkinlik + koyu baskı çizgisi */}
+        <ellipse cx={bx + 2} cy={h - 8} rx={30 + 6 * bger} ry={7} fill={TEN} stroke={O} strokeWidth={2} />
+        <path d={`M ${bx - 30} ${h - 3} L ${bx + 34} ${h - 3}`} stroke="#120c10" strokeWidth={5} strokeLinecap="round" />
+        <path d={`M ${bx - 18} ${h - 14} Q ${bx} ${h - 18 - 4 * bger} ${bx + 20} ${h - 14}`} stroke={TEN_K} strokeWidth={2.2} fill="none" />
+      </g>);
     }
   }
   // asılı üst gövde

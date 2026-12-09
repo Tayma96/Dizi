@@ -81,7 +81,8 @@ export const KaraokeSubtitle: React.FC<{ tb: TBeat; speakerName?: string; speake
             padding: "4px 22px 8px",
           }}
         >
-          {chunk.map((w) => w.w).join(" ")}
+          {/* biriktir (opt-in, 7/24 B17): tekrarlı ünlem/vuruş replikleri ("Hıaa! Hıaa!"): her kelime kendi ses anında eklenir */}
+          {((beat as { biriktir?: boolean }).biriktir ? chunk.filter((w, k) => k === 0 || time >= w.start - 0.04) : chunk).map((w) => w.w).join(" ")}
         </div>
       </div>
     </AbsoluteFill>

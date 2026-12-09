@@ -155,7 +155,7 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
 };
 
 /* ------------------------------------------------------------------ eşyalar (el ölçeğinde, s = karakter ölçeği) */
-export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: number }> = ({ n, x, y, s, a = 0 }) => {
+export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: number; ten?: string; ayna?: boolean }> = ({ n, x, y, s, a = 0, ten, ayna = false }) => {
   const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)})`;
   const e80 = esya80(n, x, y, s, a);   // B16: tas, kese, gazete, baston, tespih, file, simitTabla
   if (e80) return <>{e80}</>;
@@ -275,7 +275,14 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
       </g>
     );
   if (n === "telefonArka")  // B17 (genel): dik tutulan telefonun ARKASI (ekran oyuncuya); kenarlardan ekran ışığı taşar, kamera adası. Orijin = kavrama
-    return (<g transform={tr}><rect x={-26} y={-98} width={52} height={96} rx={9} fill="#2e323a" stroke={O} strokeWidth={3} /><rect x={-19} y={-90} width={18} height={22} rx={5} fill="#22252b" stroke="#111" strokeWidth={1.5} /><circle cx={-13.5} cy={-84} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><circle cx={-6.5} cy={-75} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><path d="M -26 -90 L -26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.55} /><path d="M 26 -90 L 26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.4} /><rect x={-24} y={-96} width={6} height={88} rx={3} fill="#ffffff" opacity={0.08} /></g>);
+    return (<g transform={tr}><rect x={-26} y={-98} width={52} height={96} rx={9} fill="#2e323a" stroke={O} strokeWidth={3} /><rect x={-19} y={-90} width={18} height={22} rx={5} fill="#22252b" stroke="#111" strokeWidth={1.5} /><circle cx={-13.5} cy={-84} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><circle cx={-6.5} cy={-75} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><path d="M -26 -90 L -26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.55} /><path d="M 26 -90 L 26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.4} /><rect x={-24} y={-96} width={6} height={88} rx={3} fill="#ffffff" opacity={0.08} />
+      {/* kavrayan el (ten verilince): parmaklar telefonun SIRTINDA dış kenardan içeri yatar (arkadan bakan kamera parmak sırtlarını görür),
+          başparmak ucu iç kenardan (ekran tarafından) taşar; el havada kalmaz */}
+      {ten ? <g transform={ayna ? "scale(-1 1)" : undefined}>
+        {[-46, -33, -20, -8].map((yy, i) => <rect key={i} x={-31} y={yy} width={i === 3 ? 14 : 19 - Math.abs(i - 1.2) * 1.5} height={11.5} rx={5.5} fill={ten} stroke={O} strokeWidth={2.4} />)}
+        {[-46, -33, -20].map((yy, i) => <path key={`k${i}`} d={`M ${-22 + i} ${yy + 2} l 0 7.5`} stroke={O} strokeWidth={1} opacity={0.35} />)}
+        <path d="M 22 -44 Q 31 -46 32 -36 Q 32 -28 24 -26 Z" fill={ten} stroke={O} strokeWidth={2.4} strokeLinejoin="round" />
+      </g> : null}</g>);
   if (n === "telefon")  // B11: akıllı telefon (ekran ışıklı)
     return (<g transform={tr}><rect x={-24} y={-96} width={48} height={92} rx={8} fill="#1a1c22" stroke={O} strokeWidth={3} /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#8ab8e8" /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#ffffff" opacity={0.25} /></g>);
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma
@@ -764,7 +771,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     // çorap bilekten (lastikten) tutulur, aşağı sarkar; kot belinden tutulur
     const dy = tut?.startsWith("paraCanta") ? -4 * S : tut === "deste" ? 6 * S : tut === "corap" ? 52 * S : tut === "kot" ? 215 * S : tut === "parmak" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" ? -10 * S : -6 * S;
     // eşya, tutan kolun hemen önünde; öbür kol sonra çizilir (ör. sağ el, sol elin tuttuğu kotun cebini yoklar)
-    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay" || tut.startsWith("tas")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
+    if (tut) (tut.startsWith("paraCanta") && ozel ? (el: React.ReactNode) => kollar.splice(kollar.length - 1, 0, el) : (el: React.ReactNode) => kollar.push(el))(<Esya key={`e${side}`} n={tut} ten={look.skin} ayna={side === "R"} x={H[0]} y={H[1] + dy} s={S * (tut === "kot" ? 2.5 : ["sunger", "pudraFirca", "farFirca", "eyeliner", "kasKalemi", "rimel", "ruj", "toka"].includes(tut) ? 0.55 : 1)} a={q.esyaAci && (tut === "su" || tut === "suAcik" || tut === "suYarim" || tut.startsWith("paraCanta") || tut === "cay" || tut.startsWith("tas")) ? kfD1(q.esyaAci, tg, 0) : tut === "isaret" && q.isaretAci !== undefined ? (Array.isArray(q.isaretAci) ? kfD1(q.isaretAci as KF, tg, 0) : (q.isaretAci as number)) : tut === "corap" || tut === "isaret" || tut === "iki" || tut === "basparmakArka" || tut === "deste" || tut.startsWith("paraCanta") ? 0 : tut === "kalem" ? (side === "L" ? -32 : 32) : side === "L" ? -15 : 15} />);
   };
   // q.kolYokL / q.kolYokR [[t0,t1]]: o yanın kolu çizilmez (kol başka katmanda çiziliyor: ör. başkasının ağzını kapatan el)
   if (!(q.kolYokL && aralik(q.kolYokL, tg))) sideDraw("L");
