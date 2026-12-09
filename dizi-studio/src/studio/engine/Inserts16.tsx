@@ -274,6 +274,8 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
         <path d="M -50 -16 Q -90 -40 -120 -20" stroke="#eef2f0" strokeWidth={5} fill="none" />
       </g>
     );
+  if (n === "telefonArka")  // B17 (genel): dik tutulan telefonun ARKASI (ekran oyuncuya); kenarlardan ekran ışığı taşar, kamera adası. Orijin = kavrama
+    return (<g transform={tr}><rect x={-26} y={-98} width={52} height={96} rx={9} fill="#2e323a" stroke={O} strokeWidth={3} /><rect x={-19} y={-90} width={18} height={22} rx={5} fill="#22252b" stroke="#111" strokeWidth={1.5} /><circle cx={-13.5} cy={-84} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><circle cx={-6.5} cy={-75} r={3.2} fill="#0b0c0f" stroke="#5a606a" strokeWidth={0.8} /><path d="M -26 -90 L -26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.55} /><path d="M 26 -90 L 26 -10" stroke="#cfe6ff" strokeWidth={2} opacity={0.4} /><rect x={-24} y={-96} width={6} height={88} rx={3} fill="#ffffff" opacity={0.08} /></g>);
   if (n === "telefon")  // B11: akıllı telefon (ekran ışıklı)
     return (<g transform={tr}><rect x={-24} y={-96} width={48} height={92} rx={8} fill="#1a1c22" stroke={O} strokeWidth={3} /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#8ab8e8" /><rect x={-20} y={-90} width={40} height={78} rx={4} fill="#ffffff" opacity={0.25} /></g>);
   if (n === "catal")  // B11: çatal (orijin = kavrama; uç yukarı), ucunda lokma

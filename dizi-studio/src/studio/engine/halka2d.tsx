@@ -128,7 +128,7 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
     parca.push(
       <g key="sur" transform={duzlem(o, [1, 0, 0], [0, -1, 0])}>
         <g transform={`rotate(${a}) scale(${1 + 0.25 * cik})`}>
-          <KuyuKiz poz="sur" t={tg} cik={dus > 0.01 ? 1 : cik} sark={kf1(q.sark, tg, 0)} goz={kf1(q.goz, tg, 0)} ad="tvk" />
+          <KuyuKiz poz="sur" t={tg} cik={dus > 0.01 ? 1 : cik} sark={kf1(q.sark, tg, 0)} goz={kf1(q.goz, tg, 0)} damla={1} kipir={kf1(q.kavrar, tg, 0)} sacDag={dus > 0.3 ? dus : 0} ad="tvk" />
         </g>
       </g>,
     );
@@ -136,7 +136,7 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
     const yr = (yaw * Math.PI) / 180;
     const u: V3 = [Math.cos(yr), 0, Math.sin(yr)], v: V3 = [-Math.sin(yr), 0, Math.cos(yr)];
     Xd = hx + u[0] * 0.7; Zd = hz + u[2] * 0.7;
-    parca.push(<g key="yat" transform={duzlem([hx, 0.012, hz], u, v)}><KuyuKiz poz="yat" t={tg} nefes={nefes} kipir={kipir} ad="yk" /></g>);
+    parca.push(<g key="yat" transform={duzlem([hx, 0.012, hz], u, v)}><KuyuKiz poz="yat" t={tg} nefes={nefes} kipir={kipir} belEl={kf1(q.belEl, tg, 0)} ad="yk" /></g>);
   }
   // düşen kumanda: TV'nin altından başa düşer, seker, yanına yatar
   if (q.kumanda) {
