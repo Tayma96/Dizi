@@ -137,7 +137,7 @@ export const CikanEl: React.FC<{ x: number; y: number; u: number; aci: number; c
 export const KavraArka: React.FC<{ C: V2; u: V2; W: number; k: number; U: number; t: number }> = ({ C, u, W, k, U, t }) => {
   if (k <= 0.001) return null;
   const n: V2 = [-u[1], u[0]];
-  const s = 70 + 90;                                    // avuç merkezi uçtan bu kadar geride
+  const s = 1.6 * W;                                    // avuç merkezi uçtan bu kadar geride
   const P: V2 = [C[0] + u[0] * s + n[0] * (W * 0.55 + U * 0.38), C[1] + u[1] * s + n[1] * (W * 0.55 + U * 0.38)];
   const aci = (Math.atan2(-n[1], -n[0]) * 180) / Math.PI;   // parmaklar parmağın karşı kenarına
   const bilek: V2 = [P[0] + n[0] * U * 0.62, P[1] + n[1] * U * 0.62];
@@ -154,7 +154,10 @@ export const KavraArka: React.FC<{ C: V2; u: V2; W: number; k: number; U: number
 export const KavraOn: React.FC<{ C: V2; u: V2; W: number; k: number; U: number; t: number }> = ({ C, u, W, k, U, t }) => {
   if (k <= 0.001) return null;
   const n: V2 = [-u[1], u[0]];
-  const parmak = [{ s: 92, g: 0.215 }, { s: 92 + U * 0.24, g: 0.225 }, { s: 92 + U * 0.47, g: 0.21 }, { s: 92 + U * 0.68, g: 0.18 }];
+  const q = W / 100;                                    // ölçek: Ece'nin parmak eni (eski 100 px)
+  // dört parmak Ece'nin parmağının ÜSTÜNDEN (izleyiciye dönük) karşı kenara dolanır; uçlar karşı kenarın arkasına kıvrılır.
+  // tırnak boğumdan sonra yalnız UÇTA ve parmak yönünde; parmak eni (U*g) Ece'nin parmağından ince-uzun (korku eli)
+  const parmak = [{ s: 1.05 * W, g: 0.2 }, { s: 1.05 * W + U * 0.235, g: 0.21 }, { s: 1.05 * W + U * 0.46, g: 0.2 }, { s: 1.05 * W + U * 0.66, g: 0.17 }];
   return (
     <g>
       {parmak.map(({ s, g }, i) => {
@@ -163,29 +166,33 @@ export const KavraOn: React.FC<{ C: V2; u: V2; W: number; k: number; U: number; 
         const kq = Math.floor(ki * 6) / 6;
         if (kq <= 0.01) return null;
         const w = U * g;
-        const A: V2 = [C[0] + u[0] * s + n[0] * (W / 2 + w * 0.6), C[1] + u[1] * s + n[1] * (W / 2 + w * 0.6)];
-        const span = W + w * 1.1;
-        const E: V2 = [A[0] - n[0] * span * kq + u[0] * 18 * kq, A[1] - n[1] * span * kq + u[1] * 18 * kq];
-        const M: V2 = [(A[0] + E[0]) / 2 - u[0] * 14 * kq, (A[1] + E[1]) / 2 - u[1] * 14 * kq];
+        const A: V2 = [C[0] + u[0] * s + n[0] * (W / 2 + w * 0.45), C[1] + u[1] * s + n[1] * (W / 2 + w * 0.45)];
+        const span = (W + w * 0.5) * kq;
+        const E: V2 = [A[0] - n[0] * span + u[0] * 14 * q * kq, A[1] - n[1] * span + u[1] * 14 * q * kq];
+        const M: V2 = [(A[0] + E[0]) / 2 - u[0] * 12 * q * kq, (A[1] + E[1]) / 2 - u[1] * 12 * q * kq];
         const d = `M ${A[0]} ${A[1]} Q ${M[0]} ${M[1]} ${E[0]} ${E[1]}`;
         const ang = Math.atan2(E[1] - M[1], E[0] - M[0]);
-        const sk = 0.6 * Math.sin(t * 7 + i);           // ince seğirme
+        const sk = 0.6 * q * Math.sin(t * 7 + i);       // ince seğirme
+        const o = Math.max(2.5, 4 * q);
         return (
           <g key={i} transform={`translate(${u[0] * sk} ${u[1] * sk})`}>
-            <path d={d} stroke={O} strokeWidth={w + 9} strokeLinecap="round" fill="none" />
-            <path d={d} stroke={TEN} strokeWidth={w} strokeLinecap="round" fill="none" />
-            {/* boğum kırışıkları + ıslak parlaklık */}
-            {[0.42, 0.72].map((v, j) => {
-              const q: V2 = [A[0] + (E[0] - A[0]) * v, A[1] + (E[1] - A[1]) * v];
+            {/* parmağın Ece'nin parmağına düşen gölgesi (temas: iç içe geçme yok, üstünde yatar) */}
+            <path d={d} stroke="#000" strokeWidth={w * 1.25} strokeLinecap="round" fill="none" opacity={0.22} transform={`translate(${u[0] * w * 0.22} ${u[1] * w * 0.22})`} />
+            <path d={d} stroke={O} strokeWidth={w + o * 2} strokeLinecap="round" fill="none" />
+            <path d={d} stroke={TEN_K} strokeWidth={w} strokeLinecap="round" fill="none" />
+            <path d={d} stroke={TEN} strokeWidth={w * 0.72} strokeLinecap="round" fill="none" transform={`translate(${-u[0] * w * 0.08} ${-u[1] * w * 0.08})`} />
+            {/* boğum kırışıkları (parmak boyunca 2 boğum) + ıslak parlaklık */}
+            {[0.38, 0.7].map((v, j) => {
+              const r: V2 = [A[0] + (E[0] - A[0]) * v, A[1] + (E[1] - A[1]) * v];
               if (v > kq) return null;
-              return <path key={j} d={`M ${q[0] + u[0] * w * 0.38} ${q[1] + u[1] * w * 0.38} Q ${q[0] - n[0] * 6} ${q[1] - n[1] * 6} ${q[0] - u[0] * w * 0.38} ${q[1] - u[1] * w * 0.38}`} stroke={TEN_K} strokeWidth={3.5} fill="none" />;
+              return <path key={j} d={`M ${r[0] + u[0] * w * 0.36} ${r[1] + u[1] * w * 0.36} Q ${r[0] - n[0] * 5 * q} ${r[1] - n[1] * 5 * q} ${r[0] - u[0] * w * 0.36} ${r[1] - u[1] * w * 0.36}`} stroke={TEN_K} strokeWidth={2.6 * q} fill="none" />;
             })}
-            <path d={`M ${A[0] - u[0] * w * 0.22} ${A[1] - u[1] * w * 0.22} Q ${M[0] - u[0] * w * 0.25} ${M[1] - u[1] * w * 0.25} ${E[0] - u[0] * w * 0.2} ${E[1] - u[1] * w * 0.2}`} stroke="#eef6f8" strokeWidth={4} fill="none" opacity={0.6} />
-            {/* kırık, morarmış tırnak */}
-            <g transform={`translate(${E[0]} ${E[1]}) rotate(${(ang * 180) / Math.PI})`}>
-              <path d={`M ${-w * 0.42} ${-w * 0.28} L ${-w * 0.02} ${-w * 0.3} L ${w * 0.06} ${-w * 0.12} L ${-w * 0.04} ${w * 0.02} L ${w * 0.05} ${w * 0.2} L ${-w * 0.42} ${w * 0.26} Z`} fill={TIRNAK} stroke={O} strokeWidth={2.5} strokeLinejoin="round" />
-              <path d={`M ${-w * 0.36} ${-w * 0.16} L ${-w * 0.1} ${-w * 0.18}`} stroke="#8a7a86" strokeWidth={2} opacity={0.7} />
-            </g>
+            <path d={`M ${A[0] - u[0] * w * 0.2} ${A[1] - u[1] * w * 0.2} Q ${M[0] - u[0] * w * 0.22} ${M[1] - u[1] * w * 0.22} ${E[0] - u[0] * w * 0.18} ${E[1] - u[1] * w * 0.18}`} stroke="#f2f8fa" strokeWidth={3 * q} fill="none" opacity={0.55} />
+            {/* kırık, morarmış tırnak: yalnız uçta */}
+            {kq > 0.6 ? <g transform={`translate(${E[0]} ${E[1]}) rotate(${(ang * 180) / Math.PI})`}>
+              <path d={`M ${-w * 0.34} ${-w * 0.24} L ${-w * 0.02} ${-w * 0.26} L ${w * 0.05} ${-w * 0.1} L ${-w * 0.03} ${w * 0.02} L ${w * 0.04} ${w * 0.18} L ${-w * 0.34} ${w * 0.22} Z`} fill={TIRNAK} stroke={O} strokeWidth={1.8 * q} strokeLinejoin="round" />
+              <path d={`M ${-w * 0.28} ${-w * 0.12} L ${-w * 0.08} ${-w * 0.14}`} stroke="#8a7a86" strokeWidth={1.6 * q} opacity={0.7} />
+            </g> : null}
           </g>
         );
       })}

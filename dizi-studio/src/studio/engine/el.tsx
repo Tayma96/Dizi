@@ -17,7 +17,7 @@
  *    basHedef: başparmak ucunun YEREL hedefi (u) (ekran -> yerel için elYerel()).
  *    uzun / ince (B17, genel): parmak boyu / kalınlığı çarpanı (uzun parmaklı yaratık ya da korku eli; insan oranı 1).
  *  EL_POZ: dogal (referans fotoğraf: hafif ayrık, hafif kıvrık), acik, rahat (yanda sarkan), bitisik (düz el), avucIc, yumruk, tut (sap tutan),
- *          telefon (telefonu arkadan saran: parmaklar sol kenarı sarar, sırayla kısalır).
+ *          telefon (telefonu arkadan saran: parmaklar sol kenarı sarar, sırayla kısalır), isaret (dokunan işaret parmağı; ucu: elParmakUcu).
  * ===================================================================================== */
 import React from "react";
 
@@ -44,6 +44,8 @@ export const EL_POZ: Record<string, ElPoz> = {
   tut: { parmak: [P(-2, 0.8), P(0, 0.84), P(2, 0.86), P(4, 0.84)], bas: { aci: 38, kiv: 0.45, acik: 0.3 }, yuz: "sirt" },
   // telefonu arkadan saran sağ el (ekran izleyiciye): parmaklar sol kenarda kıvrılır; uçları sırayla kısalır
   telefon: { parmak: [P(-6, 0.4), P(-1, 0.44), P(4, 0.48), P(10, 0.5)], bas: { aci: 46, kiv: 0.2, acik: 0.6 }, yuz: "avuc" },
+  // (B17) ekrana dokunan işaret parmağı, sırt görünüşü: işaret düz (hafif kıvrık), diğerleri avuca kıvrık, başparmak orta parmağın üstünde
+  isaret: { parmak: [P(-3, 0.06), P(2, 0.86), P(4, 0.9), P(6, 0.88)], bas: { aci: 26, kiv: 0.45, acik: 0.25 }, yuz: "sirt" },
 };
 
 /* anatomi (u) */
@@ -79,6 +81,16 @@ const parmakZincir = (kok: V2, yay: number, kiv: number, L: number, g: number, b
     p = q;
   }
   return out;
+};
+
+/** (B17, genel) parmak ucunun YEREL konumu ve son boğumun yönü (u). i: 0 işaret .. 3 serçe. Ekrana: elEkran(). Kavrama/dokunma hizası için. */
+export const elParmakUcu = (poz: string | ElPoz, i: number, boy = 1, parmakKiv = 0, uzun = 1): { uc: V2; yon: V2; gen: number } => {
+  const pz: ElPoz = typeof poz === "string" ? EL_POZ[poz] ?? EL_POZ.dogal : poz;
+  const pa = pz.parmak[i];
+  const z = parmakZincir([KOK0[i][0], KOK0[i][1] * boy], pa.yay, Math.min(1, pa.kiv + parmakKiv), BOY0[i] * uzun, GEN0[i], boy, pz.yuz);
+  const [a, b] = z[2].noktalar;
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  return { uc: b, yon: [(b[0] - a[0]) / L, (b[1] - a[1]) / L], gen: GEN0[i] };
 };
 
 /** iki kemikli IK (yerel) */

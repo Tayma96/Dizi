@@ -21,6 +21,7 @@ import { OdaGorunum } from "./b11ev";
 import { Toynakli, KeciYuz } from "./b12c";
 import { AkisEkran, AkisCatlak } from "./akis2d";
 import { KuyuKiz } from "./kuyukiz2d";
+import { IsaretEl, TutanEl, isaretGeom } from "./telefonEl";
 import { SuFiltre, SuCam, TelKiz, KavraArka, KavraOn, EkranYansima } from "./telkiz2d";
 import { Derinlik, KaliteSar, Parlama, type KaliteAyar } from "./kalite";
 import { Aydinlat, DusenGolge, FilmKatmani, IsikHavuzu, PratikIsik, IsikHuzmesi, Pus, KURULUM, type KarakterIsik, type DusenGolgeAyar, type FilmAyar, type HavuzKaynak, type TitremeTuru } from "./isik";
@@ -208,6 +209,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
   const KQ = (A ? p.kiz : undefined) as Prm | undefined;   // B17: ekrandan çıkan kız (telkiz2d)
   const kavra = KQ ? kf1(KQ.kavra, tg, 0) : 0;
   const KOL = (p.kolRenk ?? HIRKA) as string;
+  const ELA = !!(A && p.elA), ELA_U = (p.elU ?? 560) as number;   // B17: anatomik eller (avuç genişliği px)
   const yazi = tg >= t3 ? "112" : tg >= t2 ? "11" : tg >= t1 ? "1" : "";
   const basNe = (tt: number) => tg >= tt && tg < tt + 0.16;
   const ar = tg >= tAra + 0.12;
@@ -267,12 +269,15 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
       </g>
       </g>}
       <g transform={`translate(${tx} ${ty + bas}) rotate(-4 540 940)`}>
+        {/* B17 (genel, opt-in p.elA): anatomik eller (engine/telefonEl) */}
+        {ELA ? <TutanEl ph={PH} u={ELA_U * 0.8} kol={KOL} katman="arka" oje={p.oje as string | undefined} id="tl" /> : <>
         {/* sol el (arkada): avuç ve bilek, hırka kolu */}
         <path d={`M 120 1660 Q 60 1900 20 2200 L 420 2200 Q 420 1960 470 1760 Z`} fill={KOL} stroke={O} strokeWidth={7} />
         <path d={`M 100 1720 Q 270 1770 450 1730`} stroke={HIRKAG} strokeWidth={26} fill="none" />
         <path d={`M 205 1160 Q 150 1330 160 1520 Q 168 1650 250 1712 Q 360 1770 470 1730 Q 560 1690 600 1600 L 600 1440 Z`} fill={TEN} stroke={O} strokeWidth={7} strokeLinejoin="round" />
         <path d={`M 176 1450 Q 200 1600 300 1680`} stroke={TENG} strokeWidth={6} fill="none" opacity={0.8} />
         <path d={`M 250 1712 Q 360 1752 470 1730`} stroke={TENG} strokeWidth={10} fill="none" opacity={0.5} />
+        </>}
         {/* telefon gövdesi */}
         <rect x={PH.x - 6} y={PH.y - 6} width={PH.w + 12} height={PH.h + 12} rx={PH.r + 6} fill="#5a5e66" />
         <rect x={PH.x} y={PH.y} width={PH.w} height={PH.h} rx={PH.r} fill="#0b0c10" stroke="#2a2c32" strokeWidth={4} />
@@ -347,6 +352,7 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
         <circle cx={540} cy={PH.y + 46} r={13} fill="#000" stroke="#1a1c22" strokeWidth={3} />
         {KQ ? <g transform={`translate(${PH.x} ${PH.y})`}><TelKiz q={KQ} tg={tg} w={PH.w} h={PH.h} /></g> : null}
         {catlak > 0 ? <g clipPath="url(#b12ekran)"><AkisCatlak cx={PH.x + PH.w * 0.5} cy={PH.y + PH.h * 0.5} c={catlak} r={520} /></g> : null}
+        {ELA ? <TutanEl ph={PH} u={ELA_U * 0.8} kol={KOL} katman="on" oje={p.oje as string | undefined} id="tl" /> : <>
         {/* sol başparmak: sol kenar boyunca, ucu çerçeveye biner */}
         <path d={`M 196 1500 Q 170 1320 214 1150 Q 232 1110 262 1128 Q 284 1150 274 1220 Q 262 1360 284 1480 Z`} fill={TEN} stroke={O} strokeWidth={6} strokeLinejoin="round" />
         <path d={`M 224 1160 Q 238 1134 258 1142 Q 268 1160 262 1196 Q 240 1200 224 1160 Z`} fill="#f6dcc8" stroke={TENG} strokeWidth={2} />
@@ -362,11 +368,32 @@ const Telefon: React.FC<{ p: Prm; tg: number; f: number }> = ({ p, tg, f }) => {
             </g>
           );
         })}
+        </>}
         {/* ekran ışığı sol ele/başparmağa */}
         <ellipse cx={540} cy={940} rx={520} ry={760} fill="url(#b12ekIs)" style={{ mixBlendMode: "screen" }} opacity={0.6} />
       </g>
       {/* sağ el: işaret parmağı ekrana uzanır (üstten: tırnak ve boğumlar), kıvrık orta parmak boğumu, elin sırtı ve hırka kolu kadraj dışına */}
-      {(() => {
+      {ELA ? (() => {
+        // parmak yönü: bilek sağ-alttan gelir; yukarı sürüklerken bilek hafif bükülür, işaret parmağı ekrana bastıkça kıvrılır
+        const vy = (kf(yol, tg + 0.04, [px0, py0])[1] - kf(yol, tg - 0.04, [px0, py0])[1]) / 0.08;
+        const aciP = -122 + (p.elAci !== undefined ? kf1(p.elAci, tg, 0) : 0) + Math.max(-9, Math.min(9, vy * 0.006));
+        const kivP = temas ? 0.12 + Math.max(0, Math.min(0.14, -vy * 0.00012)) : 0.04;
+        const g = isaretGeom([px, py], aciP, ELA_U * 0.74, kivP, 0.94, true);
+        const kavU = (KQ?.kavraU as number | undefined) ?? 230;
+        const UU = g.u, W0 = g.W, C = g.C;
+        const P2 = (pt: V2, a: number, b: number): string => `${(pt[0] - UU[1] * a + UU[0] * b).toFixed(1)} ${(pt[1] + UU[0] * a + UU[1] * b).toFixed(1)}`;
+        return (
+          <g>
+            <KavraArka C={C} u={UU} W={W0} k={kavra} U={kavU} t={tg} />
+            <IsaretEl C={[px, py]} aci={aciP} u={ELA_U * 0.74} kiv={kivP} boy={0.94} ayna kol={KOL} oje={p.oje as string | undefined} temas={temas} isikRenk={ekranIs} />
+            {kf1(p.islak, tg, 0) > 0.01 ? <g opacity={kf1(p.islak, tg, 0)}>
+              <path d={`M ${P2(C, -W0 * 0.22, W0 * 0.3)} Q ${P2(C, -W0 * 0.3, W0 * 1.6)} ${P2(C, -W0 * 0.26, W0 * 2.8)}`} stroke="#ffffff" strokeWidth={W0 * 0.08} opacity={0.6} fill="none" strokeLinecap="round" />
+              {[0.8, 1.7, 2.5].map((v, i) => <circle key={i} cx={C[0] + UU[0] * W0 * v - UU[1] * (i - 1) * W0 * 0.2} cy={C[1] + UU[1] * W0 * v + UU[0] * (i - 1) * W0 * 0.2} r={W0 * (0.06 + 0.02 * i)} fill="#e4f2f6" opacity={0.55} />)}
+            </g> : null}
+            <KavraOn C={C} u={UU} W={W0} k={kavra} U={kavU} t={tg} />
+          </g>
+        );
+      })() : (() => {
         const W0 = 100 * (temas ? 1.05 : 1), W1 = 122, LF = 560;
         const C: V2 = [px + ux * W0 / 2, py + uy * W0 / 2];
         const B: V2 = [px + ux * LF, py + uy * LF];

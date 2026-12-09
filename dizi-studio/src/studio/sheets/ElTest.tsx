@@ -1,13 +1,14 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ElAnatomik, EL_POZ } from "../engine/el";
+import { IsaretEl } from "../engine/telefonEl";
 import { karakter } from "../engine/Inserts16";
 
 /**
  * El kontrol sayfası (kullanıcı düzeltmesi, 7 Aralık 2026): üst iki sıra yakın insert ölçeğinde anatomik el pozları,
  * alt sıra karakterlerin orta plan elleri (rahat, açık, göğüste, telefon tutan).
  */
-const POZLAR = ["dogal", "acik", "avucIc", "rahat", "bitisik", "tut", "yumruk", "telefon"];
+const POZLAR = ["dogal", "acik", "avucIc", "rahat", "bitisik", "tut", "yumruk", "telefon", "isaret"];
 
 export const ElTest: React.FC = () => {
   const f = useCurrentFrame();
@@ -17,14 +18,17 @@ export const ElTest: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#cfc7a8" }}>
       <svg width={1620} height={1900} style={{ position: "absolute", left: 0, top: 0 }}>
         {POZLAR.map((p, i) => {
-          const cx = 200 + (i % 4) * 405, cy = 820 + Math.floor(i / 4) * 900;
+          const cx = 165 + (i % 5) * 322, cy = 820 + Math.floor(i / 5) * 900;
           return (
             <g key={p}>
-              <ElAnatomik x={cx} y={cy} aci={-90} u={210} poz={EL_POZ[p]} ayna={i % 2 === 1} detay={1} bilek={0.9} />
+              <ElAnatomik x={cx} y={cy} aci={-90} u={180} poz={EL_POZ[p]} ayna={i % 2 === 1} detay={1} bilek={0.9} />
               <text x={cx} y={cy + 60} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={34} fill="#223">{p}</text>
             </g>
           );
         })}
+        {/* B17: telefona dokunan işaret parmağı (telefonEl IsaretEl: anatomik el + ön kol + kazak kolu), iki açı */}
+        <IsaretEl C={[1450, 1250]} aci={-122} u={150} kiv={0.12} boy={0.94} ayna kol="#c8902a" oje="#b0243c" />
+        <IsaretEl C={[1450, 1600]} aci={-100} u={150} kiv={0.0} boy={0.94} ayna kol="#c8902a" oje="#b0243c" />
       </svg>
       {[
         { id: "ece_crop_etek", q: { dogalKol: true, elGoreli: true, elL: [[0, -120, -470]], elR: [[0, 120, -470]] } },

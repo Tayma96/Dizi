@@ -42,15 +42,17 @@ const yokla = (k: number, tt: number): ElPoz => ({
 });
 const YAT_EL: ElPoz = { parmak: [P(-6, 0.2), P(-2, 0.18), P(3, 0.22), P(9, 0.28)], bas: { aci: 40, kiv: 0.15, acik: 0.55 }, yuz: "sirt" };
 
-/** ıslak saç tutamları: kök (x0,y0) etrafında, aşağı doğru uzun dalgalı şeritler; aralik: ortadaki tutamlar yana açılır (yüz görünür) */
-const Sac: React.FC<{ x: number; y: number; gen: number; boy: number; t: number; n?: number; tohum: string; uzat?: number; on?: boolean; aralik?: number; dag?: number; yon?: number }> = ({ x, y, gen, boy, t, n = 34, tohum, uzat = 0, on = false, aralik = 0, dag = 0, yon = 1 }) => {
+/** ıslak saç tutamları: kök (x0,y0) etrafında, aşağı doğru uzun dalgalı şeritler; aralik: ortadaki tutamlar yana açılır (yüz görünür); aralikX: yarığın ekseni (göz hizası, yerel birim) */
+const Sac: React.FC<{ x: number; y: number; gen: number; boy: number; t: number; n?: number; tohum: string; uzat?: number; on?: boolean; aralik?: number; aralikX?: number; dag?: number; yon?: number }> = ({ x, y, gen, boy, t, n = 34, tohum, uzat = 0, on = false, aralik = 0, aralikX = 0, dag = 0, yon = 1 }) => {
   const s: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
     const u = n === 1 ? 0.5 : i / (n - 1);
     const r = random(`${tohum}${i}`), r2 = random(`${tohum}b${i}`);
     const merkez = u - 0.5;
-    const ac = aralik * Math.sign(merkez || 0.01) * Math.max(0, 0.5 - Math.abs(merkez)) * gen * 0.62;
-    const x0 = x + merkez * gen * 0.55 + ac * 0.25;
+    // aralık ekseni aralikX'te (göz hizası); açılınca kökler de yana kayar, göz bir yarıktan görünür
+    const ma = merkez - aralikX / (gen * 0.55);
+    const ac = aralik * Math.sign(ma || 0.01) * Math.max(0, 0.5 - Math.abs(ma)) * gen * 0.62;
+    const x0 = x + merkez * gen * 0.55 + ac * (0.25 + 0.4 * aralik);
     const x1 = x + merkez * gen * (1.0 + 0.25 * r + 0.5 * dag) + ac;
     const L = (boy * (0.78 + 0.3 * r2) + uzat * (0.7 + 0.5 * r)) * (1 - 0.25 * dag * r);
     const sal = Math.sin(t * 1.1 + i * 0.7) * 1.2 + Math.sin(t * 0.37 + i) * 0.8 + dag * (r - 0.5) * 9;
@@ -166,10 +168,11 @@ const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 
       <path d="M-4,-132 L-4.5,-126 L4.5,-126 L4,-132 Z" fill={TEN_G} />
       <g transform={`rotate(${egik},${bas[0]},${bas[1] + 10})`}>
         <ellipse cx={bas[0]} cy={bas[1]} rx={9.5} ry={12.5} fill={TEN_G} />
+        <ellipse cx={bas[0]} cy={bas[1] - 3} rx={11} ry={11} fill={SAC} />
+        {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
         <Goz x={bas[0] + 3} y={bas[1] - 1.5} a={goz} />
         <Cene x={bas[0]} y={bas[1] + 6} a={cene} agiz={agiz} dis={dis} />
-        <ellipse cx={bas[0]} cy={bas[1] - 3} rx={11} ry={11} fill={SAC} />
-        <Sac x={bas[0]} y={bas[1] - 10} gen={30} boy={62} t={t} n={40} tohum={`${ad}s`} on aralik={acik * 0.9} />
+        <Sac x={bas[0]} y={bas[1] - 10} gen={30} boy={62} t={t} n={40} tohum={`${ad}s`} on aralik={acik * 0.9} aralikX={3 * goz} />
         <Damlalar uclar={[[bas[0] - 8, bas[1] + 52], [bas[0] + 5, bas[1] + 56], [bas[0] + 12, bas[1] + 48]]} t={t} tohum={ad} g={damla} boy={30} />
       </g>
     </g>
@@ -198,10 +201,11 @@ const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, 
         <Kol a={omR} b={dR} c={elR} k={3.2} />
         <Kol a={omL} b={dL} c={elL} k={3.2} />
         <ellipse cx={bas[0]} cy={bas[1]} rx={10} ry={11.5} fill={TEN_G} />
+        <ellipse cx={bas[0]} cy={bas[1] - 4} rx={11.5} ry={10} fill={SAC} />
+        {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
         <Goz x={bas[0] + 2.5} y={bas[1] + 1} a={goz} />
         <Cene x={bas[0]} y={bas[1] + 6.5} a={cene} agiz={agiz} dis={dis} />
-        <ellipse cx={bas[0]} cy={bas[1] - 4} rx={11.5} ry={10} fill={SAC} />
-        <Sac x={bas[0]} y={bas[1] - 9} gen={30} boy={26} t={t} n={44} tohum={`${ad}s`} uzat={sark * 70} on aralik={acik} dag={sacDag} />
+        <Sac x={bas[0]} y={bas[1] - 9} gen={30} boy={26} t={t} n={44} tohum={`${ad}s`} uzat={sark * 70} on aralik={acik} aralikX={2.5 * goz} dag={sacDag} />
         <El x={elR[0]} y={elR[1] - 6} aci={6 + sark * 10} ayna kiv={0.05 + kipir * 0.12 * (0.5 + 0.5 * Math.sin(t * 4.7))} />
         <El x={elL[0]} y={elL[1] - 6} aci={-6 - sark * 10} kiv={0.05 + kipir * 0.12 * (0.5 + 0.5 * Math.sin(t * 4.7 + 1.9))} />
       </g>
@@ -236,10 +240,11 @@ const Asil: React.FC<KuyuKizProps> = ({ t, kivR = 0.5, kivL = 0.5, bas: basK = 0
       <Kol a={omR} b={dR} c={hR} k={3.1} />
       {/* baş + saç (aşağı dökülür) */}
       <ellipse cx={bas[0]} cy={bas[1]} rx={10} ry={11.5} fill={TEN_G} />
+      <ellipse cx={bas[0]} cy={bas[1] - 4} rx={11.5} ry={10} fill={SAC} />
+      {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
       <Goz x={bas[0] + 2.5} y={bas[1] + 1} a={goz} />
       <Cene x={bas[0]} y={bas[1] + 6.5} a={cene} agiz={agiz} dis={dis} />
-      <ellipse cx={bas[0]} cy={bas[1] - 4} rx={11.5} ry={10} fill={SAC} />
-      <Sac x={bas[0]} y={bas[1] - 9} gen={30} boy={46} t={t} n={46} tohum={`${ad}s`} on aralik={acik} dag={sacDag} />
+      <Sac x={bas[0]} y={bas[1] - 9} gen={30} boy={46} t={t} n={46} tohum={`${ad}s`} on aralik={acik} aralikX={2.5 * goz} dag={sacDag} />
       {/* eller: kenarı kavrar (parmaklar yukarı, kenarın üstüne kıvrık) ya da iner */}
       <El x={hR[0]} y={hR[1] + 6} aci={180 - gerR * 160 - ufle * 120} ayna poz={gerR > 0.5 || ufle > 0.3 ? yokla(0.6, t) : KAVRA} kiv={kivR * (1 - ufle)} boy={1 - 0.25 * kivR * (1 - ufle)} />
       <Kol a={omL} b={dL} c={hL} k={3.1} />
