@@ -73,6 +73,8 @@ export const Karakter3D: React.FC<{
   blur?: number; uzakBlur?: [number, number];
   golge?: React.ComponentProps<typeof DusenGolge>["ayar"] | false;
   ekle?: (a: { ayak: V2; size: number }) => React.ReactNode;
+  /** ek, ön katmanın (kc.on: önlük, kollar) da üstünde çizilsin (ör. göğüsteki kurşun deliği) */
+  ekleUstte?: boolean;
   pusId?: string;
   ortu?: [V2, V2];
   karanlik?: number;
@@ -81,7 +83,7 @@ export const Karakter3D: React.FC<{
   /** B16: taban yüksekliği (m; seki, basamak, pencere); yat: yatış açısı (derece, ekranda leğen çevresinde; w = leğen noktası);
    *  kesY: bu dünya yüksekliğinin altı çizilmez (pencere denizliği, tezgâh, göbek taşı arkası) */
   taban?: number; yat?: number; kesY?: number;
-}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, pusId, ortu, karanlik = 0, anahtarDunya, taban = 0, yat = 0, kesY }) => {
+}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, ekleUstte, pusId, ortu, karanlik = 0, anahtarDunya, taban = 0, yat = 0, kesY }) => {
   const idRef = React.useRef(pusId ?? `k3dPus${SAYAC++}`);
   const P = izdus(k, W, H);
   const a0 = P([w[0], taban, w[1]]), b = P([w[0], taban + boy, w[1]]);
@@ -166,8 +168,9 @@ export const Karakter3D: React.FC<{
         ) : null}
         {golge2 && !yat ? <DusenGolge ayar={golge2} ayak={a.s}>{kc.govde}</DusenGolge> : null}
         <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.govde}</g> : kc.govde}</Aydinlat>
-        {ekle ? ekle({ ayak: a.s, size }) : null}
+        {ekle && !ekleUstte ? ekle({ ayak: a.s, size }) : null}
         {kc.on ? <Aydinlat isik={ks} merkez={merkez} boy={size} t={t}>{sx < 0.999 ? <g transform={`translate(${a.s[0]} 0) scale(${sx.toFixed(3)} 1) translate(${-a.s[0]} 0)`}>{kc.on}</g> : kc.on}</Aydinlat> : null}
+        {ekle && ekleUstte ? ekle({ ayak: a.s, size }) : null}
       </div>
     </AbsoluteFill>
   );

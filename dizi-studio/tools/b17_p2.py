@@ -360,12 +360,12 @@ for _i, (_a, _d) in enumerate(SON_KAR):
 A(s, "tilt", Z["NORMAL"] - 0.02, -31); A(s, "tilt", Z["NORMAL"], 0)
 EH = (EBZ[0], 1.56, EBZ[1])     # Ece'nin başı
 BW = [[0, 0, 0, 0, 0], [R3(Z["KAR"]), 0, 0, 0, 0]]
-yak = [(1.02, 1.8, 2.98, 0.5), (0.9, 1.72, 2.93, 0.75), (0.79, 1.66, 2.87, 0.9), (0.68, 1.6, 2.82, 1.0)]   # her yanışta kadrajda, biraz daha yakın
+yak = [(1.02, 1.8, 2.98, 0.5), (0.9, 1.72, 2.93, 0.75), (0.79, 1.66, 2.87, 0.9), (0.82, 1.68, 2.8, 1.0)]   # her yanışta kadrajda, biraz daha yakın
 for (a0, d0), (x, y, z_, kv) in zip(SON_KAR, yak):
     tt = Z["KAR"] + a0 + d0 * 0.5
     BW.append([R3(tt), x, y, z_, kv])
     BW.append([R3(Z["KAR"] + a0 + d0 + 0.02), x, y, z_, kv])
-BW += [[R3(Z["S3_02"] + DUR["S3_02"] + 0.05), 0.68, 1.6, 2.82, 1.0], [R3(Z["NORMAL"] - 0.02), 0.68, 1.6, 2.82, 1.0], [R3(Z["NORMAL"]), 0, 0, 0, 0]]
+BW += [[R3(Z["S3_02"] + DUR["S3_02"] + 0.05), 0.82, 1.68, 2.8, 1.0], [R3(Z["NORMAL"] - 0.02), 0.82, 1.68, 2.8, 1.0], [R3(Z["NORMAL"]), 0, 0, 0, 0]]
 A(s, "bak", Z["KAR"], 0.0, 0.05, 0.0); A(s, "bak", Z["KAR"] + 1.0, -0.3, 0.05, -0.2)
 s["kirpmaz"] = [[R3(sab), R3(sab + 0.6)], [R3(Z["FAZLA"]), R3(Z["FAZLA"] + 1.3)], [R3(Z["KAR"]), R3(Z["NORMAL"])]]
 A(s, "egil", Z["KAR"], 0)
@@ -397,7 +397,7 @@ A(s, "goz", Z["BAM"], 0); A(s, "goz", Z["BAM"] + 0.04, 1); A(s, "goz", Z["BAM"] 
 A(s, "duygu", Z["BAM"] + 0.05, "sok")
 A(s, "egil", Z["BAM"], 0); A(s, "egil", Z["BAM"] + 0.06, -10); A(s, "egil", Z["BAM"] + 0.45, -4); A(s, "egil", Z["DUS"] - 0.06, 0)
 A(s, "bak", Z["BAM"] + 0.4, 0.0, 0.9, 0.0); A(s, "tilt", Z["BAM"] + 0.4, 0)
-H.jest(s, "elR", Z["KUM"] - 0.1, H.GEVSEK_R, [-14, -560], sure=0.3); A(s, "elPozR", Z["KUM"] - 0.1, "isaret")   # parmak göğüsteki deliğe
+H.jest(s, "elR", Z["KUM"] - 0.1, H.GEVSEK_R, [-60, -505], sure=0.3); A(s, "elPozR", Z["KUM"] - 0.1, "isaret")   # parmak göğüsteki deliğe
 A(s, "bak", Z["KUM"] + 1.0, 0.0, 0.9, 0.0); H.don(s, Z["KUM"] + 1.2, (0.0, 0.9, 0.0), (-0.35, 0.05, -0.2), sure=0.35)
 A(s, "duygu", Z["KUM"] + 1.3, "mahcup")
 A(s, "egil", Z["DUS"] - 0.05, 0); A(s, "egil", Z["DUS"] + 0.25, -10); A(s, "egil", Z["DUS"] + 0.45, -16)
@@ -463,8 +463,15 @@ amp = [[0, 1], [R3(Z["AMP"]), 1]]
 for dt, v in ((0.05, 0.25), (0.1, 1), (0.25, 0.5), (0.3, 1), (0.5, 0.15), (0.55, 1)):
     amp.append([R3(Z["AMP"] + dt), v])
 amp.append([R3(Z["KAR"] - 0.02), 1])
-for a0, d0 in SON_KAR:
-    amp += [[R3(Z["KAR"] + a0), 1], [R3(Z["KAR"] + a0 + 0.02), 0], [R3(Z["KAR"] + a0 + d0), 0], [R3(Z["KAR"] + a0 + d0 + 0.02), 1]]
+_onc = 1
+for _i, (a0, d0) in enumerate(SON_KAR):   # yanışlar loş ve titrek (korku), son yanış daha parlak
+    _yan = 0.8 if _i == len(SON_KAR) - 1 else 0.36
+    amp += [[R3(Z["KAR"] + a0), _onc], [R3(Z["KAR"] + a0 + 0.02), 0], [R3(Z["KAR"] + a0 + d0), 0], [R3(Z["KAR"] + a0 + d0 + 0.02), _yan]]
+    if _i < len(SON_KAR) - 1:
+        _s = Z["KAR"] + a0 + d0
+        amp += [[R3(_s + 0.18), _yan], [R3(_s + 0.2), 0.12], [R3(_s + 0.26), _yan]]
+    _onc = _yan
+amp += [[R3(Z["NORMAL"] - 0.02), 0.8], [R3(Z["NORMAL"]), 1]]
 # karanlıktaki aralarda bir kez yarım yanma (sinir) yok; jumpscare: tam yanma
 amp += [[R3(Z["TABANCA"] + 0.3), 1], [R3(Z["TABANCA"] + 0.5), 0.82], [R3(Z["BAM"] - 0.02), 0.82], [R3(Z["BAM"] + 0.02), 1]]
 DEP["ampul"] = amp
@@ -482,7 +489,7 @@ KISILER = [
     {"ad": "E", "id": "ece_crop_etek", "boy": 1.62, "w": EW, "q": e, "set": "bakkal80"},
     {"ad": "S", "id": "sabri_genc", "boy": 1.86, "w": SW_, "q": s, "set": "bakkal80", "boyunW": BW, "taban": TABAN_S, "kesY": 0.97,
      "isik": {"dolgu": 0.68}, "parlak": [[0, 1.3]],   # yüz buğday tonunda okunsun: gölge yüzde değil köşelerde
-     "kum": {"nokta": [14, -545], "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
+     "kum": {"nokta": [14, -545], "r": 13, "delik": [[0, 0], [R3(Z["BAM"]), 0], [R3(Z["BAM"] + 0.03), 1]],
              "akis": [[0, 0], [R3(Z["BAM"] + 0.15), 0], [R3(Z["BAM"] + 0.5), 0.6], [R3(Z["KUM"] + 0.8), 1.0], [R3(Z["DUS"]), 0.8]], "boy": 300}},
     {"ad": "SR", "id": "sabri_genc", "boy": 1.86, "w": [[0, 0.62, 4.25]], "q": sr, "set": "bakkal80", "gor": SRGOR, "golgeYok": True,
      "yansima": {"cam": CAM, "opak": [[0, 0.1]], "bulanik": 4.0}},   # normal yansıma: çok soluk, yüzsüz,
@@ -570,10 +577,10 @@ plan("S16", Z["SISE"], kam=[K2(Z["SISE"], *C16)], elde=0.25, kisiBlur={"E": [[0,
 CE17 = cerb(EBZ, 2700, 0 + 180 + 180 - 20, fov=40, yuzY=760, kamY=1.12)
 plan("S17", Z["AMP"], kam=[K2(Z["AMP"], *CE17)], elde=0.2)
 # 18: karanlık dizisi: sabit, kıpırtısız; Ece sağda, Sabri'nin başı soldan karanlıkta yaklaşır
-C18 = B((0.72, 1.52, 1.25), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=40, yuzY=700)
+C18 = B((0.72, 1.52, 1.25), [ebas(EBZ), (1.02, 1.8, 2.98), (0.82, 1.68, 2.8)], fov=40, yuzY=700, pay=0.14)   # tüm yanış konumları kadrajda
 plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18), K2(R3(Z["S3_01"] - 0.05), C18[0], C18[1], C18[2] + 0.1, *C18[3:])], elde=0.0)   # karanlıkta ağır itme
 # 19-20: sıkı iki kişilik (baş yüzünün dibinde) + "Açayım mı ablam?"
-C19 = B((0.66, 1.55, 1.95), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=32, yuzY=720)
+C19 = (C18[0], C18[1], C18[2] + 0.1, *C18[3:])   # sıkı plan başı ölçek sınırında kaybediyordu: S18 ekseninde biraz daha yakın
 plan("S19", R3(Z["S3_01"] - 0.05), kam=[K2(Z["S3_01"] - 0.05, *C19), K2(Z["NORMAL"], C19[0], C19[1], C19[2] + 0.04, *C19[3:])], elde=0.2, sars=[[Z["S3_01"] - 0.05, 0], [Z["S3_01"], 0.6], [Z["S3_01"] + 0.4, 0]])
 # 21: geniş, yandan-önden: Sabri tezgâhta şişeyi açar
 C21 = B((2.2, 1.5, 0.55), [ebas(EBZ), sbas(SB1), (0.85, 1.0, 2.2)], pay=0.18, yuzY=760, fov_max=72)

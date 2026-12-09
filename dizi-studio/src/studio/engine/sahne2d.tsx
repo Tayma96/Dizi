@@ -141,7 +141,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       return (
         <Tam>
           {de > 0.01 ? <g opacity={de}>
-            <circle cx={x} cy={y} r={9 * s} fill="#2a1a10" />
+            <circle cx={x} cy={y} r={((kum.r as number) ?? 9) * s} fill="#2a1a10" />
             <path d={`M ${x - 12 * s} ${y - 3 * s} l ${4 * s} ${-6 * s} l ${5 * s} ${3 * s} l ${6 * s} ${-5 * s} l ${4 * s} ${7 * s} l ${6 * s} ${2 * s}`} stroke="#5a4a3a" strokeWidth={2 * s} fill="none" />
           </g> : null}
           {ak > 0.01 ? <KumSizinti x={x} y={y + 6 * s} boy={((kum.boy as number) ?? 420) * s} s={s} u={ak} t={T} /> : null}
@@ -149,7 +149,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       );
     } : undefined;
     const ys: Prm | undefined = o.yansima;
-    let d = c.d(w[0], 1.0, w[1]) + ((o.dEk as number) ?? 0);
+    let d = c.d(w[0], 1.0, w[1]) + (Array.isArray(o.dEk) ? kf1(o.dEk, T, 0) : ((o.dEk as number) ?? 0));   // dEk: sayı ya da [[T, ek]]
     let kirp: string | undefined;
     let opak = 1;
     let filt: string | undefined;
@@ -173,7 +173,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
         <div key={o.ad} style={{ position: "absolute", inset: 0, clipPath: kirp, opacity: opak, filter: filt }}>
           <Karakter3D k={k} W={W} H={H} t={T} f={f} fps={fps} t0={0} id={o.id} w={w} q={q} boy={boy}
             hazir={KH.hazir} isik={o.isik} pus={ys ? false : KH.pus ?? false} golge={ys || o.golgeYok ? false : KH.golge(w)} anahtarDunya={KH.anahtar(w)} pusId={`s2p_${o.ad}`}
-            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} />
+            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} ekleUstte={!!o.kum} />
         </div>
       ),
     });
