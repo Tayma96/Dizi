@@ -408,6 +408,15 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
 - **Telefon:** b12 `Telefon` (`kind: b12_acil`, mod "telefon").
   - `p.akis`: dikey video akışı (akis2d): `videolar[{tur: araba|villa|cati|halka|kuyu|cocuk|dans, ...}]`, `kay` (kaydırma), `kayDuz`, `hiz` (hız çizgisi).
   - Akıştaki videolara özel anahtarlar: kuyu videoda `yak/don/goz/egik/bozul/kol/sur`, çocuk videoda `bak/kac`, araba videoda `alarm`, ayrıca `bacak`.
+  - **Dikişte sıkışma (kuyu videosu, `sur` açıkken):**
+    - `sikis [[T,0/1]]`: kız videonun alt kenarına tutunur. Tüm videoların üstünde çizilir; kaydırma gövdeyi yukarı iter, eller ekranın alt kenarında kalır.
+    - `sikisG [[T,0..1]]`: tutuş (0 = bırakır, video ile gider).
+    - `acG`: acı titremesi (çene/dişler).
+    - `agiz`: ağız açıklığı (repliğin ağız işaretlerinden; `b18.py agiz_kf`).
+    - `sark`, `sacDag`, `cene`, `dis`, `goz`.
+    - Kollar iki kemiklidir (Sur `elY`): boyunu aşınca gerilip incelir (≥0,45). Dikiş (`sinir`) kolları koyu bantla ezer, iki yanda deri kabarır.
+    - Ölçek `surYak` (0 → s 6,5; 1 → s 11). Okunurluk için ~0,3 kullanılır; kız ekranın alt üçte birinde kalır.
+  - Halka videosu: `oran` (varsayılan 0,72: halka çapı / ekran genişliği).
   - `p.elA: true`: anatomik POV eller (`engine/telefonEl.tsx`: `IsaretEl`, `TutanEl`, `isaretGeom`).
   - Diğerleri: `p.parmak [[T,x,y]]`, `p.temas`, `p.oje`, `p.telSaat`.
 - **Cam ve kız (`engine/telkiz2d.tsx`):**
@@ -416,6 +425,14 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
   - `sacGer` (+`sacGerX`): saç tutamı üst kenara sıkışır.
   - `bacakSik` (+`bacakSikX/S`): bacak alt kenara takılır.
   - `p.yansima`: kararan ekranda Ece ve TV yansır.
+- **TV'den baş aşağı çıkış (`engine/halka2d.tsx` `kuyuKizDugum`, market yan seti `p.kuyuKiz`):**
+  - `cik`: 0..0,25 eller kenara gelir, 0,25..0,6 baş/saç sarkar, 0,6..1 omuzlar sırayla bele kadar.
+  - `omuz [[T,-1..1]]`: hangi omuz önde.
+  - `dus`: 0..0,3 denge kaybı, 0,3..1 ivmeli düşüş; düşerken `yer` X'ine savrulur.
+  - `yer [X,Z,yaw]`: yerde yüzüstü.
+  - `kavrar`, `kipir`, `belEl` (el bele).
+  - Gövde boyu sabittir (uzamaz). Ekranın içindeki kısım cam kesmesiyle görünür. Cam kesmesi düzlem yaklaşımıdır: çok yakın ve çok alçak açıda değil, uzak/uzun lensle çekilir.
+- **Altyazı konumu:** `altyazi: "alt"` (vuruş ya da sahne) taşan (`tasma`) replikte de geçerli.
 - **Kız çizimi (`engine/kuyukiz2d.tsx`):** `KuyuKiz` pozları `ayak | sur | asil | yat`. `goz` saç yarığından tek göz gösterir (`Sac.aralikX`). `KuyuBacak` tek bacaktır.
 - **Su (`engine/su2d.tsx`, market yan seti):** `su724{kaynak, yer, damlalar, golcuk, iz, yansit, ekran, sicra}`: TV'den damla, gölcük, TV yansıması.
 - **Altyazı:** line vuruşunda `biriktir: true` olunca kelimeler ses anında eklenir.

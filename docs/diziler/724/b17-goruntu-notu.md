@@ -1,5 +1,56 @@
 # B17 "Kaydırma" (724-18): görüntü yönetmeni notu (9 Aralık 2026)
 
+## v2: kullanıcı düzeltmesi (9 Aralık 2026) — bu bölüm geçerli; aşağıdaki v1 notu tarihçedir
+Kullanıcı: "Çok yapmacık olmuş, daha doğal olsun be, Samara'nın da telefonda sıkıştığı hiç anlaşılmıyor ki, alakasız olmuş oralar çok fazla, bi de Ece'ye çok fazla dönmüş kamera, o parmağını silme sahnesi de kötü onu kaldır anlaşılmıyor. TV'den düşme sahnesi de kötü. Teldeki halka da çok küçük."
+Video: `bolumler/724-18.mp4` (70,0 sn, −14 LUFS). Sesler değişmedi (`public/voice/724-18-ses`). ElevenLabs kredisi harcanmadı.
+
+- **Kurgu, ana anlatı telefon:** Ece'ye yalnız 6 kez kesiliyor: açılış (V_01-V_03), "Yeter be kadın!", "Lan!", "Hihi... Sürtük seni!", TV'yi fark etme (5a-5c) ve final. V_04 ile V_05 telefon planının üstünde ses olarak duyuluyor. Çekim sayısı 38'den 27'ye indi.
+- **Doğallık:**
+  - Ece'nin baş eğimi en çok 3-4°, öne atılması en çok 5°. Tepki önce gözde (gozSok, gozKis), sonra yüzde.
+  - Tek göz kırpma, burundan nefes, kıkırdarken omuzlar ±1,2°.
+  - "Lan!": gözler açılır (0-2 kare), baş geri (3-6), el telefondan çekilir (6-10).
+- **Kaldırılanlar (kullanıcı isteği ya da okunmadığı için):**
+  - parmağı silme;
+  - dudak ısırma ara kesmesi, 2a tiksinme ve 2c "âşık" ara kesmeleri, "Ece donmuş" ara kesmesi, 4a "iki elle tutar" kesmesi;
+  - üst kenarda asılı Samara, el silkeleme, kopan saç tutamı (`sacGer`), alt kenara takılan bacak (`bacakSik`);
+  - çocuğun tepkisi, araba alarmı ve dörtlüler, hız çizgisi;
+  - Ece'nin tezgâha kalçasıyla çarpması.
+- **Sıkışma, tek fiziksel fikir (telefonun alt yarısı, kesmesiz tek plan, zoom 1,4-1,56):**
+  - "Lan!"dan sonra el suya geri girer (sıçrama). Poz değişimi VHS yırtılmasının içinde olur ve Samara emekleyerek videonun alt kenarına atılıp iki eliyle kenarı kavrar.
+  - Ece başparmağıyla kızın üstünden kaydırır. Video (ve kızın gövdesi) yukarı gider, eller ekranın alt kenarında kalır. İki video arasındaki dikiş kollarını ezer (koyu bant, iki yanda deri kabarması), kollar gerilip incelir, saç dikişin üstünden alttaki parlak dans videosuna sarkar.
+  - Akış her seferinde lastik gibi biraz geri gelir. "Hıkk" ilk ezilmede, dört "Hıaa!" her biri daha sert. Parmak içerikle birlikte gider; kaydırma ve çekiş aynı hareket (neden-sonuç).
+  - Bu planda altyazı telefonun altına iner (`altyazi: "alt"`), eller ve dikiş kapanmaz.
+  - "Sürtük seni"den sonra başparmak yavaşça kalkar (sahte kaydırma). Samara parmağa bakar, irkilir, bırakır; akış onu yukarı süpürür. Dans videosu bir an oynar, sonra ekran kendiliğinden kararır ve yansımada TV açılır.
+- **Halka (telefonda):** halka ekran genişliğinin %72'si (eskiden %30).
+- **TV'den çıkış, yeniden (filmdeki gibi yavaş, baş aşağı):**
+  - Eller ekrandan çıkıp alt kenara gelir, saç kenardan dökülür. Baş ve saç sarkar, omuzlar sırayla (sol, sağ) çıkar, gövde beline kadar çıkar ve kollar sarkar.
+  - Çerçeve çatırdar, ağırlık öne kayar (0,45 sn), sonra serbest düşüş: baş aşağı, bacaklar TV'den çıkar ve yattığı yere doğru savrulur. Yüzüstü "pat" (ses + sarsıntı 0,32).
+  - 0,95 sn sessizlik (ortam 0,1'e iner), sonra "Ahh, belimm!" ile eli beline gider.
+  - Planlar: alçak açı (eller, baş) → yakın açı (omuzlar, bel) → tezgâhın arkasından geniş yan plan (TV ve döşeme aynı karede; tezgâh önünden döşeme görünmüyordu) → yandan alçak plan (yerde yüzüstü Samara, yanında Ece).
+- **Yeni doğaçlamalar (v2):**
+  - Samara alt kenara tutunur; dikişte ezilen kollar, saçı alttaki dans videosuna sarkar; akış lastik gibi geri gelir.
+  - Sahte kaydırmada parmağa bakar, bırakır, akış onu süpürür; ekran kendiliğinden kararır.
+  - Çerçeve çatırdayınca düşer. "Ahh, belimm!"den önce bir an tam sessizlik.
+  - Ece TV'den çıkış sırasında yavaşça bir adım geri atar.
+- **Motor (genel):** bkz. `docs/uretim-rehberi.md` "Telefon akışı ve ekrandan çıkan kız".
+  - `KuyuSurKiz` + `sikis/sikisG/acG/agiz/sark`: dikişte sıkışma, iki kemikli kol, gerilme/incelme, dikiş ezilmesi.
+  - `HalkaVideo.oran`.
+  - `kuyuKizDugum`: baş aşağı çıkış (`cik` evreleri, `omuz`, sabit gövde boyu, düşüşte `yer`e savrulma).
+  - Altyazı `altyazi: "alt"` artık taşan (`tasma`) vuruşta da çalışıyor.
+- **Kontak kareleri (`dizi-studio/out/b18k/`):**
+  - `v2b.jpg`, `v2c.jpg`: sıkışma; halka boyu ve çıkış.
+  - `v2e.jpg` … `v2h.jpg`: düşüş ve yerde.
+  - `v2i.jpg`: tüm bölüm.
+  - `v2j.jpg`: açılış, ağız görünür.
+- **Kalan riskler:**
+  - Dikişteki gerilme, kolları en çok ~1,6 kat uzatıyor (kauçuk komedisi). Kullanıcı daha gerçekçi isterse `PEAK` değerleri düşürülür.
+  - 5. sahne kasıtlı karanlık.
+  - Düşüşte bacaklar kısa bir an TV düzleminin perspektif yaklaşımıyla çiziliyor; çok yakın alçak açıda cam kesmesi TV çerçevesinden birkaç piksel taşabiliyor. Bu yüzden plan uzak/uzun lensle kuruldu.
+
+---
+
+# v1 notu (tarihçe)
+
 Üretici: `dizi-studio/tools/b18.py` (yalnız bu bölüme ait zaman çizelgesi ve çekim listesi). Ses türetici: `tools/b18_ses.py`.
 Çıktı: `public/episodes/724-18.json` + `public/voice/724-18/manifest.json`. Video: `bolumler/724-18.mp4` (77,3 sn, −14 LUFS).
 2D motor, 3D yok, ElevenLabs kredisi harcanmadı (replik sesleri hazırdı; efektler ücretsiz kütüphaneden türetildi).

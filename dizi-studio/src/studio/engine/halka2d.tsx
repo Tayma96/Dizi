@@ -3,12 +3,13 @@
  *  HalkaYayin: 160×90 birimlik TV içeriği; mod 5 karlı ekran · 6 HALKA (siyah üstünde beyaz ışık halkası) · 7 kuyu (sisli açıklık, taş kuyu,
  *              kız yak 0..1 ile kesik kesik yaklaşır) · 8 kız camda (dev, saç ekranı doldurur). Hepsi gren, tarama, kayan bant, titreme.
  *  kuyuKizDugum(p, tg): Inserts18 "yan" (yanKam) derinlik listesine düğüm. p.kuyuKiz = {
- *     cik [[T,0..1]] (TV alt kenarından çıkış), sark [[T,0..1]], goz [[T,0..1]], dus [[T,0..1]] (düşüş; 1 = yerde),
+ *     cik [[T,0..1]] (TV alt kenarından BAŞ AŞAĞI çıkış: eller kenarı kavrar -> baş/saç sarkar -> omuzlar sırayla -> bele kadar), omuz [[T,-1..1]] (omuz sırası),
+ *     sark [[T,0..1]], goz [[T,0..1]], dus [[T,0..1]] (0..0,3 denge kaybı, sonra ivmeli düşüş; 1 = yerde "yat"),
  *     yer [X, Z, yaw°] (yerde yatış: baş noktası + gövde yönü), nefes, kipir [[T,0..1]], kumanda [[T,0..1]] (düşen kumanda yolu) }
  * ===================================================================================== */
 import React from "react";
 import { random } from "remotion";
-import { KuyuKiz } from "./kuyukiz2d";
+import { KuyuKiz, KuyuBacak, KUYU_RENK } from "./kuyukiz2d";
 import { kf1, type Prm } from "./anahtar";
 import { YAN_TV, yanP } from "../sets/market724yan";
 
@@ -119,19 +120,45 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   const parca: React.ReactNode[] = [];
   let Xd = Xm, Zd = Z - 0.03;
   if (dus < 0.999) {
-    // ekrandan çıkış (TV düzleminden öne doğru) + düşüş: önce öne devrilir, sonra serbest düşer
-    const one = 0.22 * cik;
-    const a = dus < 0.35 ? (dus / 0.35) * 40 : 40 + ((dus - 0.35) / 0.65) * 70;
-    const yd = Y0 - (dus < 0.25 ? 0 : (Y0 - 0.2) * Math.pow((dus - 0.25) / 0.75, 2));
-    Xd = Xm + (hx - Xm) * dus; Zd = (Z - 0.03 - one) + (hz - (Z - 0.03 - one)) * dus;
-    const o: V3 = [Xd, yd, Zd];
+    // B17 v2 (kullanıcı düzeltmesi "TV'den düşme kötü"): filmdeki gibi BAŞ AŞAĞI çıkış, TV düzleminde (yerel birim 1 cm, +y aşağı, orijin alt kenar ortası).
+    //  cik 0..0.25: eller ekrandan çıkar, alt kenarı kavrar · 0.25..0.6: baş ve saç kenardan aşağı sarkar (eller kenarda, dirsekler dışa)
+    //  0.6..1: omuzlar sırayla (q.omuz [[T,-1..1]]) çıkar, eller kenarı bırakıp duvardan aşağı sarkar, gövde BELİNE kadar çıkar.
+    //  dus 0..0.3: ağırlık öne kayar (kısa duraksama) · 0.3..1: yerçekimiyle düşer (bacaklar TV'den çıkar), yere değince "yat".
+    //  Kesme düzlemi: kenarın ALTI tam görünür, üstü yalnız ekran dikdörtgeninde (camın içinden) görünür.
+    const sc = 0.92;
+    const hw = ((X1 - X0) / 2) * 100, sh = (YAN_TV.Y1 - Y0) * 100;
+    const c1 = cl(cik / 0.25), c2 = cl((cik - 0.25) / 0.35), c3 = cl((cik - 0.6) / 0.4);
+    const sst = (x: number) => x * x * (3 - 2 * x);
+    const dd = cl((dus - 0.3) / 0.7);
+    const Ty0 = -14 + 14 * sst(c1) + 24 * sst(c2) + 46 * sst(c3);          // gövdenin kayması (el çizgisi = Ty)
+    const yer = Y0 * 100;                                                  // döşeme (düzlemde)
+    const Ty = Ty0 + dus * 4 + (yer - 34 - Ty0) * dd * dd;                 // düşüş: ivmeli
+    const omuz = kf1(q.omuz, tg, 0);
+    const tutK = 1 - sst(c3);                                              // eller kenarı bırakır
+    const elY = ((2 - Ty) / sc + 1) * tutK * (1 - dd);                     // eller kenarda (yerel)
+    const xs = omuz * 3 * (1 - c3 * 0.5);
+    const cid = "tvkC";
     parca.push(
-      <g key="sur" transform={duzlem(o, [1, 0, 0], [0, -1, 0])}>
-        <g transform={`rotate(${a}) scale(${1 + 0.25 * cik})`}>
-          <KuyuKiz poz="sur" t={tg} cik={dus > 0.01 ? 1 : cik} sark={kf1(q.sark, tg, 0)} goz={kf1(q.goz, tg, 0)} damla={1} kipir={kf1(q.kavrar, tg, 0)} sacDag={dus > 0.3 ? dus : 0} ad="tvk" />
-        </g>
+      <g key="sur" transform={duzlem([Xm, Y0, Z - 0.03 - 0.05 * dd], [1, 0, 0], [0, -1, 0])}>
+        <defs><clipPath id={cid}><rect x={-400} y={0} width={800} height={600} /><rect x={-hw} y={-sh} width={hw * 2} height={sh + 1} /></clipPath></defs>
+        <g clipPath={`url(#${cid})`}><g transform={`translate(${((hx - Xm) * 100 * dd * dd).toFixed(2)} 0)`}>
+          {/* gövde (gecelik) kenardan omuzlara; düşerken bacaklar da çıkar; düşerken yatacağı yere (yer X) doğru savrulur */}
+          {(() => {
+            // gövde boyu SABİT (omuz -> kalça 55 cm): ekranın içindeki kısmı cam kesmesiyle görünür; düşerken gövde ve bacaklar birlikte iner (uzamaz)
+            const alt = Ty + sc * -31, ust = alt - 55;
+            return <g>
+              <path d={`M${xs - 15},${alt} Q${xs - 18},${(alt + ust) / 2} -14,${ust} L14,${ust} Q${xs + 18},${(alt + ust) / 2} ${xs + 15},${alt} Z`} fill={KUYU_RENK.GEC} stroke={KUYU_RENK.O} strokeWidth={0.8} />
+              <path d={`M${xs - 6},${alt - 4} Q${xs - 4},${(alt + ust) / 2} -5,${ust} M${xs + 7},${alt - 6} Q${xs + 9},${(alt + ust) / 2} 6,${ust}`} stroke="#8c8a82" strokeWidth={1.2} fill="none" opacity={0.6} />
+              {dd > 0.02 ? [-1, 1].map((k) => <g key={k} transform={`translate(${k * 7} ${ust + 2}) rotate(${180 + k * 6})`}><KuyuBacak t={tg} kiv={10 + 20 * dd} kipir={1} sal={0.2} ad={`tvb${k}`} /></g>) : null}
+            </g>;
+          })()}
+          <g transform={`translate(${xs} ${Ty}) rotate(${omuz * 6 * (1 - c3)}) scale(${sc})`}>
+            <KuyuKiz poz="sur" t={tg} cik={1} sark={kf1(q.sark, tg, 0.6)} goz={kf1(q.goz, tg, 0)} damla={1} kipir={kf1(q.kavrar, tg, 0) + dd} sacDag={dd} elY={elY} ad="tvk" />
+          </g>
+        </g></g>
       </g>,
     );
+    Xd = Xm + (hx - Xm) * dd * dd; Zd = Z - 0.03;
   } else {
     const yr = (yaw * Math.PI) / 180;
     const u: V3 = [Math.cos(yr), 0, Math.sin(yr)], v: V3 = [-Math.sin(yr), 0, Math.cos(yr)];

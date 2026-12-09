@@ -546,7 +546,7 @@ const SceneView: React.FC<{ ts: TScene; colors: Record<string, string> }> = ({ t
         const lb = b.beat as Extract<Beat, { type: "line" }>;
         return (
           <Sequence key={`tasma${b.index}`} from={b.from} durationInFrames={d} layout="none">
-            <KaraokeSubtitle tb={{ ...b, dur: d }} speakerName={lb.label !== undefined ? lb.label || undefined : castById(lb.who).name} speakerColor={colors[lb.who]} alt={(scene as { altyazi?: string }).altyazi === "alt"} />
+            <KaraokeSubtitle tb={{ ...b, dur: d }} speakerName={lb.label !== undefined ? lb.label || undefined : castById(lb.who).name} speakerColor={colors[lb.who]} alt={(lb as { altyazi?: string }).altyazi === "alt" || (scene as { altyazi?: string }).altyazi === "alt"} />
           </Sequence>
         );
       })}

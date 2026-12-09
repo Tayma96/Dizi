@@ -29,6 +29,8 @@ export type KuyuKizProps = {
   poz: KuyuPoz; t: number; adim?: number; egik?: number; kolR?: number; kolL?: number; cik?: number; sark?: number; goz?: number; nefes?: number; kipir?: number; ad?: string;
   cene?: number; agiz?: number; dis?: number; sacDag?: number; damla?: number; emek?: number; emekG?: number;
   kivR?: number; kivL?: number; bas?: number; ufle?: number; siper?: number; gerR?: number; gerL?: number; govdeSon?: number; belEl?: number;
+  /** Sur: elY eller gövdeye göre aşağı (+) / yukarı (−) (yerel birim; eller bir kenarı tutarken gövde kayar), sinir: dikiş çizgisi (yerel y; kolları ve saçı ezer), sinirG ezme gücü 0..1 */
+  elY?: number; sinir?: number; sinirG?: number;
 };
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -180,7 +182,7 @@ const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 
 };
 
 // ------------------------------------------------------------------------------- EMEKLEME / EKRANDAN ÇIKIŞ (önden)
-const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, agiz = 0, dis = 0, sacDag = 0, damla = 0, emek = 0, emekG = 0, kipir = 0, ad = "ks" }) => {
+const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, agiz = 0, dis = 0, sacDag = 0, damla = 0, emek = 0, emekG = 0, kipir = 0, elY = 0, sinir, sinirG = 1, ad = "ks" }) => {
   const c = cl(cik);
   const H = 64;
   const esik = -H * c;
@@ -188,8 +190,19 @@ const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, 
   // sürünme döngüsü: sağ/sol dirsek sırayla öne atılır, omuzlar kayar, baş sallanır
   const e1 = Math.sin(emek * Math.PI * 2) * emekG, e2 = Math.sin(emek * Math.PI * 2 + Math.PI) * emekG;
   const omR: [number, number] = [-17 + e1 * 1.5, -31 + nef + e1 * 2], omL: [number, number] = [17 + e2 * 1.5, -31 + nef + e2 * 2];
-  const elR: [number, number] = [-25 - e1 * 2, -1 + Math.max(0, e1) * -4], elL: [number, number] = [25 + e2 * 2, -1 + Math.max(0, e2) * -4];
-  const dR: [number, number] = [-34 - e1 * 2, -18 - sark * 6 + e1 * 3], dL: [number, number] = [34 + e2 * 2, -18 - sark * 6 + e2 * 3];
+  const elR: [number, number] = [-25 - e1 * 2, -1 + Math.max(0, e1) * -4 + elY], elL: [number, number] = [25 + e2 * 2, -1 + Math.max(0, e2) * -4 + elY];
+  // dirsek: elY yokken klasik poz; elY varken iki kemikli çözüm (kol boyu sabit, dirsek dışa); kol boyunu aşarsa kol GERİLİR (incelir)
+  const dirsek = (S: [number, number], E: [number, number], yon: number, d0: [number, number]): [[number, number], number] => {
+    if (Math.abs(elY) < 0.5) return [d0, 1];
+    const l1 = 21, l2 = 19, dx = E[0] - S[0], dy = E[1] - S[1], d = Math.hypot(dx, dy) || 1;
+    if (d >= l1 + l2 - 0.5) return [[S[0] + dx * 0.53 + yon * 1.2, S[1] + dy * 0.53], cl((l1 + l2) / d, 0.45, 1)];
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    const mx = S[0] + (dx * a) / d, my = S[1] + (dy * a) / d;
+    const nx = -dy / d, ny = dx / d, sg = nx * yon >= 0 ? 1 : -1;
+    return [[mx + nx * hh * sg, my + ny * hh * sg], 1];
+  };
+  const [dR, gR] = dirsek(omR, elR, -1, [-34 - e1 * 2, -18 - sark * 6 + e1 * 3]);
+  const [dL, gL] = dirsek(omL, elL, 1, [34 + e2 * 2, -18 - sark * 6 + e2 * 3]);
   const bas: [number, number] = [(e1 - e2) * 1.2, -21 + sark * 4];
   const id = `kkc${ad}`;
   const acik = Math.max(goz, cene);
@@ -198,8 +211,8 @@ const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, 
       <defs><clipPath id={id}><rect x={-90} y={esik} width={180} height={220} /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {c > 0.75 ? <g opacity={cl((c - 0.75) * 4)}><path d={`M-19,-30 Q-13,-42 0,-43 Q13,-42 19,-30 Q0,-27 -19,-30 Z`} fill={GEC_G} stroke={O} strokeWidth={0.8} /><path d="M-9,-38 Q-4,-34 -7,-30 M8,-40 Q11,-35 7,-31" fill="none" stroke={GEC_K} strokeWidth={1.2} opacity={0.7} /></g> : null}
-        <Kol a={omR} b={dR} c={elR} k={3.2} />
-        <Kol a={omL} b={dL} c={elL} k={3.2} />
+        <Kol a={omR} b={dR} c={elR} k={3.2 * (0.55 + 0.45 * gR)} />
+        <Kol a={omL} b={dL} c={elL} k={3.2 * (0.55 + 0.45 * gL)} />
         <ellipse cx={bas[0]} cy={bas[1]} rx={10} ry={11.5} fill={TEN_G} />
         <ellipse cx={bas[0]} cy={bas[1] - 4} rx={11.5} ry={10} fill={SAC} />
         {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
@@ -210,6 +223,23 @@ const Sur: React.FC<KuyuKizProps> = ({ t, cik = 1, sark = 0, goz = 0, cene = 0, 
         <El x={elL[0]} y={elL[1] - 6} aci={-6 - sark * 10} kiv={0.05 + kipir * 0.12 * (0.5 + 0.5 * Math.sin(t * 4.7 + 1.9))} />
       </g>
       {sark > 0.01 && c > 0.3 ? <g opacity={cl((c - 0.3) * 3)}><Sac x={bas[0]} y={-1} gen={26} boy={8} t={t} n={26} tohum={`${ad}k`} uzat={sark * 60} on dag={sacDag} /></g> : null}
+      {/* dikiş (iki video arasındaki kayan sınır) kolları ve saçı ezer: koyu bant, çizginin iki yanında kabarma, ezik parlaklık */}
+      {sinir !== undefined && sinirG > 0.01 ? <g opacity={sinirG}>
+        {[elR, elL].map((E, i) => {
+          const S = i ? omL : omR, D = i ? dL : dR;
+          // kolun dikişi kestiği nokta (dirsek->el ya da omuz->dirsek parçası)
+          const kes = (P: [number, number], Q: [number, number]) => (P[1] - sinir) * (Q[1] - sinir) <= 0 && P[1] !== Q[1] ? P[0] + ((sinir - P[1]) / (Q[1] - P[1])) * (Q[0] - P[0]) : null;
+          const x = kes(D, E) ?? kes(S, D);
+          if (x === null) return null;
+          return <g key={i}>
+            <ellipse cx={x} cy={sinir - 1.6} rx={3.6} ry={1.4} fill={TEN} stroke={O} strokeWidth={0.4} />
+            <ellipse cx={x} cy={sinir + 1.6} rx={3.6} ry={1.4} fill={TEN} stroke={O} strokeWidth={0.4} />
+            <path d={`M${x - 3},${sinir - 1.2} Q${x},${sinir - 0.4} ${x + 3},${sinir - 1.2}`} stroke={TEN_K} strokeWidth={0.5} fill="none" />
+          </g>;
+        })}
+        <rect x={-60} y={sinir - 0.55} width={120} height={1.1} fill="#050607" opacity={0.9} />
+        <rect x={-60} y={sinir - 1.3} width={120} height={0.5} fill="#ffffff" opacity={0.25} />
+      </g> : null}
       <Damlalar uclar={[[bas[0] - 9, 6 + sark * 50], [bas[0] + 2, 9 + sark * 58], [bas[0] + 11, 5 + sark * 46], [-27, 8], [27, 9]]} t={t} tohum={ad} g={damla} boy={45} />
     </g>
   );

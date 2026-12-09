@@ -148,6 +148,24 @@ const Koridor: React.FC<{ w: number; h: number; t: number; f: number; yak: numbe
 };
 
 
+/** kuyu videosundaki emekleyen kız (sur). Video katmanında ya da (v.sikis açıkken) tüm videoların ÜSTÜNDE çizilir:
+ *  B17 sıkışma: kız alt kenarı tutar; video yukarı kaydıkça (d = (kay - i)·h) gövde videoyla gider, eller ekranın alt kenarında kalır,
+ *  kollar uzar/gerilir; videonun alt sınırı (dikiş) kollarını ve saçını ezer. v.sikisG [[T,0..1]] tutunma (1 tam, 0 bıraktı). */
+const KuyuSurKiz: React.FC<{ w: number; h: number; t: number; tg: number; v: Prm; i: number; d?: number }> = ({ w, h, t, tg, v, i, d = 0 }) => {
+  const don = kf1(v.don, tg, 0) > 0.5;
+  const tk = don ? 0 : Math.floor(t * 7.5) / 7.5;
+  const s = 6.5 + 4.5 * kf1(v.surYak, tg, 0);
+  const tut = cl(kf1(v.sikisG, tg, 1));
+  const elY = (d * tut) / s;                                          // eller alt kenarda kalır
+  const sinir = (h - h * 0.985) / s;                                  // videonun alt kenarı (kızın yerelinde sabit)
+  const acG = kf1(v.acG, tg, 0);                                      // acı: kıvranma (kesik titreme)
+  const tit = acG > 0.01 ? Math.sin(tg * 31) * 0.8 * acG : 0;
+  return <g transform={`translate(${w / 2 + tit * 4} ${h * 0.985}) scale(${s})`}>
+    <KuyuKiz poz="sur" t={tk} cik={1} emek={d > 2 ? 0.25 : (tk * 1.25) % 1} emekG={d > 2 ? 0.4 : 1} cene={Math.max(kf1(v.cene, tg, 0), acG)} dis={Math.max(kf1(v.dis, tg, 0), acG)} agiz={kf1(v.agiz, tg, 0)}
+      sacDag={kf1(v.sacDag, tg, 0)} sark={kf1(v.sark, tg, 0.25)} damla={1} kipir={1} elY={elY} sinir={d > 2 ? sinir : undefined} sinirG={cl(d / 60)} goz={kf1(v.goz, tg, 0)} ad={`kvs${i}`} />
+  </g>;
+};
+
 /** dikey VHS kuyu videosu: kız sürekli değil KESİK KESİK (8 kare/sn) ilerler; yaklaştıkça bozulma artar; donunca saç da durur (çimen sallanmaya devam eder) */
 const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: number; v: Prm; i: number }> = ({ w, h, t, tg, f, v, i }) => {
   const don = kf1(v.don, tg, 0) > 0.5;
@@ -188,9 +206,7 @@ const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: numb
         {/* sis bandı */}
         <rect y={hz - 110} width={w} height={220} fill={`url(#kvS${i})`} />
         {/* kız: v.sur [[T,0|1]] açıkken videonun alt kenarına doğru dirsekleri üstünde sürünür (v.surYak büyür, v.cene/dis çene ve dişler) */}
-        {kf1(v.sur, tg, 0) > 0.5 ? <g transform={`translate(${w / 2} ${h * 0.985}) scale(${6.5 + 4.5 * kf1(v.surYak, tg, 0)})`}>
-          <KuyuKiz poz="sur" t={tk} cik={1} emek={(tk * 1.25) % 1} emekG={1} cene={kf1(v.cene, tg, 0)} dis={kf1(v.dis, tg, 0)} sacDag={kf1(v.sacDag, tg, 0)} sark={0.25} damla={1} kipir={1} ad={`kvs${i}`} />
-        </g> : <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
+        {kf1(v.sur, tg, 0) > 0.5 ? (kf1(v.sikis, tg, 0) > 0.5 ? null : <KuyuSurKiz w={w} h={h} t={t} tg={tg} v={v} i={i} />) : <g transform={`translate(${w / 2 + (1 - yk) * 8} ${ay}) scale(${s})`}>
           <ellipse cx={0} cy={0} rx={26} ry={4} fill="#000" opacity={0.25} />
           <KuyuKiz poz="ayak" t={don ? 3.3 : tk} adim={don ? 0.25 : (tk * 0.62) % 1} egik={egik} kolR={kf1(v.kol, tg, 0.04)} kolL={kf1(v.kol, tg, 0.04)} goz={kf1(v.goz, tg, 0)} cene={kf1(v.cene, tg, 0)} damla={1} ad={`kv${i}`} />
         </g>}
@@ -214,12 +230,13 @@ const KuyuVideo: React.FC<{ w: number; h: number; t: number; tg: number; f: numb
 };
 
 /** yatay eski kayıt (siyah bantlı): ortada titreyen beyaz halka */
-const HalkaVideo: React.FC<{ w: number; h: number; t: number; f: number; i: number }> = ({ w, h, t, f, i }) => {
-  const sc = w / 160, vy = h * 0.42 - 45 * sc;
+const HalkaVideo: React.FC<{ w: number; h: number; t: number; f: number; i: number; oran?: number }> = ({ w, h, t, f, i, oran = 0.72 }) => {
+  // halka çapı ekran genişliğinin `oran`ı (B17 kullanıcı düzeltmesi: telefonda halka çok küçüktü; 0,3 -> 0,72)
+  const sc = (w * oran) / 48, vy = h * 0.42 - 45 * sc, vx = w / 2 - 80 * sc;
   return (
     <g>
       <rect width={w} height={h} fill="#020203" />
-      <g transform={`translate(0 ${vy}) scale(${sc})`}><HalkaYayin mod={6} tt={t} f={f} uid={`ak${i}`} /></g>
+      <g transform={`translate(${vx} ${vy}) scale(${sc})`}><HalkaYayin mod={6} tt={t} f={f} uid={`ak${i}`} /></g>
       {new Array(50).fill(0).map((_, k) => <rect key={k} x={random(`ahx${f}_${k}`) * w} y={random(`ahy${f}_${k}`) * h} width={3} height={2} fill="#fff" opacity={0.12} />)}
     </g>
   );
@@ -282,7 +299,7 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
       : v.tur === "villa" ? <Villa w={w} h={h} t={tt} />
       : v.tur === "dans" ? <Dans w={w} h={h} t={tt} />
       : v.tur === "kuyu" ? <KuyuVideo w={w} h={h} t={tt} tg={t} f={f} v={v as unknown as Prm} i={i} />
-      : v.tur === "halka" ? <HalkaVideo w={w} h={h} t={tt} f={f} i={i} />
+      : v.tur === "halka" ? <HalkaVideo w={w} h={h} t={tt} f={f} i={i} oran={(vv.oran as number | undefined) ?? 0.72} />
       : v.tur === "cocuk" ? <CocukVideo w={w} h={h} t={tt} tg={t} v={v as unknown as Prm} i={i} />
       : <Koridor w={w} h={h} t={t} f={f} yak={yak} cam={cam} />;
   };
@@ -295,6 +312,13 @@ export const AkisEkran: React.FC<{ w: number; h: number; t: number; f: number; a
       {[i0, i0 + 1].filter((i) => i >= 0 && i < vids.length).map((i) => (
         <g key={i} transform={`translate(0 ${(i - kay) * h})`}>{ciz(vids[i], i)}{vids[i].tur === "koridor" && cam > 0.5 ? null : ui(vids[i], i)}</g>
       ))}
+      {/* B17 sıkışma: kuyu videosundaki kız, alt kenarı tutarken bütün videoların üstünde (v.sikis) */}
+      {[i0, i0 + 1].filter((i) => i >= 0 && i < vids.length && vids[i].tur === "kuyu").map((i) => {
+        const vq = vids[i] as unknown as Prm;
+        if (!(kf1(vq.sikis, t, 0) > 0.5 && kf1(vq.sur, t, 0) > 0.5)) return null;
+        const d = Math.max(0, (kay - i) * h);
+        return <g key={`sk${i}`} transform={`translate(0 ${(i - kay) * h})`}><KuyuSurKiz w={w} h={h} t={t + i * 3.1} tg={t} v={vq} i={i} d={d} /></g>;
+      })}
       {/* B17: komşu videoya sarkan bacak (video katmanına bağlı; v.bacak [[T,0..1]], v.bacakX, v.bacakS, v.bacakKiv) */}
       {[i0, i0 + 1].filter((i) => i >= 0 && i < vids.length).map((i) => {
         const vq = vids[i] as unknown as Prm;

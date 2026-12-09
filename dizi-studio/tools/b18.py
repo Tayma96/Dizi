@@ -109,6 +109,9 @@ def konus(r):
 
 
 # ================================================================== ZAMAN ÇİZELGESİ (her olay bir öncekine bağlı)
+# v2 (kullanıcı düzeltmesi, 9 Aralık 2026): "yapmacık, sıkışma anlaşılmıyor, alakasız şeyler çok, Ece'ye çok dönülüyor, parmak silme kötü,
+# TV'den düşme kötü, halka küçük". ANA ANLATI = telefon (Ece'nin eli + akış). Ece'ye yalnız: açılış, "Yeter be kadın!", "Lan!", "Sürtük seni",
+# TV'yi fark etme, final. Sıkışma TEK FİKİR: kız alt kenara tutunur, kaydırma videoyu yukarı iter, iki video arasındaki dikiş kollarını ezer/gerer.
 T = {}
 # SAHNE 1 "Vitrin" · Ece yakın (ilk kare kaydırma anı), üç replik, telefon kameraya döner
 T["SW0"] = 0.05
@@ -118,24 +121,18 @@ at("V_02", T["SW1"] + 0.3)
 T["SW2"] = R3(ve("V_02") + 0.2)
 at("V_03", T["SW2"] + 0.26)
 T["DON1"] = R3(we("V_03", 0) + 0.05)        # "Ooo,"dan sonra telefonu kameraya çevirmeye başlar
-T["C1c"] = R3(ve("V_03") - 0.1)             # hareket üstünde kesme -> TELEFON
-T["SW3"] = R3(T["C1c"] + 0.7)               # çatı -> sarı araba
-T["ISIR"] = R3(T["SW3"] + 0.85)             # Ece dudak ısırır (0,6 sn)
-T["ISIR1"] = R3(T["ISIR"] + 0.6)
-T["SW4"] = R3(T["ISIR1"] + 0.35)            # -> HALKA (neşe kesilir, cızırtı)
-# SAHNE 2 "Daire"
-T["C2a"] = R3(T["SW4"] + 1.05)
-at("V_04", T["C2a"] + 0.12)
-T["C2aT"] = R3(ve("V_04") + 0.1)            # telefon: parmak ucuyla, iğrenerek kaydırır
-T["SW5"] = R3(T["C2aT"] + 0.3)              # -> kuyu uzak
-T["SW6"] = R3(T["SW5"] + 0.3 + 0.9)         # 0,9 sn ekranda; başparmak otomatik geçer -> çocuk
-T["C2c"] = R3(T["SW6"] + 0.3 + 1.0)         # çocuk saçını atar; tepki
-at("V_05", T["C2c"] + 0.18)
-T["C2d"] = R3(ve("V_05") + 0.15)            # telefon: parmak havada, akış KENDİ kayar
-T["OTO"] = R3(T["C2d"] + 0.45)
+T["C1c"] = R3(ve("V_03") - 0.1)             # hareket üstünde kesme -> TELEFON (bundan sonra ana anlatı telefon)
+T["SW3"] = R3(T["C1c"] + 0.75)              # çatı -> sarı araba
+T["SW4"] = R3(T["SW3"] + 1.25)              # -> HALKA (neşe kesilir, cızırtı)
+# SAHNE 2 "Daire" (telefonda; Ece'nin sesi ekran üstüne)
+at("V_04", T["SW4"] + 1.0)
+T["SW5"] = R3(ve("V_04") + 0.1)             # parmak UCUYLA, iğrenerek -> kuyu uzak
+T["SW6"] = R3(T["SW5"] + 1.35)              # başparmak geçer -> çocuk
+at("V_05", T["SW6"] + 0.75)
+T["OTO"] = R3(ve("V_05") + 0.1)             # parmak havada, akış KENDİ kayar
 T["OTO1"] = R3(T["OTO"] + 1.5)
-T["C2dR"] = R3(T["OTO1"] + 0.35)            # Ece: iki yavaş göz kırpma, burundan nefes
-at("V_06", T["C2dR"] + 1.3)
+T["C2dR"] = R3(T["OTO1"] + 0.3)             # Ece: tek yavaş göz kırpma, burundan nefes
+at("V_06", T["C2dR"] + 0.85)
 T["KADIN"] = ws("V_06", 2)                  # vurgu: başparmak sertçe iner
 T["C2dT"] = R3(T["KADIN"] - 0.14)
 # SAHNE 3 "Parmak" (gerçek korku)
@@ -143,8 +140,6 @@ T["SUS"] = R3(we("V_06", 2) + 0.02)         # ses vakumu
 T["CEV"] = R3(T["SUS"] + 0.5)               # baş kesik kesik üç adımda yana
 T["SU"] = R3(T["SUS"] + 2.0)                # cam su olur
 T["ELC"] = R3(T["SU"] + 0.55)               # parmak uçları camdan çıkar
-T["DONUK"] = R3(T["SU"] + 1.35)             # ara kesme: Ece donmuş (0,6 sn)
-T["DONUK1"] = R3(T["DONUK"] + 0.6)
 T["C3c"] = R3(T["SU"] + 3.05)               # ekstrem yakın: parmak
 T["KAV"] = R3(T["C3c"] + 0.15)
 T["KAV1"] = R3(T["KAV"] + 1.05)
@@ -153,52 +148,42 @@ T["GOZ1"] = R3(T["GOZ"] + 0.4)
 T["C3d"] = T["GOZ1"]
 at("P_01", T["C3d"] - 0.1)
 T["LAN"] = ws("P_01", 0)
-T["CEK"] = R3(T["LAN"] + 0.08)              # parmak çekilir (6-10 kare)
+T["CEK"] = R3(T["LAN"] + 0.08)              # parmak çekilir (Ece planında)
 T["C3dT"] = R3(ve("P_01") + 0.05)           # telefon: el boşluğu yoklar
-T["SIL"] = R3(T["C3dT"] + 1.0)              # Ece parmağını yeleğine siler (iki kez)
-# SAHNE 4 "Kaydırma" (ters köşe 1)
-T["C4a"] = R3(T["SIL"] + 1.05)              # iki elle tutar, dişini sıkar
-T["C4aT"] = R3(T["C4a"] + 0.65)
-T["SERT"] = R3(T["C4aT"] + 0.12)            # sert kaydırma
-T["SIKIS"] = R3(T["SERT"] + 0.4)            # parmaklar üst kenarda sıkışır
-at("P_03", T["SIKIS"] - 1.2 + 0.05)         # "hıkk" sesi sıkışmanın üstüne
-T["SILK"] = R3(we("P_03", 0) + 0.05)        # parmaklarını silkeler, geri çeker
-T["C4b"] = R3(T["SILK"] + 0.75)             # sürünme (yürüyen bant)
-T["C4bR"] = R3(T["C4b"] + 1.3)              # Ece zorlanarak sürükler (0,8)
-T["C4bT"] = R3(T["C4bR"] + 0.8)
-T["ASIL"] = R3(T["C4bT"] + 0.75)            # sınıra varır: üst gövdesi asılı
-at("P_02", T["ASIL"] + 0.45)
+T["GERI"] = R3(T["C3dT"] + 0.6)             # el suya geri girer (sıçrama) -> kız videoda emekleyerek alt kenara atılır
+# SAHNE 4 "Kaydırma" (ters köşe 1): tek fiziksel fikir
+T["TUT"] = R3(T["GERI"] + 1.25)             # alt kenarı iki eliyle kavrar
+T["SERT"] = R3(T["TUT"] + 0.45)             # Ece kaydırır: video yukarı, eller kenarda -> parmaklar dikişte ezilir
+at("P_03", T["SERT"] + 0.12 - KELIME["P_03"][0][1] - VF)   # "Hıkk" ezilmenin üstüne
+T["RUB"] = R3(T["SERT"] + 0.55)             # akış lastik gibi geri
+at("P_02", T["RUB"] + 0.95)
 HIT = [ws("P_02", i) for i in range(4)]
-C4c = [(R3(HIT[0] - 0.4), R3(HIT[0] + 0.2)), (R3(HIT[1] - 0.3), R3(HIT[1] + 0.1)), (R3(HIT[2] - 0.25), R3(HIT[2] + 0.05)), (R3(HIT[3] - 0.2), R3(HIT[3]))]   # Ece atılır (R) aralıkları
-T["C4d"] = R3(we("P_02", 3) + 0.45)          # pes: üfleme
-at("P_04", T["C4d"] + 0.9)
-T["DINLE"] = we("P_04", 0)                  # kelimeler arasında Ece'ye kes
-T["DINLE1"] = R3(ws("P_04", 2) - 0.1)
-T["C4e"] = R3(ve("P_04") + 0.15)            # sırıtış
-at("P_05", T["C4e"] + 0.35)
-T["SAHTE"] = R3(L["P_05"] + VF + 0.2)       # sahte kaydırma (telefon)
-T["SAHTE1"] = R3(we("P_05", 0) + 0.12)
-T["C4f"] = R3(ve("P_05") + 0.3)             # geri çekiliş
-T["KARAR"] = R3(T["C4f"] + 1.2)             # ekran kararır: yansıma
-T["TVAC"] = R3(T["KARAR"] + 0.75)           # yansımada TV cızırtıyla açılır
+T["C4d"] = R3(we("P_02", 3) + 0.4)          # bitkin, gerilmiş: soluklanır
+at("P_04", T["C4d"] + 0.45)
+T["C4e"] = R3(ve("P_04") + 0.12)            # Ece: sırıtış (kesme)
+at("P_05", T["C4e"] + 0.3)
+T["SAHTE"] = R3(ve("P_05") + 0.08)          # telefon: başparmak yavaşça kalkar (sahte kaydırma)
+T["BIRAK"] = R3(T["SAHTE"] + 0.6)           # kız irkilir, bırakır: akış onu yukarı süpürür
+T["KARAR"] = R3(T["BIRAK"] + 1.05)          # ekran kendiliğinden kararır: yansıma
+T["TVAC"] = R3(T["KARAR"] + 0.7)            # yansımada TV cızırtıyla açılır
 T["TVHALKA"] = R3(T["TVAC"] + 0.6)
 # SAHNE 5 "Halka" (gerçek korku 2)
 T["C5a"] = R3(T["TVHALKA"] + 0.55)
-T["SONDUR"] = [R3(T["C5a"] + 0.5 + 0.38 * i) for i in range(6)]   # floresanlar tek tek söner
-T["C5b"] = R3(T["C5a"] + 3.0)               # TV alt kenarı: su birikir, düşer
-T["DAMLA"] = [R3(T["C5b"] + d) for d in (0.35, 1.2, 1.85, 2.4, 2.9, 3.35, 3.75, 4.1, 4.4, 4.68, 4.92, 5.15, 5.36, 5.56, 5.75, 5.93, 6.1, 6.26, 6.42, 6.58, 6.74, 6.9, 7.06)]
-T["C5c"] = R3(T["C5b"] + 2.0)               # Ece duyar: göz, sonra baş
+T["SONDUR"] = [R3(T["C5a"] + 0.4 + 0.32 * i) for i in range(6)]   # floresanlar tek tek söner
+T["C5b"] = R3(T["C5a"] + 2.6)               # TV alt kenarı: su birikir, düşer
+T["DAMLA"] = [R3(T["C5b"] + d) for d in (0.35, 1.2, 1.85, 2.4, 2.9, 3.35, 3.75, 4.1, 4.4, 4.68, 4.92, 5.15, 5.36, 5.56, 5.75, 5.93, 6.1, 6.26, 6.42, 6.58, 6.74, 6.9, 7.06, 7.2, 7.34, 7.48, 7.62)]
+T["C5c"] = R3(T["C5b"] + 1.8)               # Ece duyar: göz, sonra baş
 T["YER"] = R3(T["C5c"] + 1.2)               # üst açı: gölcük + halka yansıması, tilt yukarı
-T["YUTKUN"] = R3(T["YER"] + 1.25)
-T["C5d"] = R3(T["YUTKUN"] + 0.9)            # alçak açı: çıkış
-T["KALCA"] = R3(T["C5d"] + 1.5)             # kalçası tezgâha çarpar
-T["BEL"] = R3(T["C5d"] + 3.8)               # beline kadar çıktı, durur
-T["KRAK"] = R3(T["BEL"] + 0.55)
+T["C5d"] = R3(T["YER"] + 1.35)              # alçak açı: çıkış (baş aşağı, filmdeki gibi yavaş)
+T["CIK0"] = R3(T["C5d"] + 0.3)
+T["CIKB"] = R3(T["CIK0"] + 2.3)             # baş + saç sarktı (ara kesme: daha yakın)
+T["BEL"] = R3(T["CIK0"] + 4.6)              # beline kadar çıktı, durur
+T["KRAK"] = R3(T["BEL"] + 0.45)             # çerçeve çatırdar
 # SAHNE 6 "Bel" (ters köşe 2)
-T["DUS"] = R3(T["KRAK"] + 0.35)
-T["PAT"] = R3(T["DUS"] + 0.42)
-at("B_01", T["PAT"] + 0.75)
-T["GUL"] = R3(we("B_01", 1) + 0.35)          # Ece: kameraya, bastırılmış gülme
+T["DUS"] = R3(T["KRAK"] + 0.25)             # ağırlık öne kayar (denge kaybı)
+T["PAT"] = R3(T["DUS"] + 0.75)              # yüzüstü "pat"
+at("B_01", T["PAT"] + 0.95)                 # bir an sessizlik
+T["GUL"] = R3(we("B_01", 1) + 0.4)          # Ece: kameraya, bastırılmış gülme
 SON = R3(ve("B_01") + 1.5)
 for a, b in zip(sorted(L, key=L.get)[:-1], sorted(L, key=L.get)[1:]):
     assert ve(a) <= L[b] + 0.05, ("replik çakışması", a, b, ve(a), L[b])
@@ -212,14 +197,12 @@ V = [
     {"tur": "halka", "ad": "@______", "yazi": "", "begeni": "0"},                                                                          # 4
     {"tur": "kuyu", "ad": "@______", "yazi": "", "begeni": "0"},                                                                           # 5 uzak
     {"tur": "cocuk", "ad": "@kerem.balkon", "yazi": "akşam modu", "begeni": "301B"},                                                         # 6
-    {"tur": "kuyu", "ad": "@______", "yazi": "", "begeni": "0"},                                                                           # 7 yakın
-    {"tur": "dans", "ad": "@minik.dansci", "yazi": "yeni akım #dans", "begeni": "1,2M"},                                                   # 8
+    {"tur": "kuyu", "ad": "@______", "yazi": "", "begeni": "0"},                                                                           # 7 yakın (sıkışma)
+    {"tur": "dans", "ad": "@minik.dansci", "yazi": "yeni akım #dans", "begeni": "1,2M"},                                                   # 8 parlak: dikişin altı okunur
     {"tur": "villa", "ad": "@ege.evleri", "yazi": "taş ev, begonvil, deniz", "begeni": "44B"},                                                # 9
-    {"tur": "cocuk", "ad": "@kerem.balkon", "yazi": "akşam modu", "begeni": "301B"},                                                         # 10
-    {"tur": "araba", "ad": "@gece.garaj", "yazi": "sabah 7'de bu arabayla çıkmak", "fiyat": "₺14.750.000", "renk": "#d81e1e", "begeni": "84,1B"},  # 11
 ]
 # her videonun Ece'nin yüzüne vurduğu ışık rengi (telefon ekranı alttan anahtar ışık)
-IR = {0: "#fff0e2", 1: "#e6faf6", 2: "#f0eaff", 3: "#fff5da", 4: "#eef2fa", 5: "#e8eeee", 6: "#ffeedc", 7: "#e6ecec", 8: "#ffeaf4", 9: "#fff6ea", 10: "#ffeedc", 11: "#fff0e2"}
+IR = {0: "#fff0e2", 1: "#e6faf6", 2: "#f0eaff", 3: "#fff5da", 4: "#eef2fa", 5: "#e8eeee", 6: "#ffeedc", 7: "#e6ecec", 8: "#ffeaf4", 9: "#fff6ea"}
 
 
 class KF(list):
@@ -253,7 +236,6 @@ def kaydir(t, a, b, d=0.34, x=640, y0=1270, y1=640, geri=True, sert=1.0):
     kay_git(t, a, b, d)
 
 
-# Sahne 1: ilk kare kaydırmanın sonunda (araba yeni geliyor) — yalnız ışık; telefonda: 0 -> 1 -> 2
 KAY.a(0, 0.0)
 PAR.a(0.3, *DINLEN)
 kaydir(T["SW1"], 0, 1)
@@ -264,7 +246,7 @@ kaydir(T["SW4"], 3, 4)
 PAR.a(T["SW5"] - 0.45, 700, 1420).a(T["SW5"] - 0.12, 662, 1300)
 kaydir(T["SW5"], 4, 5, d=0.3, x=650, y0=1290, y1=820, geri=False)
 PAR.a(T["SW5"] + 0.45, 760, 1500)
-# 2b: başparmak otomatik (bakmadan) geçer
+# 2b: başparmak geçer
 PAR.a(T["SW6"] - 0.3, 720, 1420)
 kaydir(T["SW6"], 5, 6, d=0.3)
 # 2d: parmak havada (dokunmuyor), akış KENDİ kayar: yavaş, ağır, düzgün
@@ -274,37 +256,37 @@ kay_git(T["OTO"], 6, 7, T["OTO1"] - T["OTO"], ease="yum")
 PARMAK_DUR = (604, 1262)
 PAR.a(T["KADIN"] - 0.16, 700, 1330).a(T["KADIN"], *PARMAK_DUR)
 TEMAS.append([R3(T["KADIN"]), R3(T["CEK"] + 0.02)])
-PAR.a(T["CEK"], *PARMAK_DUR).a(T["CEK"] + 0.1, 640, 1190).a(T["CEK"] + 0.3, 900, 1700).a(T["C4aT"] - 0.2, 900, 1700)
+PAR.a(T["CEK"], *PARMAK_DUR).a(T["CEK"] + 0.1, 640, 1190).a(T["CEK"] + 0.3, 900, 1700).a(T["SERT"] - 0.45, 900, 1700)
 
-# Sahne 4a: sert kaydırma; el videoyla üst kenara sürüklenir, sıkışır (lastik gibi biraz geri)
-PAR.a(T["SERT"] - 0.12, 660, 1380)
-TEMAS.append([R3(T["SERT"] - 0.02), R3(T["SERT"] + 0.36)])
-PAR.a(T["SERT"] - 0.02, 650, 1340).a(T["SERT"] + 0.3, 600, 760).a(T["SERT"] + 0.45, 640, 700).a(T["SERT"] + 0.9, *DINLEN)
-kay_git(T["SERT"], 7, 7.47, 0.36)
-KAY.a(T["SIKIS"] + 0.1, 7.43).a(T["SILK"], 7.43)
-# 4b: yürüyen bant: Ece sürekli kısa itişlerle kaydırır, akış onu geri götürür
-for i, t in enumerate([T["C4b"] + 0.1, T["C4b"] + 0.75, T["C4bR"] + 0.15, T["C4bT"] + 0.05, T["C4bT"] + 0.45]):
-    a0 = 7.43 + 0.055 * i
-    PAR.a(t - 0.1, 690, 1330).a(t, 680, 1300)
-    TEMAS.append([R3(t), R3(t + 0.26)])
-    PAR.a(t + 0.26, 662, 1060).a(t + 0.36, 700, 1120)
-    kay_git(t, a0, R3(a0 + 0.055), 0.26, ease="yum")
-KAY.a(T["ASIL"], 7.7)
-# 4c: dört "Hıaa!": her biri bir öncekinden hızlı ve sert
-SW = [HIT[0] + 0.02, HIT[1] + 0.02, HIT[2] + 0.02, HIT[3] + 0.02]
-for i, (t, (a, b), d) in enumerate(zip(SW, [(7.7, 8.0), (8.0, 8.62), (9.0, 10.0), (10.0, 11.0)], [0.3, 0.28, 0.24, 0.2])):
-    PAR.a(t - 0.14, 690, 1420).a(t - 0.03, 680, 1380)
-    TEMAS.append([R3(t - 0.03), R3(t + d * 0.75)])
-    PAR.a(t + d * 0.75, 610 - 10 * i, 560).a(t + d + 0.1, 650, 640).a(t + d + 0.45, *DINLEN)
-    if i == 1:   # 2. kaydırma yarıda takılır (saç), lastik gibi geri, sonra kopar
-        kay_git(t, a, b, d)
-        KAY.a(t + d + 0.25, 8.3)
-        T["SACKOP"] = R3(t + d + 0.75)
-        kay_git(T["SACKOP"], 8.3, 9.0, 0.22)
-    else:
-        kay_git(t, a, b, d)
-# 4e: sahte kaydırma: başparmak ekranın üstünde yavaşça kalkar, havada durur (dokunmaz)
-PAR.a(T["SAHTE"] - 0.1, *DINLEN).a(T["SAHTE"] + 0.35, 690, 1250).a(T["SAHTE1"], 690, 1240).a(T["SAHTE1"] + 0.5, 700, 1260).a(T["C4f"], 760, 1400).a(SON, *DINLEN)
+# Sahne 4: SIKIŞMA. Başparmak kızın sağında (videonun üst kısmında) basar; akış ne kadar giderse kızın gövdesi o kadar yukarı, elleri kenarda kalır.
+# Parmak içerikle birlikte gider (neden-sonuç), kızın direnci yüzünden kısa ve zorlu; her seferinde akış lastik gibi biraz geri gelir.
+SX = 770
+
+
+def sikistir(t, a, b, geri_to, d=0.22, y0=1010, sure_geri=0.42):
+    dy = (b - a) * 1270
+    PAR.a(t - 0.16, SX + 40, y0 + 70).a(t - 0.03, SX, y0)
+    TEMAS.append([R3(t - 0.03), R3(t + d + 0.03)])
+    PAR.a(t + d, SX - 12, R3(y0 - dy * 1.1)).a(t + d + 0.12, SX - 5, R3(y0 - dy * 1.1 - 50)).a(t + d + 0.42, SX + 60, y0 + 160)
+    kay_git(t, a, b, d)
+    kay_git(t + d + 0.04, b, geri_to, sure_geri, ease="yum")
+
+
+sikistir(T["SERT"], 7.0, 7.11, 7.05)
+T["SERT_SON"] = R3(T["SERT"] + 0.68)
+# dört "Hıaa!": her biri daha sert; akış her seferinde biraz daha ileride kalır (kız yoruldukça)
+PEAK = [7.15, 7.2, 7.25, 7.3]
+REST = [7.08, 7.12, 7.16, 7.21]
+onceki = 7.05
+for i, h in enumerate(HIT):
+    sikistir(h + 0.02, onceki, PEAK[i], REST[i], d=0.2 - 0.02 * i)
+    onceki = REST[i]
+PAR.a(T["C4d"], SX + 60, 1150).a(T["SAHTE"] - 0.05, *DINLEN)
+# sahte kaydırma: başparmak yavaşça kalkar, ekrana yaklaşır, havada durur (dokunmaz) -> kız bırakır, akış onu süpürür
+PAR.a(T["SAHTE"] + 0.4, SX, 1040).a(T["BIRAK"] - 0.02, SX, 1030)
+TEMAS.append([R3(T["BIRAK"] - 0.02), R3(T["BIRAK"] + 0.25)])
+PAR.a(T["BIRAK"] + 0.22, SX - 10, 640).a(T["BIRAK"] + 0.6, *DINLEN)
+kay_git(T["BIRAK"], REST[3], 8.0, 0.32)
 PAR.sort(key=lambda k: k[0])
 KAY.sort(key=lambda k: k[0])
 
@@ -319,27 +301,46 @@ eg = [[0, 8]]
 for i, t in enumerate([T["CEV"], T["CEV"] + 0.45, T["CEV"] + 0.8]):
     eg += [[R3(t), 8 + 9 * i], [R3(t + 0.066), 8 + 9 * (i + 1)]]
 V[7]["egik"] = eg
-V[7]["don"] = [[0, 0], [T["SUS"], 1], [T["C4b"] - 0.01, 1], [T["C4b"], 0]]
-V[7]["goz"] = [[0, 0], [T["GOZ"], 0], [T["GOZ"] + 0.03, 1], [T["GOZ1"] - 0.03, 1], [T["GOZ1"], 0]]
-V[7]["bozul"] = [[0, 0], [T["SUS"], 0.15], [T["SU"], 0.35], [T["C3d"], 0.1]]
+V[7]["don"] = [[0, 0], [T["SUS"], 1], [T["GERI"] - 0.01, 1], [T["GERI"], 0]]
+V[7]["goz"] = [[0, 0], [T["GOZ"], 0], [T["GOZ"] + 0.03, 1], [T["GOZ1"] - 0.03, 1], [T["GOZ1"], 0],
+               # sıkışmada saç aralanır: acı içinde göz (her ezilmede), sahte kaydırmada parmağa bakar
+               [T["SERT"] + 0.1, 0], [T["SERT"] + 0.2, 0.7], [T["RUB"] + 0.4, 0.35], [T["C4d"], 0.6], [T["SAHTE"] + 0.2, 1], [T["BIRAK"], 1]]
+# el suya girerken kısa bozulma: poz değişimi (ayakta -> emekleme) VHS yırtılmasının içinde
+V[7]["bozul"] = [[0, 0], [T["SUS"], 0.15], [T["SU"], 0.35], [T["C3d"], 0.1], [T["GERI"] - 0.05, 0.1], [T["GERI"], 0.9], [T["GERI"] + 0.2, 0.15]]
 V[7]["kol"] = [[0, 0.04], [T["SU"] - 0.3, 0.04], [T["ELC"], 0.9]]
-# 4b: sürünme (dirsekleri üstünde, ekrana doğru büyür; çene ve sıkılmış dişler)
-V[7]["sur"] = [[0, 0], [T["C4b"] - 0.01, 0], [T["C4b"], 1]]
-V[7]["surYak"] = [[0, 0], [T["C4b"], 0.1], [T["ASIL"], 1]]
-V[7]["cene"] = [[0, 0], [T["C4bR"], 0], [T["C4bT"], 0.7]]
-V[7]["dis"] = [[0, 0], [T["C4bR"], 0], [T["C4bT"], 1]]
-V[7]["sacDag"] = [[0, 0], [T["C4b"], 0.3], [T["ASIL"], 0.6]]
-# 4c: çocuk videosunda asılı Samara'yı göz ucuyla görür, gülüşü donar, kayarak çıkar
-# (komşu videoya sarkan bacak denendi: asılı gövdenin arkasında okunmuyordu, çıkarıldı)
-V[10]["bak"] = [[0, 0], [SW[2] + 0.5, 0], [SW[2] + 0.62, 1]]
-V[10]["kac"] = [[0, 0], [SW[2] + 0.85, 0], [SW[2] + 1.25, 1]]
-V[11]["alarm"] = [[0, 0], [SW[3] + 0.32, 0], [SW[3] + 0.33, 1], [SW[3] + 1.25, 1], [SW[3] + 1.26, 0]]
+V[7]["sur"] = [[0, 0], [T["GERI"] - 0.01, 0], [T["GERI"], 1]]
+V[7]["surYak"] = [[0, 0], [T["GERI"], 0.0], [T["TUT"], 0.33]]   # s≈8: kız ekranın alt üçte birinde, dikiş ve alttaki video görünür
+V[7]["sikis"] = [[0, 0], [T["TUT"] - 0.01, 0], [T["TUT"], 1]]
+V[7]["sikisG"] = [[0, 1], [T["BIRAK"], 1], [T["BIRAK"] + 0.12, 0]]
+V[7]["sark"] = [[0, 0.25], [T["SERT"], 0.3], [HIT[1], 0.5], [T["C4d"], 0.65]]       # saç öne düşer, dikişin üstüne sarkar
+V[7]["sacDag"] = [[0, 0.3], [T["SERT"], 0.4], [HIT[3] + 0.3, 0.8]]
+V[7]["cene"] = [[0, 0], [T["TUT"], 0.4], [T["SERT"], 0.9]]
+# acı: her ezilmede kısa kıvranma (titreme + dişler), sonra söner
+AC = [[0, 0]]
+for t in [T["SERT"]] + [h + 0.02 for h in HIT]:
+    AC += [[R3(t + 0.05), 0], [R3(t + 0.12), 1], [R3(t + 0.55), 0.25]]
+AC += [[R3(T["C4d"]), 0.15], [R3(T["SAHTE"] + 0.3), 0.15], [R3(T["SAHTE"] + 0.45), 0.7]]
+V[7]["acG"] = AC
+V[7]["dis"] = [[0, 0], [T["SERT"], 0], [T["SERT"] + 0.1, 1], [T["C4d"], 1], [T["C4d"] + 0.25, 0]]
+
+
+def agiz_kf(r, oran=1.0):
+    """replik ağız işaretlerinden (manifest) açıklık anahtarları: KuyuSurKiz agiz 0..1"""
+    ac = {"A": 1.0, "E": 0.7, "I": 0.45, "O": 0.85, "U": 0.55, "M": 0.0, "F": 0.2, "L": 0.4, "X": 0.0}
+    out = [[R3(L[r] + VF - 0.01), 0]]
+    for c in TAKE[r]["mouth"]:
+        out.append([R3(L[r] + VF + c["t"]), R3(ac.get(c["v"], 0.3) * oran)])
+    out.append([R3(ve(r) + 0.05), 0])
+    return out
+
+
+V[7]["agiz"] = [[0, 0]] + agiz_kf("P_03", 0.6) + agiz_kf("P_04")
 for v in V:
     for k, x in list(v.items()):
         if isinstance(x, list):
             v[k] = [[R3(a[0]), *a[1:]] for a in x]
 
-# ================================================================== TELEFONDAN ÇIKAN KIZ (telkiz2d)
+# ================================================================== TELEFONDAN ÇIKAN EL (telkiz2d)
 EL0 = (215, 1160)   # camdaki çıkış noktası (telefon yerel)
 kiz = {"kavraU": 236}
 el = KF()
@@ -348,49 +349,23 @@ el.a(0, *EL0, 200, 36, 0).a(T["ELC"], *EL0, 200, 36, 0)
 for i, (dt, c) in enumerate([(0.0, 0.0), (0.25, 0.14), (0.5, 0.16), (0.62, 0.3), (0.95, 0.33), (1.1, 0.5), (1.45, 0.52), (1.6, 0.66), (2.0, 0.7)]):
     el.a(T["ELC"] + dt, *EL0, 200, 36, c)
     el.a(T["ELC"] + dt + 0.066, *EL0, 200, 36, c)
-# "Lan!": parmak çekilince el dışarıda kalır, boşluğu yoklar (parmağın bırakıldığı yere uzanır)
-el.a(T["KAV"], *EL0, 200, 36, 0.72).a(T["CEK"], *EL0, 200, 36, 0.95).a(T["CEK"] + 0.3, *EL0, 205, 30, 1.0).a(T["C4aT"], 215, 1100, 205, 26, 1.0)
-# 4a: video kayınca el de sürüklenir: üst kenara çarpar, sıkışır (parmaklar kenara kıvrık), silkeler, geri çekilir
-el.a(T["SERT"], 215, 1100, 205, 26, 1).a(T["SERT"] + 0.36, 300, 40, 215, 0, 1).a(T["SIKIS"] + 0.1, 300, 58, 215, 0, 1)
-el.a(T["SILK"], 300, 58, 215, 0, 1).a(T["SILK"] + 0.45, 320, 220, 200, 20, 0.85).a(T["C4b"] - 0.05, 320, 260, 200, 20, 0)
+# "Lan!": parmak çekilince el dışarıda kalır, boşluğu yoklar, sonra suya geri girer
+el.a(T["KAV"], *EL0, 200, 36, 0.72).a(T["CEK"], *EL0, 200, 36, 0.95).a(T["CEK"] + 0.3, *EL0, 205, 30, 1.0).a(T["GERI"] - 0.25, 215, 1100, 205, 26, 1.0)
+el.a(T["GERI"], *EL0, 200, 36, 0.3).a(T["GERI"] + 0.12, *EL0, 200, 36, 0)
 kiz["el"] = el
-kiz["elPoz"] = [[0, 0], [T["CEK"] + 0.15, 1], [T["SERT"] + 0.3, 2], [T["SILK"], 3], [T["C4b"], 0]]
-kiz["kizar"] = [[0, 0], [T["SIKIS"], 0], [T["SIKIS"] + 0.5, 0.6], [T["C4d"], 0.9], [SON, 0.9]]
+kiz["elPoz"] = [[0, 0], [T["CEK"] + 0.15, 1], [T["GERI"], 0]]
 # kavrama: parmak parmak, kesik (her parmak 2 kare atlar); "Lan!"da bırakır
 kv = KF().a(0, 0).a(T["KAV"], 0)
 for i, c in enumerate([0.12, 0.3, 0.48, 0.66, 0.84, 1.0]):
     kv.a(T["KAV"] + 0.15 * i + 0.1, R3(c - 0.18) if i else 0).a(T["KAV"] + 0.15 * i + 0.166, c)
 kv.a(T["CEK"], 1).a(T["CEK"] + 0.08, 0)
 kiz["kavra"] = [[R3(a), b] for a, b in sorted(dict((k[0], k[1]) for k in kv).items())]
-kiz["sacUc"] = [[0, 0], [T["ELC"] + 1.2, 0], [T["ELC"] + 2.1, 0.8], [T["CEK"] + 0.4, 0.9], [T["C4b"], 0]]
-# 4c-4f: asılı üst gövde (üst kenardan)
-G = [[0, 0], [T["ASIL"] - 0.3, 0], [T["ASIL"], 1], [T["C4f"] + 0.3, 1], [T["C4f"] + 1.0, 0]]
-asil = {"g": G, "x": [[0, 300]], "s": [[0, 13.5]],
-        # sınıra varırken aşağıdan yukarı çekilir; her kaydırmada yukarı sürüklenir
-        "y": [[0, 18], [T["ASIL"] - 0.3, 260], [T["ASIL"], 30], [SW[0], 30], [SW[0] + 0.2, 4], [SW[0] + 0.5, 14], [SW[1] + 0.15, 0], [T["SACKOP"], 0], [T["SACKOP"] + 0.15, 16], [SON, 16]],
-        "kivR": [[0, 0.6], [SW[0], 0.6], [SW[0] + 0.15, 1.0]], "kivL": [[0, 0.3], [SW[0], 0.3], [SW[0] + 0.15, 1.0]],
-        "bas": [[0, 0], [T["C4d"], 0], [T["C4d"] + 0.35, 0.8], [T["C4e"] + 0.9, 0.8], [T["C4f"], 0.3]],
-        "cene": [[0, 0.6], [T["C4d"], 0.7], [T["C4d"] + 0.3, 1]],
-        "dis": [[0, 1], [T["C4d"], 1], [T["C4d"] + 0.2, 0]],
-        "sacDag": [[0, 0.5], [SW[1], 0.5], [SW[1] + 0.3, 0.9], [T["C4d"], 1]],
-        "ufle": [[0, 0], [T["C4d"] + 0.15, 0], [T["C4d"] + 0.4, 1], [L["P_04"] - 0.05, 1], [L["P_04"] + 0.2, 0]],
-        "siper": [[0, 0], [T["SAHTE"] + 0.25, 0], [T["SAHTE"] + 0.4, 1], [T["C4f"] - 0.2, 1], [T["C4f"] + 0.2, 0]],
-        "gerL": [[0, 0], [T["C4f"], 0], [T["C4f"] + 0.5, 1]], "gerR": [[0, 0], [T["C4f"] + 0.1, 0], [T["C4f"] + 0.6, 1]],
-        "damla": [[0, 1]], "govdeSon": [[0, 62]]}
-kiz["asil"] = {k: [[R3(a[0]), *a[1:]] for a in v] for k, v in asil.items()}
-kiz["konus"] = [konus("P_04")]
-# 2. kaydırma: bir tutam saç önceki videoda kalır, lastik gibi gerilir, "pıt" diye kopar
-kiz["sacGer"] = [[0, 0, 0], [SW[1] + 0.05, 0, 0], [SW[1] + 0.28, 760, 0], [T["SACKOP"], 520, 0], [T["SACKOP"] + 0.02, 520, 0.4], [T["SACKOP"] + 0.25, 520, 1]]
-kiz["sacGer"] = [[R3(a), b, c] for a, b, c in kiz["sacGer"]]
-# kullanıcı metni "saçı bacağı falan sıkışır": 3. kaydırmada bacağı ekranın alt kenarına takılır; her kaydırmada gerilir
-kiz["bacakSik"] = [[R3(a), b, c] for a, b, c in [[0, 0, 0], [SW[2] + 0.04, 0, 0], [SW[2] + 0.16, 1, 1], [SW[2] + 0.55, 1, 0.15], [SW[3] + 0.02, 1, 0.15],
-                                                 [SW[3] + 0.14, 1, 1], [SW[3] + 0.6, 1, 0.25], [T["C4f"] + 0.2, 1, 0.25], [T["C4f"] + 0.5, 1, 1], [T["C4f"] + 0.7, 0, 0]]]
-kiz["bacakSikX"] = 0.11
+kiz["sacUc"] = [[0, 0], [T["ELC"] + 1.2, 0], [T["ELC"] + 2.1, 0.8], [T["CEK"] + 0.4, 0.9], [T["GERI"], 0]]
 
-# su: cam su yüzeyine döner; halkalar parmak uçlarının çıktığı yerden ve parmaktan
-SU = [[0, 0], [T["SU"], 0], [T["SU"] + 0.6, 1], [T["CEK"] + 0.5, 1], [T["C4b"], 0.55], [T["C4f"], 0.55], [T["C4f"] + 0.8, 1], [T["KARAR"] + 0.4, 0.3]]
+# su: cam su yüzeyine döner; sıkışmada sakinleşir (dikiş okunsun), bırakınca dalgalanır
+SU = [[0, 0], [T["SU"], 0], [T["SU"] + 0.6, 1], [T["GERI"] + 0.4, 1], [T["TUT"], 0.15], [T["BIRAK"], 0.15], [T["BIRAK"] + 0.3, 0.7], [T["KARAR"] + 0.4, 0.3]]
 SUH = [[T["SU"] + 0.2, 300, 640, 0.6], [T["ELC"], EL0[0], EL0[1], 1.0], [T["ELC"] + 0.62, EL0[0], EL0[1], 0.7], [T["ELC"] + 1.1, EL0[0], EL0[1], 0.6],
-       [T["KAV"] + 0.1, 330, 820, 0.5], [T["CEK"] + 0.1, 330, 820, 0.9], [T["C4f"] + 0.4, 300, 300, 0.8], [T["C4f"] + 0.9, 300, 600, 0.6]]
+       [T["KAV"] + 0.1, 330, 820, 0.5], [T["CEK"] + 0.1, 330, 820, 0.9], [T["GERI"], EL0[0], EL0[1], 1.0], [T["BIRAK"] + 0.1, 300, 1200, 0.8]]
 
 TCAM = KF()   # [t, cx, cy, z]
 
@@ -400,21 +375,21 @@ def tcam(t0, t1, a, b):
 
 
 ISLAK = [[0, 0], [T["KAV"] + 0.3, 0], [T["KAV1"], 0.8], [SON, 0.8]]
+SW_ALL = [T["SERT"]] + [h + 0.02 for h in HIT]
 TEL = {"kurgu": [[0, "telefon"]], "elA": True, "titre": {"telefon": 0.9}, "elTitre": 0.25, "kolRenk": "#c8902a", "telSaat": [[0, "03:00"]],
-       "akis": {"kay": [[R3(a), b] for a, b in KAY], "kayDuz": True, "videolar": V,
-                "hiz": [[0, 0], [SW[3] + 0.02, 0], [SW[3] + 0.08, 1], [SW[3] + 0.3, 0]]},
+       "akis": {"kay": [[R3(a), b] for a, b in KAY], "kayDuz": True, "videolar": V},
        "parmak": [[R3(a), b, c] for a, b, c in PAR], "temas": TEMAS, "oje": "#b0243c", "islak": ISLAK,
        "su": SU, "suHalka": [[R3(a), b, c, d] for a, b, c, d in SUH], "kiz": kiz,
        "flor": [[0, 1], [T["CEV"] + 0.7, 1], [T["CEV"] + 0.74, 0.25], [T["CEV"] + 0.8, 1], [T["CEV"] + 0.86, 0.4], [T["CEV"] + 0.95, 1]],
-       "karart": [[0, 0], [T["SUS"], 0], [T["SUS"] + 0.6, 0.45], [T["CEK"], 0.45], [T["CEK"] + 0.3, 0.1], [T["C4f"], 0.1], [T["KARAR"], 0.5]],
-       "yansima": [[0, 0], [T["KARAR"], 0], [T["KARAR"] + 0.45, 1]], "yansimaTv": [[0, 4], [T["TVAC"], 5], [T["TVHALKA"], 6]],
+       "karart": [[0, 0], [T["SUS"], 0], [T["SUS"] + 0.6, 0.45], [T["CEK"], 0.45], [T["CEK"] + 0.3, 0.1], [T["BIRAK"] + 0.6, 0.1], [T["KARAR"], 0.5]],
+       "yansima": [[0, 0], [T["KARAR"], 0], [T["KARAR"] + 0.3, 1]], "yansimaTv": [[0, 4], [T["TVAC"], 5], [T["TVHALKA"], 6]],
        "yansimaTvG": [[0, 0], [T["TVAC"], 0], [T["TVAC"] + 0.12, 1]],
-       "sars": [[0, 0], [T["SIKIS"], 0], [T["SIKIS"] + 0.02, 0.18], [T["SIKIS"] + 0.25, 0]] + sum([[[R3(t), 0], [R3(t + 0.02), 0.12 + 0.05 * i], [R3(t + 0.22), 0]] for i, t in enumerate(SW)], []),
+       "sars": [[0, 0]] + sum([[[R3(t + 0.1), 0], [R3(t + 0.12), 0.05 + 0.025 * i], [R3(t + 0.3), 0]] for i, t in enumerate(SW_ALL)], []),
        "isik": {"film": {"grain": 0.18, "vinyet": 0.5}}}
 
-# ================================================================== ECE (yan)
+# ================================================================== ECE (yan) — oyunculuk DOĞAL: önce göz, sonra yüz; küçük açılar
 EX, EZ = 0.36, 1.25
-e = {"id": "ece_sivil", "lookEk": {"sivilce": False, "gozAltiYok": True}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": [[0, 0.35]]}
+e = {"id": "ece_sivil", "lookEk": {"sivilce": False, "gozAltiYok": True}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": [[0, 0.3]]}
 e["yerW"] = [[0, EX, EZ, 1.62, 0]]
 TEL_Y = -555                                  # telefon göğüs önünde
 e["tutL"] = [[0, "telefonArka"]]
@@ -425,160 +400,115 @@ BAKT = (0.03, 0.62, 0.0)                     # gözler telefonda
 A(e, "bak", 0, *BAKT)
 A(e, "nefes", 0, 1.2)
 A(e, "goz", 0, 0)
+A(e, "gozKis", 0, 0, 0)
+A(e, "cene", 0, 0)
 # ışık: telefon ekranı alttan (renk akıştaki videoya göre), floresan tepeden dolgu; TV arkadan kenar (sahne 5)
 IRK = [[0, "#ffeaf4"], [T["SW0"], IR[0]]]
-for t, i in [(T["SW1"], 1), (T["SW2"], 2), (T["SW3"], 3), (T["SW4"], 4), (T["SW5"], 5), (T["SW6"], 6), (T["OTO"] + 0.7, 7), (SW[0] + 0.15, 8), (SW[1] + 0.15, 9), (SW[2] + 0.12, 10), (SW[3] + 0.1, 11)]:
+for t, i in [(T["SW1"], 1), (T["SW2"], 2), (T["SW3"], 3), (T["SW4"], 4), (T["SW5"], 5), (T["SW6"], 6), (T["OTO"] + 0.7, 7), (T["BIRAK"] + 0.2, 8)]:
     IRK.append([R3(t + 0.06), IR[i]])
 IRK.append([T["KARAR"], "#dfe6f4"])
 e["isikRenk"] = IRK
 e["isik"] = {"anahtar": {"aci": 100, "renk": "#ffffff", "golge": "#3a3e58", "yumusak": 0.9, "genis": 1.15,
-                         "guc": [[0, 0.55], [T["SW4"], 0.55], [T["SW4"] + 0.1, 0.42], [T["SW5"], 0.48], [T["SUS"], 0.6], [T["C4f"], 0.55], [T["KARAR"], 0.55], [T["KARAR"] + 0.5, 0.1]]},
+                         "guc": [[0, 0.55], [T["SW4"], 0.55], [T["SW4"] + 0.1, 0.42], [T["SW5"], 0.48], [T["SUS"], 0.6], [T["BIRAK"], 0.55], [T["KARAR"], 0.55], [T["KARAR"] + 0.5, 0.1]]},
              "dolgu": [[0, 0.5], [T["SUS"], 0.5], [T["SUS"] + 0.3, 0.22], [T["CEK"], 0.22], [T["CEK"] + 0.4, 0.45], [T["C5a"], 0.45], [T["SONDUR"][5], 0.12], [T["GUL"], 0.12], [T["GUL"] + 0.4, 0.35]],
              "kenar": {"aci": -100, "renk": "#bcd4ff", "guc": [[0, 0.12], [T["TVAC"], 0.12], [T["C5a"] + 0.2, 0.35], [T["SONDUR"][5], 0.75], [T["DUS"], 0.75]]},
              "hacim": 0.35, "ortam": "#dfe2ea"}
 
-# --- Sahne 1: uzman edası -> hayal -> şaşkın sevinç, telefonu kameraya çevirir
+# --- Sahne 1: küçük, gerçek tepkiler: kaş, dudak köşesi, göz; baş en çok 3-4°
 A(e, "duygu", 0, "mutlu")
-A(e, "duygu", L["V_01"] + 0.1, "alayci")          # dudak büzer, kaş kalkar (uzman)
-A(e, "tilt", 0, 2); A(e, "tilt", L["V_01"] + 0.3, 5)
-A(e, "duygu", T["SW1"] + 0.15, "mutlu")
-A(e, "tilt", L["V_02"], 5); A(e, "tilt", L["V_02"] + 0.6, 11)   # başını yana eğer, hayal kurar
-A(e, "bak", L["V_02"] + 0.5, 0.12, 0.5, 0.05)
-A(e, "duygu", T["SW2"] + 0.12, "saskin")          # gözler açılır
-A(e, "gozSok", 0, 0); A(e, "gozSok", T["SW2"] + 0.15, 0.4); A(e, "gozSok", T["SW2"] + 0.6, 0.1)
-A(e, "tilt", T["SW2"], 11); A(e, "tilt", T["SW2"] + 0.3, 2)
-A(e, "egil", 0, 3); A(e, "egil", T["SW2"] + 0.1, 3); A(e, "egil", T["SW2"] + 0.35, -4)   # geri çekilir
+A(e, "duygu", L["V_01"] + 0.15, "alayci")          # tek dudak köşesi + kaş (uzman edası)
+A(e, "tilt", 0, 1); A(e, "tilt", L["V_01"] + 0.4, 3)
+A(e, "duygu", T["SW1"] + 0.2, "mutlu")
+A(e, "bak", L["V_02"] + 0.5, 0.08, 0.52, 0.04); A(e, "tilt", L["V_02"] + 0.6, 4)   # gözü bir an telefondan kayar: hayal
+A(e, "bak", T["SW2"] + 0.08, *BAKT)
+A(e, "gozSok", 0, 0); A(e, "gozSok", T["SW2"] + 0.1, 0.3); A(e, "gozSok", T["SW2"] + 0.7, 0.05)   # önce göz açılır
+A(e, "duygu", T["SW2"] + 0.2, "saskin")                                                         # sonra yüz
+A(e, "tilt", T["SW2"] + 0.2, 1)
+A(e, "egil", 0, 2); A(e, "egil", T["SW2"] + 0.25, -2)
 A(e, "duygu", we("V_03", 0), "gulen")
-A(e, "bak", T["SW2"] + 0.1, *BAKT)
-# 1b: "gösterme" jesti: telefonu kameraya çevirir (sol el öne-yukarı), gözler kameraya
-A(e, "elL", T["DON1"], -26, TEL_Y); A(e, "elL", T["DON1"] + 0.35, 0, -610); A(e, "elL", T["C1c"] + 0.2, 0, -610)
+# telefonu kameraya çevirir (sol el öne-yukarı), gözler kameraya
+A(e, "elL", T["DON1"], -26, TEL_Y); A(e, "elL", T["DON1"] + 0.35, -4, -572); A(e, "elL", T["C1c"] + 0.2, -4, -572)   # göğüs hizası: ağzı kapatmasın
 A(e, "tutL", T["DON1"] + 0.18, "telefon")
-A(e, "bak", T["DON1"] + 0.1, 0.0, 0.1, 0.0)
+A(e, "bak", T["DON1"] + 0.12, 0.0, 0.1, 0.0)
 A(e, "elL", T["C1c"] + 0.45, -26, TEL_Y); A(e, "tutL", T["C1c"] + 0.4, "telefonArka")
 A(e, "bak", T["C1c"] + 0.4, *BAKT)
-A(e, "egil", T["C1c"], 2)
-# dudak ısırma (0,6 sn): sarı araba
-A(e, "duygu", T["ISIR"] + 0.08, "mahcup"); A(e, "duygu", T["ISIR1"] - 0.02, "mutlu")   # mahcup = alt dudağı ısırır (ağız "isir")
-A(e, "tilt", T["ISIR"], 6); A(e, "bak", T["ISIR"] + 0.2, 0.08, 0.55, 0.06)
-# --- Sahne 2a: tiksinme zinciri: burun -> üst dudak -> telefonu uzaklaştırır -> baş geri
-A(e, "duygu", T["SW4"] + 0.3, "supheli")
-A(e, "duygu", T["C2a"] + 0.02, "igrenmis")
-A(e, "tilt", T["C2a"], 4); A(e, "tilt", T["C2a"] + 0.4, -6)
-A(e, "elL", T["C2a"] + 0.25, -26, TEL_Y); A(e, "elL", T["C2a"] + 0.5, -18, TEL_Y + 55)
-A(e, "elR", T["C2a"] + 0.25, 44, TEL_Y + 40); A(e, "elR", T["C2a"] + 0.5, 50, TEL_Y + 95)
-A(e, "egil", T["C2a"] + 0.4, 2); A(e, "egil", T["C2a"] + 0.75, -6)
-A(e, "gozKis", 0, 0, 0); A(e, "gozKis", T["C2a"] + 0.1, 0.35, 0.45); A(e, "gozKis", T["C2aT"], 0, 0)
-A(e, "bak", T["C2a"] + 0.4, 0.03, 0.7, 0.0)
-A(e, "elL", T["C2aT"] + 0.6, -26, TEL_Y); A(e, "elR", T["C2aT"] + 0.6, 44, TEL_Y + 40); A(e, "egil", T["C2aT"] + 0.6, 2)
-A(e, "duygu", T["SW5"] + 0.3, "notr")
-# --- 2c: hafif âşık: dudak ısırma, saçını kulağının arkasına atar, telefonu yüzüne yaklaştırır, ağırlık tek ayakta
-A(e, "duygu", T["SW6"] + 0.4, "utangac")
-A(e, "duygu", T["C2c"] + 0.05, "mahcup"); A(e, "duygu", L["V_05"] + 0.02, "utangac")
-A(e, "duygu", L["V_05"] + 0.5, "mutlu")
-A(e, "elR", L["V_05"] + 0.4, 44, TEL_Y + 40); A(e, "elPozR", L["V_05"] + 0.45, "rahat")
-A(e, "elR", L["V_05"] + 0.75, 112, -690); A(e, "elR", L["V_05"] + 1.0, 118, -700)   # saç kulak arkasına
-A(e, "sacDagin", L["V_05"] + 0.75, 0.35); A(e, "sacDagin", L["V_05"] + 1.0, 0.15)
-A(e, "elR", L["V_05"] + 1.4, 44, TEL_Y + 40); A(e, "elPozR", L["V_05"] + 1.4, "isaret")
-A(e, "elL", L["V_05"] + 0.9, -26, TEL_Y); A(e, "elL", L["V_05"] + 1.6, -22, TEL_Y - 45)   # telefon yüze yaklaşır
-A(e, "tilt", L["V_05"], 3); A(e, "tilt", L["V_05"] + 0.6, 9)
-A(e, "bak", L["V_05"] + 1.5, 0.03, 0.5, 0.0)
-# --- 2d: iki yavaş göz kırpma, burundan derin nefes, "Yeter be kadın!" (bıkkın öfke)
-A(e, "duygu", T["C2dR"] - 0.1, "notr")
-A(e, "elL", T["C2dR"], -22, TEL_Y - 45)
-for gt in (T["C2dR"] + 0.2, T["C2dR"] + 0.75):
-    A(e, "goz", gt, 0); A(e, "goz", gt + 0.12, 1); A(e, "goz", gt + 0.3, 1); A(e, "goz", gt + 0.42, 0)
-A(e, "nefes", T["C2dR"] + 0.9, 1.2); A(e, "nefes", T["C2dR"] + 1.15, 4.0); A(e, "nefes", L["V_06"], 1.5)
-A(e, "duygu", T["C2dR"] + 0.6, "yorgun")
+A(e, "duygu", T["C1c"] + 0.5, "mutlu")
+# --- 2d (Ece'ye ilk dönüş): tek yavaş göz kırpma, burundan nefes, "Yeter be kadın!" (bıkkın)
+A(e, "duygu", T["C2dR"] - 0.2, "yorgun")
+A(e, "egil", T["C2dR"] - 0.2, 2); A(e, "tilt", T["C2dR"] - 0.2, 1)
+gt = T["C2dR"] + 0.15
+A(e, "goz", gt, 0); A(e, "goz", gt + 0.14, 1); A(e, "goz", gt + 0.36, 1); A(e, "goz", gt + 0.5, 0)
+A(e, "nefes", T["C2dR"] + 0.45, 1.2); A(e, "nefes", T["C2dR"] + 0.7, 3.2); A(e, "nefes", L["V_06"], 1.5)
 A(e, "duygu", L["V_06"] + 0.02, "ofkeli")
-A(e, "tilt", L["V_06"], 2); A(e, "egil", L["V_06"], 1); A(e, "egil", T["KADIN"], 5)
+A(e, "gozKis", L["V_06"], 0.15, 0.2)
+A(e, "egil", T["KADIN"] - 0.1, 2); A(e, "egil", T["KADIN"], 3.5)
 A(e, "elR", T["KADIN"] - 0.2, 50, TEL_Y - 20); A(e, "elR", T["KADIN"], 30, TEL_Y - 35)
-# --- 3: donar; parmak ekranda, yüzü suyun dalgalı ışığında
+A(e, "gozKis", T["C2dT"] + 0.3, 0, 0)
+# --- 3: donar (telefonda görülür); yüz yalnız "Lan!" planında
 A(e, "duygu", T["SUS"] + 0.3, "supheli"); A(e, "duygu", T["SU"] + 0.4, "korkmus")
-A(e, "nefes", T["SUS"] + 0.5, 0.3); A(e, "gozSok", T["SU"] + 0.5, 0.5); A(e, "gozSok", T["DONUK"], 0.75)
-A(e, "egil", T["SU"], 4); A(e, "egil", T["DONUK1"], 6)
-# --- 3d: "Lan!": gözler fal taşı (0-2 kare), omuz/baş geri (3-6), kol geri (6-10)
+A(e, "nefes", T["SUS"] + 0.5, 0.3); A(e, "gozSok", T["SU"] + 0.5, 0.5)
+A(e, "egil", T["SU"], 4)
+# --- 3d "Lan!": gözler açılır (0-2 kare) -> baş geri (3-6) -> el telefondan çekilir (6-10); büyük değil, hızlı
 w0 = T["LAN"]
-A(e, "duygu", w0 - 0.07, "dehset"); A(e, "gozSok", w0 - 0.1, 0.75); A(e, "gozSok", w0 - 0.04, 1.0)
-A(e, "egil", w0 + 0.02, 6); A(e, "egil", w0 + 0.18, -9); A(e, "tilt", w0 + 0.02, 2); A(e, "tilt", w0 + 0.18, -5)
-A(e, "elR", w0 + 0.1, 30, TEL_Y - 35); A(e, "elR", w0 + 0.33, 150, -430)
-A(e, "elL", w0 + 0.1, -22, TEL_Y - 45); A(e, "elL", w0 + 0.33, -30, TEL_Y + 40)
-A(e, "nefes", w0 - 0.25, 4.6); A(e, "nefes", w0 + 0.6, 3.0)
-A(e, "bak", w0 + 0.1, 0.03, 0.6, 0.0)
-# ıslak parmağını iğrenerek yeleğine siler, iki kez
-A(e, "duygu", T["SIL"] - 0.1, "igrenmis"); A(e, "gozSok", T["SIL"], 0.2)
-for i in range(2):
-    s0 = T["SIL"] + 0.12 + 0.36 * i
-    A(e, "elR", s0, 70, -600); A(e, "elR", s0 + 0.2, 64, -470)
-A(e, "egil", T["SIL"], -4); A(e, "egil", T["SIL"] + 0.5, -1)
-A(e, "bak", T["SIL"] + 0.1, 0.1, 0.75, 0.15)
-# --- 4a: iki elle tutar, dişini sıkar (savaş modu)
-A(e, "duygu", T["C4a"], "kararli")
-A(e, "elR", T["C4a"], 64, -470); A(e, "elR", T["C4a"] + 0.25, 30, TEL_Y + 10); A(e, "elPozR", T["C4a"] + 0.2, "tut")
-A(e, "elL", T["C4a"], -30, TEL_Y + 40); A(e, "elL", T["C4a"] + 0.25, -30, TEL_Y)
-A(e, "bak", T["C4a"] + 0.1, *BAKT); A(e, "egil", T["C4a"] + 0.2, 6)
-A(e, "gozKis", T["C4a"] + 0.15, 0.35, 0.35)
-A(e, "cene", 0, 0)
-# 4b: zorlanır
-A(e, "duygu", T["C4bR"], "ofkeli"); A(e, "egil", T["C4bR"], 7); A(e, "egil", T["C4bR"] + 0.4, 9); A(e, "tilt", T["C4bR"], -3)
-# 4c: her "Hıaa!"da omuz ileri atılır, saç dağılır
-for i, (a, b) in enumerate(C4c):
-    h = HIT[i]
-    A(e, "egil", h - 0.12, 4); A(e, "egil", h + 0.02, 8 + 0.7 * i); A(e, "egil", h + 0.3, 6)   # 3-4° öne atılım (13° baş kadrajdan çıkıyordu)
-    A(e, "tilt", h + 0.02, -1.5 if i % 2 == 0 else -4)   # pozitif tilt tüm gövdeyi sağa yatırıyor, yakında baş kadrajdan çıkar
-    A(e, "sacDagin", h + 0.05, 0.35 + 0.15 * (i + 1))
-A(e, "gozKis", HIT[0] - 0.1, 0.5, 0.5); A(e, "gozKis", HIT[3] + 0.2, 0.6, 0.6)
-# 4d: dinler (Samara "yeter..."): kaşlar kalkar, sonra yavaş yavaş keyiflenir
-A(e, "gozKis", T["C4d"], 0.1, 0.1); A(e, "egil", T["C4d"], 3)
-A(e, "duygu", T["C4d"] + 0.2, "saskin"); A(e, "duygu", T["DINLE"] + 0.45, "supheli")
-A(e, "tilt", T["DINLE"], 0); A(e, "tilt", T["DINLE"] + 0.6, 6)
-# 4e: kötü kız sırıtışı: tek dudak köşesi, tek kaş; burundan kıkırdar; "Sürtük seni!"
-A(e, "duygu", T["C4e"], "alayci")
+A(e, "gozSok", T["C3d"] + 0.05, 0.6); A(e, "gozSok", w0 - 0.04, 0.95)
+A(e, "duygu", w0 - 0.05, "dehset")
+A(e, "egil", w0 + 0.02, 4); A(e, "egil", w0 + 0.16, -5); A(e, "tilt", w0 + 0.16, -2)
+A(e, "elR", w0 + 0.08, 30, TEL_Y - 35); A(e, "elR", w0 + 0.28, 110, -470)
+A(e, "nefes", w0 - 0.25, 4.2); A(e, "nefes", w0 + 0.6, 2.6)
+A(e, "elR", T["C3dT"] + 0.4, 44, TEL_Y + 40)
+# --- 4: (telefonda) iki elle tutar, dişini sıkar — yalnız sırıtma planında görünür
+A(e, "duygu", T["C3dT"] + 0.5, "kararli")
+A(e, "gozSok", T["C3dT"] + 0.3, 0.1)
+# 4e: kötü kız sırıtışı (önce gözler kısılır, sonra tek dudak köşesi); burundan kıkırdar; "Sürtük seni!"
+A(e, "duygu", T["C4e"] - 0.2, "yorgun"); A(e, "egil", T["C4e"] - 0.2, 2); A(e, "tilt", T["C4e"] - 0.2, 0)
+A(e, "gozKis", T["C4e"] + 0.05, 0.25, 0.4)
+A(e, "duygu", T["C4e"] + 0.2, "alayci")
 # NOT: rig "sirit" B9'un kulaklara uzanan canavar gülüşüdür, sırıtma DEĞİL; tek köşe sırıtma = duygu "alayci"
-A(e, "gozKis", T["C4e"], 0.2, 0.45)
-A(e, "tilt", T["C4e"], 6); A(e, "tilt", T["C4e"] + 0.4, 10)
-A(e, "bak", T["C4e"] + 0.1, 0.18, 0.6, 0.12)      # göz ucuyla süzer
+A(e, "tilt", T["C4e"] + 0.3, 3)
+A(e, "bak", T["C4e"] + 0.15, 0.1, 0.6, 0.06)      # göz ucuyla süzer
 e["kikir"] = [[R3(L["P_05"] + VF), we("P_05", 0)]]
 e["konus"] = [konus(r) for r in ("V_01", "V_02", "V_03", "V_04", "V_05", "V_06", "P_01", "P_02", "P_05")]
-A(e, "egil", L["P_05"] + 0.2, 4); A(e, "egil", L["P_05"] + 0.5, 6); A(e, "egil", L["P_05"] + 0.8, 4); A(e, "egil", L["P_05"] + 1.1, 6)
-# 4f: telefonu indirir (ekran karardı); önüne bakar
-A(e, "elL", T["C4f"] + 0.6, -30, TEL_Y); A(e, "elL", T["KARAR"] + 0.6, -40, -470)
-A(e, "elR", T["C4f"] + 0.6, 30, TEL_Y + 10); A(e, "elR", T["KARAR"] + 0.6, 120, -430); A(e, "elPozR", T["KARAR"] + 0.5, "rahat")
-A(e, "duygu", T["KARAR"], "mutlu"); A(e, "bak", T["KARAR"] + 0.4, 0.0, 0.3, 0.0)
-A(e, "egil", T["KARAR"], 2); A(e, "tilt", T["KARAR"], 3)
+for i in range(4):
+    A(e, "egil", L["P_05"] + 0.2 + 0.28 * i, 2 + (1.2 if i % 2 else 0))   # kıkırdarken omuzlar hafifçe
+A(e, "tilt", ws("P_05", 1), 1); A(e, "bak", ws("P_05", 1), *BAKT)
+# telefonu indirir (ekran karardı); önüne bakar
+A(e, "elL", T["KARAR"] + 0.2, -30, TEL_Y); A(e, "elL", T["KARAR"] + 0.8, -40, -470)
+A(e, "elR", T["KARAR"] + 0.2, 30, TEL_Y + 10); A(e, "elR", T["KARAR"] + 0.8, 120, -430); A(e, "elPozR", T["KARAR"] + 0.7, "rahat")
+A(e, "duygu", T["KARAR"], "notr"); A(e, "bak", T["KARAR"] + 0.5, 0.0, 0.3, 0.0)
+A(e, "gozKis", T["KARAR"], 0, 0)
+A(e, "egil", T["KARAR"], 1); A(e, "tilt", T["KARAR"], 1)
 # --- 5a: floresanlar sönerken: önce fark etmez, son ışık sönünce kıpırdamaz, nefesi yavaşlar
 A(e, "duygu", T["SONDUR"][3], "supheli"); A(e, "bak", T["SONDUR"][4], -0.15, 0.1, 0.0)
 A(e, "nefes", T["SONDUR"][5], 0.8)
-# --- 5c: önce gözler yana kayar (baş gelmez), sonra yere, sonra iz boyunca yukarı; yutkunur
+# --- 5c: önce gözler yana kayar (baş gelmez), sonra yere, sonra iz boyunca yukarı
 A(e, "duygu", T["C5c"], "korkmus")
 H.don(e, T["C5c"] + 0.25, (-0.15, 0.1, 0.0), (-0.75, 0.05, 0.0), sure=0.05)        # yalnız göz
 H.don(e, T["C5c"] + 0.85, (-0.75, 0.05, 0.0), (-0.5, 0.85, -0.45), sure=0.35)      # baş yere (arkaya-aşağı)
 A(e, "bak", T["YER"] + 0.1, -0.5, 0.85, -0.45)
 H.don(e, T["YER"] + 0.4, (-0.5, 0.85, -0.45), (-0.55, -0.7, -0.6), sure=0.7)       # iz boyunca yukarı (TV)
-A(e, "yutkun", 0, 0); A(e, "yutkun", T["YUTKUN"] + 0.25, 0); A(e, "yutkun", T["YUTKUN"] + 0.55, 1); A(e, "yutkun", T["YUTKUN"] + 0.6, 0)
-A(e, "gozSok", T["C5c"], 0.3); A(e, "gozSok", T["YUTKUN"], 0.7)
-A(e, "nefes", T["YUTKUN"], 0.3)
-# --- 5d: arkasını döner (kesmede), TV'ye bakar; geri geri tezgâha (kalçası çarpar), telefonu göğsüne bastırır
+A(e, "gozSok", T["C5c"], 0.3); A(e, "gozSok", T["YER"] + 0.9, 0.7)
+A(e, "nefes", T["YER"] + 0.9, 0.3)
+# --- 5d: arkasını döner (kesmede), TV'ye bakar; yavaşça bir adım geri, telefon kalça hizasında
 e["sirt"] = [[0, 0], [T["C5d"] - 0.01, 0], [T["C5d"], 1], [T["GUL"] - 0.01, 1], [T["GUL"], 0]]
 A(e, "bak", T["C5d"], 0.0, -0.75, 0.0)
-e["yerW"] = [[0, EX, EZ, 1.62, 0], [T["C5d"] + 0.3, EX, EZ, 1.62, 0], [T["KALCA"] - 0.05, EX + 0.02, 0.82, 1.62, 0], [T["KALCA"] + 0.08, EX + 0.02, 0.86, 1.62, 0], [SON, EX + 0.02, 0.86, 1.62, 0]]
-A(e, "egil", T["C5d"], -2); A(e, "egil", T["KALCA"], -8); A(e, "egil", T["KALCA"] + 0.15, -4)
-# sırt görünüşünde eller gövdenin önünde olamaz (telefon sırtın üstünde çiziliyordu): kollar yanlarda, telefon kalça hizasında;
-# tezgâha çarpınca sağ el geriye, tezgâh kenarına gider
-A(e, "elL", T["C5d"] + 0.4, -95, -455); A(e, "elL", T["C5d"] + 0.9, -120, -430)
-A(e, "elR", T["C5d"] + 0.5, 120, -430); A(e, "elR", T["KALCA"] + 0.1, 150, -390)
-A(e, "nefes", T["C5d"], 0.2); A(e, "nefes", T["KALCA"], 4.2); A(e, "nefes", T["KALCA"] + 0.4, 0.2)
-A(e, "egil", T["PAT"] - 0.02, -4); A(e, "egil", T["PAT"] + 0.06, -11); A(e, "egil", T["PAT"] + 0.4, -6)   # düşüşte irkilir
-# --- 6b: kameraya döner (kesmede): bastırılmış gülme, dudaklarını sıkar, eli ağzına, omuzları sarsılır
+e["yerW"] = [[0, EX, EZ, 1.62, 0], [T["CIKB"], EX, EZ, 1.62, 0], [T["CIKB"] + 1.1, EX + 0.06, 0.98, 1.62, 0], [SON, EX + 0.06, 0.98, 1.62, 0]]   # yavaşça bir adım geri
+A(e, "egil", T["C5d"], -2); A(e, "egil", T["CIKB"] + 0.9, -4)
+# sırt görünüşünde eller gövdenin önünde olamaz: kollar yanlarda, telefon kalça hizasında
+A(e, "elL", T["C5d"] + 0.4, -85, -455); A(e, "elL", T["C5d"] + 0.9, -92, -445)
+A(e, "elR", T["C5d"] + 0.5, 78, -445); A(e, "elR", T["CIKB"] + 0.9, 82, -440)
+A(e, "nefes", T["C5d"], 0.2); A(e, "nefes", T["BEL"], 0.15)
+A(e, "egil", T["PAT"] - 0.02, -4); A(e, "egil", T["PAT"] + 0.06, -9); A(e, "egil", T["PAT"] + 0.4, -5)   # düşüşte irkilir
+# --- 6b: kameraya döner (kesmede): bastırılmış gülme; önce gözler aşağıda (Samara), sonra kameraya, dudaklar sıkılır, el ağza
 A(e, "duygu", T["GUL"], "zorGulumse"); A(e, "bak", T["GUL"], -0.35, 0.55, -0.2)
 H.don(e, T["GUL"] + 0.7, (-0.35, 0.55, -0.2), (0.0, 0.05, 0.0), sure=0.3)          # aşağıdan (Samara) kameraya
-A(e, "elL", T["GUL"], -120, -430); A(e, "elR", T["GUL"], 150, -390)
+A(e, "elL", T["GUL"], -92, -445); A(e, "elR", T["GUL"], 82, -440)
 A(e, "elL", T["GUL"] + 0.35, -30, TEL_Y + 40)        # dönünce telefonu yine göğsüne kaldırır
 A(e, "elR", T["GUL"] + 0.9, 150, -520); A(e, "elR", T["GUL"] + 1.25, 25, -680); A(e, "elPozR", T["GUL"] + 1.0, "rahat")
 A(e, "duygu", T["GUL"] + 1.25, "gulen")
-for i in range(int((SON - T["GUL"] - 1.25) / 0.15)):
-    A(e, "egil", T["GUL"] + 1.3 + i * 0.15, 3 + (2.2 if i % 2 else -0.4))
-A(e, "nefes", T["GUL"] + 1.2, 4.0)
-A(e, "gozKis", T["GUL"] + 1.2, 0.5, 0.5)
+for i in range(int((SON - T["GUL"] - 1.25) / 0.16)):
+    A(e, "egil", T["GUL"] + 1.3 + i * 0.16, 2 + (1.2 if i % 2 else -0.2))
+A(e, "nefes", T["GUL"] + 1.2, 3.4)
+A(e, "gozKis", T["GUL"] + 1.2, 0.45, 0.45)
 H.bitir(e)
 
 # ================================================================== MARKET (yan) kamerası ve kurgu
@@ -603,55 +533,38 @@ def kes(t, g, ad):
 
 # Sahne 1
 kes(0, "M", "1a yakın"); kcek(0, T["C1c"], *yakin(1700, 1850))
-kes(T["C1c"], "T", "1c akış"); tcam(T["C1c"], T["ISIR"], (540, 960, 1.04), (540, 950, 1.0))
-kes(T["ISIR"], "M", "dudak ısırma"); kcek(T["ISIR"], T["ISIR1"], *yakin(2300, 2380, hy=1.47))
-kes(T["ISIR1"], "T", "halka gelir"); tcam(T["ISIR1"], T["C2a"], (540, 950, 1.0), (540, 930, 1.06))
-# Sahne 2
-kes(T["C2a"], "M", "2a tiksinme"); kcek(T["C2a"], T["C2aT"], *yakin(1900, 1940, x=0.47))
-kes(T["C2aT"], "T", "2a-2b uçla geçer, kuyu uzak"); tcam(T["C2aT"], T["C2c"], (540, 960, 1.0), (540, 960, 1.02))
-kes(T["C2c"], "M", "2c hafif âşık"); kcek(T["C2c"], T["C2d"], *yakin(1750, 1800, x=0.55, roll=-1))
-kes(T["C2d"], "T", "2d kendi kayar"); tcam(T["C2d"], T["C2dR"], (540, 960, 1.0), (540, 900, 1.14))
-kes(T["C2dR"], "M", "2d bıkkın"); kcek(T["C2dR"], T["C2dT"], (EX, 1.46, 0.12, EX, 1.43, EZ, 2000, 0), (EX, 1.46, 0.14, EX, 1.43, EZ, 2040, 0))   # tam önden deadpan
+kes(T["C1c"], "T", "1c akış"); tcam(T["C1c"], T["SW4"] + 0.2, (540, 960, 1.04), (540, 950, 1.0))
+# Sahne 2 (telefonda kalır; halka yavaşça yaklaşır)
+kes(T["SW4"] + 0.2, "T", "2a halka"); tcam(T["SW4"] + 0.2, T["SW5"], (540, 930, 1.0), (540, 880, 1.12))
+kes(T["SW5"], "T", "2b kuyu uzak, çocuk"); tcam(T["SW5"], T["OTO"], (540, 960, 1.0), (540, 955, 1.03))
+kes(T["OTO"], "T", "2d kendi kayar"); tcam(T["OTO"], T["C2dR"], (540, 960, 1.0), (540, 900, 1.14))
+kes(T["C2dR"], "M", "2d bıkkın"); kcek(T["C2dR"], T["C2dT"], *yakin(1950, 2000, x=0.47, hy=1.42))
 kes(T["C2dT"], "T", "parmak iner + sessizlik"); tcam(T["C2dT"], T["SU"], (540, 960, 1.0), (548, 990, 1.1))
 # Sahne 3
-kes(T["SU"], "T", "3b cam su olur"); tcam(T["SU"], T["DONUK"], (548, 990, 1.1), (520, 1060, 1.2))
-kes(T["DONUK"], "M", "3b Ece donmuş"); kcek(T["DONUK"], T["DONUK1"], *yakin(2350, 2420, hy=1.47, x=0.45))
-kes(T["DONUK1"], "T", "3b el çıkar"); tcam(T["DONUK1"], T["C3c"], (515, 1070, 1.22), (500, 1090, 1.3))
+kes(T["SU"], "T", "3b cam su olur, el çıkar"); tcam(T["SU"], T["C3c"], (548, 990, 1.1), (505, 1085, 1.3))
 kes(T["C3c"], "T", "3c parmak ekstrem"); tcam(T["C3c"], T["GOZ"], (590, 1225, 2.1), (595, 1230, 2.3))
 kes(T["GOZ"], "T", "3c tek göz"); tcam(T["GOZ"], T["GOZ1"], (668, 1118, 3.4), (669, 1114, 3.75))
-kes(T["C3d"], "M", "3d Lan"); kcek(T["C3d"], T["C3dT"], *yakin(1650, 1600, roll=1))
-kes(T["C3dT"], "T", "3d el yoklar"); tcam(T["C3dT"], T["SIL"], (540, 1000, 1.08), (540, 1000, 1.1))
-kes(T["SIL"], "M", "3d siler"); kcek(T["SIL"], T["C4aT"], *yakin(1550, 1580, x=0.6, hy=1.32))
-# Sahne 4
-kes(T["C4aT"], "T", "4a sıkışır"); tcam(T["C4aT"], T["C4b"], (540, 960, 1.0), (540, 900, 1.06))
-kes(T["C4b"], "T", "4b sürünür"); tcam(T["C4b"], T["C4bR"], (540, 1000, 1.0), (540, 1000, 1.06))
-kes(T["C4bR"], "M", "4b zorlanır"); kcek(T["C4bR"], T["C4bT"], *yakin(2100, 2200, hy=1.45))
-kes(T["C4bT"], "T", "4b sınıra varır"); tcam(T["C4bT"], C4c[0][0], (540, 960, 1.06), (540, 940, 1.1))
-for i, (a, b) in enumerate(C4c):
-    kes(a, "M", f"4c Hıaa {i + 1}")
-    kcek(a, b, (0.5 - 0.03 * i, 1.4, 0.1, EX + 0.03, 1.41, EZ, 1750 + 100 * i, -2), (0.5 - 0.03 * i, 1.4, 0.16, EX + 0.03, 1.41, EZ, 1800 + 100 * i, -2))
-    son = C4c[i + 1][0] if i < 3 else T["C4d"] + 0.9
-    # sonuç planları sıkışmayı gösterir: 2. kaydırma -> üst kenarda gerilen saç; 3. -> alt kenara takılan bacak; 4. -> bacak + alarm
-    hedef = [(540, 960, 1.02), (520, 640, 1.42), (440, 1250, 1.4), (470, 1150, 1.22)][i]
-    kes(b, "T", f"4c sonuç {i + 1}"); tcam(b, son, (540, 960, 1.0), hedef)
-kes(T["C4d"] + 0.9, "T", "4d yeter"); tcam(T["C4d"] + 0.9, T["DINLE"], (540, 820, 1.16), (540, 800, 1.2))
-kes(T["DINLE"], "M", "4d Ece dinler"); kcek(T["DINLE"], T["DINLE1"], *yakin(1800, 1830))
-kes(T["DINLE1"], "T", "4d yeter!"); tcam(T["DINLE1"], T["C4e"], (540, 800, 1.2), (540, 790, 1.24))
-kes(T["C4e"], "M", "4e sırıtış"); kcek(T["C4e"], T["SAHTE"], *yakin(1950, 2000, x=0.56))
-kes(T["SAHTE"], "T", "4e sahte kaydırma"); tcam(T["SAHTE"], T["SAHTE1"] + 0.1, (540, 960, 1.0), (540, 960, 1.03))
-kes(T["SAHTE1"] + 0.1, "M", "4e Sürtük seni"); kcek(T["SAHTE1"] + 0.1, T["C4f"], *yakin(2000, 2080, x=0.56))
-kes(T["C4f"], "T", "4f çekiliş + yansıma"); tcam(T["C4f"], T["C5a"], (540, 960, 1.0), (520, 760, 1.18))
+kes(T["C3d"], "M", "3d Lan"); kcek(T["C3d"], T["C3dT"], *yakin(1650, 1600))
+kes(T["C3dT"], "T", "3d el yoklar, geri girer"); tcam(T["C3dT"], T["GERI"] + 0.3, (540, 1000, 1.08), (540, 1010, 1.12))
+# Sahne 4: TEK GENİŞ-YAKIN PLAN: telefonun alt yarısı (kız + dikiş + başparmak) — sıkışma okunur, kesme yok
+kes(T["GERI"] + 0.3, "T", "4a emekler, kenara tutunur"); tcam(T["GERI"] + 0.3, T["SERT"], (550, 1130, 1.3), (552, 1180, 1.4))
+kes(T["SERT"], "T", "4a-4c sıkışma"); tcam(T["SERT"], T["C4d"], (552, 1180, 1.4), (554, 1185, 1.46))
+kes(T["C4d"], "T", "4d yeter"); tcam(T["C4d"], T["C4e"], (554, 1185, 1.46), (552, 1200, 1.56))
+kes(T["C4e"], "M", "4e sırıtış, Sürtük seni"); kcek(T["C4e"], T["SAHTE"], *yakin(1900, 1980, x=0.55))
+kes(T["SAHTE"], "T", "4f sahte kaydırma, bırakır, kararır"); tcam(T["SAHTE"], T["KARAR"], (552, 1170, 1.42), (545, 1000, 1.2))
+kes(T["KARAR"], "T", "4f yansıma"); tcam(T["KARAR"], T["C5a"], (540, 960, 1.15), (520, 760, 1.22))
 # Sahne 5
 kes(T["C5a"], "M", "5a geniş"); kcek(T["C5a"], T["C5b"], (0.95, 1.42, -1.05, EX, 1.78, 1.6, 1250, 0), (0.92, 1.42, -0.95, EX, 1.78, 1.6, 1270, 0))
 kes(T["C5b"], "M", "5b TV alt kenarı"); kcek(T["C5b"], T["C5c"], (0.55, 1.9, 1.0, 0.36, 2.12, 1.8, 2500, 0), (0.55, 1.9, 1.04, 0.36, 2.12, 1.8, 2600, 0))
 kes(T["C5c"], "M", "5c duyar"); kcek(T["C5c"], T["YER"], *yakin(1850, 1950, hy=1.42))
-kes(T["YER"], "M", "5c gölcük + tilt"); kcek(T["YER"], T["YUTKUN"], (0.95, 2.1, 0.7, 0.42, 0.0, 1.66, 1300, 0), (0.95, 2.1, 0.7, 0.36, 1.9, 1.8, 1300, 0))
-kes(T["YUTKUN"], "M", "5c yutkunur"); kcek(T["YUTKUN"], T["C5d"], *yakin(2200, 2300, hy=1.46, x=0.48))
-# 5d: alçak açı; TV ve çıkış kadrajı doldurur (f 1000'de çıkış küçük kalıyordu), belden çıkarken daha da yaklaşır
-kes(T["C5d"], "M", "5d alçak açı çıkış"); kcek(T["C5d"], T["KALCA"], (0.62, 1.05, 0.08, 0.36, 2.06, 1.8, 1650, -3), (0.6, 1.05, 0.12, 0.36, 2.06, 1.8, 1780, -3))
-kes(T["KALCA"], "M", "5d belden çıkış"); kcek(T["KALCA"], T["DUS"], (0.58, 1.0, 0.14, 0.36, 1.98, 1.8, 1950, -4), (0.57, 1.0, 0.18, 0.36, 1.96, 1.8, 2100, -4))
-# Sahne 6
-kes(T["PAT"] - 0.05, "M", "6a üst açı düşüş"); kcek(T["PAT"] - 0.05, T["GUL"], (1.05, 2.45, 0.55, 0.45, 0.0, 1.72, 1350, 0), (1.0, 2.38, 0.62, 0.45, 0.0, 1.72, 1420, 0))
+kes(T["YER"], "M", "5c gölcük + tilt"); kcek(T["YER"], T["C5d"], (0.95, 2.1, 0.7, 0.42, 0.0, 1.66, 1300, 0), (0.95, 2.1, 0.7, 0.36, 1.9, 1.8, 1300, 0))
+# 5d: alçak açı (Ece'nin omzu önde, TV ve çıkış kadrajı doldurur); baş sarkınca daha yakın açıya kesme (hareket üstünde)
+kes(T["C5d"], "M", "5d alçak açı: eller, baş"); kcek(T["C5d"], T["CIKB"], (0.95, 1.3, 0.3, 0.36, 2.0, 1.8, 1500, 0), (0.93, 1.3, 0.35, 0.36, 2.0, 1.8, 1600, 0))
+kes(T["CIKB"], "M", "5d omuzlar, bel"); kcek(T["CIKB"], T["DUS"] + 0.3, (0.9, 1.3, 0.7, 0.36, 1.85, 1.8, 1500, 0), (0.88, 1.3, 0.74, 0.36, 1.8, 1.8, 1560, 0))
+# Sahne 6: düşüş TEK GENİŞ YAN PLAN (TV + döşeme aynı karede, ölçek okunur); yerde sessizlik ve "Ahh belimm" aynı planda
+# tezgâhın ARKASINDAN (tezgâh önünden döşeme görünmüyordu): Ece solda sırtı dönük, TV ve döşeme aynı karede
+kes(T["DUS"] + 0.3, "M", "6a düşüş"); kcek(T["DUS"] + 0.3, L["B_01"] - 0.25, (1.35, 1.4, 0.85, 0.3, 1.3, 1.72, 720, 0), (1.34, 1.38, 0.87, 0.3, 1.25, 1.72, 735, 0))
+kes(L["B_01"] - 0.25, "M", "6a yerde: Ahh belimm"); kcek(L["B_01"] - 0.25, T["GUL"], (-1.05, 1.75, 1.05, -0.15, 0.0, 1.5, 1100, 0), (-1.02, 1.72, 1.07, -0.15, 0.0, 1.5, 1160, 0))
 kes(T["GUL"], "M", "6b Ece kameraya"); kcek(T["GUL"], SON, *yakin(1750, 1850, x=0.42))
 SHOTS.sort()
 
@@ -666,19 +579,23 @@ for i, t in enumerate(SONDUR):   # sıra: uzaktakiler önce, Ece'nin tepesindeki
     FT.append([R3(t - 0.06), *onceki])
     FT.append([R3(t - 0.03), *[(0.4 if j == sira else v) for j, v in enumerate(onceki)]])
     FT.append([R3(t), *yeni])
-KUYU = {"cik": [[0, 0], [T["C5d"] + 0.3, 0]], "sark": [[0, 0], [T["C5d"] + 1.0, 0], [T["BEL"], 0.6]],
-        "goz": [[0, 0]], "dus": [[0, 0], [T["DUS"], 0], [T["DUS"] + 0.12, 0.08], [T["DUS"] + 0.22, 0.08], [T["PAT"], 1]],
-        "yer": [0.18, 1.6, 4], "kipir": [[0, 0], [T["PAT"] + 0.3, 0], [T["PAT"] + 0.45, 1], [T["PAT"] + 0.7, 0]],
-        "kavrar": [[0, 0], [T["BEL"], 0], [T["BEL"] + 0.3, 1]],
-        "belEl": [[0, 0], [ws("B_01", 1) - 0.3, 0], [ws("B_01", 1) + 0.6, 1]], "nefes": [[0, 1]]}
-# kesik kesik çıkış: her çıkışta TV parazitlenir
-CIK = [(0.0, 0.0), (0.35, 0.1), (0.8, 0.13), (1.0, 0.28), (1.6, 0.31), (1.8, 0.5), (2.4, 0.53), (2.6, 0.72), (3.3, 0.75), (3.5, 0.92)]
+# baş aşağı çıkış: halka2d kuyuKizDugum (cik 0..0.25 eller kenarı kavrar, ..0.6 baş/saç sarkar, ..1 omuzlar sırayla bele kadar)
+# filmdeki gibi YAVAŞ ve kesik: kısa duraksamalar (2-4 kare), sonra kayma; her atlamada TV parazitlenir
+CIK = [(0.0, 0.0), (0.35, 0.08), (0.55, 0.1), (1.0, 0.22), (1.2, 0.25), (1.7, 0.4), (1.95, 0.42), (2.35, 0.58), (2.6, 0.6),
+       (3.0, 0.72), (3.25, 0.74), (3.7, 0.86), (3.95, 0.88), (4.45, 0.99), (4.6, 1.0)]
+KUYU = {"cik": [[0, 0]], "sark": [[0, 0.5], [T["CIK0"] + 1.2, 0.5], [T["CIKB"], 0.85], [T["BEL"], 0.9]],
+        "omuz": [[0, 0], [T["CIK0"] + 2.9, 0], [T["CIK0"] + 3.25, -1], [T["CIK0"] + 3.7, -1], [T["CIK0"] + 3.95, 1], [T["CIK0"] + 4.45, 1], [T["BEL"], 0]],
+        "goz": [[0, 0]],
+        # ağırlık öne kayar (0..0,3, yavaş), sonra serbest düşüş (0,3..1, ivmeli; halka2d karesel)
+        "dus": [[0, 0], [T["DUS"], 0], [T["DUS"] + 0.45, 0.3], [T["PAT"], 1]],
+        "yer": [0.05, 1.62, 184], "kipir": [[0, 0], [T["PAT"] + 0.3, 0], [T["PAT"] + 0.45, 1], [T["PAT"] + 0.7, 0], [L["B_01"], 0], [L["B_01"] + 0.2, 0.6], [ve("B_01"), 0.3]],
+        "kavrar": [[0, 0], [T["CIK0"] + 1.0, 0], [T["CIK0"] + 1.3, 1], [T["BEL"], 1], [T["KRAK"], 1.4]],
+        "belEl": [[0, 0], [ws("B_01", 1) - 0.3, 0], [ws("B_01", 1) + 0.5, 1]], "nefes": [[0, 1]]}
 CIZ = []
 for dt, c in CIK:
-    KUYU["cik"].append([R3(T["C5d"] + 0.3 + dt), c])
-    KUYU["cik"].append([R3(T["C5d"] + 0.3 + dt + 0.1), c])
-    if c > 0:
-        CIZ.append([R3(T["C5d"] + 0.3 + dt - 0.03), R3(T["C5d"] + 0.3 + dt + 0.12)])
+    KUYU["cik"].append([R3(T["CIK0"] + dt), c])
+    if c > 0 and dt in (0.35, 1.0, 1.7, 2.35, 3.0, 3.7, 4.45):
+        CIZ.append([R3(T["CIK0"] + dt - 0.03), R3(T["CIK0"] + dt + 0.1)])
 KUYU = {k: (v if k == "yer" else [[R3(a[0]), *a[1:]] for a in v]) for k, v in KUYU.items()}
 DAM = T["DAMLA"]
 SU724 = {"kaynak": [0.36, 2.19, 1.72], "yer": [0.36, 1.66], "damlalar": DAM,
@@ -686,12 +603,12 @@ SU724 = {"kaynak": [0.36, 2.19, 1.72], "yer": [0.36, 1.66], "damlalar": DAM,
          "iz": [[0, 0.0], [0.4, 0.0], [8.0, 0.12], [T["C5a"], 0.18], [T["C5b"], 0.6], [T["YER"], 1.0]],
          "yansit": [[0, 0], [T["C5b"], 0], [T["C5c"], 1]], "ekran": [0.04, 0.68, 2.215, 2.575, 1.8], "sicra": T["PAT"]}
 ORTAK = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k) for k in YK], "kar": {"yan": {"ece": e}},
-         "flor": [[0, 1.0], [T["SUS"], 1.0], [T["DONUK"], 0.75], [T["CEK"], 1.0], [T["SONDUR"][5], 1.0], [T["SONDUR"][5] + 0.02, 0.3]],
+         "flor": [[0, 1.0], [T["SUS"], 1.0], [T["SU"] + 1.0, 0.75], [T["CEK"], 1.0], [T["SONDUR"][5], 1.0], [T["SONDUR"][5] + 0.02, 0.3]],
          "florTek": FT, "saat": [[0, "03:00"]],
-         "tvMod": [[0, 4], [T["TVAC"], 5], [T["TVHALKA"], 6], [T["C5d"] + 0.25, 7], [T["BEL"] - 0.4, 8], [T["PAT"] + 0.2, 5]],
+         "tvMod": [[0, 4], [T["TVAC"], 5], [T["TVHALKA"], 6], [T["C5d"] + 0.25, 7], [T["PAT"] + 0.2, 5]],
          "tvYak": [[0, 0.9]], "tvKar": [[0, 0.75]], "kuyuKiz": KUYU, "su724": SU724,
-         "cizir": [[T["DONUK"], R3(T["DONUK"] + 0.25)]] + CIZ + [[T["KRAK"], R3(T["KRAK"] + 0.2)]],
-         "sars": [[0, 0], [T["PAT"], 0], [T["PAT"] + 0.02, 0.3], [T["PAT"] + 0.3, 0], [T["KALCA"], 0], [T["KALCA"] + 0.02, 0.08], [T["KALCA"] + 0.2, 0]],
+         "cizir": CIZ + [[T["KRAK"], R3(T["KRAK"] + 0.2)]],
+         "sars": [[0, 0], [T["PAT"], 0], [T["PAT"] + 0.02, 0.32], [T["PAT"] + 0.28, 0]],
          "titre": {"yan": 1.0}}
 
 # ================================================================== SES (efekt): küresel zaman; kaynak: tools/b18_ses.py (ücretsiz türevler)
@@ -702,13 +619,12 @@ for i, t in enumerate([T["SW0"], T["SW1"], T["SW2"], T["SW3"], T["SW4"], T["SW5"
     SFX.append(E(t, f"vuh{i % 6}", 0.28))
 # akış videolarının mini müzikleri (kaydırınca kesilir)
 for t0, t1, ad in [(T["SW0"] + 0.1, T["SW1"], "j_araba"), (T["SW1"] + 0.15, T["SW2"], "j_villa"), (T["SW2"] + 0.15, T["SW3"], "j_cati"), (T["SW3"] + 0.12, T["SW4"], "j_araba2"),
-                   (T["SW6"] + 0.15, T["C2d"] + 1.0, "j_cocuk")]:
+                   (T["SW6"] + 0.15, T["OTO"] + 1.0, "j_cocuk")]:
     d = min(0.7, t1 - t0)
     SFX.append(E(t0, ad, 0.16, sure=R3(d), zarf=[[0, 1], [max(0.0, d - 0.08), 1], [d, 0]]))
 SFX.append(E(T["DON1"] + 0.15, "efekt/el_whoosh_kay", 0.35, kirp=0.3, sure=0.6))      # 1b: telefon kameraya
 SFX.append(E(T["SW4"] + 0.15, "halka_cizirti", 0.35))
 SFX.append(E(T["SW5"] + 0.2, "efekt/korku_drone", 0.12, sure=0.9, zarf=[[0, 0], [0.15, 1], [0.8, 1], [0.9, 0]]))
-SFX.append(E(T["SW6"] + 0.32, "efekt/whoosh", 0.12, kirp=0.4, sure=0.4))
 SFX.append(E(T["OTO"], "efekt/korku_drone", 0.1, sure=R3(T["SUS"] - T["OTO"]), zarf=[[0, 0], [1.2, 1], [R3(T["SUS"] - T["OTO"]), 1.2]]))
 SFX.append(E(T["KADIN"], "efekt/b12s_kut", 0.55))
 # 3: sessizlik — kısık ekran cızıltısı, tek damla, ıslak çıkış, ters nefes, kalp
@@ -726,19 +642,17 @@ SFX.append(E(T["KAV"] + 0.05, "islak_kavra", 0.55))
 SFX.append(E(T["GOZ"], "efekt/b10_sub", 0.35, sure=0.5))
 SFX.append(E(T["CEK"] - 0.02, "efekt/el_whoosh_kay", 0.4, kirp=0.35, sure=0.5))
 SFX.append(E(T["CEK"] + 0.05, "efekt/b13_islak3", 0.2, kirp=2.4, sure=0.4))
-for i in range(2):
-    SFX.append(E(T["SIL"] + 0.14 + 0.36 * i, "efekt/b12s_lastik", 0.12, sure=0.25))
-# 4
-SFX.append(E(T["SERT"], "vuh3", 0.45)); SFX.append(E(T["SIKIS"], "cit", 0.6)); SFX.append(E(T["SIKIS"] + 0.03, "efekt/b12s_kut", 0.3))
-for i in range(5):
-    SFX.append(E(T["C4b"] + 0.1 + 0.6 * i, "efekt/b13_islak3", 0.12, kirp=1.0 + 0.3 * i, sure=0.35))
-for i, t in enumerate(SW):
-    SFX.append(E(t, f"vuh{(i + 2) % 6}", 0.5 + 0.05 * i)); SFX.append(E(t + 0.18 - 0.03 * i, "cit", 0.35 + 0.08 * i))
-SFX.append(E(T["SACKOP"], "efekt/b10_pit", 0.6))
-SFX.append(E(SW[2] + 0.62, "j_cocuk", 0.12, sure=0.45, zarf=[[0, 1], [0.35, 1], [0.45, 0]]))
-SFX.append(E(SW[3] + 0.32, "alarm_kisa", 0.4))
-SFX.append(E(T["C4d"] + 0.4, "efekt/b12p3s_yaratik_nefes", 0.18, sure=1.0))
-SFX.append(E(T["C4f"] + 0.2, "efekt/b13_islak2", 0.22, kirp=2.0, sure=1.2, zarf=[[0, 0], [0.2, 1], [1.2, 0]]))
+# 4: el suya geri girer (sıçrama), emekleme (ıslak sürtünme), her ezilmede kaydırma + çıt + lastik gerilmesi
+SFX.append(E(T["GERI"], "islak_cikis", 0.4))
+for i in range(4):
+    SFX.append(E(T["GERI"] + 0.2 + 0.28 * i, "efekt/b13_islak3", 0.12, kirp=1.0 + 0.3 * i, sure=0.3))
+SFX.append(E(T["TUT"], "efekt/b12s_kut", 0.25))
+for i, t in enumerate(SW_ALL):
+    SFX.append(E(t, f"vuh{(i + 2) % 6}", 0.4 + 0.05 * i)); SFX.append(E(t + 0.12, "cit", 0.38 + 0.07 * i))
+    SFX.append(E(t + 0.08, "efekt/b12s_lastik", 0.16 + 0.03 * i, sure=0.35))
+SFX.append(E(T["C4d"] + 0.1, "efekt/b12p3s_yaratik_nefes", 0.16, sure=1.0))
+SFX.append(E(T["BIRAK"], "efekt/whoosh", 0.3, kirp=0.3, sure=0.45))
+SFX.append(E(T["BIRAK"] + 0.32, "j_dans", 0.12, sure=0.6, zarf=[[0, 1], [0.5, 1], [0.6, 0]]))
 SFX.append(E(T["KARAR"], "efekt/b10_sub", 0.25, sure=0.6))
 SFX.append(E(T["TVAC"], "tv_ac", 0.35, zarf=[[0, 0.6], [0.6, 0.6]]))
 # 5
@@ -748,22 +662,19 @@ for t in SONDUR:
     SFX.append(E(t - 0.04, "floresan_son", 0.4))
 SFX.append(E(T["SONDUR"][5] + 0.2, "efekt/korku_drone", 0.16, sure=R3(T["DUS"] - T["SONDUR"][5]), zarf=[[0, 0], [1.5, 1], [R3(T["DUS"] - T["SONDUR"][5] - 0.4), 1.3], [R3(T["DUS"] - T["SONDUR"][5]), 0]]))
 for i, t in enumerate(DAM):
-    SFX.append(E(t + 0.42, f"damla{i % 4}", 0.42 if t < T["C5d"] else 0.3))
-SFX.append(E(T["YUTKUN"] + 0.5, "efekt/b12s_lastik", 0.08, sure=0.2))
-for dt, c in CIK[1:]:
-    SFX.append(E(T["C5d"] + 0.3 + dt - 0.02, "efekt/parazit", 0.22, sure=0.25))
-SFX.append(E(T["C5d"] + 0.3, "gicir_cerceve", 0.3)); SFX.append(E(T["C5d"] + 1.6, "gicir_cerceve", 0.25))
-SFX.append(E(T["C5d"] + 0.5, "efekt/b12p3s_yaratik_nefes", 0.25))
-SFX.append(E(T["KALCA"], "efekt/b12s_kut", 0.5))
+    SFX.append(E(t + 0.42, f"damla{i % 4}", 0.42 if t < T["C5d"] else 0.28))
+for a, b in CIZ:
+    SFX.append(E(a, "efekt/parazit", 0.2, sure=0.22))
+SFX.append(E(T["CIK0"] + 0.3, "gicir_cerceve", 0.3)); SFX.append(E(T["CIK0"] + 3.0, "gicir_cerceve", 0.25))
+SFX.append(E(T["CIK0"] + 1.2, "efekt/b12p3s_yaratik_nefes", 0.25))
 SFX.append(E(T["KRAK"], "krak", 0.6))
 # 6
-SFX.append(E(T["DUS"], "efekt/whoosh", 0.3, kirp=0.3, sure=0.45))
+SFX.append(E(T["DUS"] + 0.4, "efekt/whoosh", 0.3, kirp=0.3, sure=0.45))
 SFX.append(E(T["PAT"], "efekt/b13p3_dusus", 0.8)); SFX.append(E(T["PAT"] + 0.02, "sapirti", 0.7))
 SFX = sorted([s for s in SFX if s["volume"] > 0], key=lambda s: s["at"])
-# market ortamı: kısık (0,04) — vakum (2b), sessizlik (3a-3d), düşüş (5a)
+# market ortamı: kısık (0,045) — vakum (2b), sessizlik (3a-3d), düşüşten sonra bir an tam sessizlik
 AMB = [[0, 1], [T["SW5"] + 0.25, 1], [T["SW5"] + 0.4, 0.0], [T["SW6"] + 0.3, 0.0], [T["SW6"] + 0.45, 1], [T["SUS"] - 0.02, 1], [T["SUS"] + 0.1, 0],
-       [T["CEK"], 0], [T["CEK"] + 0.1, 1], [T["C5a"], 1], [T["SONDUR"][5], 0.35], [SON, 0.35]]
-
+       [T["CEK"], 0], [T["CEK"] + 0.1, 1], [T["C5a"], 1], [T["SONDUR"][5], 0.35], [T["PAT"] + 0.3, 0.35], [T["PAT"] + 0.4, 0.1], [L["B_01"], 0.1], [L["B_01"] + 0.3, 0.35], [SON, 0.35]]
 
 # ================================================================== VURUŞLAR
 def bolumler():
@@ -806,6 +717,8 @@ if __name__ == "__main__":
                 bb["tasma"] = True
             if REPLIK[r][2] == "kiz":
                 bb["label"] = "SAMARA"
+            if r in ("P_03", "P_02", "P_04"):
+                bb["altyazi"] = "alt"         # sıkışma planı: kızın elleri/dikiş altyazı bandında kalmasın (altyazı telefonun altına)
             if r == "P_02":
                 bb["biriktir"] = True        # her "Hıaa!" kendi vuruşunda belirir
             if tk.get("file"):

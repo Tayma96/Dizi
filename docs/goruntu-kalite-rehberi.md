@@ -280,3 +280,13 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - **Küçük ayrıntı ekranda okunmuyorsa** (sıkışan saç, bacak), kamera o noktaya itilir ve ayrıntıya kontrast verilir (ıslak parıltı, ezik iz). Kalabalık kadrajda okunmayan şaka çıkarılır ya da yeri değiştirilir.
 - **Tekrarlı ünlem replikleri** ("Hıaa! Hıaa!") altyazıda tek tek belirir (`biriktir`).
 - **Motor (tsx) değişikliğinden sonra** kareler `--yeniden` ile alınır; paket bayat kalırsa değişiklik görünmez.
+- **KALICI (kullanıcı, B17 v2: "çok yapmacık … sıkıştığı hiç anlaşılmıyor … alakasız … Ece'ye çok fazla dönmüş kamera")**:
+  - **Doğallık:** tepkiler küçük ve gerçek olur. Önce göz (göz açılması, kısılma, bakış kayması), sonra kaş/dudak köşesi, en son baş.
+    - Yakın planda baş eğimi ≤4°, öne atılma ≤5°.
+    - Poz-poz sıçrama, büyük jest, gösteriş doğaçlaması (saç atma, dudak ısırma, parmak silme…) eklenmez; eklenecekse hikâyeye hizmet eder ve ilk bakışta okunur.
+  - **Ana anlatı neredeyse, kamera orada kalır.** Telefon içeriği anlatıyorsa (POV + eller) ses o planın üstünde duyulur. Konuşan karaktere yalnız repliğin anlamı yüzde ise kesilir (öfke, şok, sırıtış, fark etme, final). Art arda kesmeler birleştirilir. 30 sn'de karaktere en çok 2-3 kesme.
+  - **Fiziksel şaka TEK net fikirdir:** neden ve sonuç aynı karede görünür (parmak kaydırır → içerik gider → karakter ezilir/gerilir). Büyük, yakın, temiz kadraj; az ama okunur vuruş. Şaka sırasında kesme yok, okunmayan yan şakalar (çocuk tepkisi, alarm, hız çizgisi, kopan tutam) çıkarılır.
+  - **Altyazı şakanın yerini kapatmaz:** gerekirse vuruşa `altyazi: "alt"` verilir.
+  - **Telefon/ekran içeriği büyük ölçekte çizilir:** ana nesne (halka, yüz, yazı) ekran genişliğinin %60-75'i olur; %30 telefonda okunmuyor.
+  - **Yüksekten düşüş:** düşen ve düştüğü yer aynı geniş karede görünür. Ön planda bir engel (tezgâh) döşemeyi kapatıyorsa kamera engelin arkasına alınır. Düşüşten sonra bir an sessizlik bırakılır, sonra tepki gelir.
+  - **Ekrandan çıkış (film gibi):** eller önce, sonra baş/saç, omuzlar sırayla. Yavaş ve kesik (kısa duraksama + kayma). Düşüşten önce ağırlık öne kayar (denge kaybı), sonra ivmeli düşüş.
