@@ -360,7 +360,7 @@ for _i, (_a, _d) in enumerate(SON_KAR):
 A(s, "tilt", Z["NORMAL"] - 0.02, -31); A(s, "tilt", Z["NORMAL"], 0)
 EH = (EBZ[0], 1.56, EBZ[1])     # Ece'nin başı
 BW = [[0, 0, 0, 0, 0], [R3(Z["KAR"]), 0, 0, 0, 0]]
-yak = [(1.3, 1.82, 3.0, 0.4), (1.05, 1.74, 2.94, 0.7), (0.86, 1.66, 2.88, 0.9), (0.68, 1.6, 2.82, 1.0)]
+yak = [(1.02, 1.8, 2.98, 0.5), (0.9, 1.72, 2.93, 0.75), (0.79, 1.66, 2.87, 0.9), (0.68, 1.6, 2.82, 1.0)]   # her yanışta kadrajda, biraz daha yakın
 for (a0, d0), (x, y, z_, kv) in zip(SON_KAR, yak):
     tt = Z["KAR"] + a0 + d0 * 0.5
     BW.append([R3(tt), x, y, z_, kv])
@@ -397,7 +397,7 @@ A(s, "goz", Z["BAM"], 0); A(s, "goz", Z["BAM"] + 0.04, 1); A(s, "goz", Z["BAM"] 
 A(s, "duygu", Z["BAM"] + 0.05, "sok")
 A(s, "egil", Z["BAM"], 0); A(s, "egil", Z["BAM"] + 0.06, -10); A(s, "egil", Z["BAM"] + 0.45, -4); A(s, "egil", Z["DUS"] - 0.06, 0)
 A(s, "bak", Z["BAM"] + 0.4, 0.0, 0.9, 0.0); A(s, "tilt", Z["BAM"] + 0.4, 0)
-H.jest(s, "elR", Z["KUM"] - 0.1, H.GEVSEK_R, [-30, -640], sure=0.3); A(s, "elPozR", Z["KUM"] - 0.1, "isaret")
+H.jest(s, "elR", Z["KUM"] - 0.1, H.GEVSEK_R, [-14, -560], sure=0.3); A(s, "elPozR", Z["KUM"] - 0.1, "isaret")   # parmak göğüsteki deliğe
 A(s, "bak", Z["KUM"] + 1.0, 0.0, 0.9, 0.0); H.don(s, Z["KUM"] + 1.2, (0.0, 0.9, 0.0), (-0.35, 0.05, -0.2), sure=0.35)
 A(s, "duygu", Z["KUM"] + 1.3, "mahcup")
 A(s, "egil", Z["DUS"] - 0.05, 0); A(s, "egil", Z["DUS"] + 0.25, -10); A(s, "egil", Z["DUS"] + 0.45, -16)
@@ -571,7 +571,7 @@ CE17 = cerb(EBZ, 2700, 0 + 180 + 180 - 20, fov=40, yuzY=760, kamY=1.12)
 plan("S17", Z["AMP"], kam=[K2(Z["AMP"], *CE17)], elde=0.2)
 # 18: karanlık dizisi: sabit, kıpırtısız; Ece sağda, Sabri'nin başı soldan karanlıkta yaklaşır
 C18 = B((0.72, 1.52, 1.25), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=40, yuzY=700)
-plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18), K2(R3(Z["S3_01"] - 0.05), C18[0], C18[1], C18[2] + 0.35, *C18[3:])], elde=0.0)   # karanlıkta ağır itme
+plan("S18", Z["KAR"], kam=[K2(Z["KAR"], *C18), K2(R3(Z["S3_01"] - 0.05), C18[0], C18[1], C18[2] + 0.1, *C18[3:])], elde=0.0)   # karanlıkta ağır itme
 # 19-20: sıkı iki kişilik (baş yüzünün dibinde) + "Açayım mı ablam?"
 C19 = B((0.66, 1.55, 1.95), [ebas(EBZ), (0.68, 1.6, 2.82)], fov=32, yuzY=720)
 plan("S19", R3(Z["S3_01"] - 0.05), kam=[K2(Z["S3_01"] - 0.05, *C19), K2(Z["NORMAL"], C19[0], C19[1], C19[2] + 0.04, *C19[3:])], elde=0.2, sars=[[Z["S3_01"] - 0.05, 0], [Z["S3_01"], 0.6], [Z["S3_01"] + 0.4, 0]])
