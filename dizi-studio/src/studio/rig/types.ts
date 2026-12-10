@@ -202,6 +202,8 @@ export type Look = {
   keskinCene?: boolean;
   /** B18 (GENEL): belirgin dudak yayı (üst dudakta yay çizgisi + alt dudak parlaması) */
   dudakYay?: boolean;
+  /** zarif/manken yüz: uzun kıvrık kirpikler, ince kanatlı eyeliner, kalın üst kapak çizgisi */
+  zarif?: boolean;
   /** çil rengi: burun köprüsü ve elmacık üstünde dağınık çiller */
   cil?: string;
   /** kaş rengi (saç renginden bağımsız; ör. açık kızıl kaş) */

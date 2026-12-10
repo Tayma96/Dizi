@@ -175,7 +175,14 @@ export const Eye: React.FC<{
         strokeWidth={4.5}
         strokeLinecap="round"
       />
-      {look.gender === "f" && look.age !== "child" ? (
+      {look.zarif ? (
+        <g stroke={OUT} strokeLinecap="round" fill="none">
+          {/* kalın üst kapak + ince kanat + uzun kıvrık kirpikler (dış köşeye doğru uzar) */}
+          <path d={`M ${cx - (w + 2) * s} ${cy + 1} Q ${cx - w * 0.3 * s} ${top - 1} ${cx + (w + 2) * s} ${cy - 2}`} strokeWidth={6} />
+          <path d={`M ${cx - (w + 1) * s} ${cy} q ${-6 * s} -2 ${-10 * s} -7`} strokeWidth={3.6} />
+          <path d={`M ${cx - (w - 2) * s} ${cy - 6} q ${-6 * s} -2 ${-9 * s} -10 M ${cx - (w - 9) * s} ${cy - 10} q ${-4 * s} -3 ${-5 * s} -10`} strokeWidth={2.8} />
+        </g>
+      ) : look.gender === "f" && look.age !== "child" ? (
         <path
           d={`M ${cx - (w + 1) * s} ${cy} l ${-8 * s} -5 M ${cx - (w - 5) * s} ${cy - 8} l ${-7 * s} -7`}
           stroke={OUT}

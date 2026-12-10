@@ -3367,6 +3367,10 @@
   "dudakRenk": [
    "#c8505e",
    "#dc6a74"
-  ]
+  ],
+  "zarif": true,
+  "yuzSekli": "net",
+  "gozAltiYok": true,
+  "boy": 1.07
  }
 ]
