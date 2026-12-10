@@ -33,6 +33,8 @@ export type KuyuKizProps = {
   elY?: number; sinir?: number; sinirG?: number;
   /** Ayak (B17 P2): kalk, sirt, parmakUcu, kir, gozS, sacAc, boyun (bkz. Ayak) */
   kalk?: number; sirt?: boolean; parmakUcu?: number; kir?: number; gozS?: number; sacAc?: number; boyun?: number;
+  /** Ayak (B17 P2 v2): yürüyüş gücü 0..1 (adim evresiyle: ağırlık aktarımı, öne çıkan bacak dizini gecelikte belli eder, ayak öne/aşağı, arka topuk kalkar, kollar sarkık salınır) */
+  yurK?: number;
 };
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -148,18 +150,25 @@ const Cene: React.FC<{ x: number; y: number; a: number; agiz: number; dis: numbe
 // parmakUcu 0..1 (yere tam basmayan adım: topuk kalkık, ayak havada süzülür), kir -1..1 (ters kırılan eklem: omuz/baş asimetrisi),
 // gozS (göz büyüklüğü), sacAc 0..1 (saç ek aralanma; yüz yine örtülü kalır, yalnız göz yarığı açılır), boyun 0..1 (baş öne uzanır: yüze eğilme)
 const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 0, goz = 0, cene = 0, agiz = 0, dis = 0, damla = 0, ad = "kk",
-  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0 }) => {
+  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0, yurK = 0 }) => {
   const k = cl(kalk);
+  const yk = cl(yurK) * k;
   const sw = Math.sin(adim * Math.PI * 2);
+  // B17 P2 v2: yürüyüşte ağırlık aktarımı (gövde basan bacağa kayar), basışta küçük çöküş, kalkışta yükselme
+  const agX = yk * 1.6 * sw, agY = yk * 1.1 * Math.abs(Math.cos(adim * Math.PI * 2));
   // gövde katlanması: kalça yüksekliği (diz bükülür) + öne eğilme açısı (önden bakışta gövde kısalır, baş göğsün önüne düşer)
-  const kalca = -75 * (0.42 + 0.58 * k) - parmakUcu * Math.abs(sw) * 1.2;
+  const kalca = -75 * (0.42 + 0.58 * k) - parmakUcu * Math.abs(sw) * 1.2 + agY;
   const bAci = ((1 - k) * 78 * Math.PI) / 180, cb = Math.cos(bAci), sb = Math.sin(bAci);
   const govL = 51;
   const omY = kalca - govL * cb;
-  const omR: [number, number] = [-15 - kir * 1.5, omY + kir * 4], omL: [number, number] = [15 - kir * 1.5, omY - kir * 4];
-  const bas: [number, number] = [egik * 0.25 + kir * 3, omY - 15 * cb + 12 * sb + boyun * 6];
-  // eller: dik -> yanlarda sarkar (kolR/kolL öne uzanır); çömelik -> yere basar (dirsekler dışa, ters kırık)
-  const elDik = (yon: number, kol: number): [number, number] => [yon * (19 - kol * 6), -72 - kol * 52];
+  // omuzlar adımla ters yönde hafif döner (önden: biri iner biri kalkar)
+  const omR: [number, number] = [-15 - kir * 1.5 + agX * 0.6, omY + kir * 4 + yk * 0.9 * sw], omL: [number, number] = [15 - kir * 1.5 + agX * 0.6, omY - kir * 4 - yk * 0.9 * sw];
+  const bas: [number, number] = [egik * 0.25 + kir * 3 + agX * 0.4, omY - 15 * cb + 12 * sb + boyun * 6];
+  // eller: dik -> yanlarda sarkar (kolR/kolL öne uzanır); çömelik -> yere basar (dirsekler dışa, ters kırık); yürürken sarkık kollar bacaklarla zıt salınır
+  const elDik = (yon: number, kol: number): [number, number] => {
+    const ss = yk * (yon > 0 ? -1 : 1) * sw;
+    return [yon * (19 - kol * 6) + agX * 0.5 + ss * 0.8, -72 - kol * 52 - Math.max(0, ss) * 2.6 + Math.max(0, -ss) * 0.8];
+  };
   const elYer = (yon: number): [number, number] => [yon * 23, -1.5];
   const lerp = (p: [number, number], q: [number, number], u: number): [number, number] => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
   const kk = Math.pow(k, 0.7);
@@ -170,24 +179,52 @@ const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 
   const acik = Math.max(goz, cene);
   const ust = `kau${ad}`, alt = `kaa${ad}`;
   const sY = -kalca / 75;                                   // alt gövde (etek) dikey ölçek
-  // ayaklar: adımda sırayla kalkar; parmak ucu = topuk kalkık (önden kısa görünür)
+  // ayaklar + baldırlar (gecelik eteğinin altından): adımda öne çıkan ayak aşağı-öne (kameraya yakın: biraz büyük), havadayken parmak ucu;
+  // arkadaki ayağın topuğu kalkar. Diz eteğe vurur (etek o yanda kalkar, kırışık).
+  const faz = (yon: number) => Math.sin(adim * Math.PI * 2 + (yon > 0 ? Math.PI : 0));
   const ayak = (yon: number) => {
-    const faz = Math.sin(adim * Math.PI * 2 + (yon > 0 ? Math.PI : 0));
-    const kalkis = Math.max(0, faz) * (2 + 3 * parmakUcu);
-    const kisa = 1 - 0.35 * parmakUcu;
+    const fz = faz(yon);
+    const kalkis = Math.max(0, fz) * (2 + 3 * parmakUcu) * (0.4 + 0.6 * Math.max(yk, 1 - k)) + Math.max(0, fz) * 1.5 * yk;
+    const one = yk * fz * 2.2;                                // kameraya doğru (aşağı ve büyük)
+    const kisa = 1 - 0.35 * parmakUcu - 0.15 * yk * Math.max(0, -fz);
+    const x0 = yon * 6 + sw * yon * 1.5 * (1 - yk) + yon * yk * 0.6;
     return (
-      <g key={yon} transform={`translate(${yon * 6 + sw * yon * 1.5},${-kalkis}) scale(1,${kisa})`}>
-        <path d={`M-3.2,-12 L-3.6,-3 Q-5,0.5 -1,0.6 L4.6,0.6 Q5.8,-0.6 3.8,-2.4 L3,-12 Z`} fill={TEN} stroke={O} strokeWidth={0.6} />
-        <path d="M-1,0.4 l0,-1.2 M1.4,0.5 l0,-1.2 M3.4,0.2 l0,-1" stroke={TEN_K} strokeWidth={0.4} />
-        <path d="M-3.4,-1 L4.4,-0.6" stroke={KIR} strokeWidth={1.2} opacity={0.6} />
+      <g key={yon} transform={`translate(${x0.toFixed(2)},${(-kalkis + one).toFixed(2)}) scale(${(1 + 0.06 * yk * fz).toFixed(3)},${kisa.toFixed(3)})`}>
+        {/* baldır: eteğin altından bileğe incelir */}
+        <path d={`M-3.9,-26 Q-4.6,-19 -3.4,-12 L3.2,-12 Q4.6,-19 4,-26 Z`} fill={TEN} stroke={O} strokeWidth={0.6} />
+        <path d="M2.6,-25 Q3.4,-19 2.4,-13" stroke={TEN_G} strokeWidth={1.1} fill="none" opacity={0.7} />
+        {/* ayak (önden, anatomik): bilek kemikleri, öne genişleyen üst ayak, beş ayrı parmak (başparmak içte, büyük); ıslak parlaklık */}
+        {(() => {
+          const ic = -yon;                                      // başparmak yönü (vücudun ortasına doğru)
+          const parm = [[3.5, 1.55, 1.45], [1.25, 1.1, 1.15], [-0.75, 1.0, 1.05], [-2.55, 0.9, 0.95], [-4.05, 0.78, 0.85]];
+          return (
+            <g>
+              <path d={`M-3.1,-12 C-3.3,-7.5 ${-4.6 - ic * 0.4},-4.2 ${-5 - ic * 0.3},-1.4 Q${-5 - ic * 0.3},0.2 ${-3.6 - ic * 0.3},0.3 L${3.6 + ic * 0.6},0.3 Q${5 + ic * 0.6},0.2 ${5 + ic * 0.5},-1.4 C${4.6 + ic * 0.4},-4.2 3.3,-7.5 3.1,-12 Z`}
+                fill={TEN} stroke={O} strokeWidth={0.5} strokeLinejoin="round" />
+              {parm.map(([px, rx, ry], j) => (
+                <g key={j}>
+                  <ellipse cx={px * ic} cy={0.55 - (j === 0 ? 0.1 : 0)} rx={rx} ry={ry} fill={TEN} stroke={O} strokeWidth={0.4} />
+                  <ellipse cx={px * ic} cy={0.15} rx={rx * 0.55} ry={ry * 0.4} fill={KIR} opacity={0.55} />
+                </g>
+              ))}
+              <path d={`M${ic * 2.6},-10.4 q${ic * 1.1},0.6 ${ic * 0.6},1.8 M${-ic * 2.6},-9.4 q${-ic * 1},0.6 ${-ic * 0.5},1.7`} stroke={TEN_K} strokeWidth={0.45} fill="none" opacity={0.8} />
+              <path d={`M${ic * 0.6},-9.5 Q${ic * 1.2},-5.5 ${ic * 2.2},-2.6`} stroke={TEN_K} strokeWidth={0.4} fill="none" opacity={0.55} />
+              <path d={`M${-ic * 0.8},-10 Q${-ic * 0.2},-6 ${ic * 0.6},-3.2`} stroke="#eef4f8" strokeWidth={0.7} fill="none" opacity={0.5} />
+              <path d="M-4.6,-1.6 Q0,-2.4 4.8,-1.4" stroke={KIR} strokeWidth={1} opacity={0.45} fill="none" />
+            </g>
+          );
+        })()}
       </g>
     );
   };
+  // etek ucu: öne çıkan bacak tarafında diz eteği iter (kalkar), ters tarafta sarkar
+  const dzR = yk * Math.max(0, faz(-1)) * 4, dzL = yk * Math.max(0, faz(1)) * 4;
   const gecelik = (
     <g>
-      <path d={`M-14,-127 Q-21,-90 ${-24 - sw * 2},-12 Q-12,-8 ${0 + sw * 2},-11 Q12,-8 ${24 - sw * 2},-12 Q21,-90 14,-127 Q0,-131 -14,-127 Z`} fill={GEC} stroke={O} strokeWidth={0.8} strokeLinejoin="round" />
+      <path d={`M-14,-127 Q-21,-90 ${-24 - sw * 2},${-16 - dzR} Q-12,${-12 - dzR} ${0 + sw * 2},-15 Q12,${-12 - dzL} ${24 - sw * 2},${-16 - dzL} Q21,-90 14,-127 Q0,-131 -14,-127 Z`} fill={GEC} stroke={O} strokeWidth={0.8} strokeLinejoin="round" />
+      {yk > 0.02 ? <path d={`M${-9 + agX},-70 Q${-8 - dzR * 0.5},-44 ${-7},${-20 - dzR} M${9 + agX},-70 Q${8 + dzL * 0.5},-44 ${7},${-20 - dzL}`} fill="none" stroke={GEC_K} strokeWidth={1.3} opacity={0.5 * yk} /> : null}
       <path d={`M-22,-40 Q-10,-30 -6,-12 M8,-60 Q14,-40 20,-14 M-4,-100 Q-2,-70 -8,-48`} fill="none" stroke={GEC_G} strokeWidth={1.4} opacity={0.7} />
-      <path d={`M${-24 - sw * 2},-12 Q-12,-6 ${0 + sw * 2},-11 Q12,-6 ${24 - sw * 2},-12 L${23 - sw * 2},-20 Q0,-15 ${-23 - sw * 2},-20 Z`} fill={KIR} opacity={0.55} />
+      <path d={`M${-24 - sw * 2},${-16 - dzR} Q-12,${-10 - dzR} ${0 + sw * 2},-15 Q12,${-10 - dzL} ${24 - sw * 2},${-16 - dzL} L${23 - sw * 2},${-24 - dzL} Q0,-19 ${-23 - sw * 2},${-24 - dzR} Z`} fill={KIR} opacity={0.55} />
       <ellipse cx={8} cy={-82} rx={7} ry={14} fill={GEC_K} opacity={0.35} />
       <ellipse cx={-6} cy={-108} rx={6} ry={9} fill={GEC_K} opacity={0.3} />
     </g>

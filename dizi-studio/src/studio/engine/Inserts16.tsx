@@ -626,7 +626,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   const x = x0 + kalcaX;
   const left = x - 200 * S, top = y - 980 * S;
   const piv: V2 = [x, y];
-  const egil = kf1(q.egil, tg, 0) - 2 * agirlik * dg;
+  // B17 P2 (GENEL, q.titre 0..1): gövdede mikro titreme (korku); baştaki titreme rig'de
+  const titreG = q.titre ? kfD1(q.titre, tg, 0) : 0;
+  const egil = kf1(q.egil, tg, 0) - 2 * agirlik * dg + titreG * (0.35 * Math.sin(tg * 21.7) + 0.2 * Math.sin(tg * 33.1 + 1));
   const [lx0, ly0, yaw] = kf(q.bak, tg, [0, 0, 0]);
   const lx = lx0 + 0.035 * dg * Math.sin(tg * 0.83 + tohum), ly = ly0 + 0.025 * dg * Math.sin(tg * 0.61 + tohum * 2);
   const dogalTilt = dg ? 2.2 * dg * Math.sin((2 * Math.PI * tg) / 6.7 + tohum * 1.3) + 1.8 * agirlik * dg : 0;
@@ -635,6 +637,17 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     return [a + 4.5 * dg * Math.max(0, agirlik), a - 4.5 * dg * Math.max(0, -agirlik)];
   })() : undefined;
   const emo = basamak<string>(q.duygu, tg, "notr") as Emotion;
+  // B17 P2 (GENEL, opt-in q.duyguGecis = sn): duygu değişimi yumuşak (yüz parametreleri ara değerlenir; hazırlık yok, yumuşak giriş-çıkış)
+  let duyguOnce: Emotion | undefined, duyguK: number | undefined;
+  if (q.duyguGecis && q.duygu) {
+    const dg0 = q.duyguGecis as number;
+    let son = -1;
+    (q.duygu as [number, string][]).forEach(([a], i) => { if (tg >= a) son = i; });
+    if (son > 0) {
+      const u = (tg - (q.duygu as [number, string][])[son][0]) / dg0;
+      if (u < 1) { duyguOnce = (q.duygu as [number, string][])[son - 1][1] as Emotion; duyguK = u * u * (3 - 2 * u); }
+    }
+  }
   // konuşma: manifest ağız işaretleri (sahne zamanında başlar)
   let speech: { cues: MouthCue[]; from: number; t?: number } | undefined;
   for (const k of q.konus ?? []) {
@@ -661,7 +674,9 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         gesture: q.jest ? (basamak<string | null>(q.jest, tg, null) ?? undefined) as never : undefined,
         sweat: aralik(q.ter, tg) || undefined, pale: q.solgun ? kfD1(q.solgun, tg, 0) || undefined : undefined,
         yutkun: q.yutkun ? kfD1(q.yutkun, tg, 0) || undefined : undefined, breath: q.nefes ? kfD1(q.nefes, tg, 1) : undefined,
-        omuzDus: q.omuzDus ? kfD1(q.omuzDus, tg, 0) || undefined : undefined, taklit: q.taklit ? kfD1(q.taklit, tg, 0) || undefined : undefined,
+        omuzDus: q.omuzDus ? kfD1(q.omuzDus, tg, 0) || undefined : undefined, omuzKalk: q.omuzKalk ? kfD1(q.omuzKalk, tg, 0) || undefined : undefined,
+        titre: q.titre ? kfD1(q.titre, tg, 0) || undefined : undefined, nefesKesik: q.nefesKesik ? kfD1(q.nefesKesik, tg, 0) || undefined : undefined,
+        duyguOnce, duyguK, yasGercek: q.yasGercek ? true : undefined, dudakTitre: q.dudakTitre ? kfD1(q.dudakTitre, tg, 0) || undefined : undefined, taklit: q.taklit ? kfD1(q.taklit, tg, 0) || undefined : undefined,
         parilti: q.parilti ? (kfDuz(q.parilti, tg, [0, 0]) as [number, number]) : undefined, gozKis: q.gozKis ? (kfDuz(q.gozKis, tg, [0, 0]) as [number, number]) : undefined,
         sacEk: sacEk ? Math.max(-40 * (q.sacGuc ?? 1), Math.min(40 * (q.sacGuc ?? 1), sacEk)) : undefined,
         yerOtur: q.yerOtur ? kfD1(q.yerOtur, tg, 0) || undefined : undefined,

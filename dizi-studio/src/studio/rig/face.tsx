@@ -15,8 +15,27 @@ export type FaceParams = {
   eyeSmile: boolean;
   pupil: number;
   /** resting mouth */
-  mouth: "line" | "smile" | "grin" | "frown" | "open" | "o" | "smirk" | "tight" | "wavy" | "flat" | "isir";
+  mouth: "line" | "smile" | "grin" | "frown" | "open" | "o" | "smirk" | "tight" | "wavy" | "flat" | "isir" | "korku" | "korkuKapali";
   blush: number;
+  /** B17 P2 (GENEL, gerçek korku): üst kapak kalkar, irisin ÜSTÜNDE göz akı görünür 0..1 */
+  sklera?: number;
+  /** kaşlar düzleşir (kemer kalkar) 0..1: korkuda kaş düz ve yukarıda, üzgün kemer değil */
+  kasDuz?: number;
+  /** kaşların iç uçları burna doğru toplanır (px, rig birimi) */
+  kasIc?: number;
+  /** alında yatay kırışıklar + kaş arasında dikey çizgi 0..1 */
+  alin?: number;
+  /** boyun gerginliği (platysma kirişleri) + omuz kalkması 0..1 */
+  gergin?: number;
+};
+/** iki yüz parametresini karıştır (duygu geçişi; ağız şekli yarı yolda değişir) */
+export const yuzKaristir = (a: FaceParams, b: FaceParams, k: number): FaceParams => {
+  if (k >= 1) return b;
+  if (k <= 0) return a;
+  const L = (x: number | undefined, y: number | undefined) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * k;
+  return { browInner: L(a.browInner, b.browInner), browOuter: L(a.browOuter, b.browOuter), browLift: L(a.browLift, b.browLift), eyeOpen: L(a.eyeOpen, b.eyeOpen),
+    eyeSmile: k < 0.5 ? a.eyeSmile : b.eyeSmile, pupil: L(a.pupil, b.pupil), mouth: k < 0.5 ? a.mouth : b.mouth, blush: L(a.blush, b.blush),
+    sklera: L(a.sklera, b.sklera), kasDuz: L(a.kasDuz, b.kasDuz), kasIc: L(a.kasIc, b.kasIc), alin: L(a.alin, b.alin), gergin: L(a.gergin, b.gergin) };
 };
 
 export const EMOTION_FACE: Record<Emotion, FaceParams> = {
@@ -44,6 +63,11 @@ export const EMOTION_FACE: Record<Emotion, FaceParams> = {
   sahteGulus: { browInner: 2, browOuter: 3, browLift: -3, eyeOpen: 1.04, eyeSmile: false, pupil: 0.72, mouth: "grin", blush: 0 },
   zorGulumse: { browInner: 17, browOuter: 4, browLift: -9, eyeOpen: 1.12, eyeSmile: false, pupil: 0.55, mouth: "grin", blush: 0.1 },
   mahcup: { browInner: 19, browOuter: -7, browLift: -5, eyeOpen: 0.92, eyeSmile: false, pupil: 1.05, mouth: "isir", blush: 1.25 },
+  /** B17 P2 (GENEL): GERÇEK korku (üzgün değil): kaşlar YUKARI, düz ve iç uçları toplanmış; göz akı irisin üstünde; dudaklar kapalı ama yana gergin */
+  korkuGercek: { browInner: 15, browOuter: 6, browLift: -6, eyeOpen: 1.16, eyeSmile: false, pupil: 0.62, mouth: "korkuKapali", blush: 0, sklera: 0.55, kasDuz: 0.65, kasIc: 4, alin: 0.6, gergin: 0.5 },
+  /** B17 P2 (GENEL): GERÇEK dehşet (donmuş, çığlık değil): kaşlar en yukarıda ve ortada birleşik, kapaklar sonuna kadar açık,
+   *  göz akı irisin üstünde, göz bebekleri iğne ucu; ağız yarı açık, dudaklar yana çekik ve gergin; boyun kirişleri, omuzlar kalkık */
+  dehsetGercek: { browInner: 19, browOuter: 9, browLift: -10, eyeOpen: 1.3, eyeSmile: false, pupil: 0.4, mouth: "korku", blush: 0, sklera: 1, kasDuz: 0.8, kasIc: 6, alin: 1, gergin: 1 },
   igrenmis: { browInner: -8, browOuter: -2, browLift: 4, eyeOpen: 0.55, eyeSmile: false, pupil: 1, mouth: "wavy", blush: 0.3 },
 };
 
@@ -67,7 +91,9 @@ export const Eye: React.FC<{
   bos?: number;
   /** 7/24 B10: hayalet gözü 0..1: 0-0.5 bebek büyüyüp irisi yutar; 0.5-1 siyah göz akına kenarlardan mürekkep gibi sızar; sonda parlama söner */
   kara?: number;
-}> = ({ cx, cy, look, lookX: lookX0, lookY: lookY0, open: open00, smile, pupil, flip, squeeze = 1, uid, sok = 0, parilti = 0, bos = 0, kara = 0 }) => {
+  /** B17 P2: gerçek korku 0..1: üst kapak kalkar (irisin üstünde göz akı), iris biraz küçülür, alt kapak gerilir */
+  sklera?: number;
+}> = ({ cx, cy, look, lookX: lookX0, lookY: lookY0, open: open00, smile, pupil, flip, squeeze = 1, uid, sok = 0, parilti = 0, bos = 0, kara = 0, sklera = 0 }) => {
   const kA = Math.min(1, Math.max(0, kara * 2)), kB = Math.min(1, Math.max(0, kara * 2 - 1));
   const kSon = kara > 0.86 ? Math.min(1, (kara - 0.86) / 0.12) : 0;
   const open0 = open00 * (1 - 0.18 * bos);
@@ -87,9 +113,11 @@ export const Eye: React.FC<{
     return <path d={d} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />;
   }
   if (look.gozStili === "kd") return <KdGoz cx={cx} cy={cy} look={look} lookX={lookX} lookY={lookY} open={open} pupil={pupil} flip={flip} squeeze={squeeze} uid={uid} />;
-  const top = cy - h * 1.35 * Math.min(1.35, open);
+  // B17 P2: sklera: kapak irisin üstünden kalkar (göz kırparken de oranlı kapanır: open çarpanı korunur)
+  const skK = Math.max(0, Math.min(1, sklera)) * Math.min(1, open / 0.9);
+  const top = cy - h * 1.35 * Math.min(1.35, open) * (1 + 0.62 * skK);
   // gözler kısıldıkça alt kapak da yükselir (yanağın gözü itmesi); duyguyu ağız yerine göz taşır
-  const bot = cy + h * 1.1 * Math.min(1.2, 0.35 + open * 0.65);
+  const bot = cy + h * 1.1 * Math.min(1.2, 0.35 + open * 0.65) * (1 - 0.06 * skK);
   const squint = open < 0.85 ? Math.min(1, (0.85 - open) / 0.4) : 0;
   const shape = `M ${cx - w * s} ${cy} Q ${cx - w * 0.3 * s} ${top} ${cx + w * s} ${cy - 2} Q ${cx + w * 0.2 * s} ${bot} ${cx - w * s} ${cy} Z`;
   const ix = cx + lookX * (10 + 5 * sok) * squeeze;
@@ -103,9 +131,9 @@ export const Eye: React.FC<{
       </defs>
       <path d={shape} fill="#fdfaf5" />
       <g clipPath={`url(#${clipId})`}>
-        <circle cx={ix} cy={iy} r={11.5 - 7.6 * sok + 2.5 * parilti} fill={look.iris} />
+        <circle cx={ix} cy={iy + 1.5 * skK} r={(11.5 - 7.6 * sok + 2.5 * parilti) * (1 - 0.12 * skK)} fill={look.iris} />
         {bos > 0.01 ? <circle cx={ix} cy={iy} r={11.5 - 7.6 * sok} fill="#9aa0a6" opacity={0.75 * bos} /> : null}
-        <circle cx={ix} cy={iy} r={(6 * pupil * (1 - sok) + 2.1 * sok + 1.6 * parilti) * (1 - 0.72 * bos) + kA * 6.5} fill="#120c0a" />
+        <circle cx={ix} cy={iy + 1.5 * skK} r={(6 * pupil * (1 - sok) + 2.1 * sok + 1.6 * parilti) * (1 - 0.72 * bos) + kA * 6.5} fill="#120c0a" />
         {kara > 0.01 ? (
           <g>
             {/* göz akına sızan mürekkep: kenarlardan içeri (radyal), damar gibi kollar */}
@@ -138,6 +166,7 @@ export const Eye: React.FC<{
       {squint > 0 ? (
         <path d={`M ${cx - w * 0.8 * s} ${cy + 2} Q ${cx} ${bot + 3} ${cx + w * 0.85 * s} ${cy}`} fill="none" stroke={OUT} strokeWidth={2.6} strokeOpacity={0.35 + squint * 0.4} strokeLinecap="round" />
       ) : null}
+      {skK > 0.05 ? <path d={`M ${cx - w * 0.85 * s} ${cy - 4} Q ${cx - w * 0.2 * s} ${top - 9} ${cx + w * 0.9 * s} ${cy - 6}`} fill="none" stroke={OUT} strokeWidth={2} strokeOpacity={0.3 * skK} strokeLinecap="round" /> : null}
       {/* upper lid line */}
       <path
         d={`M ${cx - (w + 2) * s} ${cy + 1} Q ${cx - w * 0.3 * s} ${top - 1} ${cx + (w + 2) * s} ${cy - 2}`}
@@ -179,14 +208,18 @@ export const Brow: React.FC<{
   flip?: boolean;
   thick?: number;
   squeeze?: number;
-}> = ({ cx, cy, inner, outer, lift, color, flip, thick = 7, squeeze = 1 }) => {
+  /** B17 P2: kemer düzleşir 0..1 */
+  duz?: number;
+  /** B17 P2: iç uç burna doğru (px) */
+  ic?: number;
+}> = ({ cx, cy, inner, outer, lift, color, flip, thick = 7, squeeze = 1, duz = 0, ic = 0 }) => {
   // inner end is toward the nose (screen center)
   const s = flip ? -1 : 1;
-  const xi = cx + 22 * squeeze * s;
+  const xi = cx + (22 * squeeze + ic) * s;
   const xo = cx - 22 * squeeze * s;
   const yi = cy + 3 + lift - inner;
   const yo = cy + 3 + lift - outer;
-  const ym = Math.min(yi, yo) - 7;
+  const ym = Math.min(yi, yo) - 7 * (1 - 0.75 * duz) + ((yi + yo) / 2 - Math.min(yi, yo)) * 0.6 * duz;
   return (
     <path
       d={`M ${xo} ${yo} Q ${cx} ${ym} ${xi} ${yi}`}
@@ -286,7 +319,7 @@ const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: 
       );
     }
     // konuşurken ağız köşeleri duygudan gelir: üzgün/korkmuş/acılı yüzde köşeler aşağıda kalır (sırıtma olmaz)
-    const dn = rest === "frown" || rest === "wavy" ? 1 : rest === "tight" || rest === "flat" ? 0.6 : rest === "line" ? 0.35 : 0;
+    const dn = rest === "frown" || rest === "wavy" ? 1 : rest === "tight" || rest === "flat" || rest === "korku" || rest === "korkuKapali" ? 0.6 : rest === "line" ? 0.35 : 0;
     const up = rest === "smile" || rest === "grin" ? 1 : 0; // mutlu yüzde konuşurken köşeler hafif yukarı
     const cyK = cy + 7 * dn - 4 * up; // köşeler
     const w = s.w * (1 - 0.18 * dn);
@@ -333,6 +366,27 @@ const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: 
       return <path d={`M ${cx - 16} ${cy + 4} Q ${cx - 8} ${cy - 3} ${cx} ${cy + 3} Q ${cx + 8} ${cy + 9} ${cx + 16} ${cy + 2}`} {...stroke} />;
     case "flat":
       return <path d={`M ${cx - 13} ${cy + 1} L ${cx + 13} ${cy + 1}`} {...stroke} />;
+    case "korku":
+      // B17 P2: gerçek dehşet ağzı: yarı açık, dudaklar YANA çekik ve gergin (risorius); üst kenar düz, alt dudak aşağı-yana çekik (yamuk),
+      // üst dişlerin kenarı + alt dişler; köşeler aşağıda (gülme gibi kase biçimi DEĞİL)
+      return (
+        <g>
+          <path d={`M ${cx - 26} ${cy + 6} Q ${cx - 14} ${cy - 1} ${cx} ${cy - 1} Q ${cx + 14} ${cy - 1} ${cx + 26} ${cy + 6} L ${cx + 19} ${cy + 16} Q ${cx} ${cy + 20} ${cx - 19} ${cy + 16} Z`} fill={inside} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M ${cx - 17} ${cy + 1.5} Q ${cx} ${cy + 0.5} ${cx + 17} ${cy + 1.5} L ${cx + 15} ${cy + 5} Q ${cx} ${cy + 4} ${cx - 15} ${cy + 5} Z`} fill={teeth} />
+          <path d={`M ${cx - 15} ${cy + 15.5} Q ${cx} ${cy + 14} ${cx + 15} ${cy + 15.5} L ${cx + 13} ${cy + 17.5} Q ${cx} ${cy + 16.5} ${cx - 13} ${cy + 17.5} Z`} fill={teeth} opacity={0.85} />
+          <path d={`M ${cx - 17} ${cy + 26} Q ${cx} ${cy + 29} ${cx + 17} ${cy + 26}`} fill="none" stroke={lip} strokeWidth={2.4} opacity={0.45} strokeLinecap="round" />
+          <path d={`M ${cx - 30} ${cy + 3} q -3 6 -1 12 M ${cx + 30} ${cy + 3} q 3 6 1 12`} fill="none" stroke={OUT} strokeWidth={2} opacity={0.3} strokeLinecap="round" />
+        </g>
+      );
+    case "korkuKapali":
+      // B17 P2: korku, ağız kapalı: dudaklar birbirine bastırılmış, yana gergin; köşeler aşağı-yana çekik (üzgün kemer DEĞİL, düz gergin çizgi)
+      return (
+        <g>
+          <path d={`M ${cx - 22} ${cy + 5} Q ${cx - 12} ${cy + 1} ${cx} ${cy + 1.5} Q ${cx + 12} ${cy + 1} ${cx + 22} ${cy + 5}`} {...stroke} strokeWidth={4.2} />
+          <path d={`M ${cx - 12} ${cy + 8} Q ${cx} ${cy + 10} ${cx + 12} ${cy + 8}`} fill="none" stroke={lip} strokeWidth={2.4} opacity={0.5} strokeLinecap="round" />
+          <path d={`M ${cx - 25} ${cy + 3} q -2 4 0 8 M ${cx + 25} ${cy + 3} q 2 4 0 8`} fill="none" stroke={OUT} strokeWidth={1.8} opacity={0.28} strokeLinecap="round" />
+        </g>
+      );
     case "isir":
       // utangaç sırıtma: köşeler hafif yukarı, üst dişler alt dudağı ısırır (dudak şişkin)
       return (

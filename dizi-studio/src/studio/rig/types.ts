@@ -94,7 +94,11 @@ export type Emotion =
   /** 7/24 B5: korkudan zoraki gülümseme: kaşlar korkuyla yukarıda, ağız dişleri gösteren sırıtış */
   | "zorGulumse"
   /** 7/24 B5: mahçup: kaşlar yukarı-içe, gözler kaçamak, utangaç sırıtma + dudak ısırma, yanaklar kızarık */
-  | "mahcup";
+  | "mahcup"
+  /** B17 P2 (GENEL): gerçek korku: kaşlar yukarı-düz-toplanmış, göz akı irisin üstünde, dudaklar gergin kapalı */
+  | "korkuGercek"
+  /** B17 P2 (GENEL): gerçek dehşet (donmuş): kaşlar en yukarıda ve birleşik, kapaklar sonuna kadar açık, iğne ucu bebek, ağız yarı açık yana gergin */
+  | "dehsetGercek";
 
 export type Gesture =
   | "rest"
@@ -461,6 +465,17 @@ export type Pose = {
   kaskYansima?: number;
   /** 7/24 B5: omuzlar düşük (mahçup) 0..1 */
   omuzDus?: number;
+  /** B17 P2 (GENEL): omuzlar kulaklara doğru kalkar (korku büzülmesi) 0..1; baş daha az kalkar, boyun kısalır */
+  omuzKalk?: number;
+  /** B17 P2 (GENEL): mikro titreme 0..1 (baş, nefes; korkuda) */
+  titre?: number;
+  /** B17 P2 (GENEL): kesik kesik nefes 0..1 (içe çekiş üç sarsıntıda, veriş titrek) */
+  nefesKesik?: number;
+  /** B17 P2 (GENEL): yumuşak duygu geçişi: önceki duygu + karışım 0..1 (yüz parametreleri ara değerlenir) */
+  duyguOnce?: Emotion;
+  duyguK?: number;
+  /** B17 P2 (GENEL): gerçekçi gözyaşı (mavi çizgi değil): alt kapakta ıslak parıltı, yanakta ince parlak iz */
+  yasGercek?: boolean;
   /** 7/24 B5 p2 (opt-in): iki eliyle ağzını kapatır 0..1 (eller aşağıdan gelir); kolları çağıran ayarlar */
   agizKapa?: number;
   /** 7/24 B5 p2 (opt-in): ağzı kapalı ellerin titremesi 0..1 */

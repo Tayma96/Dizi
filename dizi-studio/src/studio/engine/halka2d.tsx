@@ -231,7 +231,7 @@ const kuyuAyakta = (q: Prm, tg: number): { n: React.ReactNode; X: number; Z: num
   const Yc = cl(kam.y, 0.15, 1.45);
   if (dCam > 0.16) parca.push(
     <g key="ayakta" transform={`${duzlem([X, Yc, Z], sag, [0, -1, 0])} translate(0 ${(Yc * 100).toFixed(1)})`}>
-      <KuyuKiz poz="ayak" t={tg} adim={v("adim", 0) % 1} kalk={v("kalk", 1)} sirt={sirt} parmakUcu={v("parmakUcu", 0)} kir={v("kir", 0)} egik={v("egik", 8)}
+      <KuyuKiz poz="ayak" t={tg} adim={v("adim", 0) % 1} yurK={q.yurK ? v("yurK", 0) : cl(Math.abs(kf1(q.adim, tg + 0.06, 0) - kf1(q.adim, tg - 0.06, 0)) / 0.08)} kalk={v("kalk", 1)} sirt={sirt} parmakUcu={v("parmakUcu", 0)} kir={v("kir", 0)} egik={v("egik", 8)}
         kolR={v("kolR", 0)} kolL={v("kolL", 0)} goz={v("goz", 0)} gozS={v("gozS", 1)} sacAc={v("sacAc", 0)} boyun={v("boyun", 0)} cene={v("cene", 0)} damla={1} ad="kka" />
     </g>,
   );

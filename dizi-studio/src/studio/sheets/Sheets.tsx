@@ -21,12 +21,13 @@ export const CastSheet = ({ ids, ekstra = [] }: { ids?: string[]; ekstra?: typeo
   </AbsoluteFill>
 );
 
-export const EmotionSheet = ({ id = "zeynep" }: { id?: string }) => (
+/** duygular: yalnız bu duygular (B17 P2: yakından denetim için büyük boyut, buyuk=1) */
+export const EmotionSheet = ({ id = "zeynep", duygular, buyuk }: { id?: string; duygular?: string[]; buyuk?: number }) => (
   <AbsoluteFill style={{ backgroundColor: "#e8eef2", flexDirection: "row", flexWrap: "wrap", padding: 20 }}>
-    {(Object.keys(EMOTION_FACE) as Emotion[]).map((e, i) => (
-      <div key={e} style={{ width: 330, height: 420, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ height: 380, overflow: "hidden" }}>
-          <Character look={castById(id)} size={1100} pose={{ seed: 100 + i, emotion: e, eyesClosed: 0 }} />
+    {((duygular ?? Object.keys(EMOTION_FACE)) as Emotion[]).map((e, i) => (
+      <div key={e} style={{ width: buyuk ? 660 : 330, height: buyuk ? 840 : 420, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ height: buyuk ? 780 : 380, overflow: "hidden" }}>
+          <Character look={castById(id)} size={buyuk ? 2200 : 1100} pose={{ seed: 100 + i, emotion: e, eyesClosed: 0 }} />
         </div>
         <div style={label}>{e}</div>
       </div>

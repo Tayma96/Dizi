@@ -1,6 +1,6 @@
 import React, { useId } from "react";
 import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
-import { Brow, EMOTION_FACE, Eye, Mouth, OUT } from "./face";
+import { Brow, EMOTION_FACE, Eye, Mouth, OUT, yuzKaristir } from "./face";
 import { GESTURES, type FullArm } from "./gestures";
 import { HairBack, HairFront } from "./hair";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
@@ -688,7 +688,7 @@ export const govdeHareket = (look: Look, pose: Pose, frame: number, fps: number)
   const sk = pose.sendeleK;
   const sLean = sk !== undefined && sk > 0 && sk < 1 ? Math.sin(Math.PI * sk) * (1 - 0.3 * sk) : 0;
   const kah = pose.kahkaha ? Math.min(1, pose.kahkaha) * Math.abs(Math.sin(frame * 0.95)) : 0;
-  const omzY = 14 * hikK + 7 * kah - 12 * Math.min(1, pose.omuzDus ?? 0) + 15 * hcSpaz + 2.6 * hcVer * Math.sin(frame * 2.3);
+  const omzY = 14 * hikK + 7 * kah - 12 * Math.min(1, pose.omuzDus ?? 0) + 10 * Math.max(0, Math.min(1, pose.omuzKalk ?? 0)) + 15 * hcSpaz + 2.6 * hcVer * Math.sin(frame * 2.3);
   const dizK = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, pose.diz ?? 0));
   const diz2 = pose.body === "sit" || pose.body === "walk" ? 0 : Math.max(0, Math.min(1, (pose.diz ?? 0) - 1));
   const syB = age.sy * (look.boy ?? 1);
@@ -719,7 +719,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   // 7/24 B5: nefes çekme (hıığğ): hızlı içe çekiş, kısa tutma, yarım bırakma
   const GH = govdeHareket(look, pose, frame, fps);
   const hikK = GH.hikK;
-  const face00 = EMOTION_FACE[emo];
+  // B17 P2 (GENEL): yumuşak duygu geçişi (pozdan poza atlama yok)
+  const face00 = pose.duyguOnce && pose.duyguK !== undefined && pose.duyguK < 1 ? yuzKaristir(EMOTION_FACE[pose.duyguOnce], EMOTION_FACE[emo], pose.duyguK) : EMOTION_FACE[emo];
   // 7/24 B6 (opt-in): hıçkırarak ağlama. Döngü ~1,75 sn: 2-3 hızlı içe çekiş (spazm), sonra uzun, titrek veriş.
   const hcK = GH.hcK, hcSpaz = GH.hcSpaz, hcVer = GH.hcVer;
   const face0 = hcK > 0 ? { ...face00, browInner: face00.browInner + 7 * hcK + 4 * hcSpaz, browOuter: face00.browOuter - 3 * hcK, browLift: face00.browLift - 2 * hcSpaz } : face00;
@@ -736,7 +737,18 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   // --- motion ---
   const breathAmt = pose.breath ?? (emo === "korkmus" || emo === "ofkeli" || emo === "agliyor" ? 2 : 1);
   const breathSpeed = breathAmt > 1.5 ? 9 : 22;
-  const breathe = Math.sin((frame + seed * 13) / breathSpeed) * 0.01 * breathAmt;
+  const nk = Math.max(0, Math.min(1, pose.nefesKesik ?? 0));
+  // B17 P2: kesik nefes: içe çekiş üç küçük sarsıntıda (0..0,6 evre), veriş yavaş ve titrek; döngü ~1,1 sn
+  const kesikV = (() => {
+    if (nk <= 0) return 0;
+    const ph = (((frame + seed * 13) / fps) / 1.1) % 1;
+    const sst = (x: number) => x * x * (3 - 2 * x);
+    if (ph < 0.6) { const i = Math.floor(ph / 0.2), f = (ph % 0.2) / 0.2; return (i + sst(Math.min(1, f * 2.4))) / 3; }
+    return 1 - sst((ph - 0.6) / 0.4) + 0.04 * Math.sin(frame * 2.1);
+  })();
+  const breathe = (1 - nk) * Math.sin((frame + seed * 13) / breathSpeed) * 0.01 * breathAmt + nk * (kesikV - 0.5) * 2 * 0.0095 * breathAmt;
+  const titre = Math.max(0, Math.min(1, pose.titre ?? 0));
+  const titreR = titre * (0.55 * Math.sin(frame * 2.31 + seed) + 0.35 * Math.sin(frame * 3.73 + seed * 2) + 0.2 * Math.sin(frame * 5.9));
   const sobbing = emo === "agliyor" ? Math.max(0, Math.sin(frame / 4)) * 3 : 0;
   const sway = Math.sin((frame + seed * 7) / 40) * 1.2;
   const walking = pose.body === "walk";
@@ -763,7 +775,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     vis = opts[Math.floor(random(`t-${seed}-${Math.floor(frame / 3)}`) * opts.length)];
   }
   const yk = pose.yutkun !== undefined && pose.yutkun > 0 && pose.yutkun < 1 ? Math.sin(Math.PI * pose.yutkun) : 0;
-  const amp = emo === "dehset" ? 1.45 : emo === "ofkeli" || emo === "korkmus" || emo === "sok" ? 1.25 : emo === "uzgun" || emo === "yorgun" ? 0.8 : 1;
+  const amp = emo === "dehset" ? 1.45 : emo === "dehsetGercek" ? 1.3 : emo === "ofkeli" || emo === "korkmus" || emo === "sok" ? 1.25 : emo === "uzgun" || emo === "yorgun" ? 0.8 : 1;
   const browColor = look.yakisikli ? look.hair.shade : look.age === "old" && !["hijab"].includes(look.hair.style) ? "#7d746c" : look.hair.style === "hijab" ? "#4a3428" : look.hair.color;
 
   // --- arms ---
@@ -1434,10 +1446,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       <MakyajAlt look={look} dx={dx} />
       {/* B10,5 makyaj: FAR (gül-kahve, göz kapağında; gözlerin altında çizilir) */}
       {(pose.mk?.[2] ?? 0) > 0.01 ? [160, 240].map((ex, i) => { const k = pose.mk![2]; const x = ex + dx; return <path key={`far${i}`} d={`M ${x - 31} ${190} Q ${x} ${164} ${x + 31} ${190} Q ${x} ${181} ${x - 31} ${190} Z`} fill="#c88a90" opacity={0.3 * k} />; }) : null}
-      <Eye cx={160 + dx} cy={198} look={look} lookX={lookX + (0.95 - lookX) * tk} lookY={lookY + 0.25 * tk} open={eyeOpenBase * (1 - 0.3 * tk) * (1 - 0.55 * (pose.gozKis?.[0] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeL} uid={`${uid}l`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[0] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} />
-      <Eye cx={240 + dx} cy={198} look={look} lookX={lookX + (-0.95 - lookX) * tk} lookY={lookY - 0.1 * tk} open={eyeOpenBase * (1 + 0.22 * tk) * (1 - 0.55 * (pose.gozKis?.[1] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeR} flip uid={`${uid}r`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[1] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} />
-      <Brow cx={160 + dx} cy={160} inner={face.browInner + (-12 - face.browInner) * tk} outer={face.browOuter + (-4 - face.browOuter) * tk} lift={face.browLift + (8 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeL} />
-      <Brow cx={240 + dx} cy={160} inner={face.browInner + (14 - face.browInner) * tk} outer={face.browOuter + (12 - face.browOuter) * tk} lift={face.browLift + (-16 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeR} flip />
+      <Eye cx={160 + dx} cy={198} look={look} lookX={lookX + (0.95 - lookX) * tk} lookY={lookY + 0.25 * tk} open={eyeOpenBase * (1 - 0.3 * tk) * (1 - 0.55 * (pose.gozKis?.[0] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeL} uid={`${uid}l`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[0] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} sklera={face.sklera ?? 0} />
+      <Eye cx={240 + dx} cy={198} look={look} lookX={lookX + (-0.95 - lookX) * tk} lookY={lookY - 0.1 * tk} open={eyeOpenBase * (1 + 0.22 * tk) * (1 - 0.55 * (pose.gozKis?.[1] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeR} flip uid={`${uid}r`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[1] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} sklera={face.sklera ?? 0} />
+      <Brow cx={160 + dx} cy={160} inner={face.browInner + (-12 - face.browInner) * tk} outer={face.browOuter + (-4 - face.browOuter) * tk} lift={face.browLift + (8 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeL} duz={face.kasDuz} ic={face.kasIc} />
+      <Brow cx={240 + dx} cy={160} inner={face.browInner + (14 - face.browInner) * tk} outer={face.browOuter + (12 - face.browOuter) * tk} lift={face.browLift + (-16 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeR} flip duz={face.kasDuz} ic={face.kasIc} />
+      {/* B17 P2: korkuda alın kırışıkları (yatay, ortada) + kaş arasında kısa dikey çizgiler */}
+      {(face.alin ?? 0) > 0.05 ? <g opacity={Math.min(1, face.alin ?? 0) * 0.42} fill="none" stroke={look.skinShade} strokeLinecap="round">
+        <path d={`M ${178 + dx} 128 Q ${200 + dx} 122 ${222 + dx} 128`} strokeWidth={3} />
+        <path d={`M ${183 + dx} 116 Q ${200 + dx} 111 ${217 + dx} 116`} strokeWidth={2.6} />
+        <path d={`M ${195 + dx} 150 l -1.5 10 M ${205 + dx} 150 l 1.5 10`} stroke={OUT} strokeWidth={1.8} opacity={0.6} />
+      </g> : null}
       {/* B10,5 makyaj: KAŞ (koyulaşır, dolgunlaşır), EYELINER (kanatlı, çizgi çizgi), RİMEL (kirpikler uzar) */}
       {(pose.mk?.[1] ?? 0) > 0.01 ? <g opacity={pose.mk![1]}>
         <Brow cx={160 + dx} cy={160} inner={face.browInner} outer={face.browOuter} lift={face.browLift} color="#2a1810" thick={8.5} squeeze={squeezeL} />
@@ -1679,7 +1697,24 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d={`M ${196 + dx} 274 l 2 6 l -2 4`} stroke="#8a2a2a" strokeWidth={1.5} fill="none" />
         </g>
       ) : null}
-      {tears > 0 ? (
+      {tears > 0 && pose.yasGercek ? (
+        // B17 P2 (GENEL): gerçekçi gözyaşı: alt kapakta ıslak parlak çizgi + iç köşede birikme; tears > 0,6: yanakta ince, parlak, şeffaf iz
+        <g>
+          {[[160 + dx, 1], [240 + dx, -1]].map(([x, sd], i) => {
+            const kk = Math.min(1, tears / 0.6), iz = Math.max(0, Math.min(1, (tears - 0.6) / 0.4));
+            const len = 8 + 46 * iz;
+            return <g key={i}>
+              <path d={`M ${x - 17} 213 Q ${x} 220 ${x + 17} 212`} stroke="#ffffff" strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.75 * kk} />
+              <ellipse cx={x + sd * 15} cy={212} rx={3.2} ry={2.4} fill="#ffffff" opacity={0.55 * kk} />
+              {iz > 0.02 ? <g opacity={iz}>
+                <path d={`M ${x + sd * 13} 216 Q ${x + sd * 15} ${216 + len * 0.5} ${x + sd * 12} ${216 + len}`} stroke={look.skinShade} strokeWidth={3.2} fill="none" strokeLinecap="round" opacity={0.5} />
+                <path d={`M ${x + sd * 12.2} 217 Q ${x + sd * 14.2} ${216 + len * 0.5} ${x + sd * 11.2} ${215 + len}`} stroke="#ffffff" strokeWidth={1.3} fill="none" strokeLinecap="round" opacity={0.85} />
+                <ellipse cx={x + sd * 12} cy={217 + len} rx={2.4} ry={3} fill="#ffffff" opacity={0.6} />
+              </g> : null}
+            </g>;
+          })}
+        </g>
+      ) : tears > 0 ? (
         <g opacity={Math.min(1, tears * 2)}>
           {[160 + dx - 12, 240 + dx + 12].map((x, i) => {
             const len = tears * 70 + ((frame + i * 9) % 30) * 0.4;
@@ -1789,8 +1824,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const sTilt = -8 * sLean;
   const kah = GH.kah;
   const omzY = GH.omzY;
+  const okY = 10 * Math.max(0, Math.min(1, pose.omuzKalk ?? 0));   // omuz kalkışında baş daha az kalkar (boyun kısalır)
   const byn = pose.boyun && (Math.abs(pose.boyun.dx) + Math.abs(pose.boyun.dy) > 0.5 || Math.abs((pose.boyun.s ?? 1) - 1) > 0.01) ? pose.boyun : undefined;
-  const headT = `${byn ? `translate(${byn.dx.toFixed(2)} ${byn.dy.toFixed(2)}) translate(200 300) scale(${(byn.s ?? 1).toFixed(4)}) translate(-200 -300) ` : ""}translate(0 ${-omzY * 1.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
+  const headT = `${byn ? `translate(${byn.dx.toFixed(2)} ${byn.dy.toFixed(2)}) translate(200 300) scale(${(byn.s ?? 1).toFixed(4)}) translate(-200 -300) ` : ""}translate(${(titreR * 0.7).toFixed(2)} ${-(omzY - okY) * 1.35 - okY * 0.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + titreR * 0.9 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
 
   // sırttan görünüşte kollar gövdenin ÖNÜNDE kalır: gövdeden önce çizilir, sırt örter (göğüste tutulan telefon/el sırtın üstünde görünmez)
   const kollar = () => (
@@ -1873,6 +1909,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d="M 182 318 Q 200 330 218 318" fill="none" stroke={look.skinShade} strokeWidth={6} opacity={look.hair.style === "hijab" || look.karMaske ? 0 : 1} />
           <OnBoyun look={look} />
           <KulaklikKablo look={look} />
+          {(face.gergin ?? 0) > 0.05 ? <g opacity={Math.min(1, face.gergin ?? 0) * 0.55} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round">
+            <path d="M 186 300 Q 184 318 176 338" /><path d="M 214 300 Q 216 318 224 338" /><path d="M 197 312 l -1 16 M 203 312 l 1 16" strokeWidth={2.2} opacity={0.6} />
+          </g> : null}
           {yk > 0 ? <path d={`M 193 ${330 - 22 * yk} q 7 -7 14 0`} fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.9} /> : null}
           {byn ? <UzunBoyun b={byn} skin={look.karMaske ?? skin} shade={look.skinShade} /> : null}
           {pose.isirik && pose.isirik > 0.05 ? (

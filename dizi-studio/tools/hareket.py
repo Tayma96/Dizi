@@ -362,3 +362,34 @@ def bak3(kam, hedefler, fov=None, yuzY=700, pay=0.12, oran=9 / 16, fov_min=24, f
     el = sum(math.degrees(math.atan2(p[1] - y, math.hypot(p[0] - x, p[2] - z))) for p in hedefler) / len(hedefler)
     pitch = el - math.degrees(math.atan((960 - yuzY) / F))
     return [round(x, 3), round(y, 3), round(z, 3), round(yaw, 2), round(pitch, 2), 0.0, round(fov, 1)]
+
+
+# ------------------------------------------------------------------ omuz üstü (yan dünyası)
+def yan_ots(ece, sam, xe=820, xs=430, d=0.62, yk=1.58, f=1250, hs=1.4):
+    """B17 P2 (GENEL): omuz üstü kamera çözücüsü (yan dünyası). ece = öndeki (sırtı kameraya) kişinin (X, Z), sam = bakılan kişi.
+    Öndeki başı ekranda xe'ye, bakılanı xs'ye koyan kamerayı arar (d: öndekinin arkasındaki uzaklık, yk kamera yüksekliği, hs hedef yüksekliği).
+    180°: kamera hep sam->ece çizgisinin aynı yanında. Ders (B17 P2 v2): büyük başlı 2D'de öndeki baş ~2 kat geniştir; bakılanı açmak için
+    xe'yi kadraj dışına (≈1250) taşı, d≈0,35 (öndekinin yalnız saç/omuz kenarı görünür); iki kişi 0,5 m'den yakınsa omuz üstü yerine POV kullan."""
+    ux, uz = ece[0] - sam[0], ece[1] - sam[1]
+    L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
+    nx, nz = -uz, ux          # kameranın sol yanı (bakış -u)
+    best = None
+    for i in range(141):
+        yan = -1.4 + i * 0.02
+        cx, cz = ece[0] + ux * d + nx * yan, ece[1] + uz * d + nz * yan
+        for j in range(161):
+            th = math.atan2(-ux, -uz) + math.radians(-40 + j * 0.5)
+            SN, CS = math.sin(th), math.cos(th)
+            ph = math.atan2(hs - yk, 0.9)
+            PS, PC = math.sin(ph), math.cos(ph)
+
+            def sx(X, Z, Y=1.45):     # motorla aynı izdüşüm (eğim dahil), baş yüksekliğinde
+                dx, dz = X - cx, Z - cz
+                fw = dx * SN + dz * CS
+                return 540 + f * (dx * CS - dz * SN) / max(0.05, fw * PC + (Y - yk) * PS)
+            fe = (ece[0] - cx) * SN + (ece[1] - cz) * CS
+            err = (sx(*ece) - xe) ** 2 + (sx(*sam) - xs) ** 2 + (0 if fe > 0.42 else 1e6)
+            if best is None or err < best[0]:
+                best = (err, cx, cz, th)
+    _, cx, cz, th = best
+    return (R3(cx), yk, R3(cz), R3(cx + math.sin(th) * 0.9), hs, R3(cz + math.cos(th) * 0.9), f, 0)

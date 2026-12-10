@@ -376,9 +376,9 @@ def tcam(t0, t1, a, b):
 
 ISLAK = [[0, 0], [T["KAV"] + 0.3, 0], [T["KAV1"], 0.8], [SON, 0.8]]
 SW_ALL = [T["SERT"]] + [h + 0.02 for h in HIT]
-TEL = {"kurgu": [[0, "telefon"]], "elA": True, "titre": {"telefon": 0.9}, "elTitre": 0.25, "kolRenk": "#c8902a", "telSaat": [[0, "03:00"]],
+TEL = {"kurgu": [[0, "telefon"]], "elA": True, "titre": {"telefon": 0.9}, "elTitre": 0.25, "kolRenk": "ten", "telSaat": [[0, "03:00"]],
        "akis": {"kay": [[R3(a), b] for a, b in KAY], "kayDuz": True, "videolar": V},
-       "parmak": [[R3(a), b, c] for a, b, c in PAR], "temas": TEMAS, "oje": "#b0243c", "islak": ISLAK,
+       "parmak": [[R3(a), b, c] for a, b, c in PAR], "temas": TEMAS, "islak": ISLAK,
        "su": SU, "suHalka": [[R3(a), b, c, d] for a, b, c, d in SUH], "kiz": kiz,
        "flor": [[0, 1], [T["CEV"] + 0.7, 1], [T["CEV"] + 0.74, 0.25], [T["CEV"] + 0.8, 1], [T["CEV"] + 0.86, 0.4], [T["CEV"] + 0.95, 1]],
        "karart": [[0, 0], [T["SUS"], 0], [T["SUS"] + 0.6, 0.45], [T["CEK"], 0.45], [T["CEK"] + 0.3, 0.1], [T["BIRAK"] + 0.6, 0.1], [T["KARAR"], 0.5]],
@@ -389,12 +389,14 @@ TEL = {"kurgu": [[0, "telefon"]], "elA": True, "titre": {"telefon": 0.9}, "elTit
 
 # ================================================================== ECE (yan) — oyunculuk DOĞAL: önce göz, sonra yüz; küçük açılar
 EX, EZ = 0.36, 1.25
-e = {"id": "ece_sivil", "lookEk": {"sivilce": False, "gozAltiYok": True}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "sacDagin": [[0, 0.3]]}
+# B16 ile birebir (kullanıcı, 10 Aralık 2026: "Ece neden 16. Bölümdeki Ece değil?"): beyaz crop + siyah pileli mini etek, altın kemer/küpe,
+# açık dalgalı saç, yalnız fondöten (H.MK_ECE), göz altı çizgisi yok, küçük allık, temiz boyun; POV kolu çıplak (ten), doğal tırnak
+e = {"id": "ece_crop_etek", "mk": H.MK_ECE, "lookEk": {"gozAltiYok": True, "allikK": 0.6, "temizGovde": True}, "onKol": True, "dogalKol": True, "yay": 1, "elGoreli": True, "duyguGecis": 0.3}
 e["yerW"] = [[0, EX, EZ, 1.62, 0]]
 TEL_Y = -555                                  # telefon göğüs önünde
 e["tutL"] = [[0, "telefonArka"]]
 e["elL"] = [[0, -26, TEL_Y]]
-e["elR"] = [[0, 44, TEL_Y + 40]]
+e["elR"] = [[0, -6, TEL_Y - 12]]          # iki elle tutuş: sağ el telefonun alt-sağ kenarında (başparmakla kaydırır; ekran ona dönük)
 e["elPozR"] = [[0, "isaret"]]
 BAKT = (0.03, 0.62, 0.0)                     # gözler telefonda
 A(e, "bak", 0, *BAKT)
@@ -445,7 +447,7 @@ A(e, "egil", T["KADIN"] - 0.1, 2); A(e, "egil", T["KADIN"], 3.5)
 A(e, "elR", T["KADIN"] - 0.2, 50, TEL_Y - 20); A(e, "elR", T["KADIN"], 30, TEL_Y - 35)
 A(e, "gozKis", T["C2dT"] + 0.3, 0, 0)
 # --- 3: donar (telefonda görülür); yüz yalnız "Lan!" planında
-A(e, "duygu", T["SUS"] + 0.3, "supheli"); A(e, "duygu", T["SU"] + 0.4, "korkmus")
+A(e, "duygu", T["SUS"] + 0.3, "supheli"); A(e, "duygu", T["SU"] + 0.4, "korkuGercek")
 A(e, "nefes", T["SUS"] + 0.5, 0.3); A(e, "gozSok", T["SU"] + 0.5, 0.5)
 A(e, "egil", T["SU"], 4)
 # --- 3d "Lan!": gözler açılır (0-2 kare) -> baş geri (3-6) -> el telefondan çekilir (6-10); büyük değil, hızlı
@@ -455,7 +457,7 @@ A(e, "duygu", w0 - 0.05, "dehset")
 A(e, "egil", w0 + 0.02, 4); A(e, "egil", w0 + 0.16, -5); A(e, "tilt", w0 + 0.16, -2)
 A(e, "elR", w0 + 0.08, 30, TEL_Y - 35); A(e, "elR", w0 + 0.28, 110, -470)
 A(e, "nefes", w0 - 0.25, 4.2); A(e, "nefes", w0 + 0.6, 2.6)
-A(e, "elR", T["C3dT"] + 0.4, 44, TEL_Y + 40)
+A(e, "elR", T["C3dT"] + 0.4, -6, TEL_Y - 12)
 # --- 4: (telefonda) iki elle tutar, dişini sıkar — yalnız sırıtma planında görünür
 A(e, "duygu", T["C3dT"] + 0.5, "kararli")
 A(e, "gozSok", T["C3dT"] + 0.3, 0.1)
@@ -481,7 +483,7 @@ A(e, "egil", T["KARAR"], 1); A(e, "tilt", T["KARAR"], 1)
 A(e, "duygu", T["SONDUR"][3], "supheli"); A(e, "bak", T["SONDUR"][4], -0.15, 0.1, 0.0)
 A(e, "nefes", T["SONDUR"][5], 0.8)
 # --- 5c: önce gözler yana kayar (baş gelmez), sonra yere, sonra iz boyunca yukarı
-A(e, "duygu", T["C5c"], "korkmus")
+A(e, "duygu", T["C5c"], "korkuGercek")
 H.don(e, T["C5c"] + 0.25, (-0.15, 0.1, 0.0), (-0.75, 0.05, 0.0), sure=0.05)        # yalnız göz
 H.don(e, T["C5c"] + 0.85, (-0.75, 0.05, 0.0), (-0.5, 0.85, -0.45), sure=0.35)      # baş yere (arkaya-aşağı)
 A(e, "bak", T["YER"] + 0.1, -0.5, 0.85, -0.45)
@@ -696,7 +698,7 @@ def ins(g, t0):
     return {"kind": "b12_acil", "text": [json.dumps({**TEL, "cam": {"telefon": [list(k) for k in sorted(TCAM)]}, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
 
 
-WHO = {"ece": "ece_sivil", "kiz": "kiz724"}
+WHO = {"ece": "ece_crop_etek", "kiz": "kiz724"}
 if __name__ == "__main__":
     if "--zaman" in sys.argv:
         for k, v in sorted({**T, **{f"L:{r}": t for r, t in L.items()}}.items(), key=lambda kv: kv[1] if not isinstance(kv[1], list) else kv[1][0]):

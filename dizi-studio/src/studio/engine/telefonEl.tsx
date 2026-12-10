@@ -35,6 +35,18 @@ const OnKol: React.FC<{ b: V2; aci: number; u: number; kol: string; ten: string;
   const P = (s: number, w: number): string => `${(b[0] - dx * s * u + nx * w * u).toFixed(1)} ${(b[1] - dy * s * u + ny * w * u).toFixed(1)}`;
   const deri = `M ${P(-0.2, 0.3)} L ${P(manset + 0.1, 0.36)} L ${P(manset + 0.1, -0.36)} L ${P(-0.2, -0.3)} Z`;
   const kolP = `M ${P(manset, 0.43)} Q ${P(manset + 1.5, 0.52)} ${P(boyK, 0.62)} L ${P(boyK, -0.62)} Q ${P(manset + 1.5, -0.52)} ${P(manset, -0.43)} Q ${P(manset - 0.06, 0)} ${P(manset, 0.43)} Z`;
+  // B17 P2 (GENEL): kol = "ten" -> ÇIPLAK kol (kolsuz/crop üst): bilekten dirseğe kesintisiz ten, manşet ve kumaş kırışığı yok;
+  // ön kol bilekten sonra kalınlaşır (kas), alt kenarda yumuşak gölge, üstte ışık
+  if (kol === "ten") {
+    const ciplak = `M ${P(-0.2, 0.3)} Q ${P(0.6, 0.38)} ${P(1.6, 0.5)} Q ${P(3.5, 0.6)} ${P(boyK, 0.6)} L ${P(boyK, -0.6)} Q ${P(3.5, -0.58)} ${P(1.6, -0.47)} Q ${P(0.6, -0.36)} ${P(-0.2, -0.3)} Z`;
+    return (
+      <g strokeLinejoin="round">
+        <path d={ciplak} fill={ten} stroke={O} strokeWidth={u * 0.045} />
+        <path d={`M ${P(0.3, 0.26)} Q ${P(1.8, 0.4)} ${P(boyK, 0.46)}`} stroke={golge} strokeWidth={u * 0.16} fill="none" opacity={0.55} strokeLinecap="round" />
+        <path d={`M ${P(0.5, -0.2)} Q ${P(2, -0.36)} ${P(boyK, -0.42)}`} stroke="#ffffff" strokeWidth={u * 0.06} fill="none" opacity={0.22} strokeLinecap="round" />
+      </g>
+    );
+  }
   return (
     <g strokeLinejoin="round">
       <path d={deri} fill={ten} stroke={O} strokeWidth={u * 0.045} />
