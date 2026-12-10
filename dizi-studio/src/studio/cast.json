@@ -3306,7 +3306,7 @@
   "skinShade": "#dbb092",
   "iris": "#2c1c12",
   "hair": {
-   "style": "ortaAyrik2",
+   "style": "kabarikAyrik",
    "color": "#1e1714",
    "shade": "#0f0b09"
   },
@@ -3327,7 +3327,7 @@
   "boy": 1.04,
   "agirKapak": true,
   "gercekci": false,
-  "keskinCene": true,
+  "keskinCene": false,
   "dudakYay": true
  }
 ]

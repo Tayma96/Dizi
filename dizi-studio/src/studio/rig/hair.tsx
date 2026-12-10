@@ -352,6 +352,41 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         </g>
       );
     }
+    case "kabarikAyrik": {
+      const hl = "#6e5e58";
+      const kanat = (m: number) => {
+        const X = (x: number) => 200 + m * (x - 200) + dx;
+        return `M ${X(203)} 100 C ${X(201)} 80 ${X(202)} 54 ${X(206)} 32 C ${X(236)} 14 ${X(286)} 30 ${X(304)} 82 C ${X(314)} 116 ${X(310)} 158 ${X(304)} 192 C ${X(300)} 210 ${X(294)} 222 ${X(284)} 226 C ${X(276)} 228 ${X(270)} 222 ${X(272)} 214 C ${X(276)} 196 ${X(270)} 168 ${X(256)} 148 C ${X(242)} 128 ${X(222)} 112 ${X(203)} 100 Z`;
+      };
+      return (
+        <g>
+          {/* arka kütle (kafatası üstü, kanatların altında) */}
+          <path d={`M ${110 + dx} 196 C 96 120 120 46 ${200 + dx} 34 C 280 46 304 120 ${290 + dx} 196 C 280 150 246 116 ${200 + dx} 104 C 154 116 120 150 ${110 + dx} 196 Z`} fill={shade} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <path d={kanat(1)} {...p} />
+          <path d={kanat(-1)} {...p} />
+          {/* ayrım çizgisi */}
+          <path d={`M ${204 + dx} 34 C ${201 + dx} 58 ${201 + dx} 80 ${203 + dx} 100`} stroke={OUT} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+          {/* tel akışı: ayrımdan yukarı, yana ve aşağı */}
+          {[1, -1].map((m) => {
+            const X = (x: number) => 200 + m * (x - 200) + dx;
+            return (
+              <g key={m}>
+                {strand(`M ${X(210)} 56 C ${X(244)} 34 ${X(290)} 56 ${X(298)} 120`, 3.2)}
+                {strand(`M ${X(212)} 80 C ${X(250)} 64 ${X(290)} 100 ${X(294)} 176`, 3)}
+                {strand(`M ${X(214)} 100 C ${X(244)} 112 ${X(270)} 140 ${X(282)} 206`, 2.6)}
+                <path d={`M ${X(224)} 40 C ${X(258)} 30 ${X(288)} 56 ${X(296)} 98`} stroke={hl} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.42} />
+                <path d={`M ${X(236)} 60 C ${X(262)} 58 ${X(282)} 80 ${X(288)} 110`} stroke={hl} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.3} />
+              </g>
+            );
+          })}
+          {/* ayrımdan alna düşen iki ince tel */}
+          <path d={`M ${204 + dx} 98 C ${212 + dx} 116 ${214 + dx} 134 ${208 + dx} 150`} stroke={color} strokeWidth={3.4} fill="none" strokeLinecap="round" />
+          <path d={`M ${204 + dx} 98 C ${212 + dx} 116 ${214 + dx} 134 ${208 + dx} 150`} stroke={OUT} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.6} />
+          <path d={`M ${199 + dx} 100 C ${193 + dx} 114 ${190 + dx} 126 ${193 + dx} 138`} stroke={color} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+          <path d={`M ${199 + dx} 100 C ${193 + dx} 114 ${190 + dx} 126 ${193 + dx} 138`} stroke={OUT} strokeWidth={1} fill="none" strokeLinecap="round" opacity={0.6} />
+        </g>
+      );
+    }
     case "slick":
       return (
         <g>

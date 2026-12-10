@@ -26,7 +26,9 @@ export type HairStyle =
   /** B18 (GENEL): ortadan ayrık hacimli perde saç (90'lar): iki perde alnı çerçeveler, uçlar elmacık hizasında dışa kıvrılır; ayrımdan alna düşen birkaç tel */
   | "ortaAyrik"
   /** B18 (GENEL): ortaAyrik'ın hacimli hâli: ayrımda yukarı kalkan kabarıklık, perdeler daha uzun (çene hizasına yakın), uçlar dışa kıvrık, şakakta gevşek tutam */
-  | "ortaAyrik2";
+  | "ortaAyrik2"
+  /** B18 (GENEL): ayrımdan yukarı kalkıp iki yana kanat gibi dökülen hacimli saç: tepe yüksek ve parlak, alın ortada ters V açıklık, uçlar elmacıkta yüze doğru kıvrılır, kulaklar örtülür */
+  | "kabarikAyrik";
 
 export type Outfit =
   | "tshirt"
