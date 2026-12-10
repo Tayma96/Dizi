@@ -3,7 +3,8 @@
  * beyaz uzun gecelik (ıslak gri lekeler, kirli etek), mavimsi solgun ten, uzun İNSAN parmakları (ElAnatomik: avuç + birleşik parmak,
  * başparmak kökü; ıslak parlaklık), morarmış kırık tırnaklar. Kollar tek siluet (omuz-dirsek-bilek, yumuşak dirsek, eklem kopmaz).
  * Yerel çizim, santimetre (SVG: y aşağı). Pozlar:
- *   "ayak"  önden ayakta (orijin: ayak ortası). adim 0..1, egik (baş eğimi °), kolR/kolL (öne uzanma 0..1), goz 0..1 (saç arasından tek göz)
+ *   "ayak"  önden ayakta (orijin: ayak ortası). adim 0..1, egik (baş eğimi °), kolR/kolL (öne uzanma 0..1), goz 0..1 (saç arasından tek göz),
+ *           nefes 0..1 (duran gövde hafifçe kabarır), cene/agiz (saç aralanır, çene + konuşan ağız görünür)
  *   "sur"   önden emekleme / ekrandan çıkış (orijin: ellerin bastığı çizgi = ekran alt kenarı). cik 0..1 (aşağıdan yukarı görünür olur),
  *           sark 0..1 (saç ve kollar kenardan aşağı sarkar), goz 0..1, emek 0..1 (dirsek üstünde sürünme döngüsü evresi; emekG güç)
  *   "asil"  ÜST KENARDAN ASILI (B17 telefon: üst gövdesi camdan dışarıda, elleri çerçevenin üst kenarına takılı; orijin: üst kenar ortası,
@@ -150,8 +151,10 @@ const Cene: React.FC<{ x: number; y: number; a: number; agiz: number; dis: numbe
 // parmakUcu 0..1 (yere tam basmayan adım: topuk kalkık, ayak havada süzülür), kir -1..1 (ters kırılan eklem: omuz/baş asimetrisi),
 // gozS (göz büyüklüğü), sacAc 0..1 (saç ek aralanma; yüz yine örtülü kalır, yalnız göz yarığı açılır), boyun 0..1 (baş öne uzanır: yüze eğilme)
 const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 0, goz = 0, cene = 0, agiz = 0, dis = 0, damla = 0, ad = "kk",
-  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0, yurK = 0 }) => {
+  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0, yurK = 0, nefes = 0 }) => {
   const k = cl(kalk);
+  // B17 P3 (genel): duran kızda nefes (0..1): gövde ayaktan çok hafif kabarır/iner (donuk poz yok), saç zaten salınır
+  const nf = nefes * Math.sin(t * 1.45);
   const yk = cl(yurK) * k;
   const sw = Math.sin(adim * Math.PI * 2);
   // B17 P2 v2: yürüyüşte ağırlık aktarımı (gövde basan bacağa kayar), basışta küçük çöküş, kalkışta yükselme
@@ -238,7 +241,7 @@ const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 
     </g>
   );
   return (
-    <g transform={`rotate(${kir * 3},0,${kalca})`}>
+    <g transform={`rotate(${kir * 3},0,${kalca})${nf ? ` scale(${(1 + 0.003 * nf).toFixed(4)},${(1 + 0.007 * nf).toFixed(4)})` : ""}`}>
       <defs>
         <clipPath id={ust}><rect x={-80} y={-200} width={160} height={125} /></clipPath>
         <clipPath id={alt}><rect x={-80} y={-75.5} width={160} height={90} /></clipPath>

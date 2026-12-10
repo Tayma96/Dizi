@@ -19,6 +19,7 @@ import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { EkmekReyonu, Market724BG, Market724FG, SokakSabah } from "../sets/market724";
 import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
+import { EkranKollar, KasaEsyaW } from "./esyaKasa";
 import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
 import { kuyuKizDugum } from "./halka2d";
@@ -568,7 +569,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}
           {odak > 0.01 ? arka.map((c) => c.n) : null}
           {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
-          <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} /></SVG>
+          <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} ekran={p.kasaEkran ? basamak<string>(p.kasaEkran, tg, "") : undefined} /></SVG>
+          {p.kasaEsya || p.barkodIsik ? <SVG><KasaEsyaW p={p} tg={tg} /></SVG> : null}
           {p.p5 ? <SVG><P5Tezgah p={p} tg={tg} /></SVG> : null}
           {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
           <SVG><SuruklemeIzi p={p} tg={tg} /><YerSaat p={p} tg={tg} /><GuvercinGolge p={p} tg={tg} /><CesetW p={p} tg={tg} /><CantaW p={p} tg={tg} /></SVG>
@@ -583,6 +585,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             <KalpW p={p} tg={tg} />
             <TavanDalga p={p} tg={tg} />
             <SacTeli p={p} tg={tg} />
+            {p.ekranKol ? <EkranKollar p={p} tg={tg} /> : null}
           </SVG>
           <LambaSal p={p} tg={tg} />
         </div>

@@ -688,7 +688,7 @@ const SabriEsya: React.FC = () => {
     </g>
   );
 };
-export const Market724YanTezgah: React.FC<{ sars?: number; frame: number; sabri?: boolean }> = ({ sars = 0, frame, sabri = false }) => {
+export const Market724YanTezgah: React.FC<{ sars?: number; frame: number; sabri?: boolean; ekran?: string }> = ({ sars = 0, frame, sabri = false, ekran }) => {
   const sx = sars > 0 ? (random(`yt${frame}`) - 0.5) * 10 * sars : 0;
   const sy = sars > 0 ? (random(`yty${frame}`) - 0.5) * 6 * sars : 0;
   const X1 = -2.2, X2 = 1.35, Z1 = 0, Z2 = 0.65, H = 0.95;
@@ -711,6 +711,11 @@ export const Market724YanTezgah: React.FC<{ sars?: number; frame: number; sabri?
       <path d={qY(H + 0.005, -1.45, -1.0, 0.2, 0.55)} fill="#3a3e44" stroke="#0a0b0d" strokeWidth={3} />
       <path d={qZ(0.2, -1.45, -1.0, H, H + 0.12)} fill="#2a2e34" stroke="#0a0b0d" strokeWidth={3} />
       <path d={plW([[-1.38, H + 0.12, 0.32], [-1.07, H + 0.12, 0.32], [-1.07, H + 0.32, 0.36], [-1.38, H + 0.32, 0.36]])} fill="#2a8a5a" stroke="#0a0b0d" strokeWidth={3} />
+      {/* B17 P3 (genel): müşteri ekranında yazı (ekran: "₺ 189,90" gibi); ekran müşteriye (-Z) bakar, yalnız önden okunur */}
+      {ekran && CAM.z < 0.3 ? <g>
+        <path d={plW([[-1.36, H + 0.14, 0.321], [-1.09, H + 0.14, 0.321], [-1.09, H + 0.3, 0.359], [-1.36, H + 0.3, 0.359]])} fill="#0c2a1c" />
+        <text transform={zMatris(0.33, -1.225, H + 0.185, 0.00135)} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={110} fill="#7affc0">{ekran}</text>
+      </g> : null}
       {/* kart makinesi */}
       <path d={qY(H + 0.004, -0.35, -0.23, 0.32, 0.5)} fill="#1a1c20" stroke="#0a0b0d" strokeWidth={2} />
       <path d={qY(H + 0.006, -0.33, -0.25, 0.34, 0.41)} fill="#3a6aa8" />
