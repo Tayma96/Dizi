@@ -40,3 +40,21 @@ Eray'ın kayıttan "sus" ve "olm sussana" sözleri Voice Changer ile Erdo sesine
 
 ## Maliyet
 Yaklaşık 255 karakter metin + etiketler → tahmini ~300 kredi; Voice Changer (2 kısa kayıt) ~20 kredi. Üretimden önce `estimate_only` ile kesin rakam alınır. Tekrar çekim yok; bir replik bozuk çıkarsa yalnız o replik, kullanıcıya bildirilerek.
+
+## Üretim sonucu (10 Aralık 2026)
+Kullanıcı: "planlı üret … duygular hisler tepkiler hepsini düzgün üret" + "Doğal olsun, doğallığı seviyorlar" → etiketler sadeleştirildi (abartı yok). `eleven_v3`, her replik tek üretim, ElevenLabs flow "B18 P1 replikler".
+| id | Gönderilen metin | Süre | Kredi |
+|---|---|---|---|
+| E01 | `[softly] Oha... oha, çok güzelim lan... [chuckles] baya iyiyim.` | 3,97 | 32 |
+| E02 | `[clears throat] Ihım.` | 1,96 | 11 |
+| E03 | `[warmly] Hoş geldinizz.` | 1,41 | 12 |
+| R01 | `[casual] Teşekkürler, hoş buldum.` | 1,49 | 16 |
+| E04 | `[happy] Ay ne tatlı... o evcil mi?` | 2,43 | 17 |
+| R02 | `[casual] Yok, otostop çekti, kıramadım aldım.` | 2,12 | 22 |
+| E05 | `[confused] Nasıl yani?` | 1,07 | 11 |
+| R03 | `[sarcastic] Ablacım dalga mı geçiyon, evcil tabi.` | 2,12 | 24 |
+| E06 | `[tired] Bin iki yüz te le.` | 1,96 | 13 |
+| E07 | `[angry] [shouting] Lan şaka gözlüğü, gel buraya! Ne aldın sen?` | 2,51 | 31 |
+| E08 | `[shouting] Parasını ödeyin!` | 1,49 | 14 |
+Voice Changer (Erdo): eray_E1_sus 3 + eray_E2_olm_sussana 9 = 12 kredi. Rakun Voice Changer (Efe) 76 kredi. **B18 toplam: 291 kredi** (yeni hesap, 40.000'den).
+Whisper (medium) denetimi: 11 replik doğru okundu.
