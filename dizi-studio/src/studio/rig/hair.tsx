@@ -500,7 +500,8 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
       // B18: yüksek alın, derin açık şakaklar (M çizgi) + ortada öne düşen küçük perçem ucu; tepe hacimli, geriye-yukarı taranmış,
       // hafif sağa yatık; yanlar kısa, kulağa doğru tene soluyor (fade)
       const fade = `fade-${color.replace(/[^a-zA-Z0-9]/g, "")}`;
-      const kutle = `M ${110 + dx} 160 C 100 112 132 58 ${198 + dx} 46 C 262 38 304 96 ${290 + dx} 160 Q ${286 + dx} 128 ${270 + dx} 110 Q ${262 + dx} 96 ${250 + dx} 96 Q ${232 + dx} 98 ${218 + dx} 106 Q ${208 + dx} 114 ${198 + dx} 116 Q ${186 + dx} 112 ${176 + dx} 104 Q ${160 + dx} 96 ${148 + dx} 98 Q ${136 + dx} 104 ${128 + dx} 118 Q ${116 + dx} 134 ${110 + dx} 160 Z`;
+      // saç çizgisi yüksek: şakak köşeleri çok geride (y~84), ortadaki tutam y~100; alın kafatası kubbesine kadar ten
+      const kutle = `M ${110 + dx} 168 C 100 112 132 50 ${198 + dx} 40 C 262 34 304 96 ${290 + dx} 168 Q ${286 + dx} 140 ${277 + dx} 120 Q ${268 + dx} 98 ${258 + dx} 86 Q ${246 + dx} 82 ${234 + dx} 90 Q ${220 + dx} 98 ${208 + dx} 100 Q ${200 + dx} 103 ${192 + dx} 100 Q ${180 + dx} 98 ${166 + dx} 90 Q ${154 + dx} 82 ${142 + dx} 86 Q ${132 + dx} 98 ${123 + dx} 120 Q ${114 + dx} 140 ${110 + dx} 168 Z`;
       return (
         <g>
           <defs>
@@ -509,20 +510,29 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
               <stop offset="1" stopColor={color} stopOpacity={0.3} />
             </linearGradient>
           </defs>
+          {/* yüksek alın: yüz hattının üstünü kafatası kubbesine kadar ten ile tamamlar (açık şakaklar ten görünsün) */}
+          <path d={`M ${112 + dx} 132 C 110 86 150 58 ${200 + dx} 56 C 250 58 290 86 ${288 + dx} 132 Z`} fill={look.skin} />
+          <path d={`M ${112 + dx} 132 C 110 86 150 58 ${200 + dx} 56 C 250 58 290 86 ${288 + dx} 132`} fill="none" stroke={OUT} strokeWidth={SW} />
+          {/* şakak çukurlarında hafif gölge (alın kemiğinin yanları) */}
+          <path d={`M ${136 + dx} 96 Q ${130 + dx} 112 ${128 + dx} 130 M ${264 + dx} 96 Q ${270 + dx} 112 ${272 + dx} 130`} stroke={look.skinShade} strokeWidth={6} opacity={0.35} fill="none" strokeLinecap="round" />
           {/* kısa yanlar (fade): yüz hattının içinde, kulağın önünde tene söner */}
           <path d={`M ${108 + dx} 150 Q ${114 + dx} 136 ${122 + dx} 132 Q ${120 + dx} 170 ${124 + dx} 208 L ${110 + dx} 210 Q ${104 + dx} 180 ${108 + dx} 150 Z`} fill={`url(#${fade})`} />
           <path d={`M ${292 + dx} 150 Q ${286 + dx} 136 ${278 + dx} 132 Q ${280 + dx} 170 ${276 + dx} 208 L ${290 + dx} 210 Q ${296 + dx} 180 ${292 + dx} 150 Z`} fill={`url(#${fade})`} />
           <path {...p} d={kutle} />
-          {/* tepe: geriye-yukarı taranmış tutamlar (sağa yatık), ön kenarda kalkık uçlar */}
-          {strand(`M ${150 + dx} 100 Q ${152 + dx} 74 ${184 + dx} 54`, 3)}
-          {strand(`M ${178 + dx} 106 Q ${186 + dx} 76 ${222 + dx} 52`, 3.2)}
-          {strand(`M ${204 + dx} 112 Q ${218 + dx} 82 ${252 + dx} 62`, 3.2)}
-          {strand(`M ${232 + dx} 100 Q ${250 + dx} 84 ${276 + dx} 86`, 2.8)}
-          {strand(`M ${130 + dx} 116 Q ${130 + dx} 88 ${156 + dx} 66`, 2.6)}
-          {strand(`M ${262 + dx} 100 Q ${276 + dx} 104 ${284 + dx} 124`, 2.4)}
-          <path d={`M ${164 + dx} 86 Q ${188 + dx} 62 ${230 + dx} 52 M ${210 + dx} 96 Q ${232 + dx} 74 ${262 + dx} 70`} stroke="#8a6a52" strokeWidth={3} opacity={0.35} fill="none" strokeLinecap="round" />
-          {/* açık şakaklarda seyrek ince tüyler */}
-          <path d={`M ${134 + dx} 116 l -2 -6 M ${140 + dx} 106 l -1 -6 M ${262 + dx} 104 l 2 -6 M ${268 + dx} 112 l 2 -6`} stroke={color} strokeWidth={1.5} opacity={0.55} strokeLinecap="round" />
+          {/* tepe: saç çizgisinden geriye-yukarı taranmış tutamlar (hafif sağa yatık); ortadaki tutam kalkık */}
+          {strand(`M ${150 + dx} 88 Q ${154 + dx} 66 ${180 + dx} 50`, 3)}
+          {strand(`M ${176 + dx} 94 Q ${184 + dx} 68 ${214 + dx} 48`, 3.2)}
+          {strand(`M ${200 + dx} 100 Q ${206 + dx} 72 ${240 + dx} 52`, 3.2)}
+          {strand(`M ${226 + dx} 94 Q ${240 + dx} 74 ${268 + dx} 66`, 3)}
+          {strand(`M ${252 + dx} 88 Q ${268 + dx} 84 ${282 + dx} 100`, 2.6)}
+          {strand(`M ${132 + dx} 104 Q ${134 + dx} 80 ${156 + dx} 60`, 2.6)}
+          <path d={`M ${166 + dx} 76 Q ${190 + dx} 56 ${228 + dx} 46 M ${212 + dx} 84 Q ${234 + dx} 64 ${262 + dx} 62`} stroke="#8a6a52" strokeWidth={3} opacity={0.35} fill="none" strokeLinecap="round" />
+          {/* saç çizgisi yumuşak: ön kenarda ince tel uçları */}
+          <g stroke={color} strokeWidth={1.6} strokeLinecap="round" opacity={0.8}>
+            {[[148, 87, -1], [158, 86, 0], [172, 93, 0], [184, 98, 0], [196, 102, 0], [206, 102, 0], [218, 97, 0], [230, 92, 0], [242, 86, 0], [254, 87, 1], [128, 112, -1], [272, 112, 1]].map(([x, y, k], i) => (
+              <path key={i} d={`M ${x + dx} ${y} l ${k * 2 + (i % 2 ? 1 : -1)} 4`} />
+            ))}
+          </g>
         </g>
       );
     }
