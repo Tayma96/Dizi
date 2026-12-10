@@ -120,7 +120,7 @@ export const HairBack: React.FC<{ look: Look; dx: number; sway: number; dalga?: 
       );
     }
     case "hijab":
-      if (look.basortu?.stil === "spor")
+      if (look.basortu)
         return (
           <path
             d={`M ${110 + dx} 186 C 106 104 150 72 200 72 C 250 72 294 104 ${290 + dx} 186 C 290 256 282 300 266 334 Q 200 352 134 334 C 118 300 110 256 ${110 + dx} 186 Z`}
@@ -495,6 +495,41 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
     case "bald":
       return <path d={`M ${165 + dx} 112 Q ${190 + dx} 100 ${215 + dx} 108`} stroke="#fff" strokeOpacity={0.5} strokeWidth={7} fill="none" strokeLinecap="round" />;
     case "hijab":
+      if (look.basortu?.stil === "ipek") {
+        const b = look.basortu;
+        const desen = b.desen ?? ["#3a6ab8", "#d84a4a", "#e8b840", "#1e2a4a"];
+        const kenar = b.kenar ?? "#f2b8b0";
+        const dis = `M ${200 + dx} 74 C 140 74 110 114 ${110 + dx} 186 C 110 256 128 300 ${156 + dx} 326 C 182 342 218 342 ${244 + dx} 326 C 272 300 290 256 ${290 + dx} 186 C 290 114 260 74 ${200 + dx} 74 Z`;
+        const ic = `M ${200 + dx} 100 C 154 100 124 128 ${120 + dx} 176 C 118 248 148 302 ${200 + dx} 312 C 252 302 282 248 ${280 + dx} 176 C 276 128 246 100 ${200 + dx} 100 Z`;
+        const cid = `ipek-${Math.round(dx * 10)}`;
+        return (
+          <g>
+            <defs><clipPath id={cid}><path d={`${dis} ${ic}`} clipRule="evenodd" /></clipPath></defs>
+            <path d={`${dis} ${ic}`} fill={color} fillRule="evenodd" stroke={OUT} strokeWidth={3.5} />
+            {/* ipek desen: halkalar, çizgiler, yaprak lekeleri (çerçeve içinde kırpılı) */}
+            <g clipPath={`url(#${cid})`}>
+              {new Array(44).fill(0).map((_, i) => {
+                // motifler çerçeve şeridi boyunca dizilir (yüz kırpıldığı için ortaya konmaz)
+                const r1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+                const a = (i / 44) * Math.PI * 2 + r1 * 0.1;
+                const k = i % 2 ? 1.04 : 0.95;
+                const x = 200 + dx + Math.cos(a) * 86 * k, y = 207 + Math.sin(a) * 122 * k, c = desen[i % desen.length];
+                return i % 3 === 0 ? <circle key={i} cx={x} cy={y} r={5} fill="none" stroke={c} strokeWidth={2.6} />
+                  : i % 3 === 1 ? <path key={i} d={`M ${x - 7} ${y} q 7 -6 14 0`} stroke={c} strokeWidth={3} fill="none" strokeLinecap="round" />
+                  : <ellipse key={i} cx={x} cy={y} rx={6} ry={3.4} fill={c} transform={`rotate(${r1 * 180} ${x} ${y})`} />;
+              })}
+              <path d={dis} fill="none" stroke={kenar} strokeWidth={9} />
+            </g>
+            <path d={dis} fill="none" stroke={OUT} strokeWidth={3.5} />
+            <path d={`M ${120 + dx} 132 Q ${150 + dx} 96 ${190 + dx} 86`} stroke={shade} strokeWidth={2.5} fill="none" strokeLinecap="round" opacity={0.6} />
+            {/* boyunda bağ: küçük düğüm + sarkan iki üçgen uç (kenar şeritli) */}
+            <path d={`M ${206 + dx * 0.5} 338 L 186 404 L 226 380 Z`} fill={color} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+            <path d={`M 186 404 L 226 380`} stroke={kenar} strokeWidth={5} strokeLinecap="round" />
+            <path d={`M ${210 + dx * 0.5} 338 L 244 396 L 222 352 Z`} fill={kenar} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+            <ellipse cx={208 + dx * 0.5} cy={340} rx={11} ry={8} fill={color} stroke={OUT} strokeWidth={3} />
+          </g>
+        );
+      }
       if (look.basortu?.stil === "spor") {
         const b = look.basortu;
         const bant = b.bant ?? shade;

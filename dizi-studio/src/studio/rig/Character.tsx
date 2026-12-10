@@ -1038,7 +1038,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   };
   const Legs = () => {
     const pants = out.bottom;
-    const skirt = out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
+    const skirt = out.type === "maksiEtek" || out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
     const legFill = skirt ? skin : pants;
     if (pose.body === "sit") {
       return (
@@ -1205,6 +1205,27 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {/* per-outfit details */}
         {t === "tshirt" || t === "sweater" || t === "dress" || t === "tracksuit" ? <path d="M 172 330 Q 200 362 228 330" fill="none" stroke={OUT} strokeWidth={SW} /> : null}
         {t === "sweater" ? <path d="M 136 612 Q 200 626 264 612" fill="none" stroke={out.topShade} strokeWidth={6} /> : null}
+        {t === "maksiEtek" ? (() => {
+          // drapeli üst: soldan sağa inen yumuşak kıvrımlar; yüksek bel pileli maksi etek (dökümlü, salınan etek ucu)
+          const hem = pose.body === "sit" ? 892 : 954;
+          const sw = sway * 6;
+          const n = 22;
+          const hemX = (i: number) => 34 + sw + (i / n) * 332;
+          const waistX = (i: number) => 140 + (i / n) * 120;
+          const etek = `M 140 590 Q 200 598 260 590 C 300 680 ${352 + sw} 820 ${366 + sw} ${hem - 8} ` +
+            new Array(n).fill(0).map((_, i) => { const x0 = hemX(n - i), x1 = hemX(n - i - 1); return `Q ${(x0 + x1) / 2} ${hem + (i % 2 ? 10 : -2)} ${x1} ${hem - 4 + (i % 3) * 3}`; }).join(" ") +
+            ` C ${48 + sw} 820 100 680 140 590 Z`;
+          return (
+            <g>
+              <path d="M 146 352 Q 200 420 262 470 M 136 400 Q 200 470 258 530 M 132 470 Q 190 520 236 576 M 262 360 Q 240 420 250 470" stroke={out.topShade} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.75} />
+              <path d={etek} fill={out.bottom} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+              {new Array(n - 1).fill(0).map((_, i) => (
+                <path key={i} d={`M ${waistX(i + 1)} 596 Q ${(waistX(i + 1) + hemX(i + 1)) / 2 + sw * 0.3} 780 ${hemX(i + 1)} ${hem - 2}`} stroke={i % 2 ? "#ffffff" : "#000000"} strokeOpacity={i % 2 ? 0.28 : 0.1} strokeWidth={i % 2 ? 3 : 2.4} fill="none" />
+              ))}
+              <path d="M 140 590 Q 200 598 260 590 L 260 604 Q 200 612 140 604 Z" fill={out.bottom} stroke={OUT} strokeWidth={2.5} />
+            </g>
+          );
+        })() : null}
         {t === "tracksuit" ? <path d={`M 200 ${look.dikYaka ? 300 : 336} L 200 620`} stroke="#d8d8d8" strokeWidth={4} /> : null}
         {look.dikYaka ? (
           <g>

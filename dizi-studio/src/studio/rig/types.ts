@@ -74,6 +74,8 @@ export type Outfit =
    *  Başlık için Look.koruyucu (kapüşon + koyu vizör + tek yan filtre) ile birlikte kullanılır. */
   /** 7/24 B16: hamam peştamalı: çıplak üst gövde, belde (göbeğin altında) çizgili peştamal dize kadar, çıplak baldır; nalın = shoes. bottom = peştamal zemini, accent = çizgi */
   | "pestamal"
+  /** B18 (GENEL): zarif kombin: vücuda oturan uzun kollu drapeli üst (çapraz kumaş kıvrımları, out.top) + yüksek bel, bileğe inen pileli, dökümlü maksi etek (out.bottom; hem salınır); ayakkabı out.shoes */
+  | "maksiEtek"
   | "koruyucu";
 
 export type Emotion =
@@ -210,8 +212,8 @@ export type Look = {
   kasRenk?: string;
   /** dolgun dudak renkleri [üst, alt] (dolgunDudak ile) */
   dudakRenk?: [string, string];
-  /** başörtüsü stili (hair.style "hijab" ile): "spor" = sıkı spor bağlama, alında bant + logo, omuzdan göğse sarkan kırışık kuyruk; cicek = kuyruktaki büyük çiçek toka rengi; bant = bant rengi */
-  basortu?: { stil: "spor"; bant?: string; cicek?: string; logo?: string };
+  /** başörtüsü stili (hair.style "hijab" ile): "ipek" = desenli ipek eşarp (desen renkleri, kenar şeridi, boyunda bağlı üçgen uç); "spor" = sıkı spor bağlama, alında bant + logo, omuzdan göğse sarkan kırışık kuyruk; cicek = kuyruktaki büyük çiçek toka rengi; bant = bant rengi */
+  basortu?: { stil: "spor" | "ipek"; bant?: string; cicek?: string; logo?: string; desen?: string[]; kenar?: string };
   /** tracksuit/spor üst: dik yaka (fermuar yakaya kadar çıkar, fermuar çekeceği) */
   dikYaka?: boolean;
   outfit: {
