@@ -473,3 +473,15 @@ Filmin müziği ve sesleri kullanılmaz; hepsi özgün.
 2. Son vuruş: S1 Kayıt (önerim), S2 Kumanda ya da S3 Kes?
 3. Açılıştaki merak yazısı ("Bu videoya denk gelirsen kaydırma.") olsun mu?
 4. Samara'nın "Ahh belimm!" repliği teyze sesiyle mi okunsun, aynı kız sesiyle mi?
+
+## Parça 2 (dosyalar `724-18-p2*`), 10 Aralık 2026
+
+**Kullanıcı metni (aynen):** "Tamam samara şimdi doğrulup filmdeki gibi saçları yüzünün önünde sadece bir gözü açık şekilde yavaşça yürüsün eceye, ece korksun 1-2 adım geri atsın korkudan samara iyice yaklaşıp korkunun doruğundyken napalım. Çok fazla tiye aldık az korkunç sahneler koymamız lazım"
+
+**Kullanıcı kararları:**
+- Doruk: seçenek 2 "saç aralanıyor". Samara Ece'nin yüzüne eğilir, başını yana yatırır; saç yavaşça aralanır ama yüz tam görünmez, yalnız tek göz kocaman açılır; ışık titrer, Samara kameraya atılır (ani korku), kararma.
+- Bu parçada komedi YOK, korku unsurları çok fazla. Komik an 3. parçada bağlanacak.
+- Su sesleri: "bik bik" sentetik damla yerine gerçek damlama sesi (kulak tırmalıyordu; P1'deki damlalar da değişir).
+- Kredi: fazla harcanmaz (Samara sessiz; Ece yalnız nefes/yutkunma/bastırılmış inleme, mümkünse ücretsiz kaynak).
+
+**Önerilen ayrıntılar [D] (kullanıcıya bildirildi):** sarsak, eklemleri ters kırılır gibi kesik kesik doğrulma; yere tam basmayan adımlar, ıslak ayak izi; ses düşer, yalnız damla + Ece'nin nefesi; Ece geri adımda sırtını buzdolabına/rafa çarpar, kaçacak yer yok; Ece omzu üstünden plan, Samara her kesmede daha yakın.
