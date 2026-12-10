@@ -16,6 +16,9 @@ Eray:" ablacım dalga mı geçiyon evcil tabi" derken rakun elini başına getir
 
 Rakun erayın omzundan iner. Eray bir kaç eşya alıp kasaya koyar ece kasada ürünlerin barkodunu okuturken rakun arkada ürünleri çalar, ece tüm barkodları okutup 1200 tl derken dikkati rakuna gider lan şaka gözlüğü gel buraya ne aldın sen diye bağırır, eray rakunu omzuna alır rakunun elinde çaldıkları vardır, (eray ve rakun aslında hırsızmış, çalıp ödemeden kaçıyor)
 
+**Kullanıcı eki (10 Aralık 2026, AYNEN):** "Senaryoda eray rakunu alırken ece  parasını ödeyin desin, o esnada cevap olarak versinler kaçarken, tam marketin kapısındayken marketin kapısı  açılmasın ve kafasını cama vurup düşsün eray baygınlık geçirsin,"
+(Cevaplar = kayıttan rakun sesleri R1–R6 + Eray'ın "sus" / "olm sussana"; kayıttaki sırayla.)
+
 ## Rakun ve Eray'ın kayıttan sesleri (`public/ses/b18/`)
 Kaynak: kullanıcının verdiği ekran kaydı (Eray Özkenar'ın kendi Shorts videosu "ÖDEMEYECEĞİZ!"). Kullanıcı kararı: sarı altyazılı kişinin (uzun saçlı adam) sesi rakunun sesi olur; Eray'dan yalnız "sus" ve "olm sussana" alınır (telefon konuşmasını ele veren cümleler alınmaz).
 Ayırma: SpeechBrain SepFormer (`speechbrain/sepformer-whamr16k`, Apache-2.0) ile iki konuşmacı ayrıldı (MossFormer2_SS_16K denendi: Eray sızıyordu, kullanılmadı). Rakun temizliği (kullanıcı: "çok cızırtı var"): ClearerVoice (Apache-2.0) MossFormer2_SE_48K konuşma iyileştirme (sessizlik tabanı −54 → −73 dB) + MossFormer2_SR_48K süper çözünürlük; 7,6 kHz altı iyileştirilmiş izden, üstü SR'den (bant birleştirme), 90 Hz yüksek geçiren. 48 kHz. Whisper ile doğrulandı.
