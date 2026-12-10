@@ -340,3 +340,12 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
   - **Düzlem karakter kameraya derinlikte 0,35 m'den yakınsa motor onu çizmez** (Inserts18 `dM`). Ters açı POV'da kamera karşıdakinin ≈0,6 m gerisine, onun içine (onun çizilmediği yere) konur.
   - **Ayak inserti:** yer hizasında, yalnız ayaklar; ayaklar anatomik çizilir (bilek kemiği, beş parmak, başparmak içte). Arkada ıslak izler parlar. Kutu gibi ayak çizilmez.
   - **Denetim yalnız kontak sayfasıyla yapılmaz.** Her plandan 0,1 sn arayla 6–8 ardışık kare alınır ve donma, sıçrama, kadraj taşması bu karelerde aranır.
+- **KALICI (B17 P3, görüntü yönetmeni, 10 Aralık 2026):**
+  - **Ses manifestinin anahtarı `<sahneId>_<NN>` olur** (NN = vuruş sırası + 1; ör. `k3_02`). Yanlış anahtarda ses çalmaz, vuruşlar ses süresi kadar uzamaz ve bütün zaman çizelgesi kayar; kontak kareleri yanlış ana düşer.
+  - **Konuşan karaktere `konus` verilir:** yan dünyasında ağız `konus [{t, cues}]` ile oynar (`tools/b18_p3.py` `konus()`); unutulursa karakter kapalı ağızla "konuşur". Teslimden önce her replikte 0,1 sn arayla yüz kırpıntısı alınır.
+  - **`elL` ekranın SOL omzudur** (önden bakan karakterin sağ eli). L elini sağa, R elini sola göndermek kolları X yapar (koruma eli merkezde kıstırır).
+  - **Önden kısaltılmış kolda (`onKol`) el hedefi −500…−510 bandına konmaz:** bu bantta dirsek hesabı üst kolu uzatır, motor doğal IK'ya düşer, dirsekler göbeğe girer (kollar çapraz görünür). Tezgâha dayanan el −470 civarına (tezgâh 0,95 m), bir şey tutan el göğüs hizasına (−560…−590) konur.
+  - **Kasada eller tezgâh hizasında, eşya göğüs önünde:** okutma, poşet tutma, uzatma göğüs/bel hizasında yapılır; çene hizasında tutulan eşya "ağzını kapatıyor" gibi okunur.
+  - **İki kişi aynı X ekseninde (tezgâhın iki yanında karşı karşıya) dururken geniş plan önden çekilmez:** öndeki arkadakini örter. Kamera 180° çizgisinin aynı yanında kalarak yana alınır; başlar ≥300 px ayrılır.
+  - **Tekli plan (ör. "150") orta-yakın olur ve öndeki karakter kadraj dışında kalır** (`xe` ≥ 1800 ya da `gizle`); ön planda kopuk el/okuyucu parçası bırakılmaz.
+  - **Deadpan komedi:** yüksek anahtar ışık, sabit kamera ya da çok yavaş itme, küçük göz hareketleri (süzme, dolaba kayan bakış, tek yavaş kırpma); abartılı yüz ve anime efekti yok. Gerilim seyircinin bildiğindedir (karşıdaki yaratık); karakter rutin işini yapar.

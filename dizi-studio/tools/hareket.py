@@ -303,6 +303,16 @@ def yan_el_dunya(kam, kisi, nokta, boy=1.62, hav=0.0):
     return (round((px - fx) / sz * 1000, 1), round((py - fy) / sz * 1000, 1))
 
 
+def yan_el_ekran(kam, kisi, el, boy=1.62, hav=0.0):
+    """(B17 P3, GENEL) yan_el_dunya'nın tersi: kisi=(X, Z) karakterin elGoreli el hedefi `el`=(x, y) bu kamerada ekranın neresinde?
+    -> (px, py, ölçek). Kadraj dışından uzanan ekran kolunun (`p.ekranKol`) öbür karakterin eline gitmesi için."""
+    X, Z = kisi
+    fx, fy, _ = yan_proj(kam, X, hav, Z)
+    gx, gy, _ = yan_proj(kam, X, hav + boy * 0.93, Z)
+    sz = (fy - gy) / 765
+    return (round(fx + el[0] * sz, 3), round(fy + el[1] * sz, 3), sz)
+
+
 def yan_bak_kam(q, t, kam, kisi, hedef, boy=1.62, hizli=False, son=None):
     """(B13 P5) Bakışı dünyadaki hedefe çevirir (önce gözler, sonra baş). son: önceki bakış (lookX, lookY, yaw); verilmezse
     q['bak'] listesinin sonuncusu. Kamera, bakışın görüleceği çekimin kamerasıdır. Dönüş: yeni bakış."""

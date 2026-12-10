@@ -441,3 +441,12 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
 - **Su (`engine/su2d.tsx`, market yan seti):** `su724{kaynak, yer, damlalar, golcuk, iz, yansit, ekran, sicra}`: TV'den damla, gölcük, TV yansıması.
 - **Altyazı:** line vuruşunda `biriktir: true` olunca kelimeler ses anında eklenir.
 - **Ses-esnek kurgu kalıbı** (`tools/b18.py`): `REPLIK` sözlüğü + manifest süreleri; olaylar `at/ws/we/ve` ile repliklere göre konur; ağız ve altyazı aynı manifestten gelir. Yeni bölümlerde aynı kalıp kullanılır.
+
+## Kasa alışverişi eşyaları (B17 P3, 10 Aralık 2026; GENEL)
+- **El eşyaları (`engine/esyaKasa.tsx` `esyaKasa`, Inserts16 `tutL/tutR`):** `barkodOkuyucu`, `barkodOkuyucuIsik` (kırmızı ışın yelpazesi; okuma anında 0,2 sn), `sigaraPaket` (markasız düz paket, "SİGARA ÖLDÜRÜR"), `posetKatli`, `posetAcik`, `posetDolu` ("TEŞEKKÜRLER" baskılı). `ten` verilince tutan parmaklar eşyanın üstünde çizilir. Eşya açısı el başına `esyaAciL/R [[t,°]]` (genel; önce bunlara bakılır).
+- **Dünya eşyaları (market yan seti, `p.kasaEsya`):** `[{tur: kagitHavlu|sigara|posetDeste, X, Z, Y?, t0?, t1?, w?, h?, d?}]`. Kağıt havlu kolisi 12'li; görünen yüzler kamera konumundan seçilir, üstte rulo uçları, zeminde gölge.
+- **Barkod çizgisi (`p.barkodIsik [[t0,t1,X,Y,Z,genişlik]]`):** okunan yüzeyde kırmızı tarama çizgisi.
+- **Kasa müşteri ekranı (`p.kasaEkran [[t,"metin"]]`):** yazar kasanın yeşil müşteri ekranına yazı (kamera müşteri tarafındaysa görünür). Basamaklı: okutunca toplam değişir.
+- **Ekran kolu (`p.ekranKol [{kok, el, g, poz, esya, u, s, ten, golge, tirnak, ayna, islak, kalin, uzun, ince, boy, esyaDx, esyaDy, esyaAci}]`):** kadraj kenarından uzanan ekran-uzayı kol (dirsek kırığı + `ElAnatomik`); omuz üstü planda kadraj dışındaki karakterin bir şeyi alması/vermesi için. `el` hedefi, öbür karakterin elinin ekran noktasından hesaplanır (`tools/b18_p3.py` `el_ekran()`), `g` görünürlük, `esya` elde taşınan eşya.
+- **Kuyu kızı ayakta:** `nefes` (tüm gövde hafif kabarır) ve `agiz/dis` (`cene` ile saç aralanınca konuşan ağız) artık `kuyuAyakta`dan KuyuKiz `ayak` pozuna geçer.
+- **Bir karakteri belirli planlarda gizlemek:** `gizle [[t0,t1]]` (Inserts18); temiz tekli planda öndeki karakterin kadraja sızan el/eşya parçası kalmaz.

@@ -204,8 +204,7 @@ def ekran_olcek(k, X, Z, boy):
 
 
 def el_ekran(k, kisi, boy, el):
-    fx, fy, sz = ekran_olcek(k, kisi[0], kisi[1], boy)
-    return (R3(fx + el[0] * sz / 1000), R3(fy + el[1] * sz / 1000), sz / 1000)
+    return H.yan_el_ekran(k, kisi, el, boy)
 
 
 # ================================================================== ECE (B16 ile birebir; yorgun gece kasiyeri: sakız, yarı kapalı gözler, rutin hareket)
