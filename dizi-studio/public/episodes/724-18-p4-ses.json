@@ -1,0 +1,16 @@
+{
+ "series": "724",
+ "episode": "724-18-p4-ses",
+ "not": "B17 P4 kapanış repliği, ElevenLabs bağlayıcısı (eleven_v4), akış xR9nzM23DaT30akrsLgq, 34 kredi.",
+ "scenes": [
+  {
+   "id": "K",
+   "set": "market",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {"type": "line", "who": "ece724", "emotion": "yorgun", "text": "Bi huzur kaç para be.", "okunus": "[tired sigh] Bi huzur kaç para be.", "tags": "[tired sigh]", "take": "UqiUJb49Vc5Wo9lmIZOV"}
+   ]
+  }
+ ]
+}

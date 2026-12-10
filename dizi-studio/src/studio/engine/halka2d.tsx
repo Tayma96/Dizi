@@ -10,7 +10,7 @@
 import React from "react";
 import { random } from "remotion";
 import { KuyuKiz, KuyuBacak, KUYU_RENK } from "./kuyukiz2d";
-import { kf, kf1, type Prm } from "./anahtar";
+import { basamak, kf, kf1, type Prm } from "./anahtar";
 import { YAN_TV, yanP, yanKamKonum, yanKamYon } from "../sets/market724yan";
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -192,6 +192,7 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
  *   ayakta [[T,0/1]] (1: bu dal çizilir; yat/çıkış dalı yerine), ayakW [[T,X,Z]] (ayak ortası), yon [[T,yaw°]] (yüzünün baktığı yön, dünya: 0 = +X, 90 = +Z):
  *   kameraya göre ön/arka kendiliğinden seçilir (yüz kameradan uzaksa sırt), kalk [[T,0..1]], adim [[T,evre]] (sürekli artan evre; adım döngüsü),
  *   parmakUcu, kir, egik, kolR, kolL, goz, gozS, sacAc, boyun, cene, agiz, dis, nefes [[T,v]] (bkz. kuyukiz2d Ayak; agiz: konuşma, manifest ağız işaretlerinden),
+ *   esyaR/esyaL [[T, ad|null]] elde taşınan eşya (esyaKasa el eşyası, ör. "posetDolu"),
  *   iz [[T,X,Z,yaw]] ıslak ayak izleri (T anında belirir, izOmur sn'de kurur), golge [aci°, boy_m, guc] zemindeki gölgenin yönü (ışığa ters olmak zorunda değil: "yanlış yön").
  *   Çizim kameraya dönük düzlemdedir (yerel 1 birim = 1 cm): kamera ona doğru yürüyorsa ön, uzaklaşıyorsa sırt. */
 const kuyuAyakta = (q: Prm, tg: number): { n: React.ReactNode; X: number; Z: number } => {
@@ -232,7 +233,8 @@ const kuyuAyakta = (q: Prm, tg: number): { n: React.ReactNode; X: number; Z: num
   if (dCam > 0.16) parca.push(
     <g key="ayakta" transform={`${duzlem([X, Yc, Z], sag, [0, -1, 0])} translate(0 ${(Yc * 100).toFixed(1)})`}>
       <KuyuKiz poz="ayak" t={tg} adim={v("adim", 0) % 1} yurK={q.yurK ? v("yurK", 0) : cl(Math.abs(kf1(q.adim, tg + 0.06, 0) - kf1(q.adim, tg - 0.06, 0)) / 0.08)} kalk={v("kalk", 1)} sirt={sirt} parmakUcu={v("parmakUcu", 0)} kir={v("kir", 0)} egik={v("egik", 8)}
-        kolR={v("kolR", 0)} kolL={v("kolL", 0)} goz={v("goz", 0)} gozS={v("gozS", 1)} sacAc={v("sacAc", 0)} boyun={v("boyun", 0)} cene={v("cene", 0)} agiz={v("agiz", 0)} dis={v("dis", 0)} nefes={v("nefes", 0)} damla={1} ad="kka" />
+        kolR={v("kolR", 0)} kolL={v("kolL", 0)} goz={v("goz", 0)} gozS={v("gozS", 1)} sacAc={v("sacAc", 0)} boyun={v("boyun", 0)} cene={v("cene", 0)} agiz={v("agiz", 0)} dis={v("dis", 0)} nefes={v("nefes", 0)} damla={1} ad="kka"
+        esyaR={q.esyaR ? basamak<string | null>(q.esyaR, tg, null) : null} esyaL={q.esyaL ? basamak<string | null>(q.esyaL, tg, null) : null} />
     </g>,
   );
   return { n: <svg key="kuyuKizA" viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{parca}</svg>, X, Z };

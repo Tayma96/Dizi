@@ -444,6 +444,9 @@ export type Pose = {
   yanak?: number;
   /** 7/24 B9: ağızdan sarkan banknot ucu 0..1 */
   agizPara?: number;
+  /** B17 P4 (GENEL): sakız balonu boyu 0..1 (dudaklar büzülür, pembe balon büyür) ve patlama evresi 0..1 (dudaklara yapışan parçalar geri çekilir) */
+  sakizBalon?: number;
+  sakizPatla?: number;
   /** 7/24 B8: göz başına kısma [sol, sağ] 0..1 (1 = şüpheyle kısılmış) */
   gozKis?: [number, number];
   /** 7/24 B5: yüzde mum gibi, maske gibi parlaklık 0..1 */

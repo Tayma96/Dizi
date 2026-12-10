@@ -3,7 +3,7 @@
  * beyaz uzun gecelik (ıslak gri lekeler, kirli etek), mavimsi solgun ten, uzun İNSAN parmakları (ElAnatomik: avuç + birleşik parmak,
  * başparmak kökü; ıslak parlaklık), morarmış kırık tırnaklar. Kollar tek siluet (omuz-dirsek-bilek, yumuşak dirsek, eklem kopmaz).
  * Yerel çizim, santimetre (SVG: y aşağı). Pozlar:
- *   "ayak"  önden ayakta (orijin: ayak ortası). adim 0..1, egik (baş eğimi °), kolR/kolL (öne uzanma 0..1), goz 0..1 (saç arasından tek göz),
+ *   "ayak"  önden ayakta (orijin: ayak ortası). esyaR/esyaL: elde taşınan eşya adı (esyaKasa, ör. "posetDolu"). adim 0..1, egik (baş eğimi °), kolR/kolL (öne uzanma 0..1), goz 0..1 (saç arasından tek göz),
  *           nefes 0..1 (duran gövde hafifçe kabarır), cene/agiz (saç aralanır, çene + konuşan ağız görünür)
  *   "sur"   önden emekleme / ekrandan çıkış (orijin: ellerin bastığı çizgi = ekran alt kenarı). cik 0..1 (aşağıdan yukarı görünür olur),
  *           sark 0..1 (saç ve kollar kenardan aşağı sarkar), goz 0..1, emek 0..1 (dirsek üstünde sürünme döngüsü evresi; emekG güç)
@@ -16,6 +16,7 @@
  *        damla 0..1 (saç uçlarından düşen su damlaları), t: saniye (saç salınımı, nefes, damla).
  * KuyuBacak: tek bacak (gecelik eteği + baldır + ayak; orijin diz üstü, aşağı sarkar); kiv (diz kırılması °), kipir (ayak parmakları).
  * ===================================================================================== */
+import { esyaKasa } from "./esyaKasa";
 import React from "react";
 import { random } from "remotion";
 import { ElAnatomik, type ElPoz } from "./el";
@@ -27,7 +28,7 @@ const O = "#141316";
 
 export type KuyuPoz = "ayak" | "sur" | "asil" | "yat";
 export type KuyuKizProps = {
-  poz: KuyuPoz; t: number; adim?: number; egik?: number; kolR?: number; kolL?: number; cik?: number; sark?: number; goz?: number; nefes?: number; kipir?: number; ad?: string;
+  poz: KuyuPoz; t: number; adim?: number; egik?: number; kolR?: number; kolL?: number; cik?: number; sark?: number; goz?: number; nefes?: number; kipir?: number; ad?: string; esyaR?: string | null; esyaL?: string | null;
   cene?: number; agiz?: number; dis?: number; sacDag?: number; damla?: number; emek?: number; emekG?: number;
   kivR?: number; kivL?: number; bas?: number; ufle?: number; siper?: number; gerR?: number; gerL?: number; govdeSon?: number; belEl?: number;
   /** Sur: elY eller gövdeye göre aşağı (+) / yukarı (−) (yerel birim; eller bir kenarı tutarken gövde kayar), sinir: dikiş çizgisi (yerel y; kolları ve saçı ezer), sinirG ezme gücü 0..1 */
@@ -151,7 +152,7 @@ const Cene: React.FC<{ x: number; y: number; a: number; agiz: number; dis: numbe
 // parmakUcu 0..1 (yere tam basmayan adım: topuk kalkık, ayak havada süzülür), kir -1..1 (ters kırılan eklem: omuz/baş asimetrisi),
 // gozS (göz büyüklüğü), sacAc 0..1 (saç ek aralanma; yüz yine örtülü kalır, yalnız göz yarığı açılır), boyun 0..1 (baş öne uzanır: yüze eğilme)
 const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 0, goz = 0, cene = 0, agiz = 0, dis = 0, damla = 0, ad = "kk",
-  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0, yurK = 0, nefes = 0 }) => {
+  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0, yurK = 0, nefes = 0, esyaR = null, esyaL = null }) => {
   const k = cl(kalk);
   // B17 P3 (genel): duran kızda nefes (0..1): gövde ayaktan çok hafif kabarır/iner (donuk poz yok), saç zaten salınır
   const nf = nefes * Math.sin(t * 1.45);
@@ -236,6 +237,9 @@ const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 
     <g>
       <Kol a={omR} b={dR} c={elR} k={3.1} />
       <Kol a={omL} b={dL} c={elL} k={3.1} />
+      {/* B17 P4 (GENEL): elde taşınan eşya (esyaKasa el eşyası; rig birimi -> cm: 100/507), saplarından sarkar */}
+      {esyaR ? esyaKasa(esyaR, elR[0], elR[1] + 1.5, 0.197, 0) : null}
+      {esyaL ? esyaKasa(esyaL, elL[0], elL[1] + 1.5, 0.197, 0) : null}
       <El x={elR[0]} y={elR[1]} aci={(1 - kk) * 175 + kk * (kolR * 150 + 3)} s={0.95} ayna poz={kolR > 0.3 ? yokla(1, t) : k < 0.6 ? YAT_EL : "rahat"} />
       <El x={elL[0]} y={elL[1]} aci={-((1 - kk) * 175 + kk * (kolL * 150 + 3))} s={0.95} poz={kolL > 0.3 ? yokla(1, t + 1) : k < 0.6 ? YAT_EL : "rahat"} />
     </g>

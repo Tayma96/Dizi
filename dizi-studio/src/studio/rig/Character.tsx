@@ -1680,6 +1680,34 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <text x={9} y={6} fontSize={8} fontWeight={900} fontFamily="Arial, sans-serif" fill="#effff4">200</text>
         </g>
       ) : null}
+      {(pose.sakizBalon ?? 0) > 0.01 || (pose.sakizPatla ?? 0) > 0.01 ? (() => {
+        // B17 P4 (GENEL): sakız balonu: büzülmüş dudakların önünde pembe, yarı saydam balon; patlayınca dudak çevresine yapışan parçalar (geri çekilir)
+        const b = Math.min(1, pose.sakizBalon ?? 0), pp = Math.min(1, pose.sakizPatla ?? 0);
+        const cx = 200 + dx * 1.1, cy = 281;
+        const r = 7 + 46 * b;
+        const PEMBE = "#f58fb8", KOYU = "#c85a88";
+        return (
+          <g>
+            {b > 0.01 && pp < 0.02 ? (
+              <g>
+                <ellipse cx={cx} cy={cy + 1} rx={11} ry={7} fill={KOYU} stroke={OUT} strokeWidth={3} />
+                <circle cx={cx + r * 0.08} cy={cy + r * 0.12} r={r} fill={PEMBE} fillOpacity={0.88} stroke={KOYU} strokeWidth={2.4} />
+                <ellipse cx={cx - r * 0.34} cy={cy - r * 0.3} rx={r * 0.22} ry={r * 0.13} fill="#ffffff" opacity={0.55} transform={`rotate(-30 ${cx - r * 0.34} ${cy - r * 0.3})`} />
+                <path d={`M ${cx + r * 0.45} ${cy + r * 0.5} Q ${cx + r * 0.62} ${cy + r * 0.2} ${cx + r * 0.6} ${cy - r * 0.1}`} stroke="#ffffff" strokeWidth={2} fill="none" opacity={0.3} />
+              </g>
+            ) : null}
+            {pp > 0.01 ? (
+              <g opacity={Math.max(0, 1 - Math.max(0, pp - 0.55) / 0.45)}>
+                {[[-26, -6, 15], [22, -9, 13], [-14, 12, 12], [16, 14, 14], [0, -14, 10], [-34, 8, 8], [32, 6, 9]].map(([ox, oy, rr], i) => {
+                  const k = 1 - pp * 0.75;
+                  const x = cx + ox * k, y = cy + oy * k;
+                  return <path key={i} d={`M ${x - rr * k} ${y} Q ${x - rr * 0.4 * k} ${y - rr * 0.8 * k} ${x + rr * 0.2 * k} ${y - rr * 0.4 * k} Q ${x + rr * k} ${y - rr * 0.1 * k} ${x + rr * 0.5 * k} ${y + rr * 0.6 * k} Q ${x - rr * 0.3 * k} ${y + rr * 0.7 * k} ${x - rr * k} ${y} Z`} fill={PEMBE} stroke={KOYU} strokeWidth={1.8} opacity={0.92} />;
+                })}
+              </g>
+            ) : null}
+          </g>
+        );
+      })() : null}
       {pose.sirit && pose.sirit > 0.01 ? (
         // B9: gülümseme kulaklara uzar (ince mürekkep çizgisi + koyu yarık; yalnız 1-2 karede)
         <g opacity={Math.min(1, pose.sirit * 1.4)}>
