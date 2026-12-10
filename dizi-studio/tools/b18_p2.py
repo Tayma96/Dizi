@@ -9,6 +9,7 @@ Kullanım: python3 tools/b18_p2.py  -> public/episodes/724-18-p2.json
 """
 import json
 import math
+import random
 import os
 import sys
 
@@ -303,7 +304,11 @@ YAKIN = {"ara": [[T["S10"], T["S11"]], [T["S12"], T["KARA"]]], "isikTam": [[0, 0
          "yak": [[0, 1], [T["S10"], 0.94], [T["S11"], 1.0], [T["S12"], 1.0], [T["ATIL"], 1.22]],
          "egik": [[0, 8], [T["S10"] + 2.4, 11], [T["S12"], 11], [T["S12"] + 1.6, 15]],
          "bak": [[0, 0.25, -0.2], [T["S10"] + 1.6, 0.25, -0.2], [T["S10"] + 1.9, 0, 0]]}
-DAM = [R3(0.4 + 1.25 * i) for i in range(int((SON - 1) / 1.25))]
+# damlalar DÜZENSİZ (kullanıcı: "sürekli tekrar eden seslerden kaçın"): 1,7-4,2 sn arası rastgele aralık (tohumlu), metronom yok
+_rd = random.Random(1718)
+DAM, _t = [], 0.6
+while _t < SON - 1:
+    DAM.append(R3(_t)); _t += _rd.uniform(1.7, 4.2)
 SU724 = {"kaynak": [0.36, 2.19, 1.72], "yer": [0.36, 1.66], "damlalar": DAM, "golcuk": [[0, 0.78]], "iz": [[0, 1.0]],
          "yansit": [[0, 1]], "ekran": [0.04, 0.68, 2.215, 2.575, 1.8], "sicra": -9}
 ORTAK = {"kurgu": [[0, "yan"]], "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k) for k in YK], "kar": {"yan": {"ece": e}},
@@ -317,31 +322,38 @@ E = lambda t, ad, v=0.5, **k: {"name": ad if "/" in ad else f"b17/{ad}", "at": R
 SFX = []
 # damla: sahne boyunca düzenli (gerçek damla türevi); tam sessizlik anlarında (SONUK, SESSIZ) susar
 SUS = [(T["SONUK"], T["S8"]), (T["SESSIZ"], T["KARA"] + 0.6)]
+DV = []
+for _ in DAM:
+    DV.append(_rd.choice([v for v in range(4) if not DV or v != DV[-1]]))
 for i, t in enumerate(DAM):
     if not any(a0 - 0.45 <= t + 0.42 < b0 for a0, b0 in SUS):
-        SFX.append(E(t + 0.42, f"gdamla{i % 4}", 0.3))
+        SFX.append(E(t + 0.42, f"gdamla{DV[i]}", R3(_rd.uniform(0.22, 0.32)), perde=R3(_rd.uniform(0.9, 1.1))))
 SFX.append(E(T["CIT"], "efekt/b10p2_eklem_cit_1", 0.45)); SFX.append(E(T["CIT"] + 0.12, "efekt/b13_islak3", 0.12, sure=0.3))
 SFX.append(E(T["CIT"] + 0.15, "efekt/el_nefes_tutma", 0.32))
 SFX.append(E(T["TIRMA"] + 0.1, "efekt/b10p2_parmak_citlama", 0.3))
 SFX.append(E(T["FLK"] - 0.35, "efekt/el_floresan", 0.22, sure=0.6, zarf=[[0, 0], [0.1, 1], [0.6, 0]]))
 for i, t in enumerate(CITLER):
-    SFX.append(E(t, f"efekt/b10p2_eklem_cit_{1 + i % 3}", 0.42 + 0.04 * (i % 2)))
+    SFX.append(E(t, f"efekt/b10p2_eklem_cit_{1 + i % 3}", R3(_rd.uniform(0.38, 0.47)), perde=R3(_rd.uniform(0.86, 1.12))))
 SFX.append(E(CITLER[-1] + 0.3, "efekt/b10p2_boyun_cit", 0.32))
 SFX.append(E(T["S3"] - 0.15, "efekt/b10p2_diz", 0.25))
 # Ece'nin nefesi: titrek (S4'ten sonra hep altta), yutkunma, çarpma, tam sessizlikte susar
-SFX.append(E(T["S4"], "efekt/b8y4_ece_nefes", 0.3, sure=R3(T["SONUK"] - T["S4"]), zarf=[[0, 0], [0.4, 1], [R3(T["SONUK"] - T["S4"] - 0.15), 1], [R3(T["SONUK"] - T["S4"]), 0]]))
+# nefes yatağı döngü DEĞİL: farklı kayıtlar/dilimler + duruşlar (ayak insertinde nefes tutulur)
+SFX.append(E(T["S4"], "efekt/b8y4_ece_nefes", 0.3, sure=3.6, zarf=[[0, 0], [0.4, 1], [3.2, 1], [3.6, 0]]))
+SFX.append(E(T["S6"] + 0.1, "efekt/b8y3_nefes_korku", 0.2, kirp=2.2, sure=1.1, zarf=[[0, 0], [0.2, 1], [0.9, 1], [1.1, 0]]))
+SFX.append(E(T["CARP"] + 0.95, "efekt/b8y4_ece_nefes", 0.24, kirp=2.0, sure=R3(T["SONUK"] - T["CARP"] - 0.95), perde=1.05,
+             zarf=[[0, 0], [0.25, 1], [R3(T["SONUK"] - T["CARP"] - 1.1), 1], [R3(T["SONUK"] - T["CARP"] - 0.95), 0]]))
 SFX.append(E(T["S4"] + 1.0, "efekt/el_yutkunma", 0.45))
 SFX.append(E(T["CARP"], "efekt/b12s_kut", 0.38)); SFX.append(E(T["CARP"] + 0.03, "efekt/b8y3_nefes_korku", 0.22, sure=0.8, zarf=[[0, 1], [0.8, 0]]))
 SFX.append(E(T["SONUK"], "efekt/b13_floresan_tik", 0.3))
-SFX.append(E(T["S8"] - 0.02, "efekt/b13_floresan_tik", 0.26)); SFX.append(E(T["S8"] + 0.05, "efekt/el_nefes_tutma", 0.34))
+SFX.append(E(T["S8"] - 0.02, "efekt/b13_floresan_tik", 0.26, perde=0.92)); SFX.append(E(T["S8"] + 0.05, "efekt/el_nefes_tutma", 0.34, kirp=0.3, perde=0.95))
 SFX.append(E(T["S8"] + 0.8, "efekt/b12p3s_titrek_nefes", 0.26))
 SFX.append(E(T["S10"] + 0.35, "efekt/b13_islak3", 0.16, sure=1.4, zarf=[[0, 0], [0.4, 1], [1.4, 0]]))   # ıslak saç aralanır
-SFX.append(E(T["S11"] + 0.25, "efekt/el_nefes_tutma", 0.36))
-SFX.append(E(T["S12"] + 0.4, "efekt/b12p3s_titrek_nefes", 0.14, sure=1.2, zarf=[[0, 1], [1.0, 1], [1.2, 0]]))
+SFX.append(E(T["S11"] + 0.25, "efekt/el_nefes_tutma", 0.36, kirp=0.1, perde=1.07))
+SFX.append(E(T["S12"] + 0.4, "efekt/b12p3s_titrek_nefes", 0.14, perde=0.93, sure=1.2, zarf=[[0, 1], [1.0, 1], [1.2, 0]]))
 # ıslak çıplak adımlar (kayıttan tek tek): her adım bir iz
 for i, (t, *_r) in enumerate(IZ):
-    SFX.append(E(t - 0.05, "efekt/el_islak_adim", 0.3 + 0.05 * i, kirp=R3(0.4 + 1.2 * (i % 4)), sure=0.55, zarf=[[0, 1], [0.45, 1], [0.55, 0]]))
-SFX.append(E(T["FLK2"], "efekt/b13_floresan_tik", 0.28)); SFX.append(E(T["FLK2"] + 0.2, "efekt/b13_floresan_tik", 0.2))
+    SFX.append(E(t - 0.05, "efekt/el_islak_adim", 0.3 + 0.05 * i, kirp=R3(0.4 + 1.2 * (i % 4)), sure=0.55, zarf=[[0, 1], [0.45, 1], [0.55, 0]], perde=R3(_rd.uniform(0.9, 1.08))))
+SFX.append(E(T["FLK2"], "efekt/b13_floresan_tik", 0.28, perde=1.08)); SFX.append(E(T["FLK2"] + 0.2, "efekt/b13_floresan_tik", 0.2, perde=0.96))
 # alçak uğultu: S5'ten doruğa yükselir, tam sessizlikte (SONUK) kesilir, S8'de geri gelir, atılıştan önce SESSIZ'de tamamen susar
 DR = R3(T["SESSIZ"] - T["S5"])
 SFX.append(E(T["S5"], "efekt/korku_drone", 0.08, sure=DR, zarf=[[0, 0], [1.5, 0.6], [R3(T["SONUK"] - T["S5"]), 0.8], [R3(T["SONUK"] - T["S5"] + 0.03), 0],

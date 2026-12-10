@@ -198,6 +198,13 @@ Kontrol: `docs/diziler/724/raporlar/b15-a2-kontak.png`. Araçlar: `rig/koruyucu.
 - Öne çıkan hiçbir sözsüz ses/efekt 2 sn'yi geçmez (kulak çınlaması dahil). Ortam döngüleri 0,03–0,05 kısık kalır.
 - ~~Diyalogsuz an en fazla 4 sn~~ **İPTAL (kullanıcı, 8 Aralık 2026):** "parça çok ruhsuz olmuş, her şey oldu bittiye geliyor". Sahneler nefes alır: tepki, bakış, sessizlik tutulur; ölçü saniye değil, anlamlı oyunculuktur (boş bekleme değil).
 - Ses duygusu ve tepki en önemli iş: kilit repliklerde 2–3 farklı duygu çekimi, en canlısı seçilir; yüz/beden sesin doruğuna kilitlenir; dinleyen de tepki verir.
+- **Sürekli tekrar eden ses yok (kullanıcı, 10 Aralık 2026, kalıcı):**
+  - Aynı efekt dosyası arka arkaya ya da belirgin bir ritimle çalmaz. Damla, nefes, çıtırtı, adım ve titreşim için şu kurallar geçerli.
+  - **Damlalar:** aralıklar düzensizdir (örneğin 1,7–4,2 sn, tohumlu rastgele). Varyant rastgele seçilir ve aynısı arka arkaya gelmez (`gdamla0-3`). Ses ±%15 değişir. Damlalar sık olmaz; sessizlik de korkudur. Bir damla hızlanması kullanılacaksa (su akmaya başlar) zamanlarına ±0,05 sn düzensizlik verilir.
+  - **Nefesler:** aynı dosya döngü gibi duyulmaz. Farklı kayıtlar ve farklı dilimler (`kirp`) kullanılır, aralarına duruşlar konur. Kısa bir nefes dosyası uzun bir aralığa yayılmaz; dosya biter ve sessizlik kalır.
+  - **Tekrarlayan her efekt** (adım, çıtırtı, parazit, floresan tıkırtısı, kalp) her seferinde farklı varyantla, farklı dilimle ya da farklı perdeyle çalınır.
+  - Motor desteği: sfx'te `perde` (0,85–1,15) kullanılır; Remotion `toneFrequency`, yalnız render'da duyulur.
+  - Ortam döngüsü kısık kalır (0,03–0,05). Döngü dikişi duyulmaz: kayıt sahneden uzunsa döngü yoktur, kısaysa ses yumuşak bir zarfla girer ve çıkar.
 
 ## 16. Hamam + 80'ler sokağı (B16 P1 görüntü yönetmeni, 7 Aralık 2026)
 - **Soğuk açılışta geri sarma:** sonuç anı (amcaların dönüşü, kapanma) yarıda kesilir, ≤1 sn geri sarma, hikâye baştan. "x saniye önce" yazısı kullanılmaz; zamanı görüntü anlatır.

@@ -14,6 +14,7 @@ Telefon yakını: telefon ekranı ekran px (250..850, 300..1570), -4° yatık; k
 """
 import json
 import os
+import random
 import sys
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -172,6 +173,8 @@ T["C5a"] = R3(T["TVHALKA"] + 0.55)
 T["SONDUR"] = [R3(T["C5a"] + 0.4 + 0.32 * i) for i in range(6)]   # floresanlar tek tek söner
 T["C5b"] = R3(T["C5a"] + 2.6)               # TV alt kenarı: su birikir, düşer
 T["DAMLA"] = [R3(T["C5b"] + d) for d in (0.35, 1.2, 1.85, 2.4, 2.9, 3.35, 3.75, 4.1, 4.4, 4.68, 4.92, 5.15, 5.36, 5.56, 5.75, 5.93, 6.1, 6.26, 6.42, 6.58, 6.74, 6.9, 7.06, 7.2, 7.34, 7.48, 7.62)]
+_rd = random.Random(1717)   # kullanıcı: "sürekli tekrar eden seslerden kaçın": hızlanan damlaya küçük düzensizlik (metronom değil)
+T["DAMLA"] = [R3(t + (_rd.uniform(-0.05, 0.05) if i > 2 else 0)) for i, t in enumerate(T["DAMLA"])]
 T["C5c"] = R3(T["C5b"] + 1.8)               # Ece duyar: göz, sonra baş
 T["YER"] = R3(T["C5c"] + 1.2)               # üst açı: gölcük + halka yansıması, tilt yukarı
 T["C5d"] = R3(T["YER"] + 1.35)              # alçak açı: çıkış (baş aşağı, filmdeki gibi yavaş)
@@ -640,7 +643,7 @@ SFX.append(E(T["SU"] + 0.05, "efekt/b13_islak2", 0.25, kirp=1.0, sure=1.2, zarf=
 SFX.append(E(T["ELC"], "islak_cikis", 0.5))
 SFX.append(E(T["ELC"] + 0.6, "ters_nefes", 0.45))
 for i in range(4):
-    SFX.append(E(T["ELC"] + 0.3 + 0.62 * i, "kalp_tek", 0.32 + 0.06 * i))
+    SFX.append(E(T["ELC"] + 0.3 + 0.62 * i + _rd.uniform(-0.03, 0.03), "kalp_tek", 0.32 + 0.06 * i, perde=R3(_rd.uniform(0.95, 1.04))))
 SFX.append(E(T["KAV"] + 0.05, "islak_kavra", 0.55))
 SFX.append(E(T["GOZ"], "efekt/b10_sub", 0.35, sure=0.5))
 SFX.append(E(T["CEK"] - 0.02, "efekt/el_whoosh_kay", 0.4, kirp=0.35, sure=0.5))
@@ -648,11 +651,11 @@ SFX.append(E(T["CEK"] + 0.05, "efekt/b13_islak3", 0.2, kirp=2.4, sure=0.4))
 # 4: el suya geri girer (sıçrama), emekleme (ıslak sürtünme), her ezilmede kaydırma + çıt + lastik gerilmesi
 SFX.append(E(T["GERI"], "islak_cikis", 0.4))
 for i in range(4):
-    SFX.append(E(T["GERI"] + 0.2 + 0.28 * i, "efekt/b13_islak3", 0.12, kirp=1.0 + 0.3 * i, sure=0.3))
+    SFX.append(E(T["GERI"] + 0.2 + 0.28 * i, "efekt/b13_islak3", 0.12, kirp=1.0 + 0.3 * i, sure=0.3, perde=R3(_rd.uniform(0.9, 1.1))))
 SFX.append(E(T["TUT"], "efekt/b12s_kut", 0.25))
 for i, t in enumerate(SW_ALL):
-    SFX.append(E(t, f"vuh{(i + 2) % 6}", 0.4 + 0.05 * i)); SFX.append(E(t + 0.12, "cit", 0.38 + 0.07 * i))
-    SFX.append(E(t + 0.08, "efekt/b12s_lastik", 0.16 + 0.03 * i, sure=0.35))
+    SFX.append(E(t, f"vuh{(i + 2) % 6}", 0.4 + 0.05 * i)); SFX.append(E(t + 0.12, "cit", 0.38 + 0.07 * i, perde=R3(_rd.uniform(0.88, 1.12))))
+    SFX.append(E(t + 0.08, "efekt/b12s_lastik", 0.16 + 0.03 * i, sure=0.35, perde=R3(_rd.uniform(0.9, 1.12))))
 SFX.append(E(T["C4d"] + 0.1, "efekt/b12p3s_yaratik_nefes", 0.16, sure=1.0))
 SFX.append(E(T["BIRAK"], "efekt/whoosh", 0.3, kirp=0.3, sure=0.45))
 SFX.append(E(T["BIRAK"] + 0.32, "j_dans", 0.12, sure=0.6, zarf=[[0, 1], [0.5, 1], [0.6, 0]]))
@@ -662,12 +665,14 @@ SFX.append(E(T["TVAC"], "tv_ac", 0.35, zarf=[[0, 0.6], [0.6, 0.6]]))
 SFX.append(E(T["C5a"], "efekt/parazit", 0.12, sure=0.5))
 SFX.append(E(T["C5a"], "halka_cizirti", 0.18, zarf=[[0, 1], [1.2, 1]]))
 for t in SONDUR:
-    SFX.append(E(t - 0.04, "floresan_son", 0.4))
+    SFX.append(E(t - 0.04, "floresan_son", R3(_rd.uniform(0.32, 0.42)), perde=R3(_rd.uniform(0.88, 1.12))))
 SFX.append(E(T["SONDUR"][5] + 0.2, "efekt/korku_drone", 0.16, sure=R3(T["DUS"] - T["SONDUR"][5]), zarf=[[0, 0], [1.5, 1], [R3(T["DUS"] - T["SONDUR"][5] - 0.4), 1.3], [R3(T["DUS"] - T["SONDUR"][5]), 0]]))
+_dv = []
 for i, t in enumerate(DAM):
-    SFX.append(E(t + 0.42, f"gdamla{i % 4}", 0.42 if t < T["C5d"] else 0.28))
+    _dv.append(_rd.choice([v for v in range(4) if not _dv or v != _dv[-1]]))
+    SFX.append(E(t + 0.42, f"gdamla{_dv[-1]}", R3((0.42 if t < T["C5d"] else 0.28) * _rd.uniform(0.8, 1.05)), perde=R3(_rd.uniform(0.88, 1.12))))
 for a, b in CIZ:
-    SFX.append(E(a, "efekt/parazit", 0.2, sure=0.22))
+    SFX.append(E(a, "efekt/parazit", R3(_rd.uniform(0.16, 0.22)), kirp=R3(_rd.uniform(0, 0.4)), sure=0.22, perde=R3(_rd.uniform(0.9, 1.1))))
 SFX.append(E(T["CIK0"] + 0.3, "gicir_cerceve", 0.3)); SFX.append(E(T["CIK0"] + 3.0, "gicir_cerceve", 0.25))
 SFX.append(E(T["CIK0"] + 1.2, "efekt/b12p3s_yaratik_nefes", 0.25))
 SFX.append(E(T["KRAK"], "krak", 0.6))

@@ -161,7 +161,7 @@ export type BeatCommon = {
   cast?: Record<string, CharState>;
   /** kirp: dosyanın başından atlanacak sn; sure: çalınacak en uzun sn */
   /** zarf: [[sn (sesin başından), kazanç 0..1]] doğrusal ses zarfı (müzik yükselişi/kısılması; B9 P2) */
-  sfx?: { name: string; at?: number; volume?: number; kirp?: number; sure?: number; zarf?: [number, number][] }[];
+  sfx?: { name: string; at?: number; volume?: number; kirp?: number; sure?: number; zarf?: [number, number][]; perde?: number }[];   // perde: ton (render; 0,85-1,15 aynı dosyanın tekrarını gizler)
   lightning?: boolean;
   /** aralik: kapı birkaç santim aralanır */
   door?: "ac" | "kapat" | "aralik" | "acik";

@@ -720,7 +720,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script, manifest, part = 0 }) 
                 ) : null}
                 {(b.beat.sfx ?? []).map((s, i) => (
                   <Sequence key={i} from={Math.round((s.at ?? 0) * fps)} layout="none">
-                    <Audio src={staticFile(`ses/${s.name}.mp3`)} volume={s.zarf && s.zarf.length > 1 ? (fr: number) => (s.volume ?? 0.7) * interpolate(fr / fps, s.zarf!.map((z) => z[0]), s.zarf!.map((z) => z[1]), clamp) : s.volume ?? 0.7} trimBefore={s.kirp ? Math.round(s.kirp * fps) : undefined} trimAfter={s.sure ? Math.round(((s.kirp ?? 0) + s.sure) * fps) : undefined} />
+                    <Audio src={staticFile(`ses/${s.name}.mp3`)} volume={s.zarf && s.zarf.length > 1 ? (fr: number) => (s.volume ?? 0.7) * interpolate(fr / fps, s.zarf!.map((z) => z[0]), s.zarf!.map((z) => z[1]), clamp) : s.volume ?? 0.7} trimBefore={s.kirp ? Math.round(s.kirp * fps) : undefined} trimAfter={s.sure ? Math.round(((s.kirp ?? 0) + s.sure) * fps) : undefined} toneFrequency={s.perde && s.perde !== 1 ? s.perde : undefined} />
                   </Sequence>
                 ))}
                 {b.beat.lightning ? <Audio src={staticFile("ses/efekt/gok_gurultusu.mp3")} volume={0.55} /> : null}

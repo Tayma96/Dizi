@@ -264,3 +264,32 @@ Kullanıcı: "Ece neden 16. Bölümdeki Ece değil? … tepkiler, duygular, hisl
 ## Kalan riskler
 - Ece'nin sol kaşı B16'daki gibi kahkülün altında kalıyor; korku en çok sağ kaş ve gözlerden okunuyor.
 - Samara'nın yüzü kurgu gereği her zaman saçın altında; ağız senkronu yalnız TV'den çıkış planında (P_04) görünür.
+
+## Ses (P2 v2 + P1 denetimi; kullanıcı: "Sürekli tekrar eden seslerden de kaçın")
+- **ElevenLabs:** 0 kredi.
+- **Damlalar (P2):**
+  - Eskiden 1,25 sn'de bir, metronom gibi çalıyordu. Şimdi aralık tohumlu rastgele, 1,7–4,2 sn.
+  - Varyant rastgele seçiliyor ve aynısı arka arkaya gelmiyor.
+  - Ses 0,22–0,32 arasında, perde 0,9–1,1 arasında değişiyor.
+  - Sessizlik anlarında damla yok.
+  - Görüntüdeki damlalar ses zamanlarıyla aynı listeden geliyor.
+- **Nefes yatağı (P2):**
+  - Eskiden 4 sn'lik kayıt 8 sn'ye yayılıyordu. Şimdi üç ayrı dilim/kayıt var: ilk korku nefesi, geri adımda korku soluğu, çarpmadan sonra farklı dilim + perde.
+  - Ayak insertinde nefes tutuluyor (sessizlik).
+  - Nefes tutma ve titrek nefes tekrarlarında dilim ve perde farklı.
+- **Eklem çıtırtıları, ıslak adımlar, floresan tıkırtıları:** her biri farklı perde ve ses düzeyinde.
+- **P1:**
+  - Hızlanan damla dizisine ±0,05 sn düzensizlik verildi; varyant rastgele seçiliyor, arka arkaya aynısı gelmiyor; perde ve ses değişiyor.
+  - Floresan sönmeleri, TV parazitleri (dilim + perde), kalp atışları, ıslak sürtünme, çıt ve lastik sesleri varyasyonlu.
+- **Ortam:** 0,045, kısık. Kayıt 52 sn. P1 70 sn olduğu için kayıt 52 sn'de bir kez başa sarıyor; o an zarfın 0,35'e indiği yerde.
+- **Motor:**
+  - sfx'e `perde` alanı eklendi (Remotion `toneFrequency`, render'da).
+  - `tools/render.sh` yerel headless shell'i kullanıyor; ağ kısıtlı ortamda Remotion tarayıcı indiremiyordu.
+- **Ağız senkronu (P1):** `p1agiz.jpg` ile kontrol edildi.
+  - V_06 ve P_05: manifest işaretleriyle açılıp kapanıyor.
+  - P_04: Samara'nın yüzü saçın altında, ağız görünmüyor.
+  - B_01: yüz saçın altında; inleme sırta geçiyor.
+  - P2'de Ece konuşmuyor: ağzı nefesle hafif aralık, çarpmada kısa soluk, dorukta yarı açık.
+
+## Önizleme
+`bolumler/724-18-p2-onizleme.mp4` (düşük çözünürlük, 0,33). Tam render ve P1'in yeniden render'ı kullanıcı onayını bekliyor.
