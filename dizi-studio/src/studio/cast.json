@@ -3367,9 +3367,9 @@
    "#dc6a74"
   ],
   "zarif": true,
-  "yuzSekli": "net",
   "gozAltiYok": true,
-  "boy": 1.07
+  "boy": 1.07,
+  "allikK": 0.75
  },
  {
   "id": "hijab724_spor",

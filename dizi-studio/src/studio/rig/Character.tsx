@@ -1190,7 +1190,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           />
         ) : null}
         {skirtGirl ? <path d={`M 170 610 L 150 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 230 610 L 250 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 200 612 L 200 ${t === "dress" ? (look.mini ? 698 : 840) : 768}`} stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} /> : null}
-        {t === "badi" ? <Badi look={look} /> : t === "elbiseSik" ? <ElbiseSik look={look} /> : t === "crop" ? <Crop look={look} /> : <path d={body} fill={t === "atlet" || t === "pestamal" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
+        {t === "badi" ? <Badi look={look} /> : t === "elbiseSik" ? <ElbiseSik look={look} /> : t === "crop" ? <Crop look={look} /> : <path d={t === "maksiEtek" ? "M 130 340 Q 200 324 270 340 Q 288 362 280 420 Q 272 468 262 508 L 138 508 Q 128 468 120 420 Q 112 362 130 340 Z" : body} fill={t === "atlet" || t === "pestamal" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
         {look.hastaOnlugu ? (
           <g>
             {/* hasta önlüğü: bol kesim, V yaka, benek deseni, boyunda bağcık */}
@@ -1211,18 +1211,18 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           const sw = sway * 6;
           const n = 22;
           const hemX = (i: number) => 34 + sw + (i / n) * 332;
-          const waistX = (i: number) => 140 + (i / n) * 120;
-          const etek = `M 140 590 Q 200 598 260 590 C 300 680 ${352 + sw} 820 ${366 + sw} ${hem - 8} ` +
+          const waistX = (i: number) => 142 + (i / n) * 116;
+          const etek = `M 142 500 Q 200 508 258 500 C 300 640 ${352 + sw} 820 ${366 + sw} ${hem - 8} ` +
             new Array(n).fill(0).map((_, i) => { const x0 = hemX(n - i), x1 = hemX(n - i - 1); return `Q ${(x0 + x1) / 2} ${hem + (i % 2 ? 10 : -2)} ${x1} ${hem - 4 + (i % 3) * 3}`; }).join(" ") +
-            ` C ${48 + sw} 820 100 680 140 590 Z`;
+            ` C ${48 + sw} 820 100 640 142 500 Z`;
           return (
             <g>
-              <path d="M 146 352 Q 200 420 262 470 M 136 400 Q 200 470 258 530 M 132 470 Q 190 520 236 576 M 262 360 Q 240 420 250 470" stroke={out.topShade} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.75} />
+              <path d="M 150 356 Q 200 400 262 430 M 134 400 Q 190 446 248 496 M 136 452 Q 170 480 190 504" stroke={out.topShade} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.75} />
               <path d={etek} fill={out.bottom} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
               {new Array(n - 1).fill(0).map((_, i) => (
-                <path key={i} d={`M ${waistX(i + 1)} 596 Q ${(waistX(i + 1) + hemX(i + 1)) / 2 + sw * 0.3} 780 ${hemX(i + 1)} ${hem - 2}`} stroke={i % 2 ? "#ffffff" : "#000000"} strokeOpacity={i % 2 ? 0.28 : 0.1} strokeWidth={i % 2 ? 3 : 2.4} fill="none" />
+                <path key={i} d={`M ${waistX(i + 1)} 506 Q ${(waistX(i + 1) + hemX(i + 1)) / 2 + sw * 0.3} 740 ${hemX(i + 1)} ${hem - 2}`} stroke={i % 2 ? "#ffffff" : "#000000"} strokeOpacity={i % 2 ? 0.28 : 0.1} strokeWidth={i % 2 ? 3 : 2.4} fill="none" />
               ))}
-              <path d="M 140 590 Q 200 598 260 590 L 260 604 Q 200 612 140 604 Z" fill={out.bottom} stroke={OUT} strokeWidth={2.5} />
+              <path d="M 142 500 Q 200 508 258 500 L 259 514 Q 200 522 141 514 Z" fill={out.bottom} stroke={OUT} strokeWidth={2.5} />
             </g>
           );
         })() : null}
@@ -1523,7 +1523,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {look.cil ? (
         <g fill={look.cil}>
           {/* çiller: burun köprüsü + elmacıklar; sabit sözde-rastgele dağılım */}
-          {new Array(30).fill(0).map((_, i) => {
+          {new Array(look.zarif ? 20 : 30).fill(0).map((_, i) => {
             const r1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1, r3 = Math.abs(Math.sin(i * 39.425) * 9631.77) % 1;
             const yan = i % 3 === 0 ? 0 : i % 3 === 1 ? -1 : 1;
             const x = yan === 0 ? 200 + (r1 - 0.5) * 44 : 200 + yan * (30 + r1 * 44);
@@ -2038,8 +2038,9 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           </g>
           {yerK > 0.001 && !pose.hideLegs ? <YerBacak k={yerK} /> : null}
           {/* neck */}
-          <path d={kilo > 0 ? "M 166 290 L 162 340 Q 200 354 238 340 L 234 290 Z" : "M 180 290 L 180 336 Q 200 346 220 336 L 220 290 Z"} fill={look.hair.style === "hijab" ? look.hair.color : look.karMaske ?? skin} stroke={OUT} strokeWidth={SW} />
+          <path d={kilo > 0 ? "M 166 290 L 162 340 Q 200 354 238 340 L 234 290 Z" : "M 180 290 L 180 336 Q 200 346 220 336 L 220 290 Z"} fill={look.hair.style === "hijab" ? (out.type === "maksiEtek" ? out.top : look.hair.color) : look.karMaske ?? skin} stroke={OUT} strokeWidth={SW} />
           <path d="M 182 318 Q 200 330 218 318" fill="none" stroke={look.skinShade} strokeWidth={6} opacity={look.hair.style === "hijab" || look.karMaske ? 0 : 1} />
+          {out.type === "maksiEtek" && look.hair.style === "hijab" ? <path d="M 184 318 Q 200 324 216 318 M 182 332 Q 200 338 218 332" stroke={out.topShade} strokeWidth={3} fill="none" strokeLinecap="round" /> : null}
           <OnBoyun look={look} />
           <KulaklikKablo look={look} />
           {(face.gergin ?? 0) > 0.05 ? <g opacity={Math.min(1, face.gergin ?? 0) * 0.55} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round">

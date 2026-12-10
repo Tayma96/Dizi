@@ -100,8 +100,8 @@ export const Eye: React.FC<{
   const lookX = lookX0 * (1 - bos), lookY = lookY0 * (1 - bos) + 0.15 * bos;
   // B11: şok gözü açıklığı ÇARPIMSAL (göz kırpma her durumda çalışır: kullanıcı kuralı ~4 sn'de bir)
   const open = sok > 0 ? open0 * (1 + 0.42 * sok) : open0;
-  const w = 22 * squeeze;
-  const h = 15;
+  const w = 22 * squeeze * (look.zarif ? 1.1 : 1);
+  const h = look.zarif ? 17 : 15;
   const clipId = `eye-${uid}`;
   const s = flip ? -1 : 1;
   const old = look.age === "old";

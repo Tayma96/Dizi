@@ -499,13 +499,13 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         const b = look.basortu;
         const desen = b.desen ?? ["#3a6ab8", "#d84a4a", "#e8b840", "#1e2a4a"];
         const kenar = b.kenar ?? "#f2b8b0";
-        const dis = `M ${200 + dx} 74 C 140 74 110 114 ${110 + dx} 186 C 110 256 128 300 ${156 + dx} 326 C 182 342 218 342 ${244 + dx} 326 C 272 300 290 256 ${290 + dx} 186 C 290 114 260 74 ${200 + dx} 74 Z`;
-        const ic = `M ${200 + dx} 100 C 154 100 124 128 ${120 + dx} 176 C 118 248 148 302 ${200 + dx} 312 C 252 302 282 248 ${280 + dx} 176 C 276 128 246 100 ${200 + dx} 100 Z`;
+        // çene altı açık at nalı: yanlar omuza dökülür, boyun (dik yaka) görünür; boyun önünde kenar çizgisi yok
+        const dis = `M ${124 + dx * 0.6} 372 C 118 320 110 262 ${110 + dx} 186 C 110 114 140 74 ${200 + dx} 74 C 260 74 290 114 ${290 + dx} 186 C 290 262 282 320 ${276 + dx * 0.6} 372 L 238 378 L ${240 + dx} 318 C 266 290 282 240 ${280 + dx} 176 C 276 128 246 100 ${200 + dx} 100 C 154 100 124 128 ${120 + dx} 176 C 118 240 134 290 ${160 + dx} 318 L 162 378 Z`;
         const cid = `ipek-${Math.round(dx * 10)}`;
         return (
           <g>
-            <defs><clipPath id={cid}><path d={`${dis} ${ic}`} clipRule="evenodd" /></clipPath></defs>
-            <path d={`${dis} ${ic}`} fill={color} fillRule="evenodd" stroke={OUT} strokeWidth={3.5} />
+            <defs><clipPath id={cid}><path d={dis} /></clipPath></defs>
+            <path d={dis} fill={color} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
             {/* ipek desen: halkalar, çizgiler, yaprak lekeleri (çerçeve içinde kırpılı) */}
             <g clipPath={`url(#${cid})`}>
               {new Array(44).fill(0).map((_, i) => {
@@ -520,13 +520,16 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
               })}
               <path d={dis} fill="none" stroke={kenar} strokeWidth={9} />
             </g>
-            <path d={dis} fill="none" stroke={OUT} strokeWidth={3.5} />
+            <path d={dis} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
             <path d={`M ${120 + dx} 132 Q ${150 + dx} 96 ${190 + dx} 86`} stroke={shade} strokeWidth={2.5} fill="none" strokeLinecap="round" opacity={0.6} />
-            {/* boyunda bağ: küçük düğüm + sarkan iki üçgen uç (kenar şeritli) */}
-            <path d={`M ${206 + dx * 0.5} 338 L 186 404 L 226 380 Z`} fill={color} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
-            <path d={`M 186 404 L 226 380`} stroke={kenar} strokeWidth={5} strokeLinecap="round" />
-            <path d={`M ${210 + dx * 0.5} 338 L 244 396 L 222 352 Z`} fill={kenar} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
-            <ellipse cx={208 + dx * 0.5} cy={340} rx={11} ry={8} fill={color} stroke={OUT} strokeWidth={3} />
+            {/* boyunda küçük pembe fular düğümü (kenar renginde): iki fiyonk kulağı + kısa uçlar */}
+            <g transform={`translate(${226 + dx * 0.5} 352)`} fill={kenar} stroke={OUT} strokeWidth={2.4} strokeLinejoin="round">
+              <path d="M 0 0 L -14 22 L -4 24 Z" />
+              <path d="M 0 0 L 12 26 L 18 18 Z" />
+              <path d="M 0 0 C -10 -10 -20 -4 -16 4 C -12 10 -4 6 0 0 Z" />
+              <path d="M 0 0 C 10 -10 20 -4 16 4 C 12 10 4 6 0 0 Z" />
+              <circle r={4.5} />
+            </g>
           </g>
         );
       }
