@@ -22,7 +22,9 @@ export type HairStyle =
   /** Kırmızı Düğme: kısa sıkı perma (teyze) */
   | "perma"
   /** 7/24 oyuncu (kullanıcı): yukarı-geriye taranmış hacimli kısa saç (quiff), yanlar kısa, uçlar sağa kıvrık */
-  | "kabarik";
+  | "kabarik"
+  /** B18 (GENEL): ortadan ayrık hacimli perde saç (90'lar): iki perde alnı çerçeveler, uçlar elmacık hizasında dışa kıvrılır; ayrımdan alna düşen birkaç tel */
+  | "ortaAyrik";
 
 export type Outfit =
   | "tshirt"
@@ -58,6 +60,8 @@ export type Outfit =
   | "oversize"
   /** Kırmızı Düğme: düğmeli pijama takımı (biyeli yaka, ay-bulut desenli) */
   | "pijama"
+  /** B18 (GENEL): açık kot ceket (sivri yaka, kapaklı göğüs cepleri, gümüş düğmeler, açık dikiş çizgileri, yıkanmış doku) + içte fitilli atlet (outfit.accent) + siyah kemer; look.zincir verilirse kalın gümüş zincir */
+  | "kotCeket"
   /** 7/24 B15: kapalı koruyucu tulum (iş güvenliği): dikişler gri bantlı, bol kumaş kırışığı, bilek/bilekte bant; logo/yazı YOK.
    *  Başlık için Look.koruyucu (kapüşon + koyu vizör + tek yan filtre) ile birlikte kullanılır. */
   /** 7/24 B16: hamam peştamalı: çıplak üst gövde, belde (göbeğin altında) çizgili peştamal dize kadar, çıplak baldır; nalın = shoes. bottom = peştamal zemini, accent = çizgi */

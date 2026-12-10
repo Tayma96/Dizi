@@ -33,6 +33,7 @@ import { EceBadiSayfa } from "./studio/sheets/EceBadiSayfa";
 import { B15Test3D } from "./studio/engine/fps3d/Test3D";
 import { BRTest } from "./studio/engine/fps3d/BRTest";
 import { EceGuzelSayfa } from "./studio/sheets/EceGuzelSayfa";
+import { KarakterSayfa } from "./studio/sheets/KarakterSayfa";
 import { GuvercinSayfa, GuvercinTest } from "./studio/sheets/GuvercinSayfa";
 import { KdDugmeOrnek, KdKanca, KdLogoKare } from "./studio/engine/KirmiziDugme";
 
@@ -118,6 +119,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="B4OrnekBas" component={B4Ornek} durationInFrames={132} fps={30} width={1080} height={1920} defaultProps={{ kind: "kapi_arka" as const, text: ["1.4", "2.4"] }} />
         <Composition id="B4OrnekKosu" component={B4Ornek} durationInFrames={96} fps={30} width={1080} height={1920} defaultProps={{ kind: "kosu_takip" as const, text: [] as string[] }} />
         <Composition id="EceGuzelSayfa" component={EceGuzelSayfa} durationInFrames={30} fps={30} width={2320} height={1920} />
+        <Composition id="KarakterSayfa" component={KarakterSayfa} durationInFrames={1} fps={30} width={2390} height={1360} defaultProps={{ id: "kot724" }} />
         <Composition id="EceBadiSayfa" component={EceBadiSayfa} durationInFrames={30} fps={30} width={3400} height={1700} />
         <Composition id="CuceSayfa" component={CuceSayfa} durationInFrames={30} fps={30} width={3000} height={1700} />
         <Composition id="GuvercinSayfa" component={GuvercinSayfa} durationInFrames={30} fps={30} width={3600} height={1700} />

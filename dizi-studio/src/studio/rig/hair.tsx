@@ -319,6 +319,35 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         </g>
       );
     }
+    case "ortaAyrik": {
+      // ortadan ayrık perde: tepede hacim, ayrım x=200; her perde ayrımdan dışa-aşağı akar, alnı çerçeveler, uç elmacıkta dışa kıvrılır
+      const hl = "#5a4a44";
+      const per = (m: number) => {
+        const X = (x: number) => 200 + m * (x - 200) + dx;
+        return `M ${X(202)} 74 C ${X(232)} 60 ${X(278)} 66 ${X(294)} 104 C ${X(302)} 132 ${X(300)} 172 ${X(294)} 214 C ${X(290)} 224 ${X(280)} 226 ${X(276)} 214 C ${X(280)} 196 ${X(272)} 176 ${X(254)} 162 C ${X(236)} 150 ${X(218)} 134 ${X(210)} 114 C ${X(206)} 104 ${X(203)} 92 ${X(202)} 74 Z`;
+      };
+      return (
+        <g>
+          {/* tepe hacmi (perdelerin arkası) */}
+          <path d={`M ${114 + dx} 150 C 104 96 142 60 ${200 + dx} 58 C 258 60 296 96 ${286 + dx} 150 C 270 120 240 104 ${200 + dx} 100 C 160 104 130 120 ${114 + dx} 150 Z`} fill={shade} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <path d={per(1)} {...p} />
+          <path d={per(-1)} {...p} />
+          {/* perde içi tel akışı */}
+          {strand(`M ${206 + dx} 80 C ${236 + dx} 78 ${268 + dx} 96 ${282 + dx} 140`, 3.2)}
+          {strand(`M ${210 + dx} 92 C ${238 + dx} 104 ${266 + dx} 130 ${284 + dx} 196`, 3)}
+          {strand(`M ${194 + dx} 80 C ${164 + dx} 78 ${132 + dx} 96 ${118 + dx} 140`, 3.2)}
+          {strand(`M ${190 + dx} 92 C ${162 + dx} 104 ${134 + dx} 130 ${116 + dx} 196`, 3)}
+          {/* ayrımdan alna düşen gevşek teller */}
+          <path d={`M ${203 + dx} 96 C ${210 + dx} 118 ${214 + dx} 136 ${210 + dx} 152`} stroke={color} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d={`M ${203 + dx} 96 C ${210 + dx} 118 ${214 + dx} 136 ${210 + dx} 152`} stroke={OUT} strokeWidth={1.4} fill="none" strokeLinecap="round" opacity={0.7} />
+          <path d={`M ${197 + dx} 98 C ${190 + dx} 116 ${186 + dx} 130 ${189 + dx} 144`} stroke={color} strokeWidth={3} fill="none" strokeLinecap="round" />
+          <path d={`M ${197 + dx} 98 C ${190 + dx} 116 ${186 + dx} 130 ${189 + dx} 144`} stroke={OUT} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.6} />
+          {/* parlaklık */}
+          <path d={`M ${214 + dx} 72 C ${244 + dx} 66 ${270 + dx} 80 ${282 + dx} 102`} stroke={hl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.6} />
+          <path d={`M ${186 + dx} 72 C ${156 + dx} 66 ${130 + dx} 80 ${118 + dx} 102`} stroke={hl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.6} />
+        </g>
+      );
+    }
     case "slick":
       return (
         <g>

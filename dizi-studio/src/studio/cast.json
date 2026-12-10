@@ -3261,5 +3261,37 @@
   "blush": false,
   "yakisikli": true,
   "gozAltiYok": true
+ },
+ {
+  "id": "kot724",
+  "name": "Yeni Çocuk",
+  "role": "7/24 B18: genç erkek (kullanıcının verdiği foto tarzında: ortadan ayrık perde saç, açık kot ceket, fitilli beyaz atlet, kalın gümüş zincir, siyah kemer, açık kot pantolon); 20'ler",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0caa8",
+  "skinShade": "#d8ac88",
+  "iris": "#3a2618",
+  "hair": {
+   "style": "ortaAyrik",
+   "color": "#221a17",
+   "shade": "#120d0b"
+  },
+  "outfit": {
+   "type": "kotCeket",
+   "top": "#5f84ac",
+   "topShade": "#476a90",
+   "bottom": "#7d9fc4",
+   "shoes": "#efefec",
+   "accent": "#f3f1ea"
+  },
+  "zincir": "#d8dde2",
+  "blush": false,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "dolgunDudak": true,
+  "yakisikli": true,
+  "boy": 1.04
  }
 ]

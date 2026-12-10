@@ -1278,6 +1278,53 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             <path d="M 236 470 L 262 468" stroke={OUT} strokeWidth={3} />
           </g>
         ) : null}
+        {t === "kotCeket" ? (() => {
+          // B18 (GENEL): açık kot ceket + fitilli atlet + kemer + (look.zincir) kalın zincir
+          const ic = out.accent ?? "#f2f0ea", dk = "#a8c6de", koyu = out.topShade;
+          return (
+            <g>
+              {/* yıkanmış kot dokusu */}
+              {[[150, 470, 22, 50], [250, 470, 22, 50], [146, 560, 18, 40], [254, 560, 18, 40]].map(([x, y, rx, ry], i) => <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="#ffffff" opacity={0.08} />)}
+              {/* atlet + fitiller */}
+              <path d="M 178 334 Q 200 352 222 334 L 230 600 L 170 600 Z" fill={ic} stroke={OUT} strokeWidth={2.5} />
+              {[184, 191, 198, 205, 212].map((x) => <path key={x} d={`M ${x} 352 L ${x + (x - 200) * 0.06} 598`} stroke="#d4d0c6" strokeWidth={1.6} />)}
+              {/* kemer + toka */}
+              <rect x={166} y={596} width={68} height={17} fill="#18181a" stroke={OUT} strokeWidth={2} />
+              <rect x={191} y={594} width={20} height={21} rx={2} fill="#c4c9ce" stroke={OUT} strokeWidth={2} />
+              <rect x={196} y={599} width={10} height={11} fill="#18181a" />
+              {/* ön kenarlar (açık) + dikişler */}
+              <path d="M 176 336 L 168 640" stroke={OUT} strokeWidth={3.2} fill="none" />
+              <path d="M 224 336 L 232 640" stroke={OUT} strokeWidth={3.2} fill="none" />
+              <path d="M 170 352 L 162 636 M 230 352 L 238 636" stroke={dk} strokeWidth={1.8} strokeDasharray="5 4" fill="none" />
+              {/* sivri yaka */}
+              <path d="M 178 333 L 150 328 L 138 374 L 170 362 Z" fill={out.top} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M 222 333 L 250 328 L 262 374 L 230 362 Z" fill={out.top} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M 156 336 L 146 368 M 244 336 L 254 368" stroke={dk} strokeWidth={1.6} strokeDasharray="4 3" />
+              {/* omuz/göğüs bölmesi */}
+              <path d="M 130 402 Q 150 408 166 406 M 234 406 Q 250 408 270 402" stroke={koyu} strokeWidth={3} fill="none" />
+              <path d="M 130 410 Q 150 416 166 414 M 234 414 Q 250 416 270 410" stroke={dk} strokeWidth={1.6} strokeDasharray="4 3" fill="none" />
+              {/* kapaklı göğüs cepleri */}
+              {[[136, 168], [232, 264]].map(([a, b], i) => (
+                <g key={i}>
+                  <path d={`M ${a} 438 L ${b} 438 L ${b} 486 Q ${(a + b) / 2} 492 ${a} 486 Z`} fill="none" stroke={koyu} strokeWidth={2.6} />
+                  <path d={`M ${a - 2} 420 L ${b + 2} 420 L ${b + 2} 438 L ${(a + b) / 2} 448 L ${a - 2} 438 Z`} fill={out.top} stroke={OUT} strokeWidth={2.6} strokeLinejoin="round" />
+                  <path d={`M ${a + 2} 424 L ${b - 2} 424`} stroke={dk} strokeWidth={1.5} strokeDasharray="4 3" />
+                  <circle cx={(a + b) / 2} cy={441} r={4} fill="#c4c9ce" stroke={OUT} strokeWidth={1.8} />
+                </g>
+              ))}
+              {/* düğmeler (sol pat) */}
+              {[506, 562].map((y) => <circle key={y} cx={164} cy={y} r={4.5} fill="#c4c9ce" stroke={OUT} strokeWidth={1.8} />)}
+              {/* kalın gümüş zincir */}
+              {look.zincir ? (
+                <g>
+                  <path d="M 180 338 Q 200 376 220 338" stroke={OUT} strokeWidth={7.5} fill="none" strokeLinecap="round" />
+                  <path d="M 180 338 Q 200 376 220 338" stroke={look.zincir} strokeWidth={5} fill="none" strokeDasharray="5 2.5" strokeLinecap="round" />
+                  <path d="M 182 340 Q 200 372 218 340" stroke="#ffffff" strokeWidth={1.4} fill="none" strokeDasharray="2 6" opacity={0.8} />
+                </g>
+              ) : null}
+            </g>
+          );
+        })() : null}
         {t === "cardigan" ? (
           <g>
             <path d="M 176 332 Q 200 350 224 332 L 214 624 Q 200 628 186 624 Z" fill={out.accent ?? "#f2ece0"} stroke={OUT} strokeWidth={3} />
