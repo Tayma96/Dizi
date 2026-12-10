@@ -1,0 +1,24 @@
+# 7/24 Bölüm 18 (dosyalar `724-19-*`)
+
+## Kadro (B18 yeni)
+- **Eray** (`gozluk724`, omzunda rakunla `gozluk724_rakun`): ünlü yayıncı; kullanıcının jesti. Rakun omuzda: `look.omuzRakun` / çekimde `pose.omuzRakun` (0/1), `pose.rakunBak`.
+- **Rakun** (`src/studio/rig/rakun.tsx`): "otur" / "omuz" duruşu; Eray'la birlikte hırsız.
+- Meriç (`kot724b`), başörtülü manken kız (`hijab724`, spor kombin `hijab724_spor`): adları/rolleri sonraki parçalarda.
+
+## Parça 1: kullanıcı metni (AYNEN)
+Ece ön kamerada kendine bakıyor, "oha, oha çok güzelim lan, baya iyiyim" deyip telefona yaklaşıp kendini öpmeye çalışırken bir anda market kapısı açılır o zil çalar ece hızlıca toparlanırken ıhım diye öksürür (twerk atan canavar gibi), içeriye eray gelir(omzunda rakun olan),
+Ece:"hoş geldinizz" der
+Teşekkürler hoş buldum der eray, rakunda el sallar selam mayetinde,
+Ece:" ay ne tatlı o evcil mi?" Der
+Eray:"yok otostop çekti kıramadım aldım"
+Ece:"nasıl yani?"
+Eray:" ablacım dalga mı geçiyon evcil tabi" derken rakun elini başına getirip sağa sola sallar kafasını 🤦🏻‍♂️
+
+Rakun erayın omzundan iner. Eray bir kaç eşya alıp kasaya koyar ece kasada ürünlerin barkodunu okuturken rakun arkada ürünleri çalar, ece tüm barkodları okutup 1200 tl derken dikkati rakuna gider lan şaka gözlüğü gel buraya ne aldın sen diye bağırır, eray rakunu omzuna alır rakunun elinde çaldıkları vardır, (eray ve rakun aslında hırsızmış, çalıp ödemeden kaçıyor)
+
+## Rakun ve Eray'ın kayıttan sesleri (`public/ses/b18/`)
+Kaynak: kullanıcının verdiği ekran kaydı (Eray Özkenar'ın kendi Shorts videosu "ÖDEMEYECEĞİZ!"). Kullanıcı kararı: sarı altyazılı kişinin (uzun saçlı adam) sesi rakunun sesi olur; Eray'dan yalnız "sus" ve "olm sussana" alınır (telefon konuşmasını ele veren cümleler alınmaz).
+Ayırma: SpeechBrain SepFormer (`speechbrain/sepformer-whamr16k`, Apache-2.0) ile iki konuşmacı ayrıldı (16 kHz, 44,1 kHz'e çevrildi), Whisper ile doğrulandı.
+- `rakun_tam.wav` (0–9,1 sn, sarı altyazının tamamı) · `rakun_R1_odemeyecegiz` · `R2_odeyemeyikk` · `R3_paramuz_bitti` · `R4_odeyemeyuk` · `R5_icra_gonderin_yarin` · `R6_odeyemeyuk`
+- `eray_E1_sus.wav` · `eray_E2_olm_sussana.wav`
+Not: kayıt üçüncü kişinin videosundan; platform telif eşleşmesi riski kullanıcıya söylendi (B17 Halka notu gibi).
