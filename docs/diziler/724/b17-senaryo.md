@@ -501,3 +501,9 @@ Filmin müziği ve sesleri kullanılmaz; hepsi özgün.
 **Ton:** B13'teki annenin "Napıyon mal." okuması gibi: donuk, düz, umursamaz (deadpan). İkisi de. Seslendirme metni okunuş için düzeltilir ("bir koli", "Yüz elli", "Poşet vereyim mi?"), altyazı kullanıcının yazdığı gibi kalır.
 
 **Kesme:** P2'nin kararmasından doğrudan kasaya; geçiş yok, açıklama yok (ters köşe).
+
+## Parça 4 (dosyalar `724-18-p4*`), 10 Aralık 2026: kapanış (ayrı parça; kullanıcı kurguda P3'ün sonuna ekler)
+
+**Kullanıcı metni (aynen):** "Samara marketten çıkar ece:"Bi huzur kaç para be" der biter" · "En son sözü bitince şişirip patlatsın" (sakız balonu).
+**Ses:** Ece "[tired sigh] Bi huzur kaç para be." (34 kredi). Üretim alt ajansız, ana oturumda.
+**[D] doğaçlamalar:** Samara poşetle sırtı dönük kapıya yürür (ıslak ayak izleri, ıslak çıplak adım sesleri uzaklaştıkça kısılır), sürgülü kapı sensörle açılır; Ece önde hiç başını kaldırmadan kaydırır. Ece tekli: kapı kapanma sesiyle başparmak durur, göz sonra baş kapıya; iç çekişte omuz düşer, sözü boşluğa söyler, "be"de küçük baş sallama; söz biter bitmez gözü telefonda sakız balonu şişirir, patlar (irkilip gözünü sıkar), dudaklardaki sakızı geri çeker, yanak düzelir, kaydırmaya devam.

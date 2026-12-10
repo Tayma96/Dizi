@@ -221,7 +221,7 @@ if __name__ == "__main__":
             p0 = H.yan_proj(k, P0[0], 1.4, P0[1])
             print(f"{t0:6.2f} {ad:50s} Ece baş ({pe[0]:5.0f},{pe[1]:5.0f}) d {pe[2]:.2f} | kapı ({pk[0]:5.0f},{pk[1]:5.0f}) | Samara başta ({p0[0]:5.0f},{p0[1]:5.0f})")
         sys.exit()
-    sinir = H.vurus_sinirlari([(L0, R3(L0 + DUR))], [s[0] for s in SHOTS], SON)
+    sinir = H.vurus_sinirlari([(L0, R3(L0 + DUR))], [s[0] for s in SHOTS] + [R3(T["VE"] + 0.3)], SON)   # altyazı sözden sonra kalkar
     ar = list(zip(sinir[:-1], sinir[1:]))
     BOL = sfx_bol.bol(SFX, ar, K)
     beats, man = [], {}

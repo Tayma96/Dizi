@@ -1684,7 +1684,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         // B17 P4 (GENEL): sakız balonu: büzülmüş dudakların önünde pembe, yarı saydam balon; patlayınca dudak çevresine yapışan parçalar (geri çekilir)
         const b = Math.min(1, pose.sakizBalon ?? 0), pp = Math.min(1, pose.sakizPatla ?? 0);
         const cx = 200 + dx * 1.1, cy = 281;
-        const r = 7 + 46 * b;
+        const r = 7 + 72 * b;
         const PEMBE = "#f58fb8", KOYU = "#c85a88";
         return (
           <g>
