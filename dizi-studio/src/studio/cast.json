@@ -3413,5 +3413,41 @@
   "yuzSekli": "net",
   "gozAltiYok": true,
   "boy": 1.07
+ },
+ {
+  "id": "gozluk724",
+  "name": "Yeni Gözlüklü",
+  "role": "7/24 B18: ünlü yayıncı; kısa soluk yanlı geriye taranmış saç (açık şakak), yuvarlak ince tel gözlük, kısa dolgun sakal, siyah tişört + kalın altın Küba zinciri",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#eec6a6",
+  "skinShade": "#d9a884",
+  "iris": "#3a2416",
+  "hair": {
+   "style": "geriTarama",
+   "color": "#2a1e17",
+   "shade": "#120c08"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#1d1d20",
+   "topShade": "#0e0e10",
+   "bottom": "#1a1a1c",
+   "shoes": "#f0efec"
+  },
+  "facialHair": "dolgunSakal",
+  "sakalRenk": "#1f1611",
+  "glasses": "#a08a66",
+  "kalinKas": true,
+  "agirKapak": true,
+  "blush": false,
+  "dolgunDudak": true,
+  "gozlukStil": "yuvarlak",
+  "zincirKalin": "#e0b84a",
+  "kasRenk": "#1c1410",
+  "genisBurun": true,
+  "yuzSekli": "dolgun"
  }
 ]

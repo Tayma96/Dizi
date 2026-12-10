@@ -1204,6 +1204,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {t === "badi" || t === "elbiseSik" || t === "crop" ? null : <path d={`M 250 360 Q 268 470 ${longCoat ? 266 : 252} ${torsoEnd - 8} L ${longCoat ? 284 : 268} ${torsoEnd - 8} Q 286 470 268 350 Z`} fill={out.topShade} opacity={0.7}  />}
         {/* per-outfit details */}
         {t === "tshirt" || t === "sweater" || t === "dress" || t === "tracksuit" ? <path d="M 172 330 Q 200 362 228 330" fill="none" stroke={OUT} strokeWidth={SW} /> : null}
+        {look.zincirKalin ? (
+          <g fill="none" strokeLinecap="round">
+            {/* kalın Küba zinciri: boyundan göğse V inen halkalar */}
+            <path d="M 168 334 Q 176 400 200 418 Q 224 400 232 334" stroke={OUT} strokeWidth={9} />
+            <path d="M 168 334 Q 176 400 200 418 Q 224 400 232 334" stroke={look.zincirKalin} strokeWidth={6.5} />
+            <path d="M 168 334 Q 176 400 200 418 Q 224 400 232 334" stroke="#7a5a18" strokeWidth={6.5} strokeDasharray="2.5 3.5" opacity={0.55} />
+            <path d="M 170 336 Q 178 398 200 414" stroke="#fff6d0" strokeWidth={1.6} opacity={0.7} strokeDasharray="3 4" />
+          </g>
+        ) : null}
         {t === "sweater" ? <path d="M 136 612 Q 200 626 264 612" fill="none" stroke={out.topShade} strokeWidth={6} /> : null}
         {t === "maksiEtek" ? (() => {
           // drapeli üst: soldan sağa inen yumuşak kıvrımlar; yüksek bel pileli maksi etek (dökümlü, salınan etek ucu)
@@ -1480,6 +1489,46 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d={`M ${250 + dx} 250 Q ${244 + dx} 268 ${234 + dx} 278`} />
         </g>
       ) : null}
+      {look.facialHair === "dolgunSakal" ? (() => {
+        // B18 (GENEL): kısa, dolgun, kutu kesim sakal: favoriden çeneye kesintisiz; yanakta yumuşak geçişli üst sınır,
+        // dolgun bıyık ağız köşelerinden sakala bağlanır; çenede hafif taşan hacim. Yüz hattıyla kırpılır (+%3 taşma).
+        const c = look.sakalRenk ?? look.hair.color;
+        const yg = look.sakalYogun ?? 1;
+        // yanak sınırı favoriden dik iner (elmacıklar açık), ağız köşesinin altından bıyığa bağlanır
+        // kısa, kırpılmış sakal: yalnız çene hattı + çene; yanak sınırı kulak altından ağız köşesinin altına iner (yanaklar açık)
+        const bolge = `M ${100 + dx} 214 L ${116 + dx} 214 Q ${120 + dx} 256 ${136 + dx} 280 Q ${150 + dx} 296 ${164 + dx} 298 L ${170 + dx} 281 Q ${184 + dx} 268 ${200 + dx} 271 Q ${216 + dx} 268 ${230 + dx} 281 L ${236 + dx} 298 Q ${250 + dx} 296 ${264 + dx} 280 Q ${280 + dx} 256 ${284 + dx} 214 L ${300 + dx} 214 L 330 420 L 70 420 Z`;
+        const yumusak = `M ${100 + dx} 206 L ${114 + dx} 206 Q ${116 + dx} 250 ${132 + dx} 274 Q ${148 + dx} 290 ${164 + dx} 292 L ${170 + dx} 276 Q ${184 + dx} 264 ${200 + dx} 267 Q ${216 + dx} 264 ${230 + dx} 276 L ${236 + dx} 292 Q ${252 + dx} 290 ${268 + dx} 274 Q ${284 + dx} 250 ${286 + dx} 206 L ${300 + dx} 206 L 330 420 L 70 420 Z`;
+        const tel: React.ReactNode[] = [];
+        for (let i = 0; i < 90; i++) {
+          const u = (i * 0.6180339) % 1, v = (i * 0.7548776) % 1;
+          const x = 116 + u * 168, y = 250 + v * 100;
+          if (Math.abs(x - 200) < 30 && y < 292 && y > 262) continue;
+          tel.push(<path key={i} d={`M ${x + dx} ${y} l ${(x - 200) * 0.02} 3.5`} stroke="#000" strokeWidth={1.2} opacity={0.25} strokeLinecap="round" />);
+        }
+        return (
+          <g>
+            <defs>
+              <clipPath id={`ds-${uid}`}><path d={facePath} transform="translate(200 220) scale(1.035) translate(-200 -220)" /></clipPath>
+              <clipPath id={`dsb-${uid}`}><path d={bolge} /></clipPath>
+            </defs>
+            <g clipPath={`url(#ds-${uid})`}>
+              <path d={yumusak} fill={c} opacity={0.16 * yg} />
+              <path d={bolge} fill={c} opacity={0.5 * yg} />
+              <g clipPath={`url(#dsb-${uid})`}>
+                {tel}
+                {/* çene ortası biraz daha yoğun (keçi) */}
+                <ellipse cx={200 + dx} cy={322} rx={26} ry={20} fill={c} opacity={0.18 * yg} />
+                {/* ince, seyrek bıyık: köşelerde belirgin, ortası açık */}
+                <path d={`M ${172 + dx} 279 Q ${180 + dx} 270 ${192 + dx} 270 M ${208 + dx} 270 Q ${220 + dx} 270 ${228 + dx} 279`} stroke={c} strokeWidth={5} opacity={0.75 * yg} fill="none" strokeLinecap="round" />
+              </g>
+            </g>
+            {/* sakalın çene/çene altı dış çizgisi */}
+            <g clipPath={`url(#dsb-${uid})`}>
+              <path d={facePath} transform="translate(200 220) scale(1.035) translate(-200 -220)" fill="none" stroke={OUT} strokeWidth={SW} />
+            </g>
+          </g>
+        );
+      })() : null}
       {look.facialHair === "kisaSakal" ? (() => {
         const yg = look.sakalYogun ?? 0.75;
         const c = look.sakalRenk ?? look.hair.color;
@@ -1882,7 +1931,20 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <path d={`M ${196 + dx} 82 q -4 -16 6 -24`} />
         </g>
       ) : null}
-      {look.gozlukStil === "aviator" ? (() => {
+      {look.gozlukStil === "yuvarlak" ? (
+        // B18 (GENEL): yuvarlak ince tel çerçeve (pantos): ince metal, anahtar deliği köprü, kulağa uzanan saplar, camda hafif yansıma
+        <g>
+          {[160, 240].map((ex) => (
+            <g key={ex}>
+              <circle cx={ex + dx} cy={200} r={31} fill="#ffffff" opacity={0.06} />
+              <path d={`M ${ex - 18 + dx} 182 q 10 -6 20 -4`} stroke="#ffffff" strokeWidth={3} opacity={0.35} fill="none" strokeLinecap="round" />
+              <circle cx={ex + dx} cy={200} r={31} fill="none" stroke={look.glasses ?? "#9a8462"} strokeWidth={3.4} />
+              <circle cx={ex + dx} cy={200} r={31} fill="none" stroke={OUT} strokeWidth={0.9} opacity={0.5} />
+            </g>
+          ))}
+          <path d={`M ${191 + dx} 196 Q ${200 + dx} 186 ${209 + dx} 196 M ${129 + dx} 194 L ${108 - dx * 0.4} 190 M ${271 + dx} 194 L ${292 - dx * 0.4} 190`} stroke={look.glasses ?? "#9a8462"} strokeWidth={3} fill="none" strokeLinecap="round" />
+        </g>
+      ) : look.gozlukStil === "aviator" ? (() => {
         // vintage aviator: ince altın metal çerçeve, damla camlar (üstte mor-pembe, aşağı doğru açılan degrade), çift köprü, saplar
         const cer = look.gozlukCerceve ?? "#b8964a", cam = look.gozlukCam ?? "#7a5a9a";
         const gid = `avg${(pose.seed ?? 0)}`;

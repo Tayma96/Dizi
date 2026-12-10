@@ -32,7 +32,9 @@ export type HairStyle =
   /** B18 (GENEL): dağınık perma: hacimli kıvırcık-dalgalı kütle (tırtıklı bukle silüeti), alına düşen dağınık bukle perçemler (ortada hafif ayrım), kulakları örter */
   | "daginikPerma"
   /** B18 (GENEL): ıslak görünümlü düz, parça parça saç: alına göz hizasına kadar düşen sivri ıslak perçemler (ortada hafif aralık), yanlarda dışa kalkan tutamlar, parlak ıslak çizgiler */
-  | "islakPercem";
+  | "islakPercem"
+  /** B18 (GENEL): kısa yanları soluk (fade), tepesi hacimli ve geriye-yukarı taranmış saç; şakaklar açık (M saç çizgisi, yüksek alın), ortada hafif sivri uç, yan favori */
+  | "geriTarama";
 
 export type Outfit =
   | "tshirt"
@@ -177,7 +179,7 @@ export type Look = {
   skinShade: string;
   hair: { style: HairStyle; color: string; shade: string; /** perdeli: saç uçlarının rengi */ uc?: string };
   iris: string;
-  facialHair?: "mustache" | "beard" | "stubble" | "goatee" | "kisaSakal";
+  facialHair?: "mustache" | "beard" | "stubble" | "goatee" | "kisaSakal" | "dolgunSakal";
   /** B16 P2 (opt-in): bıyık biçimi; "duz" = düz, uçları hafif kalkık gür bıyık (kemer bıyık yüzü asık gösteriyordu). Yoksa eski kemer. */
   biyikTip?: "duz" | "ince";
   /** B16 P2 (opt-in): göz altı çizgisi çizilmez (genç/güzel yakın plan) */
@@ -204,6 +206,8 @@ export type Look = {
   keskinCene?: boolean;
   /** B18 (GENEL): belirgin dudak yayı (üst dudakta yay çizgisi + alt dudak parlaması) */
   dudakYay?: boolean;
+  /** göğüste kalın altın/gümüş Küba zinciri rengi (tişört vb. üstünde) */
+  zincirKalin?: string;
   /** zarif/manken yüz: uzun kıvrık kirpikler, ince kanatlı eyeliner, kalın üst kapak çizgisi */
   zarif?: boolean;
   /** çil rengi: burun köprüsü ve elmacık üstünde dağınık çiller */
@@ -227,7 +231,7 @@ export type Look = {
   };
   glasses?: string;
   /** gözlük biçimi: "aviator" (vintage damla cam, ince metal çerçeve, degrade cam) */
-  gozlukStil?: "aviator";
+  gozlukStil?: "aviator" | "yuvarlak";
   gozlukCerceve?: string;
   gozlukCam?: string;
   /** ince gerçekçi gölgelendirme (elmacık, burun yanı, göz kapağı kıvrımı, ince göz altı, alın parlaması) */

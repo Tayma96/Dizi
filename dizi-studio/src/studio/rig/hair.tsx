@@ -119,6 +119,8 @@ export const HairBack: React.FC<{ look: Look; dx: number; sway: number; dalga?: 
         </g>
       );
     }
+    case "geriTarama":
+      return <path d={`M ${110 + dx} 170 C 102 100 140 50 ${200 + dx} 46 C 262 42 300 100 ${290 + dx} 170 Z`} fill={color} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />;
     case "hijab":
       if (look.basortu)
         return (
@@ -494,6 +496,36 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
       );
     case "bald":
       return <path d={`M ${165 + dx} 112 Q ${190 + dx} 100 ${215 + dx} 108`} stroke="#fff" strokeOpacity={0.5} strokeWidth={7} fill="none" strokeLinecap="round" />;
+    case "geriTarama": {
+      // B18: yüksek alın, derin açık şakaklar (M çizgi) + ortada öne düşen küçük perçem ucu; tepe hacimli, geriye-yukarı taranmış,
+      // hafif sağa yatık; yanlar kısa, kulağa doğru tene soluyor (fade)
+      const fade = `fade-${color.replace(/[^a-zA-Z0-9]/g, "")}`;
+      const kutle = `M ${110 + dx} 160 C 100 112 132 58 ${198 + dx} 46 C 262 38 304 96 ${290 + dx} 160 Q ${286 + dx} 128 ${270 + dx} 110 Q ${262 + dx} 96 ${250 + dx} 96 Q ${232 + dx} 98 ${218 + dx} 106 Q ${208 + dx} 114 ${198 + dx} 116 Q ${186 + dx} 112 ${176 + dx} 104 Q ${160 + dx} 96 ${148 + dx} 98 Q ${136 + dx} 104 ${128 + dx} 118 Q ${116 + dx} 134 ${110 + dx} 160 Z`;
+      return (
+        <g>
+          <defs>
+            <linearGradient id={fade} x1="0" y1="140" x2="0" y2="206" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor={color} stopOpacity={0.95} />
+              <stop offset="1" stopColor={color} stopOpacity={0.3} />
+            </linearGradient>
+          </defs>
+          {/* kısa yanlar (fade): yüz hattının içinde, kulağın önünde tene söner */}
+          <path d={`M ${108 + dx} 150 Q ${114 + dx} 136 ${122 + dx} 132 Q ${120 + dx} 170 ${124 + dx} 208 L ${110 + dx} 210 Q ${104 + dx} 180 ${108 + dx} 150 Z`} fill={`url(#${fade})`} />
+          <path d={`M ${292 + dx} 150 Q ${286 + dx} 136 ${278 + dx} 132 Q ${280 + dx} 170 ${276 + dx} 208 L ${290 + dx} 210 Q ${296 + dx} 180 ${292 + dx} 150 Z`} fill={`url(#${fade})`} />
+          <path {...p} d={kutle} />
+          {/* tepe: geriye-yukarı taranmış tutamlar (sağa yatık), ön kenarda kalkık uçlar */}
+          {strand(`M ${150 + dx} 100 Q ${152 + dx} 74 ${184 + dx} 54`, 3)}
+          {strand(`M ${178 + dx} 106 Q ${186 + dx} 76 ${222 + dx} 52`, 3.2)}
+          {strand(`M ${204 + dx} 112 Q ${218 + dx} 82 ${252 + dx} 62`, 3.2)}
+          {strand(`M ${232 + dx} 100 Q ${250 + dx} 84 ${276 + dx} 86`, 2.8)}
+          {strand(`M ${130 + dx} 116 Q ${130 + dx} 88 ${156 + dx} 66`, 2.6)}
+          {strand(`M ${262 + dx} 100 Q ${276 + dx} 104 ${284 + dx} 124`, 2.4)}
+          <path d={`M ${164 + dx} 86 Q ${188 + dx} 62 ${230 + dx} 52 M ${210 + dx} 96 Q ${232 + dx} 74 ${262 + dx} 70`} stroke="#8a6a52" strokeWidth={3} opacity={0.35} fill="none" strokeLinecap="round" />
+          {/* açık şakaklarda seyrek ince tüyler */}
+          <path d={`M ${134 + dx} 116 l -2 -6 M ${140 + dx} 106 l -1 -6 M ${262 + dx} 104 l 2 -6 M ${268 + dx} 112 l 2 -6`} stroke={color} strokeWidth={1.5} opacity={0.55} strokeLinecap="round" />
+        </g>
+      );
+    }
     case "hijab":
       if (look.basortu?.stil === "ipek") {
         const b = look.basortu;
