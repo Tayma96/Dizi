@@ -31,6 +31,8 @@ export type KuyuKizProps = {
   kivR?: number; kivL?: number; bas?: number; ufle?: number; siper?: number; gerR?: number; gerL?: number; govdeSon?: number; belEl?: number;
   /** Sur: elY eller gövdeye göre aşağı (+) / yukarı (−) (yerel birim; eller bir kenarı tutarken gövde kayar), sinir: dikiş çizgisi (yerel y; kolları ve saçı ezer), sinirG ezme gücü 0..1 */
   elY?: number; sinir?: number; sinirG?: number;
+  /** Ayak (B17 P2): kalk, sirt, parmakUcu, kir, gozS, sacAc, boyun (bkz. Ayak) */
+  kalk?: number; sirt?: boolean; parmakUcu?: number; kir?: number; gozS?: number; sacAc?: number; boyun?: number;
 };
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -141,42 +143,87 @@ const Cene: React.FC<{ x: number; y: number; a: number; agiz: number; dis: numbe
   )
 );
 
-// ------------------------------------------------------------------------------- AYAKTA (önden)
-const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 0, goz = 0, cene = 0, agiz = 0, dis = 0, damla = 0, ad = "kk" }) => {
+// ------------------------------------------------------------------------------- AYAKTA (önden / arkadan)
+// B17 P2 (genel): kalk 0..1 (0 = dört ayak üstü çömelmiş, kameraya dönük; 1 = dik), sirt (arkadan: yüz yok, saç sırtta),
+// parmakUcu 0..1 (yere tam basmayan adım: topuk kalkık, ayak havada süzülür), kir -1..1 (ters kırılan eklem: omuz/baş asimetrisi),
+// gozS (göz büyüklüğü), sacAc 0..1 (saç ek aralanma; yüz yine örtülü kalır, yalnız göz yarığı açılır), boyun 0..1 (baş öne uzanır: yüze eğilme)
+const Ayak: React.FC<KuyuKizProps> = ({ t, adim = 0, egik = 8, kolR = 0, kolL = 0, goz = 0, cene = 0, agiz = 0, dis = 0, damla = 0, ad = "kk",
+  kalk = 1, sirt = false, parmakUcu = 0, kir = 0, gozS = 1, sacAc = 0, boyun = 0 }) => {
+  const k = cl(kalk);
   const sw = Math.sin(adim * Math.PI * 2);
-  const bas: [number, number] = [egik * 0.25, -141];
-  const omR: [number, number] = [-15, -126], omL: [number, number] = [15, -126];
-  const elR: [number, number] = [-19 + kolR * 6, -72 - kolR * 52], elL: [number, number] = [19 - kolL * 6, -72 - kolL * 52];
-  const dR: [number, number] = [(omR[0] + elR[0]) / 2 - 3, (omR[1] + elR[1]) / 2], dL: [number, number] = [(omL[0] + elL[0]) / 2 + 3, (omL[1] + elL[1]) / 2];
+  // gövde katlanması: kalça yüksekliği (diz bükülür) + öne eğilme açısı (önden bakışta gövde kısalır, baş göğsün önüne düşer)
+  const kalca = -75 * (0.42 + 0.58 * k) - parmakUcu * Math.abs(sw) * 1.2;
+  const bAci = ((1 - k) * 78 * Math.PI) / 180, cb = Math.cos(bAci), sb = Math.sin(bAci);
+  const govL = 51;
+  const omY = kalca - govL * cb;
+  const omR: [number, number] = [-15 - kir * 1.5, omY + kir * 4], omL: [number, number] = [15 - kir * 1.5, omY - kir * 4];
+  const bas: [number, number] = [egik * 0.25 + kir * 3, omY - 15 * cb + 12 * sb + boyun * 6];
+  // eller: dik -> yanlarda sarkar (kolR/kolL öne uzanır); çömelik -> yere basar (dirsekler dışa, ters kırık)
+  const elDik = (yon: number, kol: number): [number, number] => [yon * (19 - kol * 6), -72 - kol * 52];
+  const elYer = (yon: number): [number, number] => [yon * 23, -1.5];
+  const lerp = (p: [number, number], q: [number, number], u: number): [number, number] => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  const kk = Math.pow(k, 0.7);
+  const elR = lerp(elYer(-1), elDik(-1, kolR), kk), elL = lerp(elYer(1), elDik(1, kolL), kk);
+  const dis0 = (1 - k) * 10;
+  const dR: [number, number] = [(omR[0] + elR[0]) / 2 - 3 - dis0, (omR[1] + elR[1]) / 2 - dis0 * 0.4];
+  const dL: [number, number] = [(omL[0] + elL[0]) / 2 + 3 + dis0, (omL[1] + elL[1]) / 2 - dis0 * 0.4];
   const acik = Math.max(goz, cene);
-  return (
+  const ust = `kau${ad}`, alt = `kaa${ad}`;
+  const sY = -kalca / 75;                                   // alt gövde (etek) dikey ölçek
+  // ayaklar: adımda sırayla kalkar; parmak ucu = topuk kalkık (önden kısa görünür)
+  const ayak = (yon: number) => {
+    const faz = Math.sin(adim * Math.PI * 2 + (yon > 0 ? Math.PI : 0));
+    const kalkis = Math.max(0, faz) * (2 + 3 * parmakUcu);
+    const kisa = 1 - 0.35 * parmakUcu;
+    return (
+      <g key={yon} transform={`translate(${yon * 6 + sw * yon * 1.5},${-kalkis}) scale(1,${kisa})`}>
+        <path d={`M-3.2,-12 L-3.6,-3 Q-5,0.5 -1,0.6 L4.6,0.6 Q5.8,-0.6 3.8,-2.4 L3,-12 Z`} fill={TEN} stroke={O} strokeWidth={0.6} />
+        <path d="M-1,0.4 l0,-1.2 M1.4,0.5 l0,-1.2 M3.4,0.2 l0,-1" stroke={TEN_K} strokeWidth={0.4} />
+        <path d="M-3.4,-1 L4.4,-0.6" stroke={KIR} strokeWidth={1.2} opacity={0.6} />
+      </g>
+    );
+  };
+  const gecelik = (
     <g>
-      {[-1, 1].map((k) => (
-        <g key={k} transform={`translate(${k * 6 + sw * k * 1.5},${0})`}>
-          <path d={`M-3.2,-12 L-3.6,-3 Q-5,0.5 -1,0.6 L4.6,0.6 Q5.8,-0.6 3.8,-2.4 L3,-12 Z`} fill={TEN} stroke={O} strokeWidth={0.6} />
-          <path d="M-1,0.4 l0,-1.2 M1.4,0.5 l0,-1.2 M3.4,0.2 l0,-1" stroke={TEN_K} strokeWidth={0.4} />
-          <path d="M-3.4,-1 L4.4,-0.6" stroke={KIR} strokeWidth={1.2} opacity={0.6} />
-        </g>
-      ))}
       <path d={`M-14,-127 Q-21,-90 ${-24 - sw * 2},-12 Q-12,-8 ${0 + sw * 2},-11 Q12,-8 ${24 - sw * 2},-12 Q21,-90 14,-127 Q0,-131 -14,-127 Z`} fill={GEC} stroke={O} strokeWidth={0.8} strokeLinejoin="round" />
       <path d={`M-22,-40 Q-10,-30 -6,-12 M8,-60 Q14,-40 20,-14 M-4,-100 Q-2,-70 -8,-48`} fill="none" stroke={GEC_G} strokeWidth={1.4} opacity={0.7} />
       <path d={`M${-24 - sw * 2},-12 Q-12,-6 ${0 + sw * 2},-11 Q12,-6 ${24 - sw * 2},-12 L${23 - sw * 2},-20 Q0,-15 ${-23 - sw * 2},-20 Z`} fill={KIR} opacity={0.55} />
       <ellipse cx={8} cy={-82} rx={7} ry={14} fill={GEC_K} opacity={0.35} />
       <ellipse cx={-6} cy={-108} rx={6} ry={9} fill={GEC_K} opacity={0.3} />
+    </g>
+  );
+  const kollar = (
+    <g>
       <Kol a={omR} b={dR} c={elR} k={3.1} />
       <Kol a={omL} b={dL} c={elL} k={3.1} />
-      <El x={elR[0]} y={elR[1]} aci={kolR * 150 + 3} s={0.95} ayna poz={kolR > 0.3 ? yokla(1, t) : "rahat"} />
-      <El x={elL[0]} y={elL[1]} aci={-kolL * 150 - 3} s={0.95} poz={kolL > 0.3 ? yokla(1, t + 1) : "rahat"} />
-      <path d="M-4,-132 L-4.5,-126 L4.5,-126 L4,-132 Z" fill={TEN_G} />
+      <El x={elR[0]} y={elR[1]} aci={(1 - kk) * 175 + kk * (kolR * 150 + 3)} s={0.95} ayna poz={kolR > 0.3 ? yokla(1, t) : k < 0.6 ? YAT_EL : "rahat"} />
+      <El x={elL[0]} y={elL[1]} aci={-((1 - kk) * 175 + kk * (kolL * 150 + 3))} s={0.95} poz={kolL > 0.3 ? yokla(1, t + 1) : k < 0.6 ? YAT_EL : "rahat"} />
+    </g>
+  );
+  return (
+    <g transform={`rotate(${kir * 3},0,${kalca})`}>
+      <defs>
+        <clipPath id={ust}><rect x={-80} y={-200} width={160} height={125} /></clipPath>
+        <clipPath id={alt}><rect x={-80} y={-75.5} width={160} height={90} /></clipPath>
+      </defs>
+      {ayak(-1)}{ayak(1)}
+      {/* gecelik iki parça: etek (diz bükülünce kısalır) + üst gövde (öne eğilince kısalır); aynı çizim, dikişsiz */}
+      <g transform={`scale(1,${sY.toFixed(4)})`}><g clipPath={`url(#${alt})`}>{gecelik}</g></g>
+      <g transform={`translate(0,${kalca.toFixed(2)}) scale(1,${cb.toFixed(4)}) translate(0,75)`}><g clipPath={`url(#${ust})`}>{gecelik}</g></g>
+      {sirt ? null : kollar}
+      <path d={`M-4,${omY - 6} L-4.5,${omY} L4.5,${omY} L4,${omY - 6} Z`} fill={TEN_G} />
       <g transform={`rotate(${egik},${bas[0]},${bas[1] + 10})`}>
-        <ellipse cx={bas[0]} cy={bas[1]} rx={9.5} ry={12.5} fill={TEN_G} />
+        <ellipse cx={bas[0]} cy={bas[1]} rx={9.5} ry={12.5} fill={sirt ? SAC : TEN_G} />
         <ellipse cx={bas[0]} cy={bas[1] - 3} rx={11} ry={11} fill={SAC} />
-        {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
-        <Goz x={bas[0] + 3} y={bas[1] - 1.5} a={goz} />
-        <Cene x={bas[0]} y={bas[1] + 6} a={cene} agiz={agiz} dis={dis} />
-        <Sac x={bas[0]} y={bas[1] - 10} gen={30} boy={62} t={t} n={40} tohum={`${ad}s`} on aralik={acik * 0.9} aralikX={3 * goz} />
+        {sirt ? null : <>
+          {/* yüz çizgileri saç kepinin ÜSTÜNDE: saç aralanınca göz/çene görünür (kep altında kalıyordu) */}
+          <g transform={`translate(${bas[0] + 3},${bas[1] - 1.5}) scale(${gozS}) translate(${-(bas[0] + 3)},${-(bas[1] - 1.5)})`}><Goz x={bas[0] + 3} y={bas[1] - 1.5} a={goz} /></g>
+          <Cene x={bas[0]} y={bas[1] + 6} a={cene} agiz={agiz} dis={dis} />
+        </>}
+        <Sac x={bas[0]} y={bas[1] - 10} gen={sirt ? 32 : 30} boy={62} t={t} n={sirt ? 46 : 40} tohum={`${ad}s`} on aralik={sirt ? 0 : Math.min(1, acik * 0.9 + sacAc * 0.5)} aralikX={(3 + 2 * sacAc) * goz * Math.min(1.6, gozS)} />
         <Damlalar uclar={[[bas[0] - 8, bas[1] + 52], [bas[0] + 5, bas[1] + 56], [bas[0] + 12, bas[1] + 48]]} t={t} tohum={ad} g={damla} boy={30} />
       </g>
+      {sirt ? kollar : null}
     </g>
   );
 };

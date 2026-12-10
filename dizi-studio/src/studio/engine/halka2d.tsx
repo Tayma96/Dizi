@@ -10,8 +10,8 @@
 import React from "react";
 import { random } from "remotion";
 import { KuyuKiz, KuyuBacak, KUYU_RENK } from "./kuyukiz2d";
-import { kf1, type Prm } from "./anahtar";
-import { YAN_TV, yanP } from "../sets/market724yan";
+import { kf, kf1, type Prm } from "./anahtar";
+import { YAN_TV, yanP, yanKamKonum, yanKamYon } from "../sets/market724yan";
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
@@ -111,6 +111,7 @@ const duzlem = (o: V3, u: V3, v: V3) => {
 export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number } | null => {
   const q = p.kuyuKiz as Prm | undefined;
   if (!q) return null;
+  if (q.ayakta && kf1(q.ayakta, tg, 0) > 0.5) return kuyuAyakta(q, tg);
   const cik = cl(kf1(q.cik, tg, 0)), dus = cl(kf1(q.dus, tg, 0));
   if (cik <= 0.001 && dus <= 0.001) return null;
   const { X0, X1, Y0, Z } = YAN_TV;
@@ -186,3 +187,53 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   return { n: <svg key="kuyuKiz" viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{parca}</svg>, X: Xd, Z: Zd };
 };
 
+
+/** B17 P2 (GENEL): ayakta / doğrulan / yürüyen kuyu kızı, yan dünyasında. p.kuyuKiz içinde:
+ *   ayakta [[T,0/1]] (1: bu dal çizilir; yat/çıkış dalı yerine), ayakW [[T,X,Z]] (ayak ortası), yon [[T,yaw°]] (yüzünün baktığı yön, dünya: 0 = +X, 90 = +Z):
+ *   kameraya göre ön/arka kendiliğinden seçilir (yüz kameradan uzaksa sırt), kalk [[T,0..1]], adim [[T,evre]] (sürekli artan evre; adım döngüsü),
+ *   parmakUcu, kir, egik, kolR, kolL, goz, gozS, sacAc, boyun, cene [[T,v]] (bkz. kuyukiz2d Ayak),
+ *   iz [[T,X,Z,yaw]] ıslak ayak izleri (T anında belirir, izOmur sn'de kurur), golge [aci°, boy_m, guc] zemindeki gölgenin yönü (ışığa ters olmak zorunda değil: "yanlış yön").
+ *   Çizim kameraya dönük düzlemdedir (yerel 1 birim = 1 cm): kamera ona doğru yürüyorsa ön, uzaklaşıyorsa sırt. */
+const kuyuAyakta = (q: Prm, tg: number): { n: React.ReactNode; X: number; Z: number } => {
+  const [X, Z] = kf(q.ayakW, tg, [0, 1.6]);
+  const yaw = kf1(q.yon, tg, -90);
+  const { sag } = yanKamYon();
+  const kam = yanKamKonum();
+  const yr = (yaw * Math.PI) / 180;
+  const sirt = Math.cos(yr) * (kam.x - X) + Math.sin(yr) * (kam.z - Z) < 0;
+  const parca: React.ReactNode[] = [];
+  // ıslak ayak izleri (zemin düzlemi): parlak, kenarı koyu; zamanla kurur
+  const omur = (q.izOmur as number | undefined) ?? 6;
+  for (const [i, iz] of ((q.iz ?? []) as number[][]).entries()) {
+    const [ti, ix, iz2, iy] = iz;
+    if (tg < ti) continue;
+    const a = cl(1 - (tg - ti) / omur) * cl((tg - ti) / 0.08);
+    if (a < 0.02) continue;
+    const r = ((iy ?? 0) * Math.PI) / 180;
+    parca.push(<g key={`iz${i}`} transform={duzlem([ix, 0.004, iz2], [Math.cos(r), 0, Math.sin(r)], [-Math.sin(r), 0, Math.cos(r)])} opacity={a}>
+      <path d="M-11,-3.6 Q-12,0 -10,3.4 Q0,4.6 9,3.6 Q12.5,0 9,-3.8 Q0,-4.4 -11,-3.6 Z" fill="#1a2228" opacity={0.42} />
+      <path d="M-8,-2 Q0,-3 7,-2" stroke="#d6e2ea" strokeWidth={0.9} fill="none" opacity={0.5} />
+      {[-2.6, -1, 0.6, 2.1, 3.3].map((y, j) => <ellipse key={j} cx={13.4 - Math.abs(j - 1.5) * 0.7} cy={y} rx={1.1} ry={0.9} fill="#1a2228" opacity={0.4} />)}
+    </g>);
+  }
+  // zemindeki gölge: belirtilen yöne uzanan yumuşak koyu leke
+  if (q.golge) {
+    const [ga, gb, gg] = q.golge as number[];
+    const r = (ga * Math.PI) / 180;
+    parca.push(<g key="golge" transform={duzlem([X, 0.003, Z], [Math.cos(r), 0, Math.sin(r)], [-Math.sin(r), 0, Math.cos(r)])} opacity={gg ?? 0.45}>
+      <defs><linearGradient id="kaGolge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.85} /><stop offset="1" stopColor="#000" stopOpacity={0} /></linearGradient></defs>
+      <path d={`M0,-14 Q${gb * 50},-22 ${gb * 100},-10 L${gb * 100},10 Q${gb * 50},22 0,14 Z`} fill="url(#kaGolge)" />
+    </g>);
+  }
+  const v = (k: string, d: number) => kf1(q[k], tg, d);
+  // kamera onun içindeyse (onun bakış açısı / POV) çizilmez; düzlem yaklaşımı kameranın yüksekliğinde kurulur (yakın planda baş doğru yerde)
+  const dCam = (kam.x - X) * yanKamYon().ileri[0] * -1 + (kam.z - Z) * yanKamYon().ileri[2] * -1;
+  const Yc = cl(kam.y, 0.15, 1.45);
+  if (dCam > 0.16) parca.push(
+    <g key="ayakta" transform={`${duzlem([X, Yc, Z], sag, [0, -1, 0])} translate(0 ${(Yc * 100).toFixed(1)})`}>
+      <KuyuKiz poz="ayak" t={tg} adim={v("adim", 0) % 1} kalk={v("kalk", 1)} sirt={sirt} parmakUcu={v("parmakUcu", 0)} kir={v("kir", 0)} egik={v("egik", 8)}
+        kolR={v("kolR", 0)} kolL={v("kolL", 0)} goz={v("goz", 0)} gozS={v("gozS", 1)} sacAc={v("sacAc", 0)} boyun={v("boyun", 0)} cene={v("cene", 0)} damla={1} ad="kka" />
+    </g>,
+  );
+  return { n: <svg key="kuyuKizA" viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{parca}</svg>, X, Z };
+};

@@ -47,6 +47,8 @@ export const yanP = (X: number, Y: number, Z: number): P2 => {
 export const yanD = (X: number, Z: number, Y = 1.0) => Math.max(0.12, kamU(X, Y, Z)[2]);
 /** B10: o anki kamera konumu */
 export const yanKamKonum = () => ({ ...CAM });
+/** B17 P2: kameranın yatay sağ ve ileri birim vektörleri (dünya): kameraya dönük düzlem (billboard) ve ön/arka seçimi için */
+export const yanKamYon = (): { sag: [number, number, number]; ileri: [number, number, number] } => ({ sag: [CS, 0, -SN], ileri: [SN, 0, CS] });
 /** odak uzaklığı (px): ölçek hesapları için */
 export const yanF = () => F;
 /** karakter işareti: ayak noktası + rig boyu (göz hizası ~ boy·0.93 m) */

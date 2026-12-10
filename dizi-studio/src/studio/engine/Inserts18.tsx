@@ -516,7 +516,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       }
       return false;
     };
-    const liste: { n: React.ReactNode; d: number; arka: boolean }[] = [];
+    const liste: { n: React.ReactNode; d: number; arka: boolean; zW?: number }[] = [];
     const ekle = (ad: string, k: KarCiz | null, filt?: string) => {
       const q = K[ad] as Prm | undefined;
       if (!k || !q?.yerW) return;
@@ -536,16 +536,20 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         if (Array.isArray(o.dolgu)) isk.dolgu = kf1(o.dolgu, tg, 0.4);
         kn = <><Aydinlat isik={isk as KarakterIsik} merkez={[mx, my]} boy={sz} t={tg}>{k.govde}</Aydinlat>{k.on ? <Aydinlat isik={isk as KarakterIsik} merkez={[mx, my]} boy={sz} t={tg}>{k.on}</Aydinlat> : null}</>;
       }
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0), arka: tezArkasi(X, Z) });
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0), arka: tezArkasi(X, Z), zW: Z });
     };
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
     { const yd = yaratikDugum(p, tg); if (yd) liste.push({ n: yd.n, d: yanD(yd.X, yd.Z), arka: tezArkasi(yd.X, yd.Z) }); }
-    { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z) }); }
+    { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z), zW: kd.Z }); }
     for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
     { const cn = cantaTasinan(p, tg); if (cn) liste.push({ n: <SVG key="cantaT"><CantaW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(cn.X, cn.Z) - 0.03, arka: tezArkasi(cn.X, cn.Z) }); }
     { const ct = cesetTasinan(p, tg); if (ct) liste.push({ n: <SVG key="cesetT"><CesetW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(ct.X, ct.Z, 0.5) + 0.05, arka: tezArkasi(ct.X, ct.Z) }); }
+    // B17 P2 (genel): kamera tezgâhın üstündeyken (omuz üstü) tezgâh arkasındaki yakın karakter "arka" sayılır; ondan daha uzaktaki
+    // tezgâh arkası karakter de arka listesine girmeli, yoksa uzaktaki yakındakinin üstüne çizilir
+    const dArkaMin = Math.min(99, ...liste.filter((c) => c.arka).map((c) => c.d));
+    for (const c of liste) if (!c.arka && c.zW !== undefined && c.zW > 0.66 && c.d > dArkaMin) c.arka = true;
     const arka = liste.filter((c) => c.arka).sort((a, b) => b.d - a.d), on = liste.filter((c) => !c.arka).sort((a, b) => b.d - a.d);
     const sirt = p.sirtEceW && aralik(p.sirtEceAra, tg) ? kf(p.sirtEceW, tg, [0, 0, 0, 0.12]) : null;
     sahne = (

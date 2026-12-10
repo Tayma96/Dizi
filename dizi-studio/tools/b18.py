@@ -629,7 +629,7 @@ SFX.append(E(T["OTO"], "efekt/korku_drone", 0.1, sure=R3(T["SUS"] - T["OTO"]), z
 SFX.append(E(T["KADIN"], "efekt/b12s_kut", 0.55))
 # 3: sessizlik — kısık ekran cızıltısı, tek damla, ıslak çıkış, ters nefes, kalp
 SFX.append(E(T["SUS"] + 0.1, "ekran_vizilti", 0.25))
-SFX.append(E(T["CEV"] + 1.2, "damla1", 0.35))
+SFX.append(E(T["CEV"] + 1.2, "gdamla1", 0.35))
 SFX.append(E(T["CEV"], "efekt/b10_sap", 0.12)); SFX.append(E(T["CEV"] + 0.45, "efekt/b10_sap", 0.1)); SFX.append(E(T["CEV"] + 0.8, "efekt/b10_sap", 0.14))
 SFX.append(E(T["CEV"] + 0.72, "floresan_son", 0.22))
 SFX.append(E(T["SU"] - 0.1, "efekt/korku_drone", 0.18, kirp=2.0, sure=R3(T["CEK"] - T["SU"] + 0.1), zarf=[[0, 0], [0.8, 1], [R3(T["CEK"] - T["SU"]), 1], [R3(T["CEK"] - T["SU"] + 0.1), 0]]))
@@ -662,7 +662,7 @@ for t in SONDUR:
     SFX.append(E(t - 0.04, "floresan_son", 0.4))
 SFX.append(E(T["SONDUR"][5] + 0.2, "efekt/korku_drone", 0.16, sure=R3(T["DUS"] - T["SONDUR"][5]), zarf=[[0, 0], [1.5, 1], [R3(T["DUS"] - T["SONDUR"][5] - 0.4), 1.3], [R3(T["DUS"] - T["SONDUR"][5]), 0]]))
 for i, t in enumerate(DAM):
-    SFX.append(E(t + 0.42, f"damla{i % 4}", 0.42 if t < T["C5d"] else 0.28))
+    SFX.append(E(t + 0.42, f"gdamla{i % 4}", 0.42 if t < T["C5d"] else 0.28))
 for a, b in CIZ:
     SFX.append(E(a, "efekt/parazit", 0.2, sure=0.22))
 SFX.append(E(T["CIK0"] + 0.3, "gicir_cerceve", 0.3)); SFX.append(E(T["CIK0"] + 3.0, "gicir_cerceve", 0.25))
