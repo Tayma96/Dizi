@@ -3,6 +3,7 @@ import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { Brow, EMOTION_FACE, Eye, Mouth, OUT, yuzKaristir } from "./face";
 import { GESTURES, type FullArm } from "./gestures";
 import { HairBack, HairFront } from "./hair";
+import { Rakun } from "./rakun";
 import type { Look, MouthCue, Pose, Prop, Viseme } from "./types";
 import { KoruyucuBas, KoruyucuGovde, KoruyucuBacak } from "./koruyucu";
 import { TekinsizBas, TekinsizGovde } from "./tekinsiz";
@@ -2152,6 +2153,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           ) : null}
         </g>
         <g transform={bodyT}>
+          {(pose.omuzRakun ?? (look.omuzRakun ? 1 : 0)) > 0.5 ? <Rakun x={296} y={354} s={0.8} frame={frame} durus="omuz" bak={pose.rakunBak ?? -0.3} uid={`${uid}rk`} /> : null}
           <g transform={headT}>
             <Head />
             {pose.sirt && !look.koruyucu ? <SirtBas look={look} skin={skin} /> : null}

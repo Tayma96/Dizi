@@ -206,6 +206,8 @@ export type Look = {
   keskinCene?: boolean;
   /** B18 (GENEL): belirgin dudak yayı (üst dudakta yay çizgisi + alt dudak parlaması) */
   dudakYay?: boolean;
+  /** omuzda rakun (B18): karakterin (ekranın sağındaki) omzuna tünemiş rakun; pose.omuzRakun ile çekim çekim açılıp kapanır */
+  omuzRakun?: boolean;
   /** göğüste kalın altın/gümüş Küba zinciri rengi (tişört vb. üstünde) */
   zincirKalin?: string;
   /** zarif/manken yüz: uzun kıvrık kirpikler, ince kanatlı eyeliner, kalın üst kapak çizgisi */
@@ -480,6 +482,9 @@ export type Pose = {
   agizPara?: number;
   /** B17 P4 (GENEL): sakız balonu boyu 0..1 (dudaklar büzülür, pembe balon büyür) ve patlama evresi 0..1 (dudaklara yapışan parçalar geri çekilir) */
   sakizBalon?: number;
+  /** omuzdaki rakun görünür mü (0/1; verilmezse look.omuzRakun) ve bakışı (-1..1) */
+  omuzRakun?: number;
+  rakunBak?: number;
   sakizPatla?: number;
   /** 7/24 B8: göz başına kısma [sol, sağ] 0..1 (1 = şüpheyle kısılmış) */
   gozKis?: [number, number];

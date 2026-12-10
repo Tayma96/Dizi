@@ -3449,5 +3449,42 @@
   "kasRenk": "#1c1410",
   "genisBurun": true,
   "yuzSekli": "dolgun"
+ },
+ {
+  "id": "gozluk724_rakun",
+  "name": "Yeni Gözlüklü",
+  "role": "gozluk724, omzunda rakunla",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#eec6a6",
+  "skinShade": "#d9a884",
+  "iris": "#3a2416",
+  "hair": {
+   "style": "geriTarama",
+   "color": "#2a1e17",
+   "shade": "#120c08"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#1d1d20",
+   "topShade": "#0e0e10",
+   "bottom": "#1a1a1c",
+   "shoes": "#f0efec"
+  },
+  "facialHair": "dolgunSakal",
+  "sakalRenk": "#1f1611",
+  "glasses": "#a08a66",
+  "kalinKas": true,
+  "agirKapak": true,
+  "blush": false,
+  "dolgunDudak": true,
+  "gozlukStil": "yuvarlak",
+  "zincirKalin": "#e0b84a",
+  "kasRenk": "#1c1410",
+  "genisBurun": true,
+  "yuzSekli": "dolgun",
+  "omuzRakun": true
  }
 ]
