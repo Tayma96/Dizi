@@ -352,6 +352,46 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         </g>
       );
     }
+    case "daginikPerma": {
+      // dış silüet: elips üstünde dışa taşan bukleler; iç kenar: alına düşen bukle perçemler (ortada küçük ayrım)
+      const cx = 200 + dx, cy = 134, rx = 110, ry = 104;
+      const nB = 13;
+      const a0 = (200 * Math.PI) / 180, a1 = (-20 * Math.PI) / 180;
+      const pt = (a: number, k = 1): [number, number] => [cx + Math.cos(a) * rx * k, cy - Math.sin(a) * ry * k * (Math.sin(a) > 0 ? 1 : 0.9)];
+      let d = "";
+      for (let i = 0; i <= nB; i++) {
+        const a = a0 + ((a1 - a0) * i) / nB;
+        const [x, y] = pt(a);
+        if (i === 0) { d += `M ${x.toFixed(1)} ${(y + 70).toFixed(1)} L ${x.toFixed(1)} ${y.toFixed(1)}`; continue; }
+        const am = a0 + ((a1 - a0) * (i - 0.5)) / nB;
+        const [qx, qy] = pt(am, 1.13 + 0.04 * Math.sin(i * 2.3));
+        d += ` Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      const [ex, ey] = pt(a1);
+      d += ` L ${ex.toFixed(1)} ${(ey + 70).toFixed(1)}`;
+      // iç kenar (sağdan sola): yan tutamın yuvarlak ucu, sonra alına düşen U biçimli bukle perçemler (ortada küçük ayrım), sol yan tutam
+      const D: [number, number][] = [[270, 150], [248, 132], [226, 124], [202, 108], [178, 124], [156, 132], [134, 150]];
+      const alt = [170, 160, 154, 154, 160, 170];
+      const f = (x: number) => (x + dx).toFixed(1);
+      d += ` C ${f(ex - 7)} 246 ${f(ex - 21)} 242 ${f(ex - 23)} 226 Q ${f(ex - 19)} 188 ${f(D[0][0])} ${D[0][1]}`;
+      for (let i = 0; i < D.length - 1; i++) {
+        const [xa] = D[i], [xb, yb] = D[i + 1];
+        d += ` C ${f(xa - 1)} ${alt[i] + 4} ${f(xb + 1)} ${alt[i] + 4} ${f(xb)} ${yb}`;
+      }
+      const sx = 2 * 200 - ex;
+      d += ` Q ${f(sx + 19)} 188 ${f(sx + 23)} 226 C ${f(sx + 21)} 242 ${f(sx + 7)} 246 ${f(sx)} ${(pt(a0)[1] + 70).toFixed(1)} Z`;
+      // bukle dokusu: dağınık C kıvrımları
+      const kivrim: [number, number, number][] = [[150, 72, 1], [184, 58, -1], [222, 56, 1], [256, 70, -1], [284, 100, 1], [118, 100, -1], [134, 132, 1], [170, 100, -1], [206, 86, 1], [242, 98, -1], [270, 130, 1], [292, 160, -1], [110, 160, 1], [196, 118, -1], [232, 128, 1], [158, 124, -1]];
+      return (
+        <g>
+          <path d={d} {...p} />
+          {kivrim.map(([x, y, m], i) => (
+            <path key={i} d={`M ${x - 9 * m + dx} ${y + 4} C ${x - 10 * m + dx} ${y - 8} ${x + 8 * m + dx} ${y - 10} ${x + 9 * m + dx} ${y} C ${x + 10 * m + dx} ${y + 8} ${x + dx} ${y + 10} ${x - 2 * m + dx} ${y + 4}`} stroke={shade} strokeWidth={3} fill="none" strokeLinecap="round" />
+          ))}
+          {[[176, 64], [236, 62], [128, 112], [276, 108]].map(([x, y], i) => <path key={`p${i}`} d={`M ${x - 12 + dx} ${y + 4} Q ${x + dx} ${y - 8} ${x + 12 + dx} ${y + 2}`} stroke="#6e5e58" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.45} />)}
+        </g>
+      );
+    }
     case "kabarikAyrik": {
       const hl = "#6e5e58";
       const kanat = (m: number) => {
