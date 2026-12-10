@@ -352,6 +352,37 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         </g>
       );
     }
+    case "islakPercem": {
+      const f = (x: number) => (x + dx).toFixed(1);
+      // perçem: [uç x, uç y] (aşağı sivri ıslak tutam) ve aralarındaki kök [x, y]
+      const uc: [number, number][] = [[268, 176], [250, 188], [233, 170], [218, 194], [206, 160], [195, 176], [181, 196], [165, 176], [149, 190], [132, 172]];
+      const kok: [number, number][] = [[258, 140], [241, 136], [226, 130], [212, 126], [201, 116], [188, 126], [173, 132], [157, 138], [140, 146]];
+      let d = `M ${f(112)} 202 Q ${f(100)} 196 ${f(84)} 188 Q ${f(98)} 180 ${f(104)} 170 Q ${f(96)} 164 ${f(80)} 156 Q ${f(98)} 148 ${f(104)} 136 C ${f(100)} 82 ${f(148)} 58 ${f(200)} 56 C ${f(252)} 58 ${f(300)} 82 ${f(296)} 136 Q ${f(302)} 148 ${f(320)} 156 Q ${f(304)} 164 ${f(296)} 170 Q ${f(302)} 180 ${f(316)} 188 Q ${f(300)} 196 ${f(288)} 202`;
+      d += ` Q ${f(282)} 186 ${f(278)} 164`;
+      uc.forEach(([x, y], i) => {
+        d += ` Q ${f(x + 3)} ${y - 18} ${f(x)} ${y}`;
+        const k = kok[i];
+        if (k) d += ` Q ${f(x - 3)} ${y - 22} ${f(k[0])} ${k[1]}`;
+      });
+      d += ` Q ${f(124)} 160 ${f(122)} 168 Q ${f(118)} 186 ${f(112)} 202 Z`;
+      const isl = "#8c96b4";
+      return (
+        <g>
+          <path d={d} {...p} />
+          {/* tutam çizgileri: tepeden uçlara */}
+          {uc.map(([x, y], i) => (
+            <path key={i} d={`M ${f(200 + (x - 200) * 0.55)} ${74 + (i % 3) * 6} Q ${f(200 + (x - 200) * 0.85)} ${(y + 74) / 2} ${f(x)} ${y - 6}`} stroke={shade} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+          ))}
+          {[[104, 150], [296, 150], [110, 184], [290, 184]].map(([x, y], i) => (
+            <path key={`y${i}`} d={`M ${f(x + (x < 200 ? 14 : -14))} ${y - 30} Q ${f(x + (x < 200 ? 6 : -6))} ${y - 10} ${f(x + (x < 200 ? -12 : 12))} ${y + 2}`} stroke={shade} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+          ))}
+          {/* ıslak parlaklık: ince açık çizgiler */}
+          {[[230, 64, 250, 120], [176, 66, 160, 124], [262, 84, 274, 132], [140, 86, 126, 128], [212, 90, 222, 150], [190, 92, 184, 140]].map(([x1, y1, x2, y2], i) => (
+            <path key={`p${i}`} d={`M ${f(x1)} ${y1} Q ${f((x1 + x2) / 2 + (i % 2 ? -4 : 4))} ${(y1 + y2) / 2} ${f(x2)} ${y2}`} stroke={isl} strokeWidth={i < 2 ? 3.5 : 2} fill="none" strokeLinecap="round" opacity={0.55} />
+          ))}
+        </g>
+      );
+    }
     case "daginikPerma": {
       // dış silüet: elips üstünde dışa taşan bukleler; iç kenar: alına düşen bukle perçemler (ortada küçük ayrım)
       const cx = 200 + dx, cy = 134, rx = 110, ry = 104;

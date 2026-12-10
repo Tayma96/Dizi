@@ -30,7 +30,9 @@ export type HairStyle =
   /** B18 (GENEL): ayrımdan yukarı kalkıp iki yana kanat gibi dökülen hacimli saç: tepe yüksek ve parlak, alın ortada ters V açıklık, uçlar elmacıkta yüze doğru kıvrılır, kulaklar örtülür */
   | "kabarikAyrik"
   /** B18 (GENEL): dağınık perma: hacimli kıvırcık-dalgalı kütle (tırtıklı bukle silüeti), alına düşen dağınık bukle perçemler (ortada hafif ayrım), kulakları örter */
-  | "daginikPerma";
+  | "daginikPerma"
+  /** B18 (GENEL): ıslak görünümlü düz, parça parça saç: alına göz hizasına kadar düşen sivri ıslak perçemler (ortada hafif aralık), yanlarda dışa kalkan tutamlar, parlak ıslak çizgiler */
+  | "islakPercem";
 
 export type Outfit =
   | "tshirt"
