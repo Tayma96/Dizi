@@ -64,10 +64,10 @@ export const EMOTION_FACE: Record<Emotion, FaceParams> = {
   zorGulumse: { browInner: 17, browOuter: 4, browLift: -9, eyeOpen: 1.12, eyeSmile: false, pupil: 0.55, mouth: "grin", blush: 0.1 },
   mahcup: { browInner: 19, browOuter: -7, browLift: -5, eyeOpen: 0.92, eyeSmile: false, pupil: 1.05, mouth: "isir", blush: 1.25 },
   /** B17 P2 (GENEL): GERÇEK korku (üzgün değil): kaşlar YUKARI, düz ve iç uçları toplanmış; göz akı irisin üstünde; dudaklar kapalı ama yana gergin */
-  korkuGercek: { browInner: 15, browOuter: 6, browLift: -6, eyeOpen: 1.16, eyeSmile: false, pupil: 0.62, mouth: "korkuKapali", blush: 0, sklera: 0.55, kasDuz: 0.65, kasIc: 4, alin: 0.6, gergin: 0.5 },
+  korkuGercek: { browInner: 12, browOuter: 4, browLift: -5, eyeOpen: 1.1, eyeSmile: false, pupil: 0.72, mouth: "korkuKapali", blush: 0, sklera: 0.35, kasDuz: 0.55, kasIc: 3, alin: 0.4, gergin: 0.3 },
   /** B17 P2 (GENEL): GERÇEK dehşet (donmuş, çığlık değil): kaşlar en yukarıda ve ortada birleşik, kapaklar sonuna kadar açık,
    *  göz akı irisin üstünde, göz bebekleri iğne ucu; ağız yarı açık, dudaklar yana çekik ve gergin; boyun kirişleri, omuzlar kalkık */
-  dehsetGercek: { browInner: 19, browOuter: 9, browLift: -10, eyeOpen: 1.3, eyeSmile: false, pupil: 0.4, mouth: "korku", blush: 0, sklera: 1, kasDuz: 0.8, kasIc: 6, alin: 1, gergin: 1 },
+  dehsetGercek: { browInner: 16, browOuter: 6, browLift: -7, eyeOpen: 1.2, eyeSmile: false, pupil: 0.55, mouth: "korku", blush: 0, sklera: 0.7, kasDuz: 0.7, kasIc: 4.5, alin: 0.7, gergin: 0.7 },
   igrenmis: { browInner: -8, browOuter: -2, browLift: 4, eyeOpen: 0.55, eyeSmile: false, pupil: 1, mouth: "wavy", blush: 0.3 },
 };
 
@@ -371,18 +371,18 @@ const MouthIc: React.FC<{ viseme: Viseme | null; rest: FaceParams["mouth"]; cx: 
       // üst dişlerin kenarı + alt dişler; köşeler aşağıda (gülme gibi kase biçimi DEĞİL)
       return (
         <g>
-          <path d={`M ${cx - 26} ${cy + 6} Q ${cx - 14} ${cy - 1} ${cx} ${cy - 1} Q ${cx + 14} ${cy - 1} ${cx + 26} ${cy + 6} L ${cx + 19} ${cy + 16} Q ${cx} ${cy + 20} ${cx - 19} ${cy + 16} Z`} fill={inside} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
-          <path d={`M ${cx - 17} ${cy + 1.5} Q ${cx} ${cy + 0.5} ${cx + 17} ${cy + 1.5} L ${cx + 15} ${cy + 5} Q ${cx} ${cy + 4} ${cx - 15} ${cy + 5} Z`} fill={teeth} />
-          <path d={`M ${cx - 15} ${cy + 15.5} Q ${cx} ${cy + 14} ${cx + 15} ${cy + 15.5} L ${cx + 13} ${cy + 17.5} Q ${cx} ${cy + 16.5} ${cx - 13} ${cy + 17.5} Z`} fill={teeth} opacity={0.85} />
-          <path d={`M ${cx - 17} ${cy + 26} Q ${cx} ${cy + 29} ${cx + 17} ${cy + 26}`} fill="none" stroke={lip} strokeWidth={2.4} opacity={0.45} strokeLinecap="round" />
-          <path d={`M ${cx - 30} ${cy + 3} q -3 6 -1 12 M ${cx + 30} ${cy + 3} q 3 6 1 12`} fill="none" stroke={OUT} strokeWidth={2} opacity={0.3} strokeLinecap="round" />
+          <path d={`M ${cx - 19} ${cy + 4} Q ${cx - 10} ${cy} ${cx} ${cy} Q ${cx + 10} ${cy} ${cx + 19} ${cy + 4} L ${cx + 14} ${cy + 10} Q ${cx} ${cy + 13} ${cx - 14} ${cy + 10} Z`} fill={inside} stroke={OUT} strokeWidth={3.6} strokeLinejoin="round" />
+          <path d={`M ${cx - 12} ${cy + 1.5} Q ${cx} ${cy + 0.8} ${cx + 12} ${cy + 1.5} L ${cx + 11} ${cy + 4} Q ${cx} ${cy + 3.4} ${cx - 11} ${cy + 4} Z`} fill={teeth} opacity={0.9} />
+          <path d={`M ${cx - 12} ${cy + 19} Q ${cx} ${cy + 21} ${cx + 12} ${cy + 19}`} fill="none" stroke={lip} strokeWidth={2.2} opacity={0.4} strokeLinecap="round" />
+          <path d={`M ${cx - 22} ${cy + 2} q -2 5 -1 9 M ${cx + 22} ${cy + 2} q 2 5 1 9`} fill="none" stroke={OUT} strokeWidth={1.6} opacity={0.22} strokeLinecap="round" />
         </g>
       );
     case "korkuKapali":
       // B17 P2: korku, ağız kapalı: dudaklar birbirine bastırılmış, yana gergin; köşeler aşağı-yana çekik (üzgün kemer DEĞİL, düz gergin çizgi)
       return (
         <g>
-          <path d={`M ${cx - 22} ${cy + 5} Q ${cx - 12} ${cy + 1} ${cx} ${cy + 1.5} Q ${cx + 12} ${cy + 1} ${cx + 22} ${cy + 5}`} {...stroke} strokeWidth={4.2} />
+          <path d={`M ${cx - 11} ${cy + 2.2} Q ${cx} ${cy + 0.6} ${cx + 11} ${cy + 2.2} Q ${cx} ${cy + 4.6} ${cx - 11} ${cy + 2.2} Z`} fill={inside} opacity={0.85} />
+          <path d={`M ${cx - 20} ${cy + 4} Q ${cx - 11} ${cy + 1} ${cx} ${cy + 1.2} Q ${cx + 11} ${cy + 1} ${cx + 20} ${cy + 4}`} {...stroke} strokeWidth={3.8} />
           <path d={`M ${cx - 12} ${cy + 8} Q ${cx} ${cy + 10} ${cx + 12} ${cy + 8}`} fill="none" stroke={lip} strokeWidth={2.4} opacity={0.5} strokeLinecap="round" />
           <path d={`M ${cx - 25} ${cy + 3} q -2 4 0 8 M ${cx + 25} ${cy + 3} q 2 4 0 8`} fill="none" stroke={OUT} strokeWidth={1.8} opacity={0.28} strokeLinecap="round" />
         </g>

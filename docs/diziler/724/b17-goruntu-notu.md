@@ -197,3 +197,70 @@ Kullanıcı metni aynen uygulandı: Samara doğrulur, saçları yüzünün önü
 - S8'de (Samara'nın bakışı, orta plan) tezgâhın kırmızı kenarı sol altta büyük bir leke gibi.
 - S2'de yerdeki Samara'nın saçı P1'deki gibi dağınık; P1 sürekliliği için korundu.
 - Gözyaşı (`tears`) çizimi mavi çizgi; 0,32'ye kısıldı ama hâlâ çizgisel.
+
+# PARÇA 2 v2 (10 Aralık 2026): kullanıcı düzeltmesi, baştan kuruldu (geçerli; yukarıdaki P2 notu tarihçe)
+Kullanıcı: "Ece neden 16. Bölümdeki Ece değil? … tepkiler, duygular, hisler … animasyonlar yok, hareketler tuhaf, her şeyiyle aşırı baştan savma." Ek not: "Ağız senkronlarını ve yüz ifadelerini unutma, çok abartı yüz ifadeleri de olmasın."
+İçerik aynen korundu: kullanıcı metni ve doruk seçeneği 2. Süre 27,4 sn, 15 plan, her 2-3 sn'de bir korku vuruşu, komedi yok.
+
+## Ece (P1 + P2)
+- `ece_sivil` yerine B16'daki `ece_crop_etek` kullanıldı; `lookEk` B16 ile birebir (gozAltiYok, allikK 0.6, temizGovde), saç ve makyaj aynı.
+- P1'deki POV kolu çıplak tenli (`OnKol kol="ten"`), oje kaldırıldı (B16'da yoktu). Çıplak kolda belde duran el tuhaf göründüğü için işaret eden el telefonun üstüne alındı.
+
+## Düzeltilen sorunlar
+- **Ece hüzünlü görünüyordu.** Yeni ölçülü korku ifadesi eklendi:
+  - kaşların iç uçları kalkık ve çatık, kemer düz;
+  - gözler biraz fazla açık, irisin üstünde ince göz akı, bebek küçük;
+  - dudaklar hafif aralık ve gergin.
+  - Doruktaki `dehsetGercek` ağzı da küçük tutuldu: yalnız üst diş kenarı görünür, kocaman ağız yok.
+- **Donuk pozlar.** Her planda şunlar var: kesik nefes (`nefesKesik`), baş ve gövde titremesi (`titre`), kalkık omuz (`omuzKalk`). Duygu değişimleri 0,35 sn harmanla geçiyor.
+- **Mavi çizgi gözyaşı.** Yerine `yasGercek` geldi: kapakta ıslak parıltı, yaş arttıkça yanakta ince parlak iz.
+- **Samara Ece'nin arkasında küçüktü.**
+  - Omuz üstü planlar `hareket.yan_ots()` ile kuruldu: Ece kadraj kenarında, Samara kadrajın en az 1/3'ü ve her kesmede daha yakın.
+  - Aradaki mesafe 0,5 m'nin altına inince plan Ece'nin POV'una geçiyor.
+- **Tezgâhın kırmızı kenarı leke gibi okunuyordu.** S6 ve S8'de kamera yüksekliği artırıldı, kenar kadraj dışına çıktı.
+- **Pozdan poza atlama.**
+  - Samara'nın kalkışı kesik ama ara pozlu: hazırlık çöküşü, 0,17 sn geçiş, aşma, yerleşme.
+  - Yürüyüşü gerçek adımlı: ağırlık aktarımı, sarkık ve ters salınan kollar, dizin itip kaldırdığı gecelik, adımlar arasında duraksama.
+  - Ece'nin geri adımları gerçek yürüyüş.
+
+## Doğaçlamalar [D]
+- [D] Çatlama sesine tepki gözlerden başlıyor: gülme → gülümseme → nötr → korku. Önce gözler açılıyor, sonra ağız, en son el ağızdan iniyor.
+- [D] 3b: kalkışın sonunda saç arasından tek gözün yakın planı.
+- [D] 5b: yer hizasında ayak inserti. Çıplak, ıslak ayaklar parmak ucunda adım adım geliyor, arkalarında ıslak izler parlıyor.
+- [D] Sırt tezgâha çarpınca gövde sarsılıyor, kesik bir soluk alıyor, sağ el arkadan tezgâhı kavrıyor, omzunun üstünden kaçış arıyor, sonra geri dönüyor.
+- [D] Işık dönünce Ece'nin gözleri doluyor, nefesini tutuyor, dudağı titriyor.
+- [D] S9'da kamera Ece'nin gözü: Samara dibinde, başını yatırıyor.
+- [D] S11 ters açı (Samara'nın gözünden):
+  - Ece doğrudan kameraya bakıyor, telefonu göğsüne bastırıyor, sağ eli arkada tezgâhta;
+  - korku dehşete dönüyor, gözyaşları yanağa iniyor;
+  - dorukta göz kırpmıyor.
+- [D] "Ahh, belimm!" (P1): Samara'nın yüzü saçın altında olduğu için inleme sırtına geçiyor; her hecede gövde kabarıyor (manifest ağız işaretlerinden).
+
+## Motor (genel modül)
+- **Rig (`face.tsx`):**
+  - Yeni ifadeler: `korkuGercek`, `dehsetGercek`.
+  - Yüz parametreleri: `sklera`, `kasDuz`, `kasIc`, `alin`, `gergin`.
+  - Yeni ağızlar: `korku`, `korkuKapali`.
+  - Harmanlama için `yuzKaristir`.
+- **Rig (`Character.tsx`, pose alanları):** `duyguOnce/duyguK`, `nefesKesik`, `titre`, `omuzKalk`, `yasGercek`. Ayrıca alın kırışığı ve boyun kirişleri.
+- **Inserts16 `karakter()`:** `duyguGecis`, `titre`, `nefesKesik`, `omuzKalk`, `yasGercek`.
+- **`Sheets.tsx`:** Duygular sayfasına `duygular` (seçim) ve `buyuk` parametreleri.
+- **`telefonEl.tsx`:** `OnKol kol="ten"` (çıplak önkol).
+- **`kuyukiz2d.tsx`:**
+  - `yurK`: gerçek yürüyüş.
+  - Gecelik altında baldırlar.
+  - Anatomik ayaklar: bilek kemiği, beş parmak.
+  - `Yat` pozunda `agiz`: konuşma gövdeye geçer.
+- **`halka2d.tsx`:** `yurK`, `adim` türevinden otomatik geliyor; `yat` pozu `agiz` alıyor.
+- **`tools/hareket.py`:** `yan_ots()` (omuz üstü çözücü).
+
+## Kontrol kareleri (`dizi-studio/out/b18k2/`)
+- `duygu2.png`, `duygu3c.png`: Duygular sayfası.
+- `p1a.jpg`, `p1b.jpg`: P1, yeni Ece.
+- `p1agiz.jpg`: P1 ağız senkronu, 0,1 sn ardışık; V_06, P_04, P_05, B_01.
+- `p2a–p2g.jpg`: P2 plan denetimleri.
+- `p2yog.jpg`, `p2yog2.jpg`: her plandan 7 ardışık kare, 0,1 sn arayla.
+
+## Kalan riskler
+- Ece'nin sol kaşı B16'daki gibi kahkülün altında kalıyor; korku en çok sağ kaş ve gözlerden okunuyor.
+- Samara'nın yüzü kurgu gereği her zaman saçın altında; ağız senkronu yalnız TV'den çıkış planında (P_04) görünür.

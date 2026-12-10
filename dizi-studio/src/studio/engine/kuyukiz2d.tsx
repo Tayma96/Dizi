@@ -369,8 +369,9 @@ const Asil: React.FC<KuyuKizProps> = ({ t, kivR = 0.5, kivL = 0.5, bas: basK = 0
 };
 
 // ------------------------------------------------------------------------------- YÜZÜSTÜ YATIŞ (üstten, zemin düzlemi)
-const Yat: React.FC<KuyuKizProps> = ({ t, nefes = 1, kipir = 0, belEl = 0, ad = "ky" }) => {
-  const nf = 1 + 0.015 * nefes * Math.sin(t * 1.6);
+const Yat: React.FC<KuyuKizProps> = ({ t, nefes = 1, kipir = 0, belEl = 0, agiz = 0, ad = "ky" }) => {
+  // yüz saçın altında (görünmez): konuşma/inleme sesi gövdeye geçer: her hecede sırt kabarır (agiz 0..1, replik ağız işaretlerinden)
+  const nf = 1 + 0.015 * nefes * Math.sin(t * 1.6) + 0.06 * agiz;
   const tit = belEl > 0.02 && belEl < 0.98 ? Math.sin(t * 38) * 0.8 : belEl >= 0.98 ? Math.sin(t * 21) * 0.35 : 0;
   // sol el: yanda (82,-24) -> bele (112,-6)
   const eL: [number, number] = [83 + 29 * belEl, -24 + 14 * belEl + tit], dL: [number, number] = [56 + 30 * belEl, -28 - 6 * belEl];

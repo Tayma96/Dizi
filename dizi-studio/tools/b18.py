@@ -593,6 +593,7 @@ KUYU = {"cik": [[0, 0]], "sark": [[0, 0.5], [T["CIK0"] + 1.2, 0.5], [T["CIKB"], 
         "yer": [0.05, 1.62, 184], "kipir": [[0, 0], [T["PAT"] + 0.3, 0], [T["PAT"] + 0.45, 1], [T["PAT"] + 0.7, 0], [L["B_01"], 0], [L["B_01"] + 0.2, 0.6], [ve("B_01"), 0.3]],
         "kavrar": [[0, 0], [T["CIK0"] + 1.0, 0], [T["CIK0"] + 1.3, 1], [T["BEL"], 1], [T["KRAK"], 1.4]],
         "belEl": [[0, 0], [ws("B_01", 1) - 0.3, 0], [ws("B_01", 1) + 0.5, 1]], "nefes": [[0, 1]]}
+KUYU["agiz"] = [[0, 0]] + agiz_kf("B_01")      # "Ahh, belimm!": yüz saçın altında; inleme sırtta (hece başına kabarma)
 CIZ = []
 for dt, c in CIK:
     KUYU["cik"].append([R3(T["CIK0"] + dt), c])

@@ -300,3 +300,36 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
   - **POV planında karakter kendi düzleminin içinde kalır:** `kuyuAyakta` kameraya 0,16 m'den yakınsa çizilmez; düzlem kamera yüksekliğinde kurulur (yakın planda baş doğru yerde).
   - **Tezgâh üstünden omuz üstü:** yakındaki karakter tezgâhın arkasında sayılınca, ondan uzaktaki tezgâh arkası karakter de arka listeye girer (yoksa uzaktaki öne çizilir). Motor bunu `zW` ile kendisi yapar.
   - **"Işık söner" görünür olmalı:** floresan değeri tek başına sahneyi karartmaz; kısa `karart` (0,9-0,97) kullanılır.
+- **KALICI (B17 P2 v2, kullanıcı, 10 Aralık 2026: "Ece neden 16. Bölümdeki Ece değil? … tepkiler, duygular, hisler … animasyonlar yok, hareketler tuhaf, her şeyiyle aşırı baştan savma")**:
+  - **Kostüm sürekliliği:** karakter önceki bölümle birebir aynı kalır (cast id, `lookEk`, saç, makyaj).
+    - B16'nın Ece'si `ece_crop_etek` olarak geçer; `lookEk`: gozAltiYok, allikK 0.6, temizGovde.
+    - POV elleri de kostüme uyar. Crop üstle kol çıplaktır: `OnKol kol="ten"`. Önceki bölümde oje yoksa oje yok.
+    - Yeni parçadan önce önceki bölümün üretecindeki karakter tanımı kopyalanır, tahmin edilmez.
+  - **Donuk poz yok:** her karakter her karede canlıdır.
+    - Nefes alır; korkuda bu `nefesKesik` ile olur: 3 kesik soluk, titrek veriş.
+    - Göz kırpar; korkuda seyrek, dorukta hiç (`kirpmaz`).
+    - Mikro titrer: `titre` başta ve gövdede.
+    - Duygu değişimi `duyguGecis` (sn) ile harmanlanır, basamak gibi atlamaz.
+    - Sıra her zaman önce göz, sonra kaş/ağız, sonra baş.
+  - **Korku ifadesi gerçek dehşettir, üzüntü değil.** `korkuGercek` (gerilim) ve `dehsetGercek` (doruk) kullanılır:
+    - kaşlar yukarıda, iç uçlar kalkık ve birbirine çekik, kemer düzleşir;
+    - göz kapakları sonuna kadar açık, irisin üstünde göz akı (`sklera`), bebek küçük;
+    - ağız yarı açık ve gergin, yanlara gerili (`korku` / `korkuKapali`);
+    - alın kırışığı (`alin`), boyun kirişleri (`gergin`), omuzlar kalkık (`omuzKalk`).
+    - Eski `korkmus` ve `dehset` küçük ölçekte üzgün okunuyor; yakın planda kullanılmaz.
+  - **Gözyaşı mavi çizgi olmaz:** `yasGercek` kullanılır. Alt kapakta ıslak beyaz çizgi ve iç köşede parıltı olur; yaş arttıkça yanakta ince, parlak iz çıkar.
+  - **Geri adım gerçek yürüyüştür:** `yuru` aralığıyla ağırlık aktarılır, ayak kaymaz.
+    - Sırt engele çarpınca gövde sarsılır (egil darbesi) ve kesik nefes alınır.
+    - Eller arkaya, engele tutunur (`tut`); omzun üstünden kısa bir bakış atılır.
+  - **Yaratık yürüyüşü ara pozludur:**
+    - `KuyuKiz yurK` (ya da `adim` türevinden kendiliğinden) şunları üretir: ağırlık aktarımı, ters dönen omuz, sarkık ve ters salınan kollar.
+    - Öne çıkan ayak aşağı ve büyük, arka topuk kalkık; diz geceliği iter.
+    - Konum yalnız adım içinde ilerler; adımlar arasında 0,12 sn duraksama olur.
+    - Kalkış kesiktir ama arada ara poz vardır: hazırlık çöküşü, 0,17 sn geçiş, aşma, 0,28 sn yerleşme.
+  - **Yaratık omuz üstünde büyük ve tehditkârdır** (kadrajın en az 1/3'ü) ve her kesmede daha yakındır. 2D büyük kafada ön plandaki baş yaklaşık 2 kat geniştir. Bu yüzden `hareket.yan_ots()` kullanılır:
+    - ön plandaki karakter kadraj kenarına itilir (xe ≈ 1250);
+    - kamera ona ≈0,35 m uzakta, yanal konumda durur.
+    - İki karakter arasında 0,5 m'den az mesafe kaldıysa omuz üstü yerine POV kullanılır.
+  - **Düzlem karakter kameraya derinlikte 0,35 m'den yakınsa motor onu çizmez** (Inserts18 `dM`). Ters açı POV'da kamera karşıdakinin ≈0,6 m gerisine, onun içine (onun çizilmediği yere) konur.
+  - **Ayak inserti:** yer hizasında, yalnız ayaklar; ayaklar anatomik çizilir (bilek kemiği, beş parmak, başparmak içte). Arkada ıslak izler parlar. Kutu gibi ayak çizilmez.
+  - **Denetim yalnız kontak sayfasıyla yapılmaz.** Her plandan 0,1 sn arayla 6–8 ardışık kare alınır ve donma, sıçrama, kadraj taşması bu karelerde aranır.

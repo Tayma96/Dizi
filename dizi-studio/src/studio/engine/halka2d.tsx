@@ -164,7 +164,7 @@ export const kuyuKizDugum = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
     const yr = (yaw * Math.PI) / 180;
     const u: V3 = [Math.cos(yr), 0, Math.sin(yr)], v: V3 = [-Math.sin(yr), 0, Math.cos(yr)];
     Xd = hx + u[0] * 0.7; Zd = hz + u[2] * 0.7;
-    parca.push(<g key="yat" transform={duzlem([hx, 0.012, hz], u, v)}><KuyuKiz poz="yat" t={tg} nefes={nefes} kipir={kipir} belEl={kf1(q.belEl, tg, 0)} ad="yk" /></g>);
+    parca.push(<g key="yat" transform={duzlem([hx, 0.012, hz], u, v)}><KuyuKiz poz="yat" t={tg} nefes={nefes} kipir={kipir} belEl={kf1(q.belEl, tg, 0)} agiz={kf1(q.agiz, tg, 0)} ad="yk" /></g>);
   }
   // düşen kumanda: TV'nin altından başa düşer, seker, yanına yatar
   if (q.kumanda) {
