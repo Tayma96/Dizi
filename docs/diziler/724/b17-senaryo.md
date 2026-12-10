@@ -485,3 +485,19 @@ Filmin müziği ve sesleri kullanılmaz; hepsi özgün.
 - Kredi: fazla harcanmaz (Samara sessiz; Ece yalnız nefes/yutkunma/bastırılmış inleme, mümkünse ücretsiz kaynak).
 
 **Önerilen ayrıntılar [D] (kullanıcıya bildirildi):** sarsak, eklemleri ters kırılır gibi kesik kesik doğrulma; yere tam basmayan adımlar, ıslak ayak izi; ses düşer, yalnız damla + Ece'nin nefesi; Ece geri adımda sırtını buzdolabına/rafa çarpar, kaçacak yer yok; Ece omzu üstünden plan, Samara her kesmede daha yakın.
+
+## Parça 3 (dosyalar `724-18-p3*`), 10 Aralık 2026: komik an
+
+**Kullanıcı metni (aynen):** "Sahne direkt kasada alışveriş yaptığı ana gelsin, ece kasada samara rafın karşısında donuk bi ses tonuyla duygusuyla konussun ikiside (annenin napıyon mal dediği gibi dans ederken)"
+
+**Replikler (aynen, altyazıda böyle yazılır):**
+1. Samara: "Evet 1 koli kağıt havlu, 1 de kısa parlament alıyım."
+2. Ece: "Yaşın tutuyomu. Yaşın kaç?"
+3. Samara: "150"
+4. Ece: "yarasınn, şifa olsun".
+5. Ece: "poşet veriyim mi?"
+6. Samara: "olur"
+
+**Ton:** B13'teki annenin "Napıyon mal." okuması gibi: donuk, düz, umursamaz (deadpan). İkisi de. Seslendirme metni okunuş için düzeltilir ("bir koli", "Yüz elli", "Poşet vereyim mi?"), altyazı kullanıcının yazdığı gibi kalır.
+
+**Kesme:** P2'nin kararmasından doğrudan kasaya; geçiş yok, açıklama yok (ters köşe).
