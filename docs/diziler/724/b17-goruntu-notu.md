@@ -292,8 +292,49 @@ Kullanıcı: "Ece neden 16. Bölümdeki Ece değil? … tepkiler, duygular, hisl
   - P2'de Ece konuşmuyor: ağzı nefesle hafif aralık, çarpmada kısa soluk, dorukta yarı açık.
 
 ## Önizleme
-`bolumler/724-18-p2-onizleme.mp4` (düşük çözünürlük, 0,33). Tam render ve P1'in yeniden render'ı kullanıcı onayını bekliyor.
+`bolumler/724-18-p2-onizleme.mp4` (düşük çözünürlük, 0,33). Tam render ve P1'in yeniden render'ı 10 Aralık 2026'da alındı (aşağıda P3 ve birleştirme).
 - **Önizleme ölçümünde bulunup düzeltilen sorunlar:**
   - 10 sn'lik uğultu kaydı 15 sn'ye yayılmıştı; kayıt S10'da bitiyor, dorukta 2,5 sn istenmeyen tam sessizlik kalıyordu. Uğultu iki dilime bölündü, ikinci dilim farklı perdede.
   - Floresan tıkırtılarının kuyruğu tam sessizliğe taşıyordu. Tıkırtılar kısaltıldı.
   - Ölçüm sonucu: SONUK ve SESSIZ anlarında −91 dB (tam sessizlik); doruk boyunca −31…−37 dB gerilim yatağı.
+
+## P3: "Kasa" (10 Aralık 2026, görüntü yönetmeni)
+Kullanıcı metni aynen: kasada alışveriş anı; Ece kasada, Samara tezgâhın karşısında, ikisi de donuk ses tonuyla (B13'teki "napıyon mal" deadpan'i gibi; kimse dans etmiyor). Replikler K_01–K_06 hazır seslerle (yeni kredi harcanmadı). Üreteç `dizi-studio/tools/b18_p3.py` → `public/episodes/724-18-p3.json`; 21,65 sn, 8 çekim, 12 vuruş.
+
+**Çekimler:**
+| # | Zaman (sn) | Plan | Amaç |
+|---|---|---|---|
+| S1 | 0–2,61 | İki kişi, müşteri tarafının doğusundan (Samara solda, Ece sağda), sabit, çok yavaş itme | P2'nin siyahından sert kesme: işlemin ortasına "BİP" ile girilir |
+| S2 | 2,61–8,72 | Samara'nın omzu üstünden Ece, yavaş itme | "Evet 1 koli…", "Yaşın tutuyo mu…" süzme |
+| S3 | 8,72–10,32 | Samara tekli, orta-yakın | "150" |
+| S4 | 10,32–12,38 | Ece (S2 ekseni, biraz daha yakın) | Tek yavaş kırpma, "yarasınn, şifa olsun" |
+| S5 | 12,38–13,55 | Geniş, yandan (180° çizgisi korunur) | Ece sırtı dönük dolaptan paketi alır; önde ıslak Samara |
+| S6 | 13,55–16,2 | Ece | Okutur (BİP 2, kasa ekranı ₺314,90), katlı poşet, "poşet veriyim mi?" |
+| S7 | 16,2–17,72 | Samara tekli | "olur" + küçük baş onayı |
+| S8 | 17,72–21,65 | Omuz üstü (S2 ekseni, geniş) | Poşet silkelenir, paket girer, Samara'nın gri ıslak eli poşeti alır, Ece telefona döner |
+
+**[D] doğaçlamalar (görsel/ses/sözsüz; replik eklenmedi):**
+- [D] Açılış işlemin ortasında: koliye barkod okuyucu "BİP" (kırmızı ışın + kolinin önünde tarama çizgisi); "Evet" duyulmayan bir "başka?"ya cevap gibi düşer.
+- [D] Ece sakız çiğner (yanak + çok kısık çiğneme sesi). Konuşurken durur; "150"den sonra tek yavaş göz kırpışı boyunca çiğneme de durur, sonra devam eder. Kaş kıpırdamaz.
+- [D] "parlament"te Ece'nin gözleri arkadaki sigara dolabına kayar (baş gelmez), geri döner.
+- [D] "Yaşın tutuyo mu?"da gözler aşağı iner, yukarı çıkar (süzme); "Yaşın kaç?" düz bakış.
+- [D] "şifa"da önce göz, sonra baş dolaba döner. Geniş planda Ece sırtı dönük, dolaptan paketi çeker (cam kapak tıkırtısı + paket kayma sesi).
+- [D] Sigara paketi markasız düz paket, "SİGARA ÖLDÜRÜR" (gerçek marka çizilmedi).
+- [D] Kasa müşteri ekranı: ₺189,90 → ikinci BİP'te ₺314,90.
+- [D] Kağıt havlu kolisi (12'li, "KAĞIT HAVLU" bandı) tezgâhta.
+- [D] Samara: saçı ıslak ve yüzünün önünde; yalnız konuşurken saç aralanır, solgun çene ve morumsu dudak görünür. Nefes alır, baş çok yavaş ve küçük eğim değiştirir; "Olur"da tek küçük onay.
+- [D] Reyondan tezgâha yarı kurumuş ıslak ayak izleri; saçından düzensiz aralıklarla yere damla (tohumlu, varyant arka arkaya tekrar etmez, repliklerin üstüne binmez).
+- [D] Poşet: katlı poşet çekilir, silkelenip açılır (naylon sesi), paket içine düşer, Ece uzatır; kadrajın sol önünden Samara'nın gri, ıslak, uzun parmaklı eli gelip poşeti alır ve çekilir.
+- [D] Ece işlem biter bitmez telefonuna döner, iki başparmak kaydırmasıyla biter ("Kaydırma"ya dönüş; ışık telefonla hafif soğur).
+- [D] Işık yüksek anahtar (komedi): bütün floresanlar yine yanık, TV normal gece yayınında, saat 03:00. Korku P2'de kaldı; burada gerilim yalnız seyircinin bildiğinde.
+- [D] Ortam: market gece ortam sesi 0,045 (kısık), sabit.
+
+**Motor (genel, bölüme özel değil):** `engine/esyaKasa.tsx` (barkod okuyucu, sigara paketi, poşet halleri, kağıt havlu kolisi, barkod tarama çizgisi), `p.ekranKol` (kadraj kenarından uzanan anatomik el), `p.kasaEkran` (yazar kasa müşteri ekranı), KuyuKiz `ayak` pozuna `nefes`/`agiz`/`dis` geçişi, Inserts16 `esyaAciL/R`, `hareket.yan_el_ekran()`. Rehberlere işlendi (`docs/uretim-rehberi.md` "Kasa alışverişi eşyaları", `docs/goruntu-kalite-rehberi.md` §19 "B17 P3").
+
+**Denetimde bulunup düzeltilenler:**
+- Ses manifest anahtarı yanlıştı (`k_NN`; olması gereken `k3_NN`): sesler çalmıyor, zaman çizelgesi 1,6 sn kısa kalıyordu.
+- Ece'nin `konus`u eksikti: ağzı kapalı "konuşuyordu". Eklendi; K_02, K_04, K_05 0,1 sn arayla yüz kırpıntısıyla kontrol edildi (`out/b18k3/dudak2_kirp.jpg`). Samara'nın çenesi/dudağı K_03 ve K_06'da açılıp kapanıyor.
+- Sol/sağ el karışıktı ve dinlenen eller −505 bandındaydı: kollar X gibi çaprazlanıyordu. Eller yer değiştirdi, dinlenme tezgâh hizasına (−470), tutma göğüse (−560…−590) indi.
+- Omuz üstü planlarda öndeki karakter dev siyah saç kütlesi / dev el olarak kadrajı kapatıyordu; kameralar yeniden kuruldu, tekli planlarda öndeki Ece `gizle` ile çizilmiyor.
+- Geniş planda Samara Ece'yi örtüyordu; kamera 180° çizgisinin aynı yanında yana alındı.
+- Uzuv denetimi (`--denetim`): 87 kare, sorun yok.
