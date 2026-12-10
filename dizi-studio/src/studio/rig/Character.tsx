@@ -2153,7 +2153,6 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           ) : null}
         </g>
         <g transform={bodyT}>
-          {(pose.omuzRakun ?? (look.omuzRakun ? 1 : 0)) > 0.5 ? <Rakun x={296} y={354} s={0.8} frame={frame} durus="omuz" bak={pose.rakunBak ?? -0.3} uid={`${uid}rk`} /> : null}
           <g transform={headT}>
             <Head />
             {pose.sirt && !look.koruyucu ? <SirtBas look={look} skin={skin} /> : null}
@@ -2226,6 +2225,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           </g>
         ) : null}
         {pose.sirt ? null : kollar()}
+        {(pose.omuzRakun ?? (look.omuzRakun ? 1 : 0)) > 0.5 && !pose.sirt ? (
+          <g transform={bodyT}>
+            {/* omuzdaki rakun: kolların üstünde çizilir (omuza oturur); altında temas gölgesi, kuyruğun kumaşa düşen gölgesi */}
+            <ellipse cx={298} cy={358} rx={34} ry={9} fill="#000" opacity={0.28} filter="blur(3px)" />
+            <path d="M 316 364 C 336 384 336 420 326 446" stroke="#000" strokeWidth={14} opacity={0.15} fill="none" filter="blur(4px)" strokeLinecap="round" />
+            <path d="M 264 348 Q 296 342 326 356" stroke="#000" strokeWidth={6} opacity={0.12} fill="none" filter="blur(2px)" />
+            <Rakun x={298} y={356} s={0.72} frame={frame} durus="omuz" bak={pose.rakunBak ?? -0.35} uid={`${uid}rk`} />
+          </g>
+        ) : null}
         {pose.agizKapa ? (
           <g transform={bodyT}>
             <g transform={headT}>

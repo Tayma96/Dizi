@@ -46,23 +46,23 @@ export const Rakun: React.FC<{
     <g transform={`translate(${x} ${y}) scale(${ayna ? -s : s} ${s})`}>
       <defs>
         <clipPath id={clipK}>
-          <path d={omuz ? `M 26 -40 C 56 -26 70 10 66 54 C 64 84 52 104 40 110 C 30 98 34 70 32 44 C 30 14 18 -10 10 -24 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} />
+          <path d={omuz ? `M 22 -26 C 46 -18 56 14 52 56 C 50 90 40 116 30 124 C 18 116 22 88 24 58 C 26 26 18 2 8 -10 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} />
         </clipPath>
       </defs>
       {/* kuyruk: gövdenin arkasında; omuzda sırttan aşağı sarkar */}
       <g transform={`rotate(${kuyruk} 18 -24)`}>
-        <path d={omuz ? `M 26 -40 C 56 -26 70 10 66 54 C 64 84 52 104 40 110 C 30 98 34 70 32 44 C 30 14 18 -10 10 -24 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} fill={KURK} />
+        <path d={omuz ? `M 22 -26 C 46 -18 56 14 52 56 C 50 90 40 116 30 124 C 18 116 22 88 24 58 C 26 26 18 2 8 -10 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} fill={KURK} />
         <g clipPath={`url(#${clipK})`}>
-          {(omuz ? [-14, 6, 26, 46, 66, 86, 106] : [-30, -50, -70, -90, -110]).map((k, i) =>
+          {(omuz ? [0, 20, 40, 60, 80, 100] : [-30, -50, -70, -90, -110]).map((k, i) =>
             omuz ? <path key={i} d={`M 0 ${k} Q 40 ${k + 14} 90 ${k + 4} L 90 ${k + 10} Q 40 ${k + 22} 0 ${k + 9} Z`} fill={HALKA_K} />
               : <path key={i} d={`M 10 ${k + 30} Q 50 ${k + 10} 100 ${k - 20} L 100 ${k - 11} Q 50 ${k + 18} 10 ${k + 39} Z`} fill={HALKA_K} />,
           )}
-          {omuz ? <path d="M 30 96 L 60 96 L 60 120 L 30 120 Z" fill={HALKA_K} /> : <path d="M 56 -112 L 96 -112 L 96 -130 L 56 -130 Z" fill={HALKA_K} />}
+          {omuz ? <path d="M 10 108 L 60 108 L 60 130 L 10 130 Z" fill={HALKA_K} /> : <path d="M 56 -112 L 96 -112 L 96 -130 L 56 -130 Z" fill={HALKA_K} />}
         </g>
-        <path d={omuz ? `M 26 -40 C 56 -26 70 10 66 54 C 64 84 52 104 40 110 C 30 98 34 70 32 44 C 30 14 18 -10 10 -24 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} fill="none" stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+        <path d={omuz ? `M 22 -26 C 46 -18 56 14 52 56 C 50 90 40 116 30 124 C 18 116 22 88 24 58 C 26 26 18 2 8 -10 Z` : `M 22 -16 C 54 -22 84 -46 86 -84 C 88 -104 80 -118 70 -122 C 60 -108 64 -84 56 -64 C 46 -44 28 -36 14 -34 Z`} fill="none" stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
       </g>
-      {/* gövde: armut biçimi, nefesle hafif genişler */}
-      <g transform={`translate(0 ${-nefes * 0.5})`}>
+      {/* gövde: armut biçimi, nefesle hafif genişler; omuzda başa doğru hafif yaslanır */}
+      <g transform={`translate(0 ${-nefes * 0.5})${omuz ? " rotate(-7 0 0)" : ""}`}>
         {/* arka bacaklar / kalça */}
         <ellipse cx={-22} cy={-16} rx={18} ry={16} fill={KURK_K} stroke={OUT} strokeWidth={3} />
         <ellipse cx={22} cy={-16} rx={18} ry={16} fill={KURK_K} stroke={OUT} strokeWidth={3} />
@@ -72,23 +72,38 @@ export const Rakun: React.FC<{
         <g stroke={KURK_K} strokeWidth={2} strokeLinecap="round" opacity={0.7}>
           <path d="M -34 -40 l -4 3 M -36 -58 l -4 2 M 34 -40 l 4 3 M 36 -58 l 4 2 M -28 -76 l -3 3 M 28 -76 l 3 3" />
         </g>
-        {/* arka ayaklar: koyu, parmaklı */}
+        {/* arka ayaklar: koyu, parmaklı; omuzda parmaklar omuzun ön kenarından aşağı sarkar (tutunma) */}
         {omuz ? (
-          <g>
-            <path d="M -30 -2 q -6 10 -2 16 l 18 0 q 2 -8 -4 -14 Z M 30 -2 q 6 10 2 16 l -18 0 q -2 -8 4 -14 Z" fill={PATI} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+          <g fill={PATI} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round">
+            <path d="M -36 -6 q -6 12 0 20 q 4 2 6 -2 q 3 4 7 1 q 3 -2 2 -6 q 4 -2 2 -8 Z" />
+            <path d="M 34 -6 q 6 12 0 20 q -4 2 -6 -2 q -3 4 -7 1 q -3 -2 -2 -6 q -4 -2 -2 -8 Z" />
           </g>
         ) : (
           <g>
             <path d="M -38 -2 q -4 8 2 10 l 24 0 q 4 -6 -2 -10 Z M 38 -2 q 4 8 -2 10 l -24 0 q -4 -6 2 -10 Z" fill={PATI} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
           </g>
         )}
-        {/* ön kollar: kısa, göğse kıvrık; eller göğüs önünde yan yana (rakunun "el ovuşturma" duruşu) */}
-        <path d="M -24 -82 C -28 -70 -22 -60 -12 -58 L -6 -64 C -12 -68 -16 -74 -14 -84 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
-        <path d="M 24 -82 C 28 -70 22 -60 12 -58 L 6 -64 C 12 -68 16 -74 14 -84 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
-        <g fill={PATI} stroke={OUT} strokeWidth={2} strokeLinejoin="round">
-          <path d="M -16 -62 Q -18 -54 -12 -51 Q -10 -48 -7 -51 Q -4 -49 -2 -53 Q 0 -58 -4 -63 Q -10 -66 -16 -62 Z" />
-          <path d="M 16 -62 Q 18 -54 12 -51 Q 10 -48 7 -51 Q 4 -49 2 -53 Q 0 -58 4 -63 Q 10 -66 16 -62 Z" />
-        </g>
+        {omuz ? (
+          <g>
+            {/* ön kollar: aşağı uzanıp omuzun üstüne basar (öne eğilmiş tutunma), patiler kumaşa gömülü */}
+            <path d="M -22 -80 C -30 -60 -30 -32 -26 -10 L -14 -10 C -16 -32 -12 -58 -8 -78 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+            <path d="M 20 -80 C 26 -60 24 -32 20 -10 L 8 -10 C 10 -32 8 -58 6 -78 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+            <g fill={PATI} stroke={OUT} strokeWidth={2} strokeLinejoin="round">
+              <path d="M -30 -14 Q -32 -2 -26 2 Q -23 5 -20 2 Q -17 5 -14 1 Q -11 -4 -14 -14 Z" />
+              <path d="M 24 -14 Q 26 -2 20 2 Q 17 5 14 2 Q 11 5 8 1 Q 5 -4 8 -14 Z" />
+            </g>
+          </g>
+        ) : (
+          <g>
+            {/* ön kollar: kısa, göğse kıvrık; eller göğüs önünde yan yana */}
+            <path d="M -24 -82 C -28 -70 -22 -60 -12 -58 L -6 -64 C -12 -68 -16 -74 -14 -84 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+            <path d="M 24 -82 C 28 -70 22 -60 12 -58 L 6 -64 C 12 -68 16 -74 14 -84 Z" fill={KURK} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+            <g fill={PATI} stroke={OUT} strokeWidth={2} strokeLinejoin="round">
+              <path d="M -16 -62 Q -18 -54 -12 -51 Q -10 -48 -7 -51 Q -4 -49 -2 -53 Q 0 -58 -4 -63 Q -10 -66 -16 -62 Z" />
+              <path d="M 16 -62 Q 18 -54 12 -51 Q 10 -48 7 -51 Q 4 -49 2 -53 Q 0 -58 4 -63 Q 10 -66 16 -62 Z" />
+            </g>
+          </g>
+        )}
       </g>
       {/* baş */}
       <g transform={`translate(${bx} ${-nefes * 0.7}) rotate(${bak * 6} 0 -118)`}>
