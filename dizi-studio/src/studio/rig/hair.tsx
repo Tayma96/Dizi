@@ -319,17 +319,20 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         </g>
       );
     }
-    case "ortaAyrik": {
+    case "ortaAyrik":
+    case "ortaAyrik2": {
+      const h2 = style === "ortaAyrik2";
       // ortadan ayrık perde: tepede hacim, ayrım x=200; her perde ayrımdan dışa-aşağı akar, alnı çerçeveler, uç elmacıkta dışa kıvrılır
       const hl = "#5a4a44";
       const per = (m: number) => {
         const X = (x: number) => 200 + m * (x - 200) + dx;
+        if (h2) return `M ${X(203)} 56 C ${X(228)} 28 ${X(284)} 42 ${X(298)} 96 C ${X(306)} 130 ${X(302)} 172 ${X(292)} 204 C ${X(298)} 212 ${X(306)} 214 ${X(310)} 208 C ${X(306)} 224 ${X(290)} 228 ${X(278)} 216 C ${X(274)} 196 ${X(262)} 172 ${X(246)} 156 C ${X(228)} 140 ${X(216)} 128 ${X(210)} 108 C ${X(206)} 94 ${X(204)} 78 ${X(203)} 56 Z`;
         return `M ${X(202)} 74 C ${X(232)} 60 ${X(278)} 66 ${X(294)} 104 C ${X(302)} 132 ${X(300)} 172 ${X(294)} 214 C ${X(290)} 224 ${X(280)} 226 ${X(276)} 214 C ${X(280)} 196 ${X(272)} 176 ${X(254)} 162 C ${X(236)} 150 ${X(218)} 134 ${X(210)} 114 C ${X(206)} 104 ${X(203)} 92 ${X(202)} 74 Z`;
       };
       return (
         <g>
           {/* tepe hacmi (perdelerin arkası) */}
-          <path d={`M ${114 + dx} 150 C 104 96 142 60 ${200 + dx} 58 C 258 60 296 96 ${286 + dx} 150 C 270 120 240 104 ${200 + dx} 100 C 160 104 130 120 ${114 + dx} 150 Z`} fill={shade} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <path d={h2 ? `M ${112 + dx} 160 C 100 90 140 44 ${200 + dx} 40 C 260 44 300 90 ${288 + dx} 160 C 272 124 240 106 ${200 + dx} 102 C 160 106 128 124 ${112 + dx} 160 Z` : `M ${114 + dx} 150 C 104 96 142 60 ${200 + dx} 58 C 258 60 296 96 ${286 + dx} 150 C 270 120 240 104 ${200 + dx} 100 C 160 104 130 120 ${114 + dx} 150 Z`} fill={shade} stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
           <path d={per(1)} {...p} />
           <path d={per(-1)} {...p} />
           {/* perde içi tel akışı */}
@@ -342,6 +345,7 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
           <path d={`M ${203 + dx} 96 C ${210 + dx} 118 ${214 + dx} 136 ${210 + dx} 152`} stroke={OUT} strokeWidth={1.4} fill="none" strokeLinecap="round" opacity={0.7} />
           <path d={`M ${197 + dx} 98 C ${190 + dx} 116 ${186 + dx} 130 ${189 + dx} 144`} stroke={color} strokeWidth={3} fill="none" strokeLinecap="round" />
           <path d={`M ${197 + dx} 98 C ${190 + dx} 116 ${186 + dx} 130 ${189 + dx} 144`} stroke={OUT} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.6} />
+          {h2 ? <path d={`M ${200 + dx} 42 C ${196 + dx} 50 ${197 + dx} 60 ${202 + dx} 68`} stroke={OUT} strokeWidth={2} fill="none" opacity={0.7} /> : null}
           {/* parlaklık */}
           <path d={`M ${214 + dx} 72 C ${244 + dx} 66 ${270 + dx} 80 ${282 + dx} 102`} stroke={hl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.6} />
           <path d={`M ${186 + dx} 72 C ${156 + dx} 66 ${130 + dx} 80 ${118 + dx} 102`} stroke={hl} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.6} />

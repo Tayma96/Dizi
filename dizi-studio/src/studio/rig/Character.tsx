@@ -1546,6 +1546,22 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           <ellipse cx={204 + dx * 1.3} cy={232} rx={6} ry={4} fill="#ffffff" opacity={0.2} />
         </g>
       ) : null}
+      {look.keskinCene ? (
+        <g pointerEvents="none" fill="none" strokeLinecap="round">
+          {/* çene kenarı ve ucu: ışık soldan; sağ çene hattında gölge, çene ucunda yatay gölge çukuru */}
+          <path d={`M ${262 + dx} 262 Q ${258 + dx} 296 ${226 + dx} 320`} stroke="#7a4a30" strokeWidth={7} opacity={0.1} />
+          <path d={`M ${138 + dx} 262 Q ${142 + dx} 296 ${174 + dx} 320`} stroke="#7a4a30" strokeWidth={5} opacity={0.06} />
+          <path d={`M ${190 + dx * 1.2} 316 Q ${200 + dx * 1.2} 320 ${210 + dx * 1.2} 316`} stroke="#7a4a30" strokeWidth={3} opacity={0.22} />
+          {/* burun sırtı ışığı */}
+          <path d={`M ${201 + dx * 1.3} 196 L ${202 + dx * 1.3} 228`} stroke="#ffffff" strokeWidth={3} opacity={0.16} />
+        </g>
+      ) : null}
+      {look.dudakYay ? (
+        <g pointerEvents="none" fill="none" strokeLinecap="round">
+          <path d={`M ${190 + dx * 1.1} 268 Q ${195 + dx * 1.1} 263 ${200 + dx * 1.1} 267 Q ${205 + dx * 1.1} 263 ${210 + dx * 1.1} 268`} stroke="#a0605a" strokeWidth={1.8} opacity={0.55} />
+          <path d={`M ${194 + dx * 1.1} 286 Q ${200 + dx * 1.1} 289 ${206 + dx * 1.1} 286`} stroke="#ffffff" strokeWidth={2.2} opacity={0.3} />
+        </g>
+      ) : null}
       {look.alinBen ? <circle cx={246 + dx} cy={133} r={1.8} fill="#9a6450" opacity={0.9} /> : null}
       {look.genisBurun ? (
         <g stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.75}>

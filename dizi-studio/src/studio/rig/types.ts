@@ -24,7 +24,9 @@ export type HairStyle =
   /** 7/24 oyuncu (kullanıcı): yukarı-geriye taranmış hacimli kısa saç (quiff), yanlar kısa, uçlar sağa kıvrık */
   | "kabarik"
   /** B18 (GENEL): ortadan ayrık hacimli perde saç (90'lar): iki perde alnı çerçeveler, uçlar elmacık hizasında dışa kıvrılır; ayrımdan alna düşen birkaç tel */
-  | "ortaAyrik";
+  | "ortaAyrik"
+  /** B18 (GENEL): ortaAyrik'ın hacimli hâli: ayrımda yukarı kalkan kabarıklık, perdeler daha uzun (çene hizasına yakın), uçlar dışa kıvrık, şakakta gevşek tutam */
+  | "ortaAyrik2";
 
 export type Outfit =
   | "tshirt"
@@ -190,6 +192,10 @@ export type Look = {
   genisBurun?: boolean;
   /** ağır (hafif düşük) göz kapakları */
   agirKapak?: boolean;
+  /** B18 (GENEL): keskin çene/elmacık hattı (çene ucu gölgesi, çene kenarı ve elmacık altı kontur), erkek modeller için */
+  keskinCene?: boolean;
+  /** B18 (GENEL): belirgin dudak yayı (üst dudakta yay çizgisi + alt dudak parlaması) */
+  dudakYay?: boolean;
   outfit: {
     type: Outfit;
     top: string;

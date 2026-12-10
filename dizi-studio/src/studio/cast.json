@@ -3293,5 +3293,41 @@
   "dolgunDudak": true,
   "yakisikli": true,
   "boy": 1.04
+ },
+ {
+  "id": "kot724b",
+  "name": "Yeni Çocuk (B)",
+  "role": "7/24 B18: kot724'ün daha benzer alternatifi: hacimli ortadan ayrık saç, ağır göz kapakları (sakin/derin bakış), kalın düz kaşlar, keskin çene, belirgin dudak yayı",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f2cfb2",
+  "skinShade": "#dbb092",
+  "iris": "#2c1c12",
+  "hair": {
+   "style": "ortaAyrik2",
+   "color": "#1e1714",
+   "shade": "#0f0b09"
+  },
+  "outfit": {
+   "type": "kotCeket",
+   "top": "#5f84ac",
+   "topShade": "#476a90",
+   "bottom": "#7d9fc4",
+   "shoes": "#efefec",
+   "accent": "#f3f1ea"
+  },
+  "zincir": "#d8dde2",
+  "blush": false,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "dolgunDudak": true,
+  "yakisikli": true,
+  "boy": 1.04,
+  "agirKapak": true,
+  "gercekci": false,
+  "keskinCene": true,
+  "dudakYay": true
  }
 ]
