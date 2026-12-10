@@ -19,6 +19,8 @@ Rakun erayın omzundan iner. Eray bir kaç eşya alıp kasaya koyar ece kasada �
 ## Rakun ve Eray'ın kayıttan sesleri (`public/ses/b18/`)
 Kaynak: kullanıcının verdiği ekran kaydı (Eray Özkenar'ın kendi Shorts videosu "ÖDEMEYECEĞİZ!"). Kullanıcı kararı: sarı altyazılı kişinin (uzun saçlı adam) sesi rakunun sesi olur; Eray'dan yalnız "sus" ve "olm sussana" alınır (telefon konuşmasını ele veren cümleler alınmaz).
 Ayırma: SpeechBrain SepFormer (`speechbrain/sepformer-whamr16k`, Apache-2.0) ile iki konuşmacı ayrıldı (MossFormer2_SS_16K denendi: Eray sızıyordu, kullanılmadı). Rakun temizliği (kullanıcı: "çok cızırtı var"): ClearerVoice (Apache-2.0) MossFormer2_SE_48K konuşma iyileştirme (sessizlik tabanı −54 → −73 dB) + MossFormer2_SR_48K süper çözünürlük; 7,6 kHz altı iyileştirilmiş izden, üstü SR'den (bant birleştirme), 90 Hz yüksek geçiren. 48 kHz. Whisper ile doğrulandı.
+
+**Ses değiştirme (10 Aralık 2026):** kullanıcı "hâlâ burnu tıkalı gibi" dedi ve aynı söyleyiş/tonlamayla başka bir sesi istedi. Temizlenmiş iz ElevenLabs Voice Changer'dan (`eleven_multilingual_sts_v2`, yeni hesap, MCP) geçirildi; hedef ses "Efe - Energetic and Friendly" (`nhdKQlPtAiGaPMemdVVb`, kütüphane sesi). Maliyet 76 kredi, tek üretim. Zamanlama korunduğu için R1–R6 aynı aralıklarla yeniden kesildi. Eski temiz iz git geçmişinde (1d1ac5c).
 - `rakun_tam.wav` (0–9,1 sn, sarı altyazının tamamı) · `rakun_R1_odemeyecegiz` · `R2_odeyemeyikk` · `R3_paramuz_bitti` · `R4_odeyemeyuk` · `R5_icra_gonderin_yarin` · `R6_odeyemeyuk`
 - `eray_E1_sus.wav` · `eray_E2_olm_sussana.wav`
 Not: kayıt üçüncü kişinin videosundan; platform telif eşleşmesi riski kullanıcıya söylendi (B17 Halka notu gibi).
