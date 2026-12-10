@@ -120,6 +120,16 @@ export const HairBack: React.FC<{ look: Look; dx: number; sway: number; dalga?: 
       );
     }
     case "hijab":
+      if (look.basortu?.stil === "spor")
+        return (
+          <path
+            d={`M ${110 + dx} 186 C 106 104 150 72 200 72 C 250 72 294 104 ${290 + dx} 186 C 290 256 282 300 266 334 Q 200 352 134 334 C 118 300 110 256 ${110 + dx} 186 Z`}
+            fill={color}
+            stroke={OUT}
+            strokeWidth={SW}
+            strokeLinejoin="round"
+          />
+        );
       return (
         <path
           d={`M ${96 + dx} 190 C 90 90 140 52 200 52 C 260 52 310 90 ${304 + dx} 190 C 310 280 320 330 340 360 C 300 380 100 380 60 360 C 80 330 90 280 ${96 + dx} 190 Z`}
@@ -489,47 +499,47 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
         const b = look.basortu;
         const bant = b.bant ?? shade;
         // kuyruk: başın sol yanından (ekranın solu) omzun üstünden göğse sarkan kırışık kumaş
-        const kuyruk = `M ${150 + dx} 318 C ${142 + dx} 344 150 372 160 398 C 170 436 172 480 166 540 Q 182 556 198 546 Q 202 490 198 440 C 194 400 190 366 ${186 + dx * 0.6} 338 Z`;
+        const kuyruk = `M ${156 + dx} 318 C ${150 + dx} 344 156 372 164 398 C 172 436 174 480 170 540 Q 182 552 194 544 Q 196 490 192 440 C 188 400 184 366 ${182 + dx * 0.6} 334 Z`;
         return (
           <g>
-            {/* sıkı spor bağlama: yüzü saran çerçeve */}
+            {/* sıkı spor bağlama: yüze oturan ince çerçeve */}
             <path
-              d={`M ${200 + dx} 58 C 128 58 98 108 ${100 + dx} 190 C 102 262 122 304 ${152 + dx} 332 C 182 352 218 352 ${248 + dx} 332 C 278 304 298 262 ${300 + dx} 190 C 302 108 272 58 ${200 + dx} 58 Z M ${200 + dx} 104 C 152 104 126 132 ${126 + dx} 182 C 126 252 152 300 ${200 + dx} 306 C 248 300 274 252 ${274 + dx} 182 C 274 132 248 104 ${200 + dx} 104 Z`}
+              d={`M ${200 + dx} 74 C 140 74 110 114 ${110 + dx} 186 C 110 256 128 300 ${156 + dx} 326 C 182 342 218 342 ${244 + dx} 326 C 272 300 290 256 ${290 + dx} 186 C 290 114 260 74 ${200 + dx} 74 Z M ${200 + dx} 100 C 154 100 124 128 ${120 + dx} 176 C 118 248 148 302 ${200 + dx} 312 C 252 302 282 248 ${280 + dx} 176 C 276 128 246 100 ${200 + dx} 100 Z`}
               fill={color}
               fillRule="evenodd"
               stroke={OUT}
-              strokeWidth={SW}
+              strokeWidth={3.5}
             />
             {/* kafanın tepesindeki katlar */}
-            <path d={`M ${132 + dx} 86 Q ${200 + dx} 62 ${268 + dx} 86 M ${120 + dx} 128 Q ${150 + dx} 92 ${190 + dx} 84`} stroke={shade} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.8} />
-            {/* alın bandı: yüz çerçevesinin iç kenarını izleyen kalın bant */}
+            <path d={`M ${120 + dx} 132 Q ${150 + dx} 96 ${190 + dx} 86`} stroke={shade} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.7} />
+            {/* alın bandı: ince bant, yüz çerçevesinin iç kenarında */}
             <path
-              d={`M ${122 + dx} 150 C ${130 + dx} 104 ${168 + dx} 88 ${200 + dx} 88 C ${232 + dx} 88 ${270 + dx} 104 ${278 + dx} 150 L ${272 + dx} 160 C ${262 + dx} 124 ${234 + dx} 108 ${200 + dx} 108 C ${166 + dx} 108 ${138 + dx} 124 ${128 + dx} 160 Z`}
+              d={`M ${121 + dx} 158 C ${128 + dx} 116 ${164 + dx} 98 ${200 + dx} 98 C ${236 + dx} 98 ${272 + dx} 116 ${279 + dx} 158 L ${276 + dx} 164 C ${266 + dx} 128 ${234 + dx} 108 ${200 + dx} 108 C ${166 + dx} 108 ${134 + dx} 128 ${124 + dx} 164 Z`}
               fill={bant}
               stroke={OUT}
-              strokeWidth={3}
+              strokeWidth={2.2}
               strokeLinejoin="round"
             />
             {/* küçük yonca logo */}
-            <g transform={`translate(${236 + dx} 100) scale(0.9)`} fill={b.logo ?? "#f4f0ee"}>
+            <g transform={`translate(${234 + dx} 104) scale(0.6)`} fill={b.logo ?? "#f4f0ee"}>
               <circle cx={-3} cy={-2} r={3} /><circle cx={3} cy={-2} r={3} /><circle cx={0} cy={-6} r={3} /><path d="M 0 0 L 0 6" stroke={b.logo ?? "#f4f0ee"} strokeWidth={1.6} />
             </g>
             {/* çene altı sargı kıvrımı */}
-            <path d={`M ${152 + dx} 332 Q ${200 + dx} 366 ${248 + dx} 332`} stroke={shade} strokeWidth={6} fill="none" />
+            <path d={`M ${158 + dx} 326 Q ${200 + dx} 352 ${242 + dx} 326`} stroke={shade} strokeWidth={4} fill="none" opacity={0.8} />
             {/* kuyruk + kırışık doku */}
-            <path d={kuyruk} fill={color} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-            <g stroke={shade} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.85}>
+            <path d={kuyruk} fill={color} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+            <g stroke={shade} strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.75}>
               {new Array(12).fill(0).map((_, i) => {
                 const y = 340 + i * 17;
                 const t = (y - 340) / 200;
-                const x0 = 152 + 16 * Math.min(1, t * 1.6);
-                return <path key={i} d={`M ${x0} ${y} q 4 -5 7 0 q 4 5 7 0 q 4 -5 7 0`} />;
+                const x0 = 160 + 12 * Math.min(1, t * 1.6);
+                return <path key={i} d={`M ${x0} ${y} q 3 -4 5 0 q 3 4 5 0 q 3 -4 5 0`} />;
               })}
-              <path d="M 168 344 C 166 400 182 450 182 540" strokeWidth={3.5} opacity={0.55} />
+              <path d="M 170 344 C 170 400 182 450 182 540" strokeWidth={2.5} opacity={0.5} />
             </g>
             {/* büyük çiçek toka (kuyrukta, köprücük hizası) */}
             {b.cicek ? (
-              <g transform="translate(178 404) scale(0.85)">
+              <g transform="translate(180 404) scale(0.7)">
                 {new Array(6).fill(0).map((_, i) => {
                   const a = (i / 6) * Math.PI * 2 + 0.3;
                   return <ellipse key={i} cx={Math.cos(a) * 15} cy={Math.sin(a) * 15} rx={13} ry={10} transform={`rotate(${(a * 180) / Math.PI} ${Math.cos(a) * 15} ${Math.sin(a) * 15})`} fill={b.cicek} stroke={OUT} strokeWidth={2.2} />;
