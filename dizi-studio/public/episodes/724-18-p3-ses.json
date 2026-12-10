@@ -1,0 +1,21 @@
+{
+ "series": "724",
+ "episode": "724-18-p3-ses",
+ "not": "B17 P3 kasa sahnesi replikleri, ElevenLabs bağlayıcısı (eleven_v4), akış xR9nzM23DaT30akrsLgq, 226 kredi. Ton: B13 'Napıyon mal.' gibi donuk. who=kiz724 yalnız doğrulama için; Samara modülle çizilir. Altyazı 'text' kullanıcının yazdığı gibi.",
+ "scenes": [
+  {
+   "id": "K",
+   "set": "market",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {"type": "line", "who": "kiz724", "emotion": "notr", "text": "Evet 1 koli kağıt havlu, 1 de kısa parlament alıyım.", "okunus": "[bored, casual] Evet, bir koli kağıt havlu, bir de kısa Parlament alıyım.", "tags": "[bored, casual]", "take": "KZQY9lFVc8VWOoBZ5PKe"},
+    {"type": "line", "who": "ece724", "emotion": "notr", "text": "Yaşın tutuyomu. Yaşın kaç?", "okunus": "[tired, deadpan] Yaşın tutuyo mu? ... Yaşın kaç?", "tags": "[tired, deadpan]", "take": "kxfib8oPwkDeshNqdOD9"},
+    {"type": "line", "who": "kiz724", "emotion": "notr", "text": "150", "okunus": "[flat, matter-of-fact] Yüz elli.", "tags": "[flat, matter-of-fact]", "take": "n8gaVz1Wz8XJyjnGKw8L (baştan 1,25 sn kırpıldı)"},
+    {"type": "line", "who": "ece724", "emotion": "notr", "text": "yarasınn, şifa olsun.", "okunus": "[deadpan, unfazed] Yarasın, şifa olsun.", "tags": "[deadpan, unfazed]", "take": "K2BsXOXkCj4rufCmWFYn 0-2,05 sn"},
+    {"type": "line", "who": "ece724", "emotion": "notr", "text": "poşet veriyim mi?", "okunus": "Poşet vereyim mi?", "tags": "[deadpan, unfazed]", "take": "K2BsXOXkCj4rufCmWFYn 2,28 sn-son"},
+    {"type": "line", "who": "kiz724", "emotion": "notr", "text": "olur", "okunus": "[flat] Olur.", "tags": "[flat]", "take": "0FQcJzPolTJqpkVJDH5r"}
+   ]
+  }
+ ]
+}
