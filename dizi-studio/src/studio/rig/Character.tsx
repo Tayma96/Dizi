@@ -1518,9 +1518,10 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
                 {tel}
                 {/* çene ortası biraz daha yoğun (keçi) */}
                 <ellipse cx={200 + dx} cy={322} rx={26} ry={20} fill={c} opacity={0.18 * yg} />
-                {/* ince, seyrek bıyık: köşelerde belirgin, ortası açık */}
-                <path d={`M ${172 + dx} 279 Q ${180 + dx} 270 ${192 + dx} 270 M ${208 + dx} 270 Q ${220 + dx} 270 ${228 + dx} 279`} stroke={c} strokeWidth={5} opacity={0.75 * yg} fill="none" strokeLinecap="round" />
               </g>
+              {/* bıyık: burun altı ile üst dudak arasında; köşelerden aşağı sakala bağlanır, ortada (filtrum) hafif açık */}
+              <path d={`M ${166 + dx} 284 Q ${170 + dx} 266 ${186 + dx} 260 Q ${194 + dx} 258 ${198 + dx} 262 L ${202 + dx} 262 Q ${206 + dx} 258 ${214 + dx} 260 Q ${230 + dx} 266 ${234 + dx} 284 Q ${228 + dx} 272 ${214 + dx} 269 Q ${200 + dx} 270 ${186 + dx} 269 Q ${172 + dx} 272 ${166 + dx} 284 Z`} fill={c} opacity={0.62 * yg} />
+              {new Array(14).fill(0).map((_, i) => { const x = 172 + i * 4.2; return <path key={`b${i}`} d={`M ${x + dx} ${263 + Math.abs(x - 200) * 0.12} l ${(x - 200) * 0.04} 5`} stroke="#000" strokeWidth={1.2} opacity={0.3} strokeLinecap="round" />; })}
             </g>
             {/* sakalın çene/çene altı dış çizgisi */}
             <g clipPath={`url(#dsb-${uid})`}>
