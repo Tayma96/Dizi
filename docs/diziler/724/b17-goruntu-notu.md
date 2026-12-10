@@ -293,3 +293,7 @@ Kullanıcı: "Ece neden 16. Bölümdeki Ece değil? … tepkiler, duygular, hisl
 
 ## Önizleme
 `bolumler/724-18-p2-onizleme.mp4` (düşük çözünürlük, 0,33). Tam render ve P1'in yeniden render'ı kullanıcı onayını bekliyor.
+- **Önizleme ölçümünde bulunup düzeltilen sorunlar:**
+  - 10 sn'lik uğultu kaydı 15 sn'ye yayılmıştı; kayıt S10'da bitiyor, dorukta 2,5 sn istenmeyen tam sessizlik kalıyordu. Uğultu iki dilime bölündü, ikinci dilim farklı perdede.
+  - Floresan tıkırtılarının kuyruğu tam sessizliğe taşıyordu. Tıkırtılar kısaltıldı.
+  - Ölçüm sonucu: SONUK ve SESSIZ anlarında −91 dB (tam sessizlik); doruk boyunca −31…−37 dB gerilim yatağı.

@@ -344,7 +344,7 @@ SFX.append(E(T["CARP"] + 0.95, "efekt/b8y4_ece_nefes", 0.24, kirp=2.0, sure=R3(T
              zarf=[[0, 0], [0.25, 1], [R3(T["SONUK"] - T["CARP"] - 1.1), 1], [R3(T["SONUK"] - T["CARP"] - 0.95), 0]]))
 SFX.append(E(T["S4"] + 1.0, "efekt/el_yutkunma", 0.45))
 SFX.append(E(T["CARP"], "efekt/b12s_kut", 0.38)); SFX.append(E(T["CARP"] + 0.03, "efekt/b8y3_nefes_korku", 0.22, sure=0.8, zarf=[[0, 1], [0.8, 0]]))
-SFX.append(E(T["SONUK"], "efekt/b13_floresan_tik", 0.3))
+SFX.append(E(T["SONUK"], "efekt/b13_floresan_tik", 0.3, sure=0.16, zarf=[[0, 1], [0.1, 1], [0.16, 0]]))
 SFX.append(E(T["S8"] - 0.02, "efekt/b13_floresan_tik", 0.26, perde=0.92)); SFX.append(E(T["S8"] + 0.05, "efekt/el_nefes_tutma", 0.34, kirp=0.3, perde=0.95))
 SFX.append(E(T["S8"] + 0.8, "efekt/b12p3s_titrek_nefes", 0.26))
 SFX.append(E(T["S10"] + 0.35, "efekt/b13_islak3", 0.16, sure=1.4, zarf=[[0, 0], [0.4, 1], [1.4, 0]]))   # ıslak saç aralanır
@@ -353,11 +353,13 @@ SFX.append(E(T["S12"] + 0.4, "efekt/b12p3s_titrek_nefes", 0.14, perde=0.93, sure
 # ıslak çıplak adımlar (kayıttan tek tek): her adım bir iz
 for i, (t, *_r) in enumerate(IZ):
     SFX.append(E(t - 0.05, "efekt/el_islak_adim", 0.3 + 0.05 * i, kirp=R3(0.4 + 1.2 * (i % 4)), sure=0.55, zarf=[[0, 1], [0.45, 1], [0.55, 0]], perde=R3(_rd.uniform(0.9, 1.08))))
-SFX.append(E(T["FLK2"], "efekt/b13_floresan_tik", 0.28, perde=1.08)); SFX.append(E(T["FLK2"] + 0.2, "efekt/b13_floresan_tik", 0.2, perde=0.96))
+SFX.append(E(T["FLK2"], "efekt/b13_floresan_tik", 0.28, perde=1.08, sure=0.16, zarf=[[0, 1], [0.1, 1], [0.16, 0]])); SFX.append(E(T["FLK2"] + 0.12, "efekt/b13_floresan_tik", 0.2, perde=0.96, sure=0.06, zarf=[[0, 1], [0.03, 1], [0.06, 0]]))
 # alçak uğultu: S5'ten doruğa yükselir, tam sessizlikte (SONUK) kesilir, S8'de geri gelir, atılıştan önce SESSIZ'de tamamen susar
-DR = R3(T["SESSIZ"] - T["S5"])
-SFX.append(E(T["S5"], "efekt/korku_drone", 0.08, sure=DR, zarf=[[0, 0], [1.5, 0.6], [R3(T["SONUK"] - T["S5"]), 0.8], [R3(T["SONUK"] - T["S5"] + 0.03), 0],
-                                                                  [R3(T["S8"] - T["S5"]), 0], [R3(T["S8"] - T["S5"] + 0.3), 0.9], [R3(DR - 0.1), 1.4], [DR, 0]]))
+# (10 sn'lik kayıt 15 sn'ye yayılınca doruktan önce bitiyor, 2,5 sn boşluk kalıyordu: iki ayrı dilim, ikincisi farklı perdede)
+D1 = R3(T["SONUK"] - T["S5"] + 0.03)
+SFX.append(E(T["S5"], "efekt/korku_drone", 0.08, sure=D1, zarf=[[0, 0], [1.5, 0.6], [R3(D1 - 0.03), 0.8], [D1, 0]]))
+D2 = R3(T["SESSIZ"] - T["S8"])
+SFX.append(E(T["S8"], "efekt/korku_drone", 0.08, kirp=R3(10.0 - D2 - 0.05), sure=D2, perde=0.94, zarf=[[0, 0], [0.3, 0.9], [R3(D2 - 0.1), 1.4], [D2, 0]]))
 SFX.append(E(T["ATIL"] - 0.03, "efekt/el_korku_vurus", 0.8, kirp=0.55, sure=1.4, zarf=[[0, 1], [1.0, 0.6], [1.4, 0]]))
 SFX.append(E(T["ATIL"], "efekt/whoosh", 0.4, kirp=0.3, sure=0.3))
 SFX.append(E(T["KARA"] + 0.95, "gdamla1", 0.35))
