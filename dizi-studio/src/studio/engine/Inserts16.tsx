@@ -880,7 +880,11 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   }
   const onSvg = <svg viewBox="-600 -200 2280 2320" width={2280} height={2320} style={{ position: "absolute", left: -600, top: -200, overflow: "visible" }}>{sepet}{kulakK}{cepte}{damlaOnce}{kollar}{esyalar}{damla}{kafaE}</svg>;
   // tekinsiz karakter (Look.tekinsiz.esitParmak): rig kollarının elleri eşit parmaklı, tırnaksız
-  return { govde, on: look.tekinsiz?.esitParmak ? <ElTip.Provider value={{ esit: true }}>{onSvg}</ElTip.Provider> : onSvg };
+  const on = look.tekinsiz?.esitParmak ? <ElTip.Provider value={{ esit: true }}>{onSvg}</ElTip.Provider> : onSvg;
+  // B17 P2 (genel): sırttan görünüşte öndeki kollar ve tutulan eşya gövdenin ARKASINDA kalır (göğse bastırılan telefon sırtın üstünde görünmez);
+  // yanlardan taşan el/kol yine görünür
+  if (sirtMi) return { govde: <>{on}{govde}</>, on: null };
+  return { govde, on };
 };
 
 /* ------------------------------------------------------------------ sahne */

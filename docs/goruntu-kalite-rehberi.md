@@ -274,7 +274,7 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - **Işık renk tonu beyaza yakın olur** (#dfe6f4 gibi); doygun ton cildi yeşile ya da leylaka çevirir. Güç 0,4-0,6.
 - **Yakın planda rig birimi (Inserts16, elGoreli):** göz ≈ −740, çene ≈ −650, göğüs ≈ −560, bel ≈ −450, kulak ≈ (110, −690). Telefon göğüs hizasında (−555) tutulur; daha yukarıda tutan kol yüzün üstünden geçer.
 - **Yakın planda kamera roll ±2° üstüne çıkmaz.** Roll +3, yakın planda başı kadrajdan atıyordu. Gövde `tilt`'i de küçük tutulur.
-- **Sırt görünüşü (`sirt`):** gövdenin önündeki eller ve eşya görünmez; kollar yanlara alınır. Yoksa telefon sırtın üstünde, kulakta gibi çizilir.
+- **Sırt görünüşü (`sirt`):** gövdenin önündeki eller ve eşya görünmez. Motor bunu B17 P2'den beri kendisi yapar: sırttan kollar (rig `kollar()` ve Inserts16 `on` katmanı) gövdeden ÖNCE çizilir, sırt örter; yanlardan taşan el görünür. Ayrıca kol yanlara almak gerekmez.
 - **Elde tutulan eşya havada durmaz:** tutan parmaklar eşyanın üstünde görünür (`telefonArka` + `ten`).
 - **POV telefon elleri** `engine/telefonEl.tsx`'ten gelir (`IsaretEl`, `TutanEl`); yeni el çizilmez. Kavrama (`KavraOn/Arka`) parmak genişliğiyle ölçeklenir.
 - **Küçük ayrıntı ekranda okunmuyorsa** (sıkışan saç, bacak), kamera o noktaya itilir ve ayrıntıya kontrast verilir (ıslak parıltı, ezik iz). Kalabalık kadrajda okunmayan şaka çıkarılır ya da yeri değiştirilir.
@@ -290,3 +290,13 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
   - **Telefon/ekran içeriği büyük ölçekte çizilir:** ana nesne (halka, yüz, yazı) ekran genişliğinin %60-75'i olur; %30 telefonda okunmuyor.
   - **Yüksekten düşüş:** düşen ve düştüğü yer aynı geniş karede görünür. Ön planda bir engel (tezgâh) döşemeyi kapatıyorsa kamera engelin arkasına alınır. Düşüşten sonra bir an sessizlik bırakılır, sonra tepki gelir.
   - **Ekrandan çıkış (film gibi):** eller önce, sonra baş/saç, omuzlar sırayla. Yavaş ve kesik (kısa duraksama + kayma). Düşüşten önce ağırlık öne kayar (denge kaybı), sonra ivmeli düşüş.
+- **KALICI (B17 P2, kullanıcı: "Çok gereksiz uzatmayalım, yoğun korku unsurları yarat")**:
+  - **Korku parçası kısa ve yoğun:** 25-30 sn, her 2-3 sn'de bir korku vuruşu (ışık sönmesi, eklem çıtırtısı, kesmeden kesmeye atlayan yaklaşma, sırtın rafa çarpması, nefesin kesilmesi, TAM sessizlik + tam karanlık anı). Ölü an yok.
+  - **Korku yanlışlıktan ve sessizlikten gelir:** ses damla + nefese iner; doruktan önce her şey (damla dahil) susar; atılış tek vuruş + siyah.
+  - **Doruk okunmalı:** yaratığın yüzü aşırı yakında AYRI bir çizimle (`engine/kuyuyakin2d.tsx`) verilir; düzlem (billboard) karakteri kameraya 0,5 m'den yakın çekilmez (doğrusallaştırma bozulur, kadrajı düz siyah saç kütlesi doldurur). Göz kadrajın okunur merkezinde, genişliği ≥%25.
+  - **Doruktan hemen önce ters açı:** dinleyenin dehşeti (göz bebeği küçülür: `korkmus`→`dehset`, nefes kesilir, çene titrer) kısa (≈1 sn) gösterilir, sonra yaratığa dönülür.
+  - **Saç kütlesi düz siyah leke olmaz:** tel demetleri, ıslak parlaklık bantları, arkadaki ışıktan kenar ışığı, uçlardan damla.
+  - **Omuz üstü planda iki baş üst üste binmez:** kamera, iki başın ekranda ≥250 px ayrıldığı yere konur (`tools/b18_p2.py` `ots()`: motorun izdüşümüyle, eğim dahil, baş yüksekliğinde çözer). Arkadaki karakter her kesmede daha yakın (atlama hissi).
+  - **POV planında karakter kendi düzleminin içinde kalır:** `kuyuAyakta` kameraya 0,16 m'den yakınsa çizilmez; düzlem kamera yüksekliğinde kurulur (yakın planda baş doğru yerde).
+  - **Tezgâh üstünden omuz üstü:** yakındaki karakter tezgâhın arkasında sayılınca, ondan uzaktaki tezgâh arkası karakter de arka listeye girer (yoksa uzaktaki öne çizilir). Motor bunu `zW` ile kendisi yapar.
+  - **"Işık söner" görünür olmalı:** floresan değeri tek başına sahneyi karartmaz; kısa `karart` (0,9-0,97) kullanılır.

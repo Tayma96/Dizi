@@ -142,3 +142,58 @@ Video: `bolumler/724-18.mp4` (70,0 sn, −14 LUFS). Sesler değişmedi (`public/
 - Toplam süre 77,3 sn (hedef ~72 sn); sesler sabit olduğu için kısaltılmadı.
 - Asılı Samara (4c-4f) ekranın büyük kısmını kaplıyor. Çocuk videosundaki tepki yalnız kısmen görünüyor.
 - 5. sahne kasıtlı olarak karanlık; telefonda parlaklık düşükse ayrıntı kaybolabilir.
+
+# PARÇA 2 (dosyalar `724-18-p2*`, görüntü yönetmeni, 10 Aralık 2026)
+Kullanıcı metni aynen uygulandı: Samara doğrulur, saçları yüzünün önünde, tek gözü açık, yavaşça Ece'ye yürür; Ece korkup 1-2 adım geri atar; Samara iyice yaklaşır; doruk: saç aralanır, tek göz kocaman açılır, ışık titrer, kameraya atılır, siyah. Komedi yok. Kullanıcı ara notu ("Çok gereksiz uzatmayalım, yoğun korku") üzerine 26,7 sn'ye sıkıştırıldı.
+
+## Akış (12 plan, 26,7 sn)
+1. **0-1,8** Ece'nin gülmesi söner (P1'in son planından devam). Arkada ıslak bir çıtırtı; önce gözler, sonra el ağızdan iner.
+2. **1,8-3,7** Soldan geniş plan: yerde Samara, parmaklar tırmalar. Işık söner (4 kare tam karanlık), döner: Samara çömelmiş.
+3. **3,7-7,6** Alçak açı: kesik kesik, eklem eklem doğrulma (8 sıçrama, her birinde çıtırtı). Saç aralığından tek göz.
+4. **7,6-9,5** Samara'nın bakışından Ece: solgun, yutkunur, çene titrer.
+5. **9,5-11,8** Ece'nin omzu üstü: Samara yere tam basmadan yürür, ıslak izler bırakır.
+6. **11,8-14,2** Samara'nın bakışı ilerler. Ece iki adım geri atar, sırtı tezgâha çarpar, omzunun üstünden kaçış arar.
+7. **14,2-15,25** Omuz üstü: Samara daha yakında (kesme arasında atladı).
+8. **15,25-15,95** TAM KARANLIK + TAM SESSİZLİK.
+9. **15,95-17,45** Işık döner: Ece orta planda, gözleri dolu, nefesini tutar.
+10. **17,45-18,85** Omuz üstü: Samara dibinde, başını yatırır.
+11. **18,85-21,35** AŞIRI YAKIN: saç ortadan yarılır, kapalıya yakın kanlı tek göz.
+12. **21,35-22,45** Ters açı: Ece'nin dehşeti (göz bebekleri küçülür, nefes kesilir, çene titrer).
+13. **22,45-25,0** Göz: kapak yavaşça sonuna kadar açılır, kırpmaz, kamera yavaşça iter. Işık titrer, sonra kısa tam sessizlik.
+14. **25,0-25,17** Kameraya atılış: 4 kare büyüyen, bulanan göz + vuruş.
+15. **25,17-26,7** Siyah, karanlıkta tek damla.
+
+## Doğaçlamalar [D]
+- [D] P1'in son planından tek çekimde devam: Ece'nin bastırılan gülüşü bir çıtırtıyla söner (göz önce, gülüş sonra, el en son).
+- [D] Yerde tırmalayan parmaklar; 4 karelik ışık sönmesi; ışık dönünce Samara çömelmiş (görmediğimiz hareket).
+- [D] Doğrulma kesik kesik: tutar, 3 kare içinde sıçrar; her sıçramada eklem ters kırılır (omuz asimetrisi, gövde dönmesi), baş savrulur, gerçek eklem çıtırtısı duyulur; en sonda boyun çıtırtısı.
+- [D] Yürüyüş: parmak ucunda, topuklar kalkık, yere tam basmadan. Her adım ıslak ayak izi bırakır, izler zamanla kurur. Her adımın sesi ayrı ıslak çıplak ayak kaydı.
+- [D] Gölgesi yanlış yöne düşer (ışığa ters değil, Ece'ye doğru uzanır).
+- [D] Kesmeden kesmeye atlama: her omuz üstü planda Samara daha yakın, aradaki yürüyüş hiç görünmez.
+- [D] Ece'nin sırtı tezgâha çarpar, eli kenarı arar, göz omzunun üstünden kaçış arar, kaçış yok.
+- [D] Tam karanlık + tam sessizlik (0,7 sn); ışık dönünce Ece'nin sert nefes çekişi.
+- [D] Doruk ayrı bir aşırı yakın çizim: ıslak, tel tel saç perdesi; ortadan dikey yarık; solgun mavimsi ten şeridi; kanlı damarlı, küçük irisli tek göz; kapak yavaşça açılır, kırpmaz; iris önce yana bakar, sonra kameraya kilitlenir; saç uçlarından damla düşer; arkadaki floresandan kenar ışığı; arka plan sığ alan derinliğinde bulanık raflar.
+- [D] Doruktan hemen önce ters açı: Ece'nin göz bebekleri küçülür, nefesi kesilir, başı geri çekilir.
+- [D] Atılıştan önce her ses (damla dahil) susar; atılış tek vuruş + kısa savrulma sesi, sonra siyah. Karanlıkta tek damla. Merak yazısı yok (kullanıcı kararı).
+- [D] Ses: Samara sessiz. Ece'nin nefes, yutkunma ve titrek nefesleri eldeki kayıtlardan (yeni kredi yok). Uğultu S5'ten doruğa yükselir, karanlıkta kesilir, sessizlikte tamamen susar.
+
+## Motor (genel modül, B15 ilkesi)
+- `engine/kuyukiz2d.tsx` `ayak` pozu: `kalk`, `kir`, `sirt`, `parmakUcu`, `gozS`, `sacAc`, `boyun`.
+- `engine/halka2d.tsx` `kuyuAyakta`: yürüyüş, yön, ıslak iz, yanlış gölge, POV ayıklama, kamera yüksekliğinde düzlem.
+- `engine/kuyuyakin2d.tsx` `KuyuYuzYakin` (yeni) + Inserts18 `p.kuyuYakin`: aşırı yakın yüz, yarık, göz, atılış.
+- Inserts18: tezgâh üstünden omuz üstü planda derinlik sırası (`zW`).
+- Rig + Inserts16: sırttan görünüşte öndeki kollar ve eşya gövdenin arkasında kalır (göğüsteki telefon sırtta görünmüyor).
+- `tools/b18_p2.py` `ots()`: iki başı ayıran omuz üstü kamera çözücüsü (motorun izdüşümü).
+
+## Ses
+- Damla: "bik bik" sentetik damla P1 ve P2'de değiştirildi. Yeni damla `ses/b17/gdamla0-3`, hesaptaki ElevenLabs damla efektinin (`efekt/el_damla.mp3`) gerçekçi türevleri (dilim, perde, oda yankısı, normalize). Gerçek CC0 kayıt (BigSoundBank) için alan adı ortam izin listesine eklendi, ama indirme isteği otomatik izin denetiminde reddedildi; gerçek CC0 kayıt için kullanıcı izni ve ses numarası gerekir.
+- **ElevenLabs: 0 kredi harcandı.**
+- Ortam: çıtırtıdan sonra 0,08 göreli (mutlak ≈0,004), karanlıkta ve doruğa doğru 0.
+
+## Kontrol kareleri
+`dizi-studio/out/b18k/p2m.jpg` (tüm parça), `p2n.jpg` (doruk, büyük), `p2o.jpg` (karanlık anları + düzeltilmiş göz), `p2l.jpg` (omuz üstü planlar).
+
+## Kalan riskler
+- S8'de (Samara'nın bakışı, orta plan) tezgâhın kırmızı kenarı sol altta büyük bir leke gibi.
+- S2'de yerdeki Samara'nın saçı P1'deki gibi dağınık; P1 sürekliliği için korundu.
+- Gözyaşı (`tears`) çizimi mavi çizgi; 0,32'ye kısıldı ama hâlâ çizgisel.

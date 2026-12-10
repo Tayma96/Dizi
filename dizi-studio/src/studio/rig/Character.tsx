@@ -1792,6 +1792,27 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const byn = pose.boyun && (Math.abs(pose.boyun.dx) + Math.abs(pose.boyun.dy) > 0.5 || Math.abs((pose.boyun.s ?? 1) - 1) > 0.01) ? pose.boyun : undefined;
   const headT = `${byn ? `translate(${byn.dx.toFixed(2)} ${byn.dy.toFixed(2)}) translate(200 300) scale(${(byn.s ?? 1).toFixed(4)}) translate(-200 -300) ` : ""}translate(0 ${-omzY * 1.35 - breathe * 300 + sobbing + (running ? 5 * Math.abs(Math.cos(runPh - 0.5)) : 0) + yutY}) rotate(${(pose.tilt ?? 0) + sway * 0.6 + runTilt + sTilt + 4 * cekis - 4 * hikK - 3 * kah + (hcK > 0 ? -3 * hcSpaz + 1.6 * hcVer * Math.sin(frame * 0.7 + seed) : 0)} 200 300) translate(200 300) scale(${age.head * (look.basOlcek ?? 1)}) translate(-200 -300)`;
 
+  // sırttan görünüşte kollar gövdenin ÖNÜNDE kalır: gövdeden önce çizilir, sırt örter (göğüste tutulan telefon/el sırtın üstünde görünmez)
+  const kollar = () => (
+        <g transform={bodyT}>
+          <g transform={omzY ? `translate(0 ${-omzY})` : undefined}>
+          {pose.kolGizle === "l" || pose.kolGizle === "ikisi" ? null : <Arm side="l" a={armL} />}
+          {pose.kolGizle === "r" || pose.kolGizle === "ikisi" ? null : <Arm side="r" a={armR} />}
+          {pose.prop === "telefon_yatay" ? (() => {
+            // ileri kinematik: iki elin gövde uzayındaki yeri; telefon aralarına çizilir
+            const fk = (side: "l" | "r", ar: FullArm): [number, number] => {
+              const sx0 = side === "l" ? 200 - shoulderOff : 200 + shoulderOff;
+              const dir = side === "l" ? 1 : -1;
+              const ul = 140 * (ar.ul ?? 1), fl = 108 * (ar.fl ?? 1) + 12;
+              const u = (ar.upper * dir * Math.PI) / 180, t2 = ((ar.upper + ar.fore) * dir * Math.PI) / 180;
+              return [sx0 - ul * Math.sin(u) - fl * Math.sin(t2), 355 + ul * Math.cos(u) + fl * Math.cos(t2)];
+            };
+            return <TelefonYatay l={fk("l", armL)} r={fk("r", armR)} el={look.eldiven ?? skin} />;
+          })() : null}
+          </g>
+        </g>
+  );
+
   return (
     <svg
       viewBox="0 0 400 1000"
@@ -1808,6 +1829,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             {kapali ? null : <HairBack look={look} dx={yaw * 10} sway={sway * 2 + (pose.sacEk ?? 0) + (running ? 26 * Math.sin(runPh - 1.1) : 0)} dalga={pose.sacDalga ?? 0} faz={frame * 0.06 + (pose.sacEk ?? 0) * 0.04} />}
           </g>
         </g>
+        {pose.sirt ? kollar() : null}
         <g transform={bodyT}>
           <SirtCanta look={look} />
           {pose.hideLegs || yerK > 0.001 ? null : <Legs />}
@@ -1956,23 +1978,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             </g>
           </g>
         ) : null}
-        <g transform={bodyT}>
-          <g transform={omzY ? `translate(0 ${-omzY})` : undefined}>
-          {pose.kolGizle === "l" || pose.kolGizle === "ikisi" ? null : <Arm side="l" a={armL} />}
-          {pose.kolGizle === "r" || pose.kolGizle === "ikisi" ? null : <Arm side="r" a={armR} />}
-          {pose.prop === "telefon_yatay" ? (() => {
-            // ileri kinematik: iki elin gövde uzayındaki yeri; telefon aralarına çizilir
-            const fk = (side: "l" | "r", ar: FullArm): [number, number] => {
-              const sx0 = side === "l" ? 200 - shoulderOff : 200 + shoulderOff;
-              const dir = side === "l" ? 1 : -1;
-              const ul = 140 * (ar.ul ?? 1), fl = 108 * (ar.fl ?? 1) + 12;
-              const u = (ar.upper * dir * Math.PI) / 180, t2 = ((ar.upper + ar.fore) * dir * Math.PI) / 180;
-              return [sx0 - ul * Math.sin(u) - fl * Math.sin(t2), 355 + ul * Math.cos(u) + fl * Math.cos(t2)];
-            };
-            return <TelefonYatay l={fk("l", armL)} r={fk("r", armR)} el={look.eldiven ?? skin} />;
-          })() : null}
-          </g>
-        </g>
+        {pose.sirt ? null : kollar()}
         {pose.agizKapa ? (
           <g transform={bodyT}>
             <g transform={headT}>

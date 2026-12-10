@@ -22,6 +22,8 @@ import { Market724DisBG, Market724DisZemin } from "../sets/market724dis";
 import { Market724YanBG, Market724YanReyon, Market724YanTezgah, yanD, yanF, yanKamAyarla, yanKapiNokta, yanKamKonum, yanP, YAN_KAPI, YanAyakkabi, kapiAltGolge, yanKapiBosluk, yanGirisBosluk, yanTezgahSagX, yanTezgahUst } from "../sets/market724yan";
 import { TvEkran } from "./tv724";
 import { kuyuKizDugum } from "./halka2d";
+import { KuyuYuzYakin } from "./kuyuyakin2d";
+const cl01 = (v: number) => Math.max(0, Math.min(1, v));
 import { SuW } from "./su2d";
 import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
@@ -991,6 +993,12 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           );
         })() : null}
       </AbsoluteFill>
+      {/* B17 P2 (genel): p.kuyuYakin {ara:[[t0,t1],...], ac, kapak, atil, egik, yak (itme), isikTam, bak:[[t,x,y]]}: kuyu kızının aşırı yakın yüzü (doruk planı); ışık floresana bağlı */}
+      {p.kuyuYakin && aralik(p.kuyuYakin.ara, tg) ? (() => {
+        const k = p.kuyuYakin as Prm;
+        return <AbsoluteFill><KuyuYuzYakin t={tg} ac={kf1(k.ac, tg, 0)} kapak={kf1(k.kapak, tg, 0)} atil={kf1(k.atil, tg, 0)} egik={kf1(k.egik, tg, 0)} yak={kf1(k.yak, tg, 1)}
+          isik={cl01(flor / Math.max(0.05, kf1(k.isikTam, tg, 0.3)))} bak={kf(k.bak, tg, [0, 0]) as [number, number]} /></AbsoluteFill>;
+      })() : null}
       {/* renk: dışarıda soğuk gece; içeride floresan yeşilimsi-soğuk, lamba yanınca alt sıcak; vinyet */}
       {view === "dis" ? (
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(120,140,200,0.9) 0%, rgba(200,205,230,0.9) 55%, rgba(150,150,190,0.9) 100%)", mixBlendMode: "multiply", opacity: 0.45 }} />
