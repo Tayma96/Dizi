@@ -3329,5 +3329,44 @@
   "gercekci": false,
   "keskinCene": false,
   "dudakYay": true
+ },
+ {
+  "id": "hijab724",
+  "name": "Yeni Kız",
+  "role": "7/24 B18: ünlü influencer/şarkıcı; bordo spor başörtüsü + dik yakalı fermuarlı spor üst",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f8e1d4",
+  "skinShade": "#ecc2b0",
+  "iris": "#7d98a8",
+  "hair": {
+   "style": "hijab",
+   "color": "#7c1a32",
+   "shade": "#5a0f22"
+  },
+  "outfit": {
+   "type": "tracksuit",
+   "top": "#6e1429",
+   "topShade": "#520c1d",
+   "bottom": "#2a2228",
+   "shoes": "#f2f0ec",
+   "accent": "#f2f0ec"
+  },
+  "basortu": {
+   "stil": "spor",
+   "bant": "#6a1228",
+   "cicek": "#fbfaf6"
+  },
+  "dikYaka": true,
+  "blush": true,
+  "cil": "#c88664",
+  "kasRenk": "#b9805e",
+  "dolgunDudak": true,
+  "dudakRenk": [
+   "#c8505e",
+   "#dc6a74"
+  ]
  }
 ]

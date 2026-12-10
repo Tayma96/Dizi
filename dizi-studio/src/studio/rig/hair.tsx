@@ -485,6 +485,66 @@ export const HairFront: React.FC<{ look: Look; dx: number }> = ({ look, dx }) =>
     case "bald":
       return <path d={`M ${165 + dx} 112 Q ${190 + dx} 100 ${215 + dx} 108`} stroke="#fff" strokeOpacity={0.5} strokeWidth={7} fill="none" strokeLinecap="round" />;
     case "hijab":
+      if (look.basortu?.stil === "spor") {
+        const b = look.basortu;
+        const bant = b.bant ?? shade;
+        // kuyruk: başın sol yanından (ekranın solu) omzun üstünden göğse sarkan kırışık kumaş
+        const kuyruk = `M ${150 + dx} 318 C ${142 + dx} 344 150 372 160 398 C 170 436 172 480 166 540 Q 182 556 198 546 Q 202 490 198 440 C 194 400 190 366 ${186 + dx * 0.6} 338 Z`;
+        return (
+          <g>
+            {/* sıkı spor bağlama: yüzü saran çerçeve */}
+            <path
+              d={`M ${200 + dx} 58 C 128 58 98 108 ${100 + dx} 190 C 102 262 122 304 ${152 + dx} 332 C 182 352 218 352 ${248 + dx} 332 C 278 304 298 262 ${300 + dx} 190 C 302 108 272 58 ${200 + dx} 58 Z M ${200 + dx} 104 C 152 104 126 132 ${126 + dx} 182 C 126 252 152 300 ${200 + dx} 306 C 248 300 274 252 ${274 + dx} 182 C 274 132 248 104 ${200 + dx} 104 Z`}
+              fill={color}
+              fillRule="evenodd"
+              stroke={OUT}
+              strokeWidth={SW}
+            />
+            {/* kafanın tepesindeki katlar */}
+            <path d={`M ${132 + dx} 86 Q ${200 + dx} 62 ${268 + dx} 86 M ${120 + dx} 128 Q ${150 + dx} 92 ${190 + dx} 84`} stroke={shade} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.8} />
+            {/* alın bandı: yüz çerçevesinin iç kenarını izleyen kalın bant */}
+            <path
+              d={`M ${122 + dx} 150 C ${130 + dx} 104 ${168 + dx} 88 ${200 + dx} 88 C ${232 + dx} 88 ${270 + dx} 104 ${278 + dx} 150 L ${272 + dx} 160 C ${262 + dx} 124 ${234 + dx} 108 ${200 + dx} 108 C ${166 + dx} 108 ${138 + dx} 124 ${128 + dx} 160 Z`}
+              fill={bant}
+              stroke={OUT}
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            {/* küçük yonca logo */}
+            <g transform={`translate(${236 + dx} 100) scale(0.9)`} fill={b.logo ?? "#f4f0ee"}>
+              <circle cx={-3} cy={-2} r={3} /><circle cx={3} cy={-2} r={3} /><circle cx={0} cy={-6} r={3} /><path d="M 0 0 L 0 6" stroke={b.logo ?? "#f4f0ee"} strokeWidth={1.6} />
+            </g>
+            {/* çene altı sargı kıvrımı */}
+            <path d={`M ${152 + dx} 332 Q ${200 + dx} 366 ${248 + dx} 332`} stroke={shade} strokeWidth={6} fill="none" />
+            {/* kuyruk + kırışık doku */}
+            <path d={kuyruk} fill={color} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            <g stroke={shade} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.85}>
+              {new Array(12).fill(0).map((_, i) => {
+                const y = 340 + i * 17;
+                const t = (y - 340) / 200;
+                const x0 = 152 + 16 * Math.min(1, t * 1.6);
+                return <path key={i} d={`M ${x0} ${y} q 4 -5 7 0 q 4 5 7 0 q 4 -5 7 0`} />;
+              })}
+              <path d="M 168 344 C 166 400 182 450 182 540" strokeWidth={3.5} opacity={0.55} />
+            </g>
+            {/* büyük çiçek toka (kuyrukta, köprücük hizası) */}
+            {b.cicek ? (
+              <g transform="translate(178 404) scale(0.85)">
+                {new Array(6).fill(0).map((_, i) => {
+                  const a = (i / 6) * Math.PI * 2 + 0.3;
+                  return <ellipse key={i} cx={Math.cos(a) * 15} cy={Math.sin(a) * 15} rx={13} ry={10} transform={`rotate(${(a * 180) / Math.PI} ${Math.cos(a) * 15} ${Math.sin(a) * 15})`} fill={b.cicek} stroke={OUT} strokeWidth={2.2} />;
+                })}
+                {new Array(6).fill(0).map((_, i) => {
+                  const a = (i / 6) * Math.PI * 2 + 0.3;
+                  return <path key={`d${i}`} d={`M ${Math.cos(a) * 8} ${Math.sin(a) * 8} L ${Math.cos(a) * 20} ${Math.sin(a) * 20}`} stroke="#d8d2cc" strokeWidth={1.6} />;
+                })}
+                <circle r={7} fill="#f2e2b0" stroke={OUT} strokeWidth={2} />
+                <circle r={2.4} cx={-2} cy={-2} fill="#fffaf0" />
+              </g>
+            ) : null}
+          </g>
+        );
+      }
       return (
         <g>
           {/* frame around the face */}

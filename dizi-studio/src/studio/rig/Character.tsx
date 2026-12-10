@@ -776,7 +776,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   }
   const yk = pose.yutkun !== undefined && pose.yutkun > 0 && pose.yutkun < 1 ? Math.sin(Math.PI * pose.yutkun) : 0;
   const amp = emo === "dehset" ? 1.45 : emo === "dehsetGercek" ? 1.3 : emo === "ofkeli" || emo === "korkmus" || emo === "sok" ? 1.25 : emo === "uzgun" || emo === "yorgun" ? 0.8 : 1;
-  const browColor = look.yakisikli ? look.hair.shade : look.age === "old" && !["hijab"].includes(look.hair.style) ? "#7d746c" : look.hair.style === "hijab" ? "#4a3428" : look.hair.color;
+  const browColor = look.kasRenk ? look.kasRenk : look.yakisikli ? look.hair.shade : look.age === "old" && !["hijab"].includes(look.hair.style) ? "#7d746c" : look.hair.style === "hijab" ? "#4a3428" : look.hair.color;
 
   // --- arms ---
   const g = GESTURES[pose.gesture ?? "rest"] ?? GESTURES.rest;
@@ -1205,7 +1205,16 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {/* per-outfit details */}
         {t === "tshirt" || t === "sweater" || t === "dress" || t === "tracksuit" ? <path d="M 172 330 Q 200 362 228 330" fill="none" stroke={OUT} strokeWidth={SW} /> : null}
         {t === "sweater" ? <path d="M 136 612 Q 200 626 264 612" fill="none" stroke={out.topShade} strokeWidth={6} /> : null}
-        {t === "tracksuit" ? <path d="M 200 336 L 200 620" stroke="#d8d8d8" strokeWidth={4} /> : null}
+        {t === "tracksuit" ? <path d={`M 200 ${look.dikYaka ? 300 : 336} L 200 620`} stroke="#d8d8d8" strokeWidth={4} /> : null}
+        {look.dikYaka ? (
+          <g>
+            {/* dik yaka: boynu saran yüksek bant, fermuar yakaya kadar, çekecek */}
+            <path d="M 166 296 L 162 352 Q 200 368 238 352 L 234 296 Q 200 306 166 296 Z" fill={out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            <path d="M 170 330 Q 200 340 230 330" stroke={out.topShade} strokeWidth={4} fill="none" opacity={0.8} />
+            <path d="M 200 302 L 200 362" stroke="#d8d8d8" strokeWidth={4} />
+            <rect x={195} y={318} width={10} height={20} rx={3} fill="#e4e6ea" stroke={OUT} strokeWidth={2} />
+          </g>
+        ) : null}
         {t === "shirt" || t === "school" || t === "police" ? (
           <g>
             {t === "school" ? <path d="M 150 340 L 150 610 Q 200 622 250 610 L 250 340 L 220 330 L 200 420 L 180 330 Z" fill={out.top} stroke={OUT} strokeWidth={3} /> : null}
@@ -1490,6 +1499,18 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         <ellipse cx={252 + dx} cy={238} rx={19} ry={10} fill="#ef8f8a" />
       </g>
       )}
+      {look.cil ? (
+        <g fill={look.cil}>
+          {/* çiller: burun köprüsü + elmacıklar; sabit sözde-rastgele dağılım */}
+          {new Array(30).fill(0).map((_, i) => {
+            const r1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1, r3 = Math.abs(Math.sin(i * 39.425) * 9631.77) % 1;
+            const yan = i % 3 === 0 ? 0 : i % 3 === 1 ? -1 : 1;
+            const x = yan === 0 ? 200 + (r1 - 0.5) * 44 : 200 + yan * (30 + r1 * 44);
+            const y = yan === 0 ? 214 + r2 * 22 : 216 + r2 * 30 - Math.abs(x - 200) * 0.04;
+            return <circle key={i} cx={x + dx} cy={y} r={0.9 + r3 * 1.2} opacity={0.22 + r3 * 0.3} />;
+          })}
+        </g>
+      ) : null}
       <MakyajAlt look={look} dx={dx} />
       {/* B10,5 makyaj: FAR (gül-kahve, göz kapağında; gözlerin altında çizilir) */}
       {(pose.mk?.[2] ?? 0) > 0.01 ? [160, 240].map((ex, i) => { const k = pose.mk![2]; const x = ex + dx; return <path key={`far${i}`} d={`M ${x - 31} ${190} Q ${x} ${164} ${x + 31} ${190} Q ${x} ${181} ${x - 31} ${190} Z`} fill="#c88a90" opacity={0.3 * k} />; }) : null}
@@ -1688,8 +1709,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
                 <>{look.dolgunDudak && !vis && ["line", "flat", "tight"].includes(face.mouth) && !((pose.opucuk ?? 0) > 0.5) && hikK <= 0.1 ? (
                   // kapalı, dolgun, doğal dudaklar (yakışıklı erkek): ince üst dudak, dolgun alt dudak, ortada yumuşak çizgi
                   <g>
-                    <path d={`M ${181 + dx * 1.1} ${276 + 2 * yk} Q ${191 + dx * 1.1} ${268 + 2 * yk} ${200 + dx * 1.1} ${271 + 2 * yk} Q ${209 + dx * 1.1} ${268 + 2 * yk} ${219 + dx * 1.1} ${276 + 2 * yk} Q ${200 + dx * 1.1} ${278 + 2 * yk} ${181 + dx * 1.1} ${276 + 2 * yk} Z`} fill="#c4887c" />
-                    <path d={`M ${182 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${292 + 2 * yk} ${218 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${280 + 2 * yk} ${182 + dx * 1.1} ${277 + 2 * yk} Z`} fill="#d79a8e" />
+                    <path d={`M ${181 + dx * 1.1} ${276 + 2 * yk} Q ${191 + dx * 1.1} ${268 + 2 * yk} ${200 + dx * 1.1} ${271 + 2 * yk} Q ${209 + dx * 1.1} ${268 + 2 * yk} ${219 + dx * 1.1} ${276 + 2 * yk} Q ${200 + dx * 1.1} ${278 + 2 * yk} ${181 + dx * 1.1} ${276 + 2 * yk} Z`} fill={look.dudakRenk?.[0] ?? "#c4887c"} />
+                    <path d={`M ${182 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${292 + 2 * yk} ${218 + dx * 1.1} ${277 + 2 * yk} Q ${200 + dx * 1.1} ${280 + 2 * yk} ${182 + dx * 1.1} ${277 + 2 * yk} Z`} fill={look.dudakRenk?.[1] ?? "#d79a8e"} />
                     <path d={`M ${180 + dx * 1.1} ${276.5 + 2 * yk} Q ${200 + dx * 1.1} ${280 + 2 * yk} ${220 + dx * 1.1} ${276.5 + 2 * yk}`} stroke={OUT} strokeWidth={2.6} fill="none" strokeLinecap="round" />
                     <ellipse cx={197 + dx * 1.1} cy={284 + 2 * yk} rx={6} ry={1.8} fill="#f2d0c4" opacity={0.6} />
                   </g>

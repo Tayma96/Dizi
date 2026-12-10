@@ -202,6 +202,16 @@ export type Look = {
   keskinCene?: boolean;
   /** B18 (GENEL): belirgin dudak yayı (üst dudakta yay çizgisi + alt dudak parlaması) */
   dudakYay?: boolean;
+  /** çil rengi: burun köprüsü ve elmacık üstünde dağınık çiller */
+  cil?: string;
+  /** kaş rengi (saç renginden bağımsız; ör. açık kızıl kaş) */
+  kasRenk?: string;
+  /** dolgun dudak renkleri [üst, alt] (dolgunDudak ile) */
+  dudakRenk?: [string, string];
+  /** başörtüsü stili (hair.style "hijab" ile): "spor" = sıkı spor bağlama, alında bant + logo, omuzdan göğse sarkan kırışık kuyruk; cicek = kuyruktaki büyük çiçek toka rengi; bant = bant rengi */
+  basortu?: { stil: "spor"; bant?: string; cicek?: string; logo?: string };
+  /** tracksuit/spor üst: dik yaka (fermuar yakaya kadar çıkar, fermuar çekeceği) */
+  dikYaka?: boolean;
   outfit: {
     type: Outfit;
     top: string;
