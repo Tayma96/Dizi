@@ -58,3 +58,7 @@ Kullanıcı: "planlı üret … duygular hisler tepkiler hepsini düzgün üret"
 | E08 | `[shouting] Parasını ödeyin!` | 1,49 | 14 |
 Voice Changer (Erdo): eray_E1_sus 3 + eray_E2_olm_sussana 9 = 12 kredi. Rakun Voice Changer (Efe) 76 kredi. **B18 toplam: 291 kredi** (yeni hesap, 40.000'den).
 Whisper (medium) denetimi: 11 replik doğru okundu.
+
+## v4 ile yeniden üretim (10 Aralık 2026)
+Kullanıcı: "Hep v4 kullanacaksın, v3 yok, en iyi kalite hangisiyse o" + "Hepsini v4 ile üret". 11 replik aynı metin/etiketlerle `eleven_v4` ile yeniden üretildi (E07 ve E08'de etiket `[angry] [shouting]`, E07 metni `LAN şaka gözlüğü! Gel buraya! Ne aldın sen?!`). Ölçüm: v3'te bağırışlar konuşmadan yalnız ~3 dB yüksek ve perde ~300 Hz idi; v4'te E07 408 Hz / −13,7 dB, E08 372 Hz / −12,3 dB, sakin replikler −19…−26 dB (gerçek dinamik). Whisper (medium) 11/11 doğru. Maliyet: E07 32 + kalan 10 için 176 = 208 kredi. v3 sürümleri kullanılmaz (scratchpad'de arşiv). **B18 toplam: 499 kredi.**
+Süreler (v4): E01 4,00 · E02 1,60 · E03 1,20 · R01 1,92 · E04 2,56 · R02 2,88 · E05 1,36 · R03 2,96 · E06 1,92 · E07 3,04 · E08 1,44.
