@@ -202,7 +202,7 @@ const karart = (hex: string) => { const n = parseInt(hex.replace("#", "").slice(
 /** B10,5: GERÇEK EL (yuvarlak top el yerine). Önkol yönünde (E→H) uzanır. poz: "acik" | "tut" | "isaret" | "tutam" (fırça/ruj ucu tutar).
  *  ayna: sağ el (başparmak öbür yanda). Tırnaklar pembe ojeli (oje verilmezse ten). */
 /** ANATOMİK EL ile çizilen pozlar (kullanıcı düzeltmesi 7 Aralık 2026: "çok saçma el ve parmaklar"); öbürleri eski çizim */
-export const EL_ANATOMIK_POZ: Record<string, string> = { acik: "acik", rahat: "rahat", sirt: "bitisik", avucIc: "avucIc", tut: "tut" };
+export const EL_ANATOMIK_POZ: Record<string, string> = { acik: "acik", rahat: "rahat", sirt: "bitisik", avucIc: "avucIc", tut: "tut", dur: "dur", isaretYukari: "isaretYukari" };   // B18 P2: dur (avuç karşıya) + gösteren işaret anatomik
 export const El: React.FC<{ H: V2; ang: number; w: number; ten: string; poz?: string; ayna?: boolean; oje?: string; boy?: number; bilek?: number; bilekGen?: number }> = ({ H, ang, w, ten, poz = "acik", ayna, oje: ojeV, boy = 1, bilek = 0.3, bilekGen = 0.9 }) => {
   if (EL_ANATOMIK_POZ[poz]) {
     // u = avuç genişliği: gerçek oranla önkolun ~%32'si; rig'de w (el kalınlığı) × 2,3

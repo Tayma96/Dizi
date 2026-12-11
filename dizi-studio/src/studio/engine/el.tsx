@@ -50,6 +50,9 @@ export const EL_POZ: Record<string, ElPoz> = {
   basparmak: { parmak: [P(-2, 0.92), P(0, 0.98), P(2, 0.98), P(4, 0.94)], bas: { aci: 78, kiv: 0.0, acik: 1 }, yuz: "sirt" },
   // (B18 P2) "dur" işareti: avuç karşıya, parmaklar bitişik ve dik, başparmak yanda
   dur: { parmak: [P(-3, 0.02), P(0, 0.01), P(3, 0.02), P(6, 0.04)], bas: { aci: 34, kiv: 0.05, acik: 0.5 }, yuz: "avuc" },
+  // (B18 P2 rev, GENEL) "parmağımı takip et" / gösteren işaret: avuç izleyiciye, işaret dimdik ve hafif dışa, öbürleri avuca kıvrık,
+  // başparmak kıvrık parmakların ÜSTÜNDE (orta parmak hareketiyle karışmasın diye başparmak + kenardaki parmak okunur)
+  isaretYukari: { parmak: [P(-7, 0.02), P(0, 0.96), P(2, 1), P(4, 0.96)], bas: { aci: 24, kiv: 0.7, acik: 0.55 }, yuz: "avuc" },
   // (B18 P2) orta parmak: orta dik, diğerleri avuca kıvrık, başparmak kıvrık parmakların üstünde
   orta: { parmak: [P(-2, 0.9), P(0, 0.03), P(2, 0.92), P(4, 0.9)], bas: { aci: 24, kiv: 0.5, acik: 0.2 }, yuz: "sirt" },
 };
