@@ -19,3 +19,6 @@ Altyazı kullanıcı metni aynen; istem yalnız telaffuz/duygu için.
 | P13 | Deniz | Bir şey mi dedin? | masum merak | `[curious] Bir şey mi dedin?` |
 | P14 | Ece | Kirpiklerine bayıldım. | geçiştirme, zoraki tatlı gülümseme | `[awkward laugh] [sweetly] Kirpiklerine bayıldım.` |
 | P15 | Eray | Al ablacım paranı. | somurtkan, homurdanarak | `[grumbling] Al ablacım paranı.` |
+
+## Revizyon (11 Aralık 2026, kullanıcı geri bildirimi: "duygular bambaşka, niye her replikte gülüyorlar")
+Yeniden üretilen (v4, tek üretim): P01 `[panicked] [fast] [breathless]` (ilk yardım yapan sivil, panik) · P02 `[irritated] [sharply]` ("işime karışma", başını çantadan kaldırmaz) · P03 `[low voice] [stern] [annoyed]` (kısık, "yardım ediyorum karışma") · P04 `[confrontational] [annoyed]` ("hayırdır, benim alanım") · P06 `[condescending] [cold]` (Ece'yi küçük düşürmeye çalışır) · P10 `[angry] [complaining loudly]` (öfkeli sitem; kullanıcının meme referansı) · P11 `[condescending] [dismissive]` · P13 `[suspicious]` · P14 `[nervous] [forced sweetness]` (kahkaha yok). Toplam **230 kredi**; B18 yeni hesap genel toplam **1.079**. Eski sesler `scratchpad/p2eski/`.

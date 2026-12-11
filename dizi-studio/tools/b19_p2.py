@@ -73,20 +73,20 @@ def sure_oku(p):
 
 # ================================================================== REPLİKLER (altyazı kullanıcının yazdığı gibi; kelime zamanları ElevenLabs v4 çıktısından)
 REPLIK = {
-    "P01": ("ece", "Parmağımı takip et, gözlerinle parmağımı takip et.", [(.16, .72), (.76, 1.12), (1.28, 1.76), (2.08, 2.8), (2.92, 3.36), (3.4, 3.76), (3.88, 4.24)]),
-    "P02": ("deniz", "Dur canım dur.", [(.16, .32), (.4, .96), (1.12, 1.9)]),
-    "P03": ("ece", "Müdür!", [(.16, .92)]),
-    "P04": ("deniz", "Sen necisin?", [(.24, .48), (.56, 1.34)]),
+    "P01": ("ece", "Parmağımı takip et, gözlerinle parmağımı takip et.", [(.08, .4), (.48, .72), (.8, 1.08), (1.28, 1.76), (1.84, 2.24), (2.28, 2.56), (2.68, 3.12)]),
+    "P02": ("deniz", "Dur canım dur.", [(.16, .4), (.52, .88), (.96, 1.68)]),
+    "P03": ("ece", "Müdür!", [(.24, .96)]),
+    "P04": ("deniz", "Sen necisin?", [(.24, .48), (.56, 1.44)]),
     "P05": ("ece", "Bişey değilim.", [(.16, .48), (.56, 1.32)]),
-    "P06": ("deniz", "Ben fizyoterapistim.", [(.16, .32), (.4, 1.72)]),
+    "P06": ("deniz", "Ben fizyoterapistim.", [(.16, .32), (.4, 1.76)]),
     "P07": ("eray", "İyiyim iyiyim, bişiyim yok.", [(.87, 1.2), (1.28, 2.1), (2.24, 2.56), (2.6, 3.2)]),
     "P08": ("ece", "Param?", [(.08, 1.0)]),
     "P09": ("eray", "Ablacım arabadan cüzdanı alıcaktım, ne celallendin be.", [(.08, .56), (.64, 1.04), (1.08, 1.41), (1.47, 2.16), (2.24, 2.32), (2.4, 2.96), (3.04, 3.36)]),
-    "P10": ("ece", "Benim paramı göndersin bağk, daha üstümü başımı almadım yağ.", [(.16, .48), (.64, .88), (.93, 1.6), (1.68, 2.4), (2.45, 2.56), (2.64, 3.04), (3.08, 3.44), (3.56, 4.0), (4.08, 4.7)]),
-    "P11": ("deniz", "Sakin ol tatlım, gelir şimdi.", [(.24, .64), (.72, .8), (.92, 1.6), (1.68, 2.0), (2.12, 2.62)]),
+    "P10": ("ece", "Benim paramı göndersin bağk, daha üstümü başımı almadım yağ.", [(.16, .4), (.52, .68), (.72, 1.2), (1.28, 1.68), (1.84, 2.0), (2.08, 2.4), (2.48, 2.72), (2.84, 3.12), (3.2, 3.6)]),
+    "P11": ("deniz", "Sakin ol tatlım, gelir şimdi.", [(.24, .72), (.8, .88), (1.04, 1.573), (1.68, 2.0), (2.12, 2.8)]),
     "P12": ("ece", "Kız da taş gibiymiş.", [(.16, .4), (.48, .56), (.72, .88), (.96, 1.95)]),
-    "P13": ("deniz", "Bir şey mi dedin?", [(.16, .32), (.36, .48), (.56, .64), (.72, 1.34)]),
-    "P14": ("ece", "Kirpiklerine bayıldım.", [(1.28, 2.0), (2.08, 3.1)]),
+    "P13": ("deniz", "Bir şey mi dedin?", [(.16, .24), (.32, .48), (.52, .56), (.64, 1.36)]),
+    "P14": ("ece", "Kirpiklerine bayıldım.", [(.08, .8), (.96, 1.92)]),
     "P15": ("eray", "Al ablacım paranı.", [(.32, .56), (.64, .96), (1.04, 1.74)]),
 }
 SES_VOL = {"P12": 1.15}
@@ -423,7 +423,7 @@ H.jest(e, "elR", ws("P09", 5), (165, -520), H.GEVSEK_R, sure=0.35, hazirlik=0.0,
 A(e, "elPozR", ws("P09", 5) + 0.3, "rahat")
 A(e, "duygu", ws("P09", 5), "ofkeli")
 # P10: mızmız; iki el açılır (kapıyı gösterir, sonra kendi üstünü)
-A(e, "duygu", L["P10"], "uzgun")
+A(e, "duygu", L["P10"] - 0.1, "ofkeli")                                 # öfkeli sitem (kullanıcı referansı)
 H.jest(e, "elR", ws("P10", 1), H.GEVSEK_R, (175, -600), sure=0.3, hazirlik=0.03, asma=0.04)    # kapıya doğru
 A(e, "elPozR", ws("P10", 1) + 0.1, "acik")
 H.jest(e, "elR", ws("P10", 5), (175, -600), (30, -560), sure=0.3, hazirlik=0.02, asma=0.03)      # "üstümü başımı": kendi göğsüne
@@ -438,7 +438,7 @@ A(e, "duygu", c7 + 0.1, "supheli")
 A(e, "gozKis", c7, 0, 0); A(e, "gozKis", c7 + 0.5, 0.3, 0.3); A(e, "gozKis", ve("P12") + 0.1, 0, 0)
 A(e, "duygu", L["P12"], "igrenmis"); A(e, "duygu", ve("P12"), "notr")
 # P14: yakalandı -> zoraki gülüş (gulen), sonra tatlı gülümseme
-A(e, "duygu", L["P14"], "gulen"); A(e, "duygu", ws("P14", 0), "mutlu")
+A(e, "duygu", L["P14"], "mutlu")                                         # gülümseyerek (kahkaha yok)
 A(e, "tilt", L["P14"], 0); A(e, "tilt", L["P14"] + 0.4, 5); A(e, "tilt", ve("P14") + 0.3, 2)
 A(e, "goz", L["P14"] + 0.1, 0); A(e, "goz", L["P14"] + 0.3, 0.6); A(e, "goz", L["P14"] + 0.9, 0)    # gülerken kısılan gözler
 # Y9: parayı alır (sağ el uzanır), Eray dönünce paraya bakıp sayar [D]
@@ -471,7 +471,7 @@ A(d, "duygu", 0, "notr")
 # çanta askısı omzunda: sol el askıda [D]
 A(d, "elL", 0, -60, -640); A(d, "elPozL", 0, "tut")
 # P11: yatıştırıcı; sağ el aşağı doğru "sakin" (avuç yere), baş eğik, yumuşak gülümseme
-A(d, "duygu", L["P11"], "mutlu")
+A(d, "duygu", L["P11"], "soguk")                                         # tepeden bakan "sakin ol tatlım"
 H.jest(d, "elR", L["P11"], H.GEVSEK_R, (150, -500), sure=0.3, hazirlik=0.03, asma=0.03)
 A(d, "elPozR", L["P11"] + 0.1, "bitisik")
 A(d, "elR", ws("P11", 2), 150, -490); A(d, "elR", ws("P11", 2) + 0.2, 150, -510); A(d, "elR", ws("P11", 3), 150, -492)
@@ -479,8 +479,8 @@ H.jest(d, "elR", ve("P11"), (150, -492), H.GEVSEK_R, sure=0.35, hazirlik=0.0, as
 A(d, "elPozR", ve("P11") + 0.3, "rahat")
 A(d, "tilt", L["P11"], 0); A(d, "tilt", L["P11"] + 0.4, 4); A(d, "tilt", ve("P11") + 0.4, 1)
 # Y6 sırasında süzüldüğünü fark etmez; P13 masum merak (kaş kalkık, baş eğik)
-A(d, "duygu", L["P13"] - 0.1, "saskin"); A(d, "tilt", L["P13"], 5); A(d, "duygu", ve("P13") + 0.2, "notr")
-A(d, "duygu", L["P14"] + 1.4, "mutlu")                                  # iltifata gülümser [D]
+A(d, "duygu", L["P13"] - 0.1, "supheli"); A(d, "tilt", L["P13"], 5); A(d, "duygu", ve("P13") + 0.2, "notr")
+A(d, "duygu", L["P14"] + 1.4, "notr")
 for t0, kam, hedef in ((T["C2"], K1, bR()), (T["C5"], K4, bE()), (T["C6"], K5, bE()), (T["C8"], K5, bE()), (T["C10"], K9, (CAM_X, 1.5, DOOR_Z))):
     A(d, "bak", t0, *H.yan_bakis(kam, D_P, hedef, BOY_D))
 A(d, "bak", ws("P10", 0), *H.yan_bakis(K4, D_P, bE(), BOY_D))
@@ -497,7 +497,24 @@ A(pe, "duygu", 0, "supheli")
 A(pe, "bak", 0, -0.05, 0.25, -0.05)                                     # yerdekine (kameraya, aşağı) bakar
 pe["elL"] = [[0, *H.GEVSEK_L]]; pe["elR"] = [[0, 60, -560]]; pe["elPozR"] = [[0, "rahat"]]
 p01 = L["P01"]
-A(pe, "duygu", p01, "kararli")                                          # [D] doktor taklidi: ciddi, kendinden emin
+# lens önündeki el Ece'nin sağ kolu (kullanıcı: el bağımsız yerden gelmesin, başparmak değil işaret parmağı): rig'deki sağ kol o arada çizilmez
+OMUZ_E = (1040, 1120)
+# Ece kendi SOL elini kullanır (kullanıcı: el bileğe bağlı olsun): rig kolu, işaret parmağı yüzünün önünde sağa sola
+PARMAK = [(p01 - 0.05, -170, -700)]
+for i_, x_ in ((1, -235), (2, -105), (3, -200), (4, -245), (5, -115), (6, -170)):
+    PARMAK.append((ws("P01", i_), x_, -700 + (i_ % 2) * 15))
+H.jest(pe, "elL", p01 - 0.4, H.GEVSEK_L, (-170, -700), sure=0.32, hazirlik=0.03, asma=0.04)
+A(pe, "elPozL", p01 - 0.3, "isaret")
+for t_, x_, y_ in PARMAK[1:]:
+    A(pe, "elL", t_, x_, y_)
+H.jest(pe, "elL", ve("P01") + 0.15, (-170, -700), H.GEVSEK_L, sure=0.35, hazirlik=0.02, asma=0.02)
+A(pe, "elPozL", ve("P01") + 0.3, "rahat")
+# "Müdür": sol avuç Deniz'e
+H.jest(pe, "elL", L["P03"] - 0.25, H.GEVSEK_L, (-290, -690), sure=0.25, hazirlik=0.03, asma=0.04)
+A(pe, "elPozL", L["P03"] - 0.15, "dur")
+H.jest(pe, "elL", L["P04"] + 0.5, (-290, -690), H.GEVSEK_L, sure=0.35, hazirlik=0.02, asma=0.02)
+A(pe, "elPozL", L["P04"] + 0.7, "rahat")
+A(pe, "duygu", p01 - 0.4, "korkmus")                                     # ilk yardım yapan sivil: panik
 A(pe, "tilt", p01, 0); A(pe, "tilt", ws("P01", 3), 3); A(pe, "tilt", ve("P01"), 0)
 # "dur canım"ı duyar: göz önce, sonra baş Deniz'e; "Müdür!"
 H.don(pe, T["DUY"], (-0.05, 0.25, -0.05), (-0.45, 0.12, -0.4), sure=0.3)
@@ -506,36 +523,37 @@ A(pe, "duygu", L["P05"], "soguk")                                       # "bişe
 # P06 sonrası yan bakış: "ne alaka" — göz Deniz'e kayar, kaş kalkar, baş hafif geri
 A(pe, "bak", T["YAN"] - 0.1, -0.05, 0.25, -0.05)
 A(pe, "bak", T["YAN"] + 0.35, -0.55, 0.1, -0.12)
-A(pe, "duygu", T["YAN"] + 0.2, "alayci"); A(pe, "tilt", T["YAN"], 0); A(pe, "tilt", T["YAN"] + 0.4, -4)
+A(pe, "duygu", T["YAN"] + 0.2, "supheli"); A(pe, "tilt", T["YAN"], 0); A(pe, "tilt", T["YAN"] + 0.4, -4)
 A(pe, "gozKis", T["YAN"] + 0.1, 0, 0); A(pe, "gozKis", T["YAN"] + 0.4, 0.25, 0.25)
 pe["konus"] = [konus(x) for x in ("P01", "P03", "P05")]
 H.bitir(pe)
 pd = H.karakter("hijab724", dogal=0.25, duyguGecis=0.3)
 pd["bas"] = [[0, 320, 780, 2250, 27]]
 A(pd, "duygu", 0, "dusunceli")
-A(pd, "bak", 0, 0.15, 0.45, 0.25)                                       # aşağı, çantasına bakar (kadraj dışı)
+A(pd, "bak", 0, 0.3, 0.9, 0.3); A(pd, "goz", 0, 0.45)                                          # başı çantada (kadraj dışı); parmağa BAKMAZ
 pd["elL"] = [[0, 60, -420]]; pd["elR"] = [[0, 150, -400]]               # eller çantada (kadraj altı)
 for k_, t_ in enumerate([0.5, 1.3, 2.4, 3.6, 4.7, 5.9, 7.1]):          # [D] çantayı karıştıran omuz/kol kıpırtısı
     A(pd, "elR", t_, 150 + (12 if k_ % 2 else -10), -400 + (14 if k_ % 2 else -6))
-A(pd, "duygu", L["P02"], "notr")
+A(pd, "duygu", L["P02"] - 0.1, "ofkeli")                                # "işime karışma"
+A(pd, "tilt", L["P02"], 0); A(pd, "tilt", ws("P02", 1), 4); A(pd, "tilt", ws("P02", 2), -2); A(pd, "tilt", ve("P02") + 0.2, 0)   # bakmadan, başını sallayarak "dur"
 # P04: başını kaldırıp Ece'ye döner (göz önce): küçümseyen merak
-H.don(pd, ve("P03") + 0.05, (0.15, 0.45, 0.25), (0.5, 0.05, 0.45), sure=0.35)
-A(pd, "duygu", L["P04"], "supheli")
-A(pd, "duygu", L["P06"], "mutlu")                                       # gururla
+A(pd, "goz", ve("P03"), 0.45); A(pd, "goz", ve("P03") + 0.15, 0)
+H.don(pd, ve("P03") + 0.05, (0.3, 0.9, 0.3), (0.5, 0.05, 0.45), sure=0.35)
+A(pd, "duygu", L["P04"] - 0.1, "ofkeli")                                # "sen hayırdır?"
+A(pd, "duygu", L["P06"], "soguk")                                        # tepeden, küçümseyen
 H.jest(pd, "elR", L["P06"] - 0.1, (150, -400), (40, -600), sure=0.3, hazirlik=0.03, asma=0.03)   # [D] eli göğsünde
 A(pd, "elPozR", L["P06"], "bitisik")
 A(pd, "tilt", L["P06"], 0); A(pd, "tilt", L["P06"] + 0.4, -3)
 pd["konus"] = [konus(x) for x in ("P02", "P04", "P06")]
 H.bitir(pd)
 # lens dibindeki eller: Ece'nin başparmağı (sallanır, Eray'ın gözü izler) + "Müdür!" dur eli (Deniz'e doğru)
-TH = [[p01 - 0.3, 900, 1500, 210, -100], [p01, 560, 1080, 230, -100]]
+TH = [[p01 - 0.3, 1000, 1080, 150, -100], [p01, 560, 980, 190, -100]]
 for i_, x_ in ((2, 300), (3, 300), (4, 800), (5, 800), (6, 330)):
-    TH.append([ws("P01", i_), x_, 1060 + (i_ % 2) * 20, 230, -100 + (x_ - 540) * 0.03])
-TH += [[ve("P01"), 560, 1080, 230, -100], [ve("P01") + 0.4, 950, 1650, 210, -100]]
-DUR = [[L["P03"] - 0.25, 1150, 1300, 250, -95], [L["P03"] + 0.05, 560, 860, 270, -100], [L["P04"] + 0.5, 560, 860, 270, -100], [L["P04"] + 0.9, 1150, 1400, 250, -95]]
-POV_EL = [{"yer": TH, "poz": "basparmak", "kol": [1250, 2300], "gor": [[p01 - 0.3, ve("P01") + 0.4]]},
-          {"yer": DUR, "poz": "dur", "kol": [1300, 2100], "ayna": True, "gor": [[L["P03"] - 0.25, L["P04"] + 0.9]]}]
-BAKX = [[0, 0, 0], [p01 + 0.2, 0, 0]] + [[R3(t + 0.08), R3((x - 540) * 0.35), 0] for t, x, *_ in TH[1:-1]] + [[ve("P01") + 0.3, 0, 0],
+    TH.append([ws("P01", i_), x_, 960 + (i_ % 2) * 20, 190, -100 + (x_ - 540) * 0.03])
+TH += [[ve("P01"), 560, 980, 190, -100], [ve("P01") + 0.4, 1000, 1080, 150, -100]]
+DUR = [[L["P03"] - 0.25, 1000, 1060, 160, -95], [L["P03"] + 0.05, 470, 1080, 165, -110], [L["P04"] + 0.5, 470, 1080, 165, -110], [L["P04"] + 0.9, 1000, 1060, 160, -95]]
+POV_EL = []
+BAKX = [[0, 0, 0], [p01 + 0.2, 0, 0]] + [[R3(t + 0.1), R3((x + 170) * 1.1), 0] for t, x, _ in PARMAK[1:]] + [[ve("P01") + 0.3, 0, 0],
         [T["DUY"], -110, 0], [L["P05"], 90, 0], [L["P06"], -110, 0], [T["YAN"] + 0.2, 80, 0], [T["KALK"], 0, 0]]
 YATPOV = {"kar": [pd, pe], "el": POV_EL, "bak": BAKX,
           "goz": [[0, 0], [0.35, 0.22], [0.75, 0.04], [1.2, 0.5], [1.5, 0.35], [2.0, 0.85], [2.6, 1], [L["P07"] + 0.25, 1], [L["P07"] + 0.4, 0.4], [L["P07"] + 0.55, 1]],

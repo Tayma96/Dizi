@@ -8,7 +8,7 @@
  *          karakter ayak noktası çevresinde döner (yatanın üstüne eğilen gövde).
  *   goz  : [[t, 0..1]] göz açıklığı (0 kapalı) · bulan: [[t, px]] odak bulanıklığı · bak: [[t, dx, dy]] bakış kayması (px)
  *   kalk : [[t, 0..1]] doğrulma (0 yatık: tavan; 1 oturur/ayakta: tavan yukarı kayar, yüzler göz hizasına iner)
- *   el   : [{ yer: [[t, x, y, u, aci]], poz, ayna, kol: [ox, oy] (önkolun ekran dışındaki ucu), ten, golge, kolRenk, gor: [[t0, t1]] }]
+ *   el   : [{ yer: [[t, x, y, u, aci]], poz, ayna, kol: [ox, oy] (önkolun öbür ucu: ekran dışı ya da sahibinin omzu), kolEn: [el, kol] genişlik çarpanı, ten, golge, kolRenk, gor: [[t0, t1]] }]
  *          lens dibindeki anatomik eller (ön plan; odak bulanıklığı ayrı: elBulan [[t, px]])
  *   sarsi: [[t, px]] baş dönmesi sallantısı · isik: floresan gücü
  * }
@@ -91,7 +91,9 @@ export const YatanPovSahne: React.FC<{ p: Prm; tg: number; f: number; fps: numbe
     const [x, y, u, aci] = kf(e.yer, tg, [540, 960, 200, -90]);
     const [ox, oy] = (e.kol as number[] | undefined) ?? [1300, 2300];
     const ten = (e.ten as string | undefined) ?? "#f0c8a8";
-    const w0 = u * 0.62, w1 = u * 1.05;
+    // kolEn: [el ucu, kol ucu] genişlik çarpanı. Kol kameraya doğru uzanıyorsa (omuz uzakta) ikinci değer küçük verilir.
+    const [en0, en1] = (e.kolEn as number[] | undefined) ?? [0.62, 1.05];
+    const w0 = u * en0, w1 = u * en1;
     const ang = Math.atan2(oy - y, ox - x), nx = -Math.sin(ang), ny = Math.cos(ang);
     const kol = `M ${x + nx * w0 / 2} ${y + ny * w0 / 2} L ${ox + nx * w1 / 2} ${oy + ny * w1 / 2} L ${ox - nx * w1 / 2} ${oy - ny * w1 / 2} L ${x - nx * w0 / 2} ${y - ny * w0 / 2} Z`;
     return (
