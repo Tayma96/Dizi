@@ -27,3 +27,16 @@ Ayırma: SpeechBrain SepFormer (`speechbrain/sepformer-whamr16k`, Apache-2.0) il
 - `rakun_tam.wav` (0–9,1 sn, sarı altyazının tamamı) · `rakun_R1_odemeyecegiz` · `R2_odeyemeyikk` · `R3_paramuz_bitti` · `R4_odeyemeyuk` · `R5_icra_gonderin_yarin` · `R6_odeyemeyuk`
 - `eray_E1_sus.wav` · `eray_E2_olm_sussana.wav`
 Not: kayıt üçüncü kişinin videosundan; platform telif eşleşmesi riski kullanıcıya söylendi (B17 Halka notu gibi).
+
+## Parça 2 (kullanıcı metni, 11 Aralık 2026, aynen)
+> 2. Parça: Erayın gözünden fps kamera göz ağır ağır açılır gözünü açtığında sağda ece solda o kapalı manken kız varya adı deniz olsun o vardır. Ece baş parmağını gösterip şöyle parmağımı takip et, gözlerinle parmağımı takip et diyerek sağa sola hareket ettirir, denizde dur canım dur diyerek çantasından malzeme çıkarıyordur(malzeme cıkardığını gösterme), ece dur canım dur lafını duyunca müdür deyip eliyle dur işareti yapar (Hayırdır sen kimsin dercesine) kıza,
+> Deniz dönüp sen necisin der? Ece:"bişey değilim" der, ben fizyoterapistim der deniz, (ece ne alaka mal dercesine yan bi bakış atar) (bu memenin gerçek videosunu atıyorum izle ona göre yaparsın)
+> Eray:"iyiyim iyiyim bişiyim yok" deyip kalkar,
+> Ece:"param?"
+> Eray:"ablacım arabadan cüzdanı alıcaktım ne celallendin be" deyip simirlice dışarı çıkar.
+> Deniz eceye bakar, ece:"benim paramı göndersin bağk, daha üstümü başımı almadım yağ" der.  Deniz sakin ol tatlım gelir şimdi der.
+> Ece kıza bakıp kıskanır, kızda taş gibiymiş der kendi kendine, deniz:"bir şey mi dedin?"
+> Ece:"kirpiklerine bayıldım" der geçiştirir gibi tebessüm ederek.
+> Eray içeri gelir al ablacım paranı der parayı verip çıkar, rakum orta parmak çeker çıkarken kamera zoom yapar.
+
+Referans meme (kullanıcının kaydı, yalnız izlendi, kullanılmaz): yerde yatanın gözünden alt açı, gökyüzü; adam parmağını lensin dibinde sallar ("parmağımı takip et"); ikinci kişi eğilir, ilki "Müdür" deyip el kaldırır; "Sen necisin hocam?" / "Bir şey değilim." / "Ben doktorum, beyin cerrahıyım." Deniz = `hijab724`.
