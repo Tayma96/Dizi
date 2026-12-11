@@ -575,11 +575,11 @@ kol_e(ve("P01") + 0.55, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", 0, "rahat"); A(pe, "elPozL", p01 - 0.25, "isaretYukari"); A(pe, "elPozL", ve("P01") + 0.35, "rahat")
 # "Müdür" (neredeyse fısıltı): sol avuç Deniz'e (dur); "Sen necisin?"ten sonra iner
 kol_e(L["P03"] - 0.35, *SARK, el=90 - EA, s=1.0)
-kol_hedef(L["P03"] - 0.12, 585, 1120, el=-100, s=1.2, r1=0.9, r2=1.0)      # hazırlık: el göğüs hizasından kalkar
-kol_hedef(L["P03"] + 0.08, 665, 1040, el=-114, s=1.2, r1=0.9, r2=1.0)      # avuç Deniz'e itilir (aşma)
-kol_hedef(L["P03"] + 0.22, 645, 1048, el=-110, s=1.2, r1=0.9, r2=1.0)      # yerleşme
-kol_hedef(ve("P03") + 0.25, 640, 1052, el=-110, s=1.2, r1=0.9, r2=1.0)
-kol_hedef(L["P04"] + 0.35, 610, 1170, el=-100, s=1.2, r1=0.9, r2=1.0)     # "sen necisin?": el yavaşça iner
+kol_hedef(L["P03"] - 0.12, 600, 1110, el=-100, s=1.2, r1=0.9, r2=1.0)      # hazırlık: el göğüs hizasından kalkar
+kol_hedef(L["P03"] + 0.08, 538, 1028, el=-114, s=1.2, r1=0.9, r2=1.0)      # avuç Deniz'e itilir (aşma)
+kol_hedef(L["P03"] + 0.22, 552, 1038, el=-110, s=1.2, r1=0.9, r2=1.0)      # yerleşme
+kol_hedef(ve("P03") + 0.25, 556, 1042, el=-110, s=1.2, r1=0.9, r2=1.0)
+kol_hedef(L["P04"] + 0.35, 600, 1160, el=-100, s=1.2, r1=0.9, r2=1.0)     # "sen necisin?": el yavaşça iner
 kol_e(L["P04"] + 0.85, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", L["P03"] - 0.2, "dur"); A(pe, "elPozL", L["P04"] + 0.9, "rahat")
 A(pe, "duygu", p01 - 0.4, "korkmus")                                     # ilk yardım yapan sivil: panik (acil, gergin)
@@ -608,13 +608,33 @@ A(pe, "bas", ve("P04"), 805, 706, 2300, -25); A(pe, "bas", ve("P04") + 0.25, 818
 A(pe, "bas", L["P05"], 818, 700, 2300, -23); A(pe, "bas", L["P05"] + 0.2, 818, 684, 2300, -23); A(pe, "bas", L["P05"] + 0.5, 820, 700, 2300, -24)
 A(pe, "bak", L["P05"] + 0.05, -0.5, 0.1, -0.42); A(pe, "bak", L["P05"] + 0.25, 0.2, 0.0, 0.1); A(pe, "bak", ve("P05") + 0.1, -0.45, 0.12, -0.4)
 A(pe, "tilt", L["P05"] + 0.2, 4); A(pe, "tilt", ve("P05") + 0.2, 0)
-# "Ben fizyoterapistim": baş geri çekilir, kısık gözle süzer
-# P06 sonrası yan bakış: "ne alaka" — göz Deniz'e kayar, kaş kalkar, baş hafif geri
-A(pe, "bas", L["P06"] + 0.4, 820, 700, 2300, -24); A(pe, "bas", L["P06"] + 0.8, 838, 690, 2300, -20)
-A(pe, "bak", L["P06"] + 0.3, -0.45, 0.12, -0.4); A(pe, "bak", ve("P06") - 0.1, -0.55, 0.05, -0.3)
-A(pe, "bak", T["YAN"] + 0.3, -0.55, 0.05, -0.3); A(pe, "bak", T["YAN"] + 0.55, -0.05, 0.3, -0.05)   # Eray'a "duydun mu bunu" bakışı
-A(pe, "duygu", T["YAN"] + 0.2, "supheli"); A(pe, "tilt", T["YAN"], 0); A(pe, "tilt", T["YAN"] + 0.4, -4)
-A(pe, "gozKis", T["YAN"] + 0.1, 0, 0); A(pe, "gozKis", T["YAN"] + 0.4, 0.25, 0.25)
+# [D] "Ben fizyoterapistim" (kullanıcı: "ne diyon abla sen der gibi"): Ece önce dinler (kararlı), "fizyo..." kelimesinde
+# bir an donar (göz büyür, baş durur), sonra baş geri çekilir + çene içe, tek kaş kalkar (öbürü çatılır), ağız aralık kalır:
+# "fizyoterapist mi? ne alaka?" Satır boyunca yavaş, küçük "yok artık" baş sallaması; satır bitince gözler (önce göz, sonra baş)
+# yerdeki Eray'a döner: deadpan "duydun mu bunu?"; Eray konuşunca yüz gevşer.
+f0 = L["P06"] + 0.3                                                   # "fizyo..." başlangıcı
+A(pe, "duygu", L["P06"], "kararli")
+A(pe, "bak", L["P06"] + 0.05, -0.45, 0.12, -0.4)
+A(pe, "gozSok", f0, 0); A(pe, "gozSok", f0 + 0.12, 0.45); A(pe, "gozSok", f0 + 0.6, 0)  # donma: göz bir an büyür
+A(pe, "duygu", f0 + 0.1, "saskin")
+A(pe, "bas", f0, 820, 700, 2300, -24); A(pe, "bas", f0 + 0.15, 818, 702, 2300, -24)     # donma (hazırlık)
+A(pe, "bas", f0 + 0.45, 846, 682, 2240, -19)                                          # baş geri + çene içe (aşma)
+A(pe, "bas", f0 + 0.62, 842, 685, 2250, -20)                                          # yerleşme
+A(pe, "tekKas", f0 + 0.2, 0); A(pe, "tekKas", f0 + 0.5, 1)
+A(pe, "duygu", f0 + 0.45, "agizAcik")                                                 # ağız aralık: "ne?"
+A(pe, "gozKis", f0 + 0.3, 0, 0); A(pe, "gozKis", f0 + 0.55, 0.38, 0.05)              # tek göz kısılır
+A(pe, "tilt", f0 + 0.3, 0); A(pe, "tilt", f0 + 0.6, 5)
+for k_, (t_, dx_) in enumerate(((f0 + 0.85, -10), (f0 + 1.1, 9), (f0 + 1.35, -6), (f0 + 1.6, 0))):   # yavaş "yok artık" sallaması
+    A(pe, "bas", t_, 842 + dx_, 685, 2250, -20)
+A(pe, "duygu", ve("P06") - 0.05, "supheli")                                           # ağız kapanır, yüz düzleşir (deadpan)
+A(pe, "bak", ve("P06") + 0.05, -0.5, 0.08, -0.35)
+A(pe, "bak", T["YAN"] + 0.05, -0.05, 0.3, -0.05)                                      # göz önce Eray'a
+A(pe, "bas", T["YAN"] + 0.2, 842, 685, 2250, -20); A(pe, "bas", T["YAN"] + 0.5, 830, 700, 2280, -26)   # sonra baş
+A(pe, "tilt", T["YAN"] + 0.2, 5); A(pe, "tilt", T["YAN"] + 0.5, -3)
+A(pe, "tekKas", T["YAN"] + 0.3, 1); A(pe, "tekKas", T["YAN"] + 0.55, 0.75)
+A(pe, "gozKis", T["YAN"] + 0.3, 0.38, 0.05); A(pe, "gozKis", T["YAN"] + 0.6, 0.3, 0.3)
+A(pe, "tekKas", L["P07"] + 0.3, 0.75); A(pe, "tekKas", L["P07"] + 0.7, 0)              # Eray konuşunca gevşer
+A(pe, "duygu", L["P07"] + 0.3, "korkmus")
 pe["konus"] = [konus(x) for x in ("P01", "P03", "P05")]
 H.bitir(pe)
 pd = H.karakter("hijab724", dogal=0.25, duyguGecis=0.3)

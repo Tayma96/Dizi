@@ -8,7 +8,7 @@ import { karakter } from "../engine/Inserts16";
  * El kontrol sayfası (kullanıcı düzeltmesi, 7 Aralık 2026): üst iki sıra yakın insert ölçeğinde anatomik el pozları,
  * alt sıra karakterlerin orta plan elleri (rahat, açık, göğüste, telefon tutan).
  */
-const POZLAR = ["dogal", "acik", "avucIc", "rahat", "bitisik", "tut", "yumruk", "telefon", "isaret"];
+const POZLAR = ["dogal", "acik", "rahat", "yumruk", "isaret", "isaretYukari", "basparmak", "dur", "tut", "bitisik"];
 
 export const ElTest: React.FC = () => {
   const f = useCurrentFrame();

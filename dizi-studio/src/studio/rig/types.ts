@@ -548,6 +548,8 @@ export type Pose = {
   sacEk?: number;
   /** 7/24 B8 p2 (opt-in): taklit suratı 0..1 (seyirciyi taklit: gözler şaşı, kaşlar ters, burun kıvrık, dudak çarpık) */
   taklit?: number;
+  /** B18 P2 (GENEL, opt-in): "ne diyon sen?" tek kaş 0..1: sağ kaş kalkar, sol kaş iner ve çatılır (burun/ağız değişmez; taklitten farklı) */
+  tekKas?: number;
   /** 7/24 B10 (opt-in): hayalete dönüşüm aşamaları 0..1: goz (bebek irisi yutar, siyah göz akına sızar, parlama söner),
    *  sac (beyazlar; renk karakter() içinde look'tan), ten (ceset beyazı, çürüme lekeleri, göz çukurları, boyunda damarlar),
    *  dudak (griye döner, çatlar), kolye (altın pul pul dökülür, paslı zincir), yuz (saç telleri su altındaymış gibi yukarı süzülür) */

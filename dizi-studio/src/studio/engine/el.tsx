@@ -52,7 +52,7 @@ export const EL_POZ: Record<string, ElPoz> = {
   dur: { parmak: [P(-3, 0.02), P(0, 0.01), P(3, 0.02), P(6, 0.04)], bas: { aci: 34, kiv: 0.05, acik: 0.5 }, yuz: "avuc" },
   // (B18 P2 rev, GENEL) "parmağımı takip et" / gösteren işaret: avuç izleyiciye, işaret dimdik ve hafif dışa, öbürleri avuca kıvrık,
   // başparmak kıvrık parmakların ÜSTÜNDE (orta parmak hareketiyle karışmasın diye başparmak + kenardaki parmak okunur)
-  isaretYukari: { parmak: [P(-7, 0.02), P(0, 0.96), P(2, 1), P(4, 0.96)], bas: { aci: 24, kiv: 0.7, acik: 0.55 }, yuz: "avuc" },
+  isaretYukari: { parmak: [P(-4, 0.0), P(0, 1), P(2, 1), P(4, 1)], bas: { aci: 18, kiv: 0.85, acik: 0.15 }, yuz: "sirt" },   // rev2: sırt görünüşü, öbür parmaklar tam yumruk (kullanıcı: "parmakları kapat, yalnız işaret")
   // (B18 P2) orta parmak: orta dik, diğerleri avuca kıvrık, başparmak kıvrık parmakların üstünde
   orta: { parmak: [P(-2, 0.9), P(0, 0.03), P(2, 0.92), P(4, 0.9)], bas: { aci: 24, kiv: 0.5, acik: 0.2 }, yuz: "sirt" },
 };
@@ -80,7 +80,8 @@ const parmakZincir = (kok: V2, yay: number, kiv: number, L: number, g: number, b
   const yon = (yay * (1 - 0.35 * kiv)) * D2R;
   const dx = Math.sin(yon), dy = Math.cos(yon);
   for (let i = 0; i < 3; i++) {
-    top += FLEKS[i] * kiv;
+    // tam yumrukta (kiv > 0,85) kök boğum ~85°e kadar bükülür: sırt görünüşünde yalnız boğum sırası kalır (B18 P2, "parmakları kapat")
+    top += (i === 0 ? FLEKS[0] + 30 * Math.max(0, (kiv - 0.85) / 0.15) : FLEKS[i]) * kiv;
     const l = L * ORAN[i] * Math.cos(top * D2R);
     // kıvrılan parça kameraya geldikçe hafif yana kayar (dümdüz değil)
     const q: V2 = [p[0] + dx * l + 0.012 * kiv * (i + 1) * Math.sign(yay || 1), p[1] + dy * l * boy];
@@ -315,7 +316,8 @@ export const ElAnatomik: React.FC<{
     <g transform={tr}>
       {arka ? siluet(govdeYol, [], true) : null}
       {/* avuca geri katlanan parçalar (yumruk): kendi dış çizgisiyle üstte */}
-      {arka && ustYol.length ? siluet(ustYol, [], false) : null}
+      {/* sırt görünüşünde avuca katlanan parçalar elin ARKASINDA kalır (görünmez); yalnız avuç görünüşünde çizilir (B18 P2) */}
+      {arka && ustYol.length && pz.yuz === "avuc" ? siluet(ustYol, [], false) : null}
       {on ? (
         <g>
           {basYol.map((d, i) => <path key={i} d={d} fill={cizgiRenk} stroke={cizgiRenk} strokeWidth={o * 2} strokeLinejoin="round" />)}

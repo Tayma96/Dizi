@@ -767,6 +767,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
   const dx = yaw * 24 + strong * 70;
   const lookX = pose.lookX ?? yaw * 0.6;
   const tk = Math.max(0, Math.min(1, pose.taklit ?? 0));
+  const tkK = Math.max(tk, Math.min(1, pose.tekKas ?? 0));
+  const tek = Math.max(0, Math.min(1, pose.tekKas ?? 0));   // tek kaş ek abartısı: kalkan kaş daha yüksek ve kemerli, inen kaş daha çatık   // kaş asimetrisi (taklit ya da tek kaş)
   const lookY = (pose.lookY ?? 0) + 0.3 * (pose.yutkun !== undefined && pose.yutkun > 0 && pose.yutkun < 1 ? Math.sin(Math.PI * pose.yutkun) : 0);
   const eyeOpenBase = (look.agirKapak ? 0.84 : 1) * face.eyeOpen * (1 - Math.max(blink, pose.eyesClosed ?? 0, hcK > 0 ? 0.48 * hcK + 0.4 * hcSpaz + 0.14 * hcVer : 0));
   const time = pose.speech ? (pose.speech.t ?? (frame - pose.speech.from) / fps) : -1;
@@ -1597,8 +1599,8 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
       {(pose.mk?.[2] ?? 0) > 0.01 ? [160, 240].map((ex, i) => { const k = pose.mk![2]; const x = ex + dx; return <path key={`far${i}`} d={`M ${x - 31} ${190} Q ${x} ${164} ${x + 31} ${190} Q ${x} ${181} ${x - 31} ${190} Z`} fill="#c88a90" opacity={0.3 * k} />; }) : null}
       <Eye cx={160 + dx} cy={198} look={look} lookX={lookX + (0.95 - lookX) * tk} lookY={lookY + 0.25 * tk} open={eyeOpenBase * (1 - 0.3 * tk) * (1 - 0.55 * (pose.gozKis?.[0] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeL} uid={`${uid}l`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[0] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} sklera={face.sklera ?? 0} />
       <Eye cx={240 + dx} cy={198} look={look} lookX={lookX + (-0.95 - lookX) * tk} lookY={lookY - 0.1 * tk} open={eyeOpenBase * (1 + 0.22 * tk) * (1 - 0.55 * (pose.gozKis?.[1] ?? 0))} smile={face.eyeSmile && tk < 0.5} pupil={look.korkunc ? 0.38 : face.pupil} squeeze={squeezeR} flip uid={`${uid}r`} sok={pose.gozSok ?? 0} parilti={pose.parilti?.[1] ?? 0} bos={pose.bosGoz ?? 0} kara={pose.hayalet?.goz ?? 0} sklera={face.sklera ?? 0} />
-      <Brow cx={160 + dx} cy={160} inner={face.browInner + (-12 - face.browInner) * tk} outer={face.browOuter + (-4 - face.browOuter) * tk} lift={face.browLift + (8 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeL} duz={face.kasDuz} ic={face.kasIc} />
-      <Brow cx={240 + dx} cy={160} inner={face.browInner + (14 - face.browInner) * tk} outer={face.browOuter + (12 - face.browOuter) * tk} lift={face.browLift + (-16 - face.browLift) * tk} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeR} flip duz={face.kasDuz} ic={face.kasIc} />
+      <Brow cx={160 + dx} cy={160} inner={face.browInner + (-12 - face.browInner) * tkK} outer={face.browOuter + (-4 - face.browOuter) * tkK} lift={face.browLift + (8 - face.browLift) * tkK + 5 * tek} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeL} duz={face.kasDuz} ic={face.kasIc} />
+      <Brow cx={240 + dx} cy={160} inner={face.browInner + (14 - face.browInner) * tkK} outer={face.browOuter + (12 - face.browOuter) * tkK} lift={face.browLift + (-16 - face.browLift) * tkK - 12 * tek} color={browColor} thick={look.kalinKas ? 12 : look.yakisikli ? 9.5 : male ? 8 : 6.5} squeeze={squeezeR} flip duz={face.kasDuz} ic={face.kasIc} />
       {/* B17 P2: korkuda alın kırışıkları (yatay, ortada) + kaş arasında kısa dikey çizgiler */}
       {(face.alin ?? 0) > 0.05 ? <g opacity={Math.min(1, face.alin ?? 0) * 0.42} fill="none" stroke={look.skinShade} strokeLinecap="round">
         <path d={`M ${178 + dx} 128 Q ${200 + dx} 122 ${222 + dx} 128`} strokeWidth={3} />
