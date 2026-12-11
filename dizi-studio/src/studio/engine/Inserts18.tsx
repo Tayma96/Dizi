@@ -919,8 +919,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z * fxKamera(p.fx as Fx[] | undefined, view, tg), sx, sy), filter: p.grade ? (() => { const [gs, gb, gc] = kf(p.grade, tg, [1, 1, 1]); return `saturate(${gs.toFixed(3)}) brightness(${gb.toFixed(3)}) contrast(${gc.toFixed(3)})`; })() : undefined }}>
         <svg width={0} height={0} style={{ position: "absolute" }}>
           <defs>
-            <filter id="b8gb6"><feGaussianBlur stdDeviation="6" /></filter>
-            <filter id="b8gb10"><feGaussianBlur stdDeviation="10" /></filter>
+            <filter id="b8gb6" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1680" height="2520"><feGaussianBlur stdDeviation="6" /></filter>
+            <filter id="b8gb10" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1680" height="2520"><feGaussianBlur stdDeviation="10" /></filter>
           </defs>
         </svg>
         {sahne}

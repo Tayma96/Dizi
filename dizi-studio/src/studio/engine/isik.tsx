@@ -163,12 +163,17 @@ export const Aydinlat: React.FC<{ isik?: KarakterIsik; merkez: [number, number];
   const omuz = (() => { const v: string[] = []; for (let i = 0; i <= 20; i++) { const x = i / 20, k = 0.93; v.push((x <= k ? x : k + (0.995 - k) * (1 - Math.exp(-(x - k) / (0.995 - k)))).toFixed(4)); } return v.join(" "); })();
   p.push(<feComponentTransfer key="om" in={son} result="omuz"><feFuncR type="table" tableValues={omuz} /><feFuncG type="table" tableValues={omuz} /><feFuncB type="table" tableValues={omuz} /></feComponentTransfer>);
   const bx = 0.8 * boy + 160 * S + 40, by = 0.85 * boy + 160 * S + 40;
+  // Bölge ekranla da kesişir (11 Ara 2026): yakın planda boy 4000–15000 px olur, bölge ekranın çok dışına taşar ve kare 8–17 sn sürerdi.
+  // Kadraj (div içinde x 600..1680, y 400..2320) + 300 px pay; pay, kenara yakın ışık kaymalarının kaynağını korur.
+  const PAY = 300;
+  const fx0 = Math.max(merkez[0] + 600 - bx, 600 - PAY), fy0 = Math.max(merkez[1] + 400 - by, 400 - PAY);
+  const fx1 = Math.min(merkez[0] + 600 + bx, 1680 + PAY), fy1 = Math.min(merkez[1] + 400 + by, 2320 + PAY);
   return (
     <div style={{ position: "absolute", left: -600, top: -400, width: 2280, height: 2720 }}>
       <svg width={0} height={0} style={{ position: "absolute" }}>
         {/* Filtre bölgesi karakterin çevresiyle sınırlı (8 Ara 2026): eskiden her karakter 2280×2720'lik alanın tamamını işliyordu;
             kalabalık geniş planda kare 25–45 sn sürüyordu. Kenar payı ışık kaymaları (D=120·S) ve kalkan kollar için cömert. */}
-        <filter id={id} filterUnits="userSpaceOnUse" x={(merkez[0] + 600 - bx).toFixed(1)} y={(merkez[1] + 400 - by).toFixed(1)} width={(2 * bx).toFixed(1)} height={(2 * by).toFixed(1)} colorInterpolationFilters="sRGB">{p}</filter>
+        <filter id={id} filterUnits="userSpaceOnUse" x={fx0.toFixed(1)} y={fy0.toFixed(1)} width={Math.max(1, fx1 - fx0).toFixed(1)} height={Math.max(1, fy1 - fy0).toFixed(1)} colorInterpolationFilters="sRGB">{p}</filter>
       </svg>
       <div style={{ position: "absolute", left: 0, top: 0, width: 2280, height: 2720, filter: `url(#${id})` }}>
         <div style={{ position: "absolute", left: 600, top: 400, width: 1080, height: 1920 }}>{children}</div>

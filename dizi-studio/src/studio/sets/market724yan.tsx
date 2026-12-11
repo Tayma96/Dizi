@@ -323,8 +323,8 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
         <linearGradient id="yanTavan" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="560"><stop offset="0" stopColor="#a8aeb4" /><stop offset="1" stopColor="#dfe3e4" /></linearGradient>
         <linearGradient id="yanDepo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff2c8" /><stop offset="0.45" stopColor="#ffd590" /><stop offset="1" stopColor="#c88a48" /></linearGradient>
         <radialGradient id="yanSpill" gradientUnits="userSpaceOnUse" cx={yanP((DX1 + DX2) / 2, 0, WZ)[0]} cy={yanP((DX1 + DX2) / 2, 0, WZ)[1]} r={620}><stop offset="0" stopColor="#ffe0a0" stopOpacity={0.85} /><stop offset="1" stopColor="#ffe0a0" stopOpacity={0} /></radialGradient>
-        <filter id="yanBl"><feGaussianBlur stdDeviation="10" /></filter>
-        <filter id="yanBl3"><feGaussianBlur stdDeviation="3" /></filter>
+        <filter id="yanBl" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1680" height="2520"><feGaussianBlur stdDeviation="10" /></filter>
+        <filter id="yanBl3" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1680" height="2520"><feGaussianBlur stdDeviation="3" /></filter>
         <clipPath id="yanMon"><path d={qZ(WZ - 0.12, -1.45, -0.8, 2.08, 2.46)} /></clipPath>
       </defs>
       {/* zemin ve tavan zemini (tuvalin tamamı) */}
