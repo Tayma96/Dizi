@@ -67,3 +67,13 @@ Notlar:
 - Monitör = yeni GENEL modül (güvenlik kamerası görüntüsü: renk, tarama çizgisi, saat/kamera yazısı, geri sarma/ileri sarma, canlı noktası, bozulma). B15 kalıcı ilkesi gereği tek seferlik kod değil.
 - Kullanıcı (11 Aralık 2026): diyaloglar samimi, doğal, komik; sokak ağzı, yazım kuralına bağlı değil. Ece Deniz'in adını bilmiyor. **Deniz çok güzel kalır** (gerçek influencer izleyecek): korku davranıştan (kıpırtısızlık, göz kırpmama, kayıtta olmama, şşşt) gelir, yüzü bozulmaz/çirkinleşmez.
 - Replik sayısı az (Ece, 4 kısa; Deniz yok). Ses kredisi kuru tahmin ~120–150 (v4), kullanıcı onayıyla.
+
+### P3 revizyonu (kullanıcı, 11 Aralık 2026: "Deniz Elif vibe'ı vermesin, aynı konu gibi olmasın" → "Evet geç üretime, doğaçlama serbest")
+Doğaüstü YOK (hayalet, omuzda el, ensede nefes, boyun dönmesi yok). Yeni final "Dolabın içinde" (hepsi [D]):
+1. Açılış aynı (P01 "Paracıklarrr...", P02 "Dur bi dakka...", geri sarma, P03 "Bak bak bak...").
+2. Ece daha da geri sarar: gecenin başı, P1'de telefona kendini öpüşünü görür, utanır (sözsüz).
+3. Seyirci önce görür: içecek dolabında şişelerin arasında bir yüz. Ece yakınlaştırır: Deniz. Saat 01:12 / 02:05 / 02:40: hep orada, kıpırtısız, Ece'yi izliyor.
+4. Eray'ın bayıldığı anda kayıtta dolap kapağı açılır, soğuk buhar, Deniz sakin adımlarla Eray'a yürür.
+5. Ece başını kaldırır: Deniz karşısında, güzel, gülümsüyor; başörtüsü kenarında ince kırağı, nefesi buhar. Motor susar. Ece: P04 "Fizyoterapist abla...?"
+6. Final: canlı yayında dolapta şişelerin arasında aynı yüz kameraya "şşşt". Ece önündeki Deniz'e bakar: o da "şşşt". Zil tek, siyah.
+Yukarıdaki "Kayıtta yok" tablosu (S4–S10) bu revizyonla geçersiz.

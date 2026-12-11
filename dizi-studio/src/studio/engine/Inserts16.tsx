@@ -736,7 +736,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
       H = [E[0] + Math.cos(u2) * L2 * r2, E[1] + Math.sin(u2) * L2 * r2];
       // B13: elAciL/R = el yönü (derece, bilekte kırılma), elOlcekL/R = el büyüklüğü (büyük başlı çizgide yüzü kapatan el)
       const eA = side === "L" ? q.elAciL : q.elAciR, eO = side === "L" ? q.elOlcekL : q.elOlcekR, eY = side === "L" ? q.elYawL : q.elYawR;
-      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA ? kf1(eA, tg, 0) : undefined} elOlcek={eO ? kf1(eO, tg, 1) : 1} elYaw={eY && tg >= eY[0][0] ? kf1(eY, tg, 0) : undefined} />);
+      kollar.push(<KolYumusak key={side} S={omuz} E={E} H={H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA && tg >= eA[0][0] ? kf1(eA, tg, 0) : undefined} elOlcek={eO ? kf1(eO, tg, 1) : 1} elYaw={eY && tg >= eY[0][0] ? kf1(eY, tg, 0) : undefined} />);
     } else if (ozel) {
       let [hx, hy] = kf(side === "L" ? q.elL : q.elR, tg, [omuz[0], omuz[1] + 250 * S]);
       if (q.elGoreli) { hx = x + hx * S; hy = y + hy * S; }
@@ -777,12 +777,12 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         const ddk = side === "L" ? q.dirsekDisL : q.dirsekDisR;
         if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 32 * S * k, E[1] - 8 * S * k]; }
         r = { E, H: [hx, hy] };
-        kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} />);
+        { const eA3 = side === "L" ? q.elAciL : q.elAciR; kollar.push(<Kol key={side} S={omuz} E={E} H={[hx, hy]} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} elAci={eA3 && tg >= eA3[0][0] ? kf1(eA3, tg, 0) : undefined} />); }
         if (KOLLUK) kollar.push(<Kolluk key={`kl${side}`} S={omuz} E={E} w={w} renk={KOLLUK} />);
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else if (q.dogalKol) {
         r = ikDogal(omuz, [hx, hy], L1, L2, piv[0]);
-        kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} kolluk={KOLLUK} />);
+        { const eA2 = side === "L" ? q.elAciL : q.elAciR; kollar.push(<KolYumusak key={side} S={omuz} E={r.E} H={r.H} w={w} renk={renk} manset={manset} el={look.skin} poz={poz} ayna={ayn} oje={q.oje} kolluk={KOLLUK} elAci={eA2 && tg >= eA2[0][0] ? kf1(eA2, tg, 0) : undefined} />); }   // B18: hedefli kolda da el yönü (elAciL/R) kullanılabilir
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       } else {
         const bk = side === "L" ? q.bukumL : q.bukumR;

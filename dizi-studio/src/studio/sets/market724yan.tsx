@@ -870,3 +870,61 @@ export const GirisDis: React.FC<{ p: Record<string, unknown>; tg: number }> = ({
     </svg>
   );
 };
+
+/* ================================================================== B18 P3 (GENEL): içecek dolabının ÖNÜ (dolabın içindeki karakterin önünde kalan
+ * şişe sıraları + raflar + cam parlaması + kapı çerçevesi) ve dolap kapısının açılması. Dolabın içine (Z ≈ 1,45) yerleştirilen karakterden SONRA çizilir:
+ * karakter şişelerin ARASINDAN görünür. kapilar: kapı no (0..3, batıdan doğuya). aci: [[kapı, derece]] (menteşe doğu kenarında, dışa/güneye açılır). */
+export const DolapOn: React.FC<{ kapilar: number[]; fl?: number; aci?: [number, number][] }> = ({ kapilar, fl = 1, aci = [] }) => {
+  if (!(CAM.z < WZ - 0.6)) return null;
+  return (
+    <g>
+      {kapilar.map((k) => {
+        const a = 2.45 + k * 0.712, b = a + 0.66, Zg = WZ - 0.615;
+        const ac = ((aci.find((x) => x[0] === k)?.[1] ?? 0) * Math.PI) / 180;
+        const w = b - a;
+        const kapiPoly = (y1: number, y2: number) => plW([[b, y1, Zg], [b - w * Math.cos(ac), y1, Zg - w * Math.sin(ac)], [b - w * Math.cos(ac), y2, Zg - w * Math.sin(ac)], [b, y2, Zg]]);
+        return (
+          <g key={`do${k}`}>
+            {/* soğuk iç ışık: camın ardındaki her şey hafif mavi */}
+            <path d={qZ(WZ - 0.6, a, b, 0.12, 1.95)} fill="#bfe4ff" opacity={0.16} />
+            {[0.22, 0.6, 0.98, 1.36, 1.72].map((y, r) => (
+              <g key={r}>
+                <path d={qZ(WZ - 0.612, a + 0.02, b - 0.02, y - 0.015, y)} fill="#9aa4ac" />
+                {new Array(7).fill(0).map((_, i) => {
+                  const x = a + 0.04 + i * 0.087;
+                  return <path key={i} d={qZ(WZ - 0.613, x, x + 0.06, y, y + (r % 2 ? 0.24 : 0.2))} fill={SISE[(i + r * 3 + k * 2) % SISE.length]} />;
+                })}
+              </g>
+            ))}
+            {/* cam + çerçeve (kapı açıksa menteşe çevresinde döner) */}
+            <path d={kapiPoly(0.12, 1.95)} fill="#ffffff" opacity={0.1 + 0.06 * fl} stroke="#8a9298" strokeWidth={5} />
+            <path d={plW([[b - 0.62 * w * Math.cos(ac), 0.25, Zg - 0.62 * w * Math.sin(ac)], [b - 0.7 * w * Math.cos(ac), 0.25, Zg - 0.7 * w * Math.sin(ac)], [b - 0.38 * w * Math.cos(ac), 1.9, Zg - 0.38 * w * Math.sin(ac)], [b - 0.3 * w * Math.cos(ac), 1.9, Zg - 0.3 * w * Math.sin(ac)]])} fill="#ffffff" opacity={0.08} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** B18 P3 (GENEL): soğuk buhar / nefes buharı. puf: [t0, X, Y, Z, boyut_m, yükselme_m?, ömür_sn?]; dünyada, kameraya dönük yumuşak bulut */
+export const BuharW: React.FC<{ puf: number[][]; tg: number; renk?: string }> = ({ puf, tg, renk = "#f4f8ff" }) => (
+  <g>
+    {puf.map((q, i) => {
+      const [t0, X, Y, Z, s, yuk = 0.25, om = 2.0] = q;
+      const u = (tg - t0) / om;
+      if (u < 0 || u > 1) return null;
+      const e = 1 - (1 - u) * (1 - u);
+      const [x, y] = yanP(X, Y + yuk * e, Z);
+      const d = yanD(X, Z, Y);
+      const r = (F * s * (0.5 + 0.9 * e)) / d;
+      const op = 0.42 * Math.sin(Math.PI * Math.min(1, u * 1.4 + 0.05)) * (1 - u);
+      return (
+        <g key={i} opacity={op}>
+          <defs><radialGradient id={`bh${i}`}><stop offset="0" stopColor={renk} stopOpacity={0.9} /><stop offset="1" stopColor={renk} stopOpacity={0} /></radialGradient></defs>
+          <ellipse cx={x} cy={y} rx={r * 1.25} ry={r} fill={`url(#bh${i})`} />
+          <ellipse cx={x + r * 0.6} cy={y - r * 0.3} rx={r * 0.8} ry={r * 0.65} fill={`url(#bh${i})`} />
+        </g>
+      );
+    })}
+  </g>
+);

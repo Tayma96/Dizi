@@ -41,6 +41,8 @@ import { rafDugumler, UrunlerW } from "./urun2d";
 import { OnKameraSahne } from "./onKamera2d";
 import { YatanPovSahne } from "./yatanPov";
 import { GirisDis } from "../sets/market724yan";
+import { DolapOn, BuharW } from "../sets/market724yan";
+import { GuvenlikKameraKatman, cctvMod, CCTV_FILTRE } from "./guvenlikKamera";
 
 export type Insert18Kind = "b8_market";
 export const INSERT18_KINDS: Insert18Kind[] = ["b8_market"];
@@ -576,6 +578,13 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       liste.push({ n: rd.n, d, arka: rd.Y < 0.9 && tezArkasi(rd.X, rd.Z), zW: rd.Z });
     }
     for (const rf of rafD) liste.push({ n: rf.n, d: rf.d, arka: false });
+    // B18 P3 (GENEL): p.dolapOn {kapilar, ara, aci:[[t, kapı, °]]}: içecek dolabının önü (içerideki karakterin önünde şişeler + cam)
+    if (p.dolapOn && aralik(p.dolapOn.ara ?? [[-99, 999]], tg)) {
+      const dq = p.dolapOn as Prm;
+      const acilar: [number, number][] = ((dq.kapilar ?? [2]) as number[]).map((k) => [k, kf1(((dq.aci ?? []) as number[][]).filter((x) => x[1] === k).map((x) => [x[0], x[2]]), tg, 0)]);
+      const xm = 2.45 + Math.min(...((dq.kapilar ?? [2]) as number[])) * 0.712 + 0.33;
+      liste.push({ n: <SVG key="dolapOn"><DolapOn kapilar={dq.kapilar ?? [2]} fl={flor} aci={acilar} /></SVG>, d: yanD(xm, 1.28, 1.0) - 0.02, arka: false });
+    }
     { const cn = cantaTasinan(p, tg); if (cn) liste.push({ n: <SVG key="cantaT"><CantaW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(cn.X, cn.Z) - 0.03, arka: tezArkasi(cn.X, cn.Z) }); }
     { const ct = cesetTasinan(p, tg); if (ct) liste.push({ n: <SVG key="cesetT"><CesetW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(ct.X, ct.Z, 0.5) + 0.05, arka: tezArkasi(ct.X, ct.Z) }); }
     // B17 P2 (genel): kamera tezgâhın üstündeyken (omuz üstü) tezgâh arkasındaki yakın karakter "arka" sayılır; ondan daha uzaktaki
@@ -607,6 +616,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
           <SVG><SuruklemeIzi p={p} tg={tg} /><YerSaat p={p} tg={tg} /><GuvercinGolge p={p} tg={tg} /><CesetW p={p} tg={tg} /><CantaW p={p} tg={tg} /></SVG>
           {on.map((c) => c.n)}
+          {p.buhar ? <SVG><BuharW puf={p.buhar} tg={tg} /></SVG> : null}
           <SVG>
             <DesteW p={p} tg={tg} />
             <Ucanlar p={p} tg={tg} />
@@ -914,7 +924,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   // ışık katmanları (görünüme göre): floresan kararması (multiply), masa lambası sıcak havuzu (screen), gece notu
   const karart = 1 - flor;
   const lmb = lamba;
-  return (
+  // B18 P3 (GENEL): güvenlik kamerası görüntüsü (p.cctv): sahnenin tamamı CCTV süzgecinden geçer, üstüne yazı/parazit/çerçeve
+  const ccMod = p.cctv ? cctvMod(p, tg) : 0;
+  const cikti = (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
       <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT(cx, cy, z * fxKamera(p.fx as Fx[] | undefined, view, tg), sx, sy), filter: p.grade ? (() => { const [gs, gb, gc] = kf(p.grade, tg, [1, 1, 1]); return `saturate(${gs.toFixed(3)}) brightness(${gb.toFixed(3)}) contrast(${gc.toFixed(3)})`; })() : undefined }}>
         <svg width={0} height={0} style={{ position: "absolute" }}>
@@ -1044,6 +1056,14 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 44%, rgba(0,0,0,0) ${view === "kagit" ? 50 : 55}%, rgba(8,10,24,${0.5 + 0.25 * karart}) 100%)` }} />
       <AnimeFxEkran fx={p.fx as Fx[] | undefined} view={view} tg={tg} f={f} />
       {p.ton ? (() => { const [r, g, b, o] = kf(p.ton, tg, [255, 255, 255, 0]); return o > 0.005 ? <AbsoluteFill style={{ backgroundColor: `rgb(${r.toFixed(0)},${g.toFixed(0)},${b.toFixed(0)})`, mixBlendMode: "multiply", opacity: o }} /> : null; })() : null}
+      {p.karart && !ccMod ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: kf1(p.karart, tg, 0) }} /> : null}
+    </AbsoluteFill>
+  );
+  if (!ccMod) return cikti;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <AbsoluteFill style={{ filter: CCTV_FILTRE }}>{cikti}</AbsoluteFill>
+      <GuvenlikKameraKatman p={p} t={tg} f={f} />
       {p.karart ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: kf1(p.karart, tg, 0) }} /> : null}
     </AbsoluteFill>
   );
