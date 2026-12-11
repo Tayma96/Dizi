@@ -389,3 +389,8 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - **B18 P2 son not (kullanıcı, 11 Ara 2026): "El yine kopuk şekilde duruyor."** Lense uzanan kol (`kolAci`+`elOlcek`) bileği hâlâ kopuk gösterdi. Çözülene kadar POV'da ele yakın plan yerine karakterin kendi kolu normal ölçekte, el göğüs/yüz hizasında kullanılır; büyütülmüş el yalnız bilek birleşimi kare kare doğrulanınca.
   Düzeltme (aynı gün): motorda `KolYumusak` elOlcek>1 iken ön kolu bileğe doğru genişletir (el kökü kadar); kopukluk giderildi, P2'nin ilk 12 sn'si kısmi render ile değiştirildi.
 - **El koldan bağımsız görünüyordu (kullanıcı, 11 Ara 2026, 3. uyarı):** asıl neden bilek çizgisi değil, ORAN ve DOĞRULTU idi: el 2 kat büyütülmüş, ön kol yatay gelip ele 90° giriyordu. Kural: el ölçeği ≤1,2 (lense yakın olsa bile); ön kol elin doğrultusunda biter (bilekte en çok ~30° kırılma); dirsek aşağıda. Kontrol tam kadrajda yapılır, yakın kırpmada değil.
+
+### B18 P2 dersi: durağan bakış / "dur" eli (kullanıcı, 11 Aralık 2026: "Müdür lafı ve Ece'nin bakışları çok durağan ve saçma")
+- Repliğe eşlik eden el hareketi poz değil eylemdir: hazırlık (el kısa geri/aşağı) → itiş (aşma) → yerleşme → replik bitince iniş. Elin hedefi **karşıdaki kişiye doğru, göğüs hizası**; konuşanın kendi yüzünü asla kapatmaz.
+- Konuşan baş da oynar: repliğe doğru eğilme + tilt; dinlerken alınma/geri çekilme, omuz silkme (baş yukarı-aşağı).
+- Bakış sırası: karşıdakine → kısa kaçış/üçüncü kişiye ("ben hallediyorum", "duydun mu bunu") → geri. Göz önce, baş sonra. Bir bakış 1,5 sn'den uzun donmaz.

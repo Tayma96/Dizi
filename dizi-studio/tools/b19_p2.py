@@ -575,10 +575,12 @@ kol_e(ve("P01") + 0.55, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", 0, "rahat"); A(pe, "elPozL", p01 - 0.25, "isaretYukari"); A(pe, "elPozL", ve("P01") + 0.35, "rahat")
 # "Müdür" (neredeyse fısıltı): sol avuç Deniz'e (dur); "Sen necisin?"ten sonra iner
 kol_e(L["P03"] - 0.35, *SARK, el=90 - EA, s=1.0)
-kol_hedef(L["P03"] - 0.05, 560, 1010, el=-112, s=1.2, r1=0.9, r2=1.0)
-kol_hedef(L["P03"] + 0.15, 545, 1000, el=-108, s=1.2, r1=0.9, r2=1.0)
-kol_hedef(L["P04"] + 0.6, 550, 1005, el=-108, s=1.2, r1=0.9, r2=1.0)
-kol_e(L["P04"] + 1.0, *SARK, el=90 - EA, s=1.0)
+kol_hedef(L["P03"] - 0.12, 585, 1120, el=-100, s=1.2, r1=0.9, r2=1.0)      # hazırlık: el göğüs hizasından kalkar
+kol_hedef(L["P03"] + 0.08, 665, 1040, el=-114, s=1.2, r1=0.9, r2=1.0)      # avuç Deniz'e itilir (aşma)
+kol_hedef(L["P03"] + 0.22, 645, 1048, el=-110, s=1.2, r1=0.9, r2=1.0)      # yerleşme
+kol_hedef(ve("P03") + 0.25, 640, 1052, el=-110, s=1.2, r1=0.9, r2=1.0)
+kol_hedef(L["P04"] + 0.35, 610, 1170, el=-100, s=1.2, r1=0.9, r2=1.0)     # "sen necisin?": el yavaşça iner
+kol_e(L["P04"] + 0.85, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", L["P03"] - 0.2, "dur"); A(pe, "elPozL", L["P04"] + 0.9, "rahat")
 A(pe, "duygu", p01 - 0.4, "korkmus")                                     # ilk yardım yapan sivil: panik (acil, gergin)
 A(pe, "gozSok", 0, 0.55); A(pe, "gozSok", ve("P01") + 0.2, 0.55); A(pe, "gozSok", T["DUY"], 0)   # faltaşı gözler: "ölmesin"
@@ -591,9 +593,26 @@ H.don(pe, T["DUY"], (-0.05, 0.25, -0.05), (-0.45, 0.12, -0.4), sure=0.3)
 A(pe, "duygu", T["DUY"] + 0.1, "kararli")                               # "Müdür": kısık, sert, "karışma"
 A(pe, "gozKis", T["DUY"] + 0.2, 0, 0); A(pe, "gozKis", L["P03"] + 0.1, 0.3, 0.3); A(pe, "gozKis", L["P05"], 0, 0)
 A(pe, "duygu", L["P05"], "soguk")                                       # "bişey değilim" düz
+# [D] canlı tepkiler (kullanıcı: "Müdür ve Ece'nin bakışları çok durağan"):
+# "dur canım"ı duyunca alınır: baş hafif geri
+A(pe, "bas", T["DUY"], 820, 700, 2300, -24); A(pe, "bas", T["DUY"] + 0.25, 832, 688, 2300, -21); A(pe, "tilt", T["DUY"] + 0.25, -3)
+# "Müdür": Deniz'e doğru eğilir (hazırlık + aşma), sonra yerdeki Eray'a kısa bakış ("ben hallediyorum")
+A(pe, "bas", L["P03"] - 0.15, 836, 692, 2300, -21); A(pe, "bas", L["P03"] + 0.1, 790, 712, 2300, -27); A(pe, "bas", L["P03"] + 0.3, 800, 708, 2300, -26)
+A(pe, "tilt", L["P03"] + 0.1, 4); A(pe, "tilt", ve("P03") + 0.3, 1)
+A(pe, "bak", ve("P03") + 0.12, -0.45, 0.12, -0.4); A(pe, "bak", ve("P03") + 0.3, -0.05, 0.3, -0.05)
+# "Sen necisin?": göz Deniz'e geri fırlar, kaşlar kalkar
+A(pe, "bak", L["P04"] + 0.05, -0.05, 0.3, -0.05); A(pe, "bak", L["P04"] + 0.2, -0.5, 0.1, -0.42)
+A(pe, "duygu", L["P04"] + 0.1, "saskin"); A(pe, "duygu", ve("P04") + 0.1, "kararli")
+A(pe, "bas", ve("P04"), 805, 706, 2300, -25); A(pe, "bas", ve("P04") + 0.25, 818, 700, 2300, -23)
+# "Bişey değilim": omuz silker, bakış kaçar sonra döner
+A(pe, "bas", L["P05"], 818, 700, 2300, -23); A(pe, "bas", L["P05"] + 0.2, 818, 684, 2300, -23); A(pe, "bas", L["P05"] + 0.5, 820, 700, 2300, -24)
+A(pe, "bak", L["P05"] + 0.05, -0.5, 0.1, -0.42); A(pe, "bak", L["P05"] + 0.25, 0.2, 0.0, 0.1); A(pe, "bak", ve("P05") + 0.1, -0.45, 0.12, -0.4)
+A(pe, "tilt", L["P05"] + 0.2, 4); A(pe, "tilt", ve("P05") + 0.2, 0)
+# "Ben fizyoterapistim": baş geri çekilir, kısık gözle süzer
 # P06 sonrası yan bakış: "ne alaka" — göz Deniz'e kayar, kaş kalkar, baş hafif geri
-A(pe, "bak", T["YAN"] - 0.1, -0.05, 0.25, -0.05)
-A(pe, "bak", T["YAN"] + 0.35, -0.55, 0.1, -0.12)
+A(pe, "bas", L["P06"] + 0.4, 820, 700, 2300, -24); A(pe, "bas", L["P06"] + 0.8, 838, 690, 2300, -20)
+A(pe, "bak", L["P06"] + 0.3, -0.45, 0.12, -0.4); A(pe, "bak", ve("P06") - 0.1, -0.55, 0.05, -0.3)
+A(pe, "bak", T["YAN"] + 0.3, -0.55, 0.05, -0.3); A(pe, "bak", T["YAN"] + 0.55, -0.05, 0.3, -0.05)   # Eray'a "duydun mu bunu" bakışı
 A(pe, "duygu", T["YAN"] + 0.2, "supheli"); A(pe, "tilt", T["YAN"], 0); A(pe, "tilt", T["YAN"] + 0.4, -4)
 A(pe, "gozKis", T["YAN"] + 0.1, 0, 0); A(pe, "gozKis", T["YAN"] + 0.4, 0.25, 0.25)
 pe["konus"] = [konus(x) for x in ("P01", "P03", "P05")]
