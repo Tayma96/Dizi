@@ -134,7 +134,7 @@ DF = (4.2, 1.52)             # dolabın içi (kapı 2 ortası; kapılar 1-3 önd
 R_F1 = (2.75, -1.5)         # kayıt 02:58: Eray rafın önünde (kameraya dönük), rakun omzunda
 KOS0, CAMK, YER = (3.25, -1.62), (5.24, -1.6), (4.95, -1.6)
 BOY_E, BOY_R, BOY_D = 1.62, 1.78, 1.68
-DF_HAV = -0.13               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
+DF_HAV = 0.06               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
 MON = (-0.3, 0.72, 0.55)    # tezgâhın altındaki monitör (Ece tarafı)
 CAM_X, DOOR_Z = 5.4, -1.9
 RAF_G1 = {"X0": 1.6, "X1": 3.6, "Z": -1.0, "D": 0.5, "H": 1.5}
@@ -348,7 +348,10 @@ KAYIT_YUZ = {"tekinsiz": {"gozKapak": 0.08, "gozBuyuk": 1.2, "bebek": 0.62, "kir
 d["lookEk"] = KAYIT_YUZ
 d["lookEkAra"] = [[T["SAR1"], T["C10"]]]
 d["mumParlak"] = [[0, 0], [T["SAR1"] - 0.01, 0], [T["SAR1"], 0.25], [T["C10"] - 0.01, 0.25], [T["C10"], 0]]
-d["sirit"] = [[0, 0], [T["ATL3"], 0], [T["ATL3"] + 0.5, 0.35], [T["C8"] - 0.01, 0.35], [T["C8"], 0]]      # son atlamada (02:57) dudak kenarı yavaşça yukarı
+# gece kaydı: yüz karanlıkta seçilmez, yalnız gözler kızılötesinde parlar; kameraya bakınca yansıma en güçlü [D]
+d["karanlik"] = [[0, 0], [T["SAR1"] - 0.01, 0], [T["SAR1"], 1], [R3(T_AC + 0.3), 1], [R3(T_AC + 1.0), 0.8], [T["C10"] - 0.01, 0.8], [T["C10"], 0]]
+d["gozParla"] = [[0, 0], [T["SAR1"] - 0.01, 0], [T["SAR1"], 0.45], [T["ATL3"], 0.45], [R3(T["ATL3"] + 0.25), 1], [T["C10"] - 0.01, 1], [T["C10"], 0]]
+A(d, "bak", T["ATL3"], *H.yan_bakis(KCZ, DF, KC4[:3], BOY_D))                  # 02:57: gözler kayıt kamerasına döner
 # saat atlamalarında baş açısı küçük farklar (hep aynı yerde ama hep izliyor)
 A(d, "tilt", T["ATL1"], 3); A(d, "tilt", T["ATL2"], -2); A(d, "tilt", T["ATL3"], 1)
 # CC4: bozulmadan sonra Eray'ın başında, yere bakar
@@ -384,7 +387,8 @@ A(d2, "bak", T["GOZ5"] + 0.5, *H.yan_bakis(KC5, DF, KC4[:3], BOY_D))
 A(d2, "duygu", 0, "notr")
 d2["kirpmaz"] = [[0, SON]]
 d2["lookEk"] = KAYIT_YUZ; d2["mumParlak"] = [[0, 0.25]]
-d2["sirit"] = [[0, 0], [T["GOZ5"] + 0.4, 0], [T["GOZ5"] + 1.0, 0.4]]      # kameraya dönünce yavaş gülümseme
+d2["karanlik"] = [[0, 1]]
+d2["gozParla"] = [[0, 0.4], [T["GOZ5"], 0.4], [T["GOZ5"] + 0.3, 1]]      # canlı: gözler kameraya dönünce parlar
 d2["kirpW"] = [[0, SON, *YUZ_PENCERE]]
 d2["gizle"] = ara_dis(T["CC5"], T["KD2"])
 H.bitir(d2)

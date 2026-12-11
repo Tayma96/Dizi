@@ -543,6 +543,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       // B10 P4: girişin dışındaki karakter (X > 5.4) yalnız kapının camından görünür
       // B18 P3 (GENEL): q.kirpW [[t0, t1, X0, X1, Y0, Y1, Zdüzlem]]: karakter dünyadaki dikdörtgen pencereden (ör. dolap camında iki raf arası) görünür
       const kw = ((q.kirpW ?? []) as number[][]).find((w) => tg >= w[0] && tg < w[1]);
+      const karV = q.karanlik ? kf1(q.karanlik, tg, 0) : 0;
+      const karF = karV > 0.01 ? `brightness(${(1 - 0.88 * karV).toFixed(3)}) contrast(${(1 + 0.4 * karV).toFixed(3)}) blur(${(1.2 * karV).toFixed(2)}px)` : "";
       const kirpW = kw ? `polygon(${[[kw[2], kw[4]], [kw[3], kw[4]], [kw[3], kw[5]], [kw[2], kw[5]]].map(([a1, b1]) => yanP(a1, b1, kw[6])).map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       const disari = X > 5.4 ? `polygon(${yanGirisBosluk().map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       // B17 (genel): q.isik = KarakterIsik (motive ışık: telefon ekranı alttan, TV arkadan kenar); guc alanları [[t,v]], q.isikRenk [[t,"#rrggbb"]] ana ışık rengi
@@ -561,7 +563,21 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const yatA = q.yat ? kf1(q.yat, tg, 0) : 0;
       const yr0 = (K[ad] as Prm).yer?.[0] as number[] | undefined;
       const yatT = Math.abs(yatA) > 0.05 && yr0 ? { transform: `translate(0px, ${(q.yatDy ? kf1(q.yatDy, tg, 0) : -0.075 * yr0[3] * Math.abs(Math.sin((yatA * Math.PI) / 180))).toFixed(1)}px) rotate(${yatA.toFixed(2)}deg)`, transformOrigin: `${yr0[1].toFixed(1)}px ${yr0[2].toFixed(1)}px` } : {};
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: [disari ? `${filt ?? ""} brightness(0.85)` : filt, karF].filter(Boolean).join(" ") || undefined, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+      // B18 P3 (GENEL, gece/kızılötesi kayıt korkusu): q.karanlik [[t, 0..1]] karakteri karanlığa gömer (yüz seçilmez);
+      // q.gozParla [[t, 0..1]] gözlerde kızılötesi yansıması (iki parlak nokta + hale), q.gozParlaYer [dx, dy] rig birimi (göz noktasına göre)
+      { const gp = q.gozParla ? kf1(q.gozParla, tg, 0) : 0;
+        const yr = (K[ad] as Prm).yer?.[0] as number[] | undefined;
+        if (gp > 0.01 && yr) {
+          const sz = yr[3], [gdx, gdy] = (q.gozParlaYer as number[] | undefined) ?? [40, 0];
+          const ex = yr[1], ey = yr[2] - (765 * sz) / 1000 + (gdy * sz) / 1000, dx = (gdx * sz) / 1000, r = Math.max(2, (9 * sz) / 1000);
+          const tit = 0.85 + 0.15 * random(`gp${ad}${Math.floor(f / 2)}`);
+          liste.push({ n: <div key={`gp${ad}`} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, clipPath: kirpW, mixBlendMode: "screen" }}><svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+            <defs><radialGradient id={`gpg${ad}`}><stop offset="0" stopColor="#ffffff" stopOpacity={1} /><stop offset="0.25" stopColor="#f4fff4" stopOpacity={0.9} /><stop offset="1" stopColor="#d8ffe0" stopOpacity={0} /></radialGradient></defs>
+            {[-1, 1].map((sg) => <g key={sg} opacity={gp * tit}><circle cx={ex + sg * dx} cy={ey} r={r * 4.2} fill={`url(#gpg${ad})`} /><circle cx={ex + sg * dx} cy={ey} r={r * 1.6} fill={`url(#gpg${ad})`} /><circle cx={ex + sg * dx} cy={ey} r={r * 0.95} fill="#ffffff" /></g>)}
+          </svg></div>, d: yanD(X, Z) - 0.002 - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+        }
+      }
     };
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
