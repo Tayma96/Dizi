@@ -138,6 +138,13 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
     <g>
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
+      {elOlcek > 1.05 ? (() => {
+        // büyütülmüş el (lense uzanan kol, 11 Ara 2026): ön kol dirsekten bileğe doğru genişler, bilek elin kökü kadar olur (el bilekten kopuk görünmez)
+        const nx = -Math.sin(ang), ny = Math.cos(ang), w0 = w, w1 = Math.max(w, uEl * 0.27);
+        const Hx = H[0] - Math.cos(ang) * geri * 0.4, Hy = H[1] - Math.sin(ang) * geri * 0.4;
+        const pts = `${B[0] + nx * w0},${B[1] + ny * w0} ${Hx + nx * w1},${Hy + ny * w1} ${Hx - nx * w1},${Hy - ny * w1} ${B[0] - nx * w0},${B[1] - ny * w0}`;
+        return <polygon points={pts} fill={renk} stroke={O} strokeWidth={w * 0.18} strokeLinejoin="round" />;
+      })() : null}
       {kolluk ? <Kolluk S={S} E={E} w={w} renk={kolluk} /> : null}
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
       {elYaw !== undefined ? (() => {
