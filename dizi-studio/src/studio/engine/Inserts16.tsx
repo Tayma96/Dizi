@@ -617,7 +617,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
   if (q.iris) { const ir = basamak<string | null>(q.iris, tg, null); if (ir) look = { ...look, iris: ir }; }
   // B12 P1: ayakkabı/terlik geçersiz kılma (q.terlik = renk)
   if (q.terlik) look = { ...look, terlik: q.terlik as string };
-  if (q.lookEk) look = { ...look, ...(q.lookEk as Partial<Look>) };   // B16 P2 (genel, opt-in): sahneye özel görünüş eki (gozAltiYok, allikK ...)
+  if (q.lookEk && (!q.lookEkAra || aralik(q.lookEkAra, tg))) look = { ...look, ...(q.lookEk as Partial<Look>) };   // B18 P3: q.lookEkAra [[t0,t1]] verilirse ek yalnız o aralıklarda (ör. kayıttaki tekinsiz hâl)   // B16 P2 (genel, opt-in): sahneye özel görünüş eki (gozAltiYok, allikK ...)
   // CANLILIK (opt-in, q.yay = güç ~1): hareket anahtarları hazırlık + aşma eğrisiyle; saç yaylı takip; ezilme/uzama
   const yay = (q.yay as number | undefined) ?? 0;
   const kf = (k: KF | undefined, t: number, def: number[]) => (yay ? kfYay(k, t, def, yay) : kfDuz(k, t, def));
@@ -697,7 +697,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         parilti: q.parilti ? (kfDuz(q.parilti, tg, [0, 0]) as [number, number]) : undefined, gozKis: q.gozKis ? (kfDuz(q.gozKis, tg, [0, 0]) as [number, number]) : undefined,
         sacEk: sacEk ? Math.max(-40 * (q.sacGuc ?? 1), Math.min(40 * (q.sacGuc ?? 1), sacEk)) : undefined,
         yerOtur: q.yerOtur ? kfD1(q.yerOtur, tg, 0) || undefined : undefined,
-        bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined,
+        bosGoz: q.bosGoz ? kfD1(q.bosGoz, tg, 0) || undefined : undefined, sirit: q.sirit ? kfDuz(q.sirit, tg, [0])[0] || undefined : undefined, mumParlak: q.mumParlak ? kfD1(q.mumParlak, tg, 0) || undefined : undefined,
         cigne: q.cigneAra && aralik(q.cigneAra, tg) ? tg : undefined, yanak: q.yanak ? kfD1(q.yanak, tg, 0) || undefined : undefined,
         agizPara: q.agizPara ? kfD1(q.agizPara, tg, 0) || undefined : undefined, sakizBalon: q.sakizBalon ? kfD1(q.sakizBalon, tg, 0) || undefined : undefined, omuzRakun: q.omuzRakun !== undefined ? kfD1(q.omuzRakun, tg, 0) : undefined, rakunBak: q.rakunBak !== undefined ? kfD1(q.rakunBak, tg, 0) : undefined, rakunEl: q.rakunEl ? kfD1(q.rakunEl, tg, 0) : undefined, rakunOrta: q.rakunOrta ? kfD1(q.rakunOrta, tg, 0) : undefined, rakunFace: q.rakunFace ? kfD1(q.rakunFace, tg, 0) : undefined, rakunKafa: q.rakunKafa ? kfD1(q.rakunKafa, tg, 0) : undefined, rakunAgiz: q.rakunAgiz ? kfD1(q.rakunAgiz, tg, 0) : undefined, rakunUzan: q.rakunUzan ? kfD1(q.rakunUzan, tg, 0) : undefined, rakunKucak: q.rakunKucak ? basamak<string>(q.rakunKucak, tg, "") || undefined : undefined, sakizPatla: q.sakizPatla ? kfD1(q.sakizPatla, tg, 0) || undefined : undefined, kirpmaz: q.kirpmaz ? aralik(q.kirpmaz, tg) || undefined : undefined,
         hayalet: hy ? { goz: hy[0], sac: hy[1], ten: hy[2], dudak: hy[3], kolye: hy[4], yuz: hy[5] } : undefined,

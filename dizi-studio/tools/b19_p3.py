@@ -134,7 +134,7 @@ DF = (4.2, 1.52)             # dolabın içi (kapı 2 ortası; kapılar 1-3 önd
 R_F1 = (2.75, -1.5)         # kayıt 02:58: Eray rafın önünde (kameraya dönük), rakun omzunda
 KOS0, CAMK, YER = (3.25, -1.62), (5.24, -1.6), (4.95, -1.6)
 BOY_E, BOY_R, BOY_D = 1.62, 1.78, 1.68
-DF_HAV = 0.12               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
+DF_HAV = -0.13               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
 MON = (-0.3, 0.72, 0.55)    # tezgâhın altındaki monitör (Ece tarafı)
 CAM_X, DOOR_Z = 5.4, -1.9
 RAF_G1 = {"X0": 1.6, "X1": 3.6, "Z": -1.0, "D": 0.5, "H": 1.5}
@@ -340,13 +340,24 @@ A(d, "duygu", T["SAR1"], "notr")
 A(d, "bak", T["CC3"], *H.yan_bakis(KCZ, DF, bE(), BOY_D))
 d["kirpmaz"] = [[T["SAR1"], SON]]
 # kayıtlarda yalnız yüzü görünür: kapı 2 camında iki raf (1.36 / 1.72 m) arasındaki boşluk; kapı açılınca (BOZ2) çıkar
-YUZ_PENCERE = [3.9, 4.5, 1.37, 1.72, 1.29]
-d["kirpW"] = [[T["SAR1"], T["BOZ2"], *YUZ_PENCERE]]
+YUZ_PENCERE = [3.9, 4.5, 1.3, 1.74, 1.29]
+T_AC = R3(T["BONK"] + 0.6)          # kayıtta dolap kapağı açılır (Eray yerde) [D]
+d["kirpW"] = [[T["SAR1"], R3(T_AC + 0.3), *YUZ_PENCERE]]
+# kayıttaki Deniz (yalnız CCTV kayıtlarında): tekinsiz yüz — kalem ucu gözbebeği, pörtlek göz, allık yok, mum gibi solgun; şimdiki Deniz aynen kalır (kullanıcı) [D]
+KAYIT_YUZ = {"tekinsiz": {"gozKapak": 0.08, "gozBuyuk": 1.2, "bebek": 0.62, "kirpmaz": True}, "allikK": 0, "gozAlti": True}
+d["lookEk"] = KAYIT_YUZ
+d["lookEkAra"] = [[T["SAR1"], T["C10"]]]
+d["mumParlak"] = [[0, 0], [T["SAR1"] - 0.01, 0], [T["SAR1"], 0.25], [T["C10"] - 0.01, 0.25], [T["C10"], 0]]
+d["sirit"] = [[0, 0], [T["ATL3"], 0], [T["ATL3"] + 0.5, 0.35], [T["C8"] - 0.01, 0.35], [T["C8"], 0]]      # son atlamada (02:57) dudak kenarı yavaşça yukarı
 # saat atlamalarında baş açısı küçük farklar (hep aynı yerde ama hep izliyor)
 A(d, "tilt", T["ATL1"], 3); A(d, "tilt", T["ATL2"], -2); A(d, "tilt", T["ATL3"], 1)
 # CC4: bozulmadan sonra Eray'ın başında, yere bakar
-A(d, "yerW", T["BOZ2"] - 0.01, DF[0], DF[1], BOY_D, DF_HAV); A(d, "yerW", T["BOZ2"], D_P[0], D_P[1], BOY_D, 0)
-A(d, "bak", T["BOZ2"], *H.yan_bakis(KC4, D_P, (YER[0], 0.3, YER[1]), BOY_D))
+# kapak açılır, soğuk buhar; Deniz dolaptan iner ve sakin adımlarla yerdeki Eray'a yürür (kesintisiz, görünür) [D]
+A(d, "yerW", T_AC, DF[0], DF[1], BOY_D, DF_HAV); A(d, "yerW", R3(T_AC + 0.55), DF[0], 1.05, BOY_D, 0)
+A(d, "yerW", R3(T_AC + 2.3), D_P[0], D_P[1], BOY_D, 0)
+d.setdefault("yuru", []).append([R3(T_AC + 0.55), R3(T_AC + 2.3)])
+A(d, "bak", T_AC, *H.yan_bakis(KC4, DF, (YER[0], 0.3, YER[1]), BOY_D))
+A(d, "bak", R3(T_AC + 2.3), *H.yan_bakis(KC4, D_P, (YER[0], 0.3, YER[1]), BOY_D))
 # S11+ şimdi: tezgâhın karşısında; eller önde kavuşuk; yumuşak gülümseme; göz kırpmaz; çok yavaş baş eğme
 A(d, "yerW", T["C10"] - 0.01, D_P[0], D_P[1], BOY_D, 0); A(d, "yerW", T["C10"], D2[0], D2[1], BOY_D, 0)
 A(d, "elL", T["C10"], -40, -540); A(d, "elR", T["C10"], 30, -545); A(d, "elPozL", T["C10"], "rahat"); A(d, "elPozR", T["C10"], "rahat")
@@ -372,6 +383,8 @@ A(d2, "bak", T["GOZ5"], *H.yan_bakis(KC5, DF, KC4[:3], BOY_D))           # gözl
 A(d2, "bak", T["GOZ5"] + 0.5, *H.yan_bakis(KC5, DF, KC4[:3], BOY_D))
 A(d2, "duygu", 0, "notr")
 d2["kirpmaz"] = [[0, SON]]
+d2["lookEk"] = KAYIT_YUZ; d2["mumParlak"] = [[0, 0.25]]
+d2["sirit"] = [[0, 0], [T["GOZ5"] + 0.4, 0], [T["GOZ5"] + 1.0, 0.4]]      # kameraya dönünce yavaş gülümseme
 d2["kirpW"] = [[0, SON, *YUZ_PENCERE]]
 d2["gizle"] = ara_dis(T["CC5"], T["KD2"])
 H.bitir(d2)
@@ -447,10 +460,10 @@ HIZ = [[0, "x8"], [T["CC2"], "x32"], [T["CC4"], "x4"]]
 KAMY = [[0, "KAM 3  REYON"], [T["C4"], "KAM 2  KASA"], [T["CC3"], "KAM 1  KAPI"]]
 # dolap kapısı 2: CC4 bozulmasından sonra açık, yavaşça kapanır; alttan soğuk buhar
 DOLAP = {"kapilar": [1, 2, 3], "ara": [[T["SAR1"], T["C4"]], [T["CC2"], T["C6"]], [T["CC3"], T["C8"]], [T["CC4"], T["C10"]], [T["CC5"], T["KD2"]]],
-         "aci": [[0, 2, 0], [T["BOZ2"] - 0.01, 2, 0], [T["BOZ2"], 2, 58], [T["BOZ2"] + 0.5, 2, 40], [T["BOZ2"] + 1.4, 2, 0]]}
+         "aci": [[0, 2, 0], [T_AC, 2, 0], [R3(T_AC + 0.35), 2, 72], [R3(T_AC + 1.6), 2, 66], [R3(T_AC + 2.4), 2, 0]]}
 BUHAR = []
 for i in range(9):
-    t_ = R3(T["BOZ2"] + 0.12 * i)
+    t_ = R3(T_AC + 0.12 * i)
     BUHAR.append([t_, 4.05 + 0.06 * (i % 4), 0.12 + 0.05 * (i % 3), 1.2 - 0.05 * (i % 2), 0.22, 0.12, 1.8])
 for t_ in (T["KD"] + 0.35, T["KD"] + 1.55, T["KD"] + 2.6, T["SUS"] + 0.6):             # Deniz'in nefesi buhar (dolapta saatlerce üşümüş) [D]
     BUHAR.append([R3(t_), D2[0] + 0.02, 1.5, D2[1] + 0.12, 0.05, 0.12, 1.3])
@@ -459,7 +472,9 @@ for t_ in (T["KD"] + 0.35, T["KD"] + 1.55, T["KD"] + 2.6, T["SUS"] + 0.6):      
 RAFLAR = [dict(RAF_G1, urun=RAF_URUN, eksik=EKSIK), dict(RAF_G2, urun=[["su", "kola"], ["biskuvi"], ["cips", "cips", "enerji"], ["cikolata", "sakiz"]])]
 Es = lambda t, ad, v=0.5, **k: {"name": ad, "at": R3(t), "volume": v, **k}
 SFX = [Es(0.25, "efekt/b13_kagit_titrek", 0.2), Es(ws("P01", 0) + 0.6, "efekt/b13_kagit_titrek", 0.16),
-       Es(T["CC1"] + 0.05, "efekt/b12_tus", 0.25),                                                          # monitör düğmesi
+       Es(T["CC1"] + 0.05, "efekt/b12_tus", 0.25),
+       Es(T_AC, "efekt/el_buzdolabi", 0.55, sure=2.4),   # kayıtta dolap kapağının contası açılır [D]
+                                                                # monitör düğmesi
        Es(T["SAR1"], "efekt/b11_cizirti", 0.12, perde=1.7, sure=1.25),                                      # geri sarma vızıltısı
        Es(T["CC2"] + 0.02, "efekt/b12_tus", 0.22), Es(T["CC2"] + 0.05, "efekt/b11_cizirti", 0.12, perde=1.9, sure=0.88),
        Es(T["ATL1"], "efekt/b11_cizirti", 0.08, sure=0.15), Es(T["ATL2"], "efekt/b11_cizirti", 0.08, sure=0.15), Es(T["ATL3"], "efekt/b11_cizirti", 0.08, sure=0.15),
