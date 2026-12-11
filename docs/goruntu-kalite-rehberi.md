@@ -376,3 +376,4 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - `sirt` ara değerlenir: dönüşler `[t-0.01,0],[t,1]` basamak çiftiyle yazılır, yoksa karakter sahne boyunca yarı sırtı dönük görünür.
 - Uzak planda (zoom finali) el işareti en az 30 px el boyutunda çizilmeli; küçük kalan jest okunmaz.
 - POV'da göz takibi: parmak ekranın bir yanına gidince bakış (BAKX) gecikmeli izler; iki karakter yine 180° kuralına uyar (Deniz solda, Ece sağda, tüm yan kameralar aynı tarafta).
+- **Render hızı (11 Ara 2026, ölçüldü):** karenin hesabı ~20 ms sürer, süre boyamadadır. Yakın planda karakter ışığı (`Aydinlat`, ~25 filtre adımı) tam ekranı kapladığı için kare 5–17 sn sürer; geniş planda ~0,3–1 sn. Filtre bölgeleri ekranla sınırlandı (~%20 kazanç). Zoom (f > 2000) ve uzun yakın planlar render süresini katlar; plan bütçesi buna göre yapılır.
