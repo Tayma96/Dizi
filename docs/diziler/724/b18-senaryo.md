@@ -42,3 +42,27 @@ Not: kayıt üçüncü kişinin videosundan; platform telif eşleşmesi riski ku
 Referans meme (kullanıcının kaydı, yalnız izlendi, kullanılmaz): yerde yatanın gözünden alt açı, gökyüzü; adam parmağını lensin dibinde sallar ("parmağımı takip et"); ikinci kişi eğilir, ilki "Müdür" deyip el kaldırır; "Sen necisin hocam?" / "Bir şey değilim." / "Ben doktorum, beyin cerrahıyım." Deniz = `hijab724`.
 - P3 notu (kullanıcı, 11 Aralık 2026): B18'de korku unsuru yok; 3. Parçaya eklenecek (P2'ye eklenmedi).
 - Bölüm tonu (kullanıcı, 11 Aralık 2026): "1 yüksek, 2 düşük, 3 daha da yüksek bir ton olmalı. 2. biraz sıkıcı olmuş, 3.'yü uçurmamız lazım." P3 = bölümün doruğu (korku + en yüksek tempo).
+
+## Parça 3: "Kayıtta yok" (çekim senaryosu, ana oturum yazdı; kullanıcı fikri onayladı, "doğaçlama serbest", 11 Aralık 2026)
+Fikir (kullanıcı onaylı): Deniz güvenlik kaydında yok. Her şey [D] (doğaçlama), aşağıdaki sıra ve replikler dahil.
+Ton eğrisi: yüksek-komik açılış (4 sn) → merak → buz gibi sessizlik → dehşet doruğu → kesik final. ~43 sn, 9:16, 2D.
+İlke: korkuyu efekt değil his taşır; Deniz P3'te tek kelime konuşmaz, göz kırpmaz, kıpırdamaz (yalnız çok yavaş baş eğme). Jump scare tek, en sonda.
+Işık senaryosu: P2'nin sıcak market ışığı → monitörün soğuk mavi-yeşili Ece'nin yüzünde → S6'dan sonra buzdolabı motoru susar, bir floresan söner (arka raflar karanlık) → finalde siyah.
+
+| # | Süre | Çekim | Olay / oyunculuk | Ses |
+|---|---|---|---|---|
+| S1 | 0–4 | Orta, kasa, hafif alçak açı | Ece paraları yelpaze yapıp sayar, parayı öper, kalçasıyla kasayı kapatır (enerjik, mutlu). Arka planda Deniz rafların önünde, sırtı dönük, kıpırtısız. | Ece: **"Gel bakalım maaşım."** (sevinçli, şarkı söyler gibi) · kasa çekmecesi |
+| S2 | 4–8 | Ece'nin bakış açısı → yakın | Gözü cips rafındaki boşluğa takılır; kaşları çatılır. Kasanın altındaki monitöre eğilir. | Ece: **"O rakun ne aldı lan?"** (şüpheli, kendi kendine) |
+| S3 | 8–13 | Insert: güvenlik monitörü (CCTV: gri-yeşil, tarama çizgileri, sol üstte KAMERA 2, sağ üstte saat 03:1x, geri sarma) | Ece geri sarar. Kayıtta rakun Eray'ın kapüşonuna cips doldurur, hızlı ileri sarılmış gibi. | Geri sarma vızıltısı · Ece burnundan güler: **"Hırsız seni..."** |
+| S4 | 13–18 | Monitör / Ece'nin yüzü (alttan monitör ışığı) | Kayıtta Eray kafasını cama vurup düşer. Ece sırıtır. Kayıtta Ece koşup Eray'ın başına çömelir: **başında başka kimse yok**. Ece'nin gülümsemesi yavaş yavaş söner. | Müzik kesilir; yalnız oda sesi |
+| S5 | 18–22 | Monitör yakın | Kayıtta Ece elini boşluğa kaldırıp "dur" işareti yapar, konuşur, karşısında hiç kimse yok. Ece hızla tekrar geri sarar: aynı. | Geri sarma · Ece'nin nefesi |
+| S6 | 22–26 | Yakın: Ece gözlerini monitörden kaldırır (önce göz, sonra baş) → ters açı orta | Deniz kasanın tam karşısında, elleri önde kavuşuk, hafif gülümser. Göz kırpmaz. Çok yavaş, birkaç derece baş eğer. Buzdolabının motoru susar. | Floresan vızıltısı; motorun susması |
+| S7 | 26–31 | Ece'nin bakışı monitöre iner → monitör (CANLI, kırmızı nokta) | Canlı görüntü: kasada yalnız Ece; karşısı boş. Ekrandaki Ece'nin omzunda solgun, uzun parmaklı bir el durur. Kesme: gerçek Ece, omzu boş. | Ece'nin titrek nefesi · düşük drone başlar |
+| S8 | 31–36 | Monitör yakın ↔ Ece yakın (gözünde yaş, kıpırdayamaz) | Ekrandaki el parmaklarını yavaşça boynuna doğru kaydırır; arkasında başörtüsünün kenarı belirir. Ece dudaklarını kıpırdatmadan fısıldar. | Ece (fısıltı): **"Deniz...?"** |
+| S9 | 36–40 | Monitör, giderek yakın | Ekrandaki figür başını yavaşça kaldırır ve doğrudan güvenlik kamerasına (seyirciye) bakar: Deniz'in yüzü, gözler fazla koyu, gülümseme fazla geniş. Görüntü bozulur. | Drone yükselir, görüntü cızırtısı |
+| S10 | 40–43 | Ece yakın → kesme | Ece başını omzuna doğru yavaşça çevirmeye başlar... Kapı zili tek kez çalar → siyah. | Zil (tek, kuru) → sessizlik |
+
+Notlar:
+- Çekim ölçeği tekrarı yok: orta → bakış açısı → insert → yakın → insert → ters orta → insert → yakın. 180° kuralı: Ece solda, Deniz sağda (S6).
+- Monitör = yeni GENEL modül (güvenlik kamerası görüntüsü: renk, tarama çizgisi, saat/kamera yazısı, geri sarma/ileri sarma, canlı noktası, bozulma). B15 kalıcı ilkesi gereği tek seferlik kod değil.
+- Replik sayısı az (Ece, 5 kısa; Deniz yok). Ses kredisi kuru tahmin ~120–150 (v4), kullanıcı onayıyla.
