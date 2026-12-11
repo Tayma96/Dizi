@@ -52,6 +52,13 @@ Remotion (React) ile kodla dikey (9:16) animasyon dizileri üretme projesi. Bird
 
 **Kullanıcı kararı (23 Kasım 2026): alt ajan (Agent aracı) ÇALIŞTIRILMAZ.** Her ajan sıfırdan okuyup limiti hızla tüketiyor. Genel yönetmen, görüntü yönetmeni, ses yönetmeni ve senarist yardımcısı görevlerinin hepsini ana oturum kendisi yapar; aşağıdaki ajan tanımları yalnız görev tarifi olarak okunur.
 
+## Token tasarrufu (kullanıcı, 11 Aralık 2026: "%90 haftalık limiti kullandın, 2. bölümü bile yapamadık")
+- Alt ajan yalnız kullanıcı açıkça isterse ve önce tahmini maliyeti söylenerek (B18 P1 görüntü ajanı tek başına ~170 bin token yedi).
+- ElevenLabs MCP: durum sorgusu tek sefer, toplu; uzun JSON çıktıları yerine indirme/kontrol tek betikle.
+- Görsel okuma az ve küçük (kontak sayfası 0.5 ölçek, tek tek kare yerine birleşik); karakter tasarımında tur sayısı az, her turda birden çok düzeltme.
+- Deneme-yanılma (ses ayırma, model denemeleri) yerine önce en iyi yol (ör. TTS hep v4, ilk seferde).
+- Cevaplar kısa.
+
 ## Görüntü kalitesi (her parçada zorunlu, alt ajan çalıştırılmasa da)
 - **KALICI (kullanıcı, 9 Aralık 2026): dizi 2D yapılır, 3D sahne YOK.** "Son 3 bölüm 1–10 kadar kaliteli olmadı, 3D sahneler eklediği için kötü oldu; 2D özümüze dönüp kamera açılarını düzgün yaparsak kaliteli olur (animeler de 2D)." Ölçü B1–B10 kalitesidir. 3D FPS/3D set/3D karakter kullanılmaz; derinlik, kamera açısı (alçak/üst/omuz üstü/3/4/profil), paralaks ve ölçek 2D çizimle kurulur.
 - **KALICI kalite kuralı (kullanıcı, 9 Aralık 2026), her parçada:** efektler, geçişler, vücut bütünlüğü ve uyumu (eklem kopması, kol/bacak oranı, temas, ölçek), akış (kurgu ritmi, hareket sürekliliği), animasyon (hazırlık/aşma/yerleşme, kesik değil yumuşak), tepkiler, duygular ve hissiyat kusursuz olur; ayrıca ışık/renk sürekliliği, perspektif ve ölçek tutarlılığı, kostüm/eşya sürekliliği, el anatomisi, ağız senkronu, okunurluk, ölü an olmaması, 180° kuralı. Görüntü yönetmeni bunları kendiliğinden denetler; kullanıcının saymadıkları da dahildir.
