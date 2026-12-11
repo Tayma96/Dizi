@@ -40,3 +40,4 @@ Not: kayıt üçüncü kişinin videosundan; platform telif eşleşmesi riski ku
 > Eray içeri gelir al ablacım paranı der parayı verip çıkar, rakum orta parmak çeker çıkarken kamera zoom yapar.
 
 Referans meme (kullanıcının kaydı, yalnız izlendi, kullanılmaz): yerde yatanın gözünden alt açı, gökyüzü; adam parmağını lensin dibinde sallar ("parmağımı takip et"); ikinci kişi eğilir, ilki "Müdür" deyip el kaldırır; "Sen necisin hocam?" / "Bir şey değilim." / "Ben doktorum, beyin cerrahıyım." Deniz = `hijab724`.
+- P3 notu (kullanıcı, 11 Aralık 2026): B18'de korku unsuru yok; 3. Parçaya eklenecek (P2'ye eklenmedi).

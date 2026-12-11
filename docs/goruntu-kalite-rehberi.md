@@ -377,3 +377,12 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - Uzak planda (zoom finali) el işareti en az 30 px el boyutunda çizilmeli; küçük kalan jest okunmaz.
 - POV'da göz takibi: parmak ekranın bir yanına gidince bakış (BAKX) gecikmeli izler; iki karakter yine 180° kuralına uyar (Deniz solda, Ece sağda, tüm yan kameralar aynı tarafta).
 - **Render hızı (11 Ara 2026, ölçüldü):** karenin hesabı ~20 ms sürer, süre boyamadadır. Yakın planda karakter ışığı (`Aydinlat`, ~25 filtre adımı) tam ekranı kapladığı için kare 5–17 sn sürer; geniş planda ~0,3–1 sn. Filtre bölgeleri ekranla sınırlandı (~%20 kazanç). Zoom (f > 2000) ve uzun yakın planlar render süresini katlar; plan bütçesi buna göre yapılır.
+
+### B18 P2 kullanıcı düzeltmeleri (11 Aralık 2026, referans videolarla)
+- **El bilekten ayrılmaz:** lense uzanan el bile karakterin kendi omzundan gelen kolun ucundadır (kısalmış üst kol + büyük el: `kolAci` + `elOlcek`). Ayrı katmanda "uçan el" çizilmez.
+- **İşaret parmağı orta parmakla karışmaz:** gösteren el `isaretYukari` (başparmak kıvrık parmakların üstünde, işaret kenarda ve hafif dışa). Dik tek parmak yumruğun ortasından çıkıyorsa yanlış okunur.
+- **Parmak takibi:** parmak iki yüzün ARASINDA, yatanın göz hizasında sağa sola gider; yüzün önüne geçmez. Bakış (BAKX) ~%45 ve 0,1 sn geç izler.
+- **"Başka işle meşgul" karakter gerçekten meşguldür:** başı ve gözü işine (çanta, kadraj dışı), elleri kadrajdan çıkar ve kıpırdar; konuşulana bakmadan cevap verir ("dur canım dur"). Kolu boşta sarkıtılmaz.
+- **Duygu repliğe uyar, gülümseme yalnız senaryoda:** `mahcup` ifadesi sırıtma içerir; sersemlik için `aci`/`yorgun`. Panik = `korkmus` + `gozSok`; kısık sert uyarı = `kararli` + `gozKis`; inanamayan kafa tutma = `saskin` -> `ofkeli` + çene geri; böbürlenme = `soguk` + çene yukarı + yarı kapalı göz + el göğüste.
+- **Öfkeli sitem boy planda oynanır** (referans: ayakta adam): iki el baş hizasında açık avuç (W) -> "bak"ta öne eğilip aşağı vuruş -> iki el göğse iki kez -> kollar yana avuç yukarı + omuz kalkık + baş sallama. İkili geniş planda bu jestler okunmaz.
+- `diz` anahtarı sıfıra tam dönmezse dizde yuvarlak eklem izi kalır; ayakta öfke jestinde `diz` yerine `egil` kullanılır, anahtar sırası (bitir sıralar) kontrol edilir.
