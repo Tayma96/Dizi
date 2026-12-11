@@ -52,7 +52,7 @@ Işık senaryosu: P2'nin sıcak market ışığı → monitörün soğuk mavi-ye
 | # | Süre | Çekim | Olay / oyunculuk | Ses |
 |---|---|---|---|---|
 | S1 | 0–4 | Orta, kasa, hafif alçak açı | Ece paraları yelpaze yapıp sayar, parayı öper, kalçasıyla kasayı kapatır (enerjik, mutlu). Arka planda Deniz rafların önünde, sırtı dönük, kıpırtısız. | Ece: **"Paracıklarrr... gelin annenize gelin."** (sevinçli, şarkı söyler gibi) · kasa çekmecesi |
-| S2 | 4–8 | Ece'nin bakış açısı → yakın | Gözü cips rafındaki boşluğa takılır; kaşları çatılır. Kasanın altındaki monitöre eğilir. | Ece: **"Dur bi dk... o rakun ne aşırdı lan?"** (şüpheli, kendi kendine) |
+| S2 | 4–8 | Ece'nin bakış açısı → yakın | Gözü cips rafındaki boşluğa takılır; kaşları çatılır. Kasanın altındaki monitöre eğilir. | Ece: **"Dur bi dakka... o rakun ne aşırdı lan?"** (şüpheli, kendi kendine) |
 | S3 | 8–13 | Insert: güvenlik monitörü (CCTV: gri-yeşil, tarama çizgileri, sol üstte KAMERA 2, sağ üstte saat 03:1x, geri sarma) | Ece geri sarar. Kayıtta rakun Eray'ın kapüşonuna cips doldurur, hızlı ileri sarılmış gibi. | Geri sarma vızıltısı · Ece burnundan güler: **"Bak bak bak... kapüşona dolduruyo şerefsiz."** |
 | S4 | 13–18 | Monitör / Ece'nin yüzü (alttan monitör ışığı) | Kayıtta Eray kafasını cama vurup düşer. Ece sırıtır. Kayıtta Ece koşup Eray'ın başına çömelir: **başında başka kimse yok**. Ece'nin gülümsemesi yavaş yavaş söner. | Müzik kesilir; yalnız oda sesi |
 | S5 | 18–22 | Monitör yakın | Kayıtta Ece elini boşluğa kaldırıp "dur" işareti yapar, konuşur, karşısında hiç kimse yok. Ece hızla tekrar geri sarar: aynı. | Geri sarma · Ece'nin nefesi |
