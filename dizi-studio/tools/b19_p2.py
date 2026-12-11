@@ -536,7 +536,8 @@ def _omuz(hx, hy, aci, side=-1):
     return hx + x * math.cos(th) - y * math.sin(th), hy + x * math.sin(th) + y * math.cos(th)
 OMZ = _omuz(820, 700, -24)
 def kol_e(t, a1, r1, a2, r2, el=-90, s=1.0):
-    A(pe, "kolAciL", t, R3(a1 + EA), R3(r1), R3(a2 + EA), R3(r2)); A(pe, "elAciL", t, R3(el + EA)); A(pe, "elOlcekL", t, s)
+    # açılar [0, 360) aralığında: ara değerleme kolu SOLDAN-AŞAĞIDAN döndürür (el kalkarken/inerken Ece'nin yüzünün önünden geçmez)
+    A(pe, "kolAciL", t, R3((a1 + EA) % 360), R3(r1), R3((a2 + EA) % 360), R3(r2)); A(pe, "elAciL", t, R3((el + EA) % 360)); A(pe, "elOlcekL", t, s)
 def kol_hedef(t, X, Y, el=-90, s=1.8, r1=0.55, r2=0.85):
     """el (bilek) EKRANDA (X, Y)'ye: iki kemik IK, dirsek aşağıda (yerçekimi); uzak hedefte kol açılır (kısalma azalır)"""
     l1, l2 = 140 * S_E * r1, 124 * S_E * r2
@@ -566,7 +567,7 @@ kol_hedef(p01 - 0.15, 560, 1080, s=1.9)                  # telaşla kalkar: parm
 SALLA = []                                                # (t, ekran x): parmak iki yüzün arasında sağa sola, lensin dibinde
 for i_ in range(7):
     t_ = ws("P01", i_)
-    SALLA.append((t_, 400 if i_ % 2 == 0 else 690))
+    SALLA.append((t_, 420 if i_ % 2 == 0 else 655))
 for k_, (t_, x_) in enumerate(SALLA):
     kol_hedef(t_, x_, 1075 + (k_ % 2) * 20, el=-90 + (8 if x_ < 540 else -6), s=2.0)
 kol_hedef(ve("P01") + 0.1, 560, 1080, s=1.9)
