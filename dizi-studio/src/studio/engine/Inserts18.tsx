@@ -39,6 +39,7 @@ import { NahEller, nahGeo } from "./nahEl";
 import { rakunDugumler } from "./rakunW";
 import { rafDugumler, UrunlerW } from "./urun2d";
 import { OnKameraSahne } from "./onKamera2d";
+import { YatanPovSahne } from "./yatanPov";
 import { GirisDis } from "../sets/market724yan";
 
 export type Insert18Kind = "b8_market";
@@ -507,6 +508,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {sabriSirt ? <OnPlan><SirtSabri x={sabriSirt[0]} y={sabriSirt[1]} s={sabriSirt[2]} /></OnPlan> : null}
       </>
     );
+  } else if (view === "yatPov" && p.yatPov) {
+    // B18 P2 (GENEL): yerde yatanın gözünden tavan; üstüne eğilenler, göz kapağı, odak, doğrulma
+    sahne = <YatanPovSahne p={p} tg={tg} f={f} fps={fps} t0f={t0f} />;
   } else if (view === "onKam" && p.onKam) {
     // B18 P1 (GENEL): telefonun ön kamerası (selfie) POV: elde telefon, ekranda karakterin aynalı canlı görüntüsü
     sahne = <OnKameraSahne p={p} tg={tg} f={f} fps={fps} t0f={t0f} />;

@@ -46,6 +46,12 @@ export const EL_POZ: Record<string, ElPoz> = {
   telefon: { parmak: [P(-6, 0.4), P(-1, 0.44), P(4, 0.48), P(10, 0.5)], bas: { aci: 46, kiv: 0.2, acik: 0.6 }, yuz: "avuc" },
   // (B17) ekrana dokunan işaret parmağı, sırt görünüşü: işaret düz (hafif kıvrık), diğerleri avuca kıvrık, başparmak orta parmağın üstünde
   isaret: { parmak: [P(-3, 0.06), P(2, 0.86), P(4, 0.9), P(6, 0.88)], bas: { aci: 26, kiv: 0.45, acik: 0.25 }, yuz: "sirt" },
+  // (B18 P2) "parmağımı takip et": yumruk, başparmak dimdik dışarıda (sırt görünüşü)
+  basparmak: { parmak: [P(-2, 0.92), P(0, 0.98), P(2, 0.98), P(4, 0.94)], bas: { aci: 78, kiv: 0.0, acik: 1 }, yuz: "sirt" },
+  // (B18 P2) "dur" işareti: avuç karşıya, parmaklar bitişik ve dik, başparmak yanda
+  dur: { parmak: [P(-3, 0.02), P(0, 0.01), P(3, 0.02), P(6, 0.04)], bas: { aci: 34, kiv: 0.05, acik: 0.5 }, yuz: "avuc" },
+  // (B18 P2) orta parmak: orta dik, diğerleri avuca kıvrık, başparmak kıvrık parmakların üstünde
+  orta: { parmak: [P(-2, 0.9), P(0, 0.03), P(2, 0.92), P(4, 0.9)], bas: { aci: 24, kiv: 0.5, acik: 0.2 }, yuz: "sirt" },
 };
 
 /* anatomi (u) */

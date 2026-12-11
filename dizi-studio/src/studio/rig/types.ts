@@ -486,7 +486,7 @@ export type Pose = {
   omuzRakun?: number;
   rakunBak?: number;
   /** B18 (GENEL): omuzdaki rakunun pozu (rig/rakun.tsx RakunPoz): el sallama, facepalm (pati alna), baş açısı (° sağa-sola sallama), ağız açıklığı, uzanma 0..1; kucak "cips,kola" (göğse bastırılan ürünler) */
-  rakunEl?: number;
+  rakunEl?: number; rakunOrta?: number;
   rakunFace?: number;
   rakunKafa?: number;
   rakunAgiz?: number;

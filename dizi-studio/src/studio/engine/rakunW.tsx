@@ -68,7 +68,7 @@ export const rakunDugumler = (p: Prm, tg: number, f: number): { n: React.ReactNo
     const adim = durus === "dort" && yuru ? yol(q.yerW, q.adimAra, tg) / 0.44 : 0;   // 2 adım/döngü, döngü ≈ 0,44 m
     const kucakS = basamak<string>(q.kucak, tg, "");
     const poz = {
-      el: kf1(q.el, tg, 0), facepalm: kf1(q.facepalm, tg, 0), kafa: kf1(q.kafa, tg, 0), uzan: kf1(q.uzan, tg, 0), agiz: kf1(q.agiz, tg, 0),
+      orta: kf1(q.orta, tg, 0), el: kf1(q.el, tg, 0), facepalm: kf1(q.facepalm, tg, 0), kafa: kf1(q.kafa, tg, 0), uzan: kf1(q.uzan, tg, 0), agiz: kf1(q.agiz, tg, 0),
       gozKapa: kf1(q.gozKapa, tg, 0), adim, kucak: kucakS ? kucakS.split(",").filter(Boolean) : undefined,
     };
     const go = (q.golge as number | undefined) ?? 0.32;

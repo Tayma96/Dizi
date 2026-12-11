@@ -52,8 +52,9 @@ REPLIK = {
 }
 SOYLE = {"E06": "bin iki yüz te le"}    # ağız için söylenen hâli (altyazı kullanıcının yazdığı gibi kalır)
 # kayıt (kaçış): [(başlangıç, bitiş, kim, metin)] kayıt içi zaman (sn); altyazı vuruşları bunlardan
-KAYIT = [(0.0, 0.95, "rakun", "ÖDEMEYECEĞİZ!"), (0.80, 1.12, "eray", "sus"), (1.30, 2.70, "rakun", "ödeyemeyikk"),
-         (2.85, 3.79, "rakun", "paramuz bitti"), (3.95, 6.03, "rakun", "icra gönderin yarın"), (6.20, 7.30, "eray", "olm sussana")]
+KAYIT = [(0.0, 0.95, "rakun", "ÖDEMEYECEĞİZ!"), (0.80, 1.12, "eray", "sus"), (2.15, 3.35, "rakun", "ödeyemeyikk"),
+         (3.62, 4.56, "rakun", "paramuz bitti"), (4.56, 6.15, "rakun", "ödeyemeyuk"), (6.35, 7.98, "rakun", "icra gönderin yarın"),
+         (7.98, 9.05, "rakun", "ödeyemeyuk"), (9.15, 10.83, "eray", "olm sussana")]   # kullanıcı: eski rakun kaydı birebir; sussana sona (çakışmaz)
 VIS = {}
 for _s, _v in (("aâ", "A"), ("e", "E"), ("iıîy", "I"), ("oö", "O"), ("uüû", "U"), ("mbp", "M"), ("fv", "F"), ("lnrtdszşcçjkgğh", "L")):
     for _c in _s:
@@ -180,7 +181,7 @@ def mp3_yap(ad):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-b:a", "192k", dst], check=True)
 
 
-for _ad in ("rakun_kacis", "eray_E1_sus", "eray_E2_olm_sussana"):
+for _ad in ("rakun_tam", "eray_E1_sus", "eray_E2_olm_sussana"):
     mp3_yap(_ad)
 
 
@@ -193,8 +194,8 @@ def zarf(ad, adim=0.04):
     return [(round(i * adim, 3), float(min(1.0, v))) for i, v in enumerate(env)]
 
 
-RZARF = zarf("rakun_kacis")      # kısaltılmış kaçış kaydı (R4/R6 tekrarları çıktı, R5 yeni v4)
-KAYIT_SURE = 6.15
+RZARF = zarf("rakun_tam")        # kullanıcının kaydı birebir (kullanıcı: eski rakun sesleri dursun)
+KAYIT_SURE = 9.1
 
 # ================================================================== ZAMAN ÇİZELGESİ (her olay bir öncekine bağlı; başlangıçlar YALNIZ burada)
 T = {}
@@ -253,10 +254,12 @@ at("E08", T["C15"] + 0.55)
 T["ESC"] = R3(max(ve("E08"), T["ALIR"] + 0.45) + 0.15)
 E0 = T["ESC"]                            # kayıt (rakun_tam) başlangıcı
 T["X2"] = R3(E0 + 1.3)                   # Ece tepki (ödeyemeyikk)
-T["X3"] = R3(E0 + 2.75)                  # koridor, Ece tarafından: Eray geri geri kapıya, rakun bağırır; arkada cam
-T["X6"] = R3(E0 + 6.1)                   # dışarıdan: döner, "olm sussana" (başı rakunda), koşar
-T["KOS"] = R3(E0 + 6.75)
-T["BONK"] = R3(E0 + 7.42)
+T["X3"] = R3(E0 + 3.45)                  # koridor, Ece tarafından: Eray geri geri kapıya, rakun bağırır; arkada cam
+T["X4"] = R3(E0 + 6.25)                  # Ece: "icra"yı duyar
+T["X5"] = R3(E0 + 7.95)                  # koridor: son "ödeyemeyuk", kapıya iyice yaklaşır
+T["X6"] = R3(E0 + 9.08)                  # dışarıdan: döner, "olm sussana" (başı rakunda), koşar
+T["KOS"] = R3(E0 + 10.1)
+T["BONK"] = R3(E0 + 10.86)          # temiz v4 "Olm, sussana!" (1,68 sn) biter bitmez
 T["X7"] = R3(T["BONK"] + 1.35)           # içeriden geniş: baygın, rakun göğsünde
 T["GEC"] = R3(T["X7"] + 1.6)             # kapı GEÇ açılır (sensör yerdekini görür)
 SON = R3(T["GEC"] + 1.9)
@@ -404,7 +407,9 @@ cek(T["C14"], T["C15"], KE2, it_(KE2, 140), "S14 Ece: lan şaka gözlüğü")
 cek(T["C15"], E0, K9, it_(K9, 60), "S15 geniş: rakunu omza alır, parasını ödeyin")
 cek(E0, T["X2"], KX1, it_(KX1, 60), "X1 Eray+rakun: ÖDEMEYECEĞİZ, sus")
 cek(T["X2"], T["X3"], KE2, it_(KE2, 120), "X2 Ece tepki")
-cek(T["X3"], T["X6"], KX3, it_(KX3, 70), "X3 koridor: Eray geri geri kapıya, rakun bağırır, arkada cam kapı")
+cek(T["X3"], T["X4"], KX3, it_(KX3, 45), "X3 koridor: Eray geri geri kapıya, rakun bağırır, arkada cam kapı")
+cek(T["X4"], T["X5"], KE2, it_(KE2, 120), "X4 Ece: icra?!")
+cek(T["X5"], T["X6"], it_(KX3, 45), it_(KX3, 75), "X5 koridor: son ödeyemeyuk")
 cek(T["X6"], T["X7"], KX6, KX6b, "X6 dışarıdan: döner, olm sussana, koşar, BONK")
 cek(T["X7"], SON, KX7, it_(KX7, 50), "X7 içeriden: baygın, kapı geç açılır")
 YK.sort(key=lambda r: r[0])
@@ -581,6 +586,12 @@ A(e, "duygu", T["X2"], "saskin"); A(e, "duygu", T["X2"] + 0.9, "ofkeli")
 A(e, "egil", T["X2"], 4); A(e, "egil", T["X3"], 1)
 A(e, "elR", T["X2"], 170, -560); H.jest(e, "elR", T["X2"] + 0.6, (170, -560), (130, -470), sure=0.3, hazirlik=0.0, asma=0.0)
 A(e, "elPozR", T["X2"] + 0.9, "rahat")
+# X4: "icra"yı duyunca göz kırpar, baş geri çekilir, kaşlar şüpheyle
+A(e, "duygu", T["X4"], "saskin"); A(e, "duygu", T["X4"] + 1.0, "supheli")
+A(e, "tilt", T["X4"], 0); A(e, "tilt", T["X4"] + 0.4, -3); A(e, "egil", T["X4"], 0); A(e, "egil", T["X4"] + 0.4, -1.5)
+kb = T["X4"] + 0.55
+A(e, "goz", kb - 0.01, 0); A(e, "goz", kb + 0.06, 1); A(e, "goz", kb + 0.12, 0); A(e, "goz", kb + 0.2, 1); A(e, "goz", kb + 0.26, 0)
+A(e, "bak", T["X4"], *H.yan_bakis(KE2, E, (3.4, 1.5, -1.7)))
 # bakış: her çekimde Eray'a (kendi kamerasında), kaçışta kapı yönüne
 for t0, kam in ((T["C5"], KE), (T["C6"], K6), (T["C7"], KE2), (T["C9"], K9), (T["C14"] + 0.9, KE2), (T["C15"], K9)):
     A(e, "bak", t0, *H.yan_bakis(kam, E, bas_r(S)))
@@ -588,7 +599,7 @@ A(e, "bak", T["X2"], *H.yan_bakis(KE2, E, (3.0, 1.5, -1.7)))
 # dinleyen canlılığı (R01/R02/R03 sırasında küçük kırpma ve baş)
 H.dinle(e, [(L["R02"], ve("R02"))], tohum=191, bas=False)
 e["konus"] = [konus(r) for r in ("E02", "E03", "E04", "E05", "E06", "E07", "E08")]
-e["gizle"] = [[T["C8"], R3(T["C9"] - 0.001)], [T["C10b"], R3(T["C11"] - 0.001)], [T["C13"], R3(T["C14"] - 0.001)], [E0, R3(T["X2"] - 0.001)], [T["X3"], R3(T["X6"] - 0.001)]]
+e["gizle"] = [[T["C8"], R3(T["C9"] - 0.001)], [T["C10b"], R3(T["C11"] - 0.001)], [T["C13"], R3(T["C14"] - 0.001)], [E0, R3(T["X2"] - 0.001)], [T["X3"], R3(T["X4"] - 0.001)], [T["X5"], R3(T["X6"] - 0.001)]]
 e["isik"] = {"anahtar": {"aci": -62, "renk": "#fffaf2", "golge": "#4e5068", "yumusak": 0.85, "genis": 1.1, "guc": [[0, 0.4]]},
              "dolgu": [[0, 0.6]], "kenar": {"aci": -120, "renk": "#eef4ff", "guc": [[0, 0.24]]}, "hacim": 0.3, "ortam": "#eceef2"}
 H.bitir(e)
@@ -702,23 +713,23 @@ GERI0 = (1.95, -1.58)
 yol(r, T["X2"] + 0.1, [RAF_ON, KACIS[0], GERI0], BOY_R, hiz=1.15)
 A(r, "yerW", T["X3"], GERI0[0], GERI0[1], BOY_R, 0)
 # iki ürkek geri adım dizisi (replik aralarında; adım hızı gerçek, ayak kaymaz), arada duraksar
-ARA = (2.9, -1.6)
-for (t0_, t1_, P0, P1) in ((T["X3"] + 0.1, T["X3"] + 0.76, GERI0, ARA), (E0 + 4.0, E0 + 4.8, ARA, GERI)):
+ARA, ARA2 = (2.9, -1.6), (3.45, -1.61)
+for (t0_, t1_, P0, P1) in ((T["X3"] + 0.2, T["X3"] + 0.86, GERI0, ARA), (E0 + 5.0, E0 + 5.4, ARA, ARA2), (T["X5"] + 0.15, T["X5"] + 0.56, ARA2, GERI)):
     A(r, "yerW", R3(t0_), P0[0], P0[1], BOY_R, 0); A(r, "yerW", R3(t1_), P1[0], P1[1], BOY_R, 0)
     r.setdefault("yuru", []).append([R3(t0_), R3(t1_)])
 A(r, "bak", T["X3"], *H.yan_bakis(KX3, GERI0, bas_e(), BOY_R))
 A(r, "duygu", T["X3"], "saskin")
-A(r, "bak", E0 + 3.0, 0.42, 0.05, 0.45); A(r, "bak", E0 + 3.5, *H.yan_bakis(KX3, (2.6, -1.6), bas_e(), BOY_R))   # "paramuz bitti": rakuna ters bakış, sonra Ece'ye
-A(r, "bak", E0 + 4.15, 0.42, 0.08, 0.45); A(r, "duygu", E0 + 4.1, "supheli")                                     # "icra?!": başı rakuna, inanamaz
-A(r, "bak", E0 + 5.2, *H.yan_bakis(KX3, (3.5, -1.6), bas_e(), BOY_R)); A(r, "duygu", E0 + 5.2, "saskin")
+A(r, "bak", E0 + 3.7, 0.42, 0.05, 0.45); A(r, "bak", E0 + 4.3, *H.yan_bakis(KX3, (2.6, -1.6), bas_e(), BOY_R))   # "paramuz bitti": rakuna ters bakış, sonra Ece'ye
+A(r, "bak", E0 + 6.5, 0.42, 0.08, 0.45); A(r, "duygu", E0 + 6.45, "supheli")                                     # "icra?!": başı rakuna, inanamaz
+A(r, "bak", T["X5"], *H.yan_bakis(KX3, ARA2, bas_e(), BOY_R)); A(r, "duygu", T["X5"], "saskin")
 A(r, "yerW", T["X6"], GERI[0], GERI[1], BOY_R, 0)
 A(r, "yerW", T["KOS"], GERI[0] + 0.05, GERI[1], BOY_R, 0)
 A(r, "yerW", T["BONK"], KACIS[3][0], KACIS[3][1], BOY_R, 0)
 r.setdefault("kos", []).append([T["KOS"], T["BONK"]])
 r["sirt"] = [[0, 0]]
 A(r, "bak", T["X6"], 0.05, 0.0, 0.0)
-A(r, "bak", E0 + 6.2, 0.42, 0.05, 0.45)
-A(r, "duygu", E0 + 6.15, "ofkeli")
+A(r, "bak", E0 + 9.15, 0.42, 0.05, 0.45)
+A(r, "duygu", E0 + 9.12, "ofkeli")
 r["rakunBak"] += [[T["X6"], -0.6]]
 B = T["BONK"]
 A(r, "bak", B - 0.06, 0.42, 0.05, 0.45); A(r, "bak", B, 0.0, -0.05, 0.0)
@@ -744,9 +755,9 @@ r["kolSabit"] += [[T["X2"], SON]]
 r["goz"] = r.get("goz", []) + [[T["X7"], 1]]
 r["konus"] = [konus(x) for x in ("R01", "R02", "R03")] + [
     {"t": R3(E0 + 0.8), "cues": agiz_kue([{"w": "sus", "start": 0.0, "end": 0.3}])},
-    {"t": R3(E0 + 6.2), "cues": agiz_kue([{"w": "olm", "start": 0.0, "end": 0.28}, {"w": "sussana", "start": 0.33, "end": 1.0}])}]
+    {"t": R3(E0 + 9.15), "cues": agiz_kue([{"w": "olm", "start": 0.16, "end": 0.64}, {"w": "sussana", "start": 0.72, "end": 1.62}])}]
 r["gizle"] = [[0, T["C3"] - 0.001], [T["C2"], R3(T["C3"] - 0.001)], [T["C10"], R3(T["C10b"] - 0.001)], [T["C5"], R3(T["C6"] - 0.001)], [T["C7"], R3(T["C8"] - 0.001)],
-              [T["C11"], R3(T["C14"] - 0.001)], [T["X2"], R3(T["X3"] - 0.001)]]
+              [T["C11"], R3(T["C14"] - 0.001)], [T["X2"], R3(T["X3"] - 0.001)], [T["X4"], R3(T["X5"] - 0.001)]]
 r["isik"] = {"anahtar": {"aci": -60, "renk": "#fffaf2", "golge": "#4a4a5c", "yumusak": 0.85, "genis": 1.1, "guc": [[0, 0.42]]},
              "dolgu": [[0, 0.58]], "kenar": {"aci": -115, "renk": "#eef4ff", "guc": [[0, 0.26]]}, "hacim": 0.3, "ortam": "#eceef2"}
 r.pop("_boy", None)
@@ -896,10 +907,10 @@ SFX.append(Es(T["C11"] + 0.05, "efekt/el_kaching", 0.12))
 # rakunun omza sıçrayışı
 SFX.append(Es(T["ALIR"] + 0.42, "efekt/el_ambalaj", 0.18, sure=0.4))
 # kaçış kaydı: tek parça (kullanıcının kaydı), Eray'ın "sus" / "olm sussana" sözleri
-SFX.append(Es(E0, "b18/rakun_kacis", 0.95))
+SFX.append(Es(E0, "b18/rakun_tam", 0.95))
 SFX.append(Es(E0 + 0.8, "b18/eray_E1_sus", 0.9))
-SFX.append(Es(E0 + 6.2, "b18/eray_E2_olm_sussana", 0.95))
-for t0_, d_ in ((T["X3"] + 0.1, 0.66), (E0 + 4.0, 0.8)):
+SFX.append(Es(E0 + 9.15, "b18/eray_E2_olm_sussana", 0.95))
+for t0_, d_ in ((T["X3"] + 0.2, 0.66), (E0 + 5.0, 0.4), (T["X5"] + 0.15, 0.41)):
     SFX.append(Es(t0_, "efekt/el_market_adim", 0.11, kirp=1.0, sure=d_, zarf=[[0, 0], [0.08, 1], [d_ - 0.1, 1], [d_, 0]]))
 SFX.append(Es(T["KOS"], "efekt/el_market_adim", 0.13, kirp=2.4, sure=0.7, perde=1.18, zarf=[[0, 0], [0.08, 1], [0.6, 1], [0.7, 0]]))
 # BONK: cama kafa (iki katman: tok vuruş + camın titreşimi), düşüş
@@ -921,8 +932,8 @@ def ins(t0):
 
 
 # kayıt altyazıları: "sus" rakunla çakışır -> R1 vuruşu 0..0.8, "sus" 0.8..2.15; son ikili tek vuruş
-KAY_V = [(0.0, 0.8, "rakun", "ÖDEMEYECEĞİZ!"), (0.8, 1.3, "eray", "sus"), (1.3, 2.85, "rakun", "ödeyemeyikk"), (2.85, 3.95, "rakun", "paramuz bitti"),
-         (3.95, 6.2, "rakun", "İcra gönderin, yarın!"), (6.2, 7.42, "eray", "olm sussana")]
+KAY_V = [(0.0, 0.8, "rakun", "ÖDEMEYECEĞİZ!"), (0.8, 2.15, "eray", "sus"), (2.15, 3.62, "rakun", "ödeyemeyikk"), (3.62, 4.56, "rakun", "paramuz bitti"),
+         (4.56, 6.35, "rakun", "ödeyemeyuk"), (6.35, 7.98, "rakun", "İcra gönderin, yarın!"), (7.98, 9.15, "rakun", "ödeyemeyuk"), (9.15, 10.86, "eray", "olm sussana")]
 
 if __name__ == "__main__":
     if "--zaman" in sys.argv:

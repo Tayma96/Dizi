@@ -1,5 +1,6 @@
 import React from "react";
 import { Urun } from "../engine/urun2d";
+import { ElAnatomik } from "../engine/el";
 
 /**
  * B18 (GENEL): gerçekçi oranlı 2D rakun. Yerel koordinat: ayakların ortası (0,0), yukarı negatif; oturan boy ~150 birim (≈38 cm).
@@ -17,7 +18,7 @@ import { Urun } from "../engine/urun2d";
  *   adim (dort: yürüyüş evresi, adım sayısı; sürekli artan değer) · gozKapa (göz kapalılığı, baygınlık vb.)
  */
 export type RakunDurus = "otur" | "omuz" | "ayakta" | "dort";
-export type RakunPoz = { el?: number; facepalm?: number; kafa?: number; uzan?: number; kucak?: string[]; agiz?: number; adim?: number; gozKapa?: number };
+export type RakunPoz = { orta?: number; el?: number; facepalm?: number; kafa?: number; uzan?: number; kucak?: string[]; agiz?: number; adim?: number; gozKapa?: number };
 
 const OUT = "#1f1a17";
 const KURK = "#8d867e";
@@ -169,7 +170,10 @@ export const Rakun: React.FC<{
     patiR = lerp(patiR, [44 + sal, -150 - lift], el);
   }
   if (fp > 0) patiL = lerp(patiL, tH([-6, -146]), fp);
-  const kollarOnde = el > 0.3 || fp > 0.3 || uz > 0.3;
+  // (B18 P2, genel) orta: sağ pati yukarı, orta parmak (anatomik el, rakun renginde)
+  const orta = Math.max(0, Math.min(1, poz.orta ?? 0));
+  if (orta > 0) patiR = lerp(patiR, [40, -150 - lift], orta);
+  const kollarOnde = el > 0.3 || fp > 0.3 || uz > 0.3 || orta > 0.3;
   const kollar = (
     <g>
       <Kol a={omzL} b={patiL} kavra={!!kucak && fp < 0.3} aci={fp > 0.5 ? -40 : undefined} />
@@ -280,6 +284,7 @@ export const Rakun: React.FC<{
         </g>
       </g>
       {kollarOnde ? kollar : null}
+      {orta > 0.6 ? <ElAnatomik x={patiR[0]} y={patiR[1] + 8} aci={-90} u={15} poz="orta" ten="#5c5862" golge="#45414c" tirnak="#3a3640" cizgiRenk="#1c1a20" detay={1} /> : null}
     </g>
   );
 };
