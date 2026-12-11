@@ -563,21 +563,21 @@ SARK = (95 - EA, 1.0, 92 - EA, 1.0)                      # sarkık kol (ekranda 
 pe["kolAciAra"] = [[0, T["C2"]]]
 kol_e(0, *SARK, el=90 - EA, s=1.0)
 kol_e(p01 - 0.45, *SARK, el=90 - EA, s=1.0)
-kol_hedef(p01 - 0.15, 560, 1080, s=1.9)                  # telaşla kalkar: parmak Eray'ın gözlerinin önüne
+kol_hedef(p01 - 0.15, 560, 1080, s=1.2, r1=0.9, r2=1.0)                  # telaşla kalkar: parmak Eray'ın gözlerinin önüne
 SALLA = []                                                # (t, ekran x): parmak iki yüzün arasında sağa sola, lensin dibinde
 for i_ in range(7):
     t_ = ws("P01", i_)
     SALLA.append((t_, 420 if i_ % 2 == 0 else 655))
 for k_, (t_, x_) in enumerate(SALLA):
-    kol_hedef(t_, x_, 1075 + (k_ % 2) * 20, el=-90 + (8 if x_ < 540 else -6), s=2.0)
-kol_hedef(ve("P01") + 0.1, 560, 1080, s=1.9)
+    kol_hedef(t_, x_, 1075 + (k_ % 2) * 20, el=-90 + (8 if x_ < 540 else -6), s=1.2, r1=0.9, r2=1.0)
+kol_hedef(ve("P01") + 0.1, 560, 1080, s=1.2, r1=0.9, r2=1.0)
 kol_e(ve("P01") + 0.55, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", 0, "rahat"); A(pe, "elPozL", p01 - 0.25, "isaretYukari"); A(pe, "elPozL", ve("P01") + 0.35, "rahat")
 # "Müdür" (neredeyse fısıltı): sol avuç Deniz'e (dur); "Sen necisin?"ten sonra iner
 kol_e(L["P03"] - 0.35, *SARK, el=90 - EA, s=1.0)
-kol_hedef(L["P03"] - 0.05, 560, 1010, el=-112, s=1.6)
-kol_hedef(L["P03"] + 0.15, 545, 1000, el=-108, s=1.6)
-kol_hedef(L["P04"] + 0.6, 550, 1005, el=-108, s=1.6)
+kol_hedef(L["P03"] - 0.05, 560, 1010, el=-112, s=1.2, r1=0.9, r2=1.0)
+kol_hedef(L["P03"] + 0.15, 545, 1000, el=-108, s=1.2, r1=0.9, r2=1.0)
+kol_hedef(L["P04"] + 0.6, 550, 1005, el=-108, s=1.2, r1=0.9, r2=1.0)
 kol_e(L["P04"] + 1.0, *SARK, el=90 - EA, s=1.0)
 A(pe, "elPozL", L["P03"] - 0.2, "dur"); A(pe, "elPozL", L["P04"] + 0.9, "rahat")
 A(pe, "duygu", p01 - 0.4, "korkmus")                                     # ilk yardım yapan sivil: panik (acil, gergin)
