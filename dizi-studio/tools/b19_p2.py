@@ -73,23 +73,23 @@ def sure_oku(p):
 
 # ================================================================== REPLİKLER (altyazı kullanıcının yazdığı gibi; kelime zamanları ElevenLabs v4 çıktısından)
 REPLIK = {
-    "P01": ("ece", "Parmağımı takip et, gözlerinle parmağımı takip et.", [(.08, .4), (.48, .72), (.8, 1.08), (1.28, 1.76), (1.84, 2.24), (2.28, 2.56), (2.68, 3.12)]),
-    "P02": ("deniz", "Dur canım dur.", [(.16, .4), (.52, .88), (.96, 1.68)]),
+    "P01": ("ece", "Parmağımı takip et, gözlerinle parmağımı takip et.", [(.08, .56), (.6, .88), (.96, 1.24), (1.44, 1.92), (2.0, 2.4), (2.48, 2.8), (2.92, 3.2)]),
+    "P02": ("deniz", "Dur canım dur.", [(.16, .32), (.44, .72), (.88, 1.36)]),
     "P03": ("ece", "Müdür!", [(.24, .96)]),
-    "P04": ("deniz", "Sen necisin?", [(.24, .48), (.56, 1.44)]),
+    "P04": ("deniz", "Sen necisin?", [(.52, .56), (.6, 1.52)]),
     "P05": ("ece", "Bişey değilim.", [(.16, .48), (.56, 1.32)]),
-    "P06": ("deniz", "Ben fizyoterapistim.", [(.16, .32), (.4, 1.76)]),
+    "P06": ("deniz", "Ben fizyoterapistim.", [(.24, .4), (.48, 1.84)]),
     "P07": ("eray", "İyiyim iyiyim, bişiyim yok.", [(.87, 1.2), (1.28, 2.1), (2.24, 2.56), (2.6, 3.2)]),
     "P08": ("ece", "Param?", [(.08, 1.0)]),
     "P09": ("eray", "Ablacım arabadan cüzdanı alıcaktım, ne celallendin be.", [(.08, .56), (.64, 1.04), (1.08, 1.41), (1.47, 2.16), (2.24, 2.32), (2.4, 2.96), (3.04, 3.36)]),
-    "P10": ("ece", "Benim paramı göndersin bağk, daha üstümü başımı almadım yağ.", [(.16, .4), (.52, .68), (.72, 1.2), (1.28, 1.68), (1.84, 2.0), (2.08, 2.4), (2.48, 2.72), (2.84, 3.12), (3.2, 3.6)]),
+    "P10": ("ece", "Benim paramı göndersin bağk, daha üstümü başımı almadım yağ.", [(.08, .32), (.44, .6), (.64, 1.12), (1.24, 1.52), (1.68, 1.84), (1.92, 2.24), (2.32, 2.56), (2.68, 2.96), (3.04, 3.36)]),
     "P11": ("deniz", "Sakin ol tatlım, gelir şimdi.", [(.24, .72), (.8, .88), (1.04, 1.573), (1.68, 2.0), (2.12, 2.8)]),
     "P12": ("ece", "Kız da taş gibiymiş.", [(.16, .4), (.48, .56), (.72, .88), (.96, 1.95)]),
     "P13": ("deniz", "Bir şey mi dedin?", [(.16, .24), (.32, .48), (.52, .56), (.64, 1.36)]),
     "P14": ("ece", "Kirpiklerine bayıldım.", [(.08, .8), (.96, 1.92)]),
     "P15": ("eray", "Al ablacım paranı.", [(.32, .56), (.64, .96), (1.04, 1.74)]),
 }
-SES_VOL = {"P12": 1.15}
+SES_VOL = {"P12": 1.15, "P02": 2.6}                 # P02 ağzının içinde (kayıt −32 dB): duyulur seviyeye
 TAKE, D, L = {}, {}, {}
 for r_, (kim, metin, wt) in REPLIK.items():
     mp3 = f"{SD}/{r_}.mp3"
@@ -495,25 +495,36 @@ pe = H.karakter(ECE_ID, mk=H.MK_ECE, lookEk=LOOK_E, duyguGecis=0.25, dogal=0.2)
 pe["bas"] = [[0, 740, 720, 2300, -24]]
 A(pe, "duygu", 0, "supheli")
 A(pe, "bak", 0, -0.05, 0.25, -0.05)                                     # yerdekine (kameraya, aşağı) bakar
-pe["elL"] = [[0, *H.GEVSEK_L]]; pe["elR"] = [[0, 60, -560]]; pe["elPozR"] = [[0, "rahat"]]
+pe["elL"] = [[0, *H.GEVSEK_L]]; pe["elR"] = [[0, *H.GEVSEK_R]]; pe["elPozR"] = [[0, "rahat"]]
 p01 = L["P01"]
-# lens önündeki el Ece'nin sağ kolu (kullanıcı: el bağımsız yerden gelmesin, başparmak değil işaret parmağı): rig'deki sağ kol o arada çizilmez
-OMUZ_E = (1040, 1120)
-# Ece kendi SOL elini kullanır (kullanıcı: el bileğe bağlı olsun): rig kolu, işaret parmağı yüzünün önünde sağa sola
-PARMAK = [(p01 - 0.05, -170, -700)]
-for i_, x_ in ((1, -235), (2, -105), (3, -200), (4, -245), (5, -115), (6, -170)):
-    PARMAK.append((ws("P01", i_), x_, -700 + (i_ % 2) * 15))
-H.jest(pe, "elL", p01 - 0.4, H.GEVSEK_L, (-170, -700), sure=0.32, hazirlik=0.03, asma=0.04)
-A(pe, "elPozL", p01 - 0.3, "isaret")
-for t_, x_, y_ in PARMAK[1:]:
-    A(pe, "elL", t_, x_, y_)
-H.jest(pe, "elL", ve("P01") + 0.15, (-170, -700), H.GEVSEK_L, sure=0.35, hazirlik=0.02, asma=0.02)
-A(pe, "elPozL", ve("P01") + 0.3, "rahat")
-# "Müdür": sol avuç Deniz'e
-H.jest(pe, "elL", L["P03"] - 0.25, H.GEVSEK_L, (-290, -690), sure=0.25, hazirlik=0.03, asma=0.04)
-A(pe, "elPozL", L["P03"] - 0.15, "dur")
-H.jest(pe, "elL", L["P04"] + 0.5, (-290, -690), H.GEVSEK_L, sure=0.35, hazirlik=0.02, asma=0.02)
-A(pe, "elPozL", L["P04"] + 0.7, "rahat")
+# KULLANICI (11 Ara): "el bağımsız yerden geliyor, başparmak gösteriyor; Ece diğer elini kullansın, el bilekten ayrı olmasın".
+# Referans meme: kol lense doğru uzanır (kısalmış üst kol), el büyük ve yüzün önünde, işaret parmağı yukarı; sağa sola sallanır.
+# Motor: kolAciL (kol açıları + izdüşüm oranı, ekranda kısalma) + elOlcekL (lense yakın büyük el) + elAciL (parmak yönü). Açılar
+# karakter düzleminde: ekran açısı = yerel + eğilme (-24) -> yerel = ekran + 24.
+EA = 24
+def kol_e(t, a1, r1, a2, r2, el=-90, s=1.0):
+    A(pe, "kolAciL", t, a1 + EA, r1, a2 + EA, r2); A(pe, "elAciL", t, el + EA); A(pe, "elOlcekL", t, s)
+SARK = (95 - EA, 1.0, 92 - EA, 1.0)                      # sarkık kol (ekranda aşağı)
+pe["kolAciAra"] = [[0, T["C2"]]]
+kol_e(0, *SARK, el=90 - EA, s=1.0)
+kol_e(p01 - 0.45, *SARK, el=90 - EA, s=1.0)
+kol_e(p01 - 0.2, -150, 0.6, -95, 0.8, s=1.6)             # telaşla kalkar (aşma)
+SALLA = []                                                # (t, ekran a1, a2): parmak iki yüzün arasında sağa sola
+for i_, sol in ((0, 1), (1, 0), (2, 1), (3, 0), (4, 1), (5, 0), (6, 1)):
+    t_ = ws("P01", i_)
+    SALLA.append((t_, -172 if sol else -128, -112 if sol else -78))
+for t_, a1_, a2_ in SALLA:
+    kol_e(t_, a1_, 0.6, a2_, 0.82, s=1.7)
+kol_e(ve("P01") + 0.1, -150, 0.6, -95, 0.82, s=1.7)
+kol_e(ve("P01") + 0.5, *SARK, el=90 - EA, s=1.0)
+A(pe, "elPozL", 0, "rahat"); A(pe, "elPozL", p01 - 0.25, "isaret"); A(pe, "elPozL", ve("P01") + 0.35, "rahat")
+# "Müdür": sol avuç Deniz'e (dur), kısık ve sert; bırakmaz, "Sen necisin?"ten sonra iner
+kol_e(L["P03"] - 0.3, *SARK, el=90 - EA, s=1.0)
+kol_e(L["P03"] - 0.05, -168, 0.62, -120, 0.85, el=-100, s=1.5)
+kol_e(L["P03"] + 0.12, -165, 0.62, -116, 0.85, el=-96, s=1.5)
+kol_e(L["P04"] + 0.6, -165, 0.62, -116, 0.85, el=-96, s=1.5)
+kol_e(L["P04"] + 0.95, *SARK, el=90 - EA, s=1.0)
+A(pe, "elPozL", L["P03"] - 0.2, "dur"); A(pe, "elPozL", L["P04"] + 0.9, "rahat")
 A(pe, "duygu", p01 - 0.4, "korkmus")                                     # ilk yardım yapan sivil: panik
 A(pe, "tilt", p01, 0); A(pe, "tilt", ws("P01", 3), 3); A(pe, "tilt", ve("P01"), 0)
 # "dur canım"ı duyar: göz önce, sonra baş Deniz'e; "Müdür!"
@@ -553,7 +564,8 @@ for i_, x_ in ((2, 300), (3, 300), (4, 800), (5, 800), (6, 330)):
 TH += [[ve("P01"), 560, 980, 190, -100], [ve("P01") + 0.4, 1000, 1080, 150, -100]]
 DUR = [[L["P03"] - 0.25, 1000, 1060, 160, -95], [L["P03"] + 0.05, 470, 1080, 165, -110], [L["P04"] + 0.5, 470, 1080, 165, -110], [L["P04"] + 0.9, 1000, 1060, 160, -95]]
 POV_EL = []
-BAKX = [[0, 0, 0], [p01 + 0.2, 0, 0]] + [[R3(t + 0.1), R3((x + 170) * 1.1), 0] for t, x, _ in PARMAK[1:]] + [[ve("P01") + 0.3, 0, 0],
+# Eray'ın gözü parmağı gecikmeli ve eksik izler (0,1 sn geç, ~%45): dünya ters yöne kayar, parmak yine iki yüzün arasında kalır
+BAKX = [[0, 0, 0], [p01 + 0.1, 0, 0]] + [[R3(t + 0.12), -70 if a1 < -150 else 70, 0] for t, a1, _ in SALLA] + [[ve("P01") + 0.3, 0, 0],
         [T["DUY"], -110, 0], [L["P05"], 90, 0], [L["P06"], -110, 0], [T["YAN"] + 0.2, 80, 0], [T["KALK"], 0, 0]]
 YATPOV = {"kar": [pd, pe], "el": POV_EL, "bak": BAKX,
           "goz": [[0, 0], [0.35, 0.22], [0.75, 0.04], [1.2, 0.5], [1.5, 0.35], [2.0, 0.85], [2.6, 1], [L["P07"] + 0.25, 1], [L["P07"] + 0.4, 0.4], [L["P07"] + 0.55, 1]],
