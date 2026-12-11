@@ -431,8 +431,8 @@ A(e, "duygu", L["P10"] - 0.15, "ofkeli")
 w10 = lambda i: ws("P10", i)
 EL0L, EL0R = H.GEVSEK_L, H.GEVSEK_R
 POZ10 = [  # (t, sol el, sağ el, poz)
-    (w10(0) - 0.12, (-210, -800), (212, -808), "acik"),      # "Benim paramı": eller yukarıda, avuçlar açık
-    (w10(1) + 0.15, (-218, -782), (214, -792), "acik"),
+    (w10(0) - 0.12, (-238, -728), (240, -736), "acik"),      # "Benim paramı": eller yukarıda, avuçlar açık
+    (w10(1) + 0.15, (-246, -742), (242, -748), "acik"),
     (w10(3) - 0.1, (-125, -640), (130, -650), "bitisik"),    # "göndersin": eller iner
     (w10(3) + 0.12, (-115, -545), (120, -540), "bitisik"),   # "bağk": aşağı vuruş (aşma)
     (w10(4) + 0.02, (-110, -560), (115, -555), "bitisik"),
@@ -453,8 +453,8 @@ H.jest(e, "elR", ve("P10") + 0.38, POZ10[-1][2], EL0R, sure=0.4, hazirlik=0.0, a
 A(e, "elPozL", ve("P10") + 0.7, "rahat"); A(e, "elPozR", ve("P10") + 0.7, "rahat")
 A(e, "omuzKalk", w10(0) - 0.1, 0); A(e, "omuzKalk", w10(0) + 0.15, 0.5); A(e, "omuzKalk", w10(2), 0.1)
 A(e, "omuzKalk", w10(7), 0.15); A(e, "omuzKalk", w10(8), 0.7); A(e, "omuzKalk", ve("P10") + 0.5, 0)
-A(e, "diz", w10(2), 0); A(e, "diz", w10(3) + 0.1, 0.32); A(e, "diz", w10(4) + 0.3, 0.05); A(e, "diz", w10(5), 0)   # "bak"ta öne/aşağı eğilir
-A(e, "egil", w10(2), 0); A(e, "egil", w10(3) + 0.1, -5); A(e, "egil", w10(5), -1); A(e, "egil", w10(7), 2); A(e, "egil", ve("P10") + 0.4, 0)
+A(e, "egil", w10(2), 0); A(e, "egil", w10(3) + 0.1, -7);   # "bak"ta Deniz'e doğru eğilir
+A(e, "egil", w10(5), -1); A(e, "egil", w10(7), 2); A(e, "egil", ve("P10") + 0.4, 0)
 A(e, "tilt", w10(0), 4); A(e, "tilt", w10(2), -2); A(e, "tilt", w10(3) + 0.1, 3); A(e, "tilt", w10(5), 0)
 A(e, "tilt", w10(7), -5); A(e, "tilt", w10(7) + 0.25, 4); A(e, "tilt", w10(8), -4); A(e, "tilt", w10(8) + 0.3, 3); A(e, "tilt", ve("P10") + 0.4, 0)   # "ya": baş sallar
 A(e, "duygu", ve("P10") + 0.4, "soguk")
