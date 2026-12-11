@@ -67,3 +67,8 @@ Süreler (v4): E01 4,00 · E02 1,60 · E03 1,20 · R01 1,92 · E04 2,56 · R02 2
 - R5 "İcra" "ijğa" gibi duyuluyordu: Efe sesiyle v4 TTS yeniden üretildi (`[desperate] [shouting] İcra gönderin, yarın!`, 22 kredi; Whisper: "İcra gönderin! Yarın!").
 - Kaçış kaydı kısaltıldı: `public/ses/b18/rakun_kacis.wav` (6,15 sn) = R1 + R2 + R3 + yeni R5. R4/R6 ("ödeyemeyuk" tekrarları) çıkarıldı; böylece Eray'ın "olm sussana"sı artık hiçbir şeyle çakışmıyor (kayıt içi 6,20–7,30, BONK 7,42).
 - Yeni hesap toplam harcama: **521 kredi**.
+
+## Son durum (11 Aralık 2026)
+- Kullanıcı kısaltılmış kaydı beğenmedi: **eski tam kayıt (R1–R6) birebir geri kondu**; `rakun_kacis.wav` kullanılmıyor.
+- Eray'ın "olm sussana"sı temiz yeniden üretildi (v4, `[annoyed] [harshly] Olm, sussana!`, 16 kredi) ve R6'dan sonraya (kayıt içi 9,15–10,83) alındı.
+- Son 10 sn kısmi render + ekleme ile teslim edildi. P1 toplam: **537 kredi**. P2: 312 kredi. Yeni hesap genel toplam: **849**.

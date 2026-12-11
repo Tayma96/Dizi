@@ -474,3 +474,9 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
 - **Kameraya çok yakın ya da arkasındaki tavan floresanı ve zemindeki yansıması çizilmez** (`yanD < 0,45`).
 - **Altyazı:** karaoke `manifest.words` metnini gösterir, `beat.text`'i değil.
   - Söylenen ile yazılan farklıysa (ör. "bin iki yüz te le" → "1200 TL.") ağız ipuçları söyleyişten, `words` altyazı kelimelerinden kurulur. Örnek: `tools/b19_p1.py`.
+
+## Yatan POV, yeni el pozları, rakun orta parmak (B18 P2, 11 Aralık 2026; GENEL)
+- `engine/yatanPov.tsx` → `YatanPovSahne`: yerde yatan birinin gözünden (tavana bakan) sahne. Episode'da `view: "yatPov"` + `p.yatPov = {kar:[{...karakter, bas:[[t,hx,hy,boy,aci]]}], goz, bulan, bak, kalk, el:[{yer:[[t,x,y,u,aci]],poz,ayna,kol,gor}], elBulan, sarsi, isik}`. Karakterler ayak noktası etrafında döndürülür (tepeden eğilen kişi), göz kapağı/bulanıklık/vinyet, önde anatomik el + ön kol. Not: `kalk` yönü doğrulanmadı (kesme + bulanıklık altında).
+- `engine/el.tsx` yeni `EL_POZ`: `basparmak` (yumruk + başparmak), `dur` (açık avuç), `orta` (orta parmak).
+- Rakun: `RakunPoz.orta` / karakterde `rakunOrta` (0–1); bağımsız rakun aktöründe `orta: [[t,v]]`. 0,6 üstünde sağ patide `ElAnatomik poz="orta"` çizilir. Yağma yığını 6 eşyaya kadar.
+- Üreteç örneği: `tools/b19_p2.py`.

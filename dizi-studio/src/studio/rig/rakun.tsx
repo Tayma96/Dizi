@@ -284,7 +284,7 @@ export const Rakun: React.FC<{
         </g>
       </g>
       {kollarOnde ? kollar : null}
-      {orta > 0.6 ? <ElAnatomik x={patiR[0]} y={patiR[1] + 8} aci={-90} u={15} poz="orta" ten="#5c5862" golge="#45414c" tirnak="#3a3640" cizgiRenk="#1c1a20" detay={1} /> : null}
+      {orta > 0.6 ? <ElAnatomik x={patiR[0]} y={patiR[1] + 14} aci={-90} u={30} poz="orta" ten="#5c5862" golge="#45414c" tirnak="#3a3640" cizgiRenk="#1c1a20" detay={1} /> : null}
     </g>
   );
 };

@@ -371,3 +371,8 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - **Kaçış "göz göre göre" olmaz:** cama yürüyerek gidilmez. Tehditten geri geri uzaklaşma (seyirci camı görür, karakter görmez) -> kesmede dönmüştür, başı başka yerde (azarlıyor) -> KOŞU (`kos` aralığı) -> çarpma. Yavaş geri yürüyüş tek uzun aralık yerine adım hızında kısa ürkek diziler + duraksama (ayak kaymaz).
 - **Hırsızlık okunur:** tek kapış yetmez. Kollama bakışları (rafa -> kameraya/Ece'ye -> rafa), hızlanan kapışlar, kucakta büyüyen yığın (rakun 6 ürün), raftan eksilen ürün; yakalanma ancak bundan sonra.
 - **Aynı sözü tekrarlayan kayıt bölümleri kesilir;** son replik hiçbir sesle çakışmaz.
+
+### B18 P2 dersleri (11 Aralık 2026)
+- `sirt` ara değerlenir: dönüşler `[t-0.01,0],[t,1]` basamak çiftiyle yazılır, yoksa karakter sahne boyunca yarı sırtı dönük görünür.
+- Uzak planda (zoom finali) el işareti en az 30 px el boyutunda çizilmeli; küçük kalan jest okunmaz.
+- POV'da göz takibi: parmak ekranın bir yanına gidince bakış (BAKX) gecikmeli izler; iki karakter yine 180° kuralına uyar (Deniz solda, Ece sağda, tüm yan kameralar aynı tarafta).
