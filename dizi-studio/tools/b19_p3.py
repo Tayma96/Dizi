@@ -456,7 +456,7 @@ SFX = [Es(0.25, "efekt/b13_kagit_titrek", 0.2), Es(ws("P01", 0) + 0.6, "efekt/b1
        Es(T["BOZ"], "efekt/b11_cizirti", 0.2, sure=0.4),
        Es(T["MOTOR"], "efekt/b13_kompresor", 0.35),                                                         # buzdolabı motoru durur: tık
        Es(T["C12"] - 0.3, "efekt/b12p3s_titrek_nefes", 0.3),
-       Es(T["CC5"], "efekt/b10p2_drone_alt", 0.22, sure=T["ZIL"] - T["CC5"], zarf=[[0, 0], [1.5, 0.6], [T["ZIL"] - T["CC5"] - 0.05, 1], [T["ZIL"] - T["CC5"], 0]]),
+       Es(T["CC5"], "muzik/b10p2_drone_alt", 0.22, sure=T["ZIL"] - T["CC5"], zarf=[[0, 0], [1.5, 0.6], [T["ZIL"] - T["CC5"] - 0.05, 1], [T["ZIL"] - T["CC5"], 0]]),
        Es(T["GOZ5"] + 0.3, "efekt/b11_cizirti", 0.1, sure=0.5),
        Es(T["ZIL"], "efekt/el_dingdong", 0.5)]
 SFX = sorted(SFX, key=lambda s: s["at"])
