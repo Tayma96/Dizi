@@ -2231,7 +2231,7 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             <ellipse cx={298} cy={358} rx={34} ry={9} fill="#000" opacity={0.28} filter="blur(3px)" />
             <path d="M 316 364 C 336 384 336 420 326 446" stroke="#000" strokeWidth={14} opacity={0.15} fill="none" filter="blur(4px)" strokeLinecap="round" />
             <path d="M 264 348 Q 296 342 326 356" stroke="#000" strokeWidth={6} opacity={0.12} fill="none" filter="blur(2px)" />
-            <Rakun x={298} y={356} s={0.72} frame={frame} durus="omuz" bak={pose.rakunBak ?? -0.35} uid={`${uid}rk`} />
+            <Rakun x={298} y={356} s={0.72} frame={frame} durus="omuz" bak={pose.rakunBak ?? -0.35} uid={`${uid}rk`} poz={{ el: pose.rakunEl, facepalm: pose.rakunFace, kafa: pose.rakunKafa, agiz: pose.rakunAgiz, uzan: pose.rakunUzan, kucak: pose.rakunKucak ? pose.rakunKucak.split(",").filter(Boolean) : undefined }} />
           </g>
         ) : null}
         {pose.agizKapa ? (

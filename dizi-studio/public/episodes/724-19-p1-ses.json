@@ -1,0 +1,136 @@
+{
+ "series": "724",
+ "episode": "724-19-p1-ses",
+ "not": "B18 P1 replik planı (docs/diziler/724/b18-p1-ses-plani.md). who = ses eşlemesi (ece724 = Nazlı, gozluk724 = Erdo); görüntüde Ece ece_crop_etek. Sesler henüz üretilmedi (take boş); gelince public/voice/724-19-p1/<id>.mp3, tools/b19_p1.py süreleri kendiliğinden okur. Rakun ve Eray'ın kaçış sözleri kullanıcının kaydı: public/ses/b18/.",
+ "scenes": [
+  {
+   "id": "M",
+   "set": "market",
+   "time": "gece",
+   "cast": {},
+   "beats": [
+    {
+     "type": "line",
+     "id": "E01",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "oha, oha çok güzelim lan, baya iyiyim",
+     "okunus": "[amazed, quietly to herself] Oha... oha, çok güzelim lan... [smug] baya iyiyim.",
+     "tags": "[amazed, quietly to herself]",
+     "dosya": "voice/724-19-p1/E01.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E02",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "ıhım",
+     "okunus": "[clears throat awkwardly] Ihım.",
+     "tags": "[clears throat awkwardly]",
+     "dosya": "voice/724-19-p1/E02.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E03",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "hoş geldinizz",
+     "okunus": "[overly sweet, customer-service voice] Hoş geldinizz!",
+     "tags": "[overly sweet, customer-service voice]",
+     "dosya": "voice/724-19-p1/E03.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "R01",
+     "who": "gozluk724",
+     "emotion": "notr",
+     "text": "Teşekkürler hoş buldum",
+     "okunus": "[casual, relaxed] Teşekkürler, hoş buldum.",
+     "tags": "[casual, relaxed]",
+     "dosya": "voice/724-19-p1/R01.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E04",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "ay ne tatlı o evcil mi?",
+     "okunus": "[delighted, high-pitched] Ay ne tatlı! O evcil mi?",
+     "tags": "[delighted, high-pitched]",
+     "dosya": "voice/724-19-p1/E04.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "R02",
+     "who": "gozluk724",
+     "emotion": "notr",
+     "text": "yok otostop çekti kıramadım aldım",
+     "okunus": "[deadpan, completely serious] Yok, otostop çekti, kıramadım aldım.",
+     "tags": "[deadpan, completely serious]",
+     "dosya": "voice/724-19-p1/R02.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E05",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "nasıl yani?",
+     "okunus": "[confused] Nasıl yani?",
+     "tags": "[confused]",
+     "dosya": "voice/724-19-p1/E05.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "R03",
+     "who": "gozluk724",
+     "emotion": "notr",
+     "text": "ablacım dalga mı geçiyon evcil tabi",
+     "okunus": "[mock-offended, fast] Ablacım dalga mı geçiyon, evcil tabi!",
+     "tags": "[mock-offended, fast]",
+     "dosya": "voice/724-19-p1/R03.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E06",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "1200 tl",
+     "okunus": "[bored, routine] Bin iki yüz te le.",
+     "tags": "[bored, routine]",
+     "dosya": "voice/724-19-p1/E06.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E07",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "lan şaka gözlüğü gel buraya ne aldın sen",
+     "okunus": "[shouting, angry] Lan şaka gözlüğü! Gel buraya, ne aldın sen?!",
+     "tags": "[shouting, angry]",
+     "dosya": "voice/724-19-p1/E07.mp3",
+     "take": null
+    },
+    {
+     "type": "line",
+     "id": "E08",
+     "who": "ece724",
+     "emotion": "notr",
+     "text": "parasını ödeyin",
+     "okunus": "[shouting after them] Parasını ödeyin!",
+     "tags": "[shouting after them]",
+     "dosya": "voice/724-19-p1/E08.mp3",
+     "take": null
+    }
+   ]
+  }
+ ]
+}

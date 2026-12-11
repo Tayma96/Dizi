@@ -349,3 +349,19 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
   - **İki kişi aynı X ekseninde (tezgâhın iki yanında karşı karşıya) dururken geniş plan önden çekilmez:** öndeki arkadakini örter. Kamera 180° çizgisinin aynı yanında kalarak yana alınır; başlar ≥300 px ayrılır.
   - **Tekli plan (ör. "150") orta-yakın olur ve öndeki karakter kadraj dışında kalır** (`xe` ≥ 1800 ya da `gizle`); ön planda kopuk el/okuyucu parçası bırakılmaz.
   - **Deadpan komedi:** yüksek anahtar ışık, sabit kamera ya da çok yavaş itme, küçük göz hareketleri (süzme, dolaba kayan bakış, tek yavaş kırpma); abartılı yüz ve anime efekti yok. Gerilim seyircinin bildiğindedir (karşıdaki yaratık); karakter rutin işini yapar.
+
+## 20. B18 P1 "Rakun" dersleri (görüntü yönetmeni, 10 Aralık 2026)
+- **Doğallık (kullanıcı: "Doğal olsun, doğallığı seviyorlar"):** komedi durumdan çıkar, yüzden değil.
+  - Hayvan gerçek hayvan gibi davranır: dört ayak yürür, uzanıp alır, kucaklar. Yakalanınca donar ve yavaşça bakar.
+  - İnsan jesti (el sallama, facepalm) kısa ve sadedir. Baş sallama ±8°'yi geçmez.
+  - Eğim ve öne eğilme küçük tutulur. `gulen`/`sok` yerine `mutlu`/`saskin` kullanılır.
+  - Kafa çarpması gerçek zamanlamada olur: küçük ezilme (0,04), küçük sarsıntı (0,45), camda iz.
+- **Küçük ama önemli hareket (omuzdaki hayvanın el sallaması, facepalm) geniş planda okunmaz:** o ana yavaş itme (push-in) yapılır. Ayrıca kesme gerekmez.
+- **Derindeki arka plan eylemi** (3 m geride raftan çalan hayvan) orta planda 60 px kalır, okunmaz. Ön plandaki karakterde 0,4 sn tutulur, sonra AYNI kamera konumundan kaydırma + belgesel zumu (f ×2,5–3) yapılır. Kamera konumu kaydırılmaz: dolly yolu ön plandaki karakterin içinden geçer.
+- **Kaza nedenini görsel kur:** karakter önüne bakmıyorsa (omzundakine dönmüşse) cama çarpması doğal okunur.
+- **Arka plandaki hırsızlık seyirciye görünmeli:** hırsız, ön plandaki karakterden ekranda ≥150 px ayrı durur (örnekte tezgâh ucu x 526, Eray x 349). Raf önündeyse çizim sırası kuralı geçerlidir (uretim-rehberi).
+- **Tezgâha erken varış ölü an üretir:** yürüyüş süresi replik ve ses zamanına göre ayarlanır, gerekirse kapının içinde kısa bir "raflara bakış" duraksaması eklenir.
+- **Kadraj çözücü f sınırına dayanıyorsa kamera yanlış yerdedir:** f'yi zorlamak yerine kamera konumu değiştirilir. İki hedef verilir (baş ve ikinci nokta).
+- **Kameranın tepesinde beyaz çapraz şerit çıkıyorsa** kameraya çok yakın tavan elemanı izdüşümde patlıyor demektir. Kamera alçaltılır ya da elemandan uzaklaştırılır (B18 S3 koridor kamerası y 1,55→1,45, x −0,55→−0,35).
+- **Fısıltılı replik** (−26 dB) kaynakta karakteri korunarak +5…+7 dB kaldırılır; bağırışlar vuruş `vol` 0,8 ile kısılır.
+- **Whisper kontrolü (faster-whisper):** ses soundfile ile okunur, numpy ile 16 kHz'e çevrilir ve dizi olarak verilir. Dosya yolu verilince `av.open` hata veriyor.

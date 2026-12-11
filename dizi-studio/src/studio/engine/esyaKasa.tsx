@@ -17,6 +17,7 @@
  * ===================================================================================== */
 import React from "react";
 import { ElAnatomik } from "./el";
+import { Urun, URUN_BOY } from "./urun2d";
 import { basamak, kf, kf1, type Prm } from "./anahtar";
 import { yanD, yanKamKonum, yanP } from "../sets/market724yan";
 
@@ -32,6 +33,8 @@ const parmakBant = (ten: string, ys: number[], x0: number, w: number, h: number,
 );
 
 export const esyaKasa = (n: string, x: number, y: number, s: number, a: number, ten?: string, ayna = false): React.ReactNode | null => {
+  // B18 P1 (genel): market ürünleri elde (urun2d; kavrama noktası ürünün ortası, 1 cm = 5,07 rig birimi)
+  if (URUN_BOY[n]) { const hh = URUN_BOY[n][1] * 5.07 * s; return <Urun tur={n} v={2} x={x} y={y + hh * 0.5} s={5.07 * s} a={a} />; }
   const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)})`;
   const mir = ayna ? "scale(-1 1)" : "";
   if (n === "barkodOkuyucu" || n === "barkodOkuyucuIsik") {

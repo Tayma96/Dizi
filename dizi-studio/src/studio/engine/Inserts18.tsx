@@ -36,6 +36,10 @@ import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, Serp
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
 import { karakter, type KarCiz } from "./Inserts16";
 import { NahEller, nahGeo } from "./nahEl";
+import { rakunDugumler } from "./rakunW";
+import { rafDugumler, UrunlerW } from "./urun2d";
+import { OnKameraSahne } from "./onKamera2d";
+import { GirisDis } from "../sets/market724yan";
 
 export type Insert18Kind = "b8_market";
 export const INSERT18_KINDS: Insert18Kind[] = ["b8_market"];
@@ -503,6 +507,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         {sabriSirt ? <OnPlan><SirtSabri x={sabriSirt[0]} y={sabriSirt[1]} s={sabriSirt[2]} /></OnPlan> : null}
       </>
     );
+  } else if (view === "onKam" && p.onKam) {
+    // B18 P1 (GENEL): telefonun ön kamerası (selfie) POV: elde telefon, ekranda karakterin aynalı canlı görüntüsü
+    sahne = <OnKameraSahne p={p} tg={tg} f={f} fps={fps} t0f={t0f} />;
   } else if (view === "yan" && p.yanKam) {
     // B10: çekim başına kamera; karakterler DERİNLİĞE göre sıralanır; kameradan bakınca tezgâhın ardında kalanlar tezgâhtan ÖNCE çizilir
     const acik = depoAcik ?? 0;
@@ -539,7 +546,12 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
         if (Array.isArray(o.dolgu)) isk.dolgu = kf1(o.dolgu, tg, 0.4);
         kn = <><Aydinlat isik={isk as KarakterIsik} merkez={[mx, my]} boy={sz} t={tg}>{k.govde}</Aydinlat>{k.on ? <Aydinlat isik={isk as KarakterIsik} merkez={[mx, my]} boy={sz} t={tg}>{k.on}</Aydinlat> : null}</>;
       }
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0), arka: tezArkasi(X, Z), zW: Z });
+      // B18 P1 (GENEL): q.yat [[t, °]] yatma/düşme: karakter ayak noktası çevresinde ekran düzleminde döner (yere yatan beden; + saat yönü);
+      // q.yatDy [[t, px]] gövde kalınlığı kadar yukarı kaydırma (yatan beden zemine otursun). Yatan karakteri gören kameralar aynı yönden bakar.
+      const yatA = q.yat ? kf1(q.yat, tg, 0) : 0;
+      const yr0 = (K[ad] as Prm).yer?.[0] as number[] | undefined;
+      const yatT = Math.abs(yatA) > 0.05 && yr0 ? { transform: `translate(0px, ${(q.yatDy ? kf1(q.yatDy, tg, 0) : -0.075 * yr0[3] * Math.abs(Math.sin((yatA * Math.PI) / 180))).toFixed(1)}px) rotate(${yatA.toFixed(2)}deg)`, transformOrigin: `${yr0[1].toFixed(1)}px ${yr0[2].toFixed(1)}px` } : {};
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari, ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
     };
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
@@ -547,6 +559,18 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z), zW: kd.Z }); }
     for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
+    // B18 P1 (GENEL): bağımsız hayvan oyuncu (rakun) ve dünya rafları (gondol) derinliğe göre sıralanır
+    // raf yüzünün önünde/üstünde duran hayvan, o raftan SONRA çizilir (büyük nesnede tek derinlik sıralaması yanılır)
+    const rafD = rafDugumler(p, tg);
+    for (const rd of rakunDugumler(p, tg, f)) {
+      let d = yanD(rd.X, rd.Z, rd.Y + 0.2) - rd.dOn;
+      ((p.raflar ?? []) as Prm[]).forEach((r, i) => {
+        const yon = kam.z < r.Z ? -1 : 1, zf = r.Z + (yon * (r.D ?? 0.5)) / 2, on = (rd.Z - zf) * yon;
+        if (rd.X > r.X0 - 0.05 && rd.X < r.X1 + 0.05 && on > -0.15 && on < 0.45) d = Math.min(d, rafD[i].d - 0.01);
+      });
+      liste.push({ n: rd.n, d, arka: rd.Y < 0.9 && tezArkasi(rd.X, rd.Z), zW: rd.Z });
+    }
+    for (const rf of rafD) liste.push({ n: rf.n, d: rf.d, arka: false });
     { const cn = cantaTasinan(p, tg); if (cn) liste.push({ n: <SVG key="cantaT"><CantaW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(cn.X, cn.Z) - 0.03, arka: tezArkasi(cn.X, cn.Z) }); }
     { const ct = cesetTasinan(p, tg); if (ct) liste.push({ n: <SVG key="cesetT"><CesetW p={p} tg={tg} katman="liste" /></SVG>, d: yanD(ct.X, ct.Z, 0.5) + 0.05, arka: tezArkasi(ct.X, ct.Z) }); }
     // B17 P2 (genel): kamera tezgâhın üstündeyken (omuz üstü) tezgâh arkasındaki yakın karakter "arka" sayılır; ondan daha uzaktaki
@@ -558,7 +582,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = (
       <>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.4).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
-          <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} gun={p.gun ? kf1(p.gun, tg, 0) : 0} icKara={p.depoIcKara ? kf1(p.depoIcKara, tg, 0) : 0} flTek={p.florTek ? kf(p.florTek, tg, [1, 1, 1, 1, 1, 1]) : undefined} /></SVG>
+          <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} gun={p.gun ? kf1(p.gun, tg, 0) : 0} icKara={p.depoIcKara ? kf1(p.depoIcKara, tg, 0) : 0} flTek={p.florTek ? kf(p.florTek, tg, [1, 1, 1, 1, 1, 1]) : undefined} girisTit={p.girisTit ? kf1(p.girisTit, tg, 0) : 0} girisIz={p.girisIz ? kf(p.girisIz, tg, [0, 1.6, -1.75, 0]) : undefined} tg={tg} /></SVG>
           {p.su724 ? <SVG><SuW p={p} tg={tg} tvMod={tvDurum?.[0]} katman="zemin" /><SuW p={p} tg={tg} tvMod={tvDurum?.[0]} katman="hava" /></SVG> : null}
           {p.p5 ? <SVG><P5Duvar p={p} tg={tg} f={f} /></SVG> : null}
           {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
@@ -571,6 +595,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {p.guvYer ? <SVG><GuvercinYan p={p} tg={tg} katman="arka" /></SVG> : null}
           <SVG><Market724YanTezgah sars={sars} frame={f} sabri={!!p.sabriEsya} ekran={p.kasaEkran ? basamak<string>(p.kasaEkran, tg, "") : undefined} /></SVG>
           {p.kasaEsya || p.barkodIsik ? <SVG><KasaEsyaW p={p} tg={tg} /></SVG> : null}
+          {p.urunW ? <SVG><UrunlerW p={p} tg={tg} /></SVG> : null}
           {p.p5 ? <SVG><P5Tezgah p={p} tg={tg} /></SVG> : null}
           {p.stand ? <SVG><SakizStand p={p} tg={tg} /></SVG> : null}
           <SVG><SuruklemeIzi p={p} tg={tg} /><YerSaat p={p} tg={tg} /><GuvercinGolge p={p} tg={tg} /><CesetW p={p} tg={tg} /><CantaW p={p} tg={tg} /></SVG>
@@ -588,6 +613,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             {p.ekranKol ? <EkranKollar p={p} tg={tg} /> : null}
           </SVG>
           <LambaSal p={p} tg={tg} />
+          {kam.x > 5.4 ? <GirisDis p={p} tg={tg} /> : null}
         </div>
         {odak > 0.01 && kadin ? <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: rimF, clipPath: (() => { const yy = p.odakKirpW ? yanP(p.odakKirpW[0], p.odakKirpW[1], p.odakKirpW[2])[1] : 2400; return `polygon(-600px -400px, 1680px -400px, 1680px ${yy}px, -600px ${yy}px)`; })() }}>{kadin.govde}{kadin.on}</div> : null}
         <SVG><PullarW p={p} tg={tg} /></SVG>

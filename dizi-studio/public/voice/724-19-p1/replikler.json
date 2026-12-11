@@ -1,0 +1,79 @@
+{
+ "E01": {
+  "karakter": "ece",
+  "altyazi": "Oha... oha, çok güzelim lan... baya iyiyim.",
+  "sure": 4.049,
+  "dosya": "E01.mp3",
+  "model": "eleven_v4"
+ },
+ "E02": {
+  "karakter": "ece",
+  "altyazi": "Ihım.",
+  "sure": 1.646,
+  "dosya": "E02.mp3",
+  "model": "eleven_v4"
+ },
+ "E03": {
+  "karakter": "ece",
+  "altyazi": "Hoş geldinizz.",
+  "sure": 1.228,
+  "dosya": "E03.mp3",
+  "model": "eleven_v4"
+ },
+ "R01": {
+  "karakter": "eray",
+  "altyazi": "Teşekkürler, hoş buldum.",
+  "sure": 1.959,
+  "dosya": "R01.mp3",
+  "model": "eleven_v4"
+ },
+ "E04": {
+  "karakter": "ece",
+  "altyazi": "Ay ne tatlı... o evcil mi?",
+  "sure": 2.586,
+  "dosya": "E04.mp3",
+  "model": "eleven_v4"
+ },
+ "R02": {
+  "karakter": "eray",
+  "altyazi": "Yok, otostop çekti, kıramadım aldım.",
+  "sure": 2.926,
+  "dosya": "R02.mp3",
+  "model": "eleven_v4"
+ },
+ "E05": {
+  "karakter": "ece",
+  "altyazi": "Nasıl yani?",
+  "sure": 1.411,
+  "dosya": "E05.mp3",
+  "model": "eleven_v4"
+ },
+ "R03": {
+  "karakter": "eray",
+  "altyazi": "Ablacım dalga mı geçiyon, evcil tabi.",
+  "sure": 3.004,
+  "dosya": "R03.mp3",
+  "model": "eleven_v4"
+ },
+ "E06": {
+  "karakter": "ece",
+  "altyazi": "1200 TL.",
+  "sure": 1.959,
+  "dosya": "E06.mp3",
+  "model": "eleven_v4"
+ },
+ "E07": {
+  "karakter": "ece",
+  "altyazi": "Lan şaka gözlüğü, gel buraya! Ne aldın sen?",
+  "sure": 3.082,
+  "dosya": "E07.mp3",
+  "model": "eleven_v4"
+ },
+ "E08": {
+  "karakter": "ece",
+  "altyazi": "Parasını ödeyin!",
+  "sure": 1.489,
+  "dosya": "E08.mp3",
+  "model": "eleven_v4"
+ }
+}

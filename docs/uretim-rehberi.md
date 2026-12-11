@@ -450,3 +450,27 @@ Bölüme özel kod yok; yeni bölüm yalnız üreteç (örnek `dizi-studio/tools
 - **Ekran kolu (`p.ekranKol [{kok, el, g, poz, esya, u, s, ten, golge, tirnak, ayna, islak, kalin, uzun, ince, boy, esyaDx, esyaDy, esyaAci}]`):** kadraj kenarından uzanan ekran-uzayı kol (dirsek kırığı + `ElAnatomik`); omuz üstü planda kadraj dışındaki karakterin bir şeyi alması/vermesi için. `el` hedefi, öbür karakterin elinin ekran noktasından hesaplanır (`tools/b18_p3.py` `el_ekran()`), `g` görünürlük, `esya` elde taşınan eşya.
 - **Kuyu kızı ayakta:** `nefes` (tüm gövde hafif kabarır) ve `agiz/dis` (`cene` ile saç aralanınca konuşan ağız) artık `kuyuAyakta`dan KuyuKiz `ayak` pozuna geçer.
 - **Bir karakteri belirli planlarda gizlemek:** `gizle [[t0,t1]]` (Inserts18); temiz tekli planda öndeki karakterin kadraja sızan el/eşya parçası kalmaz.
+
+## Hayvan oyuncu, ürün rafı, ön kamera, cam kapı (B18 P1 "Rakun", 10 Aralık 2026; GENEL)
+- **Ürünler ve raflar (`engine/urun2d.tsx`):**
+  - `Urun`/`UrunW` (kola, su, cips, biskuvi, cikolata, enerji…; boyları `URUN_BOY`).
+  - Yan dünyası rafları `p.raflar [{X0, X1, Z, D, H, sev:[m], urun:[[tür…]…], eksik:[[t, raf, sıra, i]]}]`: eksik ürün o andan sonra çizilmez (çalınan ürün).
+  - Serbest dünya ürünleri `p.urunW [{tur, X, Y, Z, t0, t1}]`: tezgâha konan ürün.
+  - Raflar `rafDugumler()` ile derinliğe göre sıralanır.
+- **Rakun oyuncusu (`engine/rakunW.tsx`, `p.rakun [{...}]`):** yan dünyasında bağımsız hayvan.
+  - Anahtarlar: `yerW [[t,X,Y,Z]]`, `durus` (ayakta/dort), `ayna`, `el` (sallama), `facepalm`, `kafa` (baş sallama açısı), `uzan`, `kucak` (ganimet), `agiz` (ses zarfından), `gozKapa`, `bak`, `adimAra`, `zipla`, `gor [[t0,t1]]`, `boy` (m), `dOn` (derinlik önceliği), `golge`.
+  - Rig: `rig/rakun.tsx`, parametrik `Kol` ve pozlar: el, facepalm, kafa, uzan, kucak, agiz, adim, gozKapa.
+- **Omuz rakunu:** karakterde `omuzRakun` ve şu anahtarlar Inserts16 üzerinden rig'e geçer: `rakunEl`, `rakunFace`, `rakunKafa`, `rakunAgiz`, `rakunUzan`, `rakunKucak`. Omuzdan inip çıkarken omuz rigi kapatılır, aynı anda bağımsız `p.rakun` oyuncusu devralır (aynı karede konum eşleşir).
+- **Raf önündeki hayvan çizim sırası (Inserts18):** bir raf yüzünün önünde ya da üstünde (yüzden −0,15…+0,45 m, X aralığında) duran hayvan o raftan SONRA çizilir. Yoksa raf onu örter.
+- **Karakter yatma ve derinlik (Inserts18 `kar.yan`):** `yat [[t,°]]` (yere yatış açısı), `yatDy` (yerden yükseklik düzeltmesi), `dOn` (derinlik sırasında öne alma; göğsünde hayvan duran yatan karakter için).
+- **Giriş cam kapısı (`sets/market724yan.tsx`):**
+  - `p.girisTit [[t, şiddet]]`: çarpmada cam titrer.
+  - `p.girisIz [[t, güç]]`: camda yüz izi ve nefes pusu kalır, yavaşça söner.
+  - Kamera kapının dışındaysa (`kam.x > 5.4`) dış görünüş `GirisDis` (gece kaldırımı, cam üstünde iç yansıma) çizilir.
+- **Ön kamera selfie POV (`engine/onKamera2d.tsx`, görünüm `onKam`):** telefon ekranında aynalı karakter.
+  - Anahtarlar: `kar` (karakter + duygu/konuş), `tel`, `titre`, `kol` (ten rengi), `ten`, `golge`, `oje`, `kolAci`, `ekranIsik` (yüzdeki ekran ışığı), `ui` (kamera arayüzü).
+  - Ekran dışında bulanık market arka planı, tutan el ve kol görünür.
+- **Kasa müşteri ekranı yazısı ekran genişliğine sığdırılır:** `fontSize = min(110, 264/karakter sayısı)`. Taşan yazı yan planlara yeşil parça sızdırıyordu.
+- **Kameraya çok yakın ya da arkasındaki tavan floresanı ve zemindeki yansıması çizilmez** (`yanD < 0,45`).
+- **Altyazı:** karaoke `manifest.words` metnini gösterir, `beat.text`'i değil.
+  - Söylenen ile yazılan farklıysa (ör. "bin iki yüz te le" → "1200 TL.") ağız ipuçları söyleyişten, `words` altyazı kelimelerinden kurulur. Örnek: `tools/b19_p1.py`.

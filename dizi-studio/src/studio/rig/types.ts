@@ -485,6 +485,13 @@ export type Pose = {
   /** omuzdaki rakun görünür mü (0/1; verilmezse look.omuzRakun) ve bakışı (-1..1) */
   omuzRakun?: number;
   rakunBak?: number;
+  /** B18 (GENEL): omuzdaki rakunun pozu (rig/rakun.tsx RakunPoz): el sallama, facepalm (pati alna), baş açısı (° sağa-sola sallama), ağız açıklığı, uzanma 0..1; kucak "cips,kola" (göğse bastırılan ürünler) */
+  rakunEl?: number;
+  rakunFace?: number;
+  rakunKafa?: number;
+  rakunAgiz?: number;
+  rakunUzan?: number;
+  rakunKucak?: string;
   sakizPatla?: number;
   /** 7/24 B8: göz başına kısma [sol, sağ] 0..1 (1 = şüpheyle kısılmış) */
   gozKis?: [number, number];
