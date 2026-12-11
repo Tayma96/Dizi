@@ -519,7 +519,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     const kam = yanKamKonum();
     const tezArkasi = (X: number, Z: number) => {
       // kamera → ayak (y 0.4) doğrusu tezgâh kutusunu (X −2.2..1.35, Z 0..0.65, Y<0.95) kesiyor mu
-      if (Z < 0.66) return false;
+      // kamera müşteri tarafında: yalnız tezgâh arkası (Z>0.66) gizlenebilir; kamera Ece tarafında (z>0.66): müşteri tarafı da (B18 P1 düzeltmesi)
+      if (Z < 0.66 && kam.z < 0.66) return false;
       for (let i = 1; i < 40; i++) {
         const u = i / 40, x = kam.x + (X - kam.x) * u, z = kam.z + (Z - kam.z) * u, y = kam.y + (0.4 - kam.y) * u;
         if (x > -2.2 && x < 1.38 && z > 0 && z < 0.65 && y < 0.95) return true;
@@ -577,6 +578,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     // tezgâh arkası karakter de arka listesine girmeli, yoksa uzaktaki yakındakinin üstüne çizilir
     const dArkaMin = Math.min(99, ...liste.filter((c) => c.arka).map((c) => c.d));
     for (const c of liste) if (!c.arka && c.zW !== undefined && c.zW > 0.66 && c.d > dArkaMin) c.arka = true;
+    // B18 P1 (genel): kamera tezgâh arkasındayken (Ece tarafı) tezgâh arkasında kalan müşteriden daha uzaktaki her şey (raflar, hayvan) de arka listesine girer
+    if (kam.z >= 0.66) for (const c of liste) if (!c.arka && c.d > dArkaMin) c.arka = true;
     const arka = liste.filter((c) => c.arka).sort((a, b) => b.d - a.d), on = liste.filter((c) => !c.arka).sort((a, b) => b.d - a.d);
     const sirt = p.sirtEceW && aralik(p.sirtEceAra, tg) ? kf(p.sirtEceW, tg, [0, 0, 0, 0.12]) : null;
     sahne = (

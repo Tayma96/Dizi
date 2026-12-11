@@ -365,3 +365,9 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - **Kameranın tepesinde beyaz çapraz şerit çıkıyorsa** kameraya çok yakın tavan elemanı izdüşümde patlıyor demektir. Kamera alçaltılır ya da elemandan uzaklaştırılır (B18 S3 koridor kamerası y 1,55→1,45, x −0,55→−0,35).
 - **Fısıltılı replik** (−26 dB) kaynakta karakteri korunarak +5…+7 dB kaldırılır; bağırışlar vuruş `vol` 0,8 ile kısılır.
 - **Whisper kontrolü (faster-whisper):** ses soundfile ile okunur, numpy ile 16 kHz'e çevrilir ve dizi olarak verilir. Dosya yolu verilince `av.open` hata veriyor.
+
+### B18 P1 kullanıcı düzeltmeleri (11 Aralık 2026)
+- **Tezgâh örtmesi iki yönlü:** kamera tezgâhın arkasındayken (Ece tarafı) karşıdaki müşteri tezgâhın ARKASINDA çizilir (`tezArkasi` iki yön); ondan uzaktaki raf/hayvan da arka listesine girer (yoksa raf karakterin önüne çıkar).
+- **Kaçış "göz göre göre" olmaz:** cama yürüyerek gidilmez. Tehditten geri geri uzaklaşma (seyirci camı görür, karakter görmez) -> kesmede dönmüştür, başı başka yerde (azarlıyor) -> KOŞU (`kos` aralığı) -> çarpma. Yavaş geri yürüyüş tek uzun aralık yerine adım hızında kısa ürkek diziler + duraksama (ayak kaymaz).
+- **Hırsızlık okunur:** tek kapış yetmez. Kollama bakışları (rafa -> kameraya/Ece'ye -> rafa), hızlanan kapışlar, kucakta büyüyen yığın (rakun 6 ürün), raftan eksilen ürün; yakalanma ancak bundan sonra.
+- **Aynı sözü tekrarlayan kayıt bölümleri kesilir;** son replik hiçbir sesle çakışmaz.

@@ -177,10 +177,10 @@ export const Rakun: React.FC<{
     </g>
   );
   // kucaktaki ürünler (göğüs önünde küçük yığın; 1 cm ≈ 3,9 birim)
-  const yigin: [number, number, number][] = [[-12, -50, -14], [12, -52, 12], [0, -60, -4], [-4, -46, 6]];
+  const yigin: [number, number, number][] = [[-12, -50, -14], [12, -52, 12], [0, -60, -4], [-4, -46, 6], [-15, -68, 18], [14, -72, -16]];
   const kucakN = kucak ? (
     <g>
-      {kucak.slice(0, 4).map((u, i) => {
+      {kucak.slice(0, 6).map((u, i) => {
         const [px, py, a] = yigin[i];
         const q = tB([px, py]);
         return <Urun key={i} tur={u} v={i + 1} x={q[0]} y={q[1]} s={u === "kola" || u === "su" ? 2.4 : 3.2} a={a} />;
