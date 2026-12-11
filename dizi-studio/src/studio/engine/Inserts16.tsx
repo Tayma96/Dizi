@@ -138,13 +138,6 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
     <g>
       <path d={d} stroke={O} strokeWidth={w * 2.36} fill="none" strokeLinecap="round" />
       <path d={d} stroke={renk} strokeWidth={w * 2} fill="none" strokeLinecap="round" />
-      {elOlcek > 1.05 ? (() => {
-        // büyütülmüş el (lense uzanan kol, 11 Ara 2026): ön kol dirsekten bileğe doğru genişler, bilek elin kökü kadar olur (el bilekten kopuk görünmez)
-        const nx = -Math.sin(ang), ny = Math.cos(ang), w0 = w, w1 = Math.max(w, uEl * 0.27);
-        const Hx = H[0] - Math.cos(ang) * geri * 0.4, Hy = H[1] - Math.sin(ang) * geri * 0.4;
-        const pts = `${B[0] + nx * w0},${B[1] + ny * w0} ${Hx + nx * w1},${Hy + ny * w1} ${Hx - nx * w1},${Hy - ny * w1} ${B[0] - nx * w0},${B[1] - ny * w0}`;
-        return <polygon points={pts} fill={renk} stroke={O} strokeWidth={w * 0.18} strokeLinejoin="round" />;
-      })() : null}
       {kolluk ? <Kolluk S={S} E={E} w={w} renk={kolluk} /> : null}
       {manset ? <path d={`M ${mx - Math.sin(ang) * w * 0.85} ${my + Math.cos(ang) * w * 0.85} L ${mx + Math.sin(ang) * w * 0.85} ${my - Math.cos(ang) * w * 0.85}`} stroke={manset} strokeWidth={w * 0.5} /> : null}
       {elYaw !== undefined ? (() => {
@@ -158,6 +151,20 @@ const KolYumusak: React.FC<{ S: V2; E: V2; H: V2; w: number; renk: string; manse
           </g>
         );
       })() : <El H={H} ang={elAci !== undefined ? (elAci * Math.PI) / 180 : ang} w={w * 0.82 * elOlcek} ten={el} poz={poz} ayna={ayna} oje={oje} {...(anat ? { bilek: (geri + w * 0.1) / uEl, bilekGen: (2 * w) / uEl } : {})} />}
+      {elOlcek > 1.05 ? (() => {
+        // büyütülmüş el (lense uzanan kol, 11 Ara 2026): ön kol dirsekten bileğe genişler ve elin ÜSTÜNE biner (avuç dibinin çizgisi kapanır);
+        // yalnız yan kenarlar çizilir, kesit çizgisi yok -> el bilekten kopuk görünmez
+        const nx = -Math.sin(ang), ny = Math.cos(ang), w0 = w, w1 = Math.max(w, uEl * 0.25);
+        const Hx = H[0] + Math.cos(ang) * uEl * 0.04, Hy = H[1] + Math.sin(ang) * uEl * 0.04;
+        const p1: V2 = [B[0] + nx * w0, B[1] + ny * w0], p2: V2 = [Hx + nx * w1, Hy + ny * w1], p3: V2 = [Hx - nx * w1, Hy - ny * w1], p4: V2 = [B[0] - nx * w0, B[1] - ny * w0];
+        const f = (q: V2) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+        return (
+          <g>
+            <path d={`M ${f(p1)} L ${f(p2)} Q ${f([Hx + Math.cos(ang) * w1 * 0.6, Hy + Math.sin(ang) * w1 * 0.6])} ${f(p3)} L ${f(p4)} Z`} fill={renk} />
+            <path d={`M ${f(p1)} L ${f(p2)} M ${f(p3)} L ${f(p4)}`} stroke={O} strokeWidth={w * 0.18} fill="none" strokeLinecap="round" />
+          </g>
+        );
+      })() : null}
     </g>
   );
 };
