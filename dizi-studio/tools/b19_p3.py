@@ -127,14 +127,14 @@ SON = R3(T["SIYAH"] + 1.3)
 # ================================================================== KAT PLANI (m)
 E = (-0.3, 0.85)            # Ece tezgâhın arkasında
 E_P = (4.02, -2.32)         # P2'de Eray'ın başında
-D1 = (2.75, 0.9)            # S1: Deniz içecek dolabının önünde, sırtı dönük [D] (dolaba bakıyor: sonraki kayıtların habercisi)
+D1 = (2.6, 0.92)           # S1: Deniz içecek dolabının önünde, sırtı dönük [D] (dolaba bakıyor: sonraki kayıtların habercisi)
 D2 = (-0.28, -0.52)         # şimdi: tezgâhın tam karşısında
 D_P = (4.12, -1.12)         # P2'de Eray'ın başında
-DF = (4.62, 1.52)            # dolabın içi (kapı 2 arkası)
+DF = (4.2, 1.52)             # dolabın içi (kapı 2 ortası; kapılar 1-3 önde yeniden çizilir)
 R_F1 = (2.75, -1.5)         # kayıt 02:58: Eray rafın önünde (kameraya dönük), rakun omzunda
 KOS0, CAMK, YER = (3.25, -1.62), (5.24, -1.6), (4.95, -1.6)
 BOY_E, BOY_R, BOY_D = 1.62, 1.78, 1.68
-DF_HAV = 0.06               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
+DF_HAV = 0.12               # dolaptaki yüzün gözleri iki raf arasındaki boşlukta
 MON = (-0.3, 0.72, 0.55)    # tezgâhın altındaki monitör (Ece tarafı)
 CAM_X, DOOR_Z = 5.4, -1.9
 RAF_G1 = {"X0": 1.6, "X1": 3.6, "Z": -1.0, "D": 0.5, "H": 1.5}
@@ -143,7 +143,7 @@ RAF_URUN = [["kola", "su", "kola"], ["cips"], ["biskuvi", "cikolata", "biskuvi"]
 EKSIK = [[0, 1, sv, i] for sv, i in ((1, 4), (0, 5), (2, 4), (1, 3), (2, 5), (0, 4))]
 bE = lambda P=E: (P[0], 1.5, P[1])
 bD = lambda P=D2: (P[0], 1.56, P[1])
-DOLAP2 = (4.35, 1.66, 1.29)  # dolap kapısı 2'nin göz hizası (camda)
+DOLAP2 = (DF[0], 1.55, 1.29)  # dolap kapısı 2: Deniz.in yüzü hizası (camda)
 
 
 # ================================================================== KAMERA ÇÖZÜCÜ (b19_p2 ile aynı izdüşüm)
@@ -187,12 +187,14 @@ def it_(k, df=60, dx=0.0, dy=0.0, dz=0.0, roll=None):
 
 
 # ================================================================== KAMERALAR
-KS1 = kadrajla((-1.5, 1.45, -0.7), [(bE(), 320, 720), ((D1[0], 1.62, D1[1]), 800, None)])     # S1: Ece tezgâhta, arkada Deniz içecek dolabının önünde sırtı dönük
+KS1 = kadrajla((-1.3, 1.5, -0.25), [(bE(), 330, 760), ((D1[0], 1.62, D1[1]), 850, None)])     # S1: Ece tezgâhta, arkada Deniz içecek dolabının önünde sırtı dönük
 KE = kadrajla((1.15, 1.45, -0.25), [(bE(), 560, 720)], f=1850)                                    # Ece yakın (yan, müşteri tarafı)
 KE2 = it_(KE, 300)                                    # Ece çok yakın, hafif alttan (monitör ışığı)
-KC = kadrajla((-1.3, 2.75, -3.6), [(bE(), 200, 980), ((DOLAP2[0], 1.0, DOLAP2[2]), 640, 820), ((5.3, 1.0, -1.9), 960, None)])   # TAVAN GÜVENLİK KAMERASI (geniş)
+KC = kadrajla((-3.4, 2.7, 0.6), [(bE(), 420, 1180), (DOLAP2, 540, 620)])   # KAM 2 KASA: tezgâhın ucunun üstü, tezgâh boyunca; Ece önde (alt), içecek dolabı arkada (üst) — dikey kadrajda ikisi de okunur
+KC4 = kadrajla((5.1, 2.7, -3.9), [((3.25, 1.65, -1.62), 250, None), ((4.95, 0.3, -1.6), 760, 1250)])   # KAM 1 KAPI: girişin iç köşesi; Eray koşup cama çarpar, yere düşer
 KC3 = kadrajla((0.75, 2.6, -2.15), [((R_F1[0], 1.66, R_F1[1]), 560, 860)], f=1100)                       # KAM 3 REYON: rafların arası
-KCZ = kadrajla(KC[:3], [(DOLAP2, 540, 900)], f=KC[6] * 3.4)                                        # aynı kameradan dolaba dijital yakınlaşma
+KC3Z = kadrajla(KC3[:3], [((R_F1[0], 1.45, R_F1[1]), 540, 860)], f=KC3[6] * 2.4)                          # aynı kameradan Eray+rakuna dijital yakınlaşma (2.4x)
+KCZ = kadrajla(KC4[:3], [((DF[0], 1.55, DF[1]), 540, 860)], f=KC4[6] * 4.5)                                        # aynı kameradan dolaba dijital yakınlaşma
 KD = kadrajla((0.45, 1.52, 1.75), [(bD(), 560, 760)], f=1700)                                     # ters: Ece'nin yanından Deniz (tezgâhın ardında)
 KD2 = it_(kadrajla((0.3, 1.5, 1.5), [(bD(), 540, 800)], f=2100), 0)
 
@@ -208,17 +210,19 @@ def cek(t0, t1, a, b, ad):
 
 cek(0, T["C2"], KS1, it_(KS1, 60), "S1 kasa: Paracıklarrr, para öpülür; arkada Deniz sırtı dönük")
 cek(T["C2"], T["CC1"], KE, it_(KE, 90), "S2 Ece yakın: rafta boşluk, dur bi dakka, monitöre eğilir")
-cek(T["CC1"], T["C4"], KC3, KC3, "CC1 kayıt: canlı -> geri sar -> 02:58 rakun kapüşona dolduruyor")
+cek(T["CC1"], T["C4"], KC3, KC3Z, "CC1 kayıt: canlı -> geri sar -> 02:58 rakun kapüşona dolduruyor (oynatınca Eray'a yakınlaşır)")
+YK[-1:-1] = [[R3(T["OYN1"] + 0.3), *KC3], [R3(T["OYN1"] + 1.5), *KC3Z]]                              # yakınlaşma yalnız oynatma başlayınca
 cek(T["C4"], T["CC2"], KE2, it_(KE2, 70), "S4 Ece çok yakın (monitör ışığı): kıkırdar, şerefsiz")
 cek(T["CC2"], T["C6"], KC, KC, "CC2 kayıt: daha geri, 01:12, Ece telefonu öper; dolapta yüz (seyirci görür)")
 cek(T["C6"], T["CC3"], KE2, it_(KE2, 50), "S6 Ece: utanç, sonra gözü takılır")
-cek(T["CC3"], T["C8"], KC, KCZ, "CC3 kayıt: dolaba yakınlaşma -> Deniz şişelerin arasında; saat atlamaları")
+cek(T["CC3"], T["C8"], KC4, KCZ, "CC3 kayıt: dolaba yakınlaşma -> Deniz şişelerin arasında; saat atlamaları")
+YK[-1:-1] = [[R3(T["CC3"] + 2.6), *KCZ]]                                                          # yakınlaşma etiketle (ZOOM) aynı anda biter
 cek(T["C8"], T["CC4"], KE2, it_(KE2, 120), "S8 Ece: dehşet, yutkunur")
-cek(T["CC4"], T["C10"], KC, KC, "CC4 kayıt: ileri sar, Eray cama, düşer; bozulma; dolap kapısı kapanıyor, Deniz Eray'ın başında")
+cek(T["CC4"], T["C10"], KC4, KC4, "CC4 kayıt: ileri sar, Eray cama, düşer; bozulma; dolap kapısı kapanıyor, Deniz Eray'ın başında")
 cek(T["C10"], T["KD"], KE, it_(KE, 140), "S10 Ece: gözler monitörden yavaşça kalkar")
 cek(T["KD"], T["C12"], KD, it_(KD, 160), "S11 ters: Deniz karşısında, gülümser, nefesi buhar; motor susar")
 cek(T["C12"], T["CC5"], KE2, it_(KE2, 140), "S12 Ece: Fizyoterapist abla...?")
-cek(T["CC5"], T["KD2"], KC, kadrajla(KC[:3], [(DOLAP2, 540, 940)], f=KC[6] * 2.2), "CC5 CANLI: dolapta ikinci yüz, gözler kameraya")
+cek(T["CC5"], T["KD2"], KC4, KCZ, "CC5 CANLI: dolapta ikinci yüz, gözler kameraya")
 cek(T["KD2"], T["C14"], KD2, it_(KD2, 120), "S14 Deniz: şşşt")
 cek(T["C14"], SON, KE2, it_(KE2, 420), "S15 Ece çok yakın -> zil -> siyah")
 YK.sort(key=lambda x: x[0])
@@ -297,13 +301,13 @@ e["yutkun"] = [[0, 0], [c8 + 0.6, 0], [c8 + 0.8, 1], [c8 + 1.1, 0]]
 # CC4 kayıt (03:00:41, P1 sonu): Eray cama çarpar; Ece tezgâhtan fırlar, dolanır (kosma) -> bozulma sonrası Eray'ın başında
 A(e, "egil", T["CC4"] - 0.01, 6); A(e, "egil", T["CC4"], 0); A(e, "gozSok", T["CC4"], 0)
 A(e, "duygu", T["CC4"], "notr")
-A(e, "bak", T["CC4"], *BK(KC, (4.0, 1.5, -1.6)))
+A(e, "bak", T["CC4"], *BK(KC4, (4.0, 1.5, -1.6)))
 A(e, "duygu", T["BONK"] + 0.15, "korkmus")
 A(e, "yerW", T["BONK"] + 0.25, E[0], E[1], BOY_E, 0)
 A(e, "yerW", T["BOZ"], 1.6, 0.95, BOY_E, 0)                                                     # tezgâhın ucuna koşar
 e.setdefault("kos", []).append([R3(T["BONK"] + 0.25), T["BOZ"]])
 A(e, "yerW", T["BOZ2"] - 0.01, 1.6, 0.95, BOY_E, 0); A(e, "yerW", T["BOZ2"], E_P[0], E_P[1], BOY_E, 0)   # bozulmadan sonra Eray'ın başında
-A(e, "bak", T["BOZ2"], *BK(KC, (YER[0], 0.3, YER[1]), E_P)); A(e, "egil", T["BOZ2"], 8)
+A(e, "bak", T["BOZ2"], *BK(KC4, (YER[0], 0.3, YER[1]), E_P)); A(e, "egil", T["BOZ2"], 8)
 # S10 (şimdi): tezgâhta; gözler monitörden yavaşça kalkar (önce göz, sonra baş)
 A(e, "yerW", T["C10"] - 0.01, E_P[0], E_P[1], BOY_E, 0); A(e, "yerW", T["C10"], E[0], E[1], BOY_E, 0)
 A(e, "egil", T["C10"] - 0.01, 8); A(e, "egil", T["C10"], 6); A(e, "egil", T["C10"] + 1.3, 0)
@@ -335,11 +339,14 @@ A(d, "bak", T["SAR1"], *H.yan_bakis(KC3, DF, bE(), BOY_D)); A(d, "bak", T["CC2"]
 A(d, "duygu", T["SAR1"], "notr")
 A(d, "bak", T["CC3"], *H.yan_bakis(KCZ, DF, bE(), BOY_D))
 d["kirpmaz"] = [[T["SAR1"], SON]]
+# kayıtlarda yalnız yüzü görünür: kapı 2 camında iki raf (1.36 / 1.72 m) arasındaki boşluk; kapı açılınca (BOZ2) çıkar
+YUZ_PENCERE = [3.9, 4.5, 1.37, 1.72, 1.29]
+d["kirpW"] = [[T["SAR1"], T["BOZ2"], *YUZ_PENCERE]]
 # saat atlamalarında baş açısı küçük farklar (hep aynı yerde ama hep izliyor)
 A(d, "tilt", T["ATL1"], 3); A(d, "tilt", T["ATL2"], -2); A(d, "tilt", T["ATL3"], 1)
 # CC4: bozulmadan sonra Eray'ın başında, yere bakar
 A(d, "yerW", T["BOZ2"] - 0.01, DF[0], DF[1], BOY_D, DF_HAV); A(d, "yerW", T["BOZ2"], D_P[0], D_P[1], BOY_D, 0)
-A(d, "bak", T["BOZ2"], *H.yan_bakis(KC, D_P, (YER[0], 0.3, YER[1]), BOY_D))
+A(d, "bak", T["BOZ2"], *H.yan_bakis(KC4, D_P, (YER[0], 0.3, YER[1]), BOY_D))
 # S11+ şimdi: tezgâhın karşısında; eller önde kavuşuk; yumuşak gülümseme; göz kırpmaz; çok yavaş baş eğme
 A(d, "yerW", T["C10"] - 0.01, D_P[0], D_P[1], BOY_D, 0); A(d, "yerW", T["C10"], D2[0], D2[1], BOY_D, 0)
 A(d, "elL", T["C10"], -40, -540); A(d, "elR", T["C10"], 30, -545); A(d, "elPozL", T["C10"], "rahat"); A(d, "elPozR", T["C10"], "rahat")
@@ -361,10 +368,11 @@ d2 = H.karakter("hijab724", dogal=0.0, duyguGecis=0.5)
 d2["yerW"] = [[0, DF[0], DF[1], BOY_D, DF_HAV]]
 KC5 = YK[[i for i, y in enumerate(YK) if y[0] == T["CC5"]][0]][1:]
 A(d2, "bak", 0, *H.yan_bakis(KC5, DF, bE(), BOY_D))
-A(d2, "bak", T["GOZ5"], *H.yan_bakis(KC5, DF, KC[:3], BOY_D))           # gözler yavaşça güvenlik kamerasına (seyirciye)
-A(d2, "bak", T["GOZ5"] + 0.5, *H.yan_bakis(KC5, DF, KC[:3], BOY_D))
+A(d2, "bak", T["GOZ5"], *H.yan_bakis(KC5, DF, KC4[:3], BOY_D))           # gözler yavaşça güvenlik kamerasına (seyirciye)
+A(d2, "bak", T["GOZ5"] + 0.5, *H.yan_bakis(KC5, DF, KC4[:3], BOY_D))
 A(d2, "duygu", 0, "notr")
 d2["kirpmaz"] = [[0, SON]]
+d2["kirpW"] = [[0, SON, *YUZ_PENCERE]]
 d2["gizle"] = ara_dis(T["CC5"], T["KD2"])
 H.bitir(d2)
 
@@ -379,6 +387,10 @@ for i, k_ in enumerate(KUCAK[1:]):
     r["rakunBak"] += [[R3(T["OYN1"] + 0.2 + 0.42 * i), 0.5], [R3(T["OYN1"] + 0.38 + 0.42 * i), -0.2]]
 A(r, "yerW", 0, R_F1[0], R_F1[1], BOY_R, 0)
 A(r, "bak", 0, *H.yan_bakis(KC3, R_F1, bE(), BOY_R))
+# oynatmada: rakun doldururken Eray etrafı kollar (önce kasaya, sonra girişe, sonra kameraya kısa bakış) [D]
+A(r, "bak", T["OYN1"] + 0.4, *H.yan_bakis(KC3Z, R_F1, bE(), BOY_R)); A(r, "bak", T["OYN1"] + 1.3, *H.yan_bakis(KC3Z, R_F1, (5.3, 1.5, -1.9), BOY_R))
+A(r, "bak", T["OYN1"] + 2.1, *H.yan_bakis(KC3Z, R_F1, KC3[:3], BOY_R)); A(r, "bak", T["OYN1"] + 2.5, *H.yan_bakis(KC3Z, R_F1, bE(), BOY_R))
+r["rakunUzan"] = [[0, 0]] + [x for i in range(5) for x in ([R3(T["OYN1"] + 0.2 + 0.42 * i), 0], [R3(T["OYN1"] + 0.3 + 0.42 * i), 0.7], [R3(T["OYN1"] + 0.4 + 0.42 * i), 0])]   # her ürün için kapüşona uzanır
 A(r, "duygu", 0, "notr")
 # geri sarmada (SAR1..OYN1) Eray rafın önünde ileri geri titrek yürür (geri sarılan görüntü) [D]
 for i in range(6):
@@ -430,9 +442,9 @@ BOZ = [[0, 0], [T["SAR1"], 0.5], [T["OYN1"] - 0.05, 0.5], [T["OYN1"], 0.05], [T[
        [T["ATL1"] - 0.02, 0.05], [T["ATL1"], 0.9], [T["ATL1"] + 0.12, 0.05], [T["ATL2"] - 0.02, 0.05], [T["ATL2"], 0.9], [T["ATL2"] + 0.12, 0.05],
        [T["ATL3"] - 0.02, 0.05], [T["ATL3"], 0.9], [T["ATL3"] + 0.12, 0.05], [T["CC4"], 0.4], [T["OYN4"], 0.05],
        [T["BOZ"] - 0.02, 0.05], [T["BOZ"], 1.0], [T["BOZ2"] - 0.02, 1.0], [T["BOZ2"] + 0.1, 0.1], [T["CC5"], 0.05], [T["GOZ5"], 0.05], [T["GOZ5"] + 0.6, 0.35]]
-ZOOM = [[0, 1], [T["CC3"], 1], [T["CC3"] + 2.6, 3.4], [T["C8"], 3.4], [T["CC4"], 1], [T["CC5"], 1], [T["KD2"] - 0.01, 2.2], [T["KD2"], 1]]
+ZOOM = [[0, 1], [T["OYN1"] + 0.3, 1], [T["OYN1"] + 1.5, 2.4], [T["C4"] - 0.01, 2.4], [T["C4"], 1], [T["CC3"], 1], [T["CC3"] + 2.6, 4.5], [T["C8"], 4.5], [T["CC4"], 1], [T["CC5"], 1], [T["KD2"] - 0.01, 4.5], [T["KD2"], 1]]
 HIZ = [[0, "x8"], [T["CC2"], "x32"], [T["CC4"], "x4"]]
-KAMY = [[0, "KAM 3  REYON"], [T["C4"], "KAM 2  KASA"]]
+KAMY = [[0, "KAM 3  REYON"], [T["C4"], "KAM 2  KASA"], [T["CC3"], "KAM 1  KAPI"]]
 # dolap kapısı 2: CC4 bozulmasından sonra açık, yavaşça kapanır; alttan soğuk buhar
 DOLAP = {"kapilar": [1, 2, 3], "ara": [[T["SAR1"], T["C4"]], [T["CC2"], T["C6"]], [T["CC3"], T["C8"]], [T["CC4"], T["C10"]], [T["CC5"], T["KD2"]]],
          "aci": [[0, 2, 0], [T["BOZ2"] - 0.01, 2, 0], [T["BOZ2"], 2, 58], [T["BOZ2"] + 0.5, 2, 40], [T["BOZ2"] + 1.4, 2, 0]]}

@@ -541,6 +541,9 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       // B10 P2: tavandan geçerken tavan çizgisinin üstü kırpılır
       const tk = q.tavanKirp && aralik(q.tavanKirp, tg) ? yanP(X, 3.0, Z)[1] : null;
       // B10 P4: girişin dışındaki karakter (X > 5.4) yalnız kapının camından görünür
+      // B18 P3 (GENEL): q.kirpW [[t0, t1, X0, X1, Y0, Y1, Zdüzlem]]: karakter dünyadaki dikdörtgen pencereden (ör. dolap camında iki raf arası) görünür
+      const kw = ((q.kirpW ?? []) as number[][]).find((w) => tg >= w[0] && tg < w[1]);
+      const kirpW = kw ? `polygon(${[[kw[2], kw[4]], [kw[3], kw[4]], [kw[3], kw[5]], [kw[2], kw[5]]].map(([a1, b1]) => yanP(a1, b1, kw[6])).map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       const disari = X > 5.4 ? `polygon(${yanGirisBosluk().map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       // B17 (genel): q.isik = KarakterIsik (motive ışık: telefon ekranı alttan, TV arkadan kenar); guc alanları [[t,v]], q.isikRenk [[t,"#rrggbb"]] ana ışık rengi
       let kn: React.ReactNode = <>{k.govde}{k.on}</>;
@@ -558,7 +561,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const yatA = q.yat ? kf1(q.yat, tg, 0) : 0;
       const yr0 = (K[ad] as Prm).yer?.[0] as number[] | undefined;
       const yatT = Math.abs(yatA) > 0.05 && yr0 ? { transform: `translate(0px, ${(q.yatDy ? kf1(q.yatDy, tg, 0) : -0.075 * yr0[3] * Math.abs(Math.sin((yatA * Math.PI) / 180))).toFixed(1)}px) rotate(${yatA.toFixed(2)}deg)`, transformOrigin: `${yr0[1].toFixed(1)}px ${yr0[2].toFixed(1)}px` } : {};
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari, ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: disari ? `${filt ?? ""} brightness(0.85)` : filt, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
     };
     ekle("mert", mert); ekle("kadin", kadin, rimF); ekle("ece", ece);
     for (const [ad, k] of ekler) ekle(ad, k);
