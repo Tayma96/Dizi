@@ -29,7 +29,7 @@ REPLIK = {
     "LBb": ("lider", "Schneller!", "(Daha hızlı!)"),        # Mert'in karnından, boğuk
     "MT4": ("mert", "Açlık.", None),
     "E10": ("ece", "Vardiyayı devralıyorum!", None),
-    "LK": ("lider", "Zehn Lira fehlen.", "(On lira eksik.)"),  # Mert'in ağzından liderin sesi
+    "FA": ("lider", "Feierabend!", "(Mesai bitti!)"),          # v2: depodan boğuk (cüceler eve döndü)
 }
 ZM = json.load(open(f"{VD}/zaman.json"))
 TAKE, D, L = {}, {}, {}
@@ -93,18 +93,17 @@ T["H2"] = R3(T["H1"] + 0.38)
 T["SIYAH"] = R3(T["H2"] + 1.5)
 # ---- P4 19:00
 T["C0"] = R3(T["SIYAH"] + 0.6)       # insert: saat 19:00
-T["C1"] = R3(T["C0"] + 1.3)          # geniş: Ece (dinlenmiş) + arkasında Meriç girer
-T["C2"] = R3(T["C1"] + 2.6)          # Ece orta: "Vardiyayı devralıyorum!"
+T["C1"] = R3(T["C0"] + 1.3)          # geniş: Ece (dinlenmiş) tek başına gece vardiyasına girer; Mert donuk el sallar
+T["C2"] = R3(T["C1"] + 2.6)          # Ece: "Vardiyayı devralıyorum!"
 at("E10", T["C2"] + 0.35)
-T["C3"] = R3(ve("E10") + 0.2)        # Mert yakın: ağzı açılır, liderin sesi: "Zehn Lira fehlen."
-at("LK", T["C3"] + 0.6)
-T["C4"] = R3(ve("LK") + 0.2)         # Ece: donar, iki göz kırpma
-T["C5"] = R3(T["C4"] + 1.4)          # iki çekim: Ece başını yavaşça Meriç'e çevirir
-T["C6"] = R3(T["C5"] + 1.3)          # Meriç: suçlu; cebinden çikolatayı çıkarıp uzatır
-T["C7"] = R3(T["C6"] + 2.2)          # iki çekim: Ece alır, ifadesiz ısırır, çiğner
-T["ISIR"] = R3(T["C7"] + 1.05)
-T["C8"] = R3(T["C7"] + 3.0)          # Mert yakın: avuç kapanır, tek baş selamı (hesap kapandı)
-T["SIYAH2"] = R3(T["C8"] + 1.9)
+T["C3"] = R3(ve("E10") + 0.2)        # Mert yakın: gülümseme sabit; derin rahatlama nefesi, asker selamı [D]
+T["SELAM"] = R3(T["C3"] + 0.65)
+T["C4"] = R3(T["C3"] + 1.75)         # yüksek geniş: Mert tezgâhın arkasından depoya hızlı, kaskatı adımlarla; kapı açılır [D]
+T["YUR0"] = R3(T["C4"] + 0.2)
+T["C5"] = R3(T["C4"] + 1.9)          # Ece yakın: ekran dışı kapı çarpar; içeriden boğuk "Feierabend!" [D]
+T["CARP"] = R3(T["C5"] + 0.2)
+at("FA", T["C5"] + 0.75)
+T["SIYAH2"] = R3(ve("FA") + 1.5)
 SON = R3(T["SIYAH2"] + 0.6)
 
 # ================================================================== KAT PLANI
@@ -123,11 +122,11 @@ KAPI_DIS = B.KAPI_DIS
 
 # ================================================================== KAMERALAR
 KW1, KSAAT = B.KW1, B.KSAAT
-KMT = kad((1.15, 1.55, -0.25), [(bMT, 560, 720)], f=1850)                                  # Mert yakın (müşteri tarafı)
+KMT = kad((-0.1, 1.55, -0.75), [(bMT, 470, 720)], f=1700)                                  # Mert yakın (eksenin tek tarafı; temiz tek)
 KT = kad((-0.9, 1.52, 0.95), [(bT, 560, 720)], f=1500)                                     # teyze yakın (tezgâh arkasından)
 K4T = kad((-0.95, 1.66, 1.25), [(bMT, -60, 640), (bT, 640, 720)])                           # omuz üstü: Mert önde, teyze karşıda
-KMM = kad((1.3, 1.5, -0.6), [(bMT, 540, 760)], f=1000)                                    # Mert orta (gövde tezgâh üstünde)
-KMMW = kad((1.3, 1.5, -0.6), [(bMT, 560, 700)], f=800)                                    # Mert orta-geniş: iki kol + önde teyze
+KMM = kad((-0.15, 1.5, -1.0), [(bMT, 500, 760)], f=1000)                                  # Mert orta (gövde tezgâh üstünde)
+KMMW = kad((0.15, 1.5, -1.35), [(bMT, 430, 700)], f=820)                                   # omuz üstü: önde teyzenin sırtı, Mert karşıda
 KEC = kad((-0.9, 1.55, 0.95), [(bEC, 560, 720)], f=1500)                                   # Ece orta (tezgâh arkasından)
 KMP = kad((-0.9, 1.6, 0.95), [(bMP, 560, 720)], f=1450)                                    # Meriç orta
 KEMP = kad((-0.9, 1.58, 0.95), [(((EC[0] + MP[0]) / 2, 1.58, (EC[1] + MP[1]) / 2), 540, 720)], f=1250)                          # iki çekim: Ece + Meriç
@@ -152,14 +151,11 @@ cek(T["A6"], T["A7"], KMM, it_(KMM, 50), "A6 Mert orta: karnını sıvazlar, Aç
 cek(T["A7"], T["A8"], KW1, it_(KW1, 30), "A7 geniş: teyze almadan çıkar, Mert el sallar")
 cek(T["A8"], T["C0"], KMM, it_(KMM, 90), "A8 Mert yalnız: çöker, külah, iki sıçrayış -> siyah")
 cek(T["C0"], T["C1"], KSAAT, it_(KSAAT, 60), "C0 insert: LED saat 19:00")
-cek(T["C1"], T["C2"], KW1, it_(KW1, 40), "C1 geniş: Ece ve Meriç girer")
+cek(T["C1"], T["C2"], KW1, it_(KW1, 40), "C1 geniş: Ece tek başına girer")
 cek(T["C2"], T["C3"], KEC, it_(KEC, 60), "C2 Ece: Vardiyayı devralıyorum!")
-cek(T["C3"], T["C4"], KMT, it_(KMT, 160), "C3 Mert: ağzından liderin sesi, Zehn Lira fehlen.")
-cek(T["C4"], T["C5"], KEC, it_(KEC, 90), "C4 Ece: donar")
-cek(T["C5"], T["C6"], KEMP, it_(KEMP, 40), "C5 iki çekim: Ece yavaşça Meriç'e döner")
-cek(T["C6"], T["C7"], KMP, it_(KMP, 80), "C6 Meriç: cebinden çikolata, uzatır")
-cek(T["C7"], T["C8"], KEMP, it_(KEMP, 70), "C7 iki çekim: Ece alır, ifadesiz ısırır")
-cek(T["C8"], SON, KMT, it_(KMT, 50), "C8 Mert: avuç kapanır, baş selamı -> siyah")
+cek(T["C3"], T["C4"], KMT, it_(KMT, 90), "C3 Mert: rahatlama nefesi, asker selamı")
+cek(T["C4"], T["C5"], B.KREV, it_(B.KREV, 40), "C4 yüksek geniş: Mert kaskatı adımlarla depoya; kapı açılır")
+cek(T["C5"], SON, KEC, it_(KEC, 140), "C5 Ece: kapı çarpar, içeriden Feierabend!; tek omuz silkme -> siyah")
 YK.sort(key=lambda x: x[0])
 
 ISIK = B.e["isik"]
@@ -173,7 +169,7 @@ OK_A, OK_B = (-150, -520), (-80, -505)
 SAL_A, SAL_B = (300, -820), (350, -760)
 mt["yerW"] = [[0, E[0], E[1], BOY_MT, 0]]
 A(mt, "duygu", 0, "mutlu"); A(mt, "solgun", 0, 0.35); A(mt, "gozSok", 0, 0.25)
-mt["kirpmaz"] = [[0, R3(T["A8"])], [T["C3"], SON]]
+mt["kirpmaz"] = [[0, R3(T["A8"])], [T["C3"] + 1.0, SON]]
 A(mt, "bak", 0, *BKT(KW1, KAPI3))
 
 
@@ -261,19 +257,24 @@ salla(mt, c1 + 0.65, T["C2"] - 0.1)
 H.jest(mt, "elR", T["C2"], SAL_A, H.GEVSEK_R, sure=0.3, hazirlik=0.0, asma=0.0)
 c3 = T["C3"]
 A(mt, "bak", c3, *BKT(KMT, bEC)); A(mt, "duygu", c3, "mutlu"); A(mt, "gozSok", c3, 0.3)
-A(mt, "duygu", L["LK"], "notr"); A(mt, "gozSok", L["LK"], 0.1)            # ses gelince yüz boşalır
-A(mt, "egil", L["LK"], 0); A(mt, "egil", ws("LK", 0), -3)
-H.jest(mt, "elR", ws("LK", 1), H.GEVSEK_R, (150, -560), sure=0.35, hazirlik=0.0, asma=0.03)   # avuç açık, uzatır
-A(mt, "elPozR", ws("LK", 1) + 0.1, "acik")
-A(mt, "elPozR", T["C8"] + 0.35, "yumruk")                                    # C8: avuç kapanır
-A(mt, "egil", T["C8"] + 0.6, 0); A(mt, "egil", T["C8"] + 0.8, 8); A(mt, "egil", T["C8"] + 1.05, 0)   # tek baş selamı
-A(mt, "duygu", T["C8"] + 0.9, "mutlu")
-H.jest(mt, "elR", T["C8"] + 1.2, (150, -560), H.GEVSEK_R, sure=0.4, hazirlik=0.0, asma=0.0)
-A(mt, "bak", T["C8"], *BKT(KMT, bEC))
-mt["konus"] = [konus("MT3"), konus("MT4"), konus("LK")]
+A(mt, "nefes", c3 + 0.1, 0); A(mt, "nefes", c3 + 0.35, 1); A(mt, "nefes", c3 + 0.7, 0)          # [D] derin rahatlama (vardiya bitti)
+A(mt, "egil", c3 + 0.35, 0); A(mt, "egil", c3 + 0.6, 3); A(mt, "solgun", c3 + 0.6, 0.2)
+sl = T["SELAM"]                                                                                  # [D] kaskatı asker selamı (cücelerin disiplini)
+H.jest(mt, "elR", sl - 0.15, H.GEVSEK_R, (95, -830), sure=0.18, hazirlik=0.02, asma=0.03)
+A(mt, "elPozR", sl - 0.1, "acik"); A(mt, "egil", sl, -3)
+H.jest(mt, "elR", sl + 0.75, (95, -830), H.GEVSEK_R, sure=0.2, hazirlik=0.0, asma=0.0)
+A(mt, "elPozR", sl + 0.9, "rahat")
+# C4: tezgâhın arkasından depoya: hızlı, kısa, kaskatı adımlar; kapı açılınca sırtı kameraya [D]
+DEPO_ON = B.DEPO_ON
+t_d = YOL(mt, T["YUR0"], [E, (0.55, 1.25), DEPO_ON], BOY_MT, hiz=1.55)
+T["VARD"] = t_d
+A(mt, "bak", T["C4"], *H.yan_bakis(B.KREV, E, (DEPO_ON[0], 1.5, 1.9), BOY_MT)); A(mt, "duygu", T["C4"], "mutlu")
+A(mt, "elL", T["C4"], *H.GEVSEK_L); A(mt, "elR", T["C4"], *H.GEVSEK_R)
+mt["sirt"] = [[0, 0], [R3(t_d - 0.25), 0], [R3(t_d - 0.2), 1]]
+mt["konus"] = [konus("MT3"), konus("MT4")]
 mt["isik"] = ISIK
 # tezgâh arkası kameralarında (yakın plan) Mert kameranın dibinde: gizle
-mt["gizle"] = [[T["A3"], R3(T["A4"] - 0.001)], [T["A5"], R3(T["A6"] - 0.001)], [T["C2"], R3(T["C3"] - 0.001)], [T["C4"], R3(T["C8"] - 0.001)]]
+mt["gizle"] = [[T["A3"], R3(T["A4"] - 0.001)], [T["A5"], R3(T["A6"] - 0.001)], [T["C2"], R3(T["C3"] - 0.001)], [T["C5"], SON]]
 H.bitir(mt)
 
 # ================================================================== TEYZE [D]
@@ -282,7 +283,8 @@ ty["_boy"] = BOY_T
 BKY = lambda kam, P, hedef: H.yan_bakis(kam, P, hedef, BOY_T)
 T0P = (3.4, -1.8)
 A(ty, "yerW", 0, *T0P, BOY_T, 0)
-ty["gizle"] = [[0, R3(T["A1"] + 0.1)], [T["A2"], R3(T["A3"] - 0.001)], [T["A6"], R3(T["A7"] - 0.001)], [R3(T["A8"]), SON]]
+ty["gizle"] = [[0, R3(T["A1"] + 0.1)], [T["A6"], R3(T["A7"] - 0.001)], [R3(T["A8"]), SON]]
+ty["sirt"] = [[0, 0], [R3(T["A2"] - 0.002), 0], [T["A2"], 1], [R3(T["A3"] - 0.002), 1], [T["A3"], 0]]
 t_var = YOL(ty, T["A1"] + 0.15, [T0P, DONUS, M_S], BOY_T, hiz=1.25)
 T["VARIS"] = t_var
 A(ty, "bak", 0, *BKY(KW1, T0P, (2.0, 1.4, -1.0))); A(ty, "bak", T["A1"] + 1.2, *BKY(KW1, DONUS, bMT))
@@ -325,11 +327,11 @@ H.bitir(ty)
 e = H.karakter(B.ECE_ID, mk=H.MK_ECE, lookEk=B.LOOK_E, duyguGecis=0.25, dogal=0.4)
 E0P, M0P = (3.3, -1.75), (3.95, -1.88)
 A(e, "yerW", 0, *E0P, BOY_E, 0)
-e["gizle"] = [[0, R3(T["C1"] - 0.001)], [T["C3"], R3(T["C4"] - 0.001)], [T["C8"], SON]]
+e["gizle"] = [[0, R3(T["C1"] - 0.001)], [T["C3"], R3(T["C4"] - 0.001)]]
 BKE = lambda kam, P, hedef: H.yan_bakis(kam, P, hedef, BOY_E)
 t_e = YOL(e, T["C1"] + 0.1, [E0P, (1.35, -1.4), EC], BOY_E, hiz=1.3)
 A(e, "duygu", 0, "mutlu"); A(e, "bak", 0, *BKE(KW1, E0P, bMT))
-A(e, "yerW", SON, *EC, BOY_E, 0)
+
 c2 = T["C2"]
 A(e, "bak", c2, *BKE(KEC, EC, bMT)); A(e, "duygu", c2, "mutlu"); A(e, "tilt", c2, 3)
 H.jest(e, "elL", L["E10"] - 0.1, H.GEVSEK_L, (-150, -640), sure=0.2, hazirlik=0.03, asma=0.05)    # eller birleşir: "hadi bakalım"
@@ -339,63 +341,23 @@ A(e, "elL", ws("E10", 1) + 0.25, -60, -640); A(e, "elR", ws("E10", 1) + 0.25, 60
 H.jest(e, "elL", ve("E10") + 0.1, (-60, -640), H.GEVSEK_L, sure=0.35, hazirlik=0.0, asma=0.0)
 H.jest(e, "elR", ve("E10") + 0.12, (60, -640), H.GEVSEK_R, sure=0.35, hazirlik=0.0, asma=0.0)
 A(e, "egil", L["E10"], 0); A(e, "egil", ws("E10", 1), -4); A(e, "egil", ve("E10") + 0.2, 0)
-# C4: donar; gülümseme yavaşça söner, iki göz kırpma
+# C4: Mert'i gözüyle depoya kadar izler (göz önce, sonra baş) [D]
 c4 = T["C4"]
-A(e, "bak", c4, *BKE(KEC, EC, bMT)); A(e, "duygu", c4, "mutlu"); A(e, "duygu", c4 + 0.35, "notr"); A(e, "tilt", c4, 0)
-for t_ in (c4 + 0.55, c4 + 0.95):
-    A(e, "goz", t_, 0); A(e, "goz", t_ + 0.08, 1); A(e, "goz", t_ + 0.16, 1); A(e, "goz", t_ + 0.24, 0)
-e["kirpmaz"] = [[c4 + 1.25, SON]]
-# C5: baş yavaşça Meriç'e (göz önce)
-c5 = T["C5"]
-A(e, "bak", c5, *BKE(KEMP, EC, bMT))
-H.don(e, c5 + 0.15, BKE(KEMP, EC, bMT), BKE(KEMP, EC, bMP), sure=0.95)
-A(e, "duygu", c5 + 0.6, "supheli"); A(e, "gozKis", c5 + 0.6, 0); A(e, "gozKis", c5 + 1.0, 0.3)
-# C7: çikolatayı alır, ifadesiz ısırır, Meriç'e bakarak çiğner
-c7 = T["C7"]
-AL = (130, -580)
-A(e, "bak", c7, *BKE(KEMP, EC, bMP)); A(e, "duygu", c7, "notr"); A(e, "gozKis", c7, 0.3)
-H.jest(e, "elR", c7 + 0.1, H.GEVSEK_R, AL, sure=0.3, hazirlik=0.0, asma=0.0)
-e["tutR"] = [[0, None], [R3(c7 + 0.42), "cikolata"]]
-H.jest(e, "elR", c7 + 0.5, AL, (30, -700), sure=0.4, hazirlik=0.0, asma=0.0)          # ağzına
-e["agzi"] = [[R3(T["ISIR"] - 0.15), R3(T["ISIR"] + 0.05)]]
-for k_ in range(4):
-    e["agzi"].append([R3(T["ISIR"] + 0.35 + 0.32 * k_), R3(T["ISIR"] + 0.47 + 0.32 * k_)])
-H.jest(e, "elR", T["ISIR"] + 0.25, (30, -700), (80, -560), sure=0.35, hazirlik=0.0, asma=0.0)
-A(e, "egil", T["ISIR"] - 0.1, 0); A(e, "egil", T["ISIR"], 3); A(e, "egil", T["ISIR"] + 0.2, 0)
+A(e, "bak", c4, *BKE(B.KREV, EC, bMT)); A(e, "duygu", c4, "saskin"); A(e, "tilt", c4, 0)
+H.don(e, c4 + 0.5, BKE(B.KREV, EC, bMT), BKE(B.KREV, EC, (B.DEPO_ON[0], 1.2, 1.9)), sure=0.6)
+# C5: çarpışta küçük irkilme, tek yavaş göz kırpma; "Feierabend!"de tek omuz silkme, burnundan nefes [D]
+c5 = T["C5"]; cp = T["CARP"]
+A(e, "bak", c5, *BKE(KEC, EC, (B.DEPO_ON[0], 1.2, 1.9))); A(e, "duygu", c5, "notr")
+A(e, "ezil", 0, 0); A(e, "ezil", cp, 0); A(e, "ezil", cp + 0.05, 0.05); A(e, "ezil", cp + 0.2, 0)
+A(e, "goz", cp + 0.02, 0); A(e, "goz", cp + 0.08, 1); A(e, "goz", cp + 0.3, 1); A(e, "goz", cp + 0.42, 0)
+fa = ve("FA")
+H.don(e, fa + 0.15, BKE(KEC, EC, (B.DEPO_ON[0], 1.2, 1.9)), BKE(KEC, EC, (E[0], 1.1, E[1])), sure=0.4)   # kasaya döner
+A(e, "duygu", fa + 0.2, "yorgun")
+A(e, "omuzKalk", 0, 0); A(e, "omuzKalk", fa + 0.35, 0); A(e, "omuzKalk", fa + 0.55, 0.45); A(e, "omuzKalk", fa + 0.95, 0)
+A(e, "nefes", fa + 0.5, 0); A(e, "nefes", fa + 0.8, 1); A(e, "nefes", fa + 1.2, 0)
 e["konus"] = [konus("E10")]
 e["isik"] = ISIK
 H.bitir(e)
-
-# ================================================================== MERİÇ (P4) [D]
-m = H.karakter("kot724b", dogal=0.5, duyguGecis=0.25)
-m["_boy"] = BOY_M
-BKM = lambda kam, P, hedef: H.yan_bakis(kam, P, hedef, BOY_M)
-A(m, "yerW", 0, *M0P, BOY_M, 0)
-m["gizle"] = [[0, R3(T["C1"] - 0.001)], [T["C8"], SON]]
-YOL(m, T["C1"] + 0.45, [M0P, (1.9, -1.4), MP], BOY_M, hiz=1.15)
-A(m, "bak", 0, *BKM(KW1, M0P, bEC)); A(m, "duygu", 0, "mutlu")
-A(m, "elL", 0, -60, -470); A(m, "elPozL", 0, "rahat")                             # sol el cepte (çikolata orada)
-A(m, "bak", T["C3"], *BKM(KEMP, MP, bMT))
-A(m, "duygu", T["C4"] + 0.2, "mahcup")
-c5 = T["C5"]
-A(m, "bak", c5, *BKM(KEMP, MP, bMT)); A(m, "bak", c5 + 0.9, *BKM(KEMP, MP, bEC))      # Ece döndüğünde göz göze
-A(m, "duygu", c5 + 1.0, "mahcup")
-c6 = T["C6"]
-A(m, "bak", c6, *BKM(KMP, MP, (MP[0], 1.0, MP[1] + 0.4))); A(m, "duygu", c6, "mahcup"); A(m, "tilt", c6, -4)    # gözü yerde
-m["yutkun"] = [[0, 0], [c6 + 0.3, 0], [c6 + 0.45, 1], [c6 + 0.65, 0]]
-H.jest(m, "elR", c6 + 0.6, H.GEVSEK_R, (110, -470), sure=0.3, hazirlik=0.0, asma=0.0)    # cebe
-m["tutR"] = [[0, None], [R3(c6 + 0.95), "cikolata"]]
-H.jest(m, "elR", c6 + 1.1, (110, -470), (-120, -600), sure=0.5, hazirlik=0.0, asma=0.03)  # yavaşça uzatır
-A(m, "elPozR", c6 + 1.2, "rahat")
-H.don(m, c6 + 1.4, BKM(KMP, MP, (MP[0], 1.0, MP[1] + 0.4)), BKM(KMP, MP, bEC), sure=0.3)
-A(m, "tilt", c6 + 1.4, -2)
-m["tutR"].append([R3(T["C7"] + 0.42), None])
-A(m, "elR", T["C7"] + 0.4, -120, -600)
-H.jest(m, "elR", T["C7"] + 0.55, (-120, -600), H.GEVSEK_R, sure=0.4, hazirlik=0.0, asma=0.0)
-A(m, "bak", T["C7"], *BKM(KEMP, MP, bEC))
-A(m, "duygu", T["ISIR"] + 0.2, "utangac"); A(m, "gozSok", T["ISIR"], 0.4)
-m["isik"] = ISIK
-H.bitir(m)
 
 # ================================================================== DÜNYA
 KAPI = [[0, 0], [T["A1"] - 0.3, 0], [T["A1"] - 0.1, 0.6], [T["A1"] + 0.5, 1], [T["A1"] + 1.6, 1], [T["A1"] + 2.4, 0],
@@ -430,10 +392,11 @@ SFX = [
     Es(T["C1"] - 0.25, "efekt/el_dingdong", 0.4), Es(T["C1"] - 0.2, "efekt/el_otomatik_kapi", 0.25),
     Es(T["C1"] + 0.3, "muzik/hafif_komik", 0.08, sure=T["C3"] - T["C1"], zarf=[[0, 0], [0.6, 1], [T["C3"] - T["C1"] - 0.4, 1], [T["C3"] - T["C1"], 0]]),
     Es(ws("E10", 1), "efekt/b10_cirpin", 0.2, sure=0.3),
-    Es(L["LK"] + 0.2, "muzik/b10p2_sub_kabaran", 0.22, sure=1.6),
-    Es(T["C6"] + 0.9, "efekt/kumas_burus", 0.22), Es(T["C7"] + 0.4, "efekt/b13_kagit_titrek", 0.15),
-    Es(T["ISIR"], "efekt/b10_isirma", 0.45),
-    Es(T["C8"] + 1.1, "muzik/b8_komik_buton", 0.35),
+    Es(T["SELAM"] - 0.1, "efekt/kumas_burus", 0.18),
+    *[Es(T["YUR0"] + 0.05 + 0.2 * i, "efekt/b10_tekme", 0.1, perde=0.7, sure=0.2) for i in range(int((T["VARD"] - T["YUR0"]) / 0.2))],   # [D] kaskatı kısa adımlar
+    Es(T["VARD"] - 0.3, "efekt/kapi_gicirti", 0.18, sure=0.6),
+    Es(T["CARP"] - 0.02, "efekt/b13_kapi_carp", 0.55),
+    Es(ve("FA") + 0.4, "muzik/b8_komik_buton", 0.3),
 ]
 for tb in T["BIP"]:
     SFX.append(Es(tb, "efekt/barkod_bip", 0.34))
@@ -441,9 +404,9 @@ SFX = sorted(SFX, key=lambda s: s["at"])
 AMB = [[0, 0], [0.3, 0.6], [T["SIYAH"], 0.6], [T["SIYAH"] + 0.1, 0], [T["C0"], 0], [T["C0"] + 0.5, 0.8], [T["SIYAH2"], 0.8], [T["SIYAH2"] + 0.1, 0], [SON, 0]]
 
 ORTAK = {"kurgu": KURGU, "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k) for k in YK],
-         "kar": {"yan": {"mert": mt, "teyze": ty, "ece": e, "meric": m}}, "raflar": B.RAFLAR,
+         "kar": {"yan": {"mert": mt, "teyze": ty, "ece": e}}, "raflar": B.RAFLAR,
          "gun": [[0, 1], [R3(T["C0"] - 0.01), 1], [T["C0"], 0]], "flor": [[0, 1.0]], "saat": [[0, "12:00"], [T["C0"], "19:00"]],
-         "tvMod": [[0, 0]], "titre": {"yan": 0.25}, "kapi": KAPI, "depo": [[0, 0]], "urunW": URUNW, "barkodIsik": BIPW, "kasaEkran": EKRAN,
+         "tvMod": [[0, 0]], "titre": {"yan": 0.25}, "kapi": KAPI, "depo": [[0, 0], [R3(T["VARD"] - 0.3), 0], [R3(T["VARD"] + 0.25), -0.7], [T["CARP"] - 0.05, -0.7], [T["CARP"], 0]], "urunW": URUNW, "barkodIsik": BIPW, "kasaEkran": EKRAN,
          "karart": KARART, "ucan": UCAN}
 WHO = {"ece": B.ECE_ID, "meric": "kot724b", "lider": "mert724", "mert": "mert724", "teyze": "teyze80"}
 

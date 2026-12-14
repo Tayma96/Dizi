@@ -104,3 +104,14 @@ Kullanıcı: "daha 2 parça yaptın 2 parça daha lazım", "sen hazırla yeter" 
 **Ses (ElevenLabs v4, tek üretim):** T1 (Ayla) 27,5 · MT3 25,5 · LB 18 · MT4 13 · E10 23 · LK 19,5 = **~127 kredi**. LB boğuk sürümü `LBb.mp3` ffmpeg ile (alçak geçiren + yankı), ek kredi yok.
 **Whisper:** T1 1,00 · MT3 1,00 · MT4 1,00 · E10 0,86 · Almanca iki replik Türkçe modelde düşük (beklenen). Ağız senkronu ardışık karelerle kontrol edildi. Uzuv denetimi: sorun yok.
 **Teslim:** 724-20 (P1–P2) + 724-20b (P3–P4) uç uca → `bolumler/724-20-tam.mp4`.
+
+## v2 revizyon (14 Aralık 2026, kullanıcı geri bildirimi: "İğrenç olmuş")
+Kullanıcı şikâyetleri: Deniz Meriç girer girmez kaybolmadı; Meriç durağan; Meriç sesi telefon kaydı gibi; kamera açıları kötü (Meriç kasadayken Ece kameraya dönük, kasaya sırtı dönük); Ece+Meriç neden devralmaya geliyor; neden çikolata; cücelerin neden Mert'e dönüştüğü yok.
+Yapılanlar:
+- **Ses:** Meriç yeni ses "Emre - Bright and engaging" (`kP8ARB0FE9SWzM2p3Iep`), M1/M2/M3 yeniden (v4, 82 kredi). Seçim: 5 kHz üstü enerji −31 dB (eski −53 dB, boğuk).
+- **Açılış:** Deniz zil çalınca kapıya bakar, Ece'ye son bakış + küçük veda, 0,75 sn'de toza dönüşür [D]; geniş planda son toz çökerken Meriç içeride. Eski "Deniz el sallar" çekimi kaldırıldı (4 sn kısaldı).
+- **Kamera (180° kuralı):** Ece–Meriç ekseninin tek tarafı. Ece tekleri Meriç'in bakış çizgisine yakın 3/4, Meriç ve ürünler kadraj dışında. Meriç çekimleri gerçek omuz üstü: önde Ece'nin kendi sırtı (`sirt`), Meriç 3/4. Barkod/para alışverişi yan iki çekimde. Panik repliği cücenin yanından alçak açıyla.
+- **Meriç oyunculuğu [D]:** dinlerken baş onayları; M1'de göğüs kabarır + kıkırdarken omuz; M2'de bakış önce tezgâha sonra Ece'ye, eli ensede (mahcup); M3'te eliyle ağzını Mert'ten siper eder.
+- **Dönüşümün nedeni [D]:** Ece "Güzel olur ama öğle vardiyası için kimse yok" derken depo kapısı aralanır; lider aralıkta dinler, "kimse yok"ta başı kalkar, içeriye döner, kolla "gelin" işareti, kameraya kararlı baş sallama; sonra kapı açılır, cüceler çıkar. Maske yüzde 0,4 sn net tutulur (el iner), sonra eşleşen kesme Mert.
+- **P4 (yeniden yazıldı, hepsi [D]):** Meriç ve çikolata/"Zehn Lira fehlen" çıkarıldı. 19:00 Ece tek başına gece vardiyasına gelir: "Vardiyayı devralıyorum!" → Mert (donuk gülümseme) derin rahatlama nefesi + kaskatı asker selamı → kaskatı kısa adımlarla depoya, kapı açılır → Ece yakın: ekran dışı kapı çarpar, içeriden boğuk "Feierabend!" (Mesai bitti!) (lider sesi, v4, 30 kredi) → Ece tek omuz silker, kasaya döner. Siyah.
+- **P3:** Mert/teyze kameraları eksenin tek tarafına alındı; A2 omuz üstünde teyze sırtı önde.

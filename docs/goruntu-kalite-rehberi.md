@@ -413,3 +413,11 @@ Denetim: `node tools/kareler.mjs <id> 1 x.json <sn...> --denetim` artık `dirsek
 
 ### Render hızı (B19, 14 Aralık 2026)
 Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/kare; aynı kareler yeni işlemle ~0,6–1 sn). 2.000 kareden uzun bölümler `tools/render_parca.sh <Komp> <bolum> [500]` ile render edilir: 500 karelik sessiz dilimler (her biri yeni işlem) + tek seferde ses + birleştirme + −14 LUFS. Render sırasında kontak sayfası/Whisper çalıştırılmaz (işlemciyi paylaşır).
+
+## B19 v2 dersleri (kullanıcı: "kamera açıları çok kötü")
+- **180° kuralı hesapla denetlenir:** iki kişilik sahnede eksen (A→B) çizilir, her kameranın konumu için `çapraz(B−A, kam−A)` işareti aynı olmalı. B19 v1'de Ece tekleri eksenin öbür tarafındaydı (atlama).
+- **Omuz üstünde öndeki kişi kendi sırtıyla çizilir:** `q.sirt` anahtarlarıyla (çekim aralığında 1). Hazır ense katmanı (`sirtEceW`) o bölümün kostümünü/saçını taşımıyorsa KULLANILMAZ (B19'da hardal üst + at kuyruğu çıktı).
+- **Ön plana yanlışlıkla giren kol/ürün:** tekler karşı kişinin bakış çizgisine yakın ama onu kadraj dışında bırakan konumdan; kontak sayfasında kadraj kenarı ayrıca kontrol edilir.
+- **Kayboluş/dönüşüm gibi olaylar tetikleyicisiyle aynı anda:** (Deniz zil çalınca dağılır; araya başka çekim konmaz.)
+- **Motivasyon görünür olmalı:** karakterlerin bir karar verdiği an (lider "kimse yok"u duyar) ekranda gösterilir; yoksa izleyici "neden?" der.
+- **Seçilen ses spektrumla denetlenir:** 5 kHz üstü enerji çok düşükse (< −45 dB) ses telefon kaydı gibi duyulur; değiştir.
