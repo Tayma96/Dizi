@@ -74,3 +74,17 @@ Kapanma siyahının ardına zaman atlaması olarak eklendi (bölüm 78,2 sn).
 | SM | eşleşen kesme | Mert'in yüzü aynı yerde; kamera geri çekilir; Mert kollarını açar: "Taa taaa!" (yerde şapka, yanında 4. cüce) |
 | SN | son tablo | Meriç, Ece, kolları açık Mert; Meriç göz kırpar, Ece Mert'ten Meriç'e döner, "işte" omuz silkmesi [D]; komik buton, siyah |
 Müzik: sabahta hafif komik (0,09), cüceler çıkınca sofra komik (0,1), kuş ambiyansı 0,04. Sesler: M2, E5, E6 (Whisper "öyle var diyesi", 0,92), MT (Mert/Yunus).
+
+## "Taa taaa" sonrası (kullanıcı metni 4, 14 Aralık 2026, AYNEN) + senarist yardımcısı doğaçlaması
+Kullanıcı: Ece :"bi bu eksikti hıamınağ.." der. "Doğaçlama serbest, senarist yard senaryoyu komik hale çevirsin. Unutma Mert'in de kafası kopup ölmüştü Ece'nin önünde (B10), yoksa Mert aslında cüceler miydi? Soru işaretleri; Ece'nin tepkisini, duygusunu ona göre bağla."
+Duygu çizgisi: şok (ölü adam karşısında) -> travma (B10 sesleri kafasında) -> bitkin teslimiyet -> kaçış (Meriç'in teklifini kabul).
+| Çekim | İçerik |
+|---|---|
+| SN | Ece yakın: donar, solgunlaşır, kırpmaz; kafasının içinde B10'un kopma + "güm" sesleri ve çınlama [D]; alt göz kapağı seğirir, yutkunur [D]; "Bi bu eksikti... hıamınağ.." (küfürde tek el alnına, yüzünden çeneye sıvazlar [D]) |
+| SO | Meriç eğilip fısıldar: "Tanıyor musun?" [D] |
+| SP | Ece kırpmadan, düz: "Kafası koptu. Gözümün önünde." [D] |
+| SQ | Meriç başını yavaşça Mert'e çevirir, korkar, yutkunur [D] |
+| SR | Mert gülümsemesini bozmadan; başı fazla yana kayar (boyun gıcırtısı), iki eliyle kavrayıp "tık" diye düzeltir — "kafası kopmuştu / içinde cüceler mi var?" sorusu [D]; "Öğle vardiyası bende!" (eli göğsünde) [D] — vardiya sorununu "çözer" |
+| SS | Ece, gözü Mert'te: "Bırak beni eve." (eve'de Meriç'e döner) [D] — "şapşiik" teklifine dönüş |
+| SU | son tablo: Meriç korkmuş iki hızlı baş sallar, Mert el sallar; komik buton, siyah [D] |
+Sesler (v4, 116 kredi): E7 37, M3 19, E8 21,5, MT2 20, E9 18,5. Whisper: E7 0,92, M3/E8 1,00, MT2 0,79 ("öğle vardiyası"nı Whisper hep "öyle var diye..." duyuyor), E9 0,87 (kısık söyleyiş). Bölüm 94,5 sn.

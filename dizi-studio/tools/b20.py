@@ -61,6 +61,12 @@ REPLIK = {
     "E5": ("ece", "Yaa şapşiik!", 1.92),                                         # cilveli
     "E6": ("ece", "Güzel olur ama öğle vardiyası için kimse yok.", 4.8),
     "MT": ("mert", "Taa taaa!", 1.52),                                           # kollarını açarak
+    # kullanıcı metni 4 + senarist yardımcısı doğaçlaması [D]
+    "E7": ("ece", "Bi bu eksikti... hıamınağ..", 2.64),                          # kullanıcı
+    "M3": ("meric", "Tanıyor musun?", 1.28),                                     # [D] fısıltı
+    "E8": ("ece", "Kafası koptu. Gözümün önünde.", 2.56),                        # [D] B10 sürekliliği
+    "MT2": ("mert", "Öğle vardiyası bende!", 1.76),                              # [D]
+    "E9": ("ece", "Bırak beni eve.", 1.52),                                      # [D] Meriç'in teklifini kabul eder
 }
 ALTYAZI = {}
 ZM = json.load(open(f"{SD}/zaman.json")) if os.path.exists(f"{SD}/zaman.json") else {}
@@ -178,8 +184,21 @@ T["SK"] = R3(T["SJ"] + 1.3)          # paltolu kule; 4. cüce maskeyi fırlatır
 T["SL"] = R3(T["SK"] + 2.9)          # lider yüz: maske yüze
 T["SM"] = R3(T["SL"] + 0.6)          # eşleşen kesme: Mert! geri çekilen kamera
 at("MT", T["SM"] + 0.4)
-T["SN"] = R3(ve("MT") + 0.35)        # iki çekim: Ece ile Meriç donuk; Ece omuz silker [D]
-T["SIYAH2"] = R3(T["SN"] + 1.9)
+T["SN"] = R3(ve("MT") + 0.3)         # Ece yakın: donar; B10 ses geri dönüşü (kopma, güm, çınlama), göz seğirir [D]
+at("E7", T["SN"] + 1.7)              # "Bi bu eksikti... hıamınağ.." (küfürde elleri yüzünü aşağı sıvazlar) [D]
+T["SO"] = R3(ve("E7") + 0.2)         # Meriç: eğilip fısıldar "Tanıyor musun?" [D]
+at("M3", T["SO"] + 0.3)
+T["SP"] = R3(ve("M3") + 0.1)         # Ece: kırpmadan "Kafası koptu. Gözümün önünde." [D]
+at("E8", T["SP"] + 0.3)
+T["SQ"] = R3(ve("E8") + 0.15)        # Meriç: başını yavaşça Mert'e çevirir, yutkunur [D]
+T["SR"] = R3(T["SQ"] + 1.3)          # Mert: gülümser; başı fazla yana kayar (boyun gıcırtısı), iki eliyle tak diye düzeltir [D]
+T["KAY"] = R3(T["SR"] + 0.35)
+T["TAKB"] = R3(T["SR"] + 1.0)
+at("MT2", T["SR"] + 1.45)            # "Öğle vardiyası bende!" (başparmakla göğsü) [D]
+T["SS"] = R3(ve("MT2") + 0.2)        # Ece: "Bırak beni eve." (gözü Mert'te, sonra Meriç'e) [D]
+at("E9", T["SS"] + 0.35)
+T["SU"] = R3(ve("E9") + 0.15)        # son tablo: Meriç iki hızlı baş sallar, Mert el sallar; komik buton [D]
+T["SIYAH2"] = R3(T["SU"] + 1.7)
 SON = R3(T["SIYAH2"] + 0.6)
 
 # ================================================================== KAT PLANI (m)
@@ -294,7 +313,13 @@ cek(T["SL"], T["SM"], KFL, it_(KFL, 80), "SL lider yüz: maske yüze (lastik şa
 cek(T["SM"], T["SN"], KFM, it_(KMG, 15), "SM eşleşen kesme: Mert! geri çekilir, Taa taaa")
 sm = T["SM"]
 YK += [[R3(sm + 0.2), *KFM], [R3(sm + 0.45), *lerp(KFM, KMG, 0.6)], [R3(sm + 0.7), *lerp(KFM, KMG, 0.92)], [R3(sm + 0.95), *KMG]]
-cek(T["SN"], SON, KSON, it_(KSON, 50), "SN iki çekim: donuk Ece ile Meriç, Ece omuz silker -> siyah")
+cek(T["SN"], T["SO"], KE2, it_(KE2, 140), "SN Ece yakın: donar, B10 ses geri dönüşü; Bi bu eksikti... hıamınağ..")
+cek(T["SO"], T["SP"], KM, it_(KM, 60), "SO Meriç: Tanıyor musun? (fısıltı)")
+cek(T["SP"], T["SQ"], KE2, it_(KE2, 60), "SP Ece: Kafası koptu. Gözümün önünde.")
+cek(T["SQ"], T["SR"], KMY, it_(KMY, 70), "SQ Meriç: başı yavaşça Mert'e döner, yutkunur")
+cek(T["SR"], T["SS"], it_(KMG, 250), it_(KMG, 300), "SR Mert: baş kayar, iki eliyle düzeltir; Öğle vardiyası bende!")
+cek(T["SS"], T["SU"], KE2, it_(KE2, 40), "SS Ece: Bırak beni eve.")
+cek(T["SU"], SON, KSON, it_(KSON, 40), "SU son tablo: Meriç baş sallar, Mert el sallar -> siyah")
 YK.sort(key=lambda x: x[0])
 KAM_AT = lambda t: [y for y in YK if y[0] <= t][-1][1:]
 
@@ -445,18 +470,39 @@ A(e, "duygu", T["SH"] + 0.6, "saskin")
 # SJ: boş bakış (tek yavaş göz kırpma)
 A(e, "bak", T["SJ"], *BK(KE, GOZ_ST)); A(e, "duygu", T["SJ"], "notr"); A(e, "gozSok", T["SJ"], 0.3)
 A(e, "goz", T["SJ"] + 0.55, 0); A(e, "goz", T["SJ"] + 0.72, 1); A(e, "goz", T["SJ"] + 0.95, 1); A(e, "goz", T["SJ"] + 1.12, 0)
-# SN: Mert'e bakar, sonra Meriç'e döner; "işte" omuz silkmesi [D]
+# SN: ölü Mert karşısında: şok -> travma (B10 sesleri kafasında) -> bitkin teslimiyet [D]
 sn = T["SN"]
-A(e, "bak", sn, *BK(KSON, (ST[0], 1.6, ST[1]))); A(e, "duygu", sn, "yorgun"); A(e, "gozSok", sn, 0)
-H.don(e, sn + 0.45, BK(KSON, (ST[0], 1.6, ST[1])), BK(KSON, bM()), sure=0.35)
-A(e, "omuzKalk", sn + 0.75, 0); A(e, "omuzKalk", sn + 0.95, 0.75); A(e, "omuzKalk", sn + 1.35, 0.05)
-A(e, "tilt", sn + 0.8, 0); A(e, "tilt", sn + 1.0, 5)
-e["konus"] = [konus(x) for x in ("E1", "E2", "E3", "E4", "E5", "E6")]
+GOZ_M = (ST[0], 1.62, ST[1])
+A(e, "bak", sn, *BK(KE2, GOZ_M)); A(e, "duygu", sn, "sok"); A(e, "gozSok", sn, 0.9); A(e, "egil", sn, 0); A(e, "tilt", sn, 0)
+A(e, "solgun", 0, 0); A(e, "solgun", sn + 0.3, 0); A(e, "solgun", sn + 1.0, 0.7)
+e["kirpmaz"].append([sn, R3(T["SO"])])
+for k_ in range(3):                                                             # alt göz kapağı seğirir
+    A(e, "gozKis", sn + 0.95 + 0.14 * k_, 0); A(e, "gozKis", sn + 1.0 + 0.14 * k_, 0.45); A(e, "gozKis", sn + 1.07 + 0.14 * k_, 0)
+e["yutkun"] = [[0, 0], [sn + 1.25, 0], [sn + 1.4, 1], [sn + 1.6, 0]]
+A(e, "duygu", L["E7"], "yorgun"); A(e, "gozSok", L["E7"], 0.2)
+w3 = ws("E7", 3)                                                               # "hıamınağ": elleri yüze kalkar, aşağı sıvazlar
+H.jest(e, "elR", w3 - 0.35, H.GEVSEK_R, (40, -800), sure=0.25, hazirlik=0.0, asma=0.0)      # tek el alnına (facepalm)
+A(e, "elPozR", w3 - 0.3, "acik")
+A(e, "elR", w3 + 0.6, 45, -700)                                                             # el yüzünden çeneye sıvazlanır
+H.jest(e, "elR", w3 + 0.7, (45, -700), H.GEVSEK_R, sure=0.35, hazirlik=0.0, asma=0.0)
+A(e, "egil", w3 - 0.2, 0); A(e, "egil", w3 + 0.1, 7); A(e, "egil", w3 + 0.8, 2)
+A(e, "elPozR", w3 + 1.0, "rahat")
+# SP: kırpmadan, düz: "Kafası koptu. Gözümün önünde."
+sp = T["SP"]
+A(e, "bak", sp, *BK(KE2, GOZ_M)); A(e, "duygu", sp, "notr"); A(e, "gozSok", sp, 0.45); A(e, "egil", sp, 0); A(e, "tilt", sp, -1)
+e["kirpmaz"].append([sp, R3(T["SQ"])])
+A(e, "solgun", T["SS"], 0.7); A(e, "solgun", SON, 0.4)
+# SS: "Bırak beni eve." gözü Mert'te, "eve"de Meriç'e kayar
+ss = T["SS"]
+A(e, "bak", ss, *BK(KE2, GOZ_M)); A(e, "duygu", ss, "yorgun"); A(e, "gozSok", ss, 0.1); A(e, "goz", ss, 0.2)
+H.don(e, ws("E9", 2) - 0.1, BK(KE2, GOZ_M), BK(KE2, bM()), sure=0.3)
+A(e, "bak", T["SU"], *BK(KSON, bM()))
+e["konus"] = [konus(x) for x in ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9")]
 e["isik"] = {"anahtar": {"aci": -62, "renk": "#fffaf2", "golge": "#4e5068", "yumusak": 0.85, "genis": 1.1, "guc": [[0, 0.4]]},
              "dolgu": [[0, 0.6]], "kenar": {"aci": -120, "renk": "#eef4ff", "guc": [[0, 0.24]]}, "hacim": 0.3, "ortam": "#eceef2"}
 e["gizle"] = [[0, R3(T["C2"] - 0.001)], [T["C4"], R3(T["C5"] - 0.001)], [T["C9"], R3(T["C10"] - 0.001)], [T["C12"], R3(T["C14"] - 0.001)],
               [T["C15"], R3(T["C16"] - 0.001)], [T["C18"], R3(S0 - 0.001)], [T["SB"], R3(T["SC"] - 0.001)], [T["SD"], R3(T["SE"] - 0.001)],
-              [T["SF"], R3(T["SG"] - 0.001)]]
+              [T["SF"], R3(T["SG"] - 0.001)], [T["SO"], R3(T["SP"] - 0.001)], [T["SQ"], R3(T["SR"] - 0.001)]]
 H.bitir(e)
 
 # ================================================================== DENİZ: "şşşt" -> el sallar -> toza dönüşür [D]
@@ -604,11 +650,25 @@ H.jest(m, "elR", T["SF"] + 1.0, (18, -680), (100, -540), sure=0.35, hazirlik=0.0
 A(m, "egil", T["SG"], -2); A(m, "duygu", T["SG"], "notr"); A(m, "gozSok", T["SG"], 0.1)
 A(m, "bak", T["SH"], *BKM(KREV, M_S, bE))
 H.don(m, T["SH"] + 0.55, BKM(KREV, M_S, bE), BKM(KREV, M_S, KAPI_M), sure=0.3)
-sn = T["SN"]
-A(m, "bak", sn, *BKM(KSON, M_S, (ST[0], 1.6, ST[1]))); A(m, "duygu", sn, "notr"); A(m, "gozSok", sn, 0.35)
-A(m, "goz", sn + 0.3, 0); A(m, "goz", sn + 0.4, 1); A(m, "goz", sn + 0.5, 1); A(m, "goz", sn + 0.6, 0)
-H.don(m, sn + 0.95, BKM(KSON, M_S, (ST[0], 1.6, ST[1])), BKM(KSON, M_S, bE), sure=0.35)
-m["konus"] = [konus("M1"), konus("M2")]
+# SO: Ece'ye eğilip fısıldar; gözü bir Mert'e bir Ece'ye [D]
+so = T["SO"]
+GOZ_M = (ST[0], 1.62, ST[1])
+A(m, "bak", so, *BKM(KM, M_S, GOZ_M)); A(m, "duygu", so, "supheli"); A(m, "gozSok", so, 0.3)
+A(m, "egil", so, 0); A(m, "egil", so + 0.3, 7); A(m, "tilt", so + 0.3, 6)
+H.don(m, L["M3"] + 0.05, BKM(KM, M_S, GOZ_M), BKM(KM, M_S, bE), sure=0.25)
+# SQ: "Kafası koptu"nun ardından başı yavaşça Mert'e döner; yutkunur
+sq = T["SQ"]
+A(m, "bak", sq, *BKM(KMY, M_S, bE)); A(m, "egil", sq, 3); A(m, "tilt", sq, 3); A(m, "duygu", sq, "saskin")
+H.don(m, sq + 0.25, BKM(KMY, M_S, bE), BKM(KMY, M_S, GOZ_M), sure=0.85)
+A(m, "duygu", sq + 0.9, "korkmus"); A(m, "gozSok", sq + 0.9, 0.6)
+m["yutkun"] += [[sq + 0.95, 0], [sq + 1.1, 1], [sq + 1.3, 0]]
+m["kirpmaz"].append([sq, R3(T["SS"])])
+# SU: Ece "bırak beni eve" -> iki hızlı baş sallama, hâlâ korkmuş [D]
+su = T["SU"]
+A(m, "bak", su, *BKM(KSON, M_S, bE)); A(m, "duygu", su, "korkmus"); A(m, "egil", su, 0)
+for k_ in range(2):
+    A(m, "egil", su + 0.2 + 0.24 * k_, 7); A(m, "egil", su + 0.32 + 0.24 * k_, 0)
+m["konus"] = [konus("M1"), konus("M2"), konus("M3")]
 m["isik"] = e["isik"]
 H.bitir(m)
 
@@ -722,8 +782,25 @@ H.jest(mt, "elR", lmt - 0.05, H.GEVSEK_R, (330, -780), sure=0.3, hazirlik=0.06, 
 A(mt, "elPozL", lmt, "acik"); A(mt, "elPozR", lmt, "acik")
 A(mt, "tilt", lmt, 0); A(mt, "tilt", ws("MT", 1), 5); A(mt, "egil", lmt, 0); A(mt, "egil", ws("MT", 1), -4)
 A(mt, "duygu", ws("MT", 1), "gulen")
-A(mt, "bak", T["SN"], *H.yan_bakis(KSON, ST, ORTA, BOY_MT))
-mt["konus"] = [konus("MT")]
+# SR: gülümseme sabit; baş fazla yana kayar (boyun gıcırtısı), iki eliyle kavrayıp tak diye düzeltir; kollar yine açık [D]
+sr, ky, tk = T["SR"], T["KAY"], T["TAKB"]
+KR_ = it_(KMG, 250)
+A(mt, "bak", sr, *H.yan_bakis(KR_, ST, ORTA, BOY_MT)); A(mt, "duygu", sr, "mutlu"); A(mt, "tilt", sr, 5); A(mt, "egil", sr, 0)
+A(mt, "tilt", ky, 5); A(mt, "tilt", ky + 0.4, 55)
+H.jest(mt, "elL", tk - 0.3, (-330, -780), (-115, -800), sure=0.22, hazirlik=0.0, asma=0.0)
+H.jest(mt, "elR", tk - 0.28, (330, -780), (115, -800), sure=0.22, hazirlik=0.0, asma=0.0)
+A(mt, "tilt", tk - 0.04, 55); A(mt, "tilt", tk, -3); A(mt, "tilt", tk + 0.12, 0)
+H.jest(mt, "elL", tk + 0.2, (-115, -800), (-330, -780), sure=0.3, hazirlik=0.0, asma=0.04)
+H.jest(mt, "elR", tk + 0.22, (115, -800), (40, -640), sure=0.3, hazirlik=0.0, asma=0.0)     # sağ el göğse: "bende"
+A(mt, "elPozR", tk + 0.3, "isaret")
+A(mt, "duygu", L["MT2"], "gulen"); A(mt, "egil", ws("MT2", 2), -3)
+H.jest(mt, "elR", ve("MT2") + 0.1, (40, -640), (330, -780), sure=0.3, hazirlik=0.0, asma=0.0)
+A(mt, "elPozR", ve("MT2") + 0.15, "acik")
+# SU: el sallar (sağ el)
+A(mt, "bak", T["SU"], *H.yan_bakis(KSON, ST, ORTA, BOY_MT))
+for k_ in range(3):
+    A(mt, "elR", T["SU"] + 0.3 + 0.22 * k_, 300, -820); A(mt, "elR", T["SU"] + 0.41 + 0.22 * k_, 350, -760)
+mt["konus"] = [konus("MT"), konus("MT2")]
 mt["isik"] = e["isik"]
 H.bitir(mt)
 
@@ -803,7 +880,11 @@ SFX = [
     Es(SK + 1.08, "efekt/el_whoosh_kay", 0.18, sure=0.4), Es(SK + 1.5, "efekt/kumas_dus", 0.2, sure=0.4),
     Es(SK + 2.12, "efekt/el_whoosh_kay", 0.16, sure=0.35), Es(SK + 2.72, "efekt/b16_hop_tik", 0.25), Es(SK + 2.88, "efekt/b16_hop_tik", 0.12),
     Es(SL + 0.45, "efekt/b12s_lastik", 0.45, sure=0.6),
-    Es(T["SN"] + 1.0, "muzik/b8_komik_buton", 0.35),
+    # B10 geri dönüşü (kafasının içinde, uzak ve boğuk) [D]
+    Es(T["SN"] + 0.3, "efekt/b10_kopma_bogk", 0.22), Es(T["SN"] + 0.75, "efekt/b10p2_ceset_gum", 0.2),
+    Es(T["SN"] + 0.35, "efekt/cinlama", 0.05, sure=1.4, zarf=[[0, 0], [0.2, 1], [1.4, 0]]),
+    Es(T["KAY"] + 0.05, "efekt/b10e_boyun", 0.35, sure=0.5), Es(T["TAKB"], "efekt/b10p2_mandal_tik", 0.4),
+    Es(T["SU"] + 0.6, "muzik/b8_komik_buton", 0.35),
 ]
 # liderin tok adımları (kapıdan çıkış, dolanma, dönüş) [D]
 ADIM_T = [T["CIK0"] + 0.12 + 0.4 * i for i in range(4)] + [T["DON0"] + 0.45 + 0.38 * i for i in range(3)]
