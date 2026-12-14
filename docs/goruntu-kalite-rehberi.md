@@ -410,3 +410,6 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 Kök neden (motor, `Inserts16.tsx` hedefli kol): (1) `ikDogal` "alçak dirsek" kuralı, neredeyse gergin SARKAN kolda dirseği gövdenin içine (göbeğe) kırıyordu; (2) el yüze/omuz hizasına çıkınca önden-kol çözümü ön kolu uzun bulup genel IK'ya düşüyor, dirsek göğsün önünden karşı tarafa geçiyordu.
 Düzeltme (genel, tüm bölümler): sarkan kolda (el omzun ≥0,9 üst kol altında) dirsek omuz–el çizgisinde, hafif dışta (düz, gevşek kol); el omuz hizası/altındaysa IK dirseği DAİMA gövdeden dışa; yüze giden elde ön kol tam boy, dirsek elin altında hafif dışta (üst kol kameraya kısalır); hiçbir çözüm dirseği hem omuzdan hem elden içeride bırakamaz.
 Denetim: `node tools/kareler.mjs <id> 1 x.json <sn...> --denetim` artık `dirsek_ters(capraz)` da raporlar (S/E/H koordinatlarıyla). Teslim öncesi bölüm 3 sn arayla taranır; "sorun yok" olmadan render alınmaz.
+
+### Render hızı (B19, 14 Aralık 2026)
+Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/kare; aynı kareler yeni işlemle ~0,6–1 sn). 2.000 kareden uzun bölümler `tools/render_parca.sh <Komp> <bolum> [500]` ile render edilir: 500 karelik sessiz dilimler (her biri yeni işlem) + tek seferde ses + birleştirme + −14 LUFS. Render sırasında kontak sayfası/Whisper çalıştırılmaz (işlemciyi paylaşır).
