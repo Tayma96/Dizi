@@ -31,6 +31,7 @@ import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, Y
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
 import { cuceDugumler, SuruklemeIzi, YerSaat } from "./b10p3";
+import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
@@ -545,6 +546,18 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const kw = ((q.kirpW ?? []) as number[][]).find((w) => tg >= w[0] && tg < w[1]);
       const karV = q.karanlik ? kf1(q.karanlik, tg, 0) : 0;
       const karF = karV > 0.01 ? `brightness(${(1 - 0.88 * karV).toFixed(3)}) contrast(${(1 + 0.4 * karV).toFixed(3)}) blur(${(1.2 * karV).toFixed(2)}px)` : "";
+      // B19 (GENEL): q.toz [[t, 0..1]] karakter toza dönüşür (engine/toz2d); q.tozYon [dx, dy] px/sn, q.tozRenk
+      const tozU = q.toz ? kf1(q.toz, tg, 0) : 0;
+      if (q.toz) {
+        const tk0 = (q.toz as number[][]).filter((k0) => k0[1] <= 0.001).map((k0) => k0[0]);
+        const tk1 = (q.toz as number[][]).find((k0) => k0[1] >= 0.999);
+        const yrT = (K[ad] as Prm).yer?.[0] as number[] | undefined;
+        if (yrT && tk1) {
+          const t0z = Math.max(...tk0.filter((v) => v < tk1[0]), tk1[0] - 2), sz = yrT[3];
+          liste.push({ n: <TozBulut key={`tz${ad}`} ad={ad} kutu={[yrT[1] - 0.17 * sz, yrT[2] - 0.93 * sz, yrT[1] + 0.17 * sz, yrT[2]]} t0={t0z} t1={tk1[0]} tg={tg} yon={(q.tozYon as [number, number] | undefined) ?? [160, -60]} renk={q.tozRenk as string | undefined} olcek={sz / 1300} />, d: yanD(X, Z) - 0.003, arka: tezArkasi(X, Z), zW: Z });
+        }
+        if (tozU >= 0.999) return;
+      }
       const kirpW = kw ? `polygon(${[[kw[2], kw[4]], [kw[3], kw[4]], [kw[3], kw[5]], [kw[2], kw[5]]].map(([a1, b1]) => yanP(a1, b1, kw[6])).map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       const disari = X > 5.4 ? `polygon(${yanGirisBosluk().map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       // B17 (genel): q.isik = KarakterIsik (motive ışık: telefon ekranı alttan, TV arkadan kenar); guc alanları [[t,v]], q.isikRenk [[t,"#rrggbb"]] ana ışık rengi
@@ -563,7 +576,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const yatA = q.yat ? kf1(q.yat, tg, 0) : 0;
       const yr0 = (K[ad] as Prm).yer?.[0] as number[] | undefined;
       const yatT = Math.abs(yatA) > 0.05 && yr0 ? { transform: `translate(0px, ${(q.yatDy ? kf1(q.yatDy, tg, 0) : -0.075 * yr0[3] * Math.abs(Math.sin((yatA * Math.PI) / 180))).toFixed(1)}px) rotate(${yatA.toFixed(2)}deg)`, transformOrigin: `${yr0[1].toFixed(1)}px ${yr0[2].toFixed(1)}px` } : {};
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: [disari ? `${filt ?? ""} brightness(0.85)` : filt, karF].filter(Boolean).join(" ") || undefined, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: [disari ? `${filt ?? ""} brightness(0.85)` : filt, karF, tozU > 0.001 ? `url(#toz_${ad})` : ""].filter(Boolean).join(" ") || undefined, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{tozU > 0.001 ? tozFiltre(`toz_${ad}`, tozU, 3, ((q.tozYon as number[] | undefined) ?? [1, -0.4]).map((v) => Math.sign(v) * Math.min(1, Math.abs(v) / 160)) as [number, number]) : null}{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
       // B18 P3 (GENEL, gece/kızılötesi kayıt korkusu): q.karanlik [[t, 0..1]] karakteri karanlığa gömer (yüz seçilmez);
       // q.gozParla [[t, 0..1]] gözlerde kızılötesi yansıması (iki parlak nokta + hale), q.gozParlaYer [dx, dy] rig birimi (göz noktasına göre)
       { const gp = q.gozParla ? kf1(q.gozParla, tg, 0) : 0;

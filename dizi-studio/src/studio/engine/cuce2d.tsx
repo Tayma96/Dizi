@@ -35,6 +35,8 @@ export type LiderPoz = {
   t: number; govde?: number; adim?: number; kol?: LiderKol; kolR?: number; kolL?: number; agiz?: number; egil?: number; cene?: number;
   /** tabanca/anahtar çekme ilerlemesi 0..1 (elin belden çıkışı) */
   cek?: number; sal?: number; golgeMod?: boolean; ates?: number;
+  /** B19 (GENEL): tekme 0..1 (sağ bacak öne/yukarı; kapı tekmeleme), esya: sağ elde tutulan eşya ("cikolata") */
+  tekme?: number; esya?: string | null;
 };
 
 /** minicik tabanca (boyuna göre oyuncak; nişan/işaret yok). Orijin = kabza, namlu +x. cm */
@@ -54,7 +56,7 @@ const Anahtarlik: React.FC<{ sal: number }> = ({ sal }) => (
   </g>
 );
 
-export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "arka", kolR = 10, kolL = 10, agiz = 0, egil = 0, cene = 0, cek = 1, sal = 0, golgeMod, ates = 0 }) => {
+export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "arka", kolR = 10, kolL = 10, agiz = 0, egil = 0, cene = 0, cek = 1, sal = 0, golgeMod, ates = 0, tekme = 0, esya = null }) => {
   const gr = (govde * Math.PI) / 180, gs = Math.sin(gr), gc = Math.cos(gr);
   const fx = 10.5 * gs * 0.6;
   // ağır, tok adımlar: faz yavaş (1,1 adım/sn), gövde her adımda hafif çöker; omuzlar adımla yana sallanır (kendinden emin "kurum")
@@ -100,6 +102,7 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
         {kol === "anahtar" ? <g transform={`translate(${eL[0]} ${eL[1] + 2})`}><Anahtarlik sal={sal} /></g> : null}
         <path d={`M ${omR[0]} ${omR[1]} L ${eR[0]} ${eR[1]}`} stroke={HAKI} strokeWidth={6.6} strokeLinecap="round" />
         {tabancaGor ? <g transform={`translate(${eR[0]} ${eR[1]}) rotate(${elAci.toFixed(1)})`}><Tabanca ates={ates} /></g> : null}
+        {esya === "cikolata" ? <g transform={`translate(${eR[0]} ${eR[1] + 1.5}) rotate(${(elAci - 90).toFixed(1)})`}><rect x={-2.4} y={-1} width={4.8} height={12} rx={0.6} fill="#5a2a8a" stroke={O} strokeWidth={0.5} /><rect x={-2.4} y={2.5} width={4.8} height={3.2} fill="#e8c860" /></g> : null}
         <circle cx={eR[0]} cy={eR[1]} r={3.9} fill={TEN} stroke={O} strokeWidth={0.8} />
       </g>
     );
@@ -107,8 +110,15 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
   const ceneY = -cene * 0.12;
   return (
     <g transform={`rotate(${(egil + yalpa * 0.4).toFixed(2)} 0 0)`} style={golgeMod ? { filter: "brightness(0)" } : undefined}>
-      {ayak(-1)}{ayak(1)}
-      <path d={`M -6.5 -4 L -6.5 ${-11 + bob} M 6.5 -4 L 6.5 ${-11 + bob}`} stroke="#3a3222" strokeWidth={6} />
+      {ayak(-1)}{tekme > 0.02 ? null : ayak(1)}
+      <path d={`M -6.5 -4 L -6.5 ${-11 + bob}${tekme > 0.02 ? "" : ` M 6.5 -4 L 6.5 ${-11 + bob}`}`} stroke="#3a3222" strokeWidth={6} />
+      {tekme > 0.02 ? (() => {
+        // tekme: sağ bacak dizden öne fırlar; ayak tabanı kameraya (önden görünüş: yukarı ve büyür)
+        const u = Math.min(1, tekme), fx2 = 7.5 + 2 * u, fy = -4 - 13 * u, k = 1 + 0.55 * u;
+        return <g><path d={`M 6.5 ${-11 + bob} Q ${8 + 3 * u} ${-8 - 6 * u} ${fx2} ${fy}`} stroke="#3a3222" strokeWidth={6 * (1 + 0.25 * u)} fill="none" strokeLinecap="round" />
+          <ellipse cx={fx2} cy={fy - 1.5 * u} rx={5.5 * k} ry={3.4 * k * (1 + 0.6 * u)} fill="#141010" />
+          <ellipse cx={fx2} cy={fy - 1.5 * u} rx={3.6 * k} ry={2.2 * k * (1 + 0.6 * u)} fill="#2a2220" /></g>;
+      })() : null}
       {kollarArka}
       {/* gövde: göğüs önde (kol "arka"da biraz şişkin) */}
       <path d={`M -15 ${-9 + bob} L 15 ${-9 + bob} L ${11.5 + (kol === "arka" ? 1 : 0)} ${-32 + bob} Q 0 ${-35 + bob - (kol === "arka" ? 1.2 : 0)} ${-11.5 - (kol === "arka" ? 1 : 0)} ${-32 + bob} Z`} fill={HAKI} stroke={O} strokeWidth={1.2} strokeLinejoin="round" />

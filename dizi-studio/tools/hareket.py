@@ -403,3 +403,46 @@ def yan_ots(ece, sam, xe=820, xs=430, d=0.62, yk=1.58, f=1250, hs=1.4):
                 best = (err, cx, cz, th)
     _, cx, cz, th = best
     return (R3(cx), yk, R3(cz), R3(cx + math.sin(th) * 0.9), hs, R3(cz + math.cos(th) * 0.9), f, 0)
+
+
+# ------------------------------------------------------------------ (B18 P3 -> B19 GENEL) yan dünyası kamera çözücüsü
+# kadrajla(konum, [(dünya noktası, ekran x, ekran y|None), ...], f=None) -> yanKam anahtarı (9 değer); kam_it(k, df, dx, dy, dz, roll): itiş/kaydırma
+def kam_proj(c, th, ph, f, P):
+    SN, CS, PS, PC = math.sin(th), math.cos(th), math.sin(ph), math.cos(ph)
+    dx, dy, dz = P[0] - c[0], P[1] - c[1], P[2] - c[2]
+    fw = dx * SN + dz * CS
+    r = dx * CS - dz * SN
+    u, d = dy * PC - fw * PS, max(0.12, fw * PC + dy * PS)
+    return 540 + f * r / d, 960 - f * u / d
+
+
+def kadrajla(c, hedef, f=None):
+    P0 = hedef[0][0]
+    th0 = math.atan2(P0[0] - c[0], P0[2] - c[2])
+    best = None
+    fl = [f] if f else [300 + 20 * i for i in range(141)]
+    for ff in fl:
+        for i in range(-60, 61):
+            th = th0 + math.radians(i * 0.5)
+            for j in range(-40, 41):
+                ph = math.radians(j * 1.0)
+                e = sum((kam_proj(c, th, ph, ff, P)[0] - sx) ** 2 + (0 if sy is None else (kam_proj(c, th, ph, ff, P)[1] - sy) ** 2) for P, sx, sy in hedef)
+                if best is None or e < best[0]:
+                    best = (e, th, ph, ff)
+    for _ in range(2):
+        e0 = best
+        for i in range(-10, 11):
+            for j in range(-10, 11):
+                for ff in ([e0[3]] if f else [e0[3] + 4 * k for k in range(-5, 6)]):
+                    th, ph = e0[1] + math.radians(i * 0.05), e0[2] + math.radians(j * 0.1)
+                    e = sum((kam_proj(c, th, ph, ff, P)[0] - sx) ** 2 + (0 if sy is None else (kam_proj(c, th, ph, ff, P)[1] - sy) ** 2) for P, sx, sy in hedef)
+                    if e < best[0]:
+                        best = (e, th, ph, ff)
+    _, th, ph, ff = best
+    return (R3(c[0]), R3(c[1]), R3(c[2]), R3(c[0] + math.sin(th)), R3(c[1] + math.tan(ph)), R3(c[2] + math.cos(th)), R3(ff), 0, 960)
+
+
+def kam_it(k, df=60, dx=0.0, dy=0.0, dz=0.0, roll=None):
+    return (R3(k[0] + dx), R3(k[1] + dy), R3(k[2] + dz), R3(k[3] + dx), R3(k[4] + dy), R3(k[5] + dz), R3(k[6] + df), k[7] if roll is None else roll, k[8])
+
+

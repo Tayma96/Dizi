@@ -6,6 +6,7 @@
  * ===================================================================================== */
 import React from "react";
 import { Cuce, type CuceKol } from "./cuce724";
+import { Lider2D, type LiderKol } from "./cuce2d";
 import { yanD, yanKapiBosluk, yanP } from "../sets/market724yan";
 
 type Prm = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -30,6 +31,35 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   const out: { n: React.ReactNode; X: number; Z: number }[] = [];
   L.forEach((c, i) => {
     if (!c.w?.length || tg < c.w[0][0] || tg >= (c.bit ?? 1e9)) return;
+    // B19 (GENEL): lider cüce (Lider2D, diktatör parodisi) yan dünyasında.
+    //  w: [[t, X, Z, govde°, adim, egil°, cene°, agiz, tekme, kolR°, kolL°, hav]], kip: [[t, "arka"|"yan"|...]] (basamak), esya: [[t, "cikolata"|""]],
+    //  parla: [[t, 0..1]] aydınlanma (karanlık depodan ışığa), cm çizim: ≈ 0,8 m
+    if ((c as Prm).lider) {
+      const q = c as Prm;
+      const [X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav0] = kfS(q.w, tg, [0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0]);
+      const hav = hav0 ?? 0;
+      if (yanD(X, Z, 0.4) < 0.5) return;
+      const bas = <T,>(k: [number, T][] | undefined, d: T): T => { let v = d; for (const e of k ?? []) if (e[0] <= tg) v = e[1]; return v; };
+      const kip = bas<string>(q.kip, "arka") as LiderKol;
+      const esya = bas<string>(q.esya, "") || null;
+      const parla = q.parla ? kfS(q.parla, tg, [1])[0] : 1;
+      const [x, y] = yanP(X, hav, Z);
+      const s = pxm(X, hav + 0.4, Z) / 100;
+      out.push({
+        X, Z,
+        n: (
+          <svg key={`lider${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none",
+            filter: parla < 0.999 ? `brightness(${(0.08 + 0.92 * parla).toFixed(3)})` : undefined,
+            clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
+            <ellipse cx={x} cy={y} rx={s * 16} ry={s * 4} fill="#000" opacity={0.28 * parla} />
+            <g transform={`translate(${x} ${y}) scale(${s})`}>
+              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} />
+            </g>
+          </svg>
+        ),
+      });
+      return;
+    }
     const [X, Z, kafa, kolF, hiz, egil, hav0] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0, 0]);
     const hav = hav0 ?? 0;   // B13 P5: 7. değer = yerden yükseklik (m; kasaya/tezgâha çıkma)
     if (yanD(X, Z, 0.25) < 0.7) return;
