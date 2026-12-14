@@ -32,11 +32,11 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
   L.forEach((c, i) => {
     if (!c.w?.length || tg < c.w[0][0] || tg >= (c.bit ?? 1e9)) return;
     // B19 (GENEL): lider cüce (Lider2D, diktatör parodisi) yan dünyasında.
-    //  w: [[t, X, Z, govde°, adim, egil°, cene°, agiz, tekme, kolR°, kolL°, hav]], kip: [[t, "arka"|"yan"|...]] (basamak), esya: [[t, "cikolata"|""]],
+    //  w: [[t, X, Z, govde°, adim, egil°, cene°, agiz, tekme, kolR°, kolL°, hav, cek]] (cek: tabanca/bel kipinde elin belden çıkışı 0..1), kip: [[t, "arka"|"yan"|...]] (basamak), esya: [[t, "cikolata"|""]],
     //  parla: [[t, 0..1]] aydınlanma (karanlık depodan ışığa), cm çizim: ≈ 0,8 m
     if ((c as Prm).lider) {
       const q = c as Prm;
-      const [X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav0] = kfS(q.w, tg, [0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0]);
+      const [X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav0, cek0] = kfS(q.w, tg, [0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 1]);
       const hav = hav0 ?? 0;
       if (yanD(X, Z, 0.4) < 0.5) return;
       const bas = <T,>(k: [number, T][] | undefined, d: T): T => { let v = d; for (const e of k ?? []) if (e[0] <= tg) v = e[1]; return v; };
@@ -53,7 +53,7 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
             clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
             <ellipse cx={x} cy={y} rx={s * 16} ry={s * 4} fill="#000" opacity={0.28 * parla} />
             <g transform={`translate(${x} ${y}) scale(${s})`}>
-              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} />
+              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} />
             </g>
           </svg>
         ),

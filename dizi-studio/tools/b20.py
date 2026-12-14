@@ -54,11 +54,10 @@ REPLIK = {
     "E1": ("ece", "Yüz altmış.", 0.95),                                          # [D] (kullanıcı: "160 tutar")
     "E2": ("ece", "Bozuğum kalmamış, on liranız var mı?", 2.3),                  # kullanıcı
     "M1": ("meric", "Yahudi aklı buna da çözüm buldu.", 2.9),                   # kullanıcı (sonunda kıkırdama)
-    "E3": ("ece", "Yok yok, öyle demek istemedi, yanlış anladın!", 2.5),        # kullanıcı
-    "L1": ("lider", "Beschlagnahmt.", 1.1),                                     # [D] Almanca "el konuldu"
-    "E4": ("ece", "Bozuğum hâlâ yok.", 1.6),                                     # [D]
+    "E3": ("ece", "Yok. Yok! Öyle değil, yanlış anladın abi!", 2.6),            # kullanıcı (panik, durdurmaya çalışır)
+    "E4": ("ece", "Bizde bunlarla uğraşıyoruz işte.", 1.9),                      # kullanıcı (Meriç'e; sonra yapmacık gülümseme)
 }
-ALTYAZI = {"L1": "(Almanca) El konuldu."}
+ALTYAZI = {}
 ZM = json.load(open(f"{SD}/zaman.json")) if os.path.exists(f"{SD}/zaman.json") else {}
 YER_TUTUCU = []
 TAKE, D, L = {}, {}, {}
@@ -129,28 +128,25 @@ T["SUS"] = R3(T["C10"] + 0.55)       # müzik kesilir
 T["PAT"] = R3(T["SUS"] + 0.4)        # depo kapısı tekmeyle açılır
 T["C11"] = R3(T["PAT"] - 0.04)
 T["C12"] = R3(T["PAT"] + 2.1)        # Meriç yakın: donmuş, yutkunur
-T["C13"] = R3(T["C12"] + 1.0)        # alçak açı: lider kapıdan çıkar
+T["C13"] = R3(T["C12"] + 1.0)        # alçak açı: lider eşikten çıkar, el tabancada
 T["CIK0"] = R3(T["C13"] + 0.2)
-T["CIK1"] = R3(T["CIK0"] + 1.7)
-T["C14"] = R3(T["C13"] + 2.5)        # Ece: "Yok yok..."
-at("E3", T["C14"] + 0.15)
-T["DOLAN0"] = R3(T["C14"] - 0.1)     # lider tezgâhın ucundan dolanır (çekim dışında)
-T["DOLAN1"] = R3(ve("E3") + 0.6)
-T["C15"] = R3(ve("E3") + 0.25)       # iki çekim: lider Meriç'in yanında, çikolatayı işaret eder
-T["GOZ"] = R3(T["DOLAN1"] + 0.3)
-T["ISARET"] = R3(T["GOZ"] + 0.55)
-at("L1", T["ISARET"] + 0.15)
-T["UZAT"] = R3(ve("L1") + 0.35)
-T["VER"] = R3(T["UZAT"] + 0.8)
-T["C16"] = R3(T["VER"] + 0.6)        # geniş: lider depoya döner, kapı çarpar
-T["DON1"] = R3(T["C16"] + 1.5)
-T["KAPAN"] = R3(T["DON1"] + 0.3)
-T["C17"] = R3(T["KAPAN"] + 0.55)     # Ece: çekmeceye bakar, "Bozuğum hâlâ yok"
-at("E4", T["C17"] + 0.45)
-T["C18"] = R3(ve("E4") + 0.35)       # Meriç: göz rafa, el uzanır -> kapı gıcırdar -> donar
-T["EL"] = R3(T["C18"] + 0.6)
-T["GICIR"] = R3(T["EL"] + 0.45)
-T["SIYAH"] = R3(T["GICIR"] + 1.15)
+T["CIK1"] = R3(T["CIK0"] + 1.5)
+T["SILAH"] = R3(T["CIK1"] + 0.15)    # tabancayı yarıya kadar çeker
+T["C14"] = R3(T["SILAH"] + 0.8)      # Ece: "Yok. Yok! Öyle değil..." (panik)
+at("E3", T["C14"] + 0.12)
+T["C15"] = R3(ve("E3") + 0.15)       # lider orta: bakış -> alarm geçti -> tabanca geri -> eller arkada -> döner
+T["SAKIN"] = R3(T["C15"] + 0.95)
+T["BEL0"] = R3(T["SAKIN"] + 0.15)
+T["ARKA"] = R3(T["BEL0"] + 0.75)
+T["DON0"] = R3(T["ARKA"] + 0.4)
+T["C16"] = R3(T["DON0"] + 0.45)      # geniş: lider depoya girer, kapı sertçe çarpar
+T["DON1"] = R3(T["C16"] + 1.25)
+T["KAPAN"] = R3(T["DON1"] + 0.2)
+T["C17"] = R3(T["KAPAN"] + 0.75)     # Ece yakın: Meriç'e döner, "Bizde bunlarla uğraşıyoruz işte." + yapmacık gülümseme
+at("E4", T["C17"] + 0.5)
+T["GUL"] = R3(ve("E4") + 0.08)
+T["C18"] = R3(T["GUL"] + 0.9)        # Meriç: boş bakış, yavaş tek baş sallama
+T["SIYAH"] = R3(T["C18"] + 1.6)
 SON = R3(T["SIYAH"] + 0.6)
 
 # ================================================================== KAT PLANI (m)
@@ -179,15 +175,16 @@ KD2 = it_(kad((0.3, 1.5, 1.5), [(bD, 540, 800)], f=2100), 0)                    
 KW1 = kad((-2.1, 1.62, -1.55), [(bE, 300, 760), ((5.0, 1.75, -1.9), 870, 690)])               # geniş: kasa + giriş
 KE = kad((1.15, 1.45, -0.25), [(bE, 560, 720)], f=1850)                                       # Ece yakın (müşteri tarafı)
 KE2 = it_(KE, 300)
-KD = kad((0.4, 1.5, 1.7), [(bD, 470, 800), ((RAF_M[0], 1.66, RAF_M[1]), 860, None)], f=1350)  # Deniz orta; arkada rafta Meriç
+KD = kad((-1.9, 1.5, 1.1), [(bD, 700, 800), ((RAF_M[0], 1.66, RAF_M[1]), 380, None)], f=1350)  # tezgâhın arkasından: Deniz orta, arkada rafta Meriç
 K4 = kad((-0.95, 1.56, 1.25), [(bE, -60, 700), (bM(), 640, 690)])                             # omuz üstü: Ece önde, Meriç karşıda
-KEM = kad((0.95, 1.5, -0.55), [(bE, 520, 760), ((E[0], 0.95, E[1] - 0.3), 520, None)], f=1500)  # Ece orta (çekmece)
+KEM = kad((1.0, 1.45, -0.05), [(bE, 520, 760), ((E[0], 0.95, E[1] - 0.3), 520, None)], f=1500)  # Ece orta (çekmece), tezgâhın ucundan
 K6 = kad((-1.5, 1.72, -2.35), [(bE, 300, 720), (bM(), 600, 700)])                             # yan iki çekim
 KM = kad((-0.9, 1.6, 0.95), [(bM(), 560, 720)], f=1500)                                       # Meriç orta (tezgâhın arkasından)
 KMY = it_(KM, 260)
 KP = kad((-2.2, 1.65, -1.6), [(bE, 300, 780), (KAPI_M, 690, 900)])                            # PAT geniş: Ece, depo kapısı
-KL = kad((1.8, 0.45, 0.25), [((1.5, 0.75, 1.9), 540, 860)], f=1050)                           # alçak açı: kapıdan çıkan lider
-KLC = kad((2.35, 1.15, -1.95), [(bM(), 360, 640), ((LIDER_YAN[0], 0.55, LIDER_YAN[1]), 640, 1120)])   # lider + Meriç
+LON = (1.52, 0.6, 1.45)
+KL = kad((2.35, 0.6, -0.55), [(LON, 540, 900)], f=1100)                                    # alçak açı: eşikten çıkan lider + kapı
+KL2 = kad((2.2, 0.55, -0.2), [(LON, 560, 820)], f=1500)                                    # lider orta (alçak)
 
 YK, SHOTS, KURGU = [], [], []
 
@@ -212,12 +209,12 @@ YK[-1:-1] = [[T["PUNCH"] - 0.01, *it_(KM, 30)], [R3(T["PUNCH"] + 0.12), *it_(KM,
 cek(T["C10"], T["C11"], KE, it_(KE, 30), "C10 Ece: zoraki kıkırdama -> sessizlik")
 cek(T["C11"], T["C12"], it_(KP, 60), KP, "C11 PAT: depo kapısı, lider eşikte (geri itiş)")
 cek(T["C12"], T["C13"], KMY, it_(KMY, 120), "C12 Meriç yakın: donmuş, yutkunur")
-cek(T["C13"], T["C14"], KL, it_(KL, 90, dy=-0.05), "C13 alçak açı: lider kapıdan çıkar")
-cek(T["C14"], T["C15"], KEM, it_(KEM, 110), "C14 Ece: Yok yok, yanlış anladın")
-cek(T["C15"], T["C16"], KLC, it_(KLC, 120), "C15 lider + Meriç: Beschlagnahmt, çikolata")
-cek(T["C16"], T["C17"], KP, it_(KP, 30), "C16 geniş: lider depoya döner, kapı çarpar")
-cek(T["C17"], T["C18"], KEM, it_(KEM, 80), "C17 Ece: Bozuğum hâlâ yok")
-cek(T["C18"], SON, KM, it_(KM, 260), "C18 Meriç: el rafa -> gıcırtı -> donar")
+cek(T["C13"], T["C14"], KL, it_(KL, 110, dy=-0.04), "C13 alçak açı: lider eşikten çıkar, tabancayı yarıya çeker")
+cek(T["C14"], T["C15"], KEM, it_(KEM, 140), "C14 Ece: Yok. Yok! Öyle değil, yanlış anladın abi! (panik)")
+cek(T["C15"], T["C16"], KL2, it_(KL2, 90), "C15 lider: bakış -> alarm geçti -> tabanca geri, eller arkada, döner")
+cek(T["C16"], T["C17"], KP, it_(KP, 40), "C16 geniş: lider depoya girer, kapı sertçe çarpar")
+cek(T["C17"], T["C18"], KE, it_(KE, 70), "C17 Ece: Bizde bunlarla uğraşıyoruz işte + yapmacık gülümseme")
+cek(T["C18"], SON, KM, it_(KM, 120), "C18 Meriç: boş bakış, yavaş baş sallama -> siyah")
 YK.sort(key=lambda x: x[0])
 KAM_AT = lambda t: [y for y in YK if y[0] <= t][-1][1:]
 
@@ -287,25 +284,37 @@ P = T["PAT"]
 A(e, "ezil", P, 0); A(e, "ezil", P + 0.04, 0.06); A(e, "ezil", P + 0.15, -0.02); A(e, "ezil", P + 0.32, 0)
 A(e, "gozSok", P, 0); A(e, "gozSok", P + 0.05, 0.9); A(e, "duygu", P + 0.04, "korkmus")
 H.don(e, P + 0.1, BK(KP, bM()), BK(KP, KAPI_M), sure=0.22)
-# C14: eller yukarı, yatıştırıcı gergin gülümseme: "Yok yok..."
-A(e, "duygu", T["C14"], "mahcup"); A(e, "gozSok", T["C14"], 0.4)
-A(e, "bak", T["C14"], *BK(KEM, (1.4, 0.6, 1.2)))
-H.jest(e, "elL", L["E3"] - 0.05, H.GEVSEK_L, (-170, -720), sure=0.25, hazirlik=0.03, asma=0.05)
-H.jest(e, "elR", L["E3"] - 0.02, H.GEVSEK_R, (170, -720), sure=0.25, hazirlik=0.03, asma=0.05)
-A(e, "elPozL", L["E3"], "acik"); A(e, "elPozR", L["E3"], "acik")
-for i, tw in enumerate([ws("E3", 0), ws("E3", 1), ws("E3", 4)]):            # "yok yok ... yanlış": eller sallanır
-    A(e, "elL", tw, -190, -705); A(e, "elL", tw + 0.12, -150, -735)
-    A(e, "elR", tw, 190, -705); A(e, "elR", tw + 0.12, 150, -735)
-A(e, "bak", ws("E3", 2), *BK(KEM, (1.2, 0.5, 0.2))); A(e, "tilt", ws("E3", 2), -5); A(e, "tilt", ve("E3"), 0)
-H.jest(e, "elL", ve("E3") + 0.5, (-150, -735), H.GEVSEK_L, sure=0.35, hazirlik=0.0, asma=0.0)
-H.jest(e, "elR", ve("E3") + 0.52, (150, -735), H.GEVSEK_R, sure=0.35, hazirlik=0.0, asma=0.0)
-A(e, "elPozL", ve("E3") + 0.6, "rahat"); A(e, "elPozR", ve("E3") + 0.6, "rahat")
-# C16 kapı çarpar: omuzlar kalkar; C17 çekmeceye bakar, "Bozuğum hâlâ yok" (yorgun, düz)
-A(e, "ezil", T["KAPAN"], 0); A(e, "ezil", T["KAPAN"] + 0.05, 0.04); A(e, "ezil", T["KAPAN"] + 0.25, 0)
+# C14: panik: "Yok. Yok!": eller avuç öne, durdurmaya çalışır; öne eğilir; kelimelerde eller titrer
+LB = (LON[0], 1.0, LON[2])
+A(e, "duygu", T["C14"], "korkmus"); A(e, "gozSok", T["C14"], 0.6)
+A(e, "bak", T["C14"], *BK(KEM, LB))
+H.jest(e, "elL", L["E3"] - 0.12, H.GEVSEK_L, (-170, -720), sure=0.22, hazirlik=0.03, asma=0.06)
+H.jest(e, "elR", L["E3"] - 0.1, H.GEVSEK_R, (170, -720), sure=0.22, hazirlik=0.03, asma=0.06)
+A(e, "elPozL", L["E3"] - 0.05, "acik"); A(e, "elPozR", L["E3"] - 0.05, "acik")
+A(e, "egil", T["C14"], 1); A(e, "egil", L["E3"] + 0.2, 5)
+for tw in [ws("E3", 0), ws("E3", 1), ws("E3", 3), ws("E3", 5)]:
+    A(e, "elL", tw, -195, -700); A(e, "elL", tw + 0.12, -160, -735)
+    A(e, "elR", tw, 195, -700); A(e, "elR", tw + 0.12, 160, -735)
+A(e, "tilt", ws("E3", 2), -4); A(e, "tilt", ws("E3", 5), 3); A(e, "tilt", ve("E3"), 0)
+A(e, "duygu", ws("E3", 2), "mahcup")                                   # "öyle değil": yalvaran yarım gülümseme
+# C16: eller yavaşça iner (rahatlama), kapı çarpar: irkilir, gözler kapanır
 A(e, "bak", T["C16"], *BK(KP, KAPI_M))
+A(e, "elL", T["C16"], -160, -735); A(e, "elR", T["C16"], 160, -735)
+H.jest(e, "elL", T["C16"] + 0.3, (-160, -735), H.GEVSEK_L, sure=0.6, hazirlik=0.0, asma=0.0)
+H.jest(e, "elR", T["C16"] + 0.34, (160, -735), H.GEVSEK_R, sure=0.6, hazirlik=0.0, asma=0.0)
+A(e, "elPozL", T["C16"] + 0.8, "rahat"); A(e, "elPozR", T["C16"] + 0.8, "rahat"); A(e, "egil", T["C16"] + 0.5, 0)
+A(e, "duygu", T["C16"] + 0.4, "yorgun")
+K_ = T["KAPAN"]
+A(e, "ezil", K_, 0); A(e, "ezil", K_ + 0.05, 0.06); A(e, "ezil", K_ + 0.2, -0.02); A(e, "ezil", K_ + 0.4, 0)
+A(e, "goz", K_ + 0.02, 0); A(e, "goz", K_ + 0.06, 1); A(e, "goz", K_ + 0.32, 1); A(e, "goz", K_ + 0.42, 0)
+A(e, "gozSok", K_, 0.2)
+# C17: kapıdan Meriç'e döner (göz önce), yorgun düz söyler; sonra yapmacık gülümseme
+A(e, "bak", T["C17"], *BK(KE, KAPI_M))
+H.don(e, T["C17"] + 0.12, BK(KE, KAPI_M), BK(KE, bM()), sure=0.35)
 A(e, "duygu", T["C17"], "yorgun"); A(e, "gozSok", T["C17"], 0)
-A(e, "bak", T["C17"], *BK(KEM, (E[0], 0.85, E[1] - 0.3))); A(e, "egil", T["C17"], 4)
-A(e, "bak", ws("E4", 2), *BK(KEM, bM())); A(e, "egil", ws("E4", 2), 1)
+A(e, "tilt", L["E4"], 0); A(e, "tilt", ws("E4", 3), 3)
+A(e, "duygu", T["GUL"], "sahteGulus")
+A(e, "tilt", T["GUL"], 3); A(e, "tilt", T["GUL"] + 0.3, 6)
 e["konus"] = [konus(x) for x in ("E1", "E2", "E3", "E4")]
 e["isik"] = {"anahtar": {"aci": -62, "renk": "#fffaf2", "golge": "#4e5068", "yumusak": 0.85, "genis": 1.1, "guc": [[0, 0.4]]},
              "dolgu": [[0, 0.6]], "kenar": {"aci": -120, "renk": "#eef4ff", "guc": [[0, 0.24]]}, "hacim": 0.3, "ortam": "#eceef2"}
@@ -429,112 +438,73 @@ A(m, "duygu", P + 0.04, "korkmus"); A(m, "gozSok", P, 0); A(m, "gozSok", P + 0.0
 H.don(m, P + 0.08, BKM(KP, M_S, bE), BKM(KP, M_S, KAPI_M), sure=0.2)
 A(m, "bak", T["C12"], *BKM(KMY, M_S, KAPI_M))
 m["yutkun"] = [[0, 0], [T["C12"] + 0.35, 0], [T["C12"] + 0.55, 1], [T["C12"] + 0.85, 0]]
-m["kirpmaz"] = [[P, T["C16"]]]
-# C15: lider yanında; aşağı bakar, çikolatayı yavaşça alıp ona uzatır
-LY_B = (LIDER_YAN[0], 0.6, LIDER_YAN[1])
-A(m, "bak", T["C15"], *BKM(KLC, M_S, LY_B)); A(m, "egil", T["C15"], 4)
-A(m, "bak", L["L1"] + 0.3, *BKM(KLC, M_S, (M_S[0] - 0.1, 0.98, 0.15)))
-CIK_T = (M_S[0] - 0.05, 0.98, 0.15)
-EL_T = H.yan_el_dunya(KLC, M_S, CIK_T, BOY_M)
-EL_V = H.yan_el_dunya(KLC, M_S, (LIDER_YAN[0] - 0.12, 0.62, LIDER_YAN[1]), BOY_M)
-H.jest(m, "elR", T["UZAT"] - 0.45, H.GEVSEK_R, EL_T, sure=0.4, hazirlik=0.0, asma=0.0)
-m["tutR"].append([R3(T["UZAT"]), "cikolata"])
-H.jest(m, "elR", T["UZAT"] + 0.05, EL_T, EL_V, sure=0.6, hazirlik=0.0, asma=0.0)
-A(m, "bak", T["UZAT"] + 0.1, *BKM(KLC, M_S, LY_B))
-m["tutR"].append([R3(T["VER"]), None])
-H.jest(m, "elR", T["VER"] + 0.15, EL_V, H.GEVSEK_R, sure=0.4, hazirlik=0.0, asma=0.0)
-A(m, "egil", T["VER"] + 0.3, 0)
-# C18: göz rafa kayar, el usulca uzanır; gıcırtıda donar, el geri çekilir
-A(m, "duygu", T["C17"], "notr")
-A(m, "bak", T["C17"], *BKM(KEM, M_S, bE))
-A(m, "bak", T["C18"] + 0.2, *BKM(KM, M_S, bE)); A(m, "bak", T["C18"] + 0.45, *BKM(KM, M_S, (CIK[0], 1.0, CIK[2])))
-A(m, "duygu", T["C18"] + 0.4, "alayci")
-H.jest(m, "elR", T["EL"], H.GEVSEK_R, (210, -560), sure=0.5, hazirlik=0.0, asma=0.0)
-A(m, "elR", T["GICIR"] + 0.05, 225, -565)
-A(m, "duygu", T["GICIR"] + 0.08, "korkmus"); A(m, "gozSok", T["GICIR"] + 0.08, 0.7)
-H.don(m, T["GICIR"] + 0.15, BKM(KM, M_S, (CIK[0], 1.0, CIK[2])), BKM(KM, M_S, KAPI_M), sure=0.3)
-H.jest(m, "elR", T["GICIR"] + 0.45, (225, -565), H.GEVSEK_R, sure=0.45, hazirlik=0.0, asma=0.0)
+m["kirpmaz"] = [[P, T["KAPAN"]]]
+# C16: kapıyı izler; çarpışta irkilir, göz kırpar
+A(m, "bak", T["C16"], *BKM(KP, M_S, KAPI_M))
+A(m, "ezil", T["KAPAN"], 0); A(m, "ezil", T["KAPAN"] + 0.05, 0.05); A(m, "ezil", T["KAPAN"] + 0.22, 0)
+A(m, "goz", T["KAPAN"] + 0.03, 0); A(m, "goz", T["KAPAN"] + 0.07, 1); A(m, "goz", T["KAPAN"] + 0.25, 1); A(m, "goz", T["KAPAN"] + 0.34, 0)
+# C17-C18: Ece'ye döner; boş bakış, iki yavaş göz kırpma, tek yavaş baş sallama [D]
+A(m, "bak", T["C17"] + 0.3, *BKM(KE, M_S, bE))
+A(m, "duygu", T["C17"], "saskin"); A(m, "gozSok", T["C17"], 0.3)
+A(m, "bak", T["C18"], *BKM(KM, M_S, bE)); A(m, "duygu", T["C18"], "notr"); A(m, "gozSok", T["C18"], 0.25)
+for t_ in (T["C18"] + 0.3, T["C18"] + 0.85):
+    A(m, "goz", t_, 0); A(m, "goz", t_ + 0.1, 1); A(m, "goz", t_ + 0.22, 1); A(m, "goz", t_ + 0.32, 0)
+A(m, "egil", T["C18"] + 0.95, 0); A(m, "egil", T["C18"] + 1.15, 6); A(m, "egil", T["C18"] + 1.45, 0)
 m["konus"] = [konus("M1")]
 m["isik"] = e["isik"]
 H.bitir(m)
 
 # ================================================================== LİDER CÜCE (Lider2D; B14 tasarımı) [D] oyunculuk
-# w: [t, X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav]
+# w: [t, X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav, cek]
 LW = []
-def lw(t, X, Z, govde=0, adim=0, egil=0, cene=6, agiz=0, tekme=0, kolR=10, kolL=10):
-    LW.append([R3(t), X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, 0])
+def lw(t, X, Z, govde=0, adim=0, egil=0, cene=6, agiz=0, tekme=0, kolR=10, kolL=10, cek=1):
+    LW.append([R3(t), X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, 0, cek])
 
 
 lw(0, *DEPO_IC)
 lw(P - 0.08, *DEPO_IC, tekme=0.15, egil=-6)
 lw(P, *DEPO_IC, tekme=1.0, egil=-8)
 lw(P + 0.35, *DEPO_IC, tekme=0.85, egil=-4)
-lw(P + 0.7, *DEPO_IC, tekme=0, egil=0, cene=10)
-lw(T["CIK0"], *DEPO_IC, cene=10)
-lw(T["CIK0"] + 0.85, (DEPO_IC[0] + DEPO_ON[0]) / 2, (DEPO_IC[1] + DEPO_ON[1]) / 2, adim=1, cene=10)
-lw(T["CIK1"], *DEPO_ON, adim=0, cene=12)
-lw(T["DOLAN0"], *DEPO_ON, cene=12)
-lw(R3(T["DOLAN0"] + 0.9), 1.72, 0.85, govde=-60, adim=1, cene=8)
-lw(R3(T["DOLAN0"] + 1.9), 1.65, -0.2, govde=-30, adim=1, cene=8)
-lw(T["DOLAN1"], *LIDER_YAN, govde=0, adim=0, cene=20)          # Meriç'e yukarıdan bakar (çene havada)
-lw(T["GOZ"], *LIDER_YAN, govde=-10, cene=14)
-lw(T["ISARET"], *LIDER_YAN, govde=-15, cene=10, kolR=10)
-lw(T["ISARET"] + 0.25, *LIDER_YAN, govde=-15, cene=10, kolR=118)
-lw(T["UZAT"], *LIDER_YAN, govde=-10, cene=16, kolR=118)
-lw(T["UZAT"] + 0.3, *LIDER_YAN, govde=-10, cene=16, kolR=150)  # avucu yukarı açık bekler
-lw(T["VER"], *LIDER_YAN, govde=-10, cene=16, kolR=150)
-lw(T["VER"] + 0.35, *LIDER_YAN, govde=-5, cene=10, kolR=40)
-lw(T["C16"] - 0.01, *LIDER_YAN, govde=-5, cene=10, kolR=40)
-lw(T["C16"], 1.62, 0.7, govde=70, adim=1, cene=10, kolR=40)
-lw(T["DON1"] - 0.6, *DEPO_ON, govde=80, adim=1, cene=10, kolR=40)
-lw(T["DON1"], *DEPO_IC, govde=80, adim=1, cene=10, kolR=40)
-LIDER = {"lider": True, "w": LW, "kip": [[0, "arka"], [R3(T["ISARET"]), "yan"], [R3(T["C16"]), "yan"]],
-         "esya": [[0, ""], [R3(T["VER"]), "cikolata"]],
-         "parla": [[0, 0.35], [T["CIK0"], 0.4], [T["CIK1"], 1.0]],
-         "bit": T["DON1"] + 0.3}
-# ağız (Almanca replik): kelime içinde açık/kapalı titreşim
-AG = []
-for w in TAKE["L1"]["words"]:
-    a0, a1 = L["L1"] + VF + w["start"], L["L1"] + VF + w["end"]
-    n = max(2, int((a1 - a0) / 0.11))
-    for j in range(n + 1):
-        AG.append([R3(a0 + (a1 - a0) * j / n), 0.85 if j % 2 else 0.25])
-    AG.append([R3(a1 + 0.05), 0])
-
-
-def lider_konum(t):
-    for i in range(1, len(LW)):
-        if LW[i][0] >= t:
-            a, b = LW[i - 1], LW[i]
-            u = (t - a[0]) / max(1e-6, b[0] - a[0])
-            return [a[k] + (b[k] - a[k]) * u for k in range(1, 12)]
-    return LW[-1][1:]
-
-
-for t, v in AG:
-    r = lider_konum(t)
-    r[6] = v
-    LW.append([t, *[R3(x) if isinstance(x, float) else x for x in r]])
-LW.sort(key=lambda r: r[0])
+lw(P + 0.7, *DEPO_IC, tekme=0, egil=0, cene=10, cek=0)
+# C12'de (çekim dışı) el tabancanın kabzasına iner: kip "tabanca", cek 0
+lw(T["CIK0"], *DEPO_IC, cene=10, kolR=-25, cek=0)
+lw(T["CIK0"] + 0.75, (DEPO_IC[0] + DEPO_ON[0]) / 2, (DEPO_IC[1] + DEPO_ON[1]) / 2, adim=1, cene=12, kolR=-25, cek=0)
+lw(T["CIK1"], *DEPO_ON, adim=0, cene=14, kolR=-25, cek=0)
+lw(T["SILAH"], *DEPO_ON, cene=14, egil=2, kolR=-25, cek=0)
+lw(T["SILAH"] + 0.35, *DEPO_ON, cene=10, egil=4, kolR=-25, cek=0.42)        # yarıya çekilmiş: namlu aşağı
+lw(T["SAKIN"], *DEPO_ON, cene=8, egil=4, kolR=-25, cek=0.42)
+lw(T["SAKIN"] + 0.25, *DEPO_ON, cene=4, egil=-3, kolR=-25, cek=0.42)        # derin nefes: göğüs kalkar ...
+lw(T["BEL0"], *DEPO_ON, cene=6, egil=1, kolR=-25, cek=0.58)                 # (kip bel: 1-0.42)
+lw(T["BEL0"] + 0.5, *DEPO_ON, cene=8, egil=0, kolR=-25, cek=1.0)            # ... tabanca kılıfına
+lw(T["ARKA"], *DEPO_ON, cene=10, egil=0)
+lw(T["ARKA"] + 0.25, *DEPO_ON, cene=6, egil=6)                              # kısa, resmî baş selamı (onay)
+lw(T["DON0"], *DEPO_ON, cene=10, egil=0)
+lw(T["DON0"] + 0.4, *DEPO_ON, govde=80, cene=10)
+lw(T["C16"] + 0.1, *DEPO_ON, govde=80, cene=10)
+lw(T["DON1"], *DEPO_IC, govde=80, adim=1, cene=10)
+LIDER = {"lider": True, "w": LW, "kip": [[0, "arka"], [R3(T["C12"]), "tabanca"], [R3(T["BEL0"]), "bel"], [R3(T["ARKA"]), "arka"]],
+         "esya": [[0, ""]],
+         "parla": [[0, 0.62], [T["CIK0"], 0.68], [T["CIK1"], 1.0], [T["C16"] + 0.5, 0.75]],
+         "bit": T["DON1"] + 0.15}
 
 # ================================================================== DÜNYA (kapılar, ürünler, kasa, sarsıntı)
 KAPI = [[0, 0.15], [0.05, 0.6], [0.6, 1], [2.2, 1], [3.0, 0]]                   # giriş kapısı (Meriç)
 DEPO = [[0, 0], [P - 0.01, 0], [P + 0.09, -1.02], [P + 0.24, -0.82], [P + 0.42, -0.96], [P + 0.65, -0.9],
-        [T["DON1"], -0.9], [T["KAPAN"] - 0.13, -0.88], [T["KAPAN"], 0.0], [T["KAPAN"] + 0.06, 0.02], [T["KAPAN"] + 0.14, 0],
-        [T["GICIR"], 0], [T["GICIR"] + 0.7, -0.06], [SON, -0.06]]
+        [T["DON1"], -0.9], [T["KAPAN"] - 0.11, -0.86], [T["KAPAN"], 0.0], [T["KAPAN"] + 0.05, 0.03], [T["KAPAN"] + 0.12, -0.012], [T["KAPAN"] + 0.2, 0], [SON, 0]]
 LEVHA = [[0, 0], [P, 0]] + [[R3(P + 0.02 + i * 0.04), R3(9 * math.exp(-2.6 * i * 0.04) * math.sin(11 * i * 0.04))] for i in range(30)]
-LEVHA += [[T["KAPAN"], 0]] + [[R3(T["KAPAN"] + 0.02 + i * 0.04), R3(6 * math.exp(-3 * i * 0.04) * math.sin(11 * i * 0.04))] for i in range(25)]
+LEVHA += [[T["KAPAN"], 0]] + [[R3(T["KAPAN"] + 0.02 + i * 0.04), R3(9 * math.exp(-2.4 * i * 0.04) * math.sin(11 * i * 0.04))] for i in range(25)]
 LEVHA.sort(key=lambda k: k[0])
-TOZ_K = [[0, 0], [P, 0], [P + 0.9, 1], [P + 0.91, 0], [T["KAPAN"], 0], [T["KAPAN"] + 0.7, 0.8], [T["KAPAN"] + 0.71, 0]]
+TOZ_K = [[0, 0], [P, 0], [P + 0.9, 1], [P + 0.91, 0], [T["KAPAN"], 0], [T["KAPAN"] + 0.9, 1], [T["KAPAN"] + 0.91, 0]]
 SARS = [[0, 0], [T["TAK"] - 0.01, 0], [T["TAK"] + 0.02, 0.12], [T["TAK"] + 0.12, 0], [P - 0.01, 0], [P + 0.02, 1.25], [P + 0.35, 0.25], [P + 0.7, 0],
-        [T["KAPAN"] - 0.01, 0], [T["KAPAN"] + 0.02, 0.6], [T["KAPAN"] + 0.3, 0]]
+        [T["KAPAN"] - 0.01, 0], [T["KAPAN"] + 0.02, 1.0], [T["KAPAN"] + 0.3, 0.2], [T["KAPAN"] + 0.55, 0]]
 URUNW = [{"tur": "cips", "X": R3(M_S[0] - 0.28), "Z": 0.16, "v": 3, "t0": R3(T["TAK"])},
          {"tur": "kola", "X": R3(M_S[0] - 0.02), "Z": 0.2, "v": 1, "t0": R3(T["TAK"] + 0.02)},
-         {"tur": "cikolata", "X": R3(M_S[0] + 0.12), "Z": 0.14, "v": 2, "t0": R3(T["KOY"]), "t1": R3(T["UZAT"])}]
+         {"tur": "cikolata", "X": R3(M_S[0] + 0.12), "Z": 0.14, "v": 2, "t0": R3(T["KOY"])}]
 BIPW = [[R3(tb - 0.02), R3(tb + 0.2), R3(M_S[0] - 0.15), 1.08, 0.05, 0.26] for tb in T["BIP"]] + [[R3(T["BIP3"] - 0.02), R3(T["BIP3"] + 0.2), R3(M_S[0] + 0.12), 1.0, 0.1, 0.16]]
 EKRAN = [[0, ""], [T["BIP"][0], "₺ 85,00"], [T["BIP"][1], "₺ 160,00"], [T["BIP3"], "₺ 200,00"]]
 RAFLAR = [dict(RAF_G1, urun=RAF_URUN), dict(RAF_G2, urun=[["su", "kola"], ["biskuvi"], ["cips", "cips", "enerji"], ["cikolata", "sakiz"]])]
-FLOR = [[0, 1.0]]
+KP_ = T["KAPAN"]
+FLOR = [[0, 1.0], [KP_, 1.0], [KP_ + 0.04, 0.5], [KP_ + 0.1, 1.0], [KP_ + 0.17, 0.72], [KP_ + 0.26, 1.0]]   # [D] çarpışta floresan titrer
 KARART = [[0, 0], [T["SIYAH"] - 0.01, 0], [T["SIYAH"], 1], [SON, 1]]
 
 # ================================================================== SES: efekt + müzik (ücretsiz kütüphane; "kulak yormayan" düzeyler)
@@ -553,14 +523,21 @@ SFX = [
     Es(P, "efekt/b8y4_kapi_pat", 0.8),
     Es(P, "muzik/b10p2_sting_ani", 0.5),
     Es(P + 0.02, "muzik/b10p2_sub_kabaran", 0.45),
-    Es(P + 0.4, "muzik/market_tedirgin", 0.1, sure=T["KAPAN"] - P, zarf=[[0, 0], [1.2, 1], [T["KAPAN"] - P - 0.3, 1], [T["KAPAN"] - P, 0]]),
+    Es(P + 0.4, "muzik/market_tedirgin", 0.1, sure=T["KAPAN"] - P, zarf=[[0, 0], [1.2, 1], [T["SAKIN"] - P - 0.4, 1], [T["SAKIN"] - P, 0.45], [T["KAPAN"] - P - 0.05, 0.45], [T["KAPAN"] - P, 0]]),
     Es(T["C12"] + 0.5, "efekt/b16_yutkun_pes", 0.3, sure=0.9),
-    Es(T["KAPAN"], "efekt/b13_kapi_carp", 0.6),
-    Es(T["GICIR"], "efekt/kapi_gicirti", 0.4, sure=0.9),
-    Es(T["GICIR"] + 0.55, "muzik/b8_komik_buton", 0.35),
+    Es(T["SILAH"] + 0.05, "efekt/b13_kemer", 0.35, sure=0.6),                          # deri kılıf
+    Es(T["SILAH"] + 0.33, "efekt/b10p2_mandal_tik", 0.3),                              # metal: yarıya çekiş
+    Es(T["SAKIN"] + 0.05, "efekt/b10p2_ense_nefes_ver", 0.35),                         # alarm geçti: uzun nefes
+    Es(T["BEL0"] + 0.45, "efekt/b13_kemer", 0.3, sure=0.5),
+    Es(T["BEL0"] + 0.5, "efekt/b10p2_mandal_tik", 0.22),                               # kılıfa oturur
+    Es(T["KAPAN"] - 0.02, "efekt/b13_kapi_carp", 0.85),
+    Es(T["KAPAN"], "efekt/b8y4_kapi_pat", 0.45),
+    Es(T["KAPAN"] + 0.01, "muzik/b10p2_sub_kabaran", 0.3, sure=1.2),
+    Es(T["KAPAN"] + 0.03, "efekt/b13_floresan_tik", 0.25),
+    Es(T["GUL"] + 0.35, "muzik/b8_komik_buton", 0.35),
 ]
 # liderin tok adımları (kapıdan çıkış, dolanma, dönüş) [D]
-ADIM_T = [T["CIK0"] + 0.15 + 0.42 * i for i in range(4)] + [T["DOLAN0"] + 0.1 + 0.45 * i for i in range(7)] + [T["C16"] + 0.1 + 0.4 * i for i in range(4)]
+ADIM_T = [T["CIK0"] + 0.12 + 0.4 * i for i in range(4)] + [T["C16"] + 0.15 + 0.38 * i for i in range(3)]
 for i, t_ in enumerate(ADIM_T):
     SFX.append(Es(t_, "efekt/b10_tekme", 0.12 + 0.03 * (i % 2), perde=0.55, sure=0.25))
 for tb in T["BIP"] + [T["BIP3"]]:

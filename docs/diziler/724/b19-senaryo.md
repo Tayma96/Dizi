@@ -32,14 +32,14 @@ Deniz: seçenek 2 (toza dönüşür). Doğaçlama serbest. Ses kredisi limiti yo
 | C10 | Ece | zoraki kıkırdama [D]; müzik kesilir, 0,4 sn sessizlik |
 | C11 | geniş | PAT: depo kapısı içeriden tekmeyle DIŞA açılır (duvara çarpar, seker), toz, DEPO levhası sallanır, sarsıntı; eşikte lider cüce, tekme bacağı iniyor, arkadan depo ışığı (siluet) |
 | C12 | Meriç yakın | donmuş, yutkunur |
-| C13 | alçak açı | lider tok adımlarla ışığa çıkar, eller arkada, çene havada [D] |
-| C14 | Ece orta | eller havada, gergin: "Yok yok, öyle demek istemedi, yanlış anladın!" |
-| C15 | lider + Meriç | lider tezgâhı dolanıp Meriç'in dibine gelir, yukarı bakar; çikolatayı işaret eder: "Beschlagnahmt." (Almanca, "El konuldu") [D]; Meriç çikolatayı yavaşça eline bırakır [D] |
-| C16 | geniş | lider depoya döner, kapı çarpar [D] |
-| C17 | Ece orta | çekmeceye bakar: "Bozuğum hâlâ yok." [D] |
-| C18 | Meriç orta | göz yine çikolata rafına, el usulca uzanır; depo kapısı gıcırdayarak aralanır; donar, eli geri çeker; siyah [D] |
+| C13 | alçak açı | lider eşikten tok adımlarla çıkar, eli tabancanın kabzasında; tabancayı yarıya kadar çeker (namlu aşağı) [D] |
+| C14 | Ece orta | korku + panik, avuçlar öne, durdurmaya çalışır: "Yok. Yok! Öyle değil, yanlış anladın abi!" (kullanıcı, 14 Ara) |
+| C15 | lider orta (alçak) | bir an bakar; alarm geçmiş gibi derin nefes, tabancayı kılıfa geri sokar, eller arkada, kısa resmî baş selamı [D], döner (kullanıcı: "silahını geri sokmuş/alarm geçmiş gibi sakinleşip içeri girsin") |
+| C16 | geniş | lider depoya girer; kapı sertçe çarpar (sarsıntı, levha sallanır, toz, floresan titrer [D]); Ece'nin elleri yavaşça iner, ikisi irkilir |
+| C17 | Ece yakın | kapıdan Meriç'e döner: "Bizde bunlarla uğraşıyoruz işte." sonra yapmacık gülümseme (kullanıcı) |
+| C18 | Meriç orta | boş bakış, iki yavaş göz kırpma, tek yavaş baş sallama [D]; komik buton, siyah |
 
-Müzik/efekt (ücretsiz kütüphane): açılışta B18 gerilim drone'u → toz sesi → TAK'ta hafif komik müzik (0,13) → sessizlik → PAT (tekme + kapı + sting + sub) → tedirgin alt müzik (0,1) → kapı çarpması → gıcırtı + komik buton.
+Müzik/efekt (ücretsiz kütüphane): açılışta B18 gerilim drone'u → toz sesi → TAK'ta hafif komik müzik (0,13) → sessizlik → PAT (tekme + kapı + sting + sub) → tedirgin alt müzik (0,1) → kapı sertçe çarpar (çarpma + pat + sub + floresan tık) → sessizlik → Ece'nin yapmacık gülümsemesinde komik buton. Tabanca: deri kılıf + metal tık; sakinleşmede uzun nefes; müzik sakinleşmede yarıya iner.
 
 ## Ses planı (ElevenLabs v4, her replik tek üretim) — KREDİ BEKLİYOR
 Bağlı hesap 46 kredi (1 Ocak'ta yenilenir), eski hesap 23 (18 Aralık'ta yenilenir). Gerekli ≈ 150–250 kredi.
@@ -48,7 +48,9 @@ Bağlı hesap 46 kredi (1 Ocak'ta yenilenir), eski hesap 23 (18 Aralık'ta yenil
 | E1 | Ece · Nazlı `o9DOmAyPjfFu8AfoFAnM` | Yüz altmış. | `[distracted] [flatly] Yüz altmış.` |
 | E2 | Ece | Bozuğum kalmamış, on liranız var mı? | `[awkward] Bozuğum kalmamış... on liranız var mı?` |
 | M1 | Meriç · Ferhat `n098FBfZ6R6xoT1fshLi` (genç, rahat) | Yahudi aklı buna da çözüm buldu. | `[smug] [casually] Yahudi aklı buna da çözüm buldu. [chuckles]` |
-| E3 | Ece | Yok yok, öyle demek istemedi, yanlış anladın! | `[nervous] [fast] Yok yok! Öyle demek istemedi, yanlış anladın!` |
-| L1 | Lider · Emin epic `j9K9HnBcmgA6xNWqjlX0` (B14 sürekliliği) | (Almanca) El konuldu. | `[stern] [cold] Beschlagnahmt.` |
-| E4 | Ece | Bozuğum hâlâ yok. | `[deadpan] [quietly] ...Bozuğum hâlâ yok.` |
+| E3 | Ece | Yok. Yok! Öyle değil, yanlış anladın abi! | `[scared] [panicked] [fast] Yok. Yok! Öyle değil, yanlış anladın abi!` |
+| E4 | Ece | Bizde bunlarla uğraşıyoruz işte. | `[tired] [awkward] Bizde bunlarla uğraşıyoruz işte.` (sonra görüntüde yapmacık gülümseme) |
 Ses gelince: dosyalar `public/voice/724-20/<id>.mp3`, kelime zamanları `zaman.json` (Whisper), sonra `python3 tools/b20.py` (yer tutucular otomatik değişir).
+
+
+**Son güncelleme (14 Ara 2026, kullanıcı):** eski [D] son (çikolataya el koyma "Beschlagnahmt", "Bozuğum hâlâ yok", gıcırtı) KALDIRILDI; liderin repliği yok.
