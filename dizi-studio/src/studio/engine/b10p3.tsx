@@ -6,7 +6,7 @@
  * ===================================================================================== */
 import React from "react";
 import { Cuce, type CuceKol } from "./cuce724";
-import { Lider2D, type LiderKol } from "./cuce2d";
+import { Lider2D, type LiderKol, KulahSVG, MaskeSVG } from "./cuce2d";
 import { yanD, yanKapiBosluk, yanP } from "../sets/market724yan";
 
 type Prm = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -55,7 +55,7 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
             clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
             <ellipse cx={x} cy={y} rx={s * 16} ry={s * 4} fill="#000" opacity={0.28 * parla} />
             <g transform={`translate(${x} ${y}) scale(${s})`}>
-              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} />
+              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} sapka={bas<number>(q.sapka, 1) > 0.5} palto={q.palto ? kfS(q.palto, tg, [0])[0] : 0} paltoUzun={q.paltoUzun ?? 0} maske={q.maske ? kfS(q.maske, tg, [0])[0] : 0} />
             </g>
           </svg>
         ),
@@ -140,4 +140,23 @@ export const YerSaat: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
       <ellipse cx={x - r * 0.35} cy={y - r * 0.2} rx={r * 0.25} ry={r * 0.1} fill="#ffffff" opacity={0.35} />
     </g>
   );
+};
+
+/** B19 (GENEL): uçan/düşen eşya: p.ucan [{tur: "kulah"|"maske", yol: [[t, X, Y, Z, dönüş°]], bit?}] (yol başlamadan çizilmez;
+ *  son anahtardan sonra orada kalır, ör. yerde yatan külah). Ölçek dünyadan (cm). */
+export const ucanDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number; Y: number }[] => {
+  const L = (p.ucan ?? []) as { tur: string; yol: number[][]; bit?: number }[];
+  const out: { n: React.ReactNode; X: number; Z: number; Y: number }[] = [];
+  L.forEach((u, i) => {
+    if (!u.yol?.length || tg < u.yol[0][0] || tg >= (u.bit ?? 1e9)) return;
+    const [X, Y, Z, rot] = kfS(u.yol, tg, [0, 0, 0, 0]);
+    if (yanD(X, Z, Y) < 0.3) return;
+    const [x, y] = yanP(X, Y, Z);
+    const s = pxm(X, Y, Z) / 100;
+    out.push({ X, Z, Y, n: (
+      <svg key={`ucan${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none" }}>
+        <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot.toFixed(1)})`}>{u.tur === "maske" ? <MaskeSVG /> : <KulahSVG />}</g>
+      </svg>) });
+  });
+  return out;
 };

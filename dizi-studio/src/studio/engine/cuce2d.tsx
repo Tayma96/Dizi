@@ -35,6 +35,9 @@ export type LiderPoz = {
   t: number; govde?: number; adim?: number; kol?: LiderKol; kolR?: number; kolL?: number; agiz?: number; egil?: number; cene?: number;
   /** tabanca/anahtar çekme ilerlemesi 0..1 (elin belden çıkışı) */
   cek?: number; sal?: number; golgeMod?: boolean; ates?: number;
+  /** B19 (GENEL): sapka false = külah yok (fırlatıldı); palto 0..1 uzun trençkot (yakası kalkık, yalnız yüz görünür),
+   *  paltoUzun: paltonun ayak altına inen boyu (cm; omuzdaki cücelerin üstünü örter); maske 0..1 yüze geçen insan yüzü maskesi */
+  sapka?: boolean; palto?: number; paltoUzun?: number; maske?: number;
   /** B19 (GENEL): tekme 0..1 (sağ bacak öne/yukarı; kapı tekmeleme), esya: sağ elde tutulan eşya ("cikolata") */
   tekme?: number; esya?: string | null;
 };
@@ -56,7 +59,43 @@ const Anahtarlik: React.FC<{ sal: number }> = ({ sal }) => (
   </g>
 );
 
-export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "arka", kolR = 10, kolL = 10, agiz = 0, egil = 0, cene = 0, cek = 1, sal = 0, golgeMod, ates = 0, tekme = 0, esya = null }) => {
+const PALTO = "#8a6a44", PALTOK = "#5e452a";
+/** B19 (GENEL): insan yüzü maskesi (lastik; açık ten, kısa siyah saç, göz delikleri, hafif gülümseme) — yerel cm, merkez yüz ortası */
+export const MaskeSVG: React.FC = () => (
+  <g>
+    <ellipse cx={0} cy={0} rx={10.4} ry={12.2} fill="#f2d6c0" stroke={O} strokeWidth={0.9} />
+    <path d="M -10.4 -3 Q -11 -13.5 0 -13.8 Q 11 -13.5 10.4 -3 Q 8 -9.5 0 -9.8 Q -8 -9.5 -10.4 -3 Z" fill="#1a1412" />
+    <ellipse cx={-3.8} cy={-0.8} rx={1.9} ry={1.3} fill="#1a0e0a" />
+    <ellipse cx={3.8} cy={-0.8} rx={1.9} ry={1.3} fill="#1a0e0a" />
+    <path d="M -4.5 -3.8 Q -3.8 -4.8 -2.4 -4.1 M 2.4 -4.1 Q 3.8 -4.8 4.5 -3.8" stroke="#2a1a14" strokeWidth={0.8} fill="none" />
+    <path d="M 0 0.5 Q 1.2 3 0.2 3.6" stroke="#c09078" strokeWidth={0.8} fill="none" />
+    <path d="M -3.4 6.2 Q 0 8.4 3.4 6.2" stroke="#8a3a30" strokeWidth={1} fill="none" strokeLinecap="round" />
+  </g>
+);
+/** B19 (GENEL): kırmızı cüce külahı (tek başına; uçarken/yerde) — yerel cm, taban ortası (0,0), uç yukarıda */
+export const KulahSVG: React.FC = () => (
+  <g>
+    <path d="M -9.5 0 Q 0 -4 9.5 0 L 3.5 -27 Q 2 -28.5 0.8 -26.5 Z" fill="#b82a22" stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+    <path d="M -9.5 0 Q 0 -4 9.5 0" stroke="#6a120e" strokeWidth={1.5} fill="none" />
+  </g>
+);
+/** B19 (GENEL): uzun trençkot gövdesi (yakadan ayak altına `uzun` cm); eteğin altından iki minik bot görünür [şaka] */
+const PaltoGovde: React.FC<{ uzun: number; bob: number }> = ({ uzun, bob }) => {
+  const alt = Math.max(-4, uzun);
+  return (
+    <g>
+      <path d={`M -15 ${-33 + bob} Q 0 ${-36 + bob} 15 ${-33 + bob} L ${17 + alt * 0.08} ${alt - 2} Q 0 ${alt + 1.5} ${-17 - alt * 0.08} ${alt - 2} Z`} fill={PALTO} stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
+      <path d={`M 0 ${-32 + bob} L ${2.5} ${alt - 1}`} stroke={PALTOK} strokeWidth={1.1} />
+      <path d={`M -9 ${-32 + bob} L 1 ${-14 + bob} L 9 ${-32 + bob}`} stroke={PALTOK} strokeWidth={1.2} fill="none" />
+      {[-10, 2, 14, 26].filter((y) => y < alt - 6).map((y) => <circle key={y} cx={5.5} cy={y + bob * 0.3} r={0.9} fill="#3a2a18" />)}
+      <rect x={-16} y={-17 + bob} width={32} height={3.4} rx={1} fill={PALTOK} />
+      <rect x={-2.2} y={-17.6 + bob} width={4.4} height={4.6} rx={0.6} fill="none" stroke="#c8a850" strokeWidth={0.8} />
+      {uzun > 20 ? <><ellipse cx={-4.5} cy={alt + 1.8} rx={4.2} ry={2.4} fill="#141010" /><ellipse cx={4.8} cy={alt + 1.8} rx={4.2} ry={2.4} fill="#141010" /></> : null}
+    </g>
+  );
+};
+export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "arka", kolR = 10, kolL = 10, agiz = 0, egil = 0, cene = 0, cek = 1, sal = 0, golgeMod, ates = 0, tekme = 0, esya = null, sapka = true, palto = 0, paltoUzun = 0, maske = 0 }) => {
+  const pal = palto > 0.5, KR = pal ? PALTO : HAKI;
   const gr = (govde * Math.PI) / 180, gs = Math.sin(gr), gc = Math.cos(gr);
   const fx = 10.5 * gs * 0.6;
   // ağır, tok adımlar: faz yavaş (1,1 adım/sn), gövde her adımda hafif çöker; omuzlar adımla yana sallanır (kendinden emin "kurum")
@@ -97,12 +136,13 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
     const tabancaGor = kol === "tabanca" ? cek > 0.25 : kol === "bel" ? cek < 0.75 : false;
     kollarOn = (
       <g>
-        <path d={`M ${omL[0]} ${omL[1]} L ${eL[0]} ${eL[1]}`} stroke={HAKI} strokeWidth={6.6} strokeLinecap="round" />
+        <path d={`M ${omL[0]} ${omL[1]} L ${eL[0]} ${eL[1]}`} stroke={KR} strokeWidth={pal ? 7.6 : 6.6} strokeLinecap="round" />
         <circle cx={eL[0]} cy={eL[1]} r={3.9} fill={TEN} stroke={O} strokeWidth={0.8} />
         {kol === "anahtar" ? <g transform={`translate(${eL[0]} ${eL[1] + 2})`}><Anahtarlik sal={sal} /></g> : null}
-        <path d={`M ${omR[0]} ${omR[1]} L ${eR[0]} ${eR[1]}`} stroke={HAKI} strokeWidth={6.6} strokeLinecap="round" />
+        <path d={`M ${omR[0]} ${omR[1]} L ${eR[0]} ${eR[1]}`} stroke={KR} strokeWidth={pal ? 7.6 : 6.6} strokeLinecap="round" />
         {tabancaGor ? <g transform={`translate(${eR[0]} ${eR[1]}) rotate(${elAci.toFixed(1)})`}><Tabanca ates={ates} /></g> : null}
         {esya === "cikolata" ? <g transform={`translate(${eR[0]} ${eR[1] + 1.5}) rotate(${(elAci - 90).toFixed(1)})`}><rect x={-2.4} y={-1} width={4.8} height={12} rx={0.6} fill="#5a2a8a" stroke={O} strokeWidth={0.5} /><rect x={-2.4} y={2.5} width={4.8} height={3.2} fill="#e8c860" /></g> : null}
+        {esya === "maske" ? <g transform={`translate(${eR[0]} ${eR[1] - 9})`}><MaskeSVG /></g> : null}
         <circle cx={eR[0]} cy={eR[1]} r={3.9} fill={TEN} stroke={O} strokeWidth={0.8} />
       </g>
     );
@@ -110,8 +150,8 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
   const ceneY = -cene * 0.12;
   return (
     <g transform={`rotate(${(egil + yalpa * 0.4).toFixed(2)} 0 0)`} style={golgeMod ? { filter: "brightness(0)" } : undefined}>
-      {ayak(-1)}{tekme > 0.02 ? null : ayak(1)}
-      <path d={`M -6.5 -4 L -6.5 ${-11 + bob}${tekme > 0.02 ? "" : ` M 6.5 -4 L 6.5 ${-11 + bob}`}`} stroke="#3a3222" strokeWidth={6} />
+      {pal ? null : <>{ayak(-1)}{tekme > 0.02 ? null : ayak(1)}</>}
+      {pal ? null : <path d={`M -6.5 -4 L -6.5 ${-11 + bob}${tekme > 0.02 ? "" : ` M 6.5 -4 L 6.5 ${-11 + bob}`}`} stroke="#3a3222" strokeWidth={6} />}
       {tekme > 0.02 ? (() => {
         // tekme: sağ bacak dizden öne fırlar; ayak tabanı kameraya (önden görünüş: yukarı ve büyür)
         const u = Math.min(1, tekme), fx2 = 7.5 + 2 * u, fy = -4 - 13 * u, k = 1 + 0.55 * u;
@@ -129,6 +169,7 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
       {/* belde tabanca kılıfı (çekmeden önce) */}
       {kol === "arka" || ((kol === "tabanca") && cek < 0.25) || (kol === "bel" && cek >= 0.75) || kol === "anahtar" || kol === "yan" ? <rect x={-10} y={-18.5 + bob} width={3.4} height={5} rx={0.6} fill="#3a2614" stroke={O} strokeWidth={0.4} /> : null}
       <path d={`M -10 ${-32 + bob} L 9 ${-17 + bob}`} stroke="#2a1a0e" strokeWidth={1.6} />
+      {pal ? <PaltoGovde uzun={paltoUzun} bob={bob} /> : null}
       <g transform={`translate(0 ${(tit + bob).toFixed(2)}) rotate(${(-cene * 0.25).toFixed(2)} 0 -36)`}>
         <path d="M -5 -33 L 5 -33 L 4 -36 L -4 -36 Z" fill="#e2c0a6" />
         <circle cx={0} cy={-45} r={11} fill={TEN} stroke={O} strokeWidth={1} />
@@ -136,10 +177,10 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
         <path d="M -11 -47 Q -10 -57 0 -57.5 Q 10 -57 11 -47 Q 9 -52 0 -52.5 Q -8 -52 -11 -47 Z" fill="#121212" />
         <path d={`M ${fx + 10.5} -51.5 Q ${fx + 2} -57 ${fx - 9.5} -47 Q ${fx - 9} -42.5 ${fx - 6.2} -43.4 Q ${fx - 1} -49.5 ${fx + 10.2} -48.4 Z`} fill="#0e0e0e" />
         <path d={`M ${fx + 6} -52 Q ${fx} -53.5 ${fx - 6} -47.5`} stroke="#3a3a3a" strokeWidth={0.7} fill="none" />
-        <g transform="rotate(-24 2 -54)">
+        {sapka ? <g transform="rotate(-24 2 -54)">
           <path d="M -9.5 -53 Q 0 -57 9.5 -53 L 3.5 -80 Q 2 -81.5 0.8 -79.5 Z" fill="#b82a22" stroke={O} strokeWidth={1.2} strokeLinejoin="round" />
           <path d="M -9.5 -53 Q 0 -57 9.5 -53" stroke="#6a120e" strokeWidth={1.5} fill="none" />
-        </g>
+        </g> : null}
         <g transform={`translate(0 ${ceneY})`}>
           <path d={`M ${fx - 7} -48.6 L ${fx - 1.6} -46.4 M ${fx + 6.6} -48.6 L ${fx + 1.4} -46.4`} stroke="#121212" strokeWidth={1.6} strokeLinecap="round" />
           <circle cx={fx - 3.8} cy={-44.6} r={1.25} fill="#120606" />
@@ -149,6 +190,8 @@ export const Lider2D: React.FC<LiderPoz> = ({ t, govde = 0, adim = 0, kol = "ark
           <ellipse cx={fx + 0.2} cy={-36.6} rx={2.6 + agiz * 0.9} ry={0.45 + agiz * 2.6} fill="#3a0808" />
           {agiz > 0.3 ? <rect x={fx - 1.6} y={-36.6 - agiz * 2.5} width={3.6} height={1} fill="#f0ece0" /> : null}
         </g>
+        {maske > 0.01 ? <g transform={`translate(${fx * 0.6} ${-45 + (1 - maske) * 14}) scale(${0.85 + 0.15 * maske})`} opacity={Math.min(1, maske * 3)}><MaskeSVG /></g> : null}
+        {pal ? <path d={`M -12 -36.5 L -9 -31 L 9 -31 L 12 -36.5 L 8 -33.5 L 0 -32 L -8 -33.5 Z`} fill={PALTO} stroke={O} strokeWidth={0.9} strokeLinejoin="round" /> : null}
       </g>
       {kollarOn}
     </g>

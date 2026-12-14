@@ -30,7 +30,7 @@ import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
-import { cuceDugumler, SuruklemeIzi, YerSaat } from "./b10p3";
+import { cuceDugumler, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
 import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
@@ -598,6 +598,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z), zW: kd.Z }); }
     for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
+    for (const ud of ucanDugumler(p, tg)) liste.push({ n: ud.n, d: yanD(ud.X, ud.Z, ud.Y) - 0.05, arka: tezArkasi(ud.X, ud.Z) });
     // B18 P1 (GENEL): bağımsız hayvan oyuncu (rakun) ve dünya rafları (gondol) derinliğe göre sıralanır
     // raf yüzünün önünde/üstünde duran hayvan, o raftan SONRA çizilir (büyük nesnede tek derinlik sıralaması yanılır)
     const rafD = rafDugumler(p, tg);

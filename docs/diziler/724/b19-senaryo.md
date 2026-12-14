@@ -41,16 +41,36 @@ Deniz: seçenek 2 (toza dönüşür). Doğaçlama serbest. Ses kredisi limiti yo
 
 Müzik/efekt (ücretsiz kütüphane): açılışta B18 gerilim drone'u → toz sesi → TAK'ta hafif komik müzik (0,13) → sessizlik → PAT (tekme + kapı + sting + sub) → tedirgin alt müzik (0,1) → kapı sertçe çarpar (çarpma + pat + sub + floresan tık) → sessizlik → Ece'nin yapmacık gülümsemesinde komik buton. Tabanca: deri kılıf + metal tık; sakinleşmede uzun nefes; müzik sakinleşmede yarıya iner.
 
-## Ses planı (ElevenLabs v4, her replik tek üretim) — KREDİ BEKLİYOR
-Bağlı hesap 46 kredi (1 Ocak'ta yenilenir), eski hesap 23 (18 Aralık'ta yenilenir). Gerekli ≈ 150–250 kredi.
+## Ses planı (ElevenLabs v4, her replik tek üretim) — ÜRETİLDİ (yeni hesap: B19 sesleri 129,5 + sabah 89,5 kredi)
 | # | Kim / ses | Altyazı | v4 istemi |
 |---|---|---|---|
 | E1 | Ece · Nazlı `o9DOmAyPjfFu8AfoFAnM` | Yüz altmış. | `[distracted] [flatly] Yüz altmış.` |
 | E2 | Ece | Bozuğum kalmamış, on liranız var mı? | `[awkward] Bozuğum kalmamış... on liranız var mı?` |
 | M1 | Meriç · Ferhat `n098FBfZ6R6xoT1fshLi` (genç, rahat) | Yahudi aklı buna da çözüm buldu. | `[smug] [casually] Yahudi aklı buna da çözüm buldu. [chuckles]` |
 | E3 | Ece | Yok. Yok! Öyle değil, yanlış anladın abi! | `[scared] [panicked] [fast] Yok. Yok! Öyle değil, yanlış anladın abi!` |
-| E4 | Ece | Bizde bunlarla uğraşıyoruz işte. | `[tired] [awkward] Bizde bunlarla uğraşıyoruz işte.` (sonra görüntüde yapmacık gülümseme) |
+| E4 | Ece | Biz de bunlarla uğraşıyoruz işte. | `[tired] [awkward] Bizde bunlarla uğraşıyoruz işte.` (sonra görüntüde yapmacık gülümseme) |
 Ses gelince: dosyalar `public/voice/724-20/<id>.mp3`, kelime zamanları `zaman.json` (Whisper), sonra `python3 tools/b20.py` (yer tutucular otomatik değişir).
 
 
 **Son güncelleme (14 Ara 2026, kullanıcı):** eski [D] son (çikolataya el koyma "Beschlagnahmt", "Bozuğum hâlâ yok", gıcırtı) KALDIRILDI; liderin repliği yok.
+
+## Sabah 07:30 (kullanıcı metni 3, 14 Aralık 2026, AYNEN)
+"Saat 7:30 olur ece artık uykusu gelmiştir. Eee market kapanmıcaksa ben şimdi napcam diye düşünürken meriç istersen seni eve bırakabilirim der. "Yaa şapşiik " der ece cilveli şekilde. Meriç noluyo lan der gibi bakar, ece:" güzel olur ama öğle vardıyası için kimse yok" derken 3 cüce gelir biri liderdir, üst üste çıkarlar omuzlarına, lider en üsttedir, bir çeket giyerler ve alttaki 3 ü görünmez, lider üstte sadece yüzü görünür, yeni bir cüce gelir depodan elinde maske vardır, lidere doğru fırlatır lider tutar, lider kafasındaki şapkayı kafa hareketiyle fırlatır, maskeyi yüzüne geçirir ve mert'e dönüşür. "Taa taaa" der kollarını açarak."
+
+Kapanma siyahının ardına zaman atlaması olarak eklendi (bölüm 78,2 sn).
+| Çekim | Plan | İçerik |
+|---|---|---|
+| S0 | geniş | siyahtan açılış: camda gün ışığı, LED saat 07:30, kuş sesi; Ece çenesi avucunda uyukluyor, esner (el ağzında) [D]; Meriç elinde kola [D] |
+| SB | insert | LED saat 07:30 |
+| SC | Ece yakın | ağır göz kırpma, bakışı saatten depo kapısına kayar, iç çeker (düşünür; replik yok) |
+| SD | Meriç | "İstersen seni eve bırakabilirim." |
+| SE | Ece | "Yaa şapşiik!" cilveli: baş yana, omuz kalkar, gözler kısılır, elinin tersiyle havaya "hadi canım" itişi [D] |
+| SF | Meriç | "noluyo lan" bakışı: kola ağzının önünde donar, baş geri çekilir, iki hızlı göz kırpma [D] |
+| SG–SH | Ece orta → yüksek geniş | "Güzel olur ama öğle vardiyası için kimse yok." "vardiyası"nda depo kapısı gıcırdayarak açılır, lider + iki cüce çıkar; Ece ve Meriç kapıya döner |
+| SI | kule | cüce omuzdakine zıplar, lider en üste tırmanır, kollarını açıp dengesini bulur; alttakiler ağırlıkla çöker [D] |
+| SJ | Ece yakın | eliptik kesme: boş bakış, ekran dışı kumaş hışırtısı [D] |
+| SK | kule | paltolu kule: yalnız liderin yüzü, etek altında iki minik bot [D]; 4. cüce maskeyi başının üstünde getirir, fırlatır (dönerek uçar), lider tutar; kafa hareketiyle şapkayı fırlatır, şapka yere düşüp kalır |
+| SL | lider yüz | maskeyi yüzüne geçirir, lastik şaklaması [D] |
+| SM | eşleşen kesme | Mert'in yüzü aynı yerde; kamera geri çekilir; Mert kollarını açar: "Taa taaa!" (yerde şapka, yanında 4. cüce) |
+| SN | son tablo | Meriç, Ece, kolları açık Mert; Meriç göz kırpar, Ece Mert'ten Meriç'e döner, "işte" omuz silkmesi [D]; komik buton, siyah |
+Müzik: sabahta hafif komik (0,09), cüceler çıkınca sofra komik (0,1), kuş ambiyansı 0,04. Sesler: M2, E5, E6 (Whisper "öyle var diyesi", 0,92), MT (Mert/Yunus).
