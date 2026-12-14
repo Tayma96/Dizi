@@ -56,9 +56,7 @@
     "v": "X"
    }
   ],
-  "text": "Yüz altmış.",
-  "asrScore": 1.0,
-  "heard": "Yüz altmış."
+  "text": "Yüz altmış."
  },
  "m1_09": {
   "file": "voice/724-20/E2.mp3",
@@ -225,9 +223,7 @@
     "v": "X"
    }
   ],
-  "text": "Bozuğum kalmamış, on liranız var mı?",
-  "asrScore": 1.0,
-  "heard": "Bozuğum kalmamış 10 liranız var mı?"
+  "text": "Bozuğum kalmamış, on liranız var mı?"
  },
  "m1_12": {
   "file": "voice/724-20/M1.mp3",
@@ -378,9 +374,7 @@
     "v": "X"
    }
   ],
-  "text": "Yahudi aklı buna da çözüm buldu.",
-  "asrScore": 1.0,
-  "heard": "Yahudi aklı buna da çözüm buldu."
+  "text": "Yahudi aklı buna da çözüm buldu."
  },
  "m1_20": {
   "file": "voice/724-20/E3.mp3",
@@ -560,9 +554,7 @@
     "v": "X"
    }
   ],
-  "text": "Yok. Yok! Öyle değil, yanlış anladın abi!",
-  "asrScore": 1.0,
-  "heard": "Yok! Yok! Öyle değil! Yanlış anladın abi!"
+  "text": "Yok. Yok! Öyle değil, yanlış anladın abi!"
  },
  "m1_26": {
   "file": "voice/724-20/E4.mp3",
@@ -696,9 +688,7 @@
     "v": "X"
    }
   ],
-  "text": "Biz de bunlarla uğraşıyoruz işte.",
-  "asrScore": 1.0,
-  "heard": "Biz de bunlarla uğraşıyoruz işte."
+  "text": "Biz de bunlarla uğraşıyoruz işte."
  },
  "m1_32": {
   "file": "voice/724-20/M2.mp3",
@@ -839,9 +829,7 @@
     "v": "X"
    }
   ],
-  "text": "İstersen seni eve bırakabilirim.",
-  "asrScore": 1.0,
-  "heard": "İstersen seni eve bırakabilirim."
+  "text": "İstersen seni eve bırakabilirim."
  },
  "m1_34": {
   "file": "voice/724-20/E5.mp3",
@@ -900,9 +888,7 @@
     "v": "X"
    }
   ],
-  "text": "Yaa şapşiik!",
-  "asrScore": 0.889,
-  "heard": "Ya şapşik!"
+  "text": "Yaa şapşiik!"
  },
  "m1_37": {
   "file": "voice/724-20/E6.mp3",
@@ -1115,9 +1101,7 @@
     "v": "X"
    }
   ],
-  "text": "Güzel olur ama öğle vardiyası için kimse yok.",
-  "asrScore": 0.919,
-  "heard": "Güzel olur ama öyle var diyesi için kimse yok."
+  "text": "Güzel olur ama öğle vardiyası için kimse yok."
  },
  "m1_44": {
   "file": "voice/724-20/MT.mp3",
@@ -1160,9 +1144,7 @@
     "v": "X"
    }
   ],
-  "text": "Taa taaa!",
-  "asrScore": 0.727,
-  "heard": "Tata!"
+  "text": "Taa taaa!"
  },
  "m1_46": {
   "file": "voice/724-20/E7.mp3",
@@ -1275,9 +1257,7 @@
     "v": "X"
    }
   ],
-  "text": "Bi bu eksikti... hıamınağ..",
-  "asrScore": 0.923,
-  "heard": "Bir bu eksikti, hıyamına."
+  "text": "Bi bu eksikti... hıamınağ.."
  },
  "m1_48": {
   "file": "voice/724-20/M3.mp3",
@@ -1348,9 +1328,7 @@
     "v": "X"
    }
   ],
-  "text": "Tanıyor musun?",
-  "asrScore": 1.0,
-  "heard": "Tanıyor musun?"
+  "text": "Tanıyor musun?"
  },
  "m1_50": {
   "file": "voice/724-20/E8.mp3",
@@ -1479,9 +1457,7 @@
     "v": "X"
    }
   ],
-  "text": "Kafası koptu. Gözümün önünde.",
-  "asrScore": 1.0,
-  "heard": "Kafası koptu. Gözümün önünde."
+  "text": "Kafası koptu. Gözümün önünde."
  },
  "m1_53": {
   "file": "voice/724-20/MT2.mp3",
@@ -1569,90 +1545,82 @@
     "v": "X"
    }
   ],
-  "text": "Öğle vardiyası bende!",
-  "asrScore": 0.789,
-  "heard": "Öyle var diyorsun bende"
+  "text": "Öğle vardiyası bende!"
  },
  "m1_55": {
   "file": "voice/724-20/E9.mp3",
-  "duration": 1.567,
+  "duration": 1.306,
   "words": [
    {
-    "w": "Bırak",
-    "start": 0.16,
-    "end": 0.48
+    "w": "Hadi",
+    "start": 0.08,
+    "end": 0.24
    },
    {
-    "w": "beni",
-    "start": 0.6,
-    "end": 0.76
+    "w": "biz",
+    "start": 0.32,
+    "end": 0.4
    },
    {
-    "w": "eve.",
-    "start": 0.8,
-    "end": 1.45
+    "w": "kaçtık.",
+    "start": 0.48,
+    "end": 1.12
    }
   ],
   "mouth": [
    {
-    "t": 0.16,
-    "v": "M"
-   },
-   {
-    "t": 0.224,
-    "v": "I"
-   },
-   {
-    "t": 0.288,
+    "t": 0.08,
     "v": "L"
    },
    {
-    "t": 0.352,
+    "t": 0.12,
     "v": "A"
    },
    {
-    "t": 0.416,
+    "t": 0.16,
     "v": "L"
    },
    {
-    "t": 0.48,
-    "v": "X"
-   },
-   {
-    "t": 0.6,
-    "v": "M"
-   },
-   {
-    "t": 0.64,
-    "v": "E"
-   },
-   {
-    "t": 0.68,
-    "v": "L"
-   },
-   {
-    "t": 0.72,
+    "t": 0.2,
     "v": "I"
    },
    {
-    "t": 0.8,
-    "v": "E"
+    "t": 0.24,
+    "v": "X"
    },
    {
-    "t": 1.017,
-    "v": "F"
+    "t": 0.32,
+    "v": "M"
    },
    {
-    "t": 1.233,
-    "v": "E"
+    "t": 0.347,
+    "v": "I"
    },
    {
-    "t": 1.45,
+    "t": 0.373,
+    "v": "L"
+   },
+   {
+    "t": 0.587,
+    "v": "A"
+   },
+   {
+    "t": 0.693,
+    "v": "L"
+   },
+   {
+    "t": 0.907,
+    "v": "I"
+   },
+   {
+    "t": 1.013,
+    "v": "L"
+   },
+   {
+    "t": 1.12,
     "v": "X"
    }
   ],
-  "text": "Bırak beni eve.",
-  "asrScore": 0.87,
-  "heard": "Burak be ne ve"
+  "text": "Hadi biz kaçtık."
  }
 }

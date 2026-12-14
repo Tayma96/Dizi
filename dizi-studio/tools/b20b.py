@@ -409,6 +409,57 @@ def ins(t0):
     return {"kind": "b8_market", "text": [json.dumps({**ORTAK, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
 
 
+# ================================================================== ARABA (v3, kullanıcı: "Hadi biz kaçtık" -> araba; Meriç romantik, Ece odun) [D]
+# Sabah güneşi, ön camdan; solda yolcu Ece (yorgun, gözleri kapalı), sağda şoför Meriç.
+ECE_A, MER_A = "ece_crop_etek", "kot724b"
+ARABA = [  # (tür, replik/süre, çekim, cast değişikliği, sfx)
+    ("a", 2.6, {"type": "genis", "move": "yaklas"}, {MER_A: {"emotion": "utangac", "bakSira": [{"at": 0.7, "x": -0.5, "yaw": -0.4}, {"at": 1.5, "x": 0.0, "yaw": 0.0}, {"at": 2.0, "x": -0.4, "yaw": -0.3}]}}, []),
+    ("l", "M4", {"type": "orta", "on": MER_A, "move": "yaklas"}, {MER_A: {"emotion": "utangac", "lookAt": ECE_A}}, []),
+    ("l", "E11", {"type": "orta", "on": ECE_A, "move": "yaklas"}, {ECE_A: {"emotion": "yorgun", "eyesClosed": 1}}, []),
+    ("a", 0.9, {"type": "iki", "on": ECE_A, "with": MER_A}, {MER_A: {"emotion": "saskin", "bakSira": [{"at": 0.5, "x": 0.0, "yaw": 0.0}]}}, []),
+    ("l", "M5", {"type": "orta", "on": MER_A, "move": "yaklas"}, {MER_A: {"emotion": "mutlu", "lookAt": ECE_A}}, []),
+    ("l", "E12", {"type": "yakin", "on": ECE_A}, {ECE_A: {"emotion": "notr", "eyesClosed": 1}}, []),
+    ("a", 1.3, {"type": "orta", "on": MER_A}, {MER_A: {"emotion": "dusunceli", "bakSira": [{"at": 0.2, "x": 0.0, "yaw": 0.0}, {"at": 0.8, "x": 0.25, "y": 0.3, "yaw": 0.2}]}},
+     [{"name": "efekt/b8y4_radyo_kapan", "at": 0.85, "volume": 0.25}, {"name": "muzik/b8y_rom_1", "at": 0.95, "volume": 0.12, "zarf": [[0, 0], [0.5, 1], [6.6, 1], [6.65, 0]]}]),
+    ("l", "M6", {"type": "iki", "on": MER_A, "with": ECE_A}, {MER_A: {"emotion": "gulen", "lookAt": ECE_A}}, []),
+    ("l", "E13", {"type": "orta", "on": ECE_A}, {ECE_A: {"emotion": "yorgun", "eyesClosed": 1}}, [{"name": "efekt/b8y4_radyo_kapan", "at": 1.25, "volume": 0.3}]),
+    ("a", 1.8, {"type": "genis"}, {MER_A: {"emotion": "uzgun", "omuzDus": 0.7, "bakSira": [{"at": 0.1, "x": 0.0, "yaw": 0.0}]}}, []),
+    ("l", "E14", {"type": "yakin", "on": ECE_A, "move": "yaklas"}, {ECE_A: {"emotion": "mutlu", "eyesClosed": 1, "basEgim": 6}}, []),
+    ("a", 1.1, {"type": "yakin", "on": MER_A}, {MER_A: {"emotion": "gulen", "omuzDus": 0, "lookAt": ECE_A}},
+     [{"name": "efekt/el_korna_yaklasan", "at": 0.6, "volume": 0.35}]),
+    ("l", "E15", {"type": "iki", "on": ECE_A, "with": MER_A}, {ECE_A: {"emotion": "ofkeli", "eyesClosed": 1, "basEgim": 0}, MER_A: {"emotion": "korkmus", "bakSira": [{"at": 0.3, "x": 0.0, "yaw": 0.0}]}}, []),
+    ("a", 1.6, {"type": "genis", "move": "uzaklas"}, {MER_A: {"emotion": "gulen"}, ECE_A: {"emotion": "notr", "eyesClosed": 1}}, [{"name": "muzik/b8_komik_buton", "at": 0.3, "volume": 0.3}]),
+]
+ARABA_METIN = {"M4": ("meric", "Gün doğarken seninle olmak... güzelmiş."), "E11": ("ece", "Güneş her gün doğuyor."), "M5": ("meric", "Saçların ışıkta altın gibi parlıyor."),
+               "E12": ("ece", "Üç gündür yıkamadım."), "M6": ("meric", "Bu şarkı bizim şarkımız olabilir."), "E13": ("ece", "Uykum var."),
+               "E14": ("ece", "Ama... iyi ki geldin."), "E15": ("ece", "Yola bak! Yola bak!")}
+
+
+def araba_sahne(man):
+    beats = []
+    for i, (tur, x, shot, cast, sfx) in enumerate(ARABA):
+        bb = {"shot": shot, "cast": cast, "turb": 0.06}
+        if sfx:
+            bb["sfx"] = sfx
+        if tur == "a":
+            bb.update({"type": "action", "dur": x})
+        else:
+            kim, metin = ARABA_METIN[x]
+            f = f"{VD}/{x}.mp3"
+            d = B.sure_oku(f)
+            words = [{"w": k, "start": a_, "end": b_} for k, (a_, b_) in zip(metin.split(), ZM[x])]
+            mouth = B.agiz_kue([dict(w, w=w["w"].strip(",.!?")) for w in words])
+            bb.update({"type": "line", "who": ECE_A if kim == "ece" else MER_A, "text": metin, "emotion": "notr", "gapAfter": 0.35})
+            man[f"a_{i + 1:02d}"] = {"file": f"voice/{B.EP}/{x}.mp3", "duration": round(d, 3), "words": words, "mouth": mouth, "text": metin}
+        beats.append(bb)
+    beats[0]["fade"] = "giris"
+    beats[-1]["fade"] = "cikis"
+    cast0 = {ECE_A: {"mark": "anne", "emotion": "yorgun", "eyesClosed": 0.85, "basEgim": 9, "lookAt": MER_A},
+             MER_A: {"mark": "baba", "emotion": "mutlu", "gesture": "direksiyon", "bak": {"x": 0.0, "y": 0.0, "yaw": 0.0}}}
+    return {"id": "a", "set": "araba_sabah", "time": "gunduz", "title": "Araba", "look": "sicak",
+            "ambience": {"name": "efekt/el_araba_ici", "volume": 0.05}, "music": {"name": "yok"}, "cast": cast0, "beats": beats}
+
+
 for x_ in [k for k, v in L.items() if v >= SON]:      # v3: P4 replikleri bölümde yok
     del L[x_]
 
@@ -439,8 +490,10 @@ if __name__ == "__main__":
         beats.append(bb)
     H.satir_kontrol(beats)
     json.dump(man, open(f"{SD}/manifest.json", "w"), ensure_ascii=False, indent=1)
+    sahA = araba_sahne(man)
+    json.dump(man, open(f"{SD}/manifest.json", "w"), ensure_ascii=False, indent=1)
     sah = {"id": "m1", "set": "market_kapi", "time": "gece", "title": "Vardiya", "transition": "kesme", "cast": {},
            "ambience": {"name": "ortam/b8_market_gece", "volume": 0.045, "zarf": AMB}, "music": {"name": "yok"}, "beats": beats}
-    ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 19, "title": "Bölüm 19 · Vardiya", "endCard": False, "scenes": [sah]}
+    ep = {"series": "724", "seriesTitle": "7/24", "episode": EP, "episodeNo": 19, "title": "Bölüm 19 · Vardiya", "endCard": False, "scenes": [sahA, sah]}
     json.dump(ep, open(f"{K}/public/episodes/{EP}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(EP, "süre", SON, "vuruş", len(beats), "çekim", len(SHOTS), "efekt", len(SFX))

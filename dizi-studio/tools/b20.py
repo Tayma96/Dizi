@@ -66,7 +66,7 @@ REPLIK = {
     "M3": ("meric", "Tanıyor musun?", 1.28),                                     # [D] fısıltı
     "E8": ("ece", "Kafası koptu. Gözümün önünde.", 2.56),                        # [D] B10 sürekliliği
     "MT2": ("mert", "Öğle vardiyası bende!", 1.76),                              # [D]
-    "E9": ("ece", "Bırak beni eve.", 1.52),                                      # [D] Meriç'in teklifini kabul eder
+    "E9": ("ece", "Hadi biz kaçtık.", 1.28),                                     # kullanıcı (v3): Meriç'le çıkar -> araba
 }
 ALTYAZI = {}
 ZM = json.load(open(f"{SD}/zaman.json")) if os.path.exists(f"{SD}/zaman.json") else {}
@@ -199,7 +199,7 @@ T["SR"] = R3(T["SQ"] + 1.3)          # Mert: gülümser; başı fazla yana kayar
 T["KAY"] = R3(T["SR"] + 0.35)
 T["TAKB"] = R3(T["SR"] + 1.0)
 at("MT2", T["SR"] + 1.45)            # "Öğle vardiyası bende!" (başparmakla göğsü) [D]
-T["SS"] = R3(ve("MT2") + 0.2)        # Ece: "Bırak beni eve." (gözü Mert'te, sonra Meriç'e) [D]
+T["SS"] = R3(ve("MT2") + 0.2)        # Ece: "Hadi biz kaçtık." (kullanıcı; gözü Mert'te, sonra Meriç'e)
 at("E9", T["SS"] + 0.35)
 T["SU"] = R3(ve("E9") + 0.15)        # son tablo: Meriç iki hızlı baş sallar, Mert el sallar; komik buton [D]
 T["SIYAH2"] = R3(T["SU"] + 1.7)
@@ -326,7 +326,7 @@ cek(T["SO"], T["SP"], KM, it_(KM, 60), "SO Meriç: Tanıyor musun? (fısıltı)"
 cek(T["SP"], T["SQ"], KE2, it_(KE2, 60), "SP Ece: Kafası koptu. Gözümün önünde.")
 cek(T["SQ"], T["SR"], KMY, it_(KMY, 70), "SQ Meriç: başı yavaşça Mert'e döner, yutkunur")
 cek(T["SR"], T["SS"], it_(KMG, 250), it_(KMG, 300), "SR Mert: baş kayar, iki eliyle düzeltir; Öğle vardiyası bende!")
-cek(T["SS"], T["SU"], KE2, it_(KE2, 40), "SS Ece: Bırak beni eve.")
+cek(T["SS"], T["SU"], KE2, it_(KE2, 40), "SS Ece: Hadi biz kaçtık.")
 cek(T["SU"], SON, KSON, it_(KSON, 40), "SU son tablo: Meriç baş sallar, Mert el sallar -> siyah")
 YK.sort(key=lambda x: x[0])
 KAM_AT = lambda t: [y for y in YK if y[0] <= t][-1][1:]

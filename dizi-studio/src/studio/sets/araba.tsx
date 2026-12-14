@@ -8,7 +8,8 @@ import React from "react";
  * BG: arabanın içi (arka cam, koltuklar). FG: ön göğüs/torpido, direksiyon, ön cam çerçevesi, kaporta, cam yansımaları, far parlaması.
  * ===================================================================================== */
 
-export type ArabaProps = { frame: number; far: number };
+/** sabah (7/24 B19, genel): sabah güneşi: açık gökyüzü, sönük lambalar, aydınlık iç, yolcu tarafından altın ışık hüzmesi */
+export type ArabaProps = { frame: number; far: number; sabah?: boolean };
 
 const W = 1080;
 const H = 1920;
@@ -18,13 +19,13 @@ const OUT = "#1a1412";
 const CAM = { tl: [190, 470], tr: [890, 470], br: [1040, 1420], bl: [40, 1420] } as const;
 const camPath = `M ${CAM.tl[0]} ${CAM.tl[1]} L ${CAM.tr[0]} ${CAM.tr[1]} Q 1000 900 ${CAM.br[0]} ${CAM.br[1]} L ${CAM.bl[0]} ${CAM.bl[1]} Q 80 900 ${CAM.tl[0]} ${CAM.tl[1]} Z`;
 
-export const ArabaBG: React.FC<ArabaProps> = ({ frame }) => {
+export const ArabaBG: React.FC<ArabaProps> = ({ frame, sabah }) => {
   const t = frame / 30;
   return (
     <g>
       <defs>
-        <linearGradient id="ar_ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2420" /><stop offset="1" stopColor="#141010" /></linearGradient>
-        <linearGradient id="ar_gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a3a5c" /><stop offset="0.6" stopColor="#c87a5a" /><stop offset="1" stopColor="#e8a868" /></linearGradient>
+        <linearGradient id="ar_ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={sabah ? "#4a4038" : "#2a2420"} /><stop offset="1" stopColor={sabah ? "#2a2420" : "#141010"} /></linearGradient>
+        <linearGradient id="ar_gok" x1="0" y1="0" x2="0" y2="1">{sabah ? <><stop offset="0" stopColor="#8fc4ec" /><stop offset="0.6" stopColor="#ffe0b0" /><stop offset="1" stopColor="#fff2d6" /></> : <><stop offset="0" stopColor="#2a3a5c" /><stop offset="0.6" stopColor="#c87a5a" /><stop offset="1" stopColor="#e8a868" /></>}</linearGradient>
         <radialGradient id="ar_lamba" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffc070" stopOpacity={0.9} /><stop offset="1" stopColor="#ffc070" stopOpacity={0} /></radialGradient>
       </defs>
       {/* arabanın içi (karanlık, sıcak) */}
@@ -34,13 +35,13 @@ export const ArabaBG: React.FC<ArabaProps> = ({ frame }) => {
       <g>
         <clipPath id="ar_arka"><path d="M 250 640 L 830 640 Q 860 760 850 860 L 230 860 Q 220 760 250 640 Z" /></clipPath>
         <g clipPath="url(#ar_arka)">
-          <path d="M 230 860 L 520 770 L 560 770 L 850 860 Z" fill="#2a2a30" />
+          <path d="M 230 860 L 520 770 L 560 770 L 850 860 Z" fill={sabah ? "#6a6a72" : "#2a2a30"} />
           <path d="M 540 860 L 540 772" stroke="#e8d8a0" strokeWidth={3} strokeDasharray="14 12" strokeDashoffset={-t * 60} />
           {/* binalar silueti */}
-          {[[250, 700, 60], [320, 720, 50], [700, 690, 70], [780, 715, 60]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height={860 - y} fill="#1a1c24" />)}
-          {[[262, 720], [282, 740], [712, 710], [736, 730], [792, 735]].map(([x, y], i) => <rect key={i} x={x} y={y} width={8} height={10} fill="#ffd890" opacity={0.8} />)}
+          {[[250, 700, 60], [320, 720, 50], [700, 690, 70], [780, 715, 60]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height={860 - y} fill={sabah ? "#8a92a8" : "#1a1c24"} />)}
+          {!sabah && [[262, 720], [282, 740], [712, 710], [736, 730], [792, 735]].map(([x, y], i) => <rect key={i} x={x} y={y} width={8} height={10} fill="#ffd890" opacity={0.8} />)}
           {/* geride kalan lambalar: kaçış noktasına doğru küçülerek akar */}
-          {[0, 1, 2].map((i) => {
+          {!sabah && [0, 1, 2].map((i) => {
             const k = ((t * 0.55 + i / 3) % 1);
             const x = 540 + (k < 0.5 ? -1 : 1) * 0 - (1 - k) * 260 * (i % 2 ? -1 : 1);
             const y = 770 - (1 - k) * 60;
@@ -59,16 +60,16 @@ export const ArabaBG: React.FC<ArabaProps> = ({ frame }) => {
         </g>
       ))}
       {/* tavan iç kaplaması */}
-      <rect x={0} y={0} width={W} height={620} fill="#3a322c" />
+      <rect x={0} y={0} width={W} height={620} fill={sabah ? "#5a5048" : "#3a322c"} />
       <path d="M 0 620 Q 540 590 1080 620" stroke="#2a2420" strokeWidth={10} fill="none" />
       {/* kapı camları (yanlarda, akan ışık) */}
-      <path d="M 0 700 L 120 680 L 120 1100 L 0 1120 Z" fill="#3a4460" />
-      <path d="M 1080 700 L 960 680 L 960 1100 L 1080 1120 Z" fill="#3a4460" />
+      <path d="M 0 700 L 120 680 L 120 1100 L 0 1120 Z" fill={sabah ? "#b8d4ec" : "#3a4460"} />
+      <path d="M 1080 700 L 960 680 L 960 1100 L 1080 1120 Z" fill={sabah ? "#a8c4e0" : "#3a4460"} />
     </g>
   );
 };
 
-export const ArabaFG: React.FC<ArabaProps> = ({ frame, far }) => {
+export const ArabaFG: React.FC<ArabaProps> = ({ frame, far, sabah }) => {
   const t = frame / 30;
   // sokak lambası geçişi: her ~1.7 sn'de bir turuncu ışık şeridi yüzlerin üstünden akar
   const lp = (t % 1.7) / 1.7;
@@ -87,7 +88,13 @@ export const ArabaFG: React.FC<ArabaProps> = ({ frame, far }) => {
       </defs>
       {/* camın içinden: akan sokak lambası ışığı (yüzlerin üstünden geçer) */}
       <g clipPath="url(#ar_cam)">
-        <rect x={0} y={lampY} width={W} height={520} fill="url(#ar_lampband)" transform={`skewY(-12)`} />
+        {sabah ? (
+          <g>
+            {/* sabah güneşi yolcu tarafından (sol) içeri vurur: yumuşak altın hüzme + ağaç gölgeleri yüzlerin üstünden akar */}
+            <path d="M -80 420 L 380 420 L 1080 1500 L 520 1500 Z" fill="#ffd98a" opacity={0.13} filter="url(#ar_bl)" />
+            {[0, 1, 2].map((i) => { const y = ((t * 520 + i * 700) % 2400) - 400; return <rect key={i} x={-100} y={y} width={1300} height={90} fill="#3a2a10" opacity={0.07} transform="skewY(-18)" filter="url(#ar_bl)" />; })}
+          </g>
+        ) : <rect x={0} y={lampY} width={W} height={520} fill="url(#ar_lampband)" transform={`skewY(-12)`} />}
         {/* torpido + direksiyon (camın içinde, karakterlerin önünde) */}
         <path d="M 0 1230 Q 540 1180 1080 1230 L 1080 1440 L 0 1440 Z" fill="url(#ar_torpido)" />
         <path d="M 0 1230 Q 540 1180 1080 1230" stroke="#4a403a" strokeWidth={8} fill="none" />
@@ -117,13 +124,13 @@ export const ArabaFG: React.FC<ArabaProps> = ({ frame, far }) => {
       </g>
       {/* ön cam çerçevesi, direkler, tavan */}
       <g clipPath="url(#ar_dis)">
-        <rect width={W} height={H} fill="#16181e" />
+        <rect width={W} height={H} fill={sabah ? "url(#ar_gok)" : "#16181e"} />
         {/* arabanın gövdesi: tavan ve A direkleri (krem rengi eski sedan) */}
         <path d={`M 120 300 L 960 300 L 1080 520 L 1080 1500 L 0 1500 L 0 520 Z`} fill="#b8b0a0" />
         <path d={`M 150 330 L 930 330 L 1040 540`} stroke="#d8d0c0" strokeWidth={10} fill="none" />
         {/* yol kenarı akan karanlık (hız hissi) */}
-        {[0, 1, 2, 3].map((i) => { const y = ((t * 900 + i * 520) % 2200) - 200; return <rect key={i} x={0} y={y} width={60} height={160} fill="#2a2e38" opacity={0.6} />; })}
-        {[0, 1, 2, 3].map((i) => { const y = ((t * 900 + i * 520 + 260) % 2200) - 200; return <rect key={`r${i}`} x={1020} y={y} width={60} height={160} fill="#2a2e38" opacity={0.6} />; })}
+        {[0, 1, 2, 3].map((i) => { const y = ((t * 900 + i * 520) % 2200) - 200; return <rect key={i} x={0} y={y} width={60} height={160} fill={sabah ? "#6f8a5a" : "#2a2e38"} opacity={0.6} />; })}
+        {[0, 1, 2, 3].map((i) => { const y = ((t * 900 + i * 520 + 260) % 2200) - 200; return <rect key={`r${i}`} x={1020} y={y} width={60} height={160} fill={sabah ? "#6f8a5a" : "#2a2e38"} opacity={0.6} />; })}
         {/* kaporta */}
         <path d="M 0 1440 Q 540 1400 1080 1440 L 1080 1920 L 0 1920 Z" fill="url(#ar_kaporta)" stroke={OUT} strokeWidth={6} />
         <path d="M 540 1420 L 540 1920" stroke="#a8a090" strokeWidth={6} />

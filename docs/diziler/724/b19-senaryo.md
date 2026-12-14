@@ -115,3 +115,17 @@ Yapılanlar:
 - **Dönüşümün nedeni [D]:** Ece "Güzel olur ama öğle vardiyası için kimse yok" derken depo kapısı aralanır; lider aralıkta dinler, "kimse yok"ta başı kalkar, içeriye döner, kolla "gelin" işareti, kameraya kararlı baş sallama; sonra kapı açılır, cüceler çıkar. Maske yüzde 0,4 sn net tutulur (el iner), sonra eşleşen kesme Mert.
 - **P4 (yeniden yazıldı, hepsi [D]):** Meriç ve çikolata/"Zehn Lira fehlen" çıkarıldı. 19:00 Ece tek başına gece vardiyasına gelir: "Vardiyayı devralıyorum!" → Mert (donuk gülümseme) derin rahatlama nefesi + kaskatı asker selamı → kaskatı kısa adımlarla depoya, kapı açılır → Ece yakın: ekran dışı kapı çarpar, içeriden boğuk "Feierabend!" (Mesai bitti!) (lider sesi, v4, 30 kredi) → Ece tek omuz silker, kasaya döner. Siyah.
 - **P3:** Mert/teyze kameraları eksenin tek tarafına alındı; A2 omuz üstünde teyze sırtı önde.
+
+## v3 (14 Aralık 2026, kullanıcı düzeltmesi)
+- **P4 (19:00 akşam vardiyası) KESİLDİ.** Kullanıcı: "Ece sabah vardiyasını bitiriyor, Meriç Ece'yi eve bırakıyor; 20. bölüm evde geçecek."
+- P2 sonu: öğle vardiyasına adam yok → 3 cüce üst üste çıkar, ceket gelir, şapka atılır, maske takılır (mevcut). Son replik **Ece: "Hadi biz kaçtık."** (kullanıcı) → araba sahnesine geçilir.
+- **724-20b = araba sahnesi (sabah, `araba_sabah` seti) + 12:00 Mert/teyze kasa sahnesi.**
+- Araba sahnesi tonu (kullanıcı): romantik an, Meriç romantik, Ece odun. Replik ve eylemlerin hepsi [D]:
+  - [D] Meriç yan yan bakar, Ece gözleri yarı kapalı, başı cama yaslı.
+  - [D] Meriç: "Gün doğarken seninle olmak... güzelmiş." / Ece: "Güneş her gün doğuyor."
+  - [D] Meriç: "Saçların ışıkta altın gibi parlıyor." / Ece: "Üç gündür yıkamadım."
+  - [D] Meriç radyoyu açar (romantik şarkı): "Bu şarkı bizim şarkımız olabilir." / Ece: "Uykum var." + radyoyu kapatır.
+  - [D] Sessizlik, Meriç söner (omuzlar düşer).
+  - [D] Ece (gözü kapalı, gülümseyerek): "Ama... iyi ki geldin."
+  - [D] Meriç sırıtır, direksiyon kayar, korna; Ece: "Yola bak! Yola bak!"
+- Görsel [D]: sabah güneşi yolcu tarafından altın hüzme, yüzlerden akan ağaç gölgeleri, sönük sokak lambaları.
