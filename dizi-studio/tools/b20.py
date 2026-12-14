@@ -55,7 +55,7 @@ REPLIK = {
     "E2": ("ece", "Bozuğum kalmamış, on liranız var mı?", 2.3),                  # kullanıcı
     "M1": ("meric", "Yahudi aklı buna da çözüm buldu.", 2.9),                   # kullanıcı (sonunda kıkırdama)
     "E3": ("ece", "Yok. Yok! Öyle değil, yanlış anladın abi!", 2.6),            # kullanıcı (panik, durdurmaya çalışır)
-    "E4": ("ece", "Bizde bunlarla uğraşıyoruz işte.", 1.9),                      # kullanıcı (Meriç'e; sonra yapmacık gülümseme)
+    "E4": ("ece", "Biz de bunlarla uğraşıyoruz işte.", 1.9),                      # kullanıcı (Meriç'e; sonra yapmacık gülümseme)
 }
 ALTYAZI = {}
 ZM = json.load(open(f"{SD}/zaman.json")) if os.path.exists(f"{SD}/zaman.json") else {}
@@ -281,6 +281,11 @@ A(e, "bak", T["C6"], *BK(K4, (M_S[0] - 0.15, 0.98, 0.15)))
 A(e, "bak", T["BIP"][1] + 0.15, *BK(K4, (D2[0], 1.0, D2[1]))); A(e, "bak", T["BIP"][1] + 0.55, *BK(K4, (M_S[0] - 0.15, 0.98, 0.15)))
 A(e, "bak", L["E1"], *BK(K4, bM()))
 e["tutL"].append([R3(ve("E1") + 0.05), None])
+e["tutL"] += [[R3(T["BIP3"] - 0.5), "barkodOkuyucu"], [R3(T["BIP3"] + 0.5), None]]     # çikolatayı okutmak için alır, sonra bırakır
+e["tutL"].sort(key=lambda k: k[0])
+e["tutL"] = [k for k in e["tutL"] if not (ve("E1") + 0.05 < k[0] < T["BIP3"] - 0.5 and k[1])]
+H.jest(e, "elL", T["BIP3"] - 0.75, H.GEVSEK_L, OK_A, sure=0.25, hazirlik=0.0, asma=0.0)
+H.jest(e, "elL", T["BIP3"] + 0.55, OK_A, H.GEVSEK_L, sure=0.3, hazirlik=0.0, asma=0.0)
 A(e, "elL", ve("E1") + 0.05, *H.GEVSEK_L)
 # 200 TL: Meriç uzatır, Ece sağ eliyle alır
 PARA_EL_E = H.yan_el_hedef(E, M_S, (-150, -560), BOY_E, BOY_M)
