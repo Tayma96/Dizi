@@ -88,3 +88,19 @@ Duygu çizgisi: şok (ölü adam karşısında) -> travma (B10 sesleri kafasınd
 | SS | Ece, gözü Mert'te: "Bırak beni eve." (eve'de Meriç'e döner) [D] — "şapşiik" teklifine dönüş |
 | SU | son tablo: Meriç korkmuş iki hızlı baş sallar, Mert el sallar; komik buton, siyah [D] |
 Sesler (v4, 116 kredi): E7 37, M3 19, E8 21,5, MT2 20, E9 18,5. Whisper: E7 0,92, M3/E8 1,00, MT2 0,79 ("öğle vardiyası"nı Whisper hep "öyle var diye..." duyuyor), E9 0,87 (kısık söyleyiş). Bölüm 94,5 sn.
+
+## Parça 3–4 (dosyalar `724-20b`, üreteç `dizi-studio/tools/b20b.py`) — 14 Aralık 2026
+Kullanıcı: "daha 2 parça yaptın 2 parça daha lazım", "sen hazırla yeter" (doğaçlama serbest). Aşağıdakilerin **hepsi [D]** (ana oturum).
+**P3 · 12:00** (~28 sn)
+- Saat 12:00; teyze (`teyze80`) elinde kolayla girer. Kasada Ece'nin yerinde Mert: donuk gülümseme, sağ eli durmadan sallıyor; sol el kolayı **beş kez** okutur (ekran ₺25→₺125).
+- Teyze: "Oğlum, iyi misin? Rengin bembeyaz." · Mert (fazla hızlı): "Çok iyiyim teyzeciğim!" · karnından boğuk liderin sesi: "Schneller!" (Daha hızlı!) · Mert'in gözü karnına iner.
+- Teyze'nin gözü yavaşça karna iner, geri kalkar. Mert karnını sıvazlar, sessizlik: "Açlık."
+- Teyze kolayı almadan geri geri çekilir, döner, hızla çıkar; Mert el sallar.
+- Yalnız kalınca gülümseme düşer, dizler çöker, küçük kırmızı külah tezgâha fırlar, Mert kısa kalkar; külahı kapıp aşağı tıkar; iki "hop"la boyu yerine gelir; gülümseme geri. Siyah.
+**P4 · 19:00** (~20 sn)
+- Ece dinlenmiş döner, Meriç arkasında: "Vardiyayı devralıyorum!" (el çırpar).
+- Mert avucunu uzatır, ağzından liderin sesi: "Zehn Lira fehlen." (On lira eksik.) → bozuk para/çikolata geri dönüşü.
+- Ece donar, yavaşça Meriç'e döner; Meriç suçlu suçlu cebinden çikolatayı çıkarıp uzatır; Ece alır, ifadesiz ısırır, çiğner. Mert avucunu kapar, tek baş selamı (hesap kapandı). Siyah.
+**Ses (ElevenLabs v4, tek üretim):** T1 (Ayla) 27,5 · MT3 25,5 · LB 18 · MT4 13 · E10 23 · LK 19,5 = **~127 kredi**. LB boğuk sürümü `LBb.mp3` ffmpeg ile (alçak geçiren + yankı), ek kredi yok.
+**Whisper:** T1 1,00 · MT3 1,00 · MT4 1,00 · E10 0,86 · Almanca iki replik Türkçe modelde düşük (beklenen). Ağız senkronu ardışık karelerle kontrol edildi. Uzuv denetimi: sorun yok.
+**Teslim:** 724-20 (P1–P2) + 724-20b (P3–P4) uç uca → `bolumler/724-20-tam.mp4`.
