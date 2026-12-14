@@ -102,10 +102,11 @@ const ikDogal = (S0: V2, T0: V2, L1: number, L2: number, merkezX: number): { E: 
   const a = ik(S0, T, L1, L2, 1), b = ik(S0, T, L1, L2, -1);
   // yerçekimi: dirsek AŞAĞIDA olan çözüm (el yüze gitse de dirsek omuz hizasında dışa açılmaz, "tavuk kanadı" yok);
   // iki çözüm neredeyse aynı yükseklikteyse gövdeden dışa bakan dirsek (kol gövdenin içinden geçmesin)
-  if (Math.abs(a.E[1] - b.E[1]) < L1 * 0.12) {
-    const dis = (E: V2) => Math.abs(E[0] - merkezX);
-    return dis(a.E) >= dis(b.E) ? a : b;
-  }
+  const dis = (E: V2) => Math.abs(E[0] - merkezX);
+  const disa = dis(a.E) >= dis(b.E) ? a : b;
+  // B19 (kullanıcı: "dirsekten tuhaf"): el omuz hizasında ya da altındaysa (sarkan/bele inen kol) dirsek DAİMA gövdeden dışa;
+  //  "alçak dirsek" kuralı burada dirseği göbeğe, gövdenin önüne kırıyordu (kol içten bükülmüş görünür)
+  if (T[1] >= S0[1] - L1 * 0.1 || Math.abs(a.E[1] - b.E[1]) < L1 * 0.12) return disa;
   return a.E[1] >= b.E[1] ? a : b;
 };
 /** kısa kol (gömlek): üst kolun yarısı kumaş, ağzı bol (B15 tekinsiz) */
@@ -586,6 +587,12 @@ export const renkKar = (a: string, b: string, k: number): string => {
  * tools/kareler.mjs --denetim bunları toplar. Omuz kopması artık yapısal olarak olamaz (omuzRig).
  */
 let DENETIM: boolean | null = null;
+/** B19 (kullanıcı: "dirsekten tuhaf"): önden kolda dirsek, hem omuzdan hem elden daha İÇERİDE (gövdenin önünden karşı tarafa
+ *  kırılmış, ön kol geri dönüyor) ise ters. L kolu ekranın solunda (dış = -x), R sağda (dış = +x). */
+const dirsekTers = (side: string, S0: V2, E: V2, H: V2, S: number) => {
+  const dis = side === "L" ? -1 : 1, pay = 14 * S;
+  return dis * E[0] < Math.min(dis * S0[0], dis * H[0]) - pay;
+};
 const uzuvDenetle = (id: string, t: number, side: string, S0: V2, E: V2, H: V2, T: V2, L1: number, L2: number, S: number, onden = false) => {
   if (DENETIM === null) { try { DENETIM = !!(getInputProps() as { uzuvDenetim?: boolean }).uzuvDenetim; } catch { DENETIM = false; } }
   if (!DENETIM) return;
@@ -595,6 +602,7 @@ const uzuvDenetle = (id: string, t: number, side: string, S0: V2, E: V2, H: V2, 
   if ((!onden && ust < 0.85) || ust > 1.15) s.push(`ust_kol=${ust.toFixed(2)}`);
   if ((!onden && alt < 0.85) || alt > 1.15) s.push(`on_kol=${alt.toFixed(2)}`);
   if (ulas > 8) s.push(`el_hedefe_yetismiyor=${ulas.toFixed(0)}`);
+  if (dirsekTers(side, S0, E, H, S)) s.push(`dirsek_ters(capraz) S=${S0.map((v) => v.toFixed(0))} E=${E.map((v) => v.toFixed(0))} H=${H.map((v) => v.toFixed(0))} T=${T.map((v) => v.toFixed(0))}`);
   if (s.length) console.log(`[UZUV] ${id} t=${t.toFixed(2)} ${side} ${s.join(" ")}`);
 };
 
@@ -753,12 +761,13 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         const orta = rot([x, y - parmak - 600 * S], [piv[0], piv[1] - parmak], egil)[0];
         const gec = 70 * S;
         if (side === "L") hx = Math.min(hx, orta + gec); else hx = Math.max(hx, orta - gec);
-        const dx0 = hx - omuz[0], dy0 = hy - omuz[1], d0 = Math.hypot(dx0, dy0), dMax = (L1 + L2) * 0.92;
+        const dx0 = hx - omuz[0], dy0 = hy - omuz[1], d0 = Math.hypot(dx0, dy0), dMax = (L1 + L2) * (dy0 > L1 * 0.9 ? 0.96 : 0.92);   // B19: sarkan kolda büküm az (dirsek "eller belde" gibi açılmaz)
         if (d0 > dMax) { hx = omuz[0] + (dx0 * dMax) / d0; hy = omuz[1] + (dy0 * dMax) / d0; }
       }
       let r: { E: V2; H: V2 };
       const uzak = Math.hypot(hx - omuz[0], hy - omuz[1]);
-      if (q.onKol && uzak < (L1 + L2) * 0.84) {
+      const sarkik = hy - omuz[1] > L1 * 0.9;   // B19: el kalça/uyluk hizasında sarkan kol
+      if (q.onKol && (uzak < (L1 + L2) * 0.84 || sarkik)) {
         // önden kısaltılmış kol: dirsek HER ZAMAN aşağıda, gövdenin yanında (V/U kol yok); önkol ele gider
         const dis = side === "L" ? -1 : 1;
         const dirsekY = omuz[1] + L1 * 0.95;
@@ -770,9 +779,22 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         } else {
           // el bel/kalça hizasında: dirsek gövdenin yanında aşağı sarkar (dışa açılıp "eller belde" duruşu olmaz)
           E = [omuz[0] + (hx - omuz[0]) * 0.3 + dis * 5 * S, Math.max(omuz[1] + (hy - omuz[1]) * 0.55, omuz[1] + L1 * 0.85)];
+          // B19: neredeyse gergin sarkan kol: dirsek omuz-el çizgisinde (hafif dışta); yanal büküm "eller belde"/içe kırık görünüyordu
+          if (uzak >= (L1 + L2) * 0.84) { const u = L1 / (L1 + L2); E = [omuz[0] + (hx - omuz[0]) * u + dis * 4 * S, omuz[1] + (hy - omuz[1]) * u]; }
         }
         // lastik kol emniyeti: kısaltma serbest (kameraya uzanma) ama bir parça %10'dan fazla UZARSA gerçek IK dirseğine dön
-        if (Math.hypot(E[0] - omuz[0], E[1] - omuz[1]) > L1 * 1.1 || Math.hypot(hx - E[0], hy - E[1]) > L2 * 1.1) E = ikDogal(omuz, [hx, hy], L1, L2, piv[0]).E;
+        if (Math.hypot(E[0] - omuz[0], E[1] - omuz[1]) > L1 * 1.1 || Math.hypot(hx - E[0], hy - E[1]) > L2 * 1.1) {
+          // B19: el yüzde/omuz hizasında: ön kol tam boy, elin altından hafif dışa iner (yüze dokunan gerçek kol: dirsek göğsün önünde aşağıda,
+          //  üst kol kameraya doğru kısalır). Yalnız bu da olmazsa genel IK; o da çaprazlarsa diğer dirsek çözümü.
+          const E2: V2 = [hx + dis * 0.34 * L2, hy + 0.94 * L2];
+          const u2 = Math.hypot(E2[0] - omuz[0], E2[1] - omuz[1]);
+          if (u2 <= L1 * 1.1 && !dirsekTers(side, omuz, E2, [hx, hy], S)) E = E2;
+          else {
+            const a = ik(omuz, [hx, hy], L1, L2, 1).E, b = ik(omuz, [hx, hy], L1, L2, -1).E;
+            const g = ikDogal(omuz, [hx, hy], L1, L2, piv[0]).E;
+            E = !dirsekTers(side, omuz, g, [hx, hy], S) ? g : !dirsekTers(side, omuz, a, [hx, hy], S) ? a : b;
+          }
+        }
         // B13: dirsek dışa (q.dirsekDisL/R 0..1): gerçek "ele bel" (dirsek gövdeden açılır)
         const ddk = side === "L" ? q.dirsekDisL : q.dirsekDisR;
         if (ddk) { const k = kf1(ddk, tg, 0); if (k) E = [E[0] + dis * 32 * S * k, E[1] - 8 * S * k]; }
@@ -793,7 +815,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
         if (look.hastaOnlugu) kollar.push(<OnlukKol key={`ol${side}`} S={omuz} E={r.E} w={w} renk={look.hastaOnlugu} O={O} />);
       }
       H = r.H;
-      uzuvDenetle(id, tg, side, omuz, r.E, r.H, [hx, hy], L1, L2, S, !!q.onKol && uzak < (L1 + L2) * 0.84);
+      uzuvDenetle(id, tg, side, omuz, r.E, r.H, [hx, hy], L1, L2, S, !!q.onKol && (uzak < (L1 + L2) * 0.84 || sarkik));
     } else {
       // rig kolu: elin yaklaşık yeri (eşya için): omuzdan aşağı, upper açısıyla
       const up = ((side === "L" ? kolL[0] : kolR[0]) * Math.PI) / 180;
