@@ -39,6 +39,8 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
       const [X, Z, govde, adim, egil, cene, agiz, tekme, kolR, kolL, hav0, cek0] = kfS(q.w, tg, [0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 1]);
       const hav = hav0 ?? 0;
       if (yanD(X, Z, 0.4) < 0.5) return;
+      // depodayken (Z > 1,92) kapı kapalıysa görünmez (kırpma çokgeni kapalı kanadı da kapsar)
+      if (Z > 1.92 && Math.abs(p.depo ? kfS(p.depo as number[][], tg, [0])[0] : 1) < 0.04) return;
       const bas = <T,>(k: [number, T][] | undefined, d: T): T => { let v = d; for (const e of k ?? []) if (e[0] <= tg) v = e[1]; return v; };
       const kip = bas<string>(q.kip, "arka") as LiderKol;
       const esya = bas<string>(q.esya, "") || null;

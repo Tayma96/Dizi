@@ -10,7 +10,7 @@
  * 3) Dünya ürünü (tezgâh vb.): <UrunW tur X Y Z v /> kameraya dönük (billboard), gerçek boyutta.
  * ===================================================================================== */
 import React from "react";
-import { yanD, yanF, yanKamKonum, yanP } from "../sets/market724yan";
+import { yanD, yanF, yanKamKonum, yanKamYon, yanP } from "../sets/market724yan";
 import { kf1, type Prm } from "./anahtar";
 
 const O = "#1c1a1e";
@@ -174,6 +174,11 @@ export const rafDugumler = (p: Prm, tg: number): { n: React.ReactNode; d: number
     const D = r.D ?? 0.5;
     const yon = kam.z < r.Z ? -1 : 1;
     const Xc = Math.max(r.X0, Math.min(r.X1, kam.x));
+    // B19 (GENEL): yakın düzlem ayıklaması: rafın bir köşesi kameranın arkasına/dibine düşerse izdüşüm patlar (ekranı kaplayan gri
+    // dev çokgen); yatay ileri yönde en yakın köşe 0,15 m'den yakınsa raf çizilmez (kamera rafın yanında/arkasında).
+    const il = yanKamYon().ileri;
+    const dmin = Math.min(...[r.X0, r.X1].flatMap((x) => [r.Z - D / 2, r.Z + D / 2].map((z) => (x - kam.x) * il[0] + (z - kam.z) * il[2])));
+    if (dmin < 0.15) return { n: null, d: 999, X: Xc, Z: r.Z };
     return { n: <svg key={`raf${i}`} viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><RafCiz r={r} tg={tg} id={`r${i}`} /></svg>, d: yanD(Xc, r.Z + yon * D / 2, 0.7) + 0.02, X: Xc, Z: r.Z };
   });
 };
