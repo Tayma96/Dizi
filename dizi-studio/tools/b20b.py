@@ -334,12 +334,12 @@ A(e, "duygu", 0, "mutlu"); A(e, "bak", 0, *BKE(KW1, E0P, bMT))
 
 c2 = T["C2"]
 A(e, "bak", c2, *BKE(KEC, EC, bMT)); A(e, "duygu", c2, "mutlu"); A(e, "tilt", c2, 3)
-H.jest(e, "elL", L["E10"] - 0.1, H.GEVSEK_L, (-150, -640), sure=0.2, hazirlik=0.03, asma=0.05)    # eller birleşir: "hadi bakalım"
-H.jest(e, "elR", L["E10"] - 0.08, H.GEVSEK_R, (150, -640), sure=0.2, hazirlik=0.03, asma=0.05)
-A(e, "elL", ws("E10", 1), -40, -640); A(e, "elR", ws("E10", 1), 40, -640)            # el çırpma
-A(e, "elL", ws("E10", 1) + 0.25, -60, -640); A(e, "elR", ws("E10", 1) + 0.25, 60, -640)
-H.jest(e, "elL", ve("E10") + 0.1, (-60, -640), H.GEVSEK_L, sure=0.35, hazirlik=0.0, asma=0.0)
-H.jest(e, "elR", ve("E10") + 0.12, (60, -640), H.GEVSEK_R, sure=0.35, hazirlik=0.0, asma=0.0)
+H.jest(e, "elL", L["E10"] - 0.1, H.GEVSEK_L, (-150, -560), sure=0.2, hazirlik=0.03, asma=0.05)    # eller birleşir: "hadi bakalım"
+H.jest(e, "elR", L["E10"] - 0.08, H.GEVSEK_R, (150, -560), sure=0.2, hazirlik=0.03, asma=0.05)
+A(e, "elL", ws("E10", 1), -40, -560); A(e, "elR", ws("E10", 1), 40, -560)            # el çırpma
+A(e, "elL", ws("E10", 1) + 0.25, -60, -560); A(e, "elR", ws("E10", 1) + 0.25, 60, -560)
+H.jest(e, "elL", ve("E10") + 0.1, (-60, -560), H.GEVSEK_L, sure=0.35, hazirlik=0.0, asma=0.0)
+H.jest(e, "elR", ve("E10") + 0.12, (60, -560), H.GEVSEK_R, sure=0.35, hazirlik=0.0, asma=0.0)
 A(e, "egil", L["E10"], 0); A(e, "egil", ws("E10", 1), -4); A(e, "egil", ve("E10") + 0.2, 0)
 # C4: Mert'i gözüyle depoya kadar izler (göz önce, sonra baş) [D]
 c4 = T["C4"]
@@ -408,7 +408,7 @@ ORTAK = {"kurgu": KURGU, "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k
          "gun": [[0, 1], [R3(T["C0"] - 0.01), 1], [T["C0"], 0]], "flor": [[0, 1.0]], "saat": [[0, "12:00"], [T["C0"], "19:00"]],
          "tvMod": [[0, 0]], "titre": {"yan": 0.25}, "kapi": KAPI, "depo": [[0, 0], [R3(T["VARD"] - 0.3), 0], [R3(T["VARD"] + 0.25), -0.7], [T["CARP"] - 0.05, -0.7], [T["CARP"], 0]], "urunW": URUNW, "barkodIsik": BIPW, "kasaEkran": EKRAN,
          "karart": KARART, "ucan": UCAN}
-WHO = {"ece": B.ECE_ID, "meric": "kot724b", "lider": "mert724", "mert": "mert724", "teyze": "teyze80"}
+WHO = {"ece": B.ECE_ID, "meric": "kot724b", "lider": "lider_cuce724", "mert": "mert724", "teyze": "teyze80"}
 
 
 def ins(t0):

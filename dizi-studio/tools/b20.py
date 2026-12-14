@@ -236,7 +236,7 @@ KD = kad((-1.9, 1.5, 1.1), [(bD, 700, 800), ((RAF_M[0], 1.66, RAF_M[1]), 380, No
 KEM = kad((-0.5, 1.55, -0.9), [(bE, 500, 640)], f=1300)                                      # Ece orta (çekmece görünür)
 KEP = kad((0.95, 1.25, 1.55), [(bE, 560, 760)], f=1500)                                      # Ece: cüceye (alçak, cücenin yanından)
 K6 = kad((-1.05, 1.62, -1.75), [(((E[0] + M_S[0]) / 2, 1.3, (E[1] + M_S[1]) / 2), 520, 880)], f=1000)   # yan iki çekim                             # yan iki çekim
-KM = kad((-0.85, 1.62, 1.5), [(bM(), 660, 700), ((E[0], 1.35, E[1]), 110, 900)])                                     # omuz üstü: önde Ece'nin ensesi (bulanık), Meriç 3/4
+KM = kad((-1.25, 1.62, 1.25), [(bM(), 690, 700)], f=1250)                                     # omuz üstü: Ece'nin sırtı solda (üçte bir), Meriç 3/4                                     # omuz üstü: önde Ece'nin ensesi (bulanık), Meriç 3/4
 KMY = it_(KM, 260)
 K4 = it_(KM, -420)                                                                            # aynı eksen, geniş: Meriç raftan tezgâha gelir
 KP = kad((-2.2, 1.65, -1.6), [(bE, 300, 780), (KAPI_M, 690, 900)])                            # PAT geniş: Ece, depo kapısı
