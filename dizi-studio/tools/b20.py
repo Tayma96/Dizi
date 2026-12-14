@@ -128,11 +128,12 @@ T["SUS"] = R3(T["C10"] + 0.55)       # müzik kesilir; gülüş söner
 T["TOK"] = R3(T["SUS"] + 0.12)       # depodan tek, tok bir adım sesi; Ece'nin gözü kapıya kayar [D]
 T["C10B"] = R3(T["SUS"] + 0.45)      # kapı insert'i: kıpırtısız kapı, sürünen itiş, sessizlik
 T["PAT"] = R3(T["C10B"] + 0.95)      # tekme: kapı kameraya doğru patlar
-T["C11"] = R3(T["PAT"] + 0.55)       # yüksek geniş: ikisi donmuş, eşikte cüce, toz iniyor
-T["C12"] = R3(T["C11"] + 1.45)       # Meriç yakın: donmuş, yutkunur
+T["C10C"] = R3(T["PAT"] + 0.14)      # eşleşen kesme: kanat savrulurken ikinci açı; siluet, hüzmeler, gölge
+T["C11"] = R3(T["PAT"] + 1.25)       # yüksek geniş: ikisi donmuş, gölge onlara uzanıyor
+T["C12"] = R3(T["C11"] + 1.4)       # Meriç yakın: donmuş, yutkunur
 T["C13"] = R3(T["C12"] + 1.0)        # cüce tam boy (hafif yatık): karanlıktan ışığa çıkar, eller arkada
 T["CIK0"] = R3(T["C13"] + 0.15)
-T["CIK1"] = R3(T["CIK0"] + 1.4)
+T["CIK1"] = R3(T["CIK0"] + 1.6)
 T["C13B"] = R3(T["CIK1"] + 0.1)      # insert: el kılıfa iner, tabanca yarıya çekilir
 T["SILAH"] = R3(T["C13B"] + 0.2)
 T["C14"] = R3(T["C13B"] + 0.95)      # Ece: "Yok. Yok! Öyle değil..." (panik, itişle)
@@ -194,7 +195,9 @@ KDK = kad((1.55, 1.0, 0.7), [((1.47, 1.15, 1.9), 540, 900)], f=850)             
 KREV = kad((2.6, 2.3, -0.55), [(bE, 330, 820), ((1.47, 0.3, 1.9), 760, 1120)])              # yüksek geniş: tezgâh + kapı + cüce
 KL = kad((2.2, 0.5, -0.3), [(LAYAK, 540, 1250)], f=1450)                                  # cüce tam boy
 KL = (*KL[:7], -4, KL[8])                                                                   # hafif yatık (dutch) [D]
-KHIP = kad((1.72, 0.9, 0.75), [((1.44, 0.2, 1.45), 540, 960)], f=2600)                     # insert: kılıf/el
+KHIP = kad((1.85, 0.85, 0.85), [((1.44, 0.2, 1.45), 560, 960)], f=2600)                     # insert: kılıf/el
+KSIL = kad((2.35, 1.3, -0.55), [((1.47, 0.5, 2.12), 540, 1080)], f=1250)                    # siluet: kapı boşluğu + hüzme + gölge
+KTILT = lambda hedef, sy, f: kad((1.72, 0.95, 0.72), [(hedef, 540, sy)], f=f)              # ayaktan yüze yükselen açılış
 KYUZ = kad((1.68, 0.9, 0.7), [((1.52, 0.47, 1.45), 540, 1060)], f=2300)                     # cüce yüz yakın (hafif alttan)
 KYUZ = (*KYUZ[:7], -3, KYUZ[8])
 
@@ -219,11 +222,17 @@ cek(T["C8"], T["C9"], K6, it_(K6, 40), "C8 yan: cepler, çikolata")
 cek(T["C9"], T["C10"], KM, KMY, "C9 Meriç: Yahudi aklı buna da çözüm buldu (çözüm'de itiş)")
 YK[-1:-1] = [[T["PUNCH"] - 0.01, *it_(KM, 30)], [R3(T["PUNCH"] + 0.12), *it_(KM, 230)]]
 cek(T["C10"], T["C10B"], KE, it_(KE, 30), "C10 Ece: zoraki kıkırdama -> söner, gözü kapıya kayar")
-cek(T["C10B"], T["C11"], KDK, it_(KDK, 70), "C10B kapı insert'i: sessizlik -> PAT, kapı kameraya patlar")
-YK[-1:-1] = [[R3(T["PAT"] - 0.01), *it_(KDK, 60)], [R3(T["PAT"] + 0.1), *it_(KDK, -40)]]   # darbeyle geri tepme
+cek(T["C10B"], T["C10C"], KDK, it_(KDK, 70), "C10B kapı insert'i: sessizlik, kapı altındaki ışık kararır -> PAT")
+YK[-1:-1] = [[R3(T["PAT"] - 0.01), *it_(KDK, 60)]]
+cek(T["C10C"], T["C11"], it_(KSIL, -60), KSIL, "C10C eşleşen kesme: kanat duvara çarpar; siluet, hüzmeler, uzanan gölge")
 cek(T["C11"], T["C12"], KREV, it_(KREV, 50), "C11 yüksek geniş: donmuşlar, eşikte cüce, toz")
 cek(T["C12"], T["C13"], KMY, it_(KMY, 120), "C12 Meriç yakın: donmuş, yutkunur")
-cek(T["C13"], T["C13B"], KL, it_(KL, 90), "C13 cüce tam boy: karanlıktan ışığa")
+SHOTS.append((T["C13"], "C13 ayaktan yüze: botlar eşikten ışığa, kamera gövde boyunca yükselir"))
+KURGU.append([T["C13"], "yan"])
+c0, c1 = T["CIK0"], T["CIK1"]
+for t_, hd, sy, ff in [(T["C13"], (1.47, 0.0, 2.08), 1250, 5200), (c0 + 0.5, (1.48, 0.02, 1.92), 1230, 4900), (c0 + 0.95, (1.5, 0.18, 1.7), 1080, 4000),
+                       (c0 + 1.35, (1.52, 0.36, 1.52), 960, 3100), (c1, (1.52, 0.45, 1.45), 920, 2750), (R3(T["C13B"] - 0.005), (1.52, 0.47, 1.45), 900, 2700)]:
+    YK.append([R3(t_), *KTILT(hd, sy, ff)])
 cek(T["C13B"], T["C14"], KHIP, it_(KHIP, 120), "C13B insert: el kılıfta, tabanca yarıya")
 cek(T["C14"], T["C15"], KEM, it_(KEM, 160), "C14 Ece: Yok. Yok! Öyle değil, yanlış anladın abi! (panik)")
 cek(T["C15"], T["C15B"], KYUZ, it_(KYUZ, 140), "C15 cüce yüz: bakış -> alarm geçti, nefes")
@@ -486,7 +495,7 @@ lw(P, *DEPO_IC, tekme=1.0, egil=-8)
 lw(P + 0.35, *DEPO_IC, tekme=0.85, egil=-4)
 lw(P + 0.7, *DEPO_IC, tekme=0, egil=0, cene=10)
 lw(T["CIK0"], *DEPO_IC, cene=12)
-lw(T["CIK0"] + 0.7, (DEPO_IC[0] + DEPO_ON[0]) / 2, (DEPO_IC[1] + DEPO_ON[1]) / 2, adim=1, cene=14)
+lw(T["CIK0"] + 0.8, (DEPO_IC[0] + DEPO_ON[0]) / 2, (DEPO_IC[1] + DEPO_ON[1]) / 2, adim=1, cene=14)
 lw(T["CIK1"], *DEPO_ON, adim=0, cene=16)
 lw(T["C13B"], *DEPO_ON, cene=14, kolR=-25, cek=0)
 lw(T["SILAH"], *DEPO_ON, cene=14, egil=2, kolR=-25, cek=0)
@@ -504,7 +513,7 @@ lw(T["C16"] + 0.1, *DEPO_ON, govde=80, cene=10)
 lw(T["DON1"], *DEPO_IC, govde=80, adim=1, cene=10)
 LIDER = {"lider": True, "w": LW, "kip": [[0, "arka"], [R3(T["C13B"]), "tabanca"], [R3(T["BEL0"]), "bel"], [R3(T["ARKA"]), "arka"]],
          "esya": [[0, ""]],
-         "parla": [[0, 0.3], [T["CIK0"], 0.32], [T["CIK1"] - 0.3, 1.0], [T["C16"] + 0.5, 1.0], [T["DON1"], 0.6]],
+         "parla": [[0, 0.3], [T["CIK0"] + 0.45, 0.32], [T["CIK1"] - 0.3, 1.0], [T["C16"] + 0.5, 1.0], [T["DON1"], 0.6]],
          "bit": T["DON1"] + 0.15}
 
 # ================================================================== DÜNYA (kapılar, ürünler, kasa, sarsıntı)
@@ -525,6 +534,16 @@ EKRAN = [[0, ""], [T["BIP"][0], "₺ 85,00"], [T["BIP"][1], "₺ 160,00"], [T["B
 RAFLAR = [dict(RAF_G1, urun=RAF_URUN), dict(RAF_G2, urun=[["su", "kola"], ["biskuvi"], ["cips", "cips", "enerji"], ["cikolata", "sakiz"]])]
 KP_ = T["KAPAN"]
 FLOR = [[0, 1.0], [KP_, 1.0], [KP_ + 0.04, 0.5], [KP_ + 0.1, 1.0], [KP_ + 0.17, 0.72], [KP_ + 0.26, 1.0]]   # [D] çarpışta floresan titrer
+HUZME = [[0, 0], [P - 0.01, 0], [P + 0.12, 1], [T["KAPAN"], 1]]
+KAPI_ALT = [[0, 0.75, -1, 0.2, -1, 0, 1], [P - 0.42, 0.75, -1, 0.2, -1, 0, 1], [P - 0.3, 0.22, -1, 0.2, -1, 0, 1], [P, 0.22, -1, 0.2, -1, 0, 1]]  # [D] biri lambanın önüne geçer
+GOLGE = []
+for r in LW:
+    t_, X_, Z_ = r[0], r[1], r[2]
+    if t_ > T["DON1"] + 0.2:
+        continue
+    op = max(0.25, min(1.0, (Z_ - 1.4) / 0.5))                # floresan altına çıktıkça zayıflar
+    GOLGE.append([t_, X_, Z_, 0.98, 0.42, R3(op)])
+GOLGE.append([R3(T["DON1"] + 0.25), DEPO_IC[0], DEPO_IC[1], 0.98, 0.42, 1.0])
 KARART = [[0, 0], [T["SIYAH"] - 0.01, 0], [T["SIYAH"], 1], [SON, 1]]
 
 # ================================================================== SES: efekt + müzik (ücretsiz kütüphane; "kulak yormayan" düzeyler)
@@ -542,6 +561,8 @@ SFX = [
     Es(T["TOK"], "efekt/b10_tekme", 0.22, perde=0.5, sure=0.3),                         # [D] depodan tek tok adım
     Es(T["C10B"], "efekt/b13_floresan_tik", 0.06),                                       # sessizlikte floresan
     Es(P - 0.02, "efekt/b10_tekme", 0.75),
+    Es(P + 0.22, "efekt/darbe", 0.35),                                                   # kanat duvara çarpar (ikinci açı)
+    Es(P + 0.3, "efekt/cinlama", 0.05, sure=1.4, zarf=[[0, 0], [0.15, 1], [1.4, 0]]),   # [D] kulak çınlaması (çok kısık)
     Es(P, "efekt/b8y4_kapi_pat", 0.8),
     Es(P, "muzik/b10p2_sting_ani", 0.5),
     Es(P + 0.02, "muzik/b10p2_sub_kabaran", 0.45),
@@ -571,7 +592,7 @@ ORTAK = {"kurgu": KURGU, "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k
          "kar": {"yan": {"ece": e, "deniz": dict(d, id="hijab724"), "meric": dict(m, id="kot724b")}}, "raflar": RAFLAR,
          "cuceler": [LIDER], "flor": FLOR, "saat": [[0, "03:06"]], "tvMod": [[0, 0]], "titre": {"yan": 0.25},
          "kapi": KAPI, "depo": DEPO, "levha": LEVHA, "toz": TOZ_K, "sars": SARS, "urunW": URUNW, "barkodIsik": BIPW, "kasaEkran": EKRAN,
-         "karart": KARART}
+         "karart": KARART, "huzme": HUZME, "kapiGolge": GOLGE, "huzmeK": [1.47, 1.45, 2.95], "kapiAlt": KAPI_ALT}
 WHO = {"ece": ECE_ID, "meric": "kot724b", "lider": "lider_cuce724"}
 
 

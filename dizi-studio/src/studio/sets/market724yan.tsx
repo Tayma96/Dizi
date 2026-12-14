@@ -268,7 +268,57 @@ export const Market724YanReyon: React.FC<{ raflar?: number[][] }> = ({ raflar = 
     </g>
   );
 };
-export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number; icKara?: number; flTek?: number[]; girisTit?: number; girisIz?: number[]; tg?: number }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0, icKara = 0, flTek, girisTit = 0, girisIz, tg = 0 }) => {
+/** B19 (GENEL): depo kapısından taşan hacimsel ışık (huzme 0..1: ışık hüzmeleri + havada süzülen toz zerreleri) ve kapıdaki
+ *  figürün zemine uzanan gölgesi (golge [X, Z, boy_m, en_m, opaklık]: ayak noktası; gölge depodaki alçak ışık kaynağından
+ *  gerçek izdüşümle düşer, kısa figür bile uzun gölge verir). kaynak [X, Y, Z] (vars. depoda alçak iş lambası). Kapı açıklığıyla (ic) söner. */
+const KapiHuzme: React.FC<{ ic: number; huzme: number; golge?: number[]; kaynak?: number[]; tg: number }> = ({ ic, huzme, golge, kaynak, tg }) => {
+  const [LX, LY, LZ] = (kaynak && kaynak.length === 3 ? kaynak : [1.47, 1.25, 2.95]) as [number, number, number];
+  const yerIz = (X: number, Y: number, Z: number): V3w => {
+    const s = LY / Math.max(0.05, LY - Y);
+    return [LX + (X - LX) * s, 0.003, LZ + (Z - LZ) * s];
+  };
+  const isinlar: React.ReactNode[] = [];
+  const zerre: React.ReactNode[] = [];
+  if (huzme > 0.01) {
+    for (let i = 0; i < 7; i++) {
+      const px = DX1 + 0.08 + (KANAT - 0.16) * random(`hzx${i}`), py = 0.35 + 1.6 * random(`hzy${i}`);
+      const dx = px - LX, dy = py - LY, dz = WZ - LZ, dl = Math.hypot(dx, dy, dz);
+      const u: V3w = [dx / dl, dy / dl, dz / dl];
+      const L = 2.2 + 1.2 * random(`hzl${i}`), w0 = 0.05 + 0.07 * random(`hzw${i}`), w1 = w0 * 3.2;
+      const uc: V3w = [px + u[0] * L, Math.max(0.01, py + u[1] * L), WZ + u[2] * L];
+      const tit = 0.75 + 0.25 * Math.sin(tg * (0.7 + 0.4 * i) + i * 1.9);
+      isinlar.push(<path key={`h${i}`} d={plW([[px - w0, py, WZ], [px + w0, py, WZ], [uc[0] + w1, uc[1], uc[2]], [uc[0] - w1, uc[1], uc[2]]])} fill={`url(#hzG)`} opacity={0.24 * tit * huzme * ic} />);
+    }
+    for (let j = 0; j < 46; j++) {
+      const a = random(`hzm${j}`), b = random(`hzn${j}`), c = random(`hzo${j}`);
+      const X = DX1 - 0.3 + (KANAT + 0.8) * a + 0.05 * Math.sin(tg * 0.6 + j);
+      const Y = 0.1 + 2.0 * ((b + tg * (0.015 + 0.02 * c)) % 1);
+      const Z = WZ - 0.1 - 2.4 * c + 0.04 * Math.cos(tg * 0.5 + j * 2.1);
+      const d = yanD(X, Z, Y);
+      if (d < 0.3) continue;
+      const [x, y] = yanP(X, Y, Z), r = Math.max(0.8, (F * 0.0035) / d);
+      const hz = Math.max(0, 1 - Math.abs(X - (DX1 + KANAT / 2)) / (0.7 + 0.35 * (WZ - Z)));   // hüzme içinde parlak
+      zerre.push(<circle key={`z${j}`} cx={x} cy={y} r={r} fill="#fff1d6" opacity={(0.25 + 0.6 * hz) * (0.5 + 0.5 * Math.sin(tg * 2.3 + j * 3.7)) * huzme * ic} />);
+    }
+  }
+  let golgeN: React.ReactNode = null;
+  if (golge && golge[4] > 0.01) {
+    const [GX, GZ, H, W, op] = golge;
+    const yan = (k: number): V3w[] => [[0, 0], [0.5, 0.0], [0.5, 0.45], [0.62, 0.6], [0.22, 0.68], [0.34, 0.78], [0.3, 0.86], [0.04, 1]].map(([w, h]) => yerIz(GX + k * w * W, h * H, GZ));
+    const sag = yan(1), sol = yan(-1).reverse();
+    golgeN = <path d={plW([...sag, ...sol])} fill="#140c06" opacity={0.6 * op * ic} filter="url(#yanBl)" />;
+  }
+  const [gx0, gy0] = yanP(DX1 + KANAT / 2, 1.0, WZ), [gx1, gy1] = yanP(DX1 + KANAT / 2, 0.3, WZ - 2.6);
+  return (
+    <g>
+      <defs><linearGradient id="hzG" gradientUnits="userSpaceOnUse" x1={gx0} y1={gy0} x2={gx1} y2={gy1}><stop offset="0" stopColor="#ffe2b0" stopOpacity={1} /><stop offset="1" stopColor="#ffe2b0" stopOpacity={0} /></linearGradient></defs>
+      {golgeN}
+      <g style={{ mixBlendMode: "screen" }}><g filter="url(#yanBl)">{isinlar}</g>{zerre}</g>
+    </g>
+  );
+};
+
+export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number; saat: string; fl?: number; levha?: number; kapiAlt?: number[]; tv?: number[]; levhaDy?: number; kanatTit?: number; girisAcik?: number; gun?: number; icKara?: number; flTek?: number[]; girisTit?: number; girisIz?: number[]; tg?: number; huzme?: number; golge?: number[]; huzmeK?: number[] }> = ({ frame, acik, kol, saat, fl = 1, levha = 0, kapiAlt, tv, levhaDy = 0, kanatTit = 0, girisAcik = 0, gun = 0, icKara = 0, flTek, girisTit = 0, girisIz, tg = 0, huzme = 0, golge, huzmeK }) => {
   const [ex, ez] = kenar(acik);
   const a = kanatAci(acik);
   // depo ışığı (aralıkta bile parlak); B13: icKara (0..1) depo içi zifiri karanlık (ampul sönük), kapı kanadı yine görünür
@@ -506,6 +556,7 @@ export const Market724YanBG: React.FC<{ frame: number; acik: number; kol: number
           <rect x={-600} y={-400} width={2280} height={2720} fill="url(#yanSpill)" opacity={0.35 * Math.min(1, acA * 1.2)} />
         </g>
       ) : null}
+      {ic > 0.001 && (huzme > 0.01 || (golge && golge[4] > 0.01)) ? <KapiHuzme ic={ic} huzme={huzme} golge={golge} kaynak={huzmeK} tg={tg} /> : null}
       {acik < 0 ? kanatJSX : null}
       <Market724YanDetay frame={frame} fl={fl} gun={gun} />
     </g>
