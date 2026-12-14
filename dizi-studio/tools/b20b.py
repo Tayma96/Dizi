@@ -104,7 +104,7 @@ T["C5"] = R3(T["C4"] + 1.9)          # Ece yakın: ekran dışı kapı çarpar; 
 T["CARP"] = R3(T["C5"] + 0.2)
 at("FA", T["C5"] + 0.75)
 T["SIYAH2"] = R3(ve("FA") + 1.5)
-SON = R3(T["SIYAH2"] + 0.6)
+SON = R3(T["SIYAH"] + 0.6)            # v3 (kullanıcı): P4 (19:00 akşam vardiyası) kaldırıldı; bölüm P3 ile biter, B20 evde
 
 # ================================================================== KAT PLANI
 E, M_S = B.E, B.M_S
@@ -150,12 +150,6 @@ cek(T["A5"], T["A6"], KT, it_(KT, 60), "A5 teyze: göz karna iner, geri kalkar")
 cek(T["A6"], T["A7"], KMM, it_(KMM, 50), "A6 Mert orta: karnını sıvazlar, Açlık.")
 cek(T["A7"], T["A8"], KW1, it_(KW1, 30), "A7 geniş: teyze almadan çıkar, Mert el sallar")
 cek(T["A8"], T["C0"], KMM, it_(KMM, 90), "A8 Mert yalnız: çöker, külah, iki sıçrayış -> siyah")
-cek(T["C0"], T["C1"], KSAAT, it_(KSAAT, 60), "C0 insert: LED saat 19:00")
-cek(T["C1"], T["C2"], KW1, it_(KW1, 40), "C1 geniş: Ece tek başına girer")
-cek(T["C2"], T["C3"], KEC, it_(KEC, 60), "C2 Ece: Vardiyayı devralıyorum!")
-cek(T["C3"], T["C4"], KMT, it_(KMT, 90), "C3 Mert: rahatlama nefesi, asker selamı")
-cek(T["C4"], T["C5"], B.KREV, it_(B.KREV, 40), "C4 yüksek geniş: Mert kaskatı adımlarla depoya; kapı açılır")
-cek(T["C5"], SON, KEC, it_(KEC, 140), "C5 Ece: kapı çarpar, içeriden Feierabend!; tek omuz silkme -> siyah")
 YK.sort(key=lambda x: x[0])
 
 ISIK = B.e["isik"]
@@ -400,7 +394,7 @@ SFX = [
 ]
 for tb in T["BIP"]:
     SFX.append(Es(tb, "efekt/barkod_bip", 0.34))
-SFX = sorted(SFX, key=lambda s: s["at"])
+SFX = sorted([x for x in SFX if x["at"] < SON - 0.05], key=lambda s: s["at"])
 AMB = [[0, 0], [0.3, 0.6], [T["SIYAH"], 0.6], [T["SIYAH"] + 0.1, 0], [T["C0"], 0], [T["C0"] + 0.5, 0.8], [T["SIYAH2"], 0.8], [T["SIYAH2"] + 0.1, 0], [SON, 0]]
 
 ORTAK = {"kurgu": KURGU, "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k) for k in YK],
@@ -413,6 +407,10 @@ WHO = {"ece": B.ECE_ID, "meric": "kot724b", "lider": "lider_cuce724", "mert": "m
 
 def ins(t0):
     return {"kind": "b8_market", "text": [json.dumps({**ORTAK, "t0": R3(t0)}, ensure_ascii=False, separators=(",", ":"))]}
+
+
+for x_ in [k for k, v in L.items() if v >= SON]:      # v3: P4 replikleri bölümde yok
+    del L[x_]
 
 
 if __name__ == "__main__":
