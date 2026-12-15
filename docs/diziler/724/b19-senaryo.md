@@ -152,6 +152,6 @@ Kullanıcı: "Markette büyük bir kaos olmalı, cüceler depodan fırlamalı am
 - Lider kalkar, tabancayı çeker, karanlık boşluğa dört el ateş eder (namlu ışığı ortamı aydınlatır).
 - Varlığın gözünden (kapı eşiği, alçak): lider namluyu indirir, çenesi düşer, karanlıktan derin nefes; geri geri çekilir.
 - Kapı kasasını içeriden iki dev, kapkara el kavrar (sol pervaz 4, üst kasa 3 parmak); duvar çatlar, tabela kopup düşer, floresanlar patlar; cüceler kaçar.
-- Mert: gülümseme düşer, kule tezgâhın arkasına çöker, külah havaya fırlar.
+- Mert: gülümseme düşer, kule tezgâhın arkasına çöker (v2: külah esprisi çıkarıldı; kullanıcı: Ece finalde akıl hastası olarak yansıtılacak, kaos serbest, tamamen korku).
 - Karanlık; boşluğun derininde iki soluk göz açılır, kırpar. Siyah. Tek, dev ayak sesi (sarsıntı).
 Varlık hiç gösterilmez (yalnız eli, gözü, verdiği hasar). Motor: `b10p3.tsx` DepoCanavar (genel), cüce dönüşü (w 8. değer), uçan ürünler, lider `ates`.

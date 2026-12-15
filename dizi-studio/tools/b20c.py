@@ -212,8 +212,7 @@ for k_, (tur, v, X1, Z1, don) in enumerate(UR):
     X0, Z0 = DEPO_IC[0] + 0.1 * ((k_ % 3) - 1), DEPO_IC[1]
     UCAN.append({"tur": tur, "v": v, "yol": [[R3(t0), X0, 0.9, Z0, 0], [R3(t0 + 0.18), R3((X0 + X1) / 2), 1.25 + 0.3 * (k_ % 2), R3((Z0 + Z1) / 2), R3(don * 0.5)],
                                              [R3(t0 + 0.4), X1, 0.04, Z1, don], [R3(t0 + 0.5), X1, 0.1, Z1, don + 20], [R3(t0 + 0.6), X1, 0.04, Z1, don + 30]]})
-UCAN.append({"tur": "kulah", "bit": SON, "yol": [[R3(co + 0.1), E[0], 1.75, E[1], 0], [R3(co + 0.35), E[0] + 0.1, 2.05, E[1] - 0.1, 160],
-                                                [R3(co + 0.65), E[0] + 0.2, 1.08, E[1] - 0.35, 330], [R3(co + 0.72), E[0] + 0.2, 1.03, E[1] - 0.35, 345]]})
+# [v2] külah esprisi çıkarıldı (kullanıcı: korkutucu; tamamen korku)
 
 Es = lambda t, ad, v=0.5, **k: {"name": ad, "at": R3(t), "volume": v, **k}
 SFX = [
