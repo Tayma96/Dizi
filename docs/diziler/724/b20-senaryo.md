@@ -106,7 +106,7 @@ Gerçeklik: doygunluğu düşük, soğuk gri-yeşil, düz floresan.
 **Blok 2: Anne ve baba (1:10–1:36)**
 | # | Süre | Görüntü | Replik |
 |---|---|---|---|
-| 4 | 0–8 | **Canlandırma (13 yıl önce, başka bir hastane):** vezne camı; görevli uzattığı faturayı geri çekmez; solgun anne küçük Ece'nin elini tutar; çıkışta duvarda "Altın Kalp Özel Hastanesi" afişi: sarışın, mavi gözlü gülümseyen model, altın kalp logosu [D] | Deniz (V.O.) [D]: "Tedavi parasını ödeyemediler. Hastane taburcu etti. Birkaç ay sonra..." (cümle yarıda kalır) |
+| 4 | 0–8 | **Canlandırma (13 yıl önce, başka bir hastane):** vezne camı; tezgâhta yarım bir çay bardağı (P1'deki devrik bardağın karşılığı) [D]; görevli uzattığı faturayı geri çekmez; solgun anne küçük Ece'nin elini tutar; çıkışta duvarda "Altın Kalp Özel Hastanesi" afişi: sarışın, mavi gözlü gülümseyen model, altın kalp logosu [D] | Deniz (V.O.) [D]: "Tedavi parasını ödeyemediler. Hastane taburcu etti. Birkaç ay sonra..." (cümle yarıda kalır) |
 | 5 | 8–11 | Ece'nin dolabında bantlı, solmuş aynı broşür (saç beyazlamış, yüz soluk, gözler koyu leke) → **B10 Elif'in hayalete dönüşmesi** (üç kare eşleşir: afiş, solmuş broşür, Elif) | — |
 | 6 | 11–15 | **Deniz'e dönüş** | Deniz [D]: "Babası Sabri. Bir markette gece kasiyeriydi. Kovuldu. Evden hiç gitmedi... ama hiç orada da olmadı." |
 | 7 | 15–21 | **Canlandırma (hastane, ziyaret kapısı):** baba eski paltosuyla gelir, mahcup; Ece sevinçle koşar, durur: babanın yakasından küçük bir hamamböceği çıkıp yakada gezer; Ece donar [D] → **B5 Sabri'nin deriyi soyup hamamböceğine dönüşmesi** | Deniz (V.O.) [D]: "Pek gelmez." |
@@ -171,7 +171,7 @@ Yöntem hiçbir yerde söylenmez ve gösterilmez. Replikte yalnız "Onu Ece buld
 
 ### Oyunculuk [D]
 - **Ece (gerçeklik):** dizideki sesli, küfürlü Ece'nin tersi: kısa cümleler, alçak ses, çocuksu jestler. Ağlamaz, gözyaşını izleyici döker. Ses: aynı Ece sesi, `[quietly]`; P5'te `[childlike] [happy]`.
-- **Deniz:** yorgun, sıcak, kısa cümleler; tek kırılması "Ama hiç orada olmamış."da sesinin alçalması.
+- **Deniz:** yorgun, sıcak, kısa cümleler; tek kırılması Mert anında: "Dün..." (durur) "Ece buldu." (ana oturum kararı, senarist önerisi).
 - **Meriç:** dinleyen; replikleri soru; P5'ten sonra sessizleşir; finalde "Çok güzel." derken sesi kırılır.
 
 ### Kesilenler ve gerekçesi
@@ -188,6 +188,13 @@ Yeni sesler: Deniz, baba, bahçıvan; Ece'nin gerçeklik replikleri ve final ç�
 
 ### Doğaçlama [D] özeti
 Bağlantıların gerçek karşılıkları; servis kuralları; "7. Servis · Oda 24"; broşür ve hâlleri; yelek, fotoğraf, resim defteri; ilaç odası; final kurgusu (ninni, yatak planı aynası); bölünmüş ekran; rüyadaki ayrıntılar ve gizli ipuçları; Deniz, Meriç, Nermin, baba ve bahçıvanın bütün replikleri; Ece'nin gerçeklik replikleri; "Yüz... iki yüz" geri dönüşü; ninni motifi.
+
+### Ana oturum kararları (senarist notundan sonra, 15 Aralık 2026)
+- Senaristin süre ayarları, J-kesmeler, P3 #4 ninni ve açılış seçeneği B (kapı altından turuncu neon çizgisi) KABUL.
+- Kumbara bozuklukları EKLENMEZ (kullanıcının çıkardığı "tedavi" fikrine yakın).
+- Deniz'in tek kırılması: Mert ("Dün... Ece buldu.").
+- Bahçıvanın Almanca repliği kalır (tek nefes anı).
+- Destek kartı: yalnız açıklama metninde.
 
 ### Sorular
 1. Destek kartı (112) yalnız açıklama metninde mi olsun, videonun sonunda mı?
