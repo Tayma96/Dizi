@@ -155,3 +155,14 @@ Kullanıcı: "Markette büyük bir kaos olmalı, cüceler depodan fırlamalı am
 - Mert: gülümseme düşer, kule tezgâhın arkasına çöker (v2: külah esprisi çıkarıldı; kullanıcı: Ece finalde akıl hastası olarak yansıtılacak, kaos serbest, tamamen korku).
 - Karanlık; boşluğun derininde iki soluk göz açılır, kırpar. Siyah. Tek, dev ayak sesi (sarsıntı).
 Varlık hiç gösterilmez (yalnız eli, gözü, verdiği hasar). Motor: `b10p3.tsx` DepoCanavar (genel), cüce dönüşü (w 8. değer), uçan ürünler, lider `ates`.
+
+### 724-20c v3 (15 Aralık 2026, ~25,6 sn)
+Kullanıcı: "Lider cüce Mert'in içinde değil mi? Yarıda kesme, iyice kaosa çevir." Düzeltme: depoyu savunanlar diğer beş cüce; lider kulenin tepesinde. Hepsi [D]:
+- Emir "Haltet die Stellung!" Mert'in ağzından çıkar (maskenin ardından, hafif boğuk; ffmpeg, yeni kredi yok).
+- Kapı patlar: beş cüce ve koliler fırlar; kule patlar, kıyafet savrulur, alttaki iki cüce kaçar, lider tezgâha sıçrar, karanlığa altı el ateş eder.
+- Varlığın gözünden nefes; parmaklar kasayı kavrar, duvar çatlar, levha düşer; duvar yırtılır, moloz, tavan plakaları, ışıklar patlar.
+- Raflardan ürün yağar, giriş kapısı açılıp kapanır, zil çalar, cam kırılır, cüceler kaçar.
+- Liderin tabancası tık tık (mermi bitti), tabancaya bakar, yukarı bakar; dev el delikten uzanıp tezgâha iner, lider savrulur; el geri çekilir.
+- Tek floresan cızırdar; delikte iri gözler açılıp kırpar; siyah; iki dev adım.
+- Maske ayrı uçmaz (kopan baş gibi okunur, platform riski).
+- Motor (genel modüller): `DepoCanavar.yik` (yırtılan duvar), `DevEl` (dev el + kol), uçan `moloz/tavan/cam` + URUN_BOY ürünleri, cüce dönüş açısı (`w[8]`), lider namlu alevi (`ates`).

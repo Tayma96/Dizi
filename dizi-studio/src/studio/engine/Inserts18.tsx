@@ -30,7 +30,7 @@ import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
-import { cuceDugumler, DepoCanavar, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
+import { cuceDugumler, DepoCanavar, DevEl, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
 import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
@@ -654,6 +654,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           <SVG>
             <DesteW p={p} tg={tg} />
             <Ucanlar p={p} tg={tg} />
+            {p.canavar ? <DevEl p={p} tg={tg} /> : null}
             <GuvercinYan p={p} tg={tg} katman="on" />
             <EceBacakW p={p} tg={tg} />
             <TuylerW p={p} tg={tg} />
