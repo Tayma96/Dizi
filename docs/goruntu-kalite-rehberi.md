@@ -438,3 +438,12 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - Filtrelenmiş (boğuk) replik kaynağıyla aynı seviyeye çekilir (volume + alimiter); yoksa ağız hareket eder, ses duyulmaz.
 - Korku parçası müziksiz bırakılmaz: baştan sona alçak korku yatağı (`muzik/b10p2_muzik` zarf ile yükselir), doruklarda `b9_dehset`.
 - `el_floresan_kivilcim` cızırtı yapar; kaosta kullanılmaz.
+
+## B20 final dersleri (görüntü yönetmeni, 15 Aralık 2026)
+- **`bak` değerleri −1..1** (`[[t, lx, ly, yaw]]`). 30, −50 gibi değerler göz bebeğini dışarı iter: iris kaybolur, göz bembeyaz kalır.
+- **Oturma yüksekliği:** rig `otur` gövdeyi alçaltmaz, yalnız bacağı kısaltır (ayak 908). Oturak yüksekliği h için `taban ≈ h − 0,66` (kalça eklemi oturağın ~10 cm üstünde, ayak yerde). Önden oturan kişi ayakta gibi okunabilir: dizleri önde bir şey (tezgâh, cüce sırası, koltuk kolu) kapatsın ya da 3/4'ten çek.
+- **Derinlik sırası:** oturulan eşya (bank, koltuk) oturağı/arkalığı/kolları AYRI nesne olarak ve en uzak köşeden derinlik alır; yoksa bankın ucuna oturan kişi arkalığın arkasına düşer.
+- **Gerçeklik rengi hue-rotate ile değil `ton` katmanıyla** (soft-light/color): hue-rotate teni yeşile, ışığı turuncuya kaydırdı.
+- **Bölünmüş ekranda** alt yarıdaki göz altyazı bandının (1050–1260) ALTINDA dursun (~1350–1400); üstteki arşiv karesiyle göz hizası eşleşsin (eşleşen kare = aynı kadraj, aynı göz yüksekliği).
+- **Eşya ön yüzüne yazı:** ekran sağı = −s; u = `L.yon([-1,0,0])`, köken +s kenarı (yoksa yazı aynalanır).
+- **Plan başına set ayarı (`pl.setP`):** aynı odada saat/ışık değişimi (altın akşamüstü, 23:00 karanlık) yeni set kopyası açmadan yapılır.

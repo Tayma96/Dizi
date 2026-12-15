@@ -42,8 +42,9 @@ export type Duvar = "z1" | "z2" | "x1" | "x2";
 export const duvarGeo = (o: OdaKutu, d: Duvar, eps = 0) => {
   if (d === "z2") return { P: (s: number, y: number): V3 => [s, y, o.z2 - eps], n: [0, 0, -1] as V3, sag: [-1, 0, 0] as V3, sol: o.x2, sag2: o.x1 };
   if (d === "z1") return { P: (s: number, y: number): V3 => [s, y, o.z1 + eps], n: [0, 0, 1] as V3, sag: [1, 0, 0] as V3, sol: o.x1, sag2: o.x2 };
-  if (d === "x1") return { P: (s: number, y: number): V3 => [o.x1 + eps, y, s], n: [1, 0, 0] as V3, sag: [0, 0, 1] as V3, sol: o.z1, sag2: o.z2 };
-  return { P: (s: number, y: number): V3 => [o.x2 - eps, y, s], n: [-1, 0, 0] as V3, sag: [0, 0, -1] as V3, sol: o.z2, sag2: o.z1 };
+  // x1 duvarına bakan (−x'e dönük) için sağ = −z; x2'ye bakan için sağ = +z (izdusum2d yaw kuralı)
+  if (d === "x1") return { P: (s: number, y: number): V3 => [o.x1 + eps, y, s], n: [1, 0, 0] as V3, sag: [0, 0, -1] as V3, sol: o.z2, sag2: o.z1 };
+  return { P: (s: number, y: number): V3 => [o.x2 - eps, y, s], n: [-1, 0, 0] as V3, sag: [0, 0, 1] as V3, sol: o.z1, sag2: o.z2 };
 };
 
 /* ---------------------------------------------------------------- yerel eşya çerçevesi */

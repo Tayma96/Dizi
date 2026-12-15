@@ -1197,10 +1197,11 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {look.hastaOnlugu ? (
           <g>
             {/* hasta önlüğü: bol kesim, V yaka, benek deseni, boyunda bağcık */}
-            <path d="M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 296 760 Q 200 780 104 760 L 114 470 Q 108 360 132 336 Z" fill={look.hastaOnlugu} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-            {new Array(30).fill(0).map((_, i) => <circle key={i} cx={128 + (i % 6) * 30 + (Math.floor(i / 6) % 2) * 15} cy={380 + Math.floor(i / 6) * 76} r={3.2} fill="#4a6a8a" opacity={0.55} />)}
+            {/* (B20 düzeltme) otururken etek kucağa düşer: etek ucu dizlerin üstünde biter (ayakta boyu oturan kişiyi ayakta gösteriyordu) */}
+            <path d={pose.body === "sit" ? "M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 300 668 Q 200 690 100 668 L 114 470 Q 108 360 132 336 Z" : "M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 296 760 Q 200 780 104 760 L 114 470 Q 108 360 132 336 Z"} fill={look.hastaOnlugu} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            {new Array(pose.body === "sit" ? 24 : 30).fill(0).map((_, i) => <circle key={i} cx={128 + (i % 6) * 30 + (Math.floor(i / 6) % 2) * 15} cy={380 + Math.floor(i / 6) * 76} r={3.2} fill="#4a6a8a" opacity={0.55} />)}
             <path d="M 168 334 L 200 392 L 232 334" fill="#dfe8f0" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
-            <path d="M 150 520 Q 200 540 250 520 M 142 640 Q 200 664 258 640" stroke="#000" strokeWidth={4} opacity={0.12} fill="none" />
+            <path d={pose.body === "sit" ? "M 150 520 Q 200 540 250 520 M 130 612 Q 200 640 270 612" : "M 150 520 Q 200 540 250 520 M 142 640 Q 200 664 258 640"} stroke="#000" strokeWidth={4} opacity={0.12} fill="none" />
             <path d="M 214 346 q 18 -4 26 8 M 214 346 q 14 10 20 22" stroke="#e8eef2" strokeWidth={4} fill="none" strokeLinecap="round" />
           </g>
         ) : null}

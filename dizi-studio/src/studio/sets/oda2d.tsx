@@ -31,8 +31,9 @@ export type Pencere = {
   /** panjur (dışarıda, yukarıdan iner): 0 açık, 1 kapalı; aralik: kapalıyken lamel arası ışık (0..1) */
   panjur?: number; aralik?: number;
   perde?: { renk: string; acik: number };
-  /** güneş/ışık yönü (dışarıdan içeri birim yön) ve rengi; cizgi: lamel ışık çizgileri hangi yüzeylere düşer */
-  gunes?: V3; gunesRenk?: string; gunesGuc?: number; cizgiYuzey?: ("zemin" | Duvar)[];
+  /** güneş/ışık yönü (dışarıdan içeri birim yön) ve rengi; cizgi: lamel ışık çizgileri hangi yüzeylere düşer
+   *  ({x} ya da {z}: o değerdeki düşey düzlem; yakın plandaki kişinin üstüne çizgi düşürmek için) */
+  gunes?: V3; gunesRenk?: string; gunesGuc?: number; cizgiYuzey?: ("zemin" | Duvar | { x?: number; z?: number; guc?: number })[];
 };
 export type Kapi = {
   ad?: string; duvar: Duvar; a: number; b: number; ust?: number; renk?: string; cam?: boolean; camKafes?: boolean;
@@ -46,7 +47,7 @@ export type OdaAyar = {
   tavan: { renk: string; karo?: number; floresan?: [number, number][]; ampul?: V3 | null };
   pencereler?: Pencere[]; kapilar?: Kapi[]; sus?: DuvarSus[]; esya?: Esya2D[];
   isik: { karanlik: number; renk: string; floresanGuc?: number; floresanR?: number; ek?: Isik2D[] };
-  kar: KarakterIsikHazir; anahtar: V3; golge?: number; film?: string; pus?: { renk: string; k: number } | false;
+  kar: KarakterIsikHazir; anahtar: V3; golge?: number; film?: string; ton?: { renk: string; k: number; mod?: string }[]; pus?: { renk: string; k: number } | false;
 };
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -226,9 +227,12 @@ export const odaCiz = (c: C, o: OdaAyar, T: number, f: number, s: Prm, id: strin
     const gr = pn.gunesGuc ?? 0.8;
     const D: V3 = pn.gunes ?? [-g.n[0] * -1 * 0.6, -0.55, -g.n[2] * -1 * 0.6];
     const yuzeyler = pn.cizgiYuzey ?? ["zemin"];
-    const proje = (p: V3, yz: "zemin" | Duvar): V3 | null => {
+    const proje = (p: V3, yz: "zemin" | Duvar | { x?: number; z?: number }): V3 | null => {
       let t = -1;
-      if (yz === "zemin") t = D[1] < -0.01 ? -p[1] / D[1] : -1;
+      if (typeof yz === "object") {
+        if (yz.z !== undefined) t = Math.abs(D[2]) > 0.01 ? (yz.z - p[2]) / D[2] : -1;
+        else if (yz.x !== undefined) t = Math.abs(D[0]) > 0.01 ? (yz.x - p[0]) / D[0] : -1;
+      } else if (yz === "zemin") t = D[1] < -0.01 ? -p[1] / D[1] : -1;
       else if (yz === "x1") t = D[0] < -0.01 ? (o.x1 + 0.004 - p[0]) / D[0] : -1;
       else if (yz === "x2") t = D[0] > 0.01 ? (o.x2 - 0.004 - p[0]) / D[0] : -1;
       else if (yz === "z1") t = D[2] < -0.01 ? (o.z1 + 0.004 - p[2]) / D[2] : -1;
@@ -242,7 +246,7 @@ export const odaCiz = (c: C, o: OdaAyar, T: number, f: number, s: Prm, id: strin
     const serit = (ya: number, yb: number, guc: number, key: string) => {
       for (const yz of yuzeyler) {
         const pts = [g.P(pn.a, ya), g.P(pn.b, ya), g.P(pn.b, yb), g.P(pn.a, yb)].map((p) => proje(p, yz));
-        if (pts.every((v) => v)) kay.push({ tur: "poli", pts: pts as V3[], guc, renk: pn.gunesRenk, bulanik: kap > 0.5 ? 6 : 14 });
+        if (pts.every((v) => v)) kay.push({ tur: "poli", pts: pts as V3[], guc: guc * (typeof yz === "object" ? (yz.guc ?? 0.6) : 1), renk: pn.gunesRenk, bulanik: kap > 0.5 ? 6 : 14 });
         void key;
       }
     };
@@ -357,9 +361,11 @@ export const odaCiz = (c: C, o: OdaAyar, T: number, f: number, s: Prm, id: strin
 
 /* ---------------------------------------------------------------- HAZIR ODALAR */
 const GERCEK_KAR: KarakterIsikHazir = { anahtar: { renk: "#eef2ee", guc: 0.5, yumusak: 1.6, genis: 0.95, golge: "#6e7a78" }, dolgu: 0.62, kenar: { aci: -100, renk: "#e4f0ec", guc: 0.24 }, sekme: { aci: 90, renk: "#b8c4b8", guc: 0.18 }, hacim: 0.25, ortam: "#d4dcd6" };
-/** gerçeklik filmi: doygunluk düşük, soğuk gri-yeşil (dizinin canlı paletinin tersi) */
-export const FILM_GERCEK = "saturate(0.52) sepia(0.16) hue-rotate(62deg) contrast(1.03) brightness(0.99)";
-export const FILM_GERCEK_SICAK = "saturate(0.66) sepia(0.22) hue-rotate(8deg) contrast(1.04)";
+/** gerçeklik filmi: doygunluk düşük; soğuk gri-yeşil renk katmanla verilir (hue-rotate ten rengini yeşertir: KULLANILMAZ) */
+export const FILM_GERCEK = "saturate(0.6) contrast(1.03)";
+export const FILM_GERCEK_SICAK = "saturate(0.7) sepia(0.12) contrast(1.04)";
+export const TON_GERCEK = [{ renk: "#7f9a8e", k: 0.34, mod: "soft-light" }, { renk: "#8aa498", k: 0.1, mod: "color" }];
+export const TON_ALTIN = [{ renk: "#ffb060", k: 0.3, mod: "soft-light" }];
 
 export const ODA_HAZIR: Record<string, OdaAyar> = {
   /** 7. servis Oda 24: dar, demir yatak, tek pencere (panjur), dolap, komodin, alçak sandalye. Kapı z1 (koridor), pencere z2. */
@@ -368,7 +374,7 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     duvar: { ust: "#e2e4da", alt: "#a9bfb2", lambri: 1.1, supur: "#7f978a" },
     zemin: { renk: "#b4b8ac", karo: 0.4, derz: "#00000018" },
     tavan: { renk: "#e8e8e0", karo: 0.6, floresan: [[0, 1.6]] },
-    pencereler: [{ ad: "p", duvar: "z2", a: -0.65, b: 0.65, alt: 1.0, ust: 2.2, dis: "bahce", panjur: 0, aralik: 0.6, gunes: [0.25, -0.62, -0.74], gunesRenk: "#fff6e0", gunesGuc: 0.9, cizgiYuzey: ["zemin", "x1"] }],
+    pencereler: [{ ad: "p", duvar: "z2", a: -0.65, b: 0.65, alt: 1.0, ust: 2.2, dis: "bahce", panjur: 0, aralik: 0.6, gunes: [-0.32, -0.42, -0.85], gunesRenk: "#fff6e0", gunesGuc: 0.9, cizgiYuzey: ["zemin", "x1", { z: 3.0, guc: 0.45 }] }],
     kapilar: [{ ad: "kapi", duvar: "z1", a: 0.55, b: 1.45, cam: true, camKafes: true, numara: "24", mentese: "b", arka: "koridor" }],
     sus: [{ tur: "saatDuvar", duvar: "x2", s: 2.6, y: 2.25, saat: "07:30" }, { tur: "afisKagit", duvar: "x1", s: 2.5, y: 1.7, w: 0.3, h: 0.42, renk: "#f2eee2", ad: "resim" }],
     esya: [
@@ -392,10 +398,10 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     sus: [{ tur: "pano", duvar: "z2", s: 1.25, y: 1.55, w: 0.9, h: 0.6, ad: "panoOda" }, { tur: "diploma", duvar: "z2", s: -0.4, y: 1.75 }, { tur: "izDuvar", duvar: "z2", s: 0.4, y: 1.55, w: 0.5, h: 0.4 }],
     esya: [
       { ad: "masa", tur: "masa", x: -0.2, z: 2.6, en: 1.5, der: 0.75, boy2: 0.76, renk: "#b89a74" },
-      { ad: "koli1", tur: "koli", x: 0.35, z: 2.55, y: 0.76, en: 0.5, der: 0.38, boy2: 0.32 },
+      { ad: "koli1", tur: "koli", x: -0.72, z: 2.5, y: 0.76, en: 0.46, der: 0.36, boy2: 0.3, kapakAcik: 1 },
       { ad: "koli2", tur: "koli", x: 1.25, z: 3.3, en: 0.6, der: 0.45, boy2: 0.42, kapakAcik: 1 },
       { ad: "koli3", tur: "koli", x: 1.2, z: 3.3, y: 0.42, en: 0.5, der: 0.4, boy2: 0.34 },
-      { ad: "monitor", tur: "monitor", x: -0.75, z: 2.75, y: 0.76, yon: 200, en: 0.48, boy2: 0.34, ekran: "cctv" },
+      { ad: "monitor", tur: "monitor", x: 0.42, z: 2.75, y: 0.76, yon: 200, en: 0.48, boy2: 0.34, ekran: "cctv" },
       { ad: "dosyaYigin", tur: "dosyaYigin", x: -0.25, z: 2.45, y: 0.76 },
       { ad: "masaLamba", tur: "masaLamba", x: -0.85, z: 2.4, y: 0.76, yanik: 0 },
       { ad: "sandalyeD", tur: "sandalye", x: -0.2, z: 3.25, yon: 0, oturak: 0.46, renk: "#3a3a40", ofis: true },
@@ -407,28 +413,28 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
   },
   /** 7. servis koridoru: uzun, odalar iki yanda, hemşire masası (x2 girintisi), servis kapısı (z1, kart okuyucu), pano, ilaç odası. */
   servis: {
-    x1: -1.4, x2: 1.4, z1: 0, z2: 18, H: 2.75,
+    x1: -1.4, x2: 2.8, z1: 0, z2: 18, H: 2.75,
     duvar: { ust: "#e0e2d8", alt: "#9fb8aa", lambri: 1.15, supur: "#6f8a7c" },
     zemin: { renk: "#b0b4a8", karo: 0.3, derz: "#00000014" },
-    tavan: { renk: "#e6e6de", karo: 0.6, floresan: [[0, 1.5], [0, 4.5], [0, 7.5], [0, 10.5], [0, 13.5], [0, 16.5]] },
+    tavan: { renk: "#e6e6de", karo: 0.6, floresan: [[0, 1.5], [0, 4.5], [0, 7.5], [0, 10.5], [0, 13.5], [0, 16.5], [1.9, 5.6]] },
     kapilar: [
-      { ad: "servisKapi", duvar: "z1", a: -0.7, b: 0.7, cam: true, camKafes: true, renk: "#b8c4bc", kart: true, levhaUst: "7. SERVİS", arka: "koridor" },
+      { ad: "servisKapi", duvar: "z1", a: -0.3, b: 1.1, cam: true, camKafes: true, renk: "#b8c4bc", kart: true, levhaUst: "7. SERVİS", arka: "koridor" },
       { ad: "oda21", duvar: "x1", a: 2.2, b: 3.1, cam: true, numara: "21" },
       { ad: "oda22", duvar: "x1", a: 5.6, b: 6.5, cam: true, numara: "22" },
       { ad: "oda23", duvar: "x1", a: 9.0, b: 9.9, cam: true, numara: "23" },
       { ad: "oda24", duvar: "x1", a: 12.4, b: 13.3, cam: true, numara: "ODA 24", mentese: "b", arka: "koridor" },
       { ad: "ilac", duvar: "x2", a: 9.4, b: 10.3, renk: "#a8b0b4", numara: "İLAÇ", kart: true },
       { ad: "oda25", duvar: "x2", a: 13.4, b: 14.3, cam: true, numara: "25" },
-      { ad: "ortak", duvar: "z2", a: -0.75, b: 0.75, cam: true, numara: "ORTAK SALON", arka: "isik" },
+      { ad: "ortak", duvar: "z2", a: -0.05, b: 1.45, cam: true, numara: "ORTAK SALON", arka: "isik" },
     ],
     sus: [{ tur: "pano", duvar: "x2", s: 2.4, y: 1.5, w: 1.0, h: 0.75, ad: "kural", kural: true }, { tur: "saatDuvar", duvar: "x2", s: 6.8, y: 2.25, saat: "03:00" }, { tur: "elDezenfektan", duvar: "x1", s: 4.4, y: 1.2 }, { tur: "korkuluk", duvar: "x1", s: 0, y: 0.9 }, { tur: "korkuluk", duvar: "x2", s: 0, y: 0.9 }],
     esya: [
-      { ad: "hemsireMasa", tur: "hemsireMasa", x: 0.85, z: 5.4, en: 1.9, der: 0.6, boy2: 1.05 },
-      { ad: "ilacArabasi", tur: "ilacArabasi", x: 1.05, z: 11.0 },
+      { ad: "hemsireMasa", tur: "hemsireMasa", x: 1.85, z: 5.6, en: 1.6, der: 0.7, boy2: 1.05 },
+      { ad: "ilacArabasi", tur: "ilacArabasi", x: 2.45, z: 11.0 },
       { ad: "yurutec", tur: "yurutec", x: -1.1, z: 8.2 },
     ],
     isik: { karanlik: 0.3, renk: "#1a2422", floresanGuc: 0.85, floresanR: 3.0 },
-    kar: GERCEK_KAR, anahtar: [0, 2.6, 5.4], film: FILM_GERCEK,
+    kar: GERCEK_KAR, anahtar: [1.0, 2.6, 5.0], film: FILM_GERCEK,
   },
   /** 13 yıl önce, başka bir hastane: vezne camı (x2 duvarında tezgâh + cam + konuşma deliği), bekleme sırası, afiş. Daha eski, sarımsı. */
   vezne: {
@@ -478,10 +484,10 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     kapilar: [{ ad: "kapi", duvar: "z1", a: -0.5, b: 0.4, renk: "#8a6a4a", acik: 0.9, arka: "karanlik" }],
     sus: [{ tur: "saatDuvar", duvar: "x2", s: 3.6, y: 2.05, saat: "07:24", ev: true }, { tur: "foto", duvar: "x1", s: 2.2, y: 1.6, yamuk: 6, foto: "aile" }, { tur: "foto", duvar: "z2", s: -1.3, y: 1.7, foto: "anneElbise", yamuk: -3 }],
     esya: [
-      { ad: "koltuk", tur: "koltuk", x: -1.5, z: 3.7, yon: 55, renk: "#4a5a3a" },
-      { ad: "kanepe", tur: "kanepe", x: 0.6, z: 4.55, yon: 0, renk: "#6a3a3a", en: 2.0 },
-      { ad: "sehpa", tur: "sehpa", x: 0.75, z: 2.3, en: 0.9, der: 0.5, boy2: 0.42, renk: "#5a3a22" },
-      { ad: "bardak", tur: "cayBardak", x: 0.92, z: 2.22, y: 0.42, devrik: 1 },
+      { ad: "koltuk", tur: "koltuk", x: -1.08, z: 3.6, yon: 40, renk: "#4a5a3a" },
+      { ad: "kanepe", tur: "kanepe", x: 0.9, z: 4.7, yon: 0, renk: "#6a3a3a", en: 2.0 },
+      { ad: "sehpa", tur: "sehpa", x: -0.5, z: 1.7, en: 0.9, der: 0.5, boy2: 0.42, renk: "#5a3a22", dantel: true },
+      { ad: "bardak", tur: "cayBardak", x: -0.36, z: 1.6, y: 0.42, devrik: 1, kenar: [-0.3, 0.42, 1.45] },
       { ad: "tvDolap", tur: "tvDolap", x: 2.1, z: 2.2, yon: 270 },
       { ad: "ampul", tur: "ampul", x: 0.1, z: 2.7, y: 2.2 },
     ],
@@ -517,5 +523,6 @@ export const odaSet = (ad: string): SetFn => (c, T, f, p) => {
       pus: o.pus ?? false,
     },
     film: s.film ?? o.film,
+    ton: s.ton ?? o.ton ?? (o.film === FILM_GERCEK ? TON_GERCEK : undefined),
   };
 };

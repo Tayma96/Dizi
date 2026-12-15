@@ -127,15 +127,19 @@ export const bahce2d: SetFn = (c, T, f, p) => {
   banklar.forEach((bk, i) => {
     const L = Yerel(bk.x, bk.z, bk.yon ?? 0);
     const bl = (bk.boy as number) ?? 1.7;
-    const pr: Parca[] = [];
+    // (B20 düzeltme, genel) oturak ve arkalık AYRI nesne; derinlikleri en uzak köşeden: banka oturan kişi/nesne (uçta bile)
+    // arkalığın ve oturağın önünde çizilir; oturağın önündeki kişi yine öne düşer.
+    const oturak: Parca[] = [], arkalik: Parca[] = [];
     for (const sx of [-bl / 2 + 0.12, bl / 2 - 0.12]) {
-      pr.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0, 0.44, -0.24, -0.18, { tum: "#2a2e2e" }, 1.2));
-      pr.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0, 0.86, 0.18, 0.24, { tum: "#2a2e2e" }, 1.2));
-      pr.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0.4, 0.46, -0.24, 0.24, { tum: "#2a2e2e" }, 1.2));
+      oturak.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0, 0.44, -0.24, -0.18, { tum: "#2a2e2e" }, 1.2));
+      arkalik.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0, 0.86, 0.18, 0.24, { tum: "#2a2e2e" }, 1.2));
+      oturak.push(LKutu(c, L, sx - 0.03, sx + 0.03, 0.4, 0.46, -0.24, 0.24, { tum: "#2a2e2e" }, 1.2));
     }
-    for (let j = 0; j < 4; j++) pr.push(LKutu(c, L, -bl / 2, bl / 2, 0.44, 0.475, -0.24 + j * 0.115, -0.24 + j * 0.115 + 0.095, { tum: "#9a6a3e", ust: "#a8784a" }, 1.2));
-    for (let j = 0; j < 3; j++) pr.push(LKutu(c, L, -bl / 2, bl / 2, 0.55 + j * 0.11, 0.64 + j * 0.11, 0.2, 0.23, { tum: "#9a6a3e" }, 1.2));
-    nes.push({ d: c.d(...L.P(0, 0.45, 0)) + 0.05, n: parcaSirala(pr), ad: `bank${i}` });
+    for (let j = 0; j < 4; j++) oturak.push(LKutu(c, L, -bl / 2, bl / 2, 0.44, 0.475, -0.24 + j * 0.115, -0.24 + j * 0.115 + 0.095, { tum: "#9a6a3e", ust: "#a8784a" }, 1.2));
+    for (let j = 0; j < 3; j++) arkalik.push(LKutu(c, L, -bl / 2, bl / 2, 0.55 + j * 0.11, 0.64 + j * 0.11, 0.2, 0.23, { tum: "#9a6a3e" }, 1.2));
+    const uzak = (zz: number[], yy: number) => Math.max(...[-bl / 2, bl / 2].flatMap((xx) => zz.map((z2) => c.d(...L.P(xx, yy, z2)))));
+    nes.push({ d: uzak([0.2, 0.24], 0.7) + 0.02, n: parcaSirala(arkalik), ad: `bankArka${i}` });
+    nes.push({ d: uzak([-0.24, 0.24], 0.45), n: parcaSirala(oturak), ad: `bank${i}` });
     // gölge
     arka.push(<g key={`bg${i}`}>{Pth(c, [L.P(-bl / 2 + 0.3, 0.003, -0.3), L.P(bl / 2 + 0.3, 0.003, -0.3), L.P(bl / 2 + 0.4, 0.003, 0.4), L.P(-bl / 2 + 0.4, 0.003, 0.4)], "#2a3a22", 0, 0, { opacity: 0.22 })}</g>);
   });
@@ -164,7 +168,7 @@ export const bahce2d: SetFn = (c, T, f, p) => {
   if (s.kule) {
     const k = s.kule as Prm;
     const y = cuceYer(c, k.x, k.y ?? 0.475, k.z, 1);
-    if (y) nes.push({ d: y.d - 0.02, n: <g transform={y.tf}><ellipse cx={0} cy={0} rx={22} ry={4} fill="#3a2a1a" opacity={0.3} /><HirkaKule t={T} aci={cuceAci(c, k.x, k.z, k.yon ?? 0)} /></g>, ad: "kule" });
+    if (y) nes.push({ d: y.d - 0.02, n: <g transform={y.tf}><ellipse cx={0} cy={0} rx={14} ry={2.5} fill="#3a2a1a" opacity={0.3} /><g transform={`scale(${(k.olcek as number) ?? 0.62})`}><HirkaKule t={T} aci={cuceAci(c, k.x, k.z, k.yon ?? 0)} /></g></g>, ad: "kule" });
   }
   // sedye (bahçe kapısından flu geçer)
   if (s.sedye) {
@@ -174,7 +178,7 @@ export const bahce2d: SetFn = (c, T, f, p) => {
   // ışık: yumuşak öğleden sonra; ağaç gölgeleri yok (pus ile yumuşar)
   const gun: V3 = s.gunes ?? [-0.5, -0.7, 0.5];
   void gun;
-  const film: string = s.film ?? (aksam ? "saturate(0.7) sepia(0.2) hue-rotate(10deg) contrast(1.02)" : "saturate(0.62) sepia(0.12) hue-rotate(38deg) contrast(1.02)");
+  const film: string = s.film ?? (aksam ? "saturate(0.72) sepia(0.16) contrast(1.02)" : "saturate(0.66) contrast(1.02)");
   const anahtar: V3 = s.anahtarW ?? [-8, 6, 10];
   const yawR = (c.k.yaw * Math.PI) / 180;
   return {
@@ -194,6 +198,7 @@ export const bahce2d: SetFn = (c, T, f, p) => {
       pus: { renk: aksam ? "#e8d0b0" : "#dfe6e0", k: 0.02 },
     },
     film: cl(1) ? film : undefined,
+    ton: s.ton ?? (aksam ? [{ renk: "#ffb870", k: 0.22, mod: "soft-light" }] : [{ renk: "#8aa494", k: 0.26, mod: "soft-light" }]),
   };
 };
 void kfL;

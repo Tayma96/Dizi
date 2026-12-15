@@ -34,7 +34,7 @@ const levha = (c: C, L: Cerceve, o: [number, number, number], w: number, h: numb
   const K = c.k;
   const onde = (K.x - m[0]) * n[0] + (K.z - m[2]) * n[2] > 0;
   if (!onde) return LPoli(c, L, [[o[0], o[1], o[2]], [o[0] + w, o[1], o[2]], [o[0] + w, o[1] - h, o[2]], [o[0], o[1] - h, o[2]]], arka, O2, 1.5);
-  return LDz(c, L, o, [1, 0, 0], [0, -1, 0], icerik);
+  return LDz(c, L, [o[0] + w, o[1], o[2]], [-1, 0, 0], [0, -1, 0], icerik);
 };
 /** küçük eşyalar için ekran-uzayı ölçek (1 m = px) ve nokta */
 const ekr = (c: C, p: V3) => { const s = c.p(...p); return { x: s[0], y: s[1], d: s[2], k: c.olcek(s[2]) }; };
@@ -75,7 +75,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       for (let i = 1; i < 6; i++) ayak.push(bacak(-w2 + (W * i) / 6, -l2, 0.5, 0.74, 0.018));
       ayak.push(LKutu(c, L, -w2, w2, 0.48, 0.5, -l2 - 0.015, -l2 + 0.015, { tum: DEMIR }, 1.2));
       // hasta tablosu (ayak ucuna asılı pano)
-      ayak.push(LDz(c, L, [-0.12, 0.74, -l2 - 0.03], [1, 0, 0], [0, -1, 0], <g><rect x={0} y={0} width={24} height={30} fill="#3a6a8a" stroke={O2} strokeWidth={0.8} /><rect x={2} y={4} width={20} height={24} fill="#f4f2ea" />{[8, 12, 16, 20].map((yy) => <rect key={yy} x={4} y={yy} width={yy === 8 ? 10 : 16} height={1.4} fill="#7a7a7a" />)}<text x={12} y={7} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={2.8} fill="#1a1a1a">ECE</text></g>));
+      ayak.push(LDz(c, L, [0.12, 0.74, -l2 - 0.03], [-1, 0, 0], [0, -1, 0], <g><rect x={0} y={0} width={24} height={30} fill="#3a6a8a" stroke={O2} strokeWidth={0.8} /><rect x={2} y={4} width={20} height={24} fill="#f4f2ea" />{[8, 12, 16, 20].map((yy) => <rect key={yy} x={4} y={yy} width={yy === 8 ? 10 : 16} height={1.4} fill="#7a7a7a" />)}<text x={12} y={7} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={2.8} fill="#1a1a1a">ECE</text></g>));
       out.push({ d: c.d(...L.P(0, 0.6, -l2)) - 0.02, n: parcaSirala(ayak), ad: `${e.ad}_ayak` });
       if (!e.ortuYok) {
         // örtü: yatakta oturanın bacaklarını örter; yanlara sarkar; üst ucunda dönük çarşaf şeridi
@@ -145,9 +145,9 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
           {/* askı çubuğu */}
           {(() => { const d = c.cz(L.P(-w2 + 0.02, H2 - 0.16, 0), L.P(w2 - 0.02, H2 - 0.16, 0)); return d ? <path d={d} stroke="#a8a8a8" strokeWidth={Math.max(2, 0.02 * c.olcek(c.d(...L.P(0, H2 - 0.16, 0))))} /> : null; })()}
           {/* bantlı solmuş broşür: arka iç duvarda, solda göz hizası */}
-          {(e.ic ?? ["yelek", "brosur"]).includes("brosur") ? Dz2(c, L.P(-w2 + 0.05, 1.5, d2 - 0.025), L.yon([1, 0, 0]), [0, -1, 0], <g transform="rotate(-3)"><Brosur w={18} h={25} hal="solmus" id={`${cid}b`} /></g>) : null}
+          {(e.ic ?? ["yelek", "brosur"]).includes("brosur") ? Dz2(c, L.P(w2 - 0.05, 1.5, d2 - 0.025), L.yon([-1, 0, 0]), [0, -1, 0], <g transform="rotate(-3)"><Brosur w={18} h={25} hal="solmus" id={`${cid}b`} /></g>) : null}
           {/* yelek askıda (ortada, öne dönük) */}
-          {(e.ic ?? ["yelek", "brosur"]).includes("yelek") ? Dz2(c, L.P(-0.2 + 0.08, H2 - 0.12, -0.02), L.yon([1, 0, 0]), [0, -1, 0], <Yelek w={40} h={56} isim="SABRİ" />) : null}
+          {(e.ic ?? ["yelek", "brosur"]).includes("yelek") ? Dz2(c, L.P(0.12, H2 - 0.12, -0.02), L.yon([-1, 0, 0]), [0, -1, 0], <Yelek w={40} h={56} isim="SABRİ" />) : null}
         </g>);
       }
       // ön çerçeve (açıkken kasa kenarı)
@@ -210,7 +210,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const kr = "#c49a64", ka = e.kapakAcik ?? 0;
       const p: Parca[] = [LKutu(c, L, -en / 2, en / 2, 0, boy2, -der / 2, der / 2, { tum: kr, ust: "#b88c58", sol: "#b48a56", sag: "#b48a56" }, 1.6, (ad, pts) => {
         if (ad === "ust" && !ka) { const d = c.q([L.P(-0.04, boy2 + 0.001, -der / 2), L.P(0.04, boy2 + 0.001, -der / 2), L.P(0.04, boy2 + 0.001, der / 2), L.P(-0.04, boy2 + 0.001, der / 2)]); return d ? <path d={d} fill="#d8c8a0" opacity={0.85} /> : null; }
-        if (ad === "on" && e.yazi) { void pts; return Dz2(c, L.P(-en / 2 + 0.06, boy2 - 0.06, -der / 2 - 0.002), L.yon([1, 0, 0]), [0, -1, 0], <text x={0} y={8} fontFamily="'Comic Sans MS', cursive" fontWeight={700} fontSize={7} fill="#2a2a30">{e.yazi}</text>); }
+        if (ad === "on" && e.yazi) { void pts; return Dz2(c, L.P(en / 2 - 0.06, boy2 - 0.06, -der / 2 - 0.002), L.yon([-1, 0, 0]), [0, -1, 0], <text x={0} y={8} fontFamily="'Comic Sans MS', cursive" fontWeight={700} fontSize={7} fill="#2a2a30">{e.yazi}</text>); }
         return null;
       })];
       if (ka) {
@@ -232,7 +232,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const onN = L.yon([0, 0, -1]), m = L.P(0, 0.12 + h / 2, -0.021);
       const gor = (c.k.x - m[0]) * onN[0] + (c.k.z - m[2]) * onN[2] > 0;
       if (gor && ek !== "kapali") {
-        p.push({ uz: c.d(...m) - 0.03, n: Dz2(c, L.P(-w / 2 + 0.015, 0.12 + h - 0.015, -0.022), L.yon([1, 0, 0]), [0, -1, 0], <CctvIcerik w={(w - 0.03) * 100} h={(h - 0.03) * 100} T={T} saat={e.saat ?? "03:00"} id={`${id}${e.ad}cc`} />) });
+        p.push({ uz: c.d(...m) - 0.03, n: Dz2(c, L.P(w / 2 - 0.015, 0.12 + h - 0.015, -0.022), L.yon([-1, 0, 0]), [0, -1, 0], <CctvIcerik w={(w - 0.03) * 100} h={(h - 0.03) * 100} T={T} saat={e.saat ?? "03:00"} id={`${id}${e.ad}cc`} />) });
         const scr: V3[] = [L.P(-w / 2, 0.12, -0.03), L.P(w / 2, 0.12, -0.03), L.P(w / 2, 0.12 + h, -0.03), L.P(-w / 2, 0.12 + h, -0.03)];
         kay.push({ tur: "poli", pts: scr, guc: 0.75, bulanik: 4 });
         kay.push({ tur: "nokta", p: L.P(0, 0.12 + h / 2, -0.35), r: 0.9, guc: 0.35 });
@@ -285,7 +285,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const p: Parca[] = [
         LKutu(c, L, -w2, w2, 0, hY, -d2, -d2 + 0.08, { tum: "#b8c8c0", on: "#a9bdb2", ust: "#d8d0c0" }, 1.8, (ad) => {
           if (ad !== "on") return null;
-          return Dz2(c, L.P(-0.3, hY - 0.12, -d2 - 0.002), L.yon([1, 0, 0]), [0, -1, 0], <g><rect x={0} y={0} width={60} height={12} rx={1} fill="#2e5a4e" /><text x={30} y={8.6} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={7} fill="#f2f4ee">HEMŞİRE</text></g>);
+          return Dz2(c, L.P(0.3, hY - 0.12, -d2 - 0.002), L.yon([-1, 0, 0]), [0, -1, 0], <g><rect x={0} y={0} width={60} height={12} rx={1} fill="#2e5a4e" /><text x={30} y={8.6} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={7} fill="#f2f4ee">HEMŞİRE</text></g>);
         }),
         LKutu(c, L, -w2 - 0.02, w2 + 0.02, hY, hY + 0.04, -d2 - 0.06, -d2 + 0.14, { tum: "#d8d0c0" }, 1.6),
         LKutu(c, L, -w2, w2, 0.72, 0.76, -d2 + 0.08, d2, { tum: "#d8d0c0", ust: "#cfc6b4" }, 1.6),
@@ -347,8 +347,8 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const cam = LPoli(c, L, camPts, "#c8dce0", O2, 1.6, { fillOpacity: 0.32 });
       p.push({ uz: cam.uz, n: <g>{cam.n}
         {(() => { const d = c.cz(L.P(-w2 + 0.1, camY2 - 0.1, -0.002), L.P(-w2 + 0.45, camY1 + 0.25, -0.002)); return d ? <path d={d} stroke="#ffffff" strokeWidth={6} opacity={0.35} /> : null; })()}
-        {Dz2(c, L.P(-0.09, hY + 0.62, -0.003), L.yon([1, 0, 0]), [0, -1, 0], <g><circle cx={9} cy={9} r={9} fill="#d8e4e6" fillOpacity={0.4} stroke="#6a7a7a" strokeWidth={0.8} />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={9 + Math.cos(i) * 4.5} cy={9 + Math.sin(i) * 4.5} r={1} fill="#3a4a4a" />)}<circle cx={9} cy={9} r={1} fill="#3a4a4a" /></g>)}
-        {Dz2(c, L.P(-0.6, camY2 + 0.18, -0.01), L.yon([1, 0, 0]), [0, -1, 0], <g><rect x={0} y={0} width={120} height={18} fill="#2a3a5a" stroke={O2} strokeWidth={0.8} /><text x={60} y={13} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={12} letterSpacing={3} fill="#f4f0e0">VEZNE</text></g>)}
+        {Dz2(c, L.P(0.09, hY + 0.62, -0.003), L.yon([-1, 0, 0]), [0, -1, 0], <g><circle cx={9} cy={9} r={9} fill="#d8e4e6" fillOpacity={0.4} stroke="#6a7a7a" strokeWidth={0.8} />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={9 + Math.cos(i) * 4.5} cy={9 + Math.sin(i) * 4.5} r={1} fill="#3a4a4a" />)}<circle cx={9} cy={9} r={1} fill="#3a4a4a" /></g>)}
+        {Dz2(c, L.P(0.6, camY2 + 0.18, -0.01), L.yon([-1, 0, 0]), [0, -1, 0], <g><rect x={0} y={0} width={120} height={18} fill="#2a3a5a" stroke={O2} strokeWidth={0.8} /><text x={60} y={13} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={12} letterSpacing={3} fill="#f4f0e0">VEZNE</text></g>)}
       </g> });
       for (const sx of [-w2, 0, w2]) p.push(LKutu(c, L, sx - 0.025, sx + 0.025, hY, camY2 + 0.04, -0.025, 0.025, { tum: "#8a7a5a" }, 1.2));
       p.push(LKutu(c, L, -w2, w2, camY2, camY2 + 0.05, -0.04, 0.04, { tum: "#8a7a5a" }, 1.2));
@@ -356,7 +356,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       if (e.bardak) p.push({ uz: c.d(...L.P(0.45, hY + 0.05, -0.05)), n: cayBardakCiz(c, L.P(0.45, hY + 0.04, -0.06), 0.5, false) });
       if (e.fatura) {
         const fu = cl(kf1(e.fatura, T, 0), 0, 1);
-        p.push(LDz(c, L, [-0.12, hY + 0.041, -0.08 - 0.12 * fu], [1, 0, 0], [0, 0, -1], <g transform="rotate(-6)"><rect x={0} y={0} width={21} height={28} fill="#f6f4ec" stroke={O2} strokeWidth={0.4} />{[4, 7, 10, 13, 16, 19].map((yy) => <rect key={yy} x={2} y={yy} width={yy === 4 ? 10 : 16} height={1} fill="#8a8a8a" />)}<rect x={12} y={22} width={7} height={2.4} fill="#3a3a3a" /></g>));
+        p.push(LDz(c, L, [0.12, hY + 0.041, -0.08 - 0.12 * fu], [-1, 0, 0], [0, 0, -1], <g transform="rotate(-6)"><rect x={0} y={0} width={21} height={28} fill="#f6f4ec" stroke={O2} strokeWidth={0.4} />{[4, 7, 10, 13, 16, 19].map((yy) => <rect key={yy} x={2} y={yy} width={yy === 4 ? 10 : 16} height={1} fill="#8a8a8a" />)}<rect x={12} y={22} width={7} height={2.4} fill="#3a3a3a" /></g>));
       }
       return tek(parcaSirala(p), mrk(1.0));
     }
@@ -424,9 +424,9 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const kab = c.cz(top, [bot[0], y + 0.06, bot[2]]);
       const amp = ac("ampul", 1);
       if (b.d > 0.12) parlama.push(<g key={`amp${e.ad}`}>
-        <circle cx={b.x} cy={b.y} r={0.45 * b.k} fill="#ffd8a0" opacity={0.18 * amp} />
-        <circle cx={b.x} cy={b.y} r={0.14 * b.k} fill="#fff0d0" opacity={0.5 * amp} />
-        <circle cx={b.x} cy={b.y} r={0.045 * b.k} fill="#ffffff" opacity={0.95 * amp} />
+        <defs><radialGradient id={`ampG${id}${e.ad}`}><stop offset="0" stopColor="#fff4dc" stopOpacity={0.95 * amp} /><stop offset="0.12" stopColor="#ffd8a0" stopOpacity={0.55 * amp} /><stop offset="0.45" stopColor="#ffb870" stopOpacity={0.14 * amp} /><stop offset="1" stopColor="#ff9a50" stopOpacity={0} /></radialGradient></defs>
+        <circle cx={b.x} cy={b.y} r={0.7 * b.k} fill={`url(#ampG${id}${e.ad})`} />
+        <circle cx={b.x} cy={b.y} r={0.035 * b.k} fill="#ffffff" opacity={0.95 * amp} />
       </g>);
       return tek(<g>
         {kab ? <path d={kab} stroke="#1a1a1a" strokeWidth={Math.max(1.5, 0.008 * b.k)} /> : null}
@@ -445,15 +445,20 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const ns = e.tur === "kanepe" ? 3 : 1;
       for (let i = 0; i < ns; i++) { const sa = -w2 + kol + ((W - 2 * kol) * i) / ns, sb = -w2 + kol + ((W - 2 * kol) * (i + 1)) / ns; p.push(LKutu(c, L, sa + 0.005, sb - 0.005, 0.3, ot, -D / 2 + 0.02, D / 2 - 0.2, { tum: R, ust: R, on: R }, 1.6)); }
       p.push(LKutu(c, L, -w2, w2, 0.3, 0.92, D / 2 - 0.2, D / 2, { tum: R }, 1.6));
-      for (const a of [-1, 1]) p.push(LKutu(c, L, a > 0 ? w2 - kol : -w2, a > 0 ? w2 : -w2 + kol, 0.1, 0.62, -D / 2, D / 2 - 0.05, { tum: R, ust: R }, 1.6));
       if (e.minder) p.push(LKutu(c, L, w2 - kol - 0.36, w2 - kol - 0.04, ot, ot + 0.32, D / 2 - 0.32, D / 2 - 0.22, { tum: e.minder }, 1.4));
-      return tek(parcaSirala(p), mrk(0.4) + (e.dEk ?? 0));
+      // kollar ayrı nesne: kameraya yakın kol, koltukta oturan kişinin ÖNÜNDE kalır (derinlik sırası)
+      const out: Nesne2D[] = [{ d: Math.max(...[[-w2, D / 2], [w2, D / 2]].map(([a2, b2]) => c.d(...L.P(a2, 0.6, b2)))) + (e.dEk ?? 0), n: parcaSirala(p), ad: e.ad }];
+      for (const a of [-1, 1]) {
+        const kp = LKutu(c, L, a > 0 ? w2 - kol : -w2, a > 0 ? w2 : -w2 + kol, 0.1, 0.62, -D / 2, D / 2 - 0.05, { tum: R, ust: R }, 1.6);
+        out.push({ d: c.d(...L.P(a * (w2 - kol / 2), 0.62, -D / 2 + 0.1)), n: kp.n, ad: `${e.ad}_kol${a}` });
+      }
+      return out;
     }
     case "camasirMak": {
       const p = LKutu(c, L, -0.4, 0.4, 0, 1.3, -0.4, 0.4, { tum: "#c8ccd0", ust: "#d8dce0" }, 1.6);
       const onN = L.yon([0, 0, -1]), m = L.P(0, 0.6, -0.4);
       const gor = (c.k.x - m[0]) * onN[0] + (c.k.z - m[2]) * onN[2] > 0;
-      const kp = gor ? LDz(c, L, [-0.4, 1.3, -0.402], [1, 0, 0], [0, -1, 0], <g>
+      const kp = gor ? LDz(c, L, [0.4, 1.3, -0.402], [-1, 0, 0], [0, -1, 0], <g>
         <rect x={4} y={4} width={72} height={18} fill="#8a9298" stroke={O2} strokeWidth={0.8} />
         {[14, 30, 46].map((x) => <circle key={x} cx={x} cy={13} r={4} fill="#3a3e42" />)}<rect x={56} y={9} width={16} height={8} fill="#2a3a2a" /><text x={64} y={15.4} textAnchor="middle" fontFamily="monospace" fontSize={5} fill="#7aff8a">{String(40 - (Math.floor(T) % 40)).padStart(2, "0")}</text>
         <circle cx={40} cy={74} r={28} fill="#9aa2a8" stroke={O2} strokeWidth={1.2} /><circle cx={40} cy={74} r={21} fill="#4a5a64" /><circle cx={40 + Math.cos(T * 4) * 8} cy={74 + Math.sin(T * 4) * 8} r={9} fill="#e8ecee" opacity={0.6} /><ellipse cx={33} cy={66} rx={8} ry={4} fill="#ffffff" opacity={0.35} transform="rotate(-30 33 66)" />

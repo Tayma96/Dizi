@@ -24,7 +24,8 @@ import { AbsoluteFill, getInputProps, random, useCurrentFrame, useVideoConfig } 
 import { Karakter3D } from "./fps3d/Karakter3D";
 import { prm, kf, kf1, kfL, basamak, nz, type Prm, type V2 } from "./anahtar";
 import { kamera2d, type Kam, type Kamera2D, type V3 } from "./izdusum2d";
-import type { Isik2D, SetFn } from "../sets/set2d";
+import type { Isik2D, SetFn, SetCikti } from "../sets/set2d";
+type SetTon = NonNullable<SetCikti["ton"]>;
 import { bakkal80 } from "../sets/bakkal80";
 import { disCephe80 } from "../sets/dis80";
 import { odaSet } from "../sets/oda2d";
@@ -122,7 +123,9 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
     roll: kv[5] + el * 0.4 * nz(r * 0.5, 3) + sr * 0.6 * nz(r * 27, 9), fov: kv[6],
   };
   const c = kamera2d(k, W, H);
-  const S = (SETLER[set] ?? bakkal80)(c, T, f, p);
+  // B20 (genel): plan.setP ile bu plana özel set parametresi (aynı seti paylaşan planlarda ışık/pencere farkı)
+  const pS: Prm = pl.setP ? { ...p, [set]: { ...(p[set] ?? {}), ...pl.setP } } : p;
+  const S = (SETLER[set] ?? bakkal80)(c, T, f, pS);
   const bgBlur = kf1(pl.bgBlur, r, 0);
   const KH = S.karakter;
 
@@ -231,6 +234,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
         {ogeler.map((o) => o.n)}
         {S.on ? <Tam>{S.on}</Tam> : null}
         {isk ? <IsikHaritasi c={c} karanlik={isk.karanlik} renk={isk.renk} kaynaklar={isk.kaynaklar} id={`ih${ad.replace(/\W/g, "")}`} /> : null}
+        {(((pl.ton as SetTon | undefined) ?? S.ton) ?? []).map((tn, i) => <AbsoluteFill key={`tn${i}`} style={{ background: tn.renk, opacity: tn.k, mixBlendMode: (tn.mod ?? "soft-light") as React.CSSProperties["mixBlendMode"] }} />)}
         {S.parlama ? <Tam style={{ mixBlendMode: "screen" }}>{S.parlama}</Tam> : null}
         {((pl.ekran as Prm[] | undefined) ?? []).map((e, i) => (
           e.tip === "sise" ? <EkranSise key={`e${i}`} e={e} r={r} T={T} /> : e.tip === "anahtarlik" ? <EkranAnahtarlik key={`e${i}`} e={e} r={r} T={T} /> : null

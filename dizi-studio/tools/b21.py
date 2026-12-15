@@ -40,97 +40,100 @@ def stil():
     SET = {}
 
     # ---------------------------------------------------------------- 1) P1 #4: FPS salona giriş (rüya; dizinin paleti, bozuk ışık)
+    # Kapı aralığından (x≈0) içeri: önde sehpada devrik bardak (damlar), ortada diz çökmüş anne, hemen arkasında böcek (pençesi saçında),
+    # sağda koltukta Elif. Ampul kadrajın üst üçte birinde (çıplak, salınır); perdeden turuncu neon sızar.
     t0 = 0.0
     KURGU.append([t0, "s1"])
-    anW = (0.32, 3.25)
-    an = H.karakter("anne_elbise20", duygu=[[0, "dehsetGercek"]], diz=[[0, 1]], govdeYon=[[0, 4]], bak=[[0, 0, 40, 0]],
-                    tilt=[[0, -7]], tears=[[0, 0.8]], solgun=[[0, 0.6]], nefesKesik=[[0, 1]],
-                    elL=[[0, -96, -360]], elR=[[0, 96, -360]], elPozL=[[0, "acik"]], elPozR=[[0, "acik"]])
+    anW = (0.0, 3.0)
+    an = H.karakter("anne_elbise20", duygu=[[0, "korkmus"]], diz=[[0, 2]], govdeYon=[[0, 4]], bak=[[0, 0.0, -0.4, 0.0]], kirpmaz=[[0, 99]],
+                    tilt=[[0, -9]], tears=[[0, 0.7]], solgun=[[0, 0.6]], nefesKesik=[[0, 1]], goz=[[0, 0]],
+                    elL=[[0, -70, -330]], elR=[[0, 70, -330]], elPozL=[[0, "acik"]], elPozR=[[0, "acik"]])
     KIS.append(kisi("AN1", "anne_elbise20", anW, an, boy=1.62, set="salonRuya"))
-    elW = (-1.45, 3.62)
-    el = H.karakter("kacan724", duygu=[[0, "soguk"]], otur=[[0, 99]], govdeYon=[[0, 52]], bak=[[0, 30, 0, 0]],
-                    elR=[[0, 70, -470]], elPozR=[[0, "tut"]], tutR=[[0, "altinKalp"]], elL=[[0, -110, -430]])
-    KIS.append(kisi("EL1", "kacan724", elW, el, boy=1.66, set="salonRuya", taban=[[0, 0.0]]))
-    YAR.append({"ad": "BO1", "tur": "bocek", "w": [[0, 0.42, 3.95]], "boy": 2.35, "set": "salonRuya", "dEk": 0.05,
-                "q": {"acil": 1, "kanat": 0.3, "mand": 0.45, "egil": 0.45, "anten": 720, "antenSal": 1.1, "kalinti": 1, "salya": 1,
-                      "saldir": 0.35, "isik": 0.75, "nefes": 1.6},
+    elW = (-1.02, 3.5)
+    el = H.karakter("kacan724", duygu=[[0, "soguk"]], otur=[[0, 99]], govdeYon=[[0, 40]], bak=[[0, 0.3, 0.1, 0.0]], kirpmaz=[[0, 99]],
+                    elR=[[0, 60, -500]], elPozR=[[0, "tut"]], tutR=[[0, "altinKalp"]], elL=[[0, -100, -460]])
+    KIS.append(kisi("EL1", "kacan724", elW, el, boy=1.66, set="salonRuya", taban=[[0, -0.27]]))
+    YAR.append({"ad": "BO1", "tur": "bocek", "w": [[0, -0.05, 3.5]], "boy": 2.15, "set": "salonRuya", "dEk": 0.05,
+                "q": {"acil": 1, "kanat": 0.3, "mand": 0.45, "egil": 0.5, "anten": 720, "antenSal": 1.1, "kalinti": 1, "salya": 1,
+                      "saldir": 0.8, "isik": 0.75, "nefes": 1.6},
                 "asili": [{"x": -150, "y": -610, "en": 70, "boy": 120, "renk": "#e8701a", "aci": 8}]})
-    kam = [1.0, 1.56, 0.32]
-    k1 = B(kam, [bas(anW, 1.0), bas(elW, 1.2), (0.42, 2.0, 3.95)], fov=64, yuzY=900)
+    kam = [0.02, 1.56, 0.35]
+    k1 = B(kam, [bas(anW, 0.9), (-0.05, 1.9, 3.5), bas(elW, 1.0)], fov=58, yuzY=900)
+    SET["salonRuya"] = {"ayar": {}}
     PLAN["s1"] = {"set": "salonRuya", "kam": [[t0, *k1]], "elde": 0.5, "kisiler": ["AN1", "EL1", "BO1"], "vinyet": 0.62, "gren": 0.06}
 
-    # ---------------------------------------------------------------- 2) P2 #2: uyanış, Oda 24 (gerçeklik: soğuk gri-yeşil, panjur ışık çizgileri)
+    # ---------------------------------------------------------------- 2) P2 #2: uyanış, Oda 24 (gerçeklik: soğuk, doygunluğu düşük; panjur çizgileri)
     t0 = 2.0
     KURGU.append([t0, "s2"])
-    eW = (-0.75, 3.05)
-    e2 = H.karakter("ece_hasta20", duygu=[[t0, "korkmus"]], otur=[[0, 99]], bacakYok=[[0, 99]], govdeYon=[[t0, -12]],
-                    bak=[[t0, -40, 30, 0]], nefesKesik=[[t0, 1]], solgun=[[t0, 0.35]],
-                    elR=[[t0, 52, -628]], elPozR=[[t0, "rahat"]], elL=[[t0, -150, -420]], elPozL=[[t0, "acik"]])
-    KIS.append(kisi("E2", "ece_hasta20", eW, e2, boy=1.62, set="oda24", taban=[[0, 0.5]], kesY=0.62))
-    SET["oda24"] = {"panjur": [[0, 0.62]], "gunes": [[0, 1]], "flor": [[0, 0]]}
-    k2 = B([0.55, 1.22, 1.75], [bas(eW, 0.5 + 0.86)], fov=30, yuzY=640)
+    eW = (-0.75, 3.0)
+    e2 = H.karakter("ece_hasta20", duygu=[[t0, "korkmus"]], otur=[[0, 99]], bacakYok=[[0, 99]], govdeYon=[[t0, -20]], kirpmaz=[[0, 99]],
+                    bak=[[t0, -0.5, -0.1, 0.0]], nefesKesik=[[t0, 1]], solgun=[[t0, 0.35]],
+                    elR=[[t0, 48, -560]], elPozR=[[t0, "rahat"]], elL=[[t0, -120, -400]], elPozL=[[t0, "acik"]])
+    KIS.append(kisi("E2", "ece_hasta20", eW, e2, boy=1.62, set="oda24", taban=[[0, -0.18]]))
+    SET["oda24"] = {"panjur": [[0, 0.62], [9.99, 0.62], [10.0, 0.4]], "gunes": [[0, 1]], "flor": [[0, 0]]}
+    k2 = B([0.35, 1.2, 1.85], [bas(eW, 1.25)], fov=32, yuzY=700)
     PLAN["s2"] = {"set": "oda24", "kam": [[t0, *k2]], "elde": 0.2, "kisiler": ["E2"], "vinyet": 0.4}
 
-    # ---------------------------------------------------------------- 3) P3 #1: Deniz'in odası, dosyayı Meriç'e uzatır (omuz üstü)
+    # ---------------------------------------------------------------- 3) P3 #1: Deniz'in odası; dosyayı Meriç'e uzatır (Meriç'in omzu üstünden)
     t0 = 4.0
     KURGU.append([t0, "s3"])
-    dW = (-0.25, 3.15)
-    mW = (0.35, 1.55)
-    d3 = H.karakter("deniz_dr20", duygu=[[t0, "yorgun"]], govdeYon=[[t0, H.govde_yon(dW, mW)]], bak=[[t0, 10, 0, 0]],
-                    elR=[[t0, 150, -560]], elPozR=[[t0, "tut"]], tutR=[[t0, "dosya"]], elL=[[t0, -128, -436]])
-    m3 = H.karakter("meric_dr20", duygu=[[t0, "notr"]], govdeYon=[[t0, H.govde_yon(mW, dW)]], sirt=[[t0, 1]])
+    dW = (-0.3, 3.2)
+    mW = (0.5, 1.5)
+    d3 = H.karakter("deniz_dr20", duygu=[[t0, "yorgun"]], kirpmaz=[[0, 99]], govdeYon=[[t0, H.govde_yon(dW, mW)]], bak=[[t0, 0.1, 0.0, 0.0]],
+                    elR=[[t0, 130, -540]], elPozR=[[t0, "tut"]], tutR=[[t0, "dosya"]], elL=[[t0, -118, -440]])
+    m3 = H.karakter("meric_dr20", duygu=[[t0, "notr"]], govdeYon=[[t0, H.govde_yon(mW, dW)]])
     KIS.append(kisi("D3", "deniz_dr20", dW, d3, boy=1.66, set="doktorOda"))
     KIS.append(kisi("M3", "meric_dr20", mW, m3, boy=1.8, set="doktorOda"))
     SET["doktorOda"] = {}
-    k3 = B([0.85, 1.62, 0.55], [bas(dW, 1.55), (0.42, 1.6, 1.55)], fov=40, yuzY=720)
+    k3 = B([0.62, 1.62, 0.42], [bas(dW, 1.55), bas(dW, 1.1)], fov=36, yuzY=760)
     PLAN["s3"] = {"set": "doktorOda", "kam": [[t0, *k3]], "elde": 0.15, "kisiler": ["D3", "M3"], "kisiBlur": {"M3": [[t0, 7]]}}
 
     # ---------------------------------------------------------------- 4) P4 #2: bölünmüş ekran: üstte B2 kasa, altta gece hemşire bankosu
+    # Alt yarı "müşteri gözü": bankonun önünden, tezgâhın üstünden (B2 kasa kadrajının aynası). Masa lambası sıcak, koridor soğuk.
     t0 = 6.0
     KURGU.append([t0, "s4"])
-    hW = (0.85, 5.95)         # Ece bankonun arkasında oturur (masaya oturtulmuş)
-    e4 = H.karakter("ece_hasta20_yelek", duygu=[[t0, "notr"]], otur=[[0, 99]], govdeYon=[[t0, 0]], bak=[[t0, 20, 40, 0]],
-                    elR=[[t0, 110, -470]], elPozR=[[t0, "tut"]], tutR=[[t0, "barkodOkuyucuIsik"]],
-                    elL=[[t0, 40, -470]], elPozL=[[t0, "tut"]], tutL=[[t0, "ilacKutu"]])
-    KIS.append(kisi("E4", "ece_hasta20_yelek", hW, e4, boy=1.62, set="servis", kesY=0.0))
-    h4 = H.karakter("hemsire20", duygu=[[t0, "uzgun"]], govdeYon=[[t0, -25]], bak=[[t0, -30, 40, 0]],
-                    elL=[[t0, -40, -560]], elR=[[t0, 60, -560]], elPozL=[[t0, "acik"]], elPozR=[[t0, "acik"]])
-    KIS.append(kisi("H4", "hemsire20", (0.55, 6.35), h4, boy=1.6, set="servis"))
+    hW = (1.85, 6.15)
+    e4 = H.karakter("ece_hasta20_yelek", duygu=[[t0, "notr"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[t0, 0]], bak=[[t0, 0.1, 0.5, 0.0]],
+                    elR=[[t0, 70, -520]], elPozR=[[t0, "tut"]], tutR=[[t0, "barkodOkuyucuIsik"]],
+                    elL=[[t0, -10, -500]], elPozL=[[t0, "tut"]], tutL=[[t0, "ilacKutu"]])
+    KIS.append(kisi("E4", "ece_hasta20_yelek", hW, e4, boy=1.62, set="servis", taban=[[0, -0.3]]))
+    h4 = H.karakter("hemsire20", duygu=[[t0, "uzgun"]], kirpmaz=[[0, 99]], govdeYon=[[t0, -30]], bak=[[t0, -0.3, 0.4, 0.0]],
+                    elL=[[t0, -128, -436]], elR=[[t0, 150, -560]], elPozR=[[t0, "acik"]])
+    KIS.append(kisi("H4", "hemsire20", (1.25, 6.45), h4, boy=1.6, set="servis"))
     SET["servis"] = {"flor": [[0, 0.55]], "floresanTit": "bozuk", "bozukPanel": 3}
-    k4 = B([0.2, 1.35, 3.6], [bas(hW, 1.25)], fov=36, yuzY=700)
+    k4 = B([1.85, 1.5, 4.55], [bas(hW, 1.13)], fov=34, yuzY=1150)
     PLAN["s4"] = {"set": "servis", "kam": [[t0, *k4]], "elde": 0.15, "kisiler": ["E4", "H4"],
-                  "esles": [{"tip": "bolunmus", "src": "b21/esles/b2_kasa_77.jpg", "r": [t0, t0 + 2], "odak": [50, 18], "giris": False}]}
+                  "esles": [{"tip": "bolunmus", "src": "b21/esles/b2_kasa_77.jpg", "r": [t0, t0 + 2], "odak": [50, 16], "giris": False}]}
 
     # ---------------------------------------------------------------- 5) P5 #2: bankın ucunda hırka kulesi (net), Ece aynı yöne bakar (flu)
     t0 = 8.0
     KURGU.append([t0, "s5"])
     SET["bahce"] = {"bank": [{"x": 0, "z": 4, "yon": 0}], "kule": {"x": 0.62, "z": 3.98, "yon": 0},
-                    "sira": [{"x0": -2.0, "z0": 1.2, "dx": 0.42, "dz": 0, "n": 10, "yon": 180}, {"x0": -1.8, "z0": 0.6, "dx": 0.42, "dz": 0, "n": 9, "yon": 180}],
-                    "cuceler": [{"x": 0.1, "z": 1.9, "yon": 180, "renk": 2, "fener": True}]}
-    e5 = H.karakter("ece_hasta20", duygu=[[t0, "notr"]], otur=[[0, 99]], govdeYon=[[t0, 0]], bak=[[t0, 0, 30, 0]],
-                    elL=[[t0, -60, -400]], elR=[[t0, 60, -400]])
-    KIS.append(kisi("E5", "ece_hasta20", (-0.35, 3.98), e5, boy=1.62, set="bahce", taban=[[0, 0.0]]))
-    k5 = B([1.25, 0.82, 3.2], [(0.62, 0.85, 3.98), (-0.35, 1.25, 3.98)], fov=38, yuzY=860)
-    PLAN["s5"] = {"set": "bahce", "kam": [[t0, *k5]], "elde": 0.12, "kisiler": ["E5"], "kisiBlur": {"E5": [[t0, 6]]}, "vinyet": 0.32}
+                    "sira": [{"x0": -2.2, "z0": 2.5, "dx": 0.4, "dz": 0, "n": 12, "yon": 180}, {"x0": -2.0, "z0": 1.9, "dx": 0.4, "dz": 0, "n": 11, "yon": 180}],
+                    "cuceler": [{"x": 0.12, "z": 3.15, "yon": 180, "renk": 2, "fener": True}]}
+    e5 = H.karakter("ece_hasta20", duygu=[[t0, "notr"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[t0, 0]], bak=[[t0, 0.0, 0.3, 0.0]],
+                    elL=[[t0, -60, -420]], elR=[[t0, 60, -420]])
+    KIS.append(kisi("E5", "ece_hasta20", (-0.3, 4.0), e5, boy=1.62, set="bahce", taban=[[0, -0.2]]))
+    k5 = B([-0.4, 0.82, -1.7], [(0.62, 1.05, 3.98), (-0.3, 1.0, 4.0)], fov=24, yuzY=640)
+    PLAN["s5"] = {"set": "bahce", "kam": [[t0, *k5]], "elde": 0.12, "kisiler": ["E5"], "kisiBlur": {"E5": [[t0, 0]]}, "bgBlur": [[t0, 1.5]], "vinyet": 0.32}
 
-    # ---------------------------------------------------------------- 6) P6 #3: "Babam çok para verdi." Oda 24, akşamüstü altın ışık
+    # ---------------------------------------------------------------- 6) P6 #3: "Babam çok para verdi." Oda 24, akşamüstü alçak altın ışık
     t0 = 10.0
     KURGU.append([t0, "s6"])
-    e6W = (-0.62, 2.25)
-    e6 = H.karakter("ece_hasta20", duygu=[[t0, "mutlu"]], otur=[[0, 99]], govdeYon=[[t0, -35]], bak=[[t0, -30, 10, 0]],
-                    elR=[[t0, 52, -520]], elPozR=[[t0, "tut"]], tutR=[[t0, "yuzluk2"]], elL=[[t0, -40, -560]], elPozL=[[t0, "tut"]])
-    KIS.append(kisi("E6", "ece_hasta20", e6W, e6, boy=1.62, set="oda24", taban=[[0, 0.0]]))
-    m6W = (0.35, 1.7)
-    m6 = H.karakter("meric_dr20", duygu=[[t0, "uzgun"]], otur=[[0, 99]], govdeYon=[[t0, H.govde_yon(m6W, e6W)]], sirt=[[t0, 1]])
-    KIS.append(kisi("M6", "meric_dr20", m6W, m6, boy=1.8, set="oda24", taban=[[0, 0.0]]))
-    k6 = B([0.75, 1.0, 0.7], [bas(e6W, 1.22), (0.35, 1.05, 1.7)], fov=40, yuzY=700)
-    PLAN["s6"] = {"set": "oda24", "kam": [[t0, *k6]], "elde": 0.12, "kisiler": ["E6", "M6"], "kisiBlur": {"M6": [[t0, 8]]},
-                  "film": "saturate(0.7) sepia(0.28) hue-rotate(4deg) contrast(1.05)", "vinyet": 0.45}
-    # oda24'ü iki plan paylaşır: akşamüstü için güneş rengi/yönü zamanla değişmez; ayrı ayar plan zamanına göre verilir
-    SET["oda24"]["panjur"] = [[0, 0.62], [9.99, 0.62], [10.0, 0.35]]
-    SET["oda24"]["ayar"] = None
-    SET["oda24"].pop("ayar")
-    SET["oda24"]["esyaYok"] = []
+    e6W = (-0.3, 2.25)
+    m6W = (0.85, 1.75)
+    e6 = H.karakter("ece_hasta20", duygu=[[t0, "mutlu"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[t0, H.govde_yon(e6W, m6W)]], bak=[[t0, 0.0, 0.2, 0.0]],
+                    elR=[[t0, 60, -500]], elPozR=[[t0, "tut"]], tutR=[[t0, "yuzluk2"]], elL=[[t0, -30, -540]], elPozL=[[t0, "tut"]])
+    KIS.append(kisi("E6", "ece_hasta20", e6W, e6, boy=1.62, set="oda24", taban=[[0, -0.18]]))
+    m6 = H.karakter("meric_dr20", duygu=[[t0, "uzgun"]], otur=[[0, 99]], govdeYon=[[t0, H.govde_yon(m6W, e6W)]])
+    KIS.append(kisi("M6", "meric_dr20", m6W, m6, boy=1.8, set="oda24", taban=[[0, -0.36]]))
+    k6 = B([1.2, 1.02, 1.2], [bas(e6W, 1.25)], fov=34, yuzY=700)
+    ALTIN = {"ad": "p", "duvar": "z2", "a": -0.65, "b": 0.65, "alt": 1.0, "ust": 2.2, "dis": "bahce", "panjur": 0.4, "aralik": 0.7,
+             "gunes": [0.55, -0.3, -0.78], "gunesRenk": "#ffc880", "gunesGuc": 1.0, "cizgiYuzey": ["zemin", "x1"]}
+    PLAN["s6"] = {"set": "oda24", "kam": [[t0, *k6]], "elde": 0.12, "kisiler": ["E6", "M6"], "kisiBlur": {"M6": [[t0, 8]]}, "vinyet": 0.45,
+                  "setP": {"ayar": {"pencereler": [ALTIN]}, "film": "saturate(0.74) contrast(1.04)",
+                           "ton": [{"renk": "#ffb060", "k": 0.32, "mod": "soft-light"}, {"renk": "#c89060", "k": 0.08, "mod": "color"}]},
+                  "setFilmYok": True}
 
     SAHNE = {"kurgu": KURGU, "plan": PLAN, "set": "oda24", **SET, "kisiler": KIS, "yaratik": YAR}
     ins = {"kind": "sahne2d", "text": [json.dumps({**SAHNE, "t0": 0}, ensure_ascii=False, separators=(",", ":"))]}
