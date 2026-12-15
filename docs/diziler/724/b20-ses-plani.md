@@ -176,5 +176,92 @@ Başka müzik yok: P2–P6 müziksiz (oda tonu + sessizlik). P6 #5'ten sonra kes
 Diyalog −16 LUFS (dosyalar bu seviyede gelir). Fısıltılar (E07, E11, E13, D01'in ikinci yarısı) kurguda 0,7–0,8; çığlıklar (E01, E05, E14, A01) 0,85. Müzik diyalog altında ~−7 dB (otomatik). Ortam 0,03–0,05. Son master −14 LUFS, tepe −1,5 dBTP, 48 kHz (`tools/render.sh`). Render sonrası orta bant kontrolü (`bandpass=f=1000:w=800,volumedetect` −35 dB üstü) ve Whisper dökümü.
 Rüya/gerçek ayrımı: P1 repliklerine kısa salon yankısı (`aecho=0.8:0.5:35|60:0.25|0.15`), P2'den sonrası kuru. P1 #14 "Hayıııırrr!" yankısı uzayarak koşuyla uzaklaşır; P2 #1'de aynı kayıt kuru ve yakın.
 
-## 8. Üretim sonuçları
-(aşağıda, üretimden sonra doldurulur)
+## 8. Üretim sonuçları (15 Aralık 2026)
+Model: hepsi `eleven_v4` (v3 yok), her replik tek çekim (`generations_count` 1); flow `ssT4LErx6Lsk57nrPYZO`. Dosyalar −16 LUFS, baş sessizliği kırpılmış; `manifest.json` kelime zamanları + Türkçe ağız (mouth) içerir, `subtitle` alanı altyazı metnidir (sözsüz kayıtlarda boş), `tts` alanı üretim komutudur.
+
+**Kredi:** başlangıç 2.493 / 40.000 kullanılmış → bitiş 4.773 / 40.000. **Harcanan 2.280** (TTS ~1.430, müzik 555 [ninni 300 + gerilim 255], efekt ~71, yeniden çekim 77). **Kalan 35.227**, aşım (overage) 0.
+
+**Yeniden çekimler (yalnız bunlar):**
+- D14: Whisper üç modelde "okutanı"yı "okuduğunu" duydu (anlam kayıyor). TTS'e "okutanı..." duraksaması eklendi → üç modelde birebir. (40 kredi)
+- M04: ilk çekim "Kulun/Sulu mu hırkası" duyuldu; 2. çekim ([softly]) daha kötü ("Zulun herkese"); 3. çekim `[curious] [speaking clearly] Kimin hırkası?` → small/medium/large-v3 üçü de birebir. Kullanılan 3. çekim. (16 + 21 kredi)
+
+### Replik süreleri ve Whisper (small; `tools/ses_kontrol.py 724-21`)
+| ID | sn | ASR | not |
+|---|---|---|---|
+| A01 | 1.72 | sözsüz | çığlık "Aaaaaa!" |
+| E01 | 1.96 | 0.80 | "Anne!" (uzatma ASR'de tekleniyor; sorun değil) |
+| E02 | 6.43 | sözsüz | soluma; hedef 2,5 sn, kurguda kırpılabilir |
+| A02 | 5.49 | 1.00 | hedef 4,0'dan uzun (zayıf, aralıklı); kurguda ara sessizlikler kısaltılabilir |
+| L01 | 1.83 | 1.00 | |
+| E03 | 2.93 | 1.00 | "Ann.. Anneme" kekelemesi duyuluyor |
+| L02 | 4.88 | 0.99 | hedef 3,5'ten uzun; "kıyamaaamm" bebek ağzı |
+| E04 | 3.47 | 1.00 | |
+| L03 | 2.95 | 1.00 | |
+| E05 | 1.72 | 0.67 | "Hayır!" duyuldu (uzatma tekleniyor); planlanan 2,5–3'ten kısa, yankıyla uzatılacak |
+| E06 | 3.87 | sözsüz | soluma |
+| E07 | 2.74 | 1.00 | |
+| D01 | 3.08 | 1.00 | |
+| M01 | 1.91 | 1.00 | |
+| D02 | 2.56 | 1.00 | |
+| D03 | 4.81 | 1.00 | |
+| D04 | 5.15 | 0.98 | |
+| E08 | 1.80 | 1.00 | |
+| M02 | 1.07 | 1.00 | |
+| D05 | 2.82 | 0.98 | |
+| D06 | 6.43 | 0.99 | |
+| D07 | 6.19 | 0.98 | |
+| D08 | 4.13 | 0.93 | medium: birebir |
+| D09 | 1.36 | 1.00 | |
+| D10 | 1.99 | 0.93 | medium: birebir |
+| D11 | 1.99 | 1.00 | |
+| M03 | 1.12 | 1.00 | |
+| D12 | 1.28 | 1.00 | |
+| D13 | 5.56 | 1.00 | |
+| D14 | 5.12 | 1.00 | yeniden çekim |
+| D15 | 2.38 | 1.00 | |
+| D16 | 2.35 | 1.00 | |
+| D17 | 4.70 | 1.00 | "yedi otuzda" okunuyor, altyazı 07:30 |
+| D18 | 1.75 | 0.93 | medium: birebir |
+| D19 | 5.17 | 1.00 | |
+| D20 | 3.55 | 0.97 | medium: birebir |
+| D21 | 2.01 | 1.00 | |
+| E09 | 4.81 | sözsüz | sessiz hıçkırık |
+| D22 | 3.27 | 1.00 | |
+| G01 | 3.58 | de: 1.00 | Almanca model birebir (Türkçe kontrolde 0.72 beklenen) |
+| M04 | 1.28 | 1.00 | 3. çekim |
+| D23 | 5.17 | 1.00 | |
+| D24 | 4.23 | 1.00 | "Dün..." sonrası uzun boşluk |
+| D25 | 3.32 | 1.00 | |
+| S01 | 3.66 | 1.00 | |
+| E10 | 3.89 | 1.00 | |
+| D26 | 3.37 | 1.00 | |
+| D27 | 1.38 | 1.00 | |
+| M05 | 2.59 | 1.00 | |
+| E11 | 1.33 | 1.00 | |
+| E12 | 2.01 | 1.00 | |
+| M06 | 1.70 | 1.00 | |
+| E13 | 2.30 | 0.40 | "Hımm... Anne..." (large-v3) — uykulu mırıltı, başta "hımm" var; kasıtlı, yeniden çekilmedi |
+| E14 | 2.87 | 0.76 | "Anne! Anne!" — fısıltı + çığlık; uzatma tekleniyor |
+
+Ölçüm: D03 −16,1 LUFS / tepe −1,4 dBFS; E05 −16,0; A01 −16,0.
+
+### Müzik ve efekt dosyaları (`dizi-studio/public/ses/b20/`)
+| dosya | sn | kaynak |
+|---|---|---|
+| ninni.mp3 | 40.0 | ElevenLabs music v2.5, sözsüz kadın mırıltısı (Whisper: yalnız "mmm", söz yok) |
+| ruya_gerilim.mp3 | 34.0 | ElevenLabs music v2.5, enstrümantal (yalnız P1) |
+| tin.mp3 | 6.98 | B10 `b10_kopma_bogk` + `b10p2_cinlama` (B10 P2 zamanlaması) |
+| tin_ipucu.mp3 | 6.98 | tin + çok kısık (−28 dB, alçak geçiren) kap yuvarlanması |
+| tin_kap.mp3 | 6.98 | tin + kap yuvarlanması (P5 #6) |
+| dingdong_uzak.mp3 | 2.18 | `efekt/kapi_dingdong` alçak geçiren + yankı |
+| kap_yuvarlanma 3.53 · ciplak_kosu 3.03 · yorgan_tokez 2.51 · cerceve_kayma 1.52 · kart_bip_kilit 2.04 · cctv_geri_sar 2.51 · ilac_arabasi 4.05 · yurutec 4.05 · fener_tik 0.84 · ilaclama 4.05 · camasirhane 12.04 (döngü) · isik_anahtari 0.84 · koli 2.51 | | ElevenLabs SFX v3 |
+Kütüphaneden doğrudan: `efekt/el_kepenk_acilma`, `efekt/kapi_dingdong`, `efekt/b12s_siren_dis`, `efekt/el_toza_donusme`, `efekt/b5_bocek_kukreme`, ortamlar `ortam/*`.
+
+### Dinleyip onaylanması gerekenler (kulakla)
+1. Ninni melodisi: sıcak, sade, "anne sesi" mi; P6 kapanışında tek başına taşıyor mu.
+2. A01/A02 annenin acı ve yalvarış tonu (aşırı mı, yetersiz mi).
+3. L02 "kıyamaaamm" bebek ağzının alaycılığı; L03 "Peki"nin soğukluğu.
+4. E09 sessiz ağlama ve E13 uykulu "Anne..." doğallığı; E14 fısıltıdan çığlığa geçiş.
+5. D24 "Dün... Ece buldu." ses kırılması; M06 "Çok güzel..." boğazı düğümlenmiş mi.
+6. S01 sarhoş/utangaç baba, G01 bahçıvanın Almanca mırıltısı.
+7. `tin` sesinin B10'daki an olarak tanınması.
