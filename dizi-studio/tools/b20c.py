@@ -40,7 +40,7 @@ T = {}
 T["GUM1"] = 0.35
 T["S1"] = 0.9          # Mert: donuk gülümseme; gümleme; içeriden silah sesi; ağzından liderin emri
 T["GUM2"] = 1.3
-T["ATES1"] = [1.85, 2.0, 2.12, 2.9, 3.02, 3.3]
+T["ATES1"] = [1.7, 1.86, 1.98, 2.12]
 L["HSm"] = 2.3
 T["S2"] = 3.6          # kapı insert'i: kapı altından namlu ışıkları; kükreme
 T["FLAS"] = [3.7, 3.82, 3.93, 4.08, 4.16]
@@ -276,38 +276,39 @@ UCAN.sort(key=lambda u: u["yol"][0][0])
 Es = lambda t, ad, v=0.5, **k: {"name": ad, "at": R3(t), "volume": v, **k}
 SFX = [
     Es(0.05, "ortam/kus_sesleri", 0.03, sure=P, zarf=[[0, 0], [0.4, 1], [P - 0.5, 1], [P, 0]]),
-    Es(T["GUM1"], "efekt/el_kapi_arkasi_gum", 0.5, perde=0.6), Es(T["GUM1"], "efekt/b10_sub", 0.4),
-    Es(g2, "efekt/el_kapi_arkasi_gum", 0.65, perde=0.55), Es(g2, "efekt/b10_sub", 0.5), Es(g2 + 0.1, "efekt/el_floresan_kivilcim", 0.15),
-    *[Es(ta, "efekt/ates", 0.16, perde=0.8) for ta in T["ATES1"]],
-    *[Es(tf, "efekt/ates", 0.24, perde=0.85) for tf in T["FLAS"]],
+    Es(T["GUM1"], "efekt/el_kapi_arkasi_gum", 0.5, perde=0.6), Es(T["GUM1"], "efekt/b10_sub", 0.12),
+    Es(g2, "efekt/el_kapi_arkasi_gum", 0.65, perde=0.55), Es(g2, "efekt/b10_sub", 0.15),
+    *[Es(ta, "efekt/silah_boguk", 0.5, perde=1.0 - 0.04 * (i % 3)) for i, ta in enumerate(T["ATES1"])],
+    *[Es(tf, "efekt/silah_boguk", 0.6, perde=1.0 - 0.03 * (i % 3)) for i, tf in enumerate(T["FLAS"])],
     Es(T["KUK"], "efekt/b9_kukreme", 0.8, perde=0.5), Es(T["KUK"], "muzik/b10p2_sub_kabaran", 0.5),
-    Es(T["KUK"] + 0.05, "efekt/el_floresan_kivilcim", 0.2),
+   
     Es(P - 0.02, "muzik/b10p2_sting_ani", 0.55), Es(P, "efekt/b13_kapi_carp", 0.9, perde=0.7), Es(P, "efekt/b11e_patlama", 0.45),
     Es(P + 0.02, "efekt/el_depo_devrilme", 0.5), Es(P + 0.42, "efekt/b13_topuk_dusus", 0.4), Es(P + 0.45, "efekt/b8y3_dusus", 0.35),
     Es(P + 0.5, "efekt/esya_dusme", 0.35), Es(P + 0.55, "efekt/b10_cips_carp", 0.3), Es(P + 0.15, "efekt/cam_kirilma", 0.3),
-    Es(P + 0.3, "muzik/aksiyon", 0.1, sure=T["S6"] - P - 0.3, zarf=[[0, 0], [0.4, 1], [T["S6"] - P - 0.6, 1], [T["S6"] - P - 0.3, 0]]),
     Es(co, "efekt/kumas_burus", 0.4), Es(co + 0.05, "efekt/el_whoosh_kay", 0.3), Es(co + 0.5, "efekt/el_tezgah_carpma", 0.45),
     Es(co + 0.8, "efekt/b12s_lastik", 0.3, sure=0.5), Es(co + 0.95, "efekt/b10e_boyun", 0.3, sure=0.3),
-    *[Es(ta, "efekt/ates", 0.6) for ta in T["ATES2"]],
+    *[Es(ta, "efekt/silah_tabanca", 0.8, perde=1.0 - 0.03 * (i % 3)) for i, ta in enumerate(T["ATES2"])],
     Es(T["NEFES"], "efekt/b12p3s_yaratik_nefes", 0.75, perde=0.55),
     Es(T["PAR0"], "efekt/b5_kitin_catirti", 0.45, perde=0.5), Es(T["PAR0"] + 0.5, "efekt/b5_kitin_catirti", 0.4, perde=0.45),
     Es(T["CAT0"], "efekt/b10p2_saat_catlak", 0.6, perde=0.5), Es(T["CAT0"] + 0.62, "efekt/b10p2_saat_catlak", 0.55, perde=0.45),
     Es(T["CAT0"] + 0.7, "efekt/b8y4_raf_dusus", 0.4),
-    Es(T["S7"], "muzik/market_gerilim", 0.12, sure=T["SIYAH"] - T["S7"], zarf=[[0, 0], [1.0, 1], [T["SIYAH"] - T["S7"] - 0.3, 1], [T["SIYAH"] - T["S7"], 0]]),
+    Es(0.3, "muzik/b10p2_muzik", 0.3, sure=T["SIYAH"] - 0.3, zarf=[[0, 0], [1.2, 0.55], [P - 0.3, 0.75], [P, 1], [T["S13"] - 0.3, 1], [T["SIYAH"] - 0.6, 0.8], [T["SIYAH"] - 0.3, 0]]),
+    Es(YK0, "muzik/b9_dehset", 0.22, sure=T["S13"] - YK0, zarf=[[0, 0], [0.3, 1], [T["S13"] - YK0 - 0.5, 1], [T["S13"] - YK0, 0]]),
+    Es(T["S6"], "muzik/b10p2_drone_metal", 0.12, sure=T["S8"] - T["S6"], zarf=[[0, 0], [0.5, 1], [T["S8"] - T["S6"] - 0.3, 1], [T["S8"] - T["S6"], 0]]),
     Es(YK0, "efekt/b11e_patlama", 0.6, perde=0.6), Es(YK0, "efekt/el_depo_devrilme", 0.6, perde=0.6), Es(YK0 + 0.05, "efekt/b9_kukreme", 0.7, perde=0.42),
-    Es(YK0 + 0.55, "efekt/b10p2_saat_catlak", 0.6, perde=0.4), Es(YK0 + 0.35, "efekt/el_floresan_kivilcim", 0.4), Es(YK0 + 0.6, "efekt/cam_kirilma", 0.35),
+    Es(YK0 + 0.55, "efekt/b10p2_saat_catlak", 0.6, perde=0.4), Es(YK0 + 0.6, "efekt/cam_kirilma", 0.35),
     *[Es(YK0 + 0.5 + 0.18 * k, "efekt/esya_dusme", 0.3, perde=0.8) for k in range(5)],
     Es(T["S9"], "efekt/b8y4_raf_dusus", 0.5), Es(T["S9"] + 0.3, "efekt/b10_cips_carp", 0.35), Es(T["S9"] + 0.6, "efekt/cam_kirilma", 0.5),
     *[Es(T["S9"] + 0.25 * i, "efekt/el_otomatik_kapi", 0.15) for i in range(0, 7, 2)], Es(T["S9"] + 0.4, "efekt/el_dingdong", 0.3), Es(T["S9"] + 1.1, "efekt/el_dingdong", 0.3),
     *[Es(tk, "efekt/el_catal_tik", 0.5, perde=0.7) for tk in T["TIK"]],
     Es(T["TIK"][1] + 0.6, "efekt/b12p3s_yaratik_nefes", 0.6, perde=0.5),
-    Es(cp - 0.45, "efekt/el_whoosh_kay", 0.5, perde=0.5), Es(cp, "efekt/b10_sub", 0.9), Es(cp, "efekt/el_tezgah_carpma", 0.8, perde=0.6),
-    Es(cp, "efekt/b11e_patlama", 0.4), Es(cp + 0.05, "efekt/cam_kirilma", 0.4), Es(cp + 0.1, "efekt/el_floresan_kivilcim", 0.45),
+    Es(cp - 0.45, "efekt/el_whoosh_kay", 0.5, perde=0.5), Es(cp, "efekt/b10_sub", 0.27), Es(cp, "efekt/el_tezgah_carpma", 0.8, perde=0.6),
+    Es(cp, "efekt/b11e_patlama", 0.4), Es(cp + 0.05, "efekt/cam_kirilma", 0.4),
     Es(cp + 0.6, "efekt/b13_topuk_dusus", 0.35),
-    Es(T["S12"] + 0.4, "efekt/el_depo_devrilme", 0.6, perde=0.5), Es(T["S12"] + 0.5, "efekt/b8y4_raf_dusus", 0.45), Es(T["S12"] + 0.3, "efekt/el_floresan_kivilcim", 0.35),
-    Es(T["S13"], "muzik/b10p2_drone_alt", 0.25, sure=T["SIYAH"] - T["S13"]),
+    Es(T["S12"] + 0.4, "efekt/el_depo_devrilme", 0.6, perde=0.5), Es(T["S12"] + 0.5, "efekt/b8y4_raf_dusus", 0.45),
+    Es(T["S13"], "muzik/b10p2_drone_alt", 0.14, sure=T["SIYAH"] - T["S13"]),
     Es(T["GOZ"] + 0.2, "efekt/b12p3s_yaratik_nefes", 0.6, perde=0.42),
-    *[x for ta in T["ADIM"] for x in (Es(ta, "efekt/b10_sub", 1.0), Es(ta, "efekt/el_kapi_arkasi_gum", 0.95, perde=0.38), Es(ta + 0.03, "efekt/esya_dusme", 0.25, perde=0.6))],
+    *[x for ta in T["ADIM"] for x in (Es(ta, "efekt/b10_sub", 0.3), Es(ta, "efekt/el_kapi_arkasi_gum", 0.95, perde=0.38), Es(ta + 0.03, "efekt/esya_dusme", 0.25, perde=0.6))],
 ]
 SFX = sorted([x for x in SFX if x["at"] < SON - 0.05], key=lambda s: s["at"])
 

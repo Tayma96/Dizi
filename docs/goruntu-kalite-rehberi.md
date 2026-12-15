@@ -430,3 +430,11 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - **Sırıtış yok:** her replikte varsayılan gülümseme konmaz; duygu replikten çıkar (`mahcup` = sırıtış, kaçın).
 - **Maske/kılık:** dönüşüm kılığı hedef karaktere benzer (yüz, saç, göz rengi, kıyafet); rastgele maske + ceketle anlık dönüşüm yapılmaz.
 - **Motor hatası (düzeltildi):** `Inserts16` el hedefleri (`elLara/elRara` varsayılanı) 99. saniyeden sonra uygulanmıyordu; 99 sn'yi aşan parçalarda kollar düşüyordu. Varsayılan artık sınırsız.
+
+### Ses dersleri (B19 724-20c, kullanıcı: "ses efektleri yok, ağızlar boş hareket ediyor, cızırtı var, korku müziği yok")
+- `efekt/ates.mp3` = ATEŞ ÇITIRTISI (6 sn), silah sesi DEĞİL. Silah: `efekt/silah_tabanca` (oda yankılı tabanca), `efekt/silah_boguk` (kapı ardı, boğuk); Earshot `shot/pistol`, `shot/heavy` ile üretildi.
+- `efekt/b10_sub` çok güçlü (ortalama −7,8 dB): en fazla 0,3. Fazlası kırpar, loudnorm geri kalan her şeyi bastırır, efekt ve replik duyulmaz olur.
+- Render sonrası bant kontrolü zorunlu: `ffmpeg -af "bandpass=f=1000:w=800,volumedetect"` orta bant −35 dB'den kısıksa replik/efekt kaybolmuştur.
+- Filtrelenmiş (boğuk) replik kaynağıyla aynı seviyeye çekilir (volume + alimiter); yoksa ağız hareket eder, ses duyulmaz.
+- Korku parçası müziksiz bırakılmaz: baştan sona alçak korku yatağı (`muzik/b10p2_muzik` zarf ile yükselir), doruklarda `b9_dehset`.
+- `el_floresan_kivilcim` cızırtı yapar; kaosta kullanılmaz.
