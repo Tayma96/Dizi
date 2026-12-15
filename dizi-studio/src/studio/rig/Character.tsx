@@ -1204,6 +1204,20 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             <path d="M 214 346 q 18 -4 26 8 M 214 346 q 14 10 20 22" stroke="#e8eef2" strokeWidth={4} fill="none" strokeLinecap="round" />
           </g>
         ) : null}
+        {look.yelek ? (
+          <g>
+            {/* B20 (genel): önü açık iş yeleği (turuncu market yeleği): iki ön panel, iki reflektör şerit, kenar biye; isimlik üstüne çizilir */}
+            {[1, -1].map((k) => (
+              <g key={k} transform={k === -1 ? "translate(400 0) scale(-1 1)" : undefined}>
+                <path d="M 134 336 Q 152 328 172 331 Q 180 380 194 424 L 192 634 L 114 630 Q 110 540 112 460 Q 112 372 134 336 Z" fill={look.yelek} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+                <path d="M 114 540 L 192 543 L 192 560 L 113 557 Z M 114 586 L 192 589 L 192 606 L 114 603 Z" fill="#d2d6da" stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+                <path d="M 172 331 Q 180 380 194 424 L 192 634" fill="none" stroke="#00000030" strokeWidth={6} />
+                <path d="M 128 470 Q 150 476 170 470" fill="none" stroke="#00000026" strokeWidth={3} />
+              </g>
+            ))}
+            {look.yelekEski ? <path d="M 120 610 l 8 14 l 6 -10 l 7 12 M 270 600 q 6 10 12 4" stroke={OUT} strokeWidth={2.5} fill="none" opacity={0.6} /> : null}
+          </g>
+        ) : null}
         {t === "badi" || t === "elbiseSik" || t === "crop" ? null : <path d={`M 250 360 Q 268 470 ${longCoat ? 266 : 252} ${torsoEnd - 8} L ${longCoat ? 284 : 268} ${torsoEnd - 8} Q 286 470 268 350 Z`} fill={out.topShade} opacity={0.7}  />}
         {/* per-outfit details */}
         {t === "tshirt" || t === "sweater" || t === "dress" || t === "tracksuit" ? <path d="M 172 330 Q 200 362 228 330" fill="none" stroke={OUT} strokeWidth={SW} /> : null}

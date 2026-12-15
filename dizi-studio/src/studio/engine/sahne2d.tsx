@@ -14,6 +14,9 @@
  *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
  *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
  *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
+ *   yaratik?: [{ ad, tur: "bocek", w [[T,x,z]], boy (m), taban?, gor?, set?, dEk?, ayna?, tOfs?, q: { DevBocek alanları; sayı ya da [[T,v]] },
+ *              asili?: [{ x, y, en, boy, renk, aci? }] (yerel birimde gövdeye asılı yırtık kumaş: B5 böceğinde Sabri'nin yelek yırtığı) }]
+ *   B20 plan ekleri: film? (CSS; setin film tonunu ezer), esles? (engine/esles2d: eşleşen kare / bölünmüş ekran), cctv? (güvenlik kamerası)
  * }
  * ===================================================================================== */
 import React from "react";
@@ -24,13 +27,22 @@ import { kamera2d, type Kam, type Kamera2D, type V3 } from "./izdusum2d";
 import type { Isik2D, SetFn } from "../sets/set2d";
 import { bakkal80 } from "../sets/bakkal80";
 import { disCephe80 } from "../sets/dis80";
+import { odaSet } from "../sets/oda2d";
+import { bahce2d } from "../sets/bahce2d";
 import { KumSizinti } from "./kum";
 import { EkranSise, EkranAnahtarlik } from "./esya2d";
+import { EslesKatman, CctvKatman, CCTV_FILTRE, eslesSahneStil, type EslesGirdi } from "./esles2d";
+import { DevBocek } from "./bocek";
 
 export type Insert28Kind = "sahne2d";
 export const INSERT28_KINDS: Insert28Kind[] = ["sahne2d"];
 
-const SETLER: Record<string, SetFn> = { bakkal80, dis80: disCephe80 };
+const SETLER: Record<string, SetFn> = {
+  bakkal80, dis80: disCephe80,
+  // B20 (genel oda kurucu, sets/oda2d.tsx): p.<ad> ile ezilir
+  oda24: odaSet("oda24"), doktorOda: odaSet("doktorOda"), servis: odaSet("servis"), vezne: odaSet("vezne"),
+  ziyaret: odaSet("ziyaret"), camasirhane: odaSet("camasirhane"), salonRuya: odaSet("salonRuya"), bahce: bahce2d,
+};
 
 const Tam: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }}>{children}</svg>
@@ -178,13 +190,41 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       ),
     });
   }
+  // B20 (genel): dünyaya oturan yaratıklar (şimdilik B5'in dev hamamböceği), karakterlerle aynı derinlik sırasında
+  for (const y of ((p.yaratik as Prm[] | undefined) ?? [])) {
+    if (kf1(y.gor, T, 1) < 0.5 || (y.set ?? set) !== set || (pl.kisiler && !(pl.kisiler as string[]).includes(y.ad))) continue;
+    const w = kfL(y.w, T, [0, 0]) as V2;
+    const tb = kf1(y.taban, T, 0);
+    const a = c.p(w[0], tb, w[1]);
+    if (a[2] < 0.15) continue;
+    const sc = (c.olcek(a[2]) * ((y.boy as number) ?? 2.2)) / 1000;
+    const q: Prm = {};
+    for (const [k2, v] of Object.entries((y.q as Prm) ?? {})) q[k2] = Array.isArray(v) ? kf1(v as number[][], T, 0) : v;
+    const asili = ((y.asili as Prm[] | undefined) ?? []).map((u, i) => {
+      const sal = Math.sin(T * 1.7 + i * 2) * 4 + ((u.aci as number) ?? 0);
+      const en = (u.en as number) ?? 60, by = (u.boy as number) ?? 90;
+      const zig = Array.from({ length: 6 }).map((_, j) => `L ${(-en / 2 + (en * (5 - j)) / 5).toFixed(1)} ${(by - (j % 2) * by * 0.22 - random(`as${i}${j}`) * by * 0.12).toFixed(1)}`).join(" ");
+      return <g key={i} transform={`translate(${u.x} ${u.y}) rotate(${sal.toFixed(2)})`}><path d={`M ${-en / 2} 0 L ${en / 2} 0 ${zig} Z`} fill={(u.renk as string) ?? "#e8701a"} stroke="#1a120c" strokeWidth={4} strokeLinejoin="round" opacity={0.95} /><path d={`M ${-en / 2 + 6} ${by * 0.45} L ${en / 2 - 6} ${by * 0.45}`} stroke="#c8ccd0" strokeWidth={by * 0.1} opacity={0.75} /></g>;
+    });
+    ogeler.push({
+      d: c.d(w[0], 1.0, w[1]) + ((y.dEk as number) ?? 0),
+      n: (
+        <Tam key={`y${y.ad}`}>
+          <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${((y.ayna ? -1 : 1) * sc).toFixed(4)} ${sc.toFixed(4)})`}>
+            <DevBocek t={T + ((y.tOfs as number) ?? 0)} {...q} uid={`y${y.ad}`} />
+            {asili}
+          </g>
+        </Tam>
+      ),
+    });
+  }
   ogeler.sort((a, b) => b.d - a.d);
   const isk = S.isik;
   const flas = kf1(pl.flas, r, 0);
   const gren = (pl.gren as number) ?? 0.045;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ filter: S.film }}>
+      <AbsoluteFill style={{ filter: [(pl.film as string | undefined) ?? S.film, pl.cctv ? CCTV_FILTRE : ""].filter(Boolean).join(" ") || undefined, ...eslesSahneStil(pl.esles as EslesGirdi[] | undefined, r) }}>
         <AbsoluteFill style={{ filter: bgBlur > 0.05 ? `blur(${bgBlur.toFixed(2)}px)` : undefined }}>
           <Tam>{S.arka}</Tam>
         </AbsoluteFill>
@@ -200,6 +240,8 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       {pl.beyaz ? <AbsoluteFill style={{ background: "#fbf8f2", opacity: kf1(pl.beyaz, r, 0) }} /> : null}
       {pl.karart ? <AbsoluteFill style={{ background: "#000", opacity: kf1(pl.karart, r, 0) }} /> : null}
       <FilmSon f={f} gren={gren} vinyet={(pl.vinyet as number) ?? 0.42} />
+      <CctvKatman c={pl.cctv as Prm | undefined} r={r} f={f} />
+      <EslesKatman liste={pl.esles as EslesGirdi[] | undefined} r={r} fps={fps} />
     </AbsoluteFill>
   );
 };

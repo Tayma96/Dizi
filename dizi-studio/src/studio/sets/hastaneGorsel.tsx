@@ -180,7 +180,6 @@ export const ResimDefteri: React.FC<{ w: number; h: number; sayfa?: "cizim" | "b
           <text x={50.5} y={64.4} textAnchor="middle" fontFamily="'Comic Sans MS', 'Patrick Hand', cursive" fontWeight={700} fontSize={14} fill={kursun} stroke="none" opacity={0.45}>7/24</text>
         </g>
       ) : null}
-      <rect x={0} y={4} width={100} height={116} fill="url(#none)" />
     </g>
   );
 };
@@ -229,27 +228,29 @@ const satirBol = (s: string, n: number) => {
   if (l.trim()) out.push(l.trim());
   return out;
 };
-export const KuralKagidi: React.FC<{ w: number; h: number; baslik?: string; maddeler?: string[]; okunan?: number }> = ({ w, h, baslik = "7. SERVİS KURALLARI", maddeler = SERVIS_KURALLARI, okunan }) => {
-  let y = 15;
+export const KuralKagidi: React.FC<{ w: number; h: number; baslik?: string; maddeler?: string[]; okunan?: number }> = ({ w, h, baslik = "SERVİS KURALLARI", maddeler = SERVIS_KURALLARI, okunan }) => {
+  // B1 "KURALLAR" kâğıdının aynası (eşleşen kare): beyaz kâğıt, üstte bant, kırmızı başlık ve kırmızı numaralar, siyah kalın madde
+  let y = 17;
   return (
     <g transform={`scale(${w / 60} ${h / 84})`}>
-      <rect x={0} y={0} width={60} height={84} fill="#f8f6ee" stroke={O} strokeWidth={0.5} />
-      <rect x={0} y={0} width={60} height={8} fill="#2e5a4e" />
-      <text x={30} y={5.9} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={700} fontSize={4.1} fill="#f6f6ee">{baslik}</text>
+      <rect x={0.6} y={0.8} width={60} height={84} fill="#00000022" />
+      <rect x={0} y={0} width={60} height={84} fill="#fbfaf6" stroke="#b8b4a8" strokeWidth={0.4} />
+      <rect x={22} y={-2.2} width={16} height={5} fill="#efe6c0" opacity={0.85} transform="rotate(-2 30 0)" />
+      <text x={30} y={10.5} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={4.6} letterSpacing={0.3} fill="#c8302a">{baslik}</text>
+      <path d="M 16 12.6 H 44" stroke="#c8302a" strokeWidth={0.5} />
       {maddeler.map((m, i) => {
-        const sat = satirBol(m, 24);
+        const sat = satirBol(m, 25);
         const y0 = y + 2;
-        y += sat.length * 5.6 + 3.6;
+        y += sat.length * 5.2 + 3.4;
         return (
-          <g key={i} opacity={okunan === undefined || okunan === i ? 1 : 0.55}>
-            {okunan === i ? <rect x={2} y={y0 - 4.4} width={56} height={sat.length * 5.6 + 1.6} fill="#f2e6a0" opacity={0.6} /> : null}
-            <text x={3.5} y={y0} fontFamily="Arial, sans-serif" fontWeight={700} fontSize={4.0} fill="#1a1e1e">{i + 1}.</text>
-            {sat.map((s2, j) => <text key={j} x={8.5} y={y0 + j * 5.6} fontFamily="Arial, sans-serif" fontSize={4.0} fill="#1a1e1e">{s2}</text>)}
+          <g key={i} opacity={okunan === undefined || okunan < 0 || okunan === i ? 1 : 0.5}>
+            {okunan === i ? <rect x={6.5} y={y0 - 4} width={51} height={sat.length * 5.2 + 1.2} fill="#f6e27a" opacity={0.75} /> : null}
+            <text x={3.2} y={y0} fontFamily="Arial, sans-serif" fontWeight={900} fontSize={4.0} fill="#c8302a">{i + 1}.</text>
+            {sat.map((s2, j) => <text key={j} x={8.3} y={y0 + j * 5.2} fontFamily="Arial, sans-serif" fontWeight={700} fontSize={3.7} fill="#1a1a1a">{s2}</text>)}
           </g>
         );
       })}
-      <text x={56} y={80} textAnchor="end" fontFamily="Arial, sans-serif" fontSize={2.6} fill="#5a6060">Başhemşirelik</text>
-      {[[4, 2.5], [56, 2.5]].map(([x, yy], i) => <circle key={i} cx={x} cy={yy} r={1.3} fill="#c83a2a" stroke={O} strokeWidth={0.3} />)}
+      <text x={56} y={80.5} textAnchor="end" fontFamily="Arial, sans-serif" fontSize={2.6} fill="#6a6a64">7. Servis · Başhemşirelik</text>
     </g>
   );
 };

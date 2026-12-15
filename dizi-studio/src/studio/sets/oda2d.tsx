@@ -374,7 +374,7 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     esya: [
       { ad: "yatak", tur: "demirYatak", x: -0.75, z: 2.45, yon: 0, en: 0.92, boy: 2.0, ortu: "#c9d4dc", yastik: "#eef0ec" },
       { ad: "komodin", tur: "komodin", x: -0.85, z: 3.35, en: 0.45, der: 0.4, boy2: 0.62, renk: "#c8c2b2" },
-      { ad: "foto", tur: "fotoCerceve", x: -0.9, z: 3.32, y: 0.62, yon: 200, foto: "anneElbise" },
+      { ad: "foto", tur: "fotoCerceve", x: -0.9, z: 3.32, y: 0.62, yon: 15, foto: "anneElbise" },
       { ad: "dolap", tur: "dolap", x: 1.2, z: 2.6, en: 0.55, der: 0.55, boy2: 1.9, renk: "#cfc8b6", acik: 0 },
       { ad: "sandalye", tur: "sandalye", x: 0.35, z: 1.6, yon: 140, oturak: 0.4, renk: "#6a7a8a" },
     ],

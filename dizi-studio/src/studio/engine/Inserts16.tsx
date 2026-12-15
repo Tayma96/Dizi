@@ -15,6 +15,7 @@
  * ===================================================================================== */
 import { esya80 } from "./esya80";
 import { esyaKasa } from "./esyaKasa";
+import { esyaHastane } from "./esyaHastane";
 import React from "react";
 import { AbsoluteFill, Sequence, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { castById } from "../cast";
@@ -177,6 +178,8 @@ export const Esya: React.FC<{ n: string; x: number; y: number; s: number; a?: nu
   if (e80) return <>{e80}</>;
   const eK = esyaKasa(n, x, y, s, a, ten, ayna);   // B17 P3 (genel): barkod okuyucu, sigara paketi, poşet
   if (eK) return <>{eK}</>;
+  const eH = esyaHastane(n, x, y, s, a, ten, ayna);   // B20 (genel): yüzlük, ilaç kutusu, dosya, defter, broşür, altın kalp, çelik kap
+  if (eH) return <>{eH}</>;
   if (n === "paraCanta" || n === "paraCantaAcik") {
     // B10 P4: canavarın siyah para çantası, SAPINDAN elde (orijin = kavrama noktası); sap tek parça halka. Rig birimi (~0,5 m en)
     const acik = n === "paraCantaAcik";
