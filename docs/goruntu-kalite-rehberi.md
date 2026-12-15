@@ -421,3 +421,12 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - **Kayboluş/dönüşüm gibi olaylar tetikleyicisiyle aynı anda:** (Deniz zil çalınca dağılır; araya başka çekim konmaz.)
 - **Motivasyon görünür olmalı:** karakterlerin bir karar verdiği an (lider "kimse yok"u duyar) ekranda gösterilir; yoksa izleyici "neden?" der.
 - **Seçilen ses spektrumla denetlenir:** 5 kHz üstü enerji çok düşükse (< −45 dB) ses telefon kaydı gibi duyulur; değiştir.
+
+## B19 v4 dersleri (kullanıcı, 15 Aralık 2026)
+- **Kapı arkası = görünmez ("wall hack" yok):** depo içindeki karakter kapı boşluğu maskesiyle VE kanat çokgeni çıkarılarak çizilir (`b10p3.tsx` `DepoMaske`, `yanKanatEkran`), kanat aralıkken de. Aralıktan bakış çekimi menteşenin karşı tarafından, aralığı gören açıyla kurulur; karakter aralığın kenarında durur.
+- **Tepki = tek çekim:** kritik tepkide (kapı çarpar, dönüşüm) karakter tek planda verilir; geniş plan karakteri kameraya/kasaya sırtı dönük bırakıyorsa kullanılmaz.
+- **Darbe repliğin sonuna yapışık:** "cümlesi bittiği an" = son hecenin bitişi + ≤0,1 sn; bekletmek komiği öldürür.
+- **Zaman atlaması mantığı:** saat atlıyorsa karakter o aralıkta ne yaptı? (Meriç 4 saat beklemez: gider, döner.) Yabancıya samimi hitap için önce bağ kurulur.
+- **Sırıtış yok:** her replikte varsayılan gülümseme konmaz; duygu replikten çıkar (`mahcup` = sırıtış, kaçın).
+- **Maske/kılık:** dönüşüm kılığı hedef karaktere benzer (yüz, saç, göz rengi, kıyafet); rastgele maske + ceketle anlık dönüşüm yapılmaz.
+- **Motor hatası (düzeltildi):** `Inserts16` el hedefleri (`elLara/elRara` varsayılanı) 99. saniyeden sonra uygulanmıyordu; 99 sn'yi aşan parçalarda kollar düşüyordu. Varsayılan artık sınırsız.

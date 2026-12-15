@@ -7,7 +7,7 @@
 import React from "react";
 import { Cuce, type CuceKol } from "./cuce724";
 import { Lider2D, type LiderKol, KulahSVG, MaskeSVG } from "./cuce2d";
-import { yanD, yanKapiBosluk, yanP } from "../sets/market724yan";
+import { yanD, yanKanatEkran, yanKapiBosluk, yanP } from "../sets/market724yan";
 
 type Prm = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const kfS = (k: number[][] | undefined, t: number, d: number[]): number[] => {
@@ -21,6 +21,16 @@ const kfS = (k: number[][] | undefined, t: number, d: number[]): number[] => {
     }
   }
   return k[k.length - 1].slice(1);
+};
+/** B19 (GENEL): depodaki karakterin görünür bölgesi = kapı boşluğu EKSİ dışa açılmış kanat (SVG maskesi; svg koordinatı = ekran px) */
+const DepoMaske: React.FC<{ id: string; acik: number }> = ({ id, acik }) => {
+  const pts = (a: [number, number][]) => a.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  return (
+    <defs><mask id={id} maskUnits="userSpaceOnUse" x={-600} y={-400} width={2280} height={2720}>
+      <polygon points={pts(yanKapiBosluk() as [number, number][])} fill="#fff" />
+      <polygon points={pts(yanKanatEkran(acik) as [number, number][])} fill="#000" />
+    </mask></defs>
+  );
 };
 const KOL: CuceKol[] = ["yan", "yukari", "sus", "uzan", "mektup", "parmak"];
 /** px / m (derinlikte) */
@@ -51,11 +61,13 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
         X, Z,
         n: (
           <svg key={`lider${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none",
-            filter: parla < 0.999 ? `brightness(${(0.08 + 0.92 * parla).toFixed(3)})` : undefined,
-            clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
+            filter: parla < 0.999 ? `brightness(${(0.08 + 0.92 * parla).toFixed(3)})` : undefined }}>
+            {Z > 1.92 ? <DepoMaske id={`dm_l${i}`} acik={p.depo ? kfS(p.depo as number[][], tg, [0])[0] : 0} /> : null}
+            <g mask={Z > 1.92 ? `url(#dm_l${i})` : undefined}>
             <ellipse cx={x} cy={y} rx={s * 16} ry={s * 4} fill="#000" opacity={0.28 * parla} />
             <g transform={`translate(${x} ${y}) scale(${s})`}>
-              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} sapka={bas<number>(q.sapka, 1) > 0.5} palto={q.palto ? kfS(q.palto, tg, [0])[0] : 0} paltoUzun={q.paltoUzun ?? 0} maske={q.maske ? kfS(q.maske, tg, [0])[0] : 0} />
+              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} sapka={bas<number>(q.sapka, 1) > 0.5} palto={q.palto ? kfS(q.palto, tg, [0])[0] : 0} paltoUzun={q.paltoUzun ?? 0} maske={q.maske ? kfS(q.maske, tg, [0])[0] : 0} paltoTur={q.paltoTur ?? "trenc"} />
+            </g>
             </g>
           </svg>
         ),
@@ -84,11 +96,11 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
       n: (
         <svg key={`cuce${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none",
           // B13 P4: c.karanlik: karanlık depodan çıkarken önce kırmızı külah, sonra sakal belirir (kapı eşiğinde aydınlanır)
-          filter: c.karanlik ? `brightness(${(0.1 + 0.9 * Math.max(0, Math.min(1, (2.3 - Z) / 0.55))).toFixed(3)})` : undefined,
-          clipPath: Z > 1.92 ? `polygon(${yanKapiBosluk().map(([a, b]) => `${(a + 600).toFixed(1)}px ${(b + 400).toFixed(1)}px`).join(", ")})` : undefined }}>
-          <g transform={`translate(${x} ${y}) scale(${s * (c.yon ? kfS(c.yon, tg, [1])[0] : 1)} ${s})`}>
+          filter: c.karanlik ? `brightness(${(0.1 + 0.9 * Math.max(0, Math.min(1, (2.3 - Z) / 0.55))).toFixed(3)})` : undefined }}>
+          {Z > 1.92 ? <DepoMaske id={`dm_c${i}`} acik={p.depo ? kfS(p.depo as number[][], tg, [0])[0] : 0} /> : null}
+          <g mask={Z > 1.92 ? `url(#dm_c${i})` : undefined}><g transform={`translate(${x} ${y}) scale(${s * (c.yon ? kfS(c.yon, tg, [1])[0] : 1)} ${s})`}>
             <Cuce v={c.v} t={tg} adim={adim} hiz={hiz} kafa={kafa} kol={kA} kol2={kB} kolK={kK} egil={egil} />
-          </g>
+          </g></g>
         </svg>
       ),
     });
@@ -142,7 +154,17 @@ export const YerSaat: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
   );
 };
 
-/** B19 (GENEL): uçan/düşen eşya: p.ucan [{tur: "kulah"|"maske", yol: [[t, X, Y, Z, dönüş°]], bit?}] (yol başlamadan çizilmez;
+/** B19 (GENEL): katlanmış kıyafet yığını (Mert'in: lacivert tişört kotun üstünde, bir çift beyaz spor ayakkabı); yerel cm, taban ortası */
+const KiyafetSVG: React.FC = () => (
+  <g>
+    <rect x={-15} y={-7} width={30} height={7} rx={1.6} fill="#3a4a66" stroke="#18161a" strokeWidth={0.9} />
+    <path d="M -15 -3.6 L 15 -3.6" stroke="#2c3a52" strokeWidth={0.6} />
+    <rect x={-13} y={-13.5} width={26} height={6.8} rx={1.6} fill="#1f2a3c" stroke="#18161a" strokeWidth={0.9} />
+    <path d="M -4 -13.5 Q 0 -10.6 4 -13.5" stroke="#161e2c" strokeWidth={1} fill="none" />
+    <path d="M -11 -13.6 Q -9 -18.6 -3 -17.8 L 0 -13.6 Z M 11 -13.6 Q 9 -18.6 3 -17.8 L 0 -13.6 Z" fill="#ececec" stroke="#18161a" strokeWidth={0.8} strokeLinejoin="round" />
+  </g>
+);
+/** B19 (GENEL): uçan/düşen eşya: p.ucan [{tur: "kulah"|"maske"|"kiyafet", yol: [[t, X, Y, Z, dönüş°]], bit?}] (yol başlamadan çizilmez;
  *  son anahtardan sonra orada kalır, ör. yerde yatan külah). Ölçek dünyadan (cm). */
 export const ucanDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number; Y: number }[] => {
   const L = (p.ucan ?? []) as { tur: string; yol: number[][]; bit?: number }[];
@@ -155,7 +177,7 @@ export const ucanDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
     const s = pxm(X, Y, Z) / 100;
     out.push({ X, Z, Y, n: (
       <svg key={`ucan${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none" }}>
-        <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot.toFixed(1)})`}>{u.tur === "maske" ? <MaskeSVG /> : <KulahSVG />}</g>
+        <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot.toFixed(1)})`}>{u.tur === "maske" ? <MaskeSVG /> : u.tur === "kiyafet" ? <KiyafetSVG /> : <KulahSVG />}</g>
       </svg>) });
   });
   return out;

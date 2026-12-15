@@ -129,3 +129,16 @@ Yapılanlar:
   - [D] Ece (gözü kapalı, gülümseyerek): "Ama... iyi ki geldin."
   - [D] Meriç sırıtır, direksiyon kayar, korna; Ece: "Yola bak! Yola bak!"
 - Görsel [D]: sabah güneşi yolcu tarafından altın hüzme, yüzlerden akan ağaç gölgeleri, sönük sokak lambaları.
+
+## v4 (15 Aralık 2026, kullanıcı düzeltmesi: "ilk sahneler çok durağan")
+**Kullanıcı replikleri (aynen):** Meriç "Kolay gelsin" (MK1) · Ece "Sağ olun, hoş geldiniz" (EK1) · Meriç "Teşekkür ederim" (MK2) · bozuk yok → Meriç cebini yoklar "Ha, yok maalesef" (MK3) / "O zaman şunu da alayım" (MK4), raftan ürün alıp kasaya koyar · Ece "Çok iyi olur" (EK2) · Meriç "Yahudi aklı buna da çözüm buldu" → cümle biter bitmez (0,06 sn) kapı tekmelenir. E7 "Bi bu eksikti hıamınağ" duraksız (ses kırpıldı, yeni kredi yok).
+**Kullanıcı kararları:** Meriç kapı çarpınca gider, 07:30'da geri döner (4 saat bekleme mantıksızdı). M3/E8 ("Tanıyor musun / Kafası koptu") KESİLDİ; kafa kopması canlandırılmaz (platform ihlali riski), B10 kopma sesleri kaldırıldı.
+**Doğaçlamalar [D]:**
+- Meriç rafta dolaşır, cips + kola seçer (KRAF çekimi); kasada cep yoklama + baş sallama, "fikir" bakışı.
+- Kapı çarpınca Meriç tek çekimde donar, sonra cips ve kolayı kapıp hızlı adımlarla çıkar; çikolata tezgâhta kalır. Ece arkasından bakıp çikolataya iç çeker.
+- 07:30: zil, Meriç iki çayla döner: "Günaydın. Gece aklım burada kaldı... uyumamışsındır diye." (MS1). Ece yumuşar (utangaç, saçını kulağının arkasına atar), çikolatayı parmağıyla ona doğru iter; Meriç alır (dün geceden kalan bağ: "şapşik"in zemini).
+- Dönüşüm: 4. cüce depodan Mert'in kıyafetini (lacivert tişört, kot, beyaz spor ayakkabı) getirip kuleye fırlatır; kule Mert'in kıyafetiyle; maske **Mert'in yüzü** (dağınık kahve saç, mavi göz) ve insert'te gösterilir; şapka atılır, maske takılır, eşleşen kesme Mert. 4. cüce maskeyi verdikten sonra depoya döner.
+- Kapı aralığı: lider kapının menteşe karşısındaki aralıktan dinler (kanat arkasından görünmez).
+- Meriç "Taa taaa"dan sonra tek çekimde: ağzı açık, Ece'ye döner. Mert "Öğle vardiyası bende!"de eli göğsünde.
+**Ses (ElevenLabs v4, tek üretim):** MK1 23 · EK1 29,5 · MK2 17,5 · MK3 26,5 · MK4 27 · EK2 16 · MS1 43 = **183 kredi**.
+**Araba:** E15 "Yola bak!"ta Ece'nin gözleri açılır (önceden kapalıydı).

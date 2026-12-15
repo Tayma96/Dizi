@@ -427,8 +427,8 @@ ARABA = [  # (tür, replik/süre, çekim, cast değişikliği, sfx)
     ("l", "E14", {"type": "yakin", "on": ECE_A, "move": "yaklas"}, {ECE_A: {"emotion": "mutlu", "eyesClosed": 1, "basEgim": 6}}, []),
     ("a", 1.1, {"type": "yakin", "on": MER_A}, {MER_A: {"emotion": "gulen", "omuzDus": 0, "lookAt": ECE_A}},
      [{"name": "efekt/el_korna_yaklasan", "at": 0.6, "volume": 0.35}]),
-    ("l", "E15", {"type": "iki", "on": ECE_A, "with": MER_A}, {ECE_A: {"emotion": "ofkeli", "eyesClosed": 1, "basEgim": 0}, MER_A: {"emotion": "korkmus", "bakSira": [{"at": 0.3, "x": 0.0, "yaw": 0.0}]}}, []),
-    ("a", 1.6, {"type": "genis", "move": "uzaklas"}, {MER_A: {"emotion": "gulen"}, ECE_A: {"emotion": "notr", "eyesClosed": 1}}, [{"name": "muzik/b8_komik_buton", "at": 0.3, "volume": 0.3}]),
+    ("l", "E15", {"type": "iki", "on": ECE_A, "with": MER_A}, {ECE_A: {"emotion": "ofkeli", "eyesClosed": 0, "basEgim": 0}, MER_A: {"emotion": "korkmus", "bakSira": [{"at": 0.3, "x": 0.0, "yaw": 0.0}]}}, []),
+    ("a", 1.6, {"type": "genis", "move": "uzaklas"}, {MER_A: {"emotion": "gulen"}, ECE_A: {"emotion": "notr", "eyesClosed": 0.6}}, [{"name": "muzik/b8_komik_buton", "at": 0.3, "volume": 0.3}]),
 ]
 ARABA_METIN = {"M4": ("meric", "Gün doğarken seninle olmak... güzelmiş."), "E11": ("ece", "Güneş her gün doğuyor."), "M5": ("meric", "Saçların ışıkta altın gibi parlıyor."),
                "E12": ("ece", "Üç gündür yıkamadım."), "M6": ("meric", "Bu şarkı bizim şarkımız olabilir."), "E13": ("ece", "Uykum var."),

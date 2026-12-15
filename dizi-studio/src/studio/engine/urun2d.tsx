@@ -15,7 +15,7 @@ import { kf1, type Prm } from "./anahtar";
 
 const O = "#1c1a1e";
 type V3 = [number, number, number];
-export const URUN_BOY: Record<string, [number, number]> = { cips: [14, 20], kola: [8.5, 30], cikolata: [16, 4.6], enerji: [5.6, 15], biskuvi: [6.5, 19], su: [6.5, 21], sakiz: [8, 3] };
+export const URUN_BOY: Record<string, [number, number]> = { cips: [14, 20], kola: [8.5, 30], cikolata: [16, 4.6], enerji: [5.6, 15], biskuvi: [6.5, 19], su: [6.5, 21], sakiz: [8, 3], cay: [6.4, 10] };
 export const URUNLER = Object.keys(URUN_BOY);
 const CIPS = [["#e8302a", "#ffd23a"], ["#2a6ad8", "#ffe08a"], ["#2a9a4a", "#f4f0d0"], ["#f08a1a", "#5a2a10"], ["#7a3ac8", "#ffd23a"], ["#d8c22a", "#c8302a"]];
 const PAKET = ["#c8302a", "#2a5ac8", "#e8a628", "#2f9e5a", "#e86a9a", "#7a4ad0"];
@@ -56,6 +56,16 @@ export const Urun: React.FC<{ tur: string; v?: number; x: number; y: number; s: 
         <path d={`M ${-w / 2} ${-h * 0.46} Q 0 ${-h * 0.53} ${w / 2} ${-h * 0.44}`} stroke="#ffffff" strokeWidth={0.9} fill="none" />
         <path d={`M ${-w * 0.28} ${-h + 7} L ${-w * 0.3} -2`} stroke="#ffffff" strokeWidth={0.9} opacity={0.5} />
         <path d={`M ${-w / 2} -2 L ${w / 2} -2`} stroke={O} strokeWidth={sw * 0.6} opacity={0.4} />
+      </g>
+    );
+  } else if (tur === "cay") {
+    // B19 (GENEL): ince belli çay bardağı (demli çay, tabaklı): sabah ikramı
+    g = (
+      <g>
+        <ellipse cx={0} cy={-0.3} rx={w * 0.85} ry={0.9} fill="#e8e4dc" stroke={O} strokeWidth={sw} />
+        <path d={`M ${-w / 2} ${-h} Q ${-w * 0.22} ${-h * 0.55} ${-w * 0.36} ${-h * 0.3} Q ${-w / 2} -1.2 ${-w * 0.3} -0.9 L ${w * 0.3} -0.9 Q ${w / 2} -1.2 ${w * 0.36} ${-h * 0.3} Q ${w * 0.22} ${-h * 0.55} ${w / 2} ${-h} Z`} fill="#a8360e" opacity={0.92} stroke={O} strokeWidth={sw} strokeLinejoin="round" />
+        <path d={`M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w * 0.47} ${-h + 1.1} L ${-w * 0.47} ${-h + 1.1} Z`} fill="#f2efe8" opacity={0.7} />
+        <path d={`M ${-w * 0.3} ${-h + 2} Q ${-w * 0.16} ${-h * 0.5} ${-w * 0.24} ${-h * 0.3}`} stroke="#ffffff" strokeWidth={0.8} opacity={0.55} fill="none" />
       </g>
     );
   } else if (tur === "cikolata") {

@@ -110,6 +110,9 @@ const kenar = (acik: number): [number, number] => {
 /** kapı boşluğunun ekran poligonu (Mert'i keserken: duvarın ardındaki kısım) */
 /** B10 P4: giriş kapısının cam boşluğu (dışarıdaki karakterleri kırpmak için) */
 export const yanGirisBosluk = (): P2[] => [yanP(5.4, 0, -2.7), yanP(5.4, 0, -1.1), yanP(5.4, 2.2, -1.1), yanP(5.4, 2.2, -2.7)];
+/** B19 (GENEL): kanadın o anki ekran poligonu (acik: p.depo değeri). Depodaki (Z > 1,92) karakter kapı boşluğuna kırpılırken
+ *  dışa açılan kanadın ARDINDA kalmalı (kullanıcı: "kapının arkasındaki cüce kapıdan görünüyor, wall hack"): maskeden çıkarılır. */
+export const yanKanatEkran = (acik: number): P2[] => { const [ex, ez] = kenar(acik); return [yanP(ex, 0, ez), yanP(DX2, 0, WZ), yanP(DX2, DH, WZ), yanP(ex, DH, ez)]; };
 export const yanKapiBosluk = (): P2[] => [yanP(DX1, 0, WZ), yanP(DX2, 0, WZ), yanP(DX2, DH, WZ), yanP(DX1, DH, WZ)];
 /** kapı kolu ekran noktası (kamera hedefi için) */
 export const YAN_KOL: P2 = yanP(DX1 + 0.1, 1.0, WZ);

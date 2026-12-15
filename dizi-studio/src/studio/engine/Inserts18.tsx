@@ -413,13 +413,13 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   if (p.eceGizle && aralik(p.eceGizle, tg)) eceQ = undefined;   // B10: tekme yakınında Ece'nin yerine ayrı çizilmiş bacak
   if (view === "kasa" && p.eceKasaAra && !aralik(p.eceKasaAra, tg)) eceQ = undefined;
   // B8 (yeni) P1 (opt-in): kasa görünümünde Ece'nin yerine ensesi/omzu (OTS); tezgah görünümünde Sabri'nin ensesi
-  const eceSirt = view === "kasa" && p.eceSirt && aralik(p.eceSirtAra ?? [[-99, 99]], tg) ? kf(p.eceSirt, tg, [200, 1250, 1]) : null;
+  const eceSirt = view === "kasa" && p.eceSirt && aralik(p.eceSirtAra ?? [[-1e9, 1e9]], tg) ? kf(p.eceSirt, tg, [200, 1250, 1]) : null;
   if (eceSirt) eceQ = undefined;
-  const sabriSirt = view === "tezgah" && p.sabriSirt && aralik(p.sabriSirtAra ?? [[-99, 99]], tg) ? kf(p.sabriSirt, tg, [950, 950, 1]) : null;
+  const sabriSirt = view === "tezgah" && p.sabriSirt && aralik(p.sabriSirtAra ?? [[-1e9, 1e9]], tg) ? kf(p.sabriSirt, tg, [950, 950, 1]) : null;
   const nahIleri = view === "nah" ? p.nahIleriIns ?? p.nahIleri ?? 0.55 : p.nahIleri ?? 0.55;
   if (eceQ && nahVar && view !== "nah") {
     const g = nahGeo(nahA, nahYer[0] + nahTit[0], nahYer[1] + nahTit[1], nahYer[2], nahIleri);
-    eceQ = { ...eceQ, elL: [[0, g.sagBilek[0], g.sagBilek[1]]], elR: [[0, g.solBilek[0], g.solBilek[1]]], elLara: [[-99, 99]], elRara: [[-99, 99]] };
+    eceQ = { ...eceQ, elL: [[0, g.sagBilek[0], g.sagBilek[1]]], elR: [[0, g.solBilek[0], g.solBilek[1]]], elLara: [[-1e9, 1e9]], elRara: [[-1e9, 1e9]] };
   }
   const nahEl = nahVar && view !== "nah" ? <SVG><NahEller a={nahA} x={nahYer[0]} y={nahYer[1]} s={nahYer[2]} ileri={nahIleri} darbe={darbe} titre={nahTit} /></SVG> : null;
   const ece = eceQ ? karakter(eceQ.id ?? "ece_sivil", eceQ, tg, f, fps, t0f) : null;

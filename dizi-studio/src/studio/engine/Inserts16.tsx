@@ -680,7 +680,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const son = bas + (cues.length ? cues[cues.length - 1].t + 0.3 : 0);
     if (tg >= bas && tg < son) speech = { cues, from: t0f + Math.round(bas * fps), t: tg - bas };   // ağız hikâye zamanından (bölünmüş vuruşlarda da doğru)
   }
-  const ozelL = !!q.elL && aralik(q.elLara ?? [[-99, 99]], tg), ozelR = !!q.elR && aralik(q.elRara ?? [[-99, 99]], tg);
+  const ozelL = !!q.elL && aralik(q.elLara ?? [[-1e9, 1e9]], tg), ozelR = !!q.elR && aralik(q.elRara ?? [[-1e9, 1e9]], tg);
   const kolL = kf(q.kolL, tg, [6, 0]), kolR = kf(q.kolR, tg, [6, 0]);
   const armL: ArmPose = { upper: kolL[0], fore: kolL[1] }, armR: ArmPose = { upper: kolR[0], fore: kolR[1] };
   const kolGizle = ozelL && ozelR ? "ikisi" : ozelL ? "l" : ozelR ? "r" : undefined;
@@ -736,7 +736,7 @@ export const karakter = (id: string, q: Prm | undefined, tg: number, f: number, 
     const ayn = side === "R";
     let H: V2;
     const kAci = side === "L" ? q.kolAciL : q.kolAciR;
-    if (kAci && aralik(q.kolAciAra ?? [[-99, 99]], tg)) {
+    if (kAci && aralik(q.kolAciAra ?? [[-1e9, 1e9]], tg)) {
       // B13 (MediaPipe): referans iskeletten kol açıları (ekran düzlemi, derece) + izdüşüm oranı; IK yok, dirsek gerçek yerinde
       const [a1, r1, a2, r2] = kfDuz(kAci, tg, [90, 1, 90, 1]);
       const u1 = (a1 * Math.PI) / 180, u2 = (a2 * Math.PI) / 180;
