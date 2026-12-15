@@ -444,6 +444,8 @@ export type Pose = {
   basParmak?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
   onluk?: number;
+  /** B20 (genel): oturuşta bacak bacak üstüne (1: sağ üstte, −1: sol üstte); önden oturuşun ayakta gibi okunmasını önler */
+  bacakUst?: number;
   /** bacakları çizme (yatakta, battaniye altında) */
   hideLegs?: boolean;
   /** bacak açıları (derece, kalçadan): [sol, sağ]; yerde dağınık yatış için */

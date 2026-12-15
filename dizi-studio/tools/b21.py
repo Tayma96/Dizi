@@ -44,22 +44,26 @@ def stil():
     # sağda koltukta Elif. Ampul kadrajın üst üçte birinde (çıplak, salınır); perdeden turuncu neon sızar.
     t0 = 0.0
     KURGU.append([t0, "s1"])
-    anW = (0.0, 3.0)
-    an = H.karakter("anne_elbise20", duygu=[[0, "korkmus"]], diz=[[0, 2]], govdeYon=[[0, 4]], bak=[[0, 0.0, -0.4, 0.0]], kirpmaz=[[0, 99]],
-                    tilt=[[0, -9]], tears=[[0, 0.7]], solgun=[[0, 0.6]], nefesKesik=[[0, 1]], goz=[[0, 0]],
-                    elL=[[0, -70, -330]], elR=[[0, 70, -330]], elPozL=[[0, "acik"]], elPozR=[[0, "acik"]])
+    # Kullanıcı (15 Aralık): Elif üçlü kanepenin ORTASINDA, kanepe Ece'ye (kapıya) dönük, patron edası. Üçgen kompozisyon:
+    # tepede ortada Elif (kanepe), önde ortada diz çökmüş anne, yanında böcek (ön bacağı annenin başında).
+    anW = (-0.36, 3.2)
+    an = H.karakter("anne_elbise20", duygu=[[0, "dehsetGercek"]], diz=[[0, 2]], govdeYon=[[0, 4]], bak=[[0, 0.0, -0.4, 0.0]], kirpmaz=[[0, 99]],
+                    tilt=[[0, 9]], solgun=[[0, 0.6]], nefesKesik=[[0, 1]], goz=[[0, 0]],
+                    elL=[[0, -60, -260]], elR=[[0, 60, -260]], elPozL=[[0, "acik"]], elPozR=[[0, "acik"]])
     KIS.append(kisi("AN1", "anne_elbise20", anW, an, boy=1.62, set="salonRuya"))
-    elW = (-1.02, 3.5)
-    el = H.karakter("kacan724", duygu=[[0, "soguk"]], otur=[[0, 99]], govdeYon=[[0, 40]], bak=[[0, 0.3, 0.1, 0.0]], kirpmaz=[[0, 99]],
-                    elR=[[0, 60, -500]], elPozR=[[0, "tut"]], tutR=[[0, "altinKalp"]], elL=[[0, -100, -460]])
-    KIS.append(kisi("EL1", "kacan724", elW, el, boy=1.66, set="salonRuya", taban=[[0, -0.27]]))
-    YAR.append({"ad": "BO1", "tur": "bocek", "w": [[0, -0.05, 3.5]], "boy": 2.15, "set": "salonRuya", "dEk": 0.05,
-                "q": {"acil": 1, "kanat": 0.3, "mand": 0.45, "egil": 0.5, "anten": 720, "antenSal": 1.1, "kalinti": 1, "salya": 1,
-                      "saldir": 0.8, "isik": 0.75, "nefes": 1.6},
+    elW = (0.12, 4.6)
+    el = H.karakter("kacan724", duygu=[[0, "alayci"]], otur=[[0, 99]], bacakUst=[[0, 1]], govdeYon=[[0, 28]], bak=[[0, -0.25, 0.05, 0.0]], kirpmaz=[[0, 99]],
+                    tilt=[[0, 4]], elR=[[0, 70, -430]], elPozR=[[0, "tut"]], tutR=[[0, "altinKalp"]], elL=[[0, -330, -612]], elPozL=[[0, "rahat"]])
+    KIS.append(kisi("EL1", "kacan724", elW, el, boy=1.66, set="salonRuya", taban=[[0, -0.23]]))
+    YAR.append({"ad": "BO1", "tur": "bocek", "w": [[0, -0.74, 3.62]], "boy": 1.85, "tutar": {"kisi": "AN1", "y": 1.19, "taraf": -1, "dx": 0.02}, "set": "salonRuya", "dEk": 0.05,
+                "q": {"acil": 1, "kanat": 0.3, "mand": 0.45, "egil": 0.55, "anten": 720, "antenSal": 1.1, "kalinti": 1, "salya": 1,
+                      "saldir": 0.85, "isik": 0.75, "nefes": 1.6},
                 "asili": [{"x": -150, "y": -610, "en": 70, "boy": 120, "renk": "#e8701a", "aci": 8}]})
-    kam = [0.02, 1.56, 0.35]
-    k1 = B(kam, [bas(anW, 0.9), (-0.05, 1.9, 3.5), bas(elW, 1.0)], fov=58, yuzY=900)
-    SET["salonRuya"] = {"ayar": {}}
+    kam = [0.05, 1.62, 0.25]
+    k1 = B(kam, [bas(elW, 1.3), (1.17, 0.3, 4.72), (-0.93, 0.3, 4.72), (0.1, 2.25, 2.7), (-0.2, 0.0, 2.2)], fov=62, yuzY=900)
+    SET["salonRuya"] = {"ayar": {"pencereler": [{"ad": "p", "duvar": "z2", "a": 0.25, "b": 1.95, "alt": 0.9, "ust": 2.2, "dis": "neon", "gunes": [-0.15, -0.35, -0.92], "gunesRenk": "#ff8a3a", "gunesGuc": 0.75, "perde": {"renk": "#7a3a2a", "acik": 0.18}, "cizgiYuzey": ["zemin"]}]}, "esyaYok": ["koltuk", "kanepe"], "esyaEk": [
+        {"ad": "kanepe3", "tur": "kanepe", "x": 0.12, "z": 4.72, "yon": 0, "renk": "#6a3a3a", "en": 2.1, "sirt": 1.12},
+        {"ad": "koltukYan", "tur": "koltuk", "x": -1.85, "z": 3.3, "yon": 60, "renk": "#4a5a3a"}]}
     PLAN["s1"] = {"set": "salonRuya", "kam": [[t0, *k1]], "elde": 0.5, "kisiler": ["AN1", "EL1", "BO1"], "vinyet": 0.62, "gren": 0.06}
 
     # ---------------------------------------------------------------- 2) P2 #2: uyanış, Oda 24 (gerçeklik: soğuk, doygunluğu düşük; panjur çizgileri)
@@ -135,10 +139,24 @@ def stil():
                            "ton": [{"renk": "#ffb060", "k": 0.32, "mod": "soft-light"}, {"renk": "#c89060", "k": 0.08, "mod": "color"}]},
                   "setFilmYok": True}
 
+    # ---------------------------------------------------------------- 7) P1 #5: anne yakın; pençe başının tepesinde (Ece'nin göz hizasından hafif aşağı bakış)
+    t0 = 12.0
+    KURGU.append([t0, "s7"])
+    k7 = B([-0.25, 1.4, 1.55], [bas(anW, 1.25), bas(anW, 0.55), (-0.74, 1.75, 3.62)], fov=44, yuzY=760)
+    PLAN["s7"] = {"set": "salonRuya", "kam": [[t0, *k7]], "elde": 0.3, "kisiler": ["AN1", "EL1", "BO1"], "vinyet": 0.6, "gren": 0.06,
+                  "kisiBlur": {"EL1": [[t0, 5]]}}
+
+    # ---------------------------------------------------------------- 8) P1 #6/#9: Elif orta plan, kanepenin ortasında, Ece'ye dönük (güç: hafif alt açı)
+    t0 = 14.0
+    KURGU.append([t0, "s8"])
+    k8 = B([0.2, 1.05, 2.3], [bas(elW, 1.45), bas(elW, 0.45), (-0.45, 0.9, 4.72), (0.69, 0.9, 4.72)], fov=56, yuzY=640)
+    PLAN["s8"] = {"set": "salonRuya", "kam": [[t0, *k8]], "elde": 0.2, "kisiler": ["AN1", "EL1", "BO1"], "vinyet": 0.55, "gren": 0.06,
+                  "kisiBlur": {"AN1": [[t0, 6]]}}
+
     SAHNE = {"kurgu": KURGU, "plan": PLAN, "set": "oda24", **SET, "kisiler": KIS, "yaratik": YAR}
     ins = {"kind": "sahne2d", "text": [json.dumps({**SAHNE, "t0": 0}, ensure_ascii=False, separators=(",", ":"))]}
     sah = {"id": "stil", "set": "market_kapi", "time": "gece", "title": "Stil kareleri", "transition": "kesme", "cast": {},
-           "music": {"name": "yok"}, "beats": [{"type": "insert", "dur": 12, **ins}]}
+           "music": {"name": "yok"}, "beats": [{"type": "insert", "dur": 16, **ins}]}
     ep = {"series": "724", "seriesTitle": "7/24", "episode": f"{EP}-stil", "episodeNo": 20, "title": "Bölüm 20 · stil", "endCard": False, "scenes": [sah]}
     json.dump(ep, open(f"{K}/public/episodes/{EP}-stil.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("yazıldı", f"{EP}-stil", {k: v["kam"][0][1:] for k, v in PLAN.items()})

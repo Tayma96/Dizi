@@ -444,7 +444,9 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       p.push(LKutu(c, L, -w2, w2, 0.1, 0.3, -D / 2, D / 2, { tum: R }, 1.6));
       const ns = e.tur === "kanepe" ? 3 : 1;
       for (let i = 0; i < ns; i++) { const sa = -w2 + kol + ((W - 2 * kol) * i) / ns, sb = -w2 + kol + ((W - 2 * kol) * (i + 1)) / ns; p.push(LKutu(c, L, sa + 0.005, sb - 0.005, 0.3, ot, -D / 2 + 0.02, D / 2 - 0.2, { tum: R, ust: R, on: R }, 1.6)); }
-      p.push(LKutu(c, L, -w2, w2, 0.3, 0.92, D / 2 - 0.2, D / 2, { tum: R }, 1.6));
+      const sH = (e.sirt as number | undefined) ?? 0.92;   // B20 (genel): sırt yüksekliği (eski tip yüksek arkalıklı kanepe ~1,15)
+      p.push(LKutu(c, L, -w2, w2, 0.3, sH, D / 2 - 0.2, D / 2, { tum: R }, 1.6));
+      if (sH > 1.0) for (let i = 0; i < ns; i++) { const sa = -w2 + kol + ((W - 2 * kol) * i) / ns, sb = -w2 + kol + ((W - 2 * kol) * (i + 1)) / ns; p.push(LKutu(c, L, sa + 0.02, sb - 0.02, ot + 0.04, sH - 0.06, D / 2 - 0.3, D / 2 - 0.2, { tum: R, on: R }, 1.3)); }
       if (e.minder) p.push(LKutu(c, L, w2 - kol - 0.36, w2 - kol - 0.04, ot, ot + 0.32, D / 2 - 0.32, D / 2 - 0.22, { tum: e.minder }, 1.4));
       // kollar ayrı nesne: kameraya yakın kol, koltukta oturan kişinin ÖNÜNDE kalır (derinlik sırası)
       const out: Nesne2D[] = [{ d: Math.max(...[[-w2, D / 2], [w2, D / 2]].map(([a2, b2]) => c.d(...L.P(a2, 0.6, b2)))) + (e.dEk ?? 0), n: parcaSirala(p), ad: e.ad }];

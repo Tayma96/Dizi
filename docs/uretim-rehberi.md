@@ -496,4 +496,7 @@ Hepsi `sahne2d` içinde, bölümden bağımsız ve parametreli. Bölüme özel o
 - **`engine/esyaHastane.tsx`** (el eşyası, `tutR/tutL`): yuzluk, yuzluk2 (özgün tasarım iki 100 TL), yuzlukKatli, ilacKutu, dosya, resimDefteri, resimDefteriAcik, brosurEl, altinKalp, celikKap.
 - **sahne2d**: `p.yaratik [{ad, tur:"bocek", w, boy, taban, q (DevBocek alanları), asili [...]}]` (B5 dev hamamböceği dünyada, kişilerle aynı derinlik sırasında); `pl.setP` (plan başına set ayarı), `pl.film`, `pl.ton`.
 - **Rig**: `look.yelek`, `look.yelekEski` (önü açık iş yeleği, reflektör şerit, isimlik); hasta önlüğü otururken kucağa düşer.
+- **Rig (B20, genel):** `pose.bacakUst` ±1 (q.bacakUst `[[t,±1]]`): önden bacak bacak üstüne oturuş. `otur` iken otomatik oturma teması gölgesi ve kucağa yayılan kısa etek; uzun `dress` ile `diz` çökünce etek yere yayılır.
+- **Yaratık tutma (B20, genel):** `yaratik.tutar {kisi, y (m), taraf ±1, dx?, dz?, sik?}`: böceğin o taraftaki ön bacağı IK ile kişinin başına uzanır, kancalar saça gömülür; bacak kişinin önünde ayrı katman (`BocekPence`, `DevBocek.onGizle`).
+- **Kanepe/koltuk `sirt`** (m, varsayılan 0,92): yüksek arkalık (+ sırt minderleri).
 - **Kadro** (`cast.json`): ece_hasta20, ece_hasta20_yelek, ece_cocuk20, anne_elbise20, sabri_yasli20, deniz_dr20, meric_dr20, bahcivan20, hemsire20, yasli_hasta20, mert_hasta20, vezne20.

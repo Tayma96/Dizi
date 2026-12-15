@@ -14,7 +14,7 @@
  *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
  *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
  *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
- *   yaratik?: [{ ad, tur: "bocek", w [[T,x,z]], boy (m), taban?, gor?, set?, dEk?, ayna?, tOfs?, q: { DevBocek alanları; sayı ya da [[T,v]] },
+ *   yaratik?: [{ ad, tur: "bocek", w [[T,x,z]], boy (m), taban?, gor?, set?, dEk?, ayna?, tOfs?, tutar? {kisi, y, taraf, dx?, dz?, sik?}, q: { DevBocek alanları; sayı ya da [[T,v]] },
  *              asili?: [{ x, y, en, boy, renk, aci? }] (yerel birimde gövdeye asılı yırtık kumaş: B5 böceğinde Sabri'nin yelek yırtığı) }]
  *   B20 plan ekleri: film? (CSS; setin film tonunu ezer), esles? (engine/esles2d: eşleşen kare / bölünmüş ekran), cctv? (güvenlik kamerası)
  * }
@@ -33,7 +33,7 @@ import { bahce2d } from "../sets/bahce2d";
 import { KumSizinti } from "./kum";
 import { EkranSise, EkranAnahtarlik } from "./esya2d";
 import { EslesKatman, CctvKatman, CCTV_FILTRE, eslesSahneStil, type EslesGirdi } from "./esles2d";
-import { DevBocek } from "./bocek";
+import { DevBocek, BocekPence } from "./bocek";
 
 export type Insert28Kind = "sahne2d";
 export const INSERT28_KINDS: Insert28Kind[] = ["sahne2d"];
@@ -209,11 +209,36 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
       const zig = Array.from({ length: 6 }).map((_, j) => `L ${(-en / 2 + (en * (5 - j)) / 5).toFixed(1)} ${(by - (j % 2) * by * 0.22 - random(`as${i}${j}`) * by * 0.12).toFixed(1)}`).join(" ");
       return <g key={i} transform={`translate(${u.x} ${u.y}) rotate(${sal.toFixed(2)})`}><path d={`M ${-en / 2} 0 L ${en / 2} 0 ${zig} Z`} fill={(u.renk as string) ?? "#e8701a"} stroke="#1a120c" strokeWidth={4} strokeLinejoin="round" opacity={0.95} /><path d={`M ${-en / 2 + 6} ${by * 0.45} L ${en / 2 - 6} ${by * 0.45}`} stroke="#c8ccd0" strokeWidth={by * 0.1} opacity={0.75} /></g>;
     });
+    // B20 (genel): tutar {kisi, y (m, tutulan yükseklik), taraf ±1 (böceğin sağ/sol ön bacağı), dx?, dz?}: ön bacak kişinin başına uzanır;
+    // bacak ayrı katman olarak kişinin önünde çizilir (böcek kişinin arkasında dursa da pençe başın ÜSTÜNDE görünür).
+    const tutar = y.tutar as Prm | undefined;
+    const ay = y.ayna ? -1 : 1;
+    if (tutar) {
+      const hk = ((p.kisiler as Prm[] | undefined) ?? []).find((k) => k.ad === tutar.kisi);
+      if (hk) {
+        const hw = kfL(hk.w, T, [0, 0]) as V2;
+        const hx = hw[0] + ((tutar.dx as number) ?? 0), hz = hw[1] + ((tutar.dz as number) ?? 0);
+        const hp = c.p(hx, (tutar.y as number) ?? 1.0, hz);
+        const side = ((tutar.taraf as number) ?? 1) > 0 ? 1 : -1;
+        q.onGizle = side;
+        const loc: [number, number] = [(hp[0] - a[0]) / (ay * sc), (hp[1] - a[1]) / sc];
+        ogeler.push({
+          d: c.d(hx, 1.0, hz) - 0.03,
+          n: (
+            <Tam key={`yp${y.ad}`}>
+              <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${(ay * sc).toFixed(4)} ${sc.toFixed(4)})`}>
+                <BocekPence side={side as 1 | -1} hedef={loc} t={T + ((y.tOfs as number) ?? 0)} uid={`y${y.ad}`} parlak={(q.parlak as number) ?? 1} sik={(tutar.sik as number) ?? 1} />
+              </g>
+            </Tam>
+          ),
+        });
+      }
+    }
     ogeler.push({
       d: c.d(w[0], 1.0, w[1]) + ((y.dEk as number) ?? 0),
       n: (
         <Tam key={`y${y.ad}`}>
-          <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${((y.ayna ? -1 : 1) * sc).toFixed(4)} ${sc.toFixed(4)})`}>
+          <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${(ay * sc).toFixed(4)} ${sc.toFixed(4)})`}>
             <DevBocek t={T + ((y.tOfs as number) ?? 0)} {...q} uid={`y${y.ad}`} />
             {asili}
           </g>

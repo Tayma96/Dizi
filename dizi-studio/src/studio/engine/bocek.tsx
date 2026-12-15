@@ -344,6 +344,8 @@ export type BocekProps = {
   kalkan?: number;
   /** anten kıvrımı (büyük = geriye/yana yatık; kükremede) */
   antenBuk?: number;
+  /** B20 (genel): bu taraftaki ön bacağı çizme (BocekPence ile ayrı katmanda, tutulan kişinin önünde çizilir) */
+  onGizle?: number;
 };
 
 
@@ -382,7 +384,7 @@ export const PronotumSiper: React.FC<PrProps> = ({ uid, egil = 0, kk = 1, parlak
 };
 
 /** Ayakta dev hamamböceği. Yerel: ayaklar y=0, pronotum tepesi ~ -1010. */
-export const DevBocek: React.FC<BocekProps> = ({ t, acil = 1, kanat = 0.4, mand = 0.2, egim = 0, egil = 0, anten = 700, antenSal = 1, parlak = 1, salya = 0.6, isik = 1, kalinti = 0, nefes = 1, uid, basYok, saldir = 0, kalkan = 1, antenBuk = 40 }) => {
+export const DevBocek: React.FC<BocekProps> = ({ t, acil = 1, kanat = 0.4, mand = 0.2, egim = 0, egil = 0, anten = 700, antenSal = 1, parlak = 1, salya = 0.6, isik = 1, kalinti = 0, nefes = 1, uid, basYok, saldir = 0, kalkan = 1, antenBuk = 40, onGizle = 0 }) => {
   const kk = clamp01(kalkan);
   const a = clamp01(acil);
   const br = 1 + 0.02 * Math.sin(t * 2.6) * nefes;
@@ -454,8 +456,8 @@ export const DevBocek: React.FC<BocekProps> = ({ t, acil = 1, kanat = 0.4, mand 
         </g>
       ))}
       {/* ön bacaklar */}
-      <Bacak {...L.on} L1={220} L2={210} L3={80} w={1} yon={-1} parlak={parlak} uid={`${uid}lf`} />
-      <Bacak {...R.on} L1={220} L2={210} L3={80} w={1} yon={1} parlak={parlak} uid={`${uid}rf`} />
+      {onGizle === -1 ? null : <Bacak {...L.on} L1={220} L2={210} L3={80} w={1} yon={-1} parlak={parlak} uid={`${uid}lf`} />}
+      {onGizle === 1 ? null : <Bacak {...R.on} L1={220} L2={210} L3={80} w={1} yon={1} parlak={parlak} uid={`${uid}rf`} />}
       {kalK > 0 ? (
         <g opacity={kalK}>
           {[R.on, L.on].map((lg, i) => {
@@ -477,6 +479,45 @@ export const DevBocek: React.FC<BocekProps> = ({ t, acil = 1, kanat = 0.4, mand 
         </g>
       )}
       <PronotumSiper uid={uid} egil={egil} kk={kk} parlak={parlak} isik={isik} />
+    </g>
+  );
+};
+
+/** B20 (genel): dev böceğin ön bacağı bir hedefe uzanıp tutar (ör. rehinenin başı). Hedef böceğin yerel biriminde (DevBocek ile aynı
+ *  dönüşüm). İki kemikli IK: diz yukarıda (yırtıcı duruşu), pençe (tarsus) hedefe aşağıdan-içe basar; t ile hafif sıkma titremesi.
+ *  DevBocek'te aynı taraf onGizle ile kapatılır; bu katman tutulan kişinin ÖNÜNDE çizilir (sahne2d yaratik.tutar). */
+export const BocekPence: React.FC<{ side: 1 | -1; hedef: V; t: number; parlak?: number; uid: string; sik?: number }> = ({ side, hedef, t, parlak = 1, uid, sik = 1 }) => {
+  const L1 = 220, L2 = 210, L3 = 80;
+  const base: V = [side * 80, -700];
+  const tit = Math.sin(t * 23) * 2.2 * sik + Math.sin(t * 2.1) * 4;
+  const a3 = 90 - side * 12 + tit * 0.5;   // pençe aşağı, hafif içe: başın tepesine basar
+  const an: V = [hedef[0] - Math.cos(a3 * D2R) * L3, hedef[1] - Math.sin(a3 * D2R) * L3 + tit * 0.3];
+  let dx = an[0] - base[0], dy = an[1] - base[1];
+  let d = Math.hypot(dx, dy) || 1;
+  const dMax = (L1 + L2) * 0.995;
+  if (d > dMax) { dx *= dMax / d; dy *= dMax / d; d = dMax; }
+  const ang = Math.atan2(dy, dx) / D2R;
+  const cosB = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+  const b = Math.acos(cosB) / D2R;
+  // diz yukarıda: iki çözümden dizi daha yukarıda (küçük y) olanı
+  const c1 = ang - b, c2 = ang + b;
+  const k1 = pol(base, c1, L1), k2 = pol(base, c2, L1);
+  const a1 = k1[1] < k2[1] ? c1 : c2;
+  const knee = pol(base, a1, L1);
+  const ank: V = [base[0] + dx, base[1] + dy];
+  const a2 = Math.atan2(ank[1] - knee[1], ank[0] - knee[0]) / D2R;
+  // pençe ucu: saça gömülen üç kanca (iki yana ve öne kıvrık) + bastırdığı yerde saç çöküntüsü gölgesi
+  const tp = pol(ank, a3, L3);
+  const kanca = [-1, 0, 1].map((j) => {
+    const yx = j * 26 - side * 6, ux = tp[0] + yx * 0.35, uy = tp[1] - 6;
+    return `M ${(ux).toFixed(1)} ${(uy).toFixed(1)} Q ${(ux + yx * 0.9).toFixed(1)} ${(uy + 14).toFixed(1)} ${(ux + yx * 0.8 + j * 4).toFixed(1)} ${(uy + 34 - Math.abs(j) * 6).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <g>
+      <ellipse cx={tp[0]} cy={tp[1] + 12} rx={46} ry={12} fill="#000" opacity={0.28} />
+      <Bacak base={base} a1={a1} L1={L1} a2={a2} L2={L2} a3={a3} L3={L3} w={1} yon={side} parlak={parlak} uid={`${uid}p${side}`} />
+      <path d={kanca} stroke={K.out} strokeWidth={13} fill="none" strokeLinecap="round" />
+      <path d={kanca} stroke="#3a1a0a" strokeWidth={7} fill="none" strokeLinecap="round" />
     </g>
   );
 };

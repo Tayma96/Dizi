@@ -26,14 +26,14 @@ Stil kareleri: `raporlar/b20-stil-kontak.png` (6 kare: P1 salon, P2 uyanış, P3
 **Ölçek ritmi:** aynı ölçek art arda en çok 3. Gerçeklikte yakın plan cimri kullanılır: P2 #2, P3 kırılma, P5 "Ece buldu", P6 #4 ve #7. Mert anında yakın YOK (yüz orta-yakın, kapı ışığı geniş).
 
 ## 1. P1 · Rüya (0:00–0:36)
-Set `salonRuya` (fakir ev salonu, çocuk göz hizası, 1.1 m). Kostüm: Ece `ece724` (dizi görünümü, pijama + yalın ayak), anne `anne_elbise20`, Elif `kacan724` (kırmızı elbise, altın kalp `altinKalp`), böcek `yaratik tur:bocek` (B5 DevBocek; kabukta `asili`: turuncu yelek yırtığı + deri parçaları).
+Set `salonRuya` (fakir ev salonu, çocuk göz hizası, 1.1 m). Kostüm: Ece `ece724` (dizi görünümü, pijama + yalın ayak), anne `anne_elbise20`, Elif `kacan724` (kırmızı elbise, altın kalp `altinKalp`; **kullanıcı düzeltmesi: yüksek arkalıklı üçlü kanepenin ORTASINDA, kanepe Ece'ye (kapıya) dönük, bacak bacak üstüne, sol kol arkalığa yaslı, patron edası**; kanepe `kanepe3` x 0,12 z 4,72 sirt 1,12; anne önde sağda diz çökmüş (−0,36; 3,2), böcek annenin arkasında (−0,74; 3,62), pençesi annenin başının tepesinde `tutar`), böcek `yaratik tur:bocek` (B5 DevBocek; kabukta `asili`: turuncu yelek yırtığı + deri parçaları).
 
 | # | Ölçek / açı | Kamera hareketi (neden) | Işık | Oyunculuk / poz | Geçiş |
 |---|---|---|---|---|---|
 | 1 | siyah | — | — | ninni 1 sn → çığlık (ses) | kesme |
 | 2 | geniş, tam üst (90°) | sabit → Ece sıçrayınca 4 kare sarsıntı (şok) | kapı altından turuncu neon çizgisi (senarist B seçeneği) tek ışık | yorgan bacağa dolanır, tökezler (`yat`→`dogrul`, `diz` 1 anlık) | çarpma kesme |
 | 3 | orta, arkadan takip, alçak (0.9 m) | öncü takip, kamera Ece'nin sırtında koşar (kaçış) | koridor karanlık; uçta salon ampulü hedef ışık | aile fotoğrafı duvarda yana kayar (`foto` aci anahtarı) | kapı eşiğinden FPS'ye |
-| 4 | **FPS** geniş, çocuk göz hizası 1.1 m, fov 58 | yavaş ileri itme + elde 0.5 (nefes); devrik bardaktan sehpaya → anneye → böceğe → Elif'e pan ifşa | ampul anahtar (üstten, sert gölge), neon dolgu sağdan, böceğin kabuğunda ampul yansıması | anne diz çökmüş (`diz` 2), gözyaşı, `kirpmaz`; pençe saçında (`saldir` 0.8); Elif bacak bacak üstüne, kalbi çevirir | — |
+| 4 | **FPS** geniş, çocuk göz hizası 1.1 m, fov 58 | yavaş ileri itme + elde 0.5 (nefes); devrik bardaktan sehpaya → anneye → böceğe → Elif'e pan ifşa | ampul anahtar (üstten, sert gölge), neon dolgu sağdan, böceğin kabuğunda ampul yansıması | anne diz çökmüş (`diz` 2, etek yere yayılır), `dehsetGercek`, `kirpmaz` (gözyaşı izi YOK); pençe başının tepesinde (`tutar`); Elif kanepe ortasında bacak bacak üstüne, kolu arkalıkta, kalbi çevirir | — |
 | 5 | yakın, alt açı (anne gözünden yukarı değil: Ece'den aşağı bakış ters açısı) | çok yavaş yaklaş (gerilim) | ampul tepeden: göz çukurları gölgede, gözyaşı parlar | bitkin, göz Ece'de; dudak titrer | kesme |
 | 6 | orta-yakın, hafif alt (güç) | sabit | neon kenar ışığı yüzün yarısını turuncu çizer | kalbi avucuna kapatır | kesme |
 | 7 | yakın, alçak açı | antenler Ece'ye döner, kamera 2° roll | kabuk yansıması | kükreme: çene açılır (`acik`) | kesme |
