@@ -462,3 +462,5 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - **Yerde yatan için yakın**: eğik kamera yorgan/yastık katmanının altında kalabilir; tam üstten (pitch −90) dar açı kullan.
 - **Hareket üstünde kesme**: oturma/çökme gibi poz atlamaları geniş planda bulanık başlar, yakına hareketin ortasında kesilir.
 - **Süre tavanı**: konuşma bölümün ~%80'i; kısaltma görsel çekim çıkarmakla değil satır arası boşluklarla olur (çekim çıkarınca süre değişmez, V.O. sürer).
+
+- **Kamera yanındaki kişi kareyi karartır (B20 P2):** plan `kisiler` listesinde kadraj dışında ama kameranın yanında/arkasında duran biri (derinlik ~0) dev ölçekte çizilir; üstüne `kisiBlur` binince tüm kare siyaha döner. Motor artık derinliği 0,3 m'den küçük kişiyi eliyor (`sahne2d.tsx`); yine de görünmeyen kişiyi plan `kisiler` listesine koyma.

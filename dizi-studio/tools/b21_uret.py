@@ -428,8 +428,8 @@ def p2():
     H.dinle(e, [(D01, P.ve("D01"))], tohum=21, bas=False)
     # omuz üstü (Deniz'in omzu flu) -> Ece; karşı çekim: Ece'nin omzu üstünden Deniz
     k4 = B([0.5, 1.45, 3.15], [bas(eW, 1.25)], fov=44, yuzY=700)
-    P.plan(t, "s4", "oda24", [[t, *k4], [D01, *B([0.45, 1.45, 3.15], [bas(eW, 1.25)], fov=41, yuzY=700)]], kisiler=["E", "D", "M"], elde=0.2,
-           kisiBlur={"D": [[t, 6]], "M": [[t, 7]]}, **S)
+    P.plan(t, "s4", "oda24", [[t, *k4], [D01, *B([0.45, 1.45, 3.15], [bas(eW, 1.25)], fov=41, yuzY=700)]], kisiler=["E", "D"], elde=0.2,
+           kisiBlur={"D": [[t, 6]]}, **S)
     k4b = B([-1.25, 1.45, 1.9], [bas(dO, 1.4)], fov=38, yuzY=700)
     P.plan(D01 - 0.05, "s4b", "oda24", [[D01 - 0.05, *k4b], [P.ve("D01") + 0.3, *B([-1.25, 1.45, 1.95], [bas(dO, 1.4)], fov=35, yuzY=700)]], kisiler=["E", "D"], elde=0.2,
            kisiBlur={"E": [[D01, 7]]}, **S)
