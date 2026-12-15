@@ -242,6 +242,41 @@ export const DepoCanavar: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
     });
     // kasadan dökülen sıva tozu (çatlak büyürken)
   }
+  // B19 (GENEL) damar: p.canavar.damar 0..1 — delikten zemine, duvara, tavana yayılan kara, dallanan, nabız atan damarlar
+  // (dünya yüzeylerinde; yayılma sırasında kökler gecikmeli başlar; kalınlık m cinsinden, perspektifle incelir)
+  const dam = v("damar");
+  if (dam > 0.005) {
+    type Yz = "zemin" | "duvar" | "tavan";
+    const W3 = (yz: Yz, a: number, b: number): [number, number, number] => (yz === "zemin" ? [a, 0.004, b] : yz === "tavan" ? [a, 2.975, b] : [a, b, ZW - 0.002]);
+    const icinde = (yz: Yz, a: number, b: number) => (yz === "duvar" ? a > -2.6 && a < 4.6 && b > 0.01 && b < 2.97 : a > -2.6 && a < 6.6 && b > -3.3 && b < WZ);
+    const seg: React.ReactNode[] = [], parl: React.ReactNode[] = [];
+    const dal = (yz: Yz, a0: number, b0: number, ang0: number, uz: number, sev: number, id: number, gec: number) => {
+      const n = 14;
+      const ilerle = Math.max(0, Math.min(1, (dam - gec) / Math.max(0.05, 1 - gec)));
+      const m = Math.floor(n * ilerle + 1e-6);
+      let a = a0, b = b0, ang = ang0;
+      for (let j = 0; j < m; j++) {
+        ang += (hs(id * 17 + j) - 0.5) * 0.7;
+        const a1 = a + Math.cos(ang) * (uz / n), b1 = b + Math.sin(ang) * (uz / n);
+        if (!icinde(yz, a1, b1)) break;
+        const [X0, Y0, Z0] = W3(yz, a, b), [X1, Y1, Z1] = W3(yz, a1, b1);
+        if (yanD(X0, Z0, Y0) > 0.3 && yanD(X1, Z1, Y1) > 0.3) {
+          const [x0, y0] = yanP(X0, Y0, Z0), [x1, y1] = yanP(X1, Y1, Z1);
+          const wm = (0.11 - 0.035 * sev) * (1 - 0.75 * (j / n)) * (0.92 + 0.12 * Math.sin(tg * 7 - j * 0.8 + id));
+          const w = Math.max(1.2, pxm(X0, Y0, Z0) * wm);
+          seg.push(<line key={`d${id}_${j}`} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#0a080c" strokeWidth={w} strokeLinecap="round" />);
+          if (sev === 0) parl.push(<line key={`dp${id}_${j}`} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#4a3a58" strokeOpacity={0.35 + 0.25 * Math.sin(tg * 5 - j * 0.9)} strokeWidth={w * 0.22} strokeLinecap="round" />);
+        }
+        if (sev < 2 && (j === 4 || j === 9) && hs(id * 5 + j) > 0.3) dal(yz, a1, b1, ang + (hs(id + j * 3) > 0.5 ? 0.9 : -0.9), uz * 0.5, sev + 1, id * 4 + j + 1, Math.min(0.95, gec + (j / n) * 0.5));
+        a = a1; b = b1;
+      }
+    };
+    const xm = (DX1 + DX2) / 2;
+    for (let k = 0; k < 9; k++) dal("zemin", xm + (k - 4) * 0.22, WZ - 0.03, -Math.PI / 2 + (k - 4) * 0.28, 7.5, 0, 100 + k, 0.12 * hs(k + 3));
+    for (let k = 0; k < 6; k++) dal("duvar", k < 3 ? hL : hR, 0.4 + k % 3 * 0.8, k < 3 ? Math.PI + (k - 1) * 0.35 : (k - 4) * 0.35, 4.2, 0, 200 + k, 0.1 + 0.1 * hs(k + 9));
+    for (let k = 0; k < 6; k++) dal("tavan", xm + (k - 2.5) * 0.35, WZ - 0.03, -Math.PI / 2 + (k - 2.5) * 0.3, 7.0, 0, 300 + k, 0.25 + 0.1 * hs(k + 21));
+    out.push(<g key="damar">{seg}{parl}</g>);
+  }
   if (yik > 0.005) {
     // pürüzlü delik (kapkara) + kırık kenarda açık renk sıva ve tuğla dişleri
     const kenar: [number, number][] = [];
@@ -335,4 +370,32 @@ export const DevEl: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
       </g>
     </g>
   );
+};
+
+
+/** B19 (GENEL): her yerde açılan gözler (ışık katmanının ÜSTÜNDE, karanlıkta parlar).
+ *  p.canavar.gozler = [[t0, X, Y, Z, r_m, yuzey]] yuzey 0 = duvar/dik (yatay göz), 1 = tavan/zemin (perspektifle basık).
+ *  Göz t0'da 0,35 sn'de açılır; kendi ritminde kırpar; p.canavar.gozKapa [[t,v]] 1 = hepsi birden kapanır. Dikey yarık göz bebeği. */
+export const CanavarGozler: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const cv = p.canavar as Prm | undefined;
+  const g = cv?.gozler as number[][] | undefined;
+  if (!g?.length) return null;
+  const kapa = cv?.gozKapa ? kfS(cv.gozKapa, tg, [0])[0] : 0;
+  const out: React.ReactNode[] = [];
+  g.forEach(([t0, X, Y, Z, r, yz], i) => {
+    if (tg < t0 || yanD(X, Z, Y) < 0.3) return;
+    let ac = Math.min(1, (tg - t0) / 0.35);
+    ac = ac * ac * (3 - 2 * ac);
+    const per = 2.6 + 2.2 * hs(i * 7 + 1), ph = (tg - t0 + hs(i * 3) * per) % per;
+    if (ph < 0.14) ac *= Math.abs(ph - 0.07) / 0.07;                    // kırpma
+    ac *= 1 - kapa;
+    if (ac < 0.02) return;
+    const [x, y] = yanP(X, Y, Z);
+    const R = Math.max(2.5, pxm(X, Y, Z) * r);
+    const ry = R * (yz ? 0.45 : 0.62) * ac;
+    out.push(<ellipse key={`h${i}`} cx={x} cy={y} rx={R * 2.6} ry={R * 1.6 * ac + 1} fill="#e8e0b0" opacity={0.1 * ac} />);
+    out.push(<ellipse key={`g${i}`} cx={x} cy={y} rx={R} ry={ry} fill="#efe8c2" opacity={0.92} />);
+    out.push(<ellipse key={`b${i}`} cx={x + R * 0.08 * Math.sin(tg * 0.7 + i)} cy={y} rx={R * 0.16} ry={Math.max(0.5, ry * 0.9)} fill="#0b0a08" />);
+  });
+  return <g>{out}</g>;
 };

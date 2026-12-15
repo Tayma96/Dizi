@@ -166,3 +166,12 @@ Kullanıcı: "Lider cüce Mert'in içinde değil mi? Yarıda kesme, iyice kaosa 
 - Tek floresan cızırdar; delikte iri gözler açılıp kırpar; siyah; iki dev adım.
 - Maske ayrı uçmaz (kopan baş gibi okunur, platform riski).
 - Motor (genel modüller): `DepoCanavar.yik` (yırtılan duvar), `DevEl` (dev el + kol), uçan `moloz/tavan/cam` + URUN_BOY ürünleri, cüce dönüş açısı (`w[8]`), lider namlu alevi (`ates`).
+
+### 724-20d (15 Aralık 2026, ~22,6 sn; kullanıcı kurguda 724-20c'nin sonuna ekler)
+Kullanıcı: "Devam ettir, canavar tüm marketi ele geçirsin." Hepsi [D]:
+- Siyahta üçüncü, en büyük adım; acil ışığı yanar.
+- Delikten kara damarlar zemine, duvara, tavana, sigara rafına yayılır; raflardan ürün düşer; ışıklar tek tek söner.
+- Lider yerden doğrulur, etrafına bakar, ayağına damar ulaşır; yüzüstü çekilir, tezgâhın önünden dolaşıp deliğe sürüklenir: "Nein! Nein, nein, neiiin!" (v4, 34 kredi). Deliğe girince çığlık kesilir; bir saniye sonra külahı delikten geri tükürülür.
+- Tam istila: gözler delikte, duvarda, tavanda açılır; iki cüce sırtı giriş camına yapışık, zıplar, kapı açılmaz.
+- Giriş üstündeki 12:41 saatinin çevresinde gözler açılır; ışık söner; karanlıkta onlarca göz; hepsi aynı anda kapanır; delikte tek dev göz çifti; siyah, son gümleme.
+- Motor (genel): `DepoCanavar.damar` (yayılan, nabız atan damarlar; zemin/duvar/tavan), `CanavarGozler` (ışık katmanının üstünde parlayan gözler, `gozler`, `gozKapa`).

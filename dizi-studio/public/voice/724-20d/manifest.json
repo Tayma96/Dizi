@@ -1,0 +1,35 @@
+{
+ "m1_05": {
+  "file": "voice/724-20/NN.mp3",
+  "duration": 3.082,
+  "words": [
+   {
+    "w": "Nein!",
+    "start": 0.24,
+    "end": 0.84
+   },
+   {
+    "w": "Nein,",
+    "start": 1.04,
+    "end": 1.48
+   },
+   {
+    "w": "nein,",
+    "start": 1.52,
+    "end": 1.88
+   },
+   {
+    "w": "neiiin!",
+    "start": 1.92,
+    "end": 3.04
+   },
+   {
+    "w": "(Hayır!)",
+    "start": 1.92,
+    "end": 3.04
+   }
+  ],
+  "mouth": [],
+  "text": "Nein! Nein, nein, neiiin! (Hayır!)"
+ }
+}

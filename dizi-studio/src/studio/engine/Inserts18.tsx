@@ -30,7 +30,7 @@ import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
-import { cuceDugumler, DepoCanavar, DevEl, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
+import { CanavarGozler, cuceDugumler, DepoCanavar, DevEl, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
 import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
@@ -977,6 +977,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             <rect x={-600} y={-400} width={2280} height={2720} fill="#5a6488" opacity={Math.min(0.85, karart * 1.1 + (view === "kagit" ? 0.18 * lmb : view === "kasa" ? 0.22 * lmb : 0.1 * lmb))} />
           </SVG>
         ) : null}
+        {/* B19 (genel): canavar gözleri karanlıkta parlar (ışık katmanının üstünde) */}
+        {view === "yan" && (p.canavar as Prm | undefined)?.gozler ? <SVG><CanavarGozler p={p} tg={tg} /></SVG> : null}
         {lmb > 0.01 && view === "kasa" ? (
           <SVG blend="multiply">
             <defs>
