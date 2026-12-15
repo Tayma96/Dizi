@@ -19,184 +19,152 @@ Bana şimdi bir metin editörü ve senarist olacak bir alt ajan çıkar, bu konu
 
 
 ## Durum
-- Senarist alt ajanı v1 raporunu yazdı (git geçmişinde, commit "B20 final: senarist raporu"). Kullanıcı v1'i eksik buldu ("1–19'u incelememiş, sadece 19'a gönderme yapmış gibi"). Ana oturum B1–B19 metinlerinin tamamını okuyup **v2**'yi yazdı (aşağıda). v1'in güçlü fikirleri korundu.
-- **Kullanıcı kararları (15 Aralık 2026):**
-  1. Rüyadaki hamamböceği = **B5'te Sabri'den dönüşen dev hamamböceği**.
-  2. v1'deki kök anı ("annesi çağırdı, Ece gitmedi") **çok ağır → çıkarıldı.** Geçmiş, **Deniz'in anlatıcı sesiyle** (V.O.) duyulur ve canlandırılır; her canlandırma bitince kamera **Meriç'e anlatmaya devam eden Deniz'e döner** ("işte Ece böyle böyle...").
-  3. Son: kullanıcı henüz seçmedi (A / B / C aşağıda).
-  4. **Süre en fazla 3:30.**
-  5. Berkay = Ece'nin yatış formunu imzalatan sosyal hizmet uzmanı (onaylandı).
-- Kalite: "Bu bölümde kaliteden taviz vermeyin, son bölüm olacak."
+- v1 (alt ajan) ve v2 (ana oturum) git geçmişinde. Kullanıcı v2'den sonra: **"Daha çok çalış senaryo üstünde, anlaşılır ve sıkıcı olmayan bir senaryo lazım. En son 5–10 saniyeyi de korkunç bitirelim finalde."** → **v3** (aşağıda).
+- **Kullanıcı kararları (15 Aralık 2026):** rüyadaki canavar = B5'te Sabri'den dönüşen dev hamamböceği · v1'deki kök anı çıkarıldı · geçmiş Deniz'in anlatıcı sesiyle canlandırılır, her canlandırmadan sonra kamera Meriç'e anlatan Deniz'e döner · süre en fazla 3:30 · Berkay = yatış formunu imzalatan sosyal hizmet uzmanı · son 5–10 sn korku · kalite: "Bu bölümde kaliteden taviz vermeyin, son bölüm olacak."
 
 ---
 
-## Senarist raporu v2 (ana oturum, 15 Aralık 2026)
+## Senaryo v3 (ana oturum, 15 Aralık 2026). Kullanıcı metni aynen; eklenen her şey [D]
 
-**Bölümün tek cümlesi [D]:** 19 bölüm boyunca izlediğimiz "7/24", annesini parasızlıktan kaybetmiş, babası evde olduğu hâlde hep yok olan bir kızın, akıl hastanesindeki her gecesini **babasının kovulduğu markete** çevirmesidir. Orada kurallar vardır, para hep vardır, babası "patron"dur ve sabah 07:30'da her canavar toz olur.
+### v2'den farkı: üç sorun, üç çözüm
+1. **Anlaşılırlık.** v2'de 15 bağ art arda geçiyordu ve 6 yeni yan karakter vardı (izleyici kimin kim olduğunu kaçırır). v3'te:
+   - **Bölünmüş ekran [D]:** dikey kadrajın üst yarısında dizi karesi, alt yarısında gerçek; aynı kompozisyon, aynı açı. İzleyici açıklama beklemeden "aaa" der. Bağ başına 2,5 sn.
+   - **Tez cümlesi erkenden, açıkça:** Deniz (1:05) "Kafasında bir market kurmuş. Gece vardiyası. Her gece." Gerisi bunun kanıtı.
+   - **Yan karakter sayısı ikiye indi:** yalnız hemşire **Nermin** (annenin yerini tutan) ve **Berkay** (mevcut). Bahçıvan, yaşlı hasta, ilaçlama ekibi yalnız bölünmüş ekranda görünür, isim ve replik almaz (bahçıvanın tek Almanca cümlesi dışında).
+2. **Sıkıcılık.** "Doktor anlatır, izleyici dinler" yerine **Meriç'in ilk gece vardiyası devri**: Deniz servisi yürüyerek gezdirir, her durakta bir sır açılır (hareket + keşif). Dizinin kendi açılışının aynası: B1'de Sabri gece vardiyasını Ece'ye devretmişti, şimdi Deniz Meriç'e devrediyor. En uzun konuşma bloğu 6 sn; her parça bir kancayla biter.
+3. **Final korku.** Devirde ekilen tek kural ("ilaç odasından biri seslenirse gitme") son 10 sn'de Meriç'in başına gelir. Ses Ece'nin sesidir, Ece ise kamerada uyuyordur. İlaç odasının karanlığında B19'un gözleri açılır. **Cevapsız soru: Hepsi Ece'nin kafasında mıydı?**
 
-**Görsel dil [D]:** rüya ve dizi karelerinde dizinin canlı 2D paleti; gerçeklikte doygunluğu düşük, soğuk gri-yeşil, düz floresan ve pencere ışığı. Bağların çoğu **eşleşen kesmeyle** kurulur: dizideki kare (1–1,5 sn) → gerçekte aynı kompozisyon, aynı açı (2–3 sn). İzleyici her kesmede "aaa" der; anlatım yükü görüntüde, Deniz'in cümleleri kısa.
+### Bölümün tek cümlesi [D]
+19 bölümdeki "7/24", annesini parasızlıktan kaybetmiş, babası evde olduğu hâlde hep yok olan bir kızın akıl hastanesindeki gecelerini **babasının kovulduğu markete** çevirmesidir. Final, bunun yalnız onun kafasında olup olmadığını sorar.
 
-**Anlatım düzeni (kullanıcı kararı):** Deniz'in odası, tayin günü (masada koliler). Deniz dosyayı Meriç'e devreder. Deniz konuşur → V.O. olarak canlandırmanın üstüne taşar → canlandırma biter → **kamera Deniz'e döner**, Meriç'e anlatmaya devam eder. Bu dönüşler bölümün ritmi: her 15–20 sn'de bir.
-
-### A. Bağlantı haritası: B1–B19, bölüm bölüm
-"Gösterim" sütunu: hangi parçada, nasıl. **Kalın** = en güçlü bağlar (mutlaka girer).
-
-| Bölüm | Dizideki unsur | Gerçekteki karşılığı | Gösterim |
+### Akış (6 parça, toplam 3:28)
+| Parça | Zaman | Duygu | Bitiş kancası |
 |---|---|---|---|
-| B1 | **Sivilce, banyo aynası** | Ece'nin aynada gördüğü kendisi o günde kalmış; stresle yanağını yolar [D] | P2: kırılmaz metal ayna, aynı açı (FPS), tırnağı yanağa gider |
-| B1 | **"Marketin sahibiyim" diyen Sabri** | Baba **Sabri** [D ad], Can Market'te gece vardiyası kasiyeriydi, kovuldu (kullanıcı). Ece'nin zihninde baba patron olur | P3: babanın eski turuncu yeleği, isim kartı "SABRİ · KASİYER" [D]; Ece hasta kıyafetinin üstüne giyer |
-| B1 | **Kural kâğıdı (4 kural)** | Hemşire masasının yanındaki servis kuralları panosu [D]: "1. Servis kapısı yalnız personel kartıyla açılır. 2. İlaç odası ve depoya hastalar girmez, çağrılsanız da girmeyiniz. 3. Personele ve diğer hastalara saygılı olunuz. 4. Panjurlar 23:00'te iner, 07:30'da kalkar; açmaya çalışmayınız." | P4: okunur insert → B1 kâğıdı aynı açıdan |
-| B1–B2 | **Kendiliğinden açılan kapı + zil, "Hoş…" diyememe** | Kartlı servis kapısı: kartı okutan hemşire kapı camından görünmez, kapı "kendiliğinden" açılır, iki tonlu sinyal [D] | P4: CCTV kaydında kapı açılır, Ece eliyle ağzını kapatır |
-| B1 | **Kasa, barkod "bip", gece vardiyası 23:00** | Uyuyamayınca nöbetçi hemşire onu masaya oturtur, ilaç kutularını barkod okuyucudan geçirtir [D] | P4: CCTV 03:00, masada tek başına "çalışan" Ece |
-| B2 | **Sarışın küçük kız + yakışıklı baba, çikolata** | Ziyaret saatinde bir hasta yakınının kızı çikolata uzattı, Ece korktu (kullanıcı) | P4: kızın eli + çikolata; Ece duvara yapışır → B2 karesi |
-| B2 | Görünmeyen ayak sesleri | Gece nöbetçinin lastik tabanlı adımları, koridor ışığı kapalı [D] | P4: ses köprüsü, CCTV'de boş koridor |
-| B3 | **Depodan annenin taklit sesi, "Mesaj gönderilemedi / Servis yok"** | Ece annesinin eski, hatsız telefonunu saklıyor; her gece "Anne" kişisine mesaj yazıyor, hiçbiri gitmiyor [D] | P4: ekran insert'i, gönderilmemiş mesajlar alt alta ("Anne iyiyim", "Anne bu gece kimse gelmedi"…) |
-| B3 | İri adam, kopan el, "Hep ton balıklı alır" | Gece hasta bakıcısı Cemil [D]: protez elini çıkarıp lavaboda yıkar, gece hep ton balıklı sandviç yer | P4: 2 sn insert (protez lavabonun kenarında, sandviç ambalajı) |
-| B4 | "Ece" diye çağıran kalın ses, önlüğü atma | Bağlanmadı (komedi anı; aşağıdaki "Bilerek dışarıda kalanlar") | — |
-| B5 | **Sabri'nin derisini soyup dev hamamböceğine dönüşmesi** (rüyadaki canavar, kullanıcı kararı) | Kovulduktan sonra içen baba: ayıkken sevgi dolu, içince başka biri. Fakir evde hamamböcekleri, babanın koltuğunun etrafında [D] | P3: çocuk Ece'nin bakışından, karanlık salon, koltukta uyuyan baba, kolçakta gezen böcek → B5 dönüşüm karesi |
-| B5–B6 | **Böcek seli, küçük böcekten bayılma** | Süpürgelikte parmak boyu hamamböceği görünce yere yığılıp saatlerce ağladı (kullanıcı) | P4 |
-| B6 | **07:24 → 07:30, güneş canavarları toza çevirir, Sabri "Bitti kızım" diye sarılır** | 07:30 panjurlar kalkar, sabah hemşiresi gelir; gece krizleri sabahla biter [D] | P2: panjur = kepenk sesi, güneş çizgileri; hemşire Nermin'in "Biliyorum, kızım." |
-| B6–B7 | **Para destesi; B7'de Ece'nin sayması: "yüz, iki yüz, yüz, iki yüz"** | **Babanın sarhoş verdiği 200 TL** (kullanıcı). Ece iki banknotu tekrar tekrar sayar: "Yüz... iki yüz. Yüz... iki yüz." | P5: bölümün en acı eşleşmesi (B7 sayma karesi → gerçekte aynı el hareketi) |
-| B7, B11 | **Anne: sofra, "Eceee uyan kız artık", 18:00, sivilce kremi** | Hemşire Nermin [D] (50'ler, hırka): 18:00 ilaç alarmıyla uyandırır, tepsiyi sofra gibi kurar, yanağına krem sürer | P2 + P4 (B11 "sivilcen için bir şeyler aldım" → Nermin tepsiye krem bırakır) |
-| B8 | **Sabri'nin çizimi: 3 yuvarlak, paralel çizgiler, hepsinin buluştuğu nokta** | Ece'nin sanat terapisi defteri: aynı yuvarlaklar ve çizgiler, buluştukları yerde küçük bir kare, içinde "7/24" [D] | P4 sonu: Deniz defteri Meriç'e uzatır, sayfa yakın plan → B8 kâğıdı |
-| B8 | **Mert depodan çıkar ("Abi depoyu topladım")** | Mert servisin çamaşır deposunda iş terapisi yapan sessiz, nazik hasta [D]; Ece ona âşıktı | P5 |
-| B8 | Kırmızı etekli sarışın kaçan kadın, uzun yaratık | Kadın = broşürdeki model (Elif, aşağıda); uzun eklemli yaratık = gece duvara düşen serum askısının gölgesi [D] | P4: 1,5 sn gölge insert'i |
-| B8–B9 | **Spiker sesli canavar, TV'de Sarıyer aslanı haberi** | Ortak salonda hiç kapanmayan eski tüp TV; haber bülteni gece boyunca tekrar eder [D] | P4: TV'de aynı bülten, sesi kısık |
-| B9–B12 | **Elif: sarışın, mavi göz, altın kalp, "fakir" diye alay** | Annesini ödeme yapılamadığı için taburcu eden **"Altın Kalp Özel Hastanesi" broşürü** [D]: kapakta sarışın, mavi gözlü gülümseyen model, altın kalp logosu | P3: broşür + arkasında "TABURCU" damgası |
-| B10 | **Elif'in hayalet dönüşümü (saç bembeyaz, göz kapkara, çürüyen ten)** | Broşür 13 yıldır güneşli pencere pervazında: saç beyazlamış, yüz solmuş, gözler koyu leke [D] | P3: yeni broşür → solmuş broşür → B10 dönüşüm karesi (üç kare eşleşir) |
-| B10 | **Güvercin: "burdan çıkmak istiyor musun"** | Parmaklıklı pencerenin pervazına her sabah gelen güvercin; Ece ona ekmek kırıntısı saklar [D] | P4: parmaklık ardında güvercin, Ece'nin parmağı camda |
-| B10 | **Mert'in kafası kopar, "Tın", Ece'nin yüzüne kan, kusma** | Mert'in ölümü; Ece buldu (kullanıcı). "Tın" = Ece'nin elinden düşen çelik ilaç kabı [D] | P5 (yöntem asla gösterilmez, bkz. Hassas konu) |
-| B10 | **6 cüce cesedi depoya taşır** | Örtülü sedye bahçe kapısından geçerken önde bahçe cüceleri [D] | P5: pencere çerçevesi, ön planda cüceler net, sedye flu |
-| B10 | "Sanırım deliriyorum" | Ece'nin 4 ay önce Deniz'e ilk cümlesi [D] | P3: Deniz aktarır |
-| B10,5 | Aynada arkasında beliren Mert | Banyo askısında asılı kalmış Mert'in lacivert hırkası; aynada Ece'nin arkasında [D] | P5: 1,5 sn, hiç vurgu yapılmadan |
-| B11 | **Göz bandı, 18:00 alarmı, ambulans, oksijen** | Işığa dayanamadığı için verilen uyku bandı; 4 ay önceki yatış ambulansı [D] | P3: Berkay sahnesiyle aynı gün |
-| B11 | **Perdenin altında toynaklar, "tak tak"** | Yan yataktaki yaşlı hastanın yürüteci: perdenin altında dört ince ayak, "tak tak" [D] | P4: B11 karesi → yürüteç ayakları aynı açı |
-| B12 | **Avukat Haydar'ın telefonu: "Sabri beyi kaybettik"** | Annenin eski telefonuna gelen arama: market müdürü, "Sabri Bey'le yollarımızı ayırdık." [D] | P3: ses köprüsü, babanın kovulması |
-| B12 | **Ece Elif'i dövüyor** | Ece bir gece broşürü buruşturup yumruklamış, sonra düzeltip yeniden bantlamış [D] | P3: kırışık, bantlı broşür yakın planı (kırışıklar Elif'in "yamulmuş" yüzüyle eşleşir) |
-| B13 | **Berkay, imza "arkadan uzanıp atar"** | Sosyal hizmet uzmanı Berkay (kullanıcı onayı): gönüllü yatış formu; Ece arkadan uzanıp kendisi imzalar | P3: B13 imza karesi → gerçekte aynı hareket |
-| B13 | **"Baban o, seni bırakıp giden adam"** | Tersi: baba evi hiç terk etmedi (kullanıcı) ama hep yoktu | P3: Deniz [D]: "Evi hiç terk etmemiş. Ama hiç de orada olmamış." |
-| B13 | **Cüce mektubu, Sabri'nin sesi: "Kurallara uy"** | Babanın yatış günü bıraktığı peçeteye yazılmış not: "Kızım doktorları dinle. Kurallara uy. Baban." [D] | P5: Ece'nin çekmecesinde, katlı peçete |
-| B13 | Manifest dansı, "Napıyon mal" | Müzik terapisi saatinde Ece'nin tek başına dansı, kapıda gülümseyen Nermin [D] | P4 (süre kalırsa, 2 sn) |
-| B14 | **Depo kontrolü, el feneri** | 03:00 gece turu: nöbetçinin feneri oda oda kapı camlarından geçer [D] | P4: fener huzmesi Ece'nin yüzünde, CCTV |
-| B14, B19 | **Lider cüce, Almanca nutuk, sıra sıra cüce ordusu** | Bahçıvan Hüsnü amca [D]: Almanya'dan dönmüş, cüceleri sıra sıra dizerken Almanca söylenir | P4: "So. Ordnung muss sein." [D], en öne fenerli cüce |
-| B14 | **Backrooms: sarı duvarlar, vızıldayan floresan, sırtı dönük figür** | Kullanılmayan eski kanat (sarı boya, titreşen floresan); koridorun sonunda saatlerce duvara dönük duran katatonik hasta [D] | P4: CCTV, B14 figür karesi → gerçek hasta |
-| B15 | **Hoparlörden gelen sesler, telefonun elinden kum gibi akması** | Gece telefonu hemşire teslim alır, avucu boş kalır [D]; koridordaki ankesörlü telefonda yabancıların sesleri | P4: Nermin telefonu nazikçe avucundan alır, Ece'nin parmakları boşlukta kapanır → B15 kum karesi |
-| B15 | **Sarı tulumlu, yüzü görünmeyen adamlar** | Hamamböceği ilaçlaması yapan sarı tulumlu, maskeli ekip; Ece o gün koridorda kaçmış [D] | P4 |
-| B15 | Ağzı kulaklarına kadar açılan "şşşh, dur gitme" | Herkese sarılmak isteyen, hep gülümseyen yalnız bir hasta [D] (şefkatle, alay yok) | P4 (süre kalırsa) |
-| B15 | Havuz odaları | Bodrumdaki boş hidroterapi havuzu, beyaz fayans [D] | P4 arka plan |
-| B16 | **Hamam, göbekli amcalar, "Kadınlar günü dündü"** | Servis banyo çizelgesi: "Salı Kadın · Çarşamba Erkek"; Ece yanlış güne gitmiş [D] | P4: çizelge insert'i (gülümseten tek an) |
-| B16 | **80'ler, "Cin Bakkal", 20 yaşındaki yakışıklı Sabri** | Ece'nin babasından kalan tek genç fotoğrafı: 80'lerde, önlüklü, bir bakkalın önünde gülen 20'lik Sabri [D] | P3: fotoğraf → B16 genç Sabri karesi |
-| B17 | **Samara: ıslak saç, TV'den çıkış, "Ahh belim", 150 yaş, parlament** | Saniye teyze [D]: duştan sonra uzun saçları ıslak, yüzünün önünde dolaşır; beli ağrır, herkesten sigara ister; ortak salondaki TV'de karlı yayın | P4: ıslak saçlı yaşlı kadın koridorda, eli belinde; Ece'ye gülümser |
-| B18 | **Eray ve rakun** | Ortak salondaki tablette Ece'nin izlediği kısa videolar; oyuncak kutusundaki peluş rakun, Ece sarılıp uyur [D] (gerçek kişi hasta olarak gösterilmez) | P4: tablet ekranı ışığı Ece'nin yüzünde + peluş rakun |
-| B18 | **Deniz: dolapta şişelerin arasından izleyen yüz, "Kayıtta yok", geri sarma, "şşşt"** | Deniz gözlem camının ardından izleyen doktor; Ece'nin geri sardığı kayıt = Deniz'in Meriç'e geri sardığı CCTV; geceleri Ece'yi "şşşt"le sakinleştirir [D] | P4: Deniz kaydı geri sarar (B18 aynası); gözlem camında Deniz'in yüzü → B18 dolap karesi |
-| B19 | **Meriç: müşteri, bozuk para, çikolata** | Meriç geçen hafta servisi gezmiş yeni doktor; Ece'nin zihninde gece müşterisi olmuş [D] | P6: Ece onu "tanır" |
-| B19 | **Deniz'in toza dönüşmesi** | Deniz'in tayini; giderken güneş huzmesinde toz zerreleri savrulur [D] | P6 |
-| B19 | **Cücelerin paltoya girip Mert olması ("Taa taaa")** | Ece, Mert'in bankta kalan hırkasını üst üste dizdiği üç cücenin üstüne örtmüş, yanında oturuyor [D] | P5: tek geniş plan, replik yok |
-| B19 | **12:41, canavar marketi ele geçirir, her yerde gözler** | Dün 12:41: Mert için verilen alarm; bütün kapı camlarından bakan hastalar [D] | P5: koridor boyunca kapı camlarında yüzler, saat 12:41 |
+| P1 Rüya | 0:00–0:36 | dehşet | "Hayııır" çığlığı gerçekliğe taşar |
+| P2 Uyanış | 0:36–0:58 | şok, şaşkınlık | "Annesi on üç yıl önce öldü." + 7/24 levhası |
+| P3 Devir | 0:58–1:40 | merak, keşif | "Evi hiç terk etmemiş. Ama hiç orada olmamış." |
+| P4 Her gece 03:00 | 1:40–2:10 | "aaa" zinciri | "Ne görürse oraya taşıyor." + defterdeki 7/24 |
+| P5 Mert ve 200 lira | 2:10–2:46 | acı | "Babam çok para verdi." |
+| P6 Final | 2:46–3:28 | boğaz düğümü → korku | gözler, siyah |
 
-**Bilerek dışarıda kalanlar:** B4 "vallahi bastım kaç kaç", B7–B8 "nah"/"did ind jib" dördüncü duvar, B12 tuvalet, B13 "Madde 7" kepenk. Bunlar komedi anları; finale sokulursa ton düşer. İstersen B4 tek kare olarak girebilir: Ece'nin bir gece hasta önlüğünü çıkarıp yere attığı, hemşirenin katlayıp yatağına bıraktığı an [D].
+---
 
-### B. Parça planı (6 parça, toplam ~3:28)
-
-**P1 · Rüya (0:00–0:38).** Kullanıcı metni aynen. Palet dizinin 2D'si ama ışık bozuk: salonda tek çıplak ampul, perdeden sızan turuncu market neonu [D].
-| # | Süre | Plan / ışık | Eylem | Replik (duygu) | Ses |
+### P1 · Rüya (0:00–0:36)
+Dizinin 2D paleti ama ışık bozuk: salonda tek çıplak ampul, perdeden sızan turuncu market neonu [D].
+| # | Süre | Plan | Eylem | Replik | Ses |
 |---|---|---|---|---|---|
-| 1 | 0–2 | siyah | 1 sn annenin mırıldandığı ninni [D], ortasında kesilir | Anne: acı çığlık (duvar ardı) | ninni → çığlık |
-| 2 | 2–5 | üstten, B11 yatağı | Ece sıçrar, yorgan bacağına dolanır [D] | Ece: "Anneee!" (feryat) | kalp atışı |
-| 3 | 5–8 | arkadan takip, koridor | koşar; duvardaki aile fotoğrafı yana kayar [D] | — | çıplak ayak |
-| 4 | 8–13 | **FPS** salona giriş | sırayla: devrik çay bardağı damlıyor [D] → anne diz çökmüş → başında **B5'in dev hamamböceği**, pençesi annenin saçında; böceğin kabuğunda hâlâ asılı Sabri'nin deri parçaları ve turuncu yelek yırtığı [D] → koltukta bacak bacak üstüne Elif, avucunda altın kalbi çeviriyor [D] | — | çay damlası, neon vızıltısı |
-| 5 | 13–17 | anne yakın, alt açı | bitkin, gözü Ece'de | Anne: "Kızımı bırakın onun suçu yok bana ne isterseniz yapın" | — |
-| 6 | 17–19 | Elif | kalbi avucuna kapatır | Elif: "Kes sesini kocakarı" | — |
-| 7 | 19–21 | böcek | dalgalı kükreyiş; antenler Ece'ye döner | — | B5 kükremesi |
-| 8 | 21–24 | Ece yakın | dudak titrer, bir adım atar, geri çekilir [D] | Ece: "An.. Anneme dokunmayın!" | — |
-| 9 | 24–27 | Elif öne eğilir | gıcık gülümseme | Elif: "Her şeyin bu kadar kolay biteceğini mi düşündün sen kıyamamm" | — |
-| 10 | 27–30 | Ece orta | avuçlar açık, yalvarış | Ece: "Ne istersen yaparım, bırak annemi." | — |
-| 11 | 30–32 | Elif | omuz silker, baş işareti | Elif: "Bırakalım mı? Peki." | müzik kesilir |
-| 12 | 32–33 | böcek, alçak | hamle (çeneler açılır) → KESME, ısırma görünmez | — | nefes çekişi |
-| 13 | 33–35 | Ece yakın, sabit | "Tın"; gözler titrer, yüz çöker | — | **Tın** (B10 dosyası) + çınlama |
-| 14 | 35–38 | Ece solo, kamera önden geri geri takip | koşar ama salon uzaklaşır, arka plan kararır [D] | Ece: "Hayıııırrr!" | çığlık P2'ye taşar |
+| 1 | 0–2 | siyah | annenin sözsüz ninnisi 1 sn [D], kesilir | Anne: acı çığlık (duvar ardı) | ninni → çığlık |
+| 2 | 2–5 | üstten, Ece'nin yatağı | Ece sıçrar, yorgan bacağına dolanır, tökezler [D] | Ece: "Anneee!" | kalp atışı |
+| 3 | 5–7 | arkadan takip, koridor | koşar, duvardaki aile fotoğrafı yana kayar [D] | — | çıplak ayak |
+| 4 | 7–12 | **FPS**, salona giriş | devrik çay bardağı damlıyor [D] → anne diz çökmüş → başında **B5'in dev hamamböceği**, kabuğunda Sabri'nin deri parçaları ve turuncu yelek yırtığı asılı [D], pençesi annenin saçında → koltukta bacak bacak üstüne **Elif**, avucunda altın kalbi çeviriyor [D] | — | çay damlası, neon vızıltısı |
+| 5 | 12–16 | anne yakın, alt açı | bitkin, gözü Ece'de | Anne: "Kızımı bırakın onun suçu yok bana ne isterseniz yapın" | — |
+| 6 | 16–18 | Elif | kalbi avucuna kapatır | Elif: "Kes sesini kocakarı" | — |
+| 7 | 18–20 | böcek | dalgalı kükreyiş, antenler Ece'ye döner | — | B5 kükremesi |
+| 8 | 20–23 | Ece yakın | dudak titrer, bir adım atar, geri çekilir [D] | Ece: "An.. Anneme dokunmayın!" | — |
+| 9 | 23–26 | Elif öne eğilir | gıcık gülümseme | Elif: "Her şeyin bu kadar kolay biteceğini mi düşündün sen kıyamamm" | — |
+| 10 | 26–29 | Ece orta | avuçlar açık | Ece: "Ne istersen yaparım, bırak annemi." | — |
+| 11 | 29–31 | Elif | omuz silker, başıyla işaret eder | Elif: "Bırakalım mı? Peki." | müzik kesilir |
+| 12 | 31–32 | böcek, alçak açı | hamle, çeneler açılır → KESME (ısırma görünmez) | — | nefes çekişi |
+| 13 | 32–34 | Ece yakın, sabit | gözler titrer, yüz çöker | — | **Tın** (B10 dosyası) + çınlama |
+| 14 | 34–36 | Ece tek başına, kamera önden geri geri takip | koşar ama salon uzaklaşır, arka plan kararır [D] | Ece: "Hayıııırrr!" | çığlık P2'ye taşar |
 
-**Rüyaya gizli ipuçları [D]** (ikinci izleyişte "aaa"): annenin elbisesi P2'deki başucu fotoğrafındakiyle aynı; Elif'in duruşu broşür kapağındaki pozun birebiri; salon saati 07:24'te durmuş; neonun turuncusu babanın yeleğinin rengi.
+**Rüyaya gizli ipuçları [D]** (ikinci izleyişte fark edilir): annenin elbisesi P2'deki başucu fotoğrafındakiyle aynı; Elif'in duruşu broşür kapağındaki pozun birebiri; salon saati 07:24'te durmuş; neonun turuncusu babanın yeleğinin rengi.
 
-**P2 · Uyanış (0:38–1:02).** Aynı çığlık kesmeden gerçekliğe geçer (ses köprüsü).
+### P2 · Uyanış (0:36–0:58)
+Gerçeklik: doygunluğu düşük, soğuk gri-yeşil, düz floresan.
 | # | Süre | Plan | Eylem | Replik |
 |---|---|---|---|---|
-| 1 | 0–3 | orta, dar demir yatak, gri-yeşil oda, panjur aralığından ışık çizgileri | Ece "hayııır"la doğrulur, aynı çığlık | (çığlığın devamı, yankısız) |
-| 2 | 3–6 | yakın | nefes nefese; sağ yanakta **B1 sivilcesi**; hasta kıyafeti; tırnağı yanağa gider | — |
-| 3 | 6–12 | omuz üstü | kapıda kart "bip" + sinyal; Nermin girer, yanına oturur, Ece'nin elini yanağından nazikçe indirir [D] | Ece [D]: "Annem... annem salonda..." · Nermin [D]: "Biliyorum, kızım." |
-| 4 | 12–18 | geniş, sabit | duvar saati 07:24 → 07:30; panjur motorla kalkar (B6 kepenk sesi), güneş odaya dolar, toz zerreleri; Ece'nin omuzları iner | Nermin [D]: "Bak, sabah oldu." |
-| 5 | 18–21 | koridor, kapı camının ardı | çığlığa durmuş iki doktor: Deniz (kolunda koli) ve Meriç | Meriç [D]: "Annesine haber verelim mi?" · Deniz [D] (camdan gözünü ayırmadan): "Annesi on üç yıl önce öldü." |
-| 6 | 21–24 | kapı levhası insert'i | **"7. SERVİS · ODA 24"** → harfler dizinin "7/24" logosuna erir | B1 kapı "ding-dong"u bir kez, uzak |
+| 1 | 0–3 | orta, dar demir yatak, panjur aralığından ışık çizgileri | Ece "hayııır"la doğrulur, aynı çığlık (yankısız, küçük oda) | — |
+| 2 | 3–6 | yakın | nefes nefese; sağ yanakta **B1 sivilcesi**; açık mavi hasta kıyafeti; tırnağı yanağa gider | — |
+| 3 | 6–11 | omuz üstü | kapıda kart sesi "bip"; Nermin girer, yanına oturur, Ece'nin elini yanağından nazikçe indirir [D] | Ece [D]: "Annem... annem salonda..." · Nermin [D]: "Biliyorum, kızım." |
+| 4 | 11–15 | geniş, sabit | duvar saati 07:24 → 07:30; panjur motorla kalkar (**B6 kepenk sesi**), güneş odaya dolar, toz zerreleri; Ece'nin omuzları iner | — |
+| 5 | 15–19 | koridor, kapı camının ardından | çığlığa durmuş iki doktor: Deniz (kolunda koli) ve Meriç | Meriç [D]: "Annesine haber verelim mi?" · Deniz [D] (camdan gözünü ayırmadan): "Annesi on üç yıl önce öldü." |
+| 6 | 19–22 | kapı levhası yakın | **"7. SERVİS · ODA 24"** → harfler dizinin "7/24" logosuna erir | B1 kapı "ding-dong"u bir kez, uzak |
 
-**P3 · Deniz'in odası: anne, baba, market (1:02–1:47).** Masada koliler (tayin). Deniz dosyayı Meriç'e uzatır.
+### P3 · Devir (0:58–1:40)
+Deniz bugün tayinle gidiyor (koli kolunda), dosyayı Meriç'e devrediyor. **Yürüyerek**: Deniz önde, Meriç dosyayla yarım adım geride; yandan takip, 180° ekseni koridor boyunca. Her durak bir sır.
 | # | Süre | Görüntü | Replik |
 |---|---|---|---|
-| 1 | 0–5 | **Deniz–Meriç**, masa | Deniz [D]: "Ece Yıldız. Yirmi bir yaşında. Dört ay önce geldi. İlk cümlesi: 'Sanırım deliriyorum.'" |
-| 2 | 5–13 | **Canlandırma (V.O.):** çocuk Ece hastane koridorunda annesinin elini tutuyor; vezne camı, uzatılan fatura; annenin eli Ece'nin saçında. Broşür yakın: sarışın model, altın kalp, "TABURCU" damgası → B10 Elif karesi | Deniz (V.O.) [D]: "Annesi hastaymış. Para yetmeyince eve göndermişler. Sekiz yaşındaymış." |
-| 3 | 13–20 | Fakir evin karanlık salonu, çocuk Ece'nin bakış yüksekliğinden: koltukta uyuyan baba, kolçakta gezen hamamböceği, masada şişe → **B5 dönüşüm karesi** | Deniz (V.O.) [D]: "Babası Sabri. Bir markette gece kasiyeriymiş. Sonra kovulmuş." · (annenin eski telefonundan ses) Müdür [D]: "Sabri Bey'le yollarımızı ayırdık." → B12 avukat karesi |
-| 4 | 20–25 | **Deniz–Meriç**: Deniz pencereye döner | Deniz [D]: "Evi hiç terk etmemiş. Ama hiç de orada olmamış." |
-| 5 | 25–31 | Canlandırma: Ece'nin dolap kapağında 80'lerden genç baba fotoğrafı (bakkal önünde, önlüklü, gülüyor) → **B16 genç Sabri** · turuncu yelek, "SABRİ · KASİYER" → **B1 Sabri kasada** | Deniz (V.O.) [D]: "Odasında babasının iki şeyi var. Bir fotoğraf, bir yelek." |
-| 6 | 31–38 | Yatış günü (B11 ambulans ışığı camda): Berkay masada form uzatır, Ece arkadan uzanıp kendisi imzalar → **B13 imza karesi**; kırışık, yeniden bantlanmış broşür → **B12 dövülmüş Elif** | Deniz (V.O.) [D]: "Formu kendi imzaladı. O broşürü bir gece parçaladı... sabah yine bantlamış." |
-| 7 | 38–45 | **Deniz–Meriç**: Meriç dosyadan başını kaldırır | Meriç [D]: "Geceleri ne yapıyor?" · Deniz [D] (hafif gülümser): "Çalışıyor." |
+| 1 | 0–4 | yürüyüş | Meriç [D]: "Gece uyumuyor yazmışsınız." · Deniz [D]: "Uyumuyor değil. Çalışıyor." |
+| 2 | 4–7 | Deniz hemşire masasında durur | Deniz [D]: "Kafasında bir market kurmuş. Gece vardiyası. Her gece." |
+| 3 | 7–15 | **Bölünmüş ekran ×3:** B1 kasada barkod "bip" / gerçek: hemşire masası, ilaç kutusu barkodu · B1 kural kâğıdı / servis kuralları panosu (okunur: "1. Servis kapısı yalnız personel kartıyla açılır. 2. Hastalar ilaç odasına girmez. 3. Personele ve diğer hastalara saygılı olunuz. 4. Panjurlar 23:00'te iner, 07:30'da kalkar.") · B1 kendiliğinden açılan kapı / kartlı servis kapısı, kartı okutan camdan görünmüyor | Deniz (V.O.) [D]: "Kasası burası. Kuralları şu pano. Kartı okutanı göremediği için... kapı kendi kendine açılıyor." |
+| 4 | 15–20 | Meriç koridorun sonundaki kapıyı gösterir; Deniz döner, ciddi | Meriç [D]: "Peki depo?" · Deniz [D]: "İlaç odası. Bir kuralı daha var: gece oradan biri seslenirse gitmez." · Meriç hafif gülümser [D] (**ekilen tohum, finalde ödenir**) |
+| 5 | 20–24 | Oda 24'ün dolabı açılır: turuncu yelek, isim kartı **"SABRİ · KASİYER"**; Meriç dokunur | Deniz [D]: "Babasının yeleği." |
+| 6 | 24–31 | **Canlandırma (V.O.):** küçük Ece'nin göz hizasından karanlık fakir salon; koltukta uyuyan baba, masada şişe, kolçakta gezen hamamböceği; çocuk kapı aralığından bakar → bölünmüş ekran: **B5 Sabri'nin deriyi soyup böceğe dönüşmesi** / koltuktaki baba | Deniz (V.O.) [D]: "Gece kasiyeriymiş. Kovulmuş. Sonra içmeye başlamış." |
+| 7 | 31–35 | **Deniz'e dönüş**, pencerede | Deniz [D]: "Evi hiç terk etmemiş. Ama hiç orada olmamış." |
+| 8 | 35–42 | Meriç dolaptan solmuş bir broşür çıkarır: "Altın Kalp Özel Hastanesi". **Canlandırma (V.O.):** vezne camı, uzatılan fatura, annenin eli küçük Ece'nin saçında; broşürde yeni hâl (sarışın model, altın kalp logosu) → solmuş hâl → **B10 Elif'in hayalete dönüşmesi** (üç kare eşleşir) | Meriç [D]: "Altın Kalp?" · Deniz (V.O.) [D]: "Annesini yatıran hastane. Para yetmeyince eve göndermişler. Sekiz yaşındaymış." |
 
-**P4 · Gece vardiyası (1:47–2:30).** Deniz CCTV'yi açar, **geri sarar** (B18 aynası). Hızlı eşleşme montajı: her bağ 2–2,5 sn, dizi karesi 1 sn. Deniz yalnız üç kez konuşur.
-| # | Süre | Görüntü (dizi karesi → gerçek) | Replik / ses |
+### P4 · Her gece 03:00 (1:40–2:10)
+Kamera/gözlem odası. Deniz CCTV kaydını **geri sarar** (B18'de Ece'nin kaydı geri sarmasının aynası). Ekran 03:00. Sonra bölünmüş ekran zinciri, her biri 2,5 sn, alt yazısız, yalnız ortam sesi.
+| # | Süre | Üst: dizi / Alt: gerçek | Ses / replik |
 |---|---|---|---|
-| 1 | 0–4 | **Deniz–Meriç** monitör başında; geri sarma çizgileri; Deniz'in yansıması gözlem camında → B18 dolaptaki yüz | Deniz [D]: "Her gece 03:00'te." |
-| 2 | 4–9 | CCTV 03:00: hemşire masasında yelekli Ece ilaç kutusu okutuyor (bip) → **B1 kasa** · kartlı kapı "kendiliğinden" açılır, Ece eliyle ağzını kapatır → **B1 "Hoş…"** | sessiz CCTV, yalnız fan |
-| 3 | 9–12 | lamine servis kuralları (okunur) → **B1 kural kâğıdı** | — |
-| 4 | 12–15 | nöbetçinin feneri kapı camından geçer → **B14 depo feneri** · eski kanatta duvara dönük hasta → **B14 sırtı dönük figür** | floresan vızıltısı 0,04 |
-| 5 | 15–18 | yürüteç ayakları perdenin altında "tak tak" → **B11 toynaklar** · serum askısının uzun gölgesi → **B8 yaratık** | tak tak |
-| 6 | 18–21 | ortak salon TV'si: haber bülteni → **B9 spiker/aslan**; karlı yayın, önünden ıslak saçlı Saniye teyze geçer, eli belinde → **B17 Samara "ahh belim"** | TV, kısık |
-| 7 | 21–25 | ilaçlama ekibi sarı tulumlarla koridorda → **B15 tulumlular** · süpürgelikte küçük böcek, Ece duvardan kayar → **B5 böcek seli** | Deniz (V.O.) [D]: "Küçücük bir böcek. Saatlerce ağladı." |
-| 8 | 25–29 | ziyaret salonu: sarışın kız çikolata uzatır, Ece geri geri → **B2 baba-kız** | Deniz (V.O.) [D]: "Bir çocuk çikolata uzattı. Ondan bile korktu." |
-| 9 | 29–33 | Nermin telefonu avucundan alır, parmaklar boşlukta kapanır → **B15 kum** · eski telefonda gönderilmemiş mesajlar "Anne iyiyim." "Anne bu gece kimse gelmedi." → **B3 "Mesaj gönderilemedi"** | — |
-| 10 | 33–36 | banyo çizelgesi "Salı Kadın · Çarşamba Erkek" → **B16 hamam** · peluş rakun yastıkta → **B18** · güvercin parmaklık ardında → **B10** | — |
-| 11 | 36–40 | bahçe: Hüsnü amca cüceleri sıra sıra diziyor, en öne fenerli cüce → **B14 miting** | Hüsnü [D]: "So. Ordnung muss sein." |
-| 12 | 40–43 | **Deniz–Meriç**: Deniz sanat terapisi defterini açar: üç yuvarlak, paralel çizgiler, hepsi bir karede birleşmiş, içinde "7/24" → **B8 çizim** | Deniz [D]: "Hepsi aynı yere çıkıyor." |
+| 1 | 0–4 | Deniz monitör başında, geri sarma çizgileri; gözlem camında Deniz'in yansıması → bölünmüş: **B18 dolaptaki yüz** / gözlem camının ardından bakan Deniz | Deniz [D]: "Her gece 03:00'te başlıyor." |
+| 2 | 4–6,5 | **B14 depoda el feneri** / nöbetçinin feneri kapı camından odaya düşer | fener tık |
+| 3 | 6,5–9 | **B11 perdenin altında toynaklar** / yan yataktaki hastanın yürüteci, "tak tak" | tak tak |
+| 4 | 9–11,5 | **B17 Samara TV'den çıkıyor** / ortak salonun karlı TV'si önünden duştan çıkmış, ıslak saçları yüzünde, eli belinde yaşlı bir hasta geçer [D] | TV cızırtısı |
+| 5 | 11,5–14 | **B15 sarı tulumlular** / hamamböceği ilaçlaması yapan sarı tulumlu, maskeli ekip [D] | ilaç pompası |
+| 6 | 14–17 | **B5 böcek seli** / süpürgelikte parmak boyu böcek, Ece duvardan yere kayar | Deniz (V.O.) [D]: "Küçücük bir böcek. Saatlerce ağladı." |
+| 7 | 17–20 | **B2 çikolatalı sarışın kız** / ziyaret salonunda çikolata uzatan kız, Ece geri geri duvara | Deniz (V.O.) [D]: "Çocuğun biri çikolata uzattı. Ondan bile korktu." |
+| 8 | 20–22,5 | **B14 cüce mitingi** / bahçıvan bahçe cücelerini sıra sıra diziyor, en öne fenerliyi koyuyor | Bahçıvan [D] (kendi kendine): "So. Ordnung muss sein." |
+| 9 | 22,5–25 | **B16 80'ler, genç Sabri bakkalda** / Ece'nin dolabındaki 80'lerden fotoğraf: önlüklü genç baba bir bakkalın önünde | — |
+| 10 | 25–27,5 | **B13 Ece'nin arkadan uzanıp imza atması** / Berkay'ın uzattığı yatış formunu Ece arkadan uzanıp kendisi imzalar | — |
+| 11 | 27,5–30 | **Deniz'e dönüş:** Ece'nin resim defterini Meriç'e uzatır; sayfada üç yuvarlak, paralel çizgiler, hepsi bir karede birleşmiş, karenin içinde "7/24" → **B8 Sabri'nin çizimi** | Deniz [D]: "Ne görürse oraya taşıyor." |
 
-**P5 · Mert ve 200 lira (2:30–3:05).**
+### P5 · Mert ve 200 lira (2:10–2:46)
 | # | Süre | Görüntü | Replik / ses |
 |---|---|---|---|
-| 1 | 0–5 | geniş, bahçe: üst üste üç cüce, üstlerinde Mert'in lacivert hırkası; yanında Ece, başı hırkanın omzuna yakın → **B19 "Taa taaa"** | kuş 0,04 |
-| 2 | 5–9 | **Deniz–Meriç** pencerede | Meriç [D]: "Mert kim?" · Deniz [D]: "Çamaşırhanede çalışan bir çocuk. Ona âşıktı." |
-| 3 | 9–14 | Canlandırma: çamaşır deposundan katlı havlularla çıkan Mert → **B8 "depoyu topladım"**; Ece kapı aralığından bakıyor | — |
-| 4 | 14–19 | dün 12:41: Ece elinde çelik ilaç kabıyla bir kapının aralığına bakar, yalnız yüzü; kap düşer | **Tın** (rüyadakiyle aynı ses), sonra 1 sn tam sessizlik |
-| 5 | 19–23 | kapı camlarında hasta yüzleri, saat 12:41 → **B19 gözler** · pencere çerçevesi: önde cüceler, arkada örtülü sedye flu → **B10 cüceler** | uzak alarm |
-| 6 | 23–29 | dün akşam: ziyaret kapısı, baba (yaşlanmış, sendeliyor) avucuna iki yüzlük sıkıştırır, gözünü kaçırır, gider | Baba [D]: "Al kızım... kendine bir şey al." |
-| 7 | 29–35 | şimdi: Ece hemşire masasında iki banknotu yan yana düzeltip sayıyor → **B7 sayma karesi** | Ece (çocuk gibi sevinçli): "Yüz... iki yüz. Yüz... iki yüz." [D: B7 göndermesi] · Ece [D]: "Babam çok para verdi." |
+| 1 | 0–5 | pencereden bahçe, geniş: üst üste üç cüce, üstlerine örtülmüş lacivert bir hırka; yanında Ece, başı hırkanın omzunda → bölünmüş: **B19 "Taa taaa"** / bu tablo | kuş 0,04 |
+| 2 | 5–9 | **Deniz–Meriç** pencerede | Meriç [D]: "Kimin hırkası?" · Deniz [D]: "Mert'in. Çamaşırhanede çalışırdı. Ece ona âşıktı." |
+| 3 | 9–13 | **Canlandırma:** çamaşır deposundan katlı havlularla çıkan Mert, Ece kapı aralığından bakıp gülümsüyor → bölünmüş: **B8 Mert depodan çıkıyor** | — |
+| 4 | 13–18 | dün 12:41: Ece elinde çelik ilaç kabıyla bir kapının aralığına bakar, yalnız yüzü görünür; kap elinden düşer | **Tın** (rüyadaki sesin aynısı), ardından 1 sn tam sessizlik |
+| 5 | 18–22 | kapı camlarında hasta yüzleri, saat 12:41 → **B19 her yerde açılan gözler** · pencere: önde bahçe cüceleri net, arkada örtülü sedye flu → **B10 cüceler cesedi taşır** | uzak alarm · Deniz (V.O.) [D]: "Dün. Onu Ece buldu." |
+| 6 | 22–28 | dün akşam: ziyaret kapısı, yaşlanmış baba sendeleyerek avucuna iki yüzlük sıkıştırır, gözünü kaçırır, gider | Baba [D]: "Al kızım... kendine bir şey al." |
+| 7 | 28–36 | şimdi: Ece hemşire masasında iki banknotu yan yana düzeltip sayıyor → bölünmüş: **B7 Ece'nin para sayması** / aynı el hareketi; Nermin karşısında | Ece (çocuk gibi sevinçli): "Yüz... iki yüz. Yüz... iki yüz." · Ece [D]: "Babam çok para verdi." · Nermin gülümser, gözü dolar, başını çevirir [D] |
 
-**P6 · Final (3:05–3:28).**
-| # | Süre | Görüntü | Replik |
+### P6 · Final (2:46–3:28)
+| # | Süre | Görüntü | Replik / ses |
 |---|---|---|---|
-| 1 | 0–5 | Deniz Ece'nin kapısında, koli kolunda; B19'daki küçük parmak vedası; arkasında güneş huzmesinde toz zerreleri savrulur → **B19 toz** | — |
-| 2 | 5–12 | Oda 24, Meriç alçak sandalyeye oturur (göz hizası Ece'nin altında); Ece'de belli belirsiz tanıma (rüyadaki müşteri) | Meriç [D]: "Merhaba Ece. Ben Meriç." · Ece [D] (fısıltı, gülümser): "Hoş geldiniz." |
-| 3 | 12–18 | Ece banknotları ona iter | Ece [D]: "Bu... annemin tedavisine yeter mi?" |
-| 4 | 18–23 | 2 sn sessizlik; Meriç ağzını açar, vazgeçer, parmaklarını paranın üstüne kapatır (tek çekim, yavaş içe itiş) | Meriç [D]: "Sen bunu sakla." → son seçeneği (C bölümü) |
+| 1 | 0–4 | Deniz Oda 24'ün kapısında, koli kolunda; B19'daki küçük parmak vedası; gider, arkasında güneş huzmesinde toz zerreleri savrulur → **B19 Deniz'in toza dönmesi** | — |
+| 2 | 4–10 | Oda 24, Meriç alçak sandalyeye oturur (göz hizası Ece'nin altında). Ece'nin yüzünde belli belirsiz tanıma (rüyadaki müşteri) | Meriç [D]: "Merhaba Ece. Ben Meriç." · Ece [D] (fısıltı, gülümser): "Hoş geldiniz." |
+| 3 | 10–15 | Ece iki banknotu ona doğru iter | Ece [D]: "Bu... annemin tedavisine yeter mi?" |
+| 4 | 15–21 | 2 sn sessizlik, ortam da kısılır. Meriç ağzını açar, vazgeçer; parmaklarını paranın üstüne kapatır. Tek çekim, yavaş içe itiş | Meriç [D] (boğuk): "Sen bunu sakla." |
+| 5 | 21–25 | Ece parayı yastığın altına koyar, ninniyi mırıldanır. 23:00, panjur iner (kepenk sesi), oda kararır | ninni → floresan vızıltısı |
+| 6 | 25–28 | **KORKU BAŞLAR.** Hemşire masası, gece. LED saat 02:59 → **03:00**. Meriç tek başına, dosya açık | floresan, saat bip |
+| 7 | 28–31 | servis kapısı **kendiliğinden** açılır, iki tonlu sinyal; camın ardında kimse yok. Meriç başını kaldırır, refleksle "Hoş—", durur, eli ağzına gider (**B1 aynası**) | sinyal, sonra sessizlik |
+| 8 | 31–34 | koridorun sonundaki ilaç odasından, **Ece'nin sesiyle**, yavaş: | Ses [D]: "Doktor bey... gel." |
+| 9 | 34–36 | Meriç'in gözü monitöre kayar: CCTV'de Oda 24, **Ece yatağında uyuyor** | — |
+| 10 | 36–40 | ilaç odasının kapısı gıcırdayarak aralanır; zifiri karanlıkta **iki iri göz açılır, bir kez kırpar** (B19 sonundaki gözler) | gıcırtı, derin nefes |
+| 11 | 40–42 | SİYAH. Tek dev ayak sesi (B19) | gümleme |
 
-**Tek müzik motifi [D]:** annenin özgün, sözsüz ninnisi (5–6 nota). P1'de 1 sn, P5'te Ece bahçede mırıldanır, finalde floresan vızıltısına döner. Gerilim müziği yalnız P1'de; gerçeklikte müzik çok az, sessizlik ve ortam sesleri (0,03–0,05).
+Korku kurgusu: 7–11'de müzik yok; yalnız floresan, sinyal, ses, nefes. Işık: masa lambası + monitörün soğuk mavisi; ilaç odası tamamen siyah. Ses (8) Ece'nin v4 sesinden işlenir (yavaşlatma, hafif boğukluk; B2'deki taklit ses işlemesi gibi). Gözler mevcut `CanavarGozler` modülüyle.
 
-### C. Son seçenekleri (kullanıcı seçecek)
-- **A (önerim) "Her gece açık":** Ece parayı yastığın altına koyar. 23:00 panjur iner (kepenk sesi), oda kararır; Meriç kapıda durur, gidemez. Ece gözlerini kapatıp ninniyi mırıldanır; mırıltı floresan vızıltısına, ardından market kapısının "ding-dong"una döner; tek kare: bomboş 2D market, neon "AÇIK 7/24" yanar. Siyah. Kart: "7/24" yavaşça "7. Servis · Oda 24"e döner.
-- **B "Hoş geldiniz":** 03:00, Ece masada. Kartlı kapı "kendiliğinden" açılır; Ece ilk kez kendini durdurmaz: "Hoş geldiniz." Giren Meriç'tir, elinde iki çay: "Hoş bulduk." Kural bozulur, hiçbir şey olmaz. Umutlu son.
-- **C "Bahçe":** 07:30, Meriç iki çayla Mert'in bankına oturur, Ece hırkalı cücelerin yanında; Ece bir çayı cüceye koyar. En sessiz son.
+---
 
 ### Hassas konu: Mert
-Yöntem hiçbir yerde söylenmez ve gösterilmez: replikte yalnız "Ece buldu" / "kaybettik"; görüntüde Ece'nin yüzü, aralık kapının düz ışığı, düşen kap, kapı camlarındaki yüzler, flu sedye. İp, askı, beden yok; ölüm romantikleştirilmez. Bölüm sonuna kısa destek kartı önerisi (karar sende): "Zor bir dönemden geçiyorsan yalnız değilsin. Acil durumda 112." Hastalar asla alay konusu değil; Hüsnü amca, Saniye teyze, Nermin şefkatle yazıldı.
+Yöntem hiçbir yerde söylenmez ve gösterilmez. Replikte yalnız "Onu Ece buldu". Görüntüde yalnız Ece'nin yüzü, aralık kapının düz ışığı, düşen kap, kapı camlarındaki yüzler ve flu sedye var. İp, askı ya da beden yok; ölüm romantikleştirilmez. Hastalar alay konusu değil.
 
-### Oyunculuk çizgisi [D]
-- **Ece (gerçeklik):** dizideki sesli, küfürlü Ece'nin tersi: az konuşur, kısa cümleler, alçak ses; çocuksu jestler (banknot köşesi düzeltme, yeleğin fermuarını çeneye çekme). Ağlamaz; gözyaşını izleyici döker. Ses: aynı Ece sesi, `[quietly]`, P5'te `[childlike] [happy]`.
-- **Deniz:** yorgun, sıcak, dramatik değil; tek kırılması P3'teki "Ama hiç de orada olmamış."da sesinin alçalması.
-- **Meriç:** dinleyen; replikleri soru; finalde yutkunma, elde hafif titreme.
-- **Nermin:** her şeyi bilen ama düzeltmeyen; "Biliyorum, kızım." bölümün ilk "ah be"si.
+### Oyunculuk [D]
+- **Ece (gerçeklik):** dizideki sesli, küfürlü Ece'nin tersi: kısa cümleler, alçak ses, çocuksu jestler. Ağlamaz, gözyaşını izleyici döker. Ses: aynı Ece sesi, `[quietly]`; P5'te `[childlike] [happy]`.
+- **Deniz:** yorgun, sıcak, kısa cümleler; tek kırılması "Ama hiç orada olmamış."da sesinin alçalması.
+- **Meriç:** önce rahat ve biraz şüpheci (ilaç odası kuralına gülümser), P5'ten sonra sessizleşir, finalde boğuk. Korku sahnesinde konuşmaz, yalnız nefes.
+- **Nermin:** her şeyi bilir ama düzeltmez; "Biliyorum, kızım." bölümün ilk "ah be"si.
+
+### Kesilenler ve gerekçesi
+- **Komedi anları:** B4 "kaç kaç", B7–B8 "nah" ve "did ind jib", B12 tuvalet, B13 "Madde 7" (ton).
+- **Anlaşılırlık için v2'den çıkarılanlar:** B3 gönderilmeyen mesajlar, B3 protez elli bakıcı, B9 TV haberi, B10 güvercin, B10,5 ayna, B15 "şşşh" hasta, B15 telefon, B16 banyo çizelgesi, B18 peluş rakun.
+- **Yedekte:** süre ya da ihtiyaç olursa P4'e 2,5'er sn'lik bölünmüş ekran olarak girebilecekler: B10 güvercin (parmaklık ardında) ve B3 mesajlar ("Anne iyiyim." · Mesaj gönderilemedi).
 
 ### Üretim notu
-Yeni: hastane servisi (Oda 24, koridor, hemşire masası, kamera/gözlem odası, ortak salon, bahçe + bank), hasta kıyafetli Ece (sivilceli), Nermin, Hüsnü amca, Saniye teyze, yaşlı Sabri, çocuk Ece, genç anne (fatura sahnesi), broşür (3 hâl), yelek, eski telefon ekranı, sanat defteri. Dizi kareleri mevcut renderlardan (kredi yok). Yeni sesler: Deniz, Nermin, Hüsnü, baba, müdür (telefon), Ece'nin gerçeklik replikleri; Meriç'in sesi B19'dan.
+Yeni mekânlar: servis koridoru, Oda 24, hemşire masası, gözlem odası, ortak salon, ilaç odası kapısı, bahçe ve bank, fakir ev salonu (çocuk göz hizası).
+Yeni kadro: hasta kıyafetli ve sivilceli Ece, Nermin, yaşlı Sabri, çocuk Ece, genç anne, bahçıvan, yaşlı hasta.
+Yeni eşyalar: broşür (3 hâl), yelek, fotoğraf, resim defteri.
+Dizi kareleri mevcut renderlardan alınır (kredi gerekmez).
+Bölünmüş ekran genel modül olarak yapılır (`BolunmusEkran`: üst klip/kare + alt sahne, ortada ince çizgi).
+Yeni sesler: Deniz, Nermin, baba, bahçıvan; Ece'nin gerçeklik replikleri; işlenmiş "Doktor bey... gel." Meriç'in sesi B19'dan.
 
-### D. Sorular
-1. Son: **A, B ya da C?**
-2. Destek kartı (112) eklensin mi?
-3. Kalabalık ise P4'ten neler çıkabilir? (Önerim: önce B15 "şşşh" hasta ve B13 dans çıkar.)
+### Doğaçlama [D] özeti
+Bağlantıların gerçek karşılıkları; Nermin; servis kuralları; "7. Servis · Oda 24"; broşür ve hâlleri; yelek, fotoğraf, resim defteri; ilaç odası kuralı ve korku finali; bölünmüş ekran; rüyadaki ayrıntılar ve gizli ipuçları; Deniz, Meriç, Nermin, baba ve bahçıvanın bütün replikleri; Ece'nin gerçeklik replikleri; "Yüz... iki yüz" geri dönüşü; ninni motifi.
 
-### E. Doğaçlama [D] özeti
-Bağlantı haritasındaki bütün gerçeklik karşılıkları; Nermin, Hüsnü, Saniye teyze, Cemil, müdür; servis kuralları; 7. Servis · Oda 24; broşür ve hâlleri; yelek, fotoğraf, peçete notu, eski telefon mesajları, sanat defteri; rüyadaki çay bardağı, aile fotoğrafı, böceğin üstündeki deri/yelek parçaları, gizli ipuçları; Deniz, Meriç, Nermin, baba, Ece'nin gerçeklikteki bütün replikleri; "Yüz... iki yüz" geri dönüşü; ninni motifi; son seçenekleri; destek kartı.
+### Sorular
+1. Korku finalindeki ses Ece'nin mi olsun (önerim: "Hepsi kafasında mıydı?" sorusunu açık bırakır), yoksa annesinin mi?
+2. Destek kartı (112): video içinde değil, yalnız açıklama metninde olsun mu? (Korku finalinin etkisini bozmasın diye.)
