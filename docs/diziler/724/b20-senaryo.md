@@ -198,3 +198,7 @@ Bağlantıların gerçek karşılıkları; servis kuralları; "7. Servis · Oda 
 
 ### Sorular
 1. Destek kartı (112) yalnız açıklama metninde mi olsun, videonun sonunda mı?
+
+## Üretim (15 Aralık 2026, gece; `tools/b21_uret.py` → `724-21.json`, 3:30)
+Kullanıcı metni ve replikleri aynen. Süre tavanı (3:30) için çıkanlar (hepsi [D] idi): P2 panjurun açılışı (panjur P4'te kalkıyor), P4 CCTV girişi ("Geceleri uyumuyor / Ne yapıyor / Çalışıyor"), kural panosu + "Kurallarını panodan ezberledi", gece dizisinden duvara dönük hasta, resim defteri, sarı tulumlu ilaçlama ekibi, P3 Berkay'ın bakışı ve çıkışa yürüyüş. Ses dosyaları üretildi, kullanılmadı (kredi harcanmadı).
+Üretimde eklenen [D] ayrıntılar: Ece'nin ağzını eliyle kapatması (kapı), kasa sahnesinde hemşirenin kollar kavuşuk gülümsemesi, yaşlı hastanın TV karı önünden geçişi (Samara), çikolatada babanın kızı omzundan çekmesi, böceğin süpürgelikte önde net/Ece arkada flu, çöküşün yakında hareket üstünde kesilmesi, Mert'in katlı havlu yığını, bahçıvanın fenerli cüceyi koyup ellerini silmesi (altyazı: "Şöyle. Düzen şarttır."), babanın sendelemesi, Ece'nin banknotları kaldırıp göstermesi, Meriç'in kalemi dizine yatırması, Deniz'in vedasından sonra huzmede savrulan toz zerreleri, ışık kapanınca odanın kararması, final yakın planının tam üstten çekilmesi.
