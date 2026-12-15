@@ -345,12 +345,13 @@ cek(T["SF"], T["SG"], KMY, it_(KMY, 40), "SF Meriç: noluyo lan bakışı")
 cek(T["SG"], T["SG2"], KEM, it_(KEM, 60), "SG Ece: Güzel olur ama öğle vardiyası...")
 cek(T["SG2"], T["SH"], KARAL, it_(KARAL, 90), "SG2 [D] kapı aralığı: lider dinler, karar verir")
 cek(T["SH"], T["SI"], it_(KSIL, -30), it_(KSIL, 20), "SH kapı: gıcırdar, üç cüce çıkar")
-cek(T["SI"], T["SJ"], KST, it_(KST, 60), "SI-SJ0 kule; 4. cüce Mert'in kıyafetlerini getirir, fırlatır")
+cek(T["SI"], T["SJ0"], KST, it_(KST, 50), "SI kule kurulur")
+cek(T["SJ0"], T["SJ"], it_(KSIL, 10), it_(KSIL, 70), "SJ0 [v4b montaj] 4. cüce Mert'in kıyafetlerini getirir, fırlatır")
 cek(T["SJ"], T["SK"], KE, it_(KE, 40), "SJ Ece: boş bakış (kumaş hışırtısı)")
 cek(T["SK"], T["SKM"], KST, it_(KST, 40), "SK kule Mert'in kıyafetinde; maske fırlatılır, tutulur")
-cek(T["SKM"], T["SK2"], KMASK, it_(KMASK, 60), "SKM insert: elde Mert'in yüzü (maske)")
-cek(T["SK2"], T["SL"], KST, it_(KST, 30), "SK2 kule: şapkayı kafayla fırlatır")
-cek(T["SL"], T["SM"], KFL, it_(KFL, 80), "SL lider yüz: Mert maskesi yüze")
+cek(T["SKM"], T["SK2"], KMASK, it_(KMASK, 110), "SKM insert: elde Mert'in yüzü (maske)")
+cek(T["SK2"], T["SL"], it_(KST, 20), it_(KST, 90), "SK2 kule: şapkayı kafayla fırlatır")
+cek(T["SL"], T["SM"], KFL, it_(KFL, 140), "SL lider yüz: Mert maskesi yüze")
 cek(T["SM"], T["SN"], KFM, it_(KMG, 15), "SM eşleşen kesme: Mert! Taa taaa")
 sm = T["SM"]
 YK += [[R3(sm + 0.2), *KFM], [R3(sm + 0.45), *lerp(KFM, KMG, 0.6)], [R3(sm + 0.7), *lerp(KFM, KMG, 0.92)], [R3(sm + 0.95), *KMG]]
@@ -1020,7 +1021,10 @@ SFX = [
     Es(T["ESNE"] + 0.1, "efekt/b7_esneme", 0.4),
     Es(T["ARAL"], "efekt/kapi_gicirti", 0.07, sure=0.7),                                # [D] çok kısık: aralanış
     Es(DK0, "efekt/kapi_gicirti", 0.3),
-    Es(T["SH"] + 0.3, "muzik/b7_sofra_komik", 0.1, sure=T["SM"] - T["SH"] - 0.3, zarf=[[0, 0], [0.5, 1], [T["SM"] - T["SH"] - 0.6, 1], [T["SM"] - T["SH"] - 0.3, 0]]),
+    # [v4b] YÜKSELEN MONTAJ (kullanıcı seçti): kesmelere oturan hızlanan perküsyon (GENEL montaj_yukselis), SL+0,85'te kuru kesilir,
+    # ~0,8 sn sessizlik (yalnız kuş ortamı), sonra Mert "Taa taaa!" + ta-daa vuruşu
+    Es(T["SH"] + 0.3, "muzik/montaj_yukselis_b19", 0.17),
+    Es(ws("MT", 1) - 0.02, "muzik/montaj_tada", 0.3),
     Es(SI + 0.22, "efekt/b16_hop_tik", 0.35), Es(SI + 0.6, "efekt/b16_hop_tik", 0.3), Es(SI + 0.62, "efekt/darbe", 0.08),
     Es(SI + 0.75, "efekt/b16_hop_tik", 0.35), Es(SI + 1.25, "efekt/b16_hop_tik", 0.3), Es(SI + 1.27, "efekt/darbe", 0.08),
     Es(T["SJ"] + 0.15, "efekt/el_kumas_firlat", 0.3), Es(T["SJ"] + 0.6, "efekt/kumas_burus", 0.25),

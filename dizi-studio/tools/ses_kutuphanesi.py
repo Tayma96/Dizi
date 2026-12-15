@@ -1419,6 +1419,98 @@ def e_b16p2():
     save(C, "parca_sonu_drone", fade(dr, 0.5, 0.15), f"{R}: parça sonu C altında yükselen, ÇÖZÜLMEYEN alçak drone (D2+D#2 yarım ton sürtünmesi + A2), 6 sn; karartmada kuru kesilir (final hissi yok). 0,12-0,18.")
 
 
+# ---------------------------------------------------------------- GENEL: yükselen montaj (B19 v4, kullanıcı: "hiç yükseliş yok")
+def _kick(v=1.0):
+    d = t_(0.35)
+    return np.sin(2 * np.pi * 55 * d * (1 + 2.2 * np.exp(-d * 30))) * np.exp(-d * 11) * v
+
+
+def _snare(v=1.0, d=0.22):
+    tt = t_(d)
+    return (hp(noise(d), 1800) * 0.8 + np.sin(2 * np.pi * 190 * tt) * 0.5) * np.exp(-tt * 24) * v
+
+
+def _hat(v=0.3):
+    return hp(noise(0.05), 7000) * np.exp(-t_(0.05) * 90) * v
+
+
+def _crash(v=0.6, d=1.6):
+    tt = t_(d)
+    return hp(noise(d), 4500) * np.exp(-tt * 2.6) * v
+
+
+def _pluck(f, v=0.5, d=0.32):
+    tt = t_(d)
+    x = (sg.sawtooth(2 * np.pi * f * tt) * 0.6 + np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 13)
+    return lp(x, 2600) * v
+
+
+def montaj_yukselis(sure, vurgular, bpm0=112, bpm1=168, kok=50, rulo=1.4):
+    """Genel yükselen montaj müziği: tempo bpm0->bpm1 hızlanır; her `vurgular` zamanında (kesme) kick+zil vurgusu
+    ve ostinato yarım ton yükselir (kesmeye oturan modülasyon); son `rulo` sn trampet rulosu kreşendo + gürültü yükselişi;
+    sonda KURU kesilir (ardından sessizlik bırakılır: şaka/vuruş sessizlikte oturur). Döner: mono dizi."""
+    buf = np.zeros(int(sure * SR) + SR)
+    # 8'lik vuruş zamanları (tempo doğrusal artar)
+    zam, faz, t, dt = [], 0.0, 0.0, 0.001
+    while t < sure - rulo:
+        bpm = bpm0 + (bpm1 - bpm0) * t / sure
+        faz += dt * bpm / 60 * 2
+        if faz >= len(zam):
+            zam.append(t)
+        t += dt
+    ost = [0, 3, 7, 3, 10, 7, 3, 5]
+    for i, tt in enumerate(zam):
+        kaydir = sum(1 for v in vurgular if v <= tt)
+        g = 0.55 + 0.45 * tt / sure                         # genel kreşendo
+        if i % 4 == 0:
+            place(buf, _kick(0.8 * g), tt)
+        if i % 4 == 2:
+            place(buf, _snare(0.45 * g), tt)
+        place(buf, _hat(0.22 * g), tt)
+        place(buf, _pluck(midi(kok + kaydir + ost[i % 8]), 0.42 * g), tt)
+    # vurgular: kesmelerde kick + kısa zil + alçak dize
+    for v in vurgular:
+        place(buf, _kick(1.0), v)
+        place(buf, _crash(0.28, 0.9), v)
+    # son rulo: 16'lık -> 32'lik, kreşendo + yükselen gürültü
+    r0 = sure - rulo
+    n = 0
+    tt = r0
+    while tt < sure - 0.02:
+        a = (tt - r0) / rulo
+        place(buf, _snare(0.25 + 0.75 * a, 0.12), tt)
+        tt += 0.09 - 0.06 * a
+        n += 1
+    sw = noise(rulo)
+    tr = t_(rulo)
+    sweep = np.zeros_like(sw)
+    for k in range(8):                                  # parça parça yükselen bant geçiren
+        a0, a1 = int(len(sw) * k / 8), int(len(sw) * (k + 1) / 8)
+        sweep[a0:a1] = bp(sw, 400 * 1.45 ** k, 900 * 1.45 ** k)[a0:a1]
+    place(buf, sweep * (tr / rulo) ** 2 * 0.5, r0)
+    buf = reverb(buf, 0.9, 0.12)
+    buf = buf[: int(sure * SR)]
+    buf[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))   # kuru kesme
+    return buf
+
+
+def montaj_vurus():
+    """Genel: 'ta-daa' vuruşu (majör akor üflemeli + kick + zil), 2 sn."""
+    d = 2.0
+    tt = t_(d)
+    ak = sum(sg.sawtooth(2 * np.pi * midi(n) * tt * (1 + 0.002 * j)) for j, n in enumerate((50, 57, 62, 66, 69)))
+    ak = lp(ak, 3200) * np.minimum(1, tt / 0.015) * np.exp(-tt * 1.6) * 0.35
+    return reverb(mix(ak, _kick(1.0), _crash(0.5, 2.0)), 1.4, 0.2)
+
+
+def m_montaj_b19():
+    # 724-20 dönüşüm montajı: SH+0,3 (85,583) -> SL+0,85 (95,933); kesmeler SI, SJ0, SJ, SK, SKM, SK2, SL
+    b = 85.583
+    v = [x - b for x in (87.283, 88.883, 90.283, 91.583, 93.183, 94.133, 95.083)]
+    save("muzik", "montaj_yukselis_b19", montaj_yukselis(95.933 - b, v), "GENEL montaj_yukselis() ile: B19 dönüşüm montajı, 112->168 bpm, kesmelere oturan vurgular, yarım ton yükselen ostinato, sonda trampet rulosu + kuru kesme (10,35 sn).", stereo_width=0.35)
+    save("muzik", "montaj_tada", montaj_vurus(), "GENEL montaj_vurus(): ta-daa majör akor vuruşu + kick + zil (2 sn). Montaj sonrası sessizliğin ardından.")
+
+
 if __name__ == "__main__":
     want = set(sys.argv[1:])
     jobs = {
@@ -1427,6 +1519,7 @@ if __name__ == "__main__":
         "efekt": [e_all, e_b10p2, e_b10p2_ense],
         "b16": [e_b16p1],
         "b16p2": [e_b16p2],
+        "montaj": [m_montaj_b19],
     }
     cat_path = os.path.join(OUT, "katalog.json")
     if os.path.exists(cat_path):

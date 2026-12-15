@@ -3775,6 +3775,20 @@
   "loop": false,
   "desc": "ElevenLabs Music: Quiet uneasy underscore for a night convenience store scene in a Turkish mystery series, soft muted electric piano and warm synth pad, gentle pulse, friendly on the surface but something feels slightly off, subtle dissonant notes, no vocals, minimal, slow"
  },
+ "muzik/montaj_tada": {
+  "file": "ses/muzik/montaj_tada.mp3",
+  "category": "muzik",
+  "duration": 2.0,
+  "loop": false,
+  "desc": "GENEL montaj_vurus(): ta-daa majör akor vuruşu + kick + zil (2 sn). Montaj sonrası sessizliğin ardından."
+ },
+ "muzik/montaj_yukselis_b19": {
+  "file": "ses/muzik/montaj_yukselis_b19.mp3",
+  "category": "muzik",
+  "duration": 10.35,
+  "loop": false,
+  "desc": "GENEL montaj_yukselis() ile: B19 dönüşüm montajı, 112->168 bpm, kesmelere oturan vurgular, yarım ton yükselen ostinato, sonda trampet rulosu + kuru kesme (10,35 sn)."
+ },
  "muzik/romantik": {
   "file": "ses/muzik/romantik.mp3",
   "category": "muzik",
