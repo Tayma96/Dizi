@@ -164,7 +164,7 @@ Es = lambda t, ad, v=0.5, **k: {"name": ad, "at": R3(t), "volume": v, **k}
 SFX = [
     Es(T["ADIM"], "efekt/b10_sub", 0.3), Es(T["ADIM"], "efekt/el_kapi_arkasi_gum", 1.0, perde=0.35), Es(T["ADIM"] + 0.04, "efekt/esya_dusme", 0.3, perde=0.6),
     Es(T["S1"], "efekt/b10p2_role_kapa", 0.35, perde=0.6),                                      # acil ışık rölesi
-    Es(0.3, "muzik/b9_dehset", 0.2, sure=T["S6"] - 0.3, zarf=[[0, 0], [1.0, 0.7], [T["S5"] - 0.3, 1], [T["S5"], 0.15], [T["S6"] - 0.3, 0.15], [T["S6"] - 0.3, 0]]),
+    Es(0.3, "muzik/b9_dehset", 0.2, sure=T["S6"] - 0.3, zarf=[[0, 0], [1.0, 0.7], [T["S5"] - 0.3, 1], [T["S5"], 0.15], [T["S6"] - 0.6, 0.15], [T["S6"] - 0.3, 0]]),
     Es(T["S6"], "muzik/b10p2_muzik", 0.28, sure=T["KAPA"] - T["S6"], zarf=[[0, 0], [0.6, 0.8], [T["KAPA"] - T["S6"] - 0.4, 1], [T["KAPA"] - T["S6"], 0]]),
     Es(T["S1"], "muzik/b10p2_drone_alt", 0.12, sure=T["KAPA"] - T["S1"]),
     *[Es(T["DAM0"] + 0.35 * i, "efekt/b5_kitin_catirti", 0.4, perde=0.45 + 0.05 * (i % 3)) for i in range(7)],
