@@ -307,6 +307,16 @@ const HandProp: React.FC<{ prop: Prop; x: number; y: number; look: Look }> = ({ 
           {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${x - 36} ${y - 96 + i * 22} h 10 M ${x - 22} ${y - 96 + i * 22} H ${x + 36} M ${x - 22} ${y - 88 + i * 22} H ${x + 20}`} stroke="#6a6a6a" strokeWidth={2.5} />)}
         </g>
       );
+    case "koli":
+      // karton koli (kol altında/önde taşınır; sağ elin öğesi): kapak katları, bant
+      return (
+        <g transform={`rotate(-4 ${x} ${y})`}>
+          <rect x={x - 110} y={y - 120} width={170} height={130} rx={5} fill="#c89a62" stroke={OUT} strokeWidth={3.5} />
+          <path d={`M ${x - 110} ${y - 120} l 18 -22 h 134 l 18 22`} fill="#b8884e" stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <rect x={x - 36} y={y - 120} width={22} height={130} fill="#d8c8a0" opacity={0.85} />
+          <path d={`M ${x - 96} ${y - 40} h 40`} stroke="#5a4028" strokeWidth={4} />
+        </g>
+      );
     case "havluYigin":
       // katlı havlu yığını (iki elle göğüs önünde taşınır; sağ elin tuttuğu öğe olarak verilir): 4 havlu, kenar kıvrımları
       return (

@@ -17,7 +17,9 @@
  *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
  *   yaratik?: [{ ad, tur: "bocek", w [[T,x,z]], boy (m), taban?, gor?, set?, dEk?, ayna?, tOfs?, tutar? {kisi, y, taraf, dx?, dz?, sik?}, q: { DevBocek alanları; sayı ya da [[T,v]] },
  *              asili?: [{ x, y, en, boy, renk, aci? }] (yerel birimde gövdeye asılı yırtık kumaş: B5 böceğinde Sabri'nin yelek yırtığı) }]
- *   B20 plan ekleri: film? (CSS; setin film tonunu ezer), esles? (engine/esles2d: eşleşen kare / bölünmüş ekran), cctv? (güvenlik kamerası)
+ *   B20 plan ekleri: film? (CSS; setin film tonunu ezer), esles? (engine/esles2d: eşleşen kare / bölünmüş ekran), cctv? (güvenlik kamerası),
+ *     toz? { kutu [x0,y0,x1,y1] (ekran px, ışık huzmesinin bölgesi), n, yogun [[r,0..1]], savur [[r,0..1]] (geçen birinin ardından girdap), renk? }:
+ *     huzmede süzülen toz zerreleri (ekran katmanı; tohumlu, kendi kendine yavaş yükselir; savur'da dağılıp hızlanır)
  * }
  * ===================================================================================== */
 import React from "react";
@@ -267,11 +269,34 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
         ))}
       </AbsoluteFill>
       {flas > 0.01 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,236,190,1), rgba(255,170,90,0.55) 60%, rgba(255,140,60,0.2))", opacity: flas, mixBlendMode: "screen" }} /> : null}
+      {pl.toz ? <TozKatman z={pl.toz as Prm} r={r} /> : null}
       {pl.beyaz ? <AbsoluteFill style={{ background: "#fbf8f2", opacity: kf1(pl.beyaz, r, 0) }} /> : null}
       {pl.karart ? <AbsoluteFill style={{ background: "#000", opacity: kf1(pl.karart, r, 0) }} /> : null}
       <FilmSon f={f} gren={gren} vinyet={(pl.vinyet as number) ?? 0.42} />
       <CctvKatman c={pl.cctv as Prm | undefined} r={r} f={f} />
       <EslesKatman liste={pl.esles as EslesGirdi[] | undefined} r={r} fps={fps} />
+    </AbsoluteFill>
+  );
+};
+
+/** huzmede süzülen toz zerreleri (GENEL, plan.toz): ekran uzayında, tohumlu; savur 0..1 geçen birinin ardından girdap/dağılma */
+const TozKatman: React.FC<{ z: Prm; r: number }> = ({ z, r }) => {
+  const [x0, y0, x1, y1] = (z.kutu as number[]) ?? [300, 300, 800, 1400];
+  const yo = kf1(z.yogun, r, 1), sv = kf1(z.savur, r, 0);
+  if (yo < 0.01) return null;
+  const n = (z.n as number) ?? 60;
+  return (
+    <AbsoluteFill style={{ mixBlendMode: "screen", pointerEvents: "none" }}>
+      <svg width={1080} height={1920}>
+        {Array.from({ length: n }).map((_, i) => {
+          const a = random(`tz${i}a`), b = random(`tz${i}b`), c = random(`tz${i}c`);
+          const hiz = 8 + 22 * c + 160 * sv * (0.5 + b);
+          const fx = x0 + (x1 - x0) * a + Math.sin(r * (0.6 + c) + i) * (14 + 90 * sv) + sv * 120 * (b - 0.5) * r;
+          const fy = y1 - (((y1 - y0) * b + r * hiz) % (y1 - y0));
+          const rr = 1.6 + 3.2 * c, op = (0.25 + 0.6 * random(`tz${i}d`)) * yo * (0.6 + 0.4 * Math.sin(r * 2.1 + i * 1.7));
+          return <circle key={i} cx={fx.toFixed(1)} cy={fy.toFixed(1)} r={rr.toFixed(2)} fill={(z.renk as string) ?? "#fff1cc"} opacity={Math.max(0, op).toFixed(3)} />;
+        })}
+      </svg>
     </AbsoluteFill>
   );
 };

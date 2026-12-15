@@ -51,9 +51,10 @@ YANKI = "aecho=0.8:0.5:35|60:0.25|0.15"
 ISLE = {
     "A01": "lowpass=f=1800,volume=0.95",                                                     # duvar ardı
     "E01": YANKI, "A02": YANKI, "L01": YANKI, "E03": YANKI, "L02": YANKI, "E04": YANKI, "L03": YANKI,
-    "E02": f"atrim=0:2.7,afade=t=out:st=2.3:d=0.4,{YANKI}",                                 # dört çekiş, 2,7 sn
+    "E02": f"atrim=0:2.1,afade=t=out:st=1.75:d=0.35,{YANKI}",                               # üç çekiş, 2,1 sn (süre: ≤3:30)
     "E05": "atrim=0:1.18,aecho=0.8:0.75:70|140|230:0.45|0.32|0.2",   # yankılı; çığlığın ortasında P2'ye sert kesme (kalanı P2'de kuru)
     "G01": "lowpass=f=2600,aecho=0.8:0.35:80:0.18",                   # bahçıvan uzaktan, kendi kendine
+    "E14": "atrim=0:2.45,afade=t=out:st=2.42:d=0.03",                # final: çığlık siyahta kesilir
 }
 VOICE = {}
 for k_, v_ in KAY.items():
@@ -68,7 +69,8 @@ for k_, v_ in KAY.items():
 ffx(f"{K}/public/{KAY['E05']['file']}", f"{SV}/E05_kuru.mp3", "volume=1")
 ffx(f"{K}/public/{KAY['A01']['file']}", f"{SV}/A01_alcak.mp3", "lowpass=f=1400")
 ffx(f"{K}/public/{KAY['A01']['file']}", f"{SV}/A01_kuru.mp3", "volume=1")
-ffx(f"{K}/public/{KAY['E09']['file']}", f"{SV}/E09.mp3", "volume=1")        # P4: sessiz hıçkırık, Deniz'in V.O.'sunun altında
+ffx(f"{K}/public/{KAY['E09']['file']}", f"{SV}/E09.mp3", "volume=1")
+ffx(f"{K}/public/ses/b20/ninni.mp3", f"{SV}/ninni_uzak.mp3", "lowpass=f=900,aecho=0.8:0.6:120|240:0.4|0.25")   # P6: çok uzaktan, rüyanın kapısı        # P4: sessiz hıçkırık, Deniz'in V.O.'sunun altında
 VOICE["G01"]["subtitle"] = "Şöyle. Düzen şarttır."            # Almanca mırıltı, altyazıda Türkçesi (altyazı kelime listesinden okunur)
 VOICE["G01"]["words"] = [{"w": "Şöyle.", "start": 0.0, "end": 0.2}, {"w": "Düzen", "start": 0.2, "end": 2.38}, {"w": "şarttır.", "start": 2.38, "end": 3.5}]
 D = {k_: v_["duration"] for k_, v_ in VOICE.items()}
@@ -242,7 +244,7 @@ def p1():
           [t + 3.35, *B([0.05, 1.45, 0.3], [bas(elW, 1.3), (1.17, 0.3, 4.72), (-0.93, 0.3, 4.72), (0.1, 2.25, 2.7), (-0.2, 0.0, 2.2)], fov=62, yuzY=900)]]
     P.plan(t, "s4", "salonRuya", fk, kisiler=["AN1", "EL1", "BO1"], elde=0.55, **SAL)
     # S5 anne yakın: "Kızımı bırakın..." (teslimiyet; cümle ortasında "gelme" diye baş sallar [D])
-    t = fr(T["S4"] + 3.95)
+    t = fr(T["S4"] + 3.2)
     A02 = P.line("A02", t + 0.12, "anne_elbise20", 0.95, q=an)
     for dt, v in ((1.6, -0.12), (1.85, 0.1), (2.1, -0.08), (2.35, 0.0)):
         A(an, "bak", A02 + dt, 0.05, -0.15, v)
@@ -327,7 +329,7 @@ def p1():
     k13 = B([-0.3, 1.47, 1.45], [bas(ecW, 1.5)], fov=30, yuzY=760)
     P.plan(t, "s13", "salonRuya", k13, kisiler=["EC2"], elde=0.1, karart=[[t, 0], [t + 0.3, 0.3]], **SAL)
     # S14 koşu: önden; yer değiştirmez (yürüyüş döngüsü), tek dolly zoom: salon uzaklaşır; ışıklar tek tek söner. Çığlık P2'ye taşar
-    t = fr(t + 1.9)
+    t = fr(t + 1.6)
     T["KOS"] = t
     eW4 = (-0.05, 1.0)
     ec3 = H.karakter("ece_ruya20", duygu=[[0, "dehset"]], kirpmaz=[[0, 99]], sacDagin=True, govdeYon=[[0, 180]], kos=[[0, 99]], tears=[[0, 0.7]],
@@ -419,7 +421,7 @@ def p2():
     A(e, "elR", 8.8, 60, -430)
     A(e, "duygu", 7.3, "uzgun"); A(e, "omuzDus", 7.3, 0); A(e, "omuzDus", 8.0, 0.6)
     H.don(e, 7.2, (0.35, 0.05, 0.3), (0.55, 0.0, 0.5))
-    E07 = P.line("E07", 7.75, "ece_hasta20", 0.78, q=e)
+    E07 = P.line("E07", 7.5, "ece_hasta20", 0.78, q=e)
     H.don(e, E07 + 0.9, (0.55, 0.0, 0.5), (0.15, 0.25, 0.1))     # cümle Deniz'e değil, havaya
     D01 = P.line("D01", fr(P.ve("E07") + 0.45), "deniz_dr20", 0.9, q=d)
     A(d, "tilt", D01, 0); A(d, "tilt", D01 + 0.6, 6)
@@ -433,21 +435,15 @@ def p2():
            kisiBlur={"E": [[D01, 7]]}, **S)
     # S5 geniş sabit: 07:30 panjur kalkar; güneş odaya dolar; Ece'nin omuzları iner, gözleri kısılır
     t = fr(P.ve("D01") + 0.35)
-    T["PAN"] = t + 0.25
-    P.SET["oda24"]["panjur"] += [[T["PAN"], 0.62], [T["PAN"] + 2.0, 0.0]]
-    A(e, "gozKis", T["PAN"] + 0.8, 0); A(e, "gozKis", T["PAN"] + 1.4, 0.55); A(e, "omuzDus", T["PAN"] + 1.0, 1.0)
-    A(e, "duygu", T["PAN"] + 1.0, "yorgun"); A(e, "nefesKesik", T["PAN"] + 1.2, 0)
-    P.plan(t, "s5", "oda24", B([-1.3, 1.7, 0.4], [(-0.75, 0.9, 2.8), (0.0, 1.6, 3.6)], fov=58, yuzY=900), kisiler=["E", "D"], elde=0.1, **S)
-    P.es(T["PAN"], "efekt/el_kepenk_acilma", 0.5)
-    # S6 koridor: Deniz kapıyı kapatır; "Annesine haber verelim mi?" ... 0,6 sn ... "Annesi on üç yıl önce öldü." Meriç donar
-    t = fr(t + 2.55)
+    T["PAN"] = t
+    t = fr(t)
     T["KOR"] = t
     dk, mk = (-1.0, 12.95), (-0.35, 12.05)
     d2 = H.karakter("deniz_dr20", duygu=[[0, "yorgun"]], kirpmaz=[[0, 99]], govdeYon=[[0, 95], [t + 0.9, H.govde_yon(dk, mk)]], bak=[[0, 0, 0, 0], [t + 0.9, -0.3, 0.0, -0.25]],
                     elL=[[0, -118, -440]], elR=[[0, 200, -520], [t + 0.8, 118, -440]])
     m2 = H.karakter("meric_dr20", duygu=[[0, "uzgun"]], govdeYon=[[0, H.govde_yon(mk, dk)]], bak=[[0, 0, 0, 0]], elR=[[0, 120, -330]], elL=[[0, -128, -436]])
-    M01 = P.line("M01", t + 0.9, "meric_dr20", 0.9, q=m2)
-    D02 = P.line("D02", fr(P.ve("M01") + 0.6), "deniz_dr20", 0.9, q=d2)
+    M01 = P.line("M01", t + 0.5, "meric_dr20", 0.9, q=m2)
+    D02 = P.line("D02", fr(P.ve("M01") + 0.5), "deniz_dr20", 0.9, q=d2)
     A(d2, "bak", D02 - 0.3, -0.35, 0.0, -0.3)                               # cama bakar, Meriç'e değil
     A(m2, "duygu", P.ve("D02") - 0.4, "sok"); 
     m2["kirpmaz"] = [[P.ve("D02"), 99]]
@@ -457,11 +453,11 @@ def p2():
     P.plan(t, "s6", "servis", [[t, *k6], [P.ve("D02") + 0.6, *B([1.75, 1.55, 13.3], [bas(dk, 1.55), bas(mk, 1.68)], fov=40, yuzY=720)]], kisiler=["D2", "M2"], elde=0.15, **S)
     P.es(t + 0.2, "efekt/kapi_kapanma", 0.35)
     # S7 levha yakın -> 7/24 logosu (ding-dong uzak)
-    t = fr(P.ve("D02") + 0.55)
+    t = fr(P.ve("D02") + 0.4)
     T["LEV"] = t
-    P.plan(t, "s7", "servis", k6, kisiler=["D2", "M2"], esles=[{"tip": "kare", "src": "b21/esles/logo724.jpg", "r": [t, t + 1.3], "canli": 1.0, "itme": 0.02}], **S)
+    P.plan(t, "s7", "servis", k6, kisiler=["D2", "M2"], esles=[{"tip": "kare", "src": "b21/esles/logo724.jpg", "r": [t, t + 1.15], "canli": 1.0, "itme": 0.02}], **S)
     P.es(t, "b20/dingdong_uzak", 0.3)
-    P.son = t + 1.3
+    P.son = t + 1.15
     P.KIS += [kisi("E", "ece_hasta20", eW, e, boy=1.62, set="oda24", taban=[[0, -0.18]]),
               kisi("D", "deniz_dr20", dw, d, boy=1.66, set="oda24", taban=[[0, 0], [6.99, 0], [7.0, -0.18]]),
               kisi("M", "meric_dr20", mw, m, boy=1.8, set="oda24"),
@@ -526,20 +522,16 @@ def p3():
     P.plan(t, "s2", "servis", [[t, *k2], [kend + 1.5, *B([-1.15, 1.5, 5.6], [bas(eW, 1.5), bas(bW, 1.4)], fov=41, yuzY=760)]], kisiler=["B", "ES"], elde=0.2, **S2)
     P.es(t, "efekt/b12s_siren_dis", 0.12, sure=6.0, zarf=[[0, 0], [0.8, 1], [5.0, 1], [6.0, 0]])
     P.es(kend + 0.25, "efekt/el_kalem_uzun_cizgi", 0.4)
-    P.plan(kend + 1.15, "s2e", "servis", k2, kisiler=["B", "ES"], esles=[{"tip": "kare", "src": "b21/esles/b13_imza.jpg", "r": [kend + 1.15, kend + 2.05]}], **S2)
+    P.plan(kend + 1.15, "s2e", "servis", k2, kisiler=["B", "ES"], esles=[{"tip": "kare", "src": "b21/esles/b13_imza.jpg", "r": [kend + 1.15, kend + 1.9]}], **S2)
     # Ece yakın (Berkay'ın arkasından): "Sanırım deliriyorum." sakin ve kesin
-    t = fr(kend + 2.05)
+    t = fr(kend + 1.9)
     P.plan(t, "s2b", "servis", B([1.0, 1.5, 6.2], [bas(eW, 1.5)], fov=30, yuzY=700), kisiler=["B", "ES"], elde=0.15, kisiBlur={"B": [[t, 6]]}, **S2)
     E08 = P.line("E08", fr(P.ve("D04") + 0.35), "ece_sivil", 0.85, q=eq)
     A(eq, "bak", E08 - 0.4, 0.1, 0.1, 0.05); A(eq, "bak", E08, 0.0, 0.05, 0.0)
-    # Berkay başını kaldırır, ilk kez bakar ("bu kız farklı") [D]
     t = fr(P.ve("E08") + 0.1)
-    A(bq, "bak", t + 0.1, 0, 0.45, 0); A(bq, "bak", t + 0.45, 0, -0.1, 0); A(bq, "duygu", t + 0.4, "saskin")
-    P.plan(t, "s2c", "servis", B([0.9, 1.6, 4.6], [bas(bW, 1.4)], fov=30, yuzY=740), kisiler=["B", "ES"], elde=0.15, kisiBlur={"ES": [[t, 6]]}, **S2)
-    t = fr(t + 0.85)
-    P.plan(t, "s2d", "servis", k2, kisiler=["B", "ES"], esles=[{"tip": "kare", "src": "b21/esles/b10_deliriyorum.jpg", "r": [t, t + 1.0]}], **S2)
+    P.plan(t, "s2d", "servis", k2, kisiler=["B", "ES"], esles=[{"tip": "kare", "src": "b21/esles/b10_deliriyorum.jpg", "r": [t, t + 0.6]}], **S2)
     # S3 Deniz'e dönüş: Meriç "Ailesi?" (dosyadaki fotoğrafa bakarak) / Deniz kollar kavuşuk "Annesi o sekiz yaşındayken öldü."
-    t = fr(t + 1.0)
+    t = fr(t + 0.6)
     T["D3"] = t
     m3b = B([-1.1, 1.5, 3.0], [bas(MW, 1.2)], fov=34, yuzY=720)
     P.plan(t, "s3", "doktorOda", m3b, kisiler=["D3", "M3"], elde=0.15, kisiBlur={"D3": [[t, 7]]}, **S)
@@ -553,7 +545,7 @@ def p3():
     D05 = P.line("D05", t2 + 0.35, "deniz_dr20", 0.9, q=dk)
     A(dk, "bak", D05 + 1.4, 0.1, 0.3, 0.0)
     # S4 CANLANDIRMA, 13 yıl önce: vezne (sepya), çocuk göz hizası; fatura geri itilir; taburcu; çıkışta "Altın Kalp" afişi
-    t = fr(P.ve("D05") + 0.2)
+    t = fr(P.ve("D05") + 0.1)
     T["VEZ"] = t
     D06 = P.line("D06", t + 0.15, "deniz_dr20", 0.9)
     anV, ecV = (0.62, 3.75), (0.95, 3.85)
@@ -569,25 +561,13 @@ def p3():
     S4 = {"vinyet": 0.5, "gren": 0.05, "bgBlur": [[0, 2]]}
     P.plan(t, "s4", "vezne", [[t, *B([-0.6, 1.2, 4.3], [bas(anV, 1.5), bas(ecV, 1.1)], fov=44, yuzY=820)], [t + 2.6, *B([-0.5, 1.2, 4.25], [bas(anV, 1.5), bas(ecV, 1.1)], fov=40, yuzY=820)]],
            kisiler=["AN", "EC", "V"], elde=0.15, **S4)
-    # taburcu: sırtları, çıkış kapısına yürür; anne kızına ninni mırıldanır [D]
-    t3 = fr(P.ws("D06", 4) - 0.3)
-    yur = (t3 + 0.1, t3 + 2.6)
-    aq["yuru"] = [[yur[0], yur[1]]]; cq["yuru"] = [[yur[0], yur[1]]]
-    A(aq, "govdeYon", t3, 180); A(aq, "govdeYon", yur[0] + 0.3, H.govde_yon(anV, (-1.4, 0.3)))
-    A(cq, "govdeYon", t3, 180); A(cq, "govdeYon", yur[0] + 0.3, H.govde_yon(ecV, (-1.1, 0.4)))
-    A(aq, "tutL", t3, None); A(aq, "elL", t3, -100, -560); A(aq, "elL", yur[0] + 0.3, -150, -400); A(aq, "elPozL", t3, "rahat")
-    awV = [[0, *anV], [yur[0], *anV], [yur[1], -1.2, 1.3]]
-    cwV = [[0, *ecV], [yur[0], *ecV], [yur[1], -0.9, 1.45]]
-    P.plan(t3, "s4b", "vezne", [[t3, *B([1.0, 1.25, 4.6], [bas(anV, 1.4), (-1.4, 1.2, 0.0)], fov=50, yuzY=860)], [yur[1], *B([0.6, 1.25, 3.9], [(-1.0, 1.2, 1.3), (-1.4, 1.2, 0.0)], fov=50, yuzY=860)]],
-           kisiler=["AN", "EC", "V"], elde=0.2, **S4)
-    P.es(t3 + 0.5, "b20/ninni", 0.12, sure=4.2, zarf=[[0, 0], [0.6, 1], [3.6, 1], [4.2, 0]])
     # afiş: gülen model ("Birkaç ay sonra..." yarıda kalır; kesme sessizlikte)
     t4 = fr(P.ws("D06", 6) - 0.2)
     P.plan(t4, "s4c", "vezne", [[t4, *H.kam3(-1.0, 1.7, 2.6, -2.2, 1.95, 2.0, 30)], [P.ve("D06") + 0.6, *H.kam3(-1.25, 1.8, 2.45, -2.2, 1.95, 2.0, 26)]], kisiler=["AN", "EC"], elde=0.1, **S4)
-    t5 = fr(P.ve("D06") + 0.6)
-    P.plan(t5, "s5", "vezne", H.kam3(-1.25, 1.8, 2.45, -2.2, 1.95, 2.0, 26), kisiler=[], esles=[{"tip": "kare", "src": "b21/esles/b10_elif.jpg", "r": [t5, t5 + 1.2]}], **S4)
+    t5 = fr(P.ve("D06") + 0.4)
+    P.plan(t5, "s5", "vezne", H.kam3(-1.25, 1.8, 2.45, -2.2, 1.95, 2.0, 26), kisiler=[], esles=[{"tip": "kare", "src": "b21/esles/b10_elif.jpg", "r": [t5, t5 + 0.85]}], **S4)
     # S6 Deniz sandalyesine çöker: "Babası Sabri. Bir markette gece kasiyeriydi. Kovuldu." ("kovuldu"da bakışı kaçar)
-    t = fr(t5 + 1.2)
+    t = fr(t5 + 0.85)
     T["SAB"] = t
     do = H.karakter("deniz_dr20", duygu=[[0, "yorgun"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(DW, MW)]], bak=[[0, 0.1, 0.0, 0.0]],
                     elR=[[0, 100, -440]], elL=[[0, -100, -440]])
@@ -598,7 +578,7 @@ def p3():
     # S7 CANLANDIRMA ziyaret kapısı: baba gelir, Ece sevinçle koşar, 1 m kala durur: yakada küçük hamamböceği. Baba kolları yarı açık bekler, iner
     t = fr(P.ve("D07") + 0.15)
     T["ZIY"] = t
-    D08 = P.line("D08", t + 0.15, "deniz_dr20", 0.9)
+    D08 = P.line("D08", t + 0.05, "deniz_dr20", 0.9)
     sW = (0.0, 5.35)
     sq = H.karakter("sabri_yasli20", duygu=[[0, "mahcup"]], govdeYon=[[0, 0]], bak=[[0, 0, 0.1, 0]], elR=[[0, 118, -440]], elL=[[0, -118, -440]])
     H.jest(sq, "elR", t + 0.6, (118, -440), (220, -520), sure=0.5); H.jest(sq, "elL", t + 0.6, (-118, -440), (-220, -520), sure=0.5)
@@ -622,9 +602,9 @@ def p3():
     P.es(t6, "efekt/el_kucuk_bocek", 0.25)
     t7 = fr(P.ve("D09") + 0.15)
     P.plan(t7, "s7c", "ziyaret", B([0.23, 1.6, 4.7], [(0.08, 1.26, 5.19)], fov=20, yuzY=900), kisiler=["S", "BK"],
-           esles=[{"tip": "kare", "src": "b21/esles/b5_sabri.jpg", "r": [t7, t7 + 1.0]}], **SICAK)
+           esles=[{"tip": "kare", "src": "b21/esles/b5_sabri.jpg", "r": [t7, t7 + 0.6]}], **SICAK)
     # S8 Oda 24 dolap: yelek "SABRİ · KASİYER"; Ece'nin eli yakasını düzeltir. "Yeleğini o giyiyor."
-    t = fr(t7 + 1.0)
+    t = fr(t7 + 0.6)
     T["YEL"] = t
     yW = (0.75, 2.35)
     yq = H.karakter("ece_hasta20_yelek", duygu=[[0, "notr"]], govdeYon=[[0, -60]], bak=[[0, 0.1, 0.45, 0.05]], kirpmaz=[[0, 99]],
@@ -632,17 +612,17 @@ def p3():
     for i in range(3):
         A(yq, "elR", t + 0.4 + 0.35 * i, 60 + (12 if i % 2 else 0), -640 + (10 if i % 2 else -6))
     A(yq, "elR", t + 1.6, 118, -440); A(yq, "elPozR", t + 1.6, "rahat")
-    D10 = P.line("D10", t + 0.25, "deniz_dr20", 0.9)
+    D10 = P.line("D10", t + 0.1, "deniz_dr20", 0.9)
     P.SET["oda24"] = {"panjur": [[0, 0.0]], "gunes": [[0, 1]], "flor": [[0, 0.5]], "esyaYok": ["dolap"], "esyaEk": [{"ad": "dolapY", "tur": "dolap", "x": 1.2, "z": 2.6, "en": 0.55, "der": 0.55, "boy2": 1.9, "renk": "#cfc8b6", "acik": 1, "ic": ["yelek"]}]}
     P.plan(t, "s8", "oda24", [[t, *B([0.05, 1.42, 1.3], [bas(yW, 1.45)], fov=32, yuzY=820)], [t + 2.2, *B([0.1, 1.42, 1.42], [bas(yW, 1.45)], fov=29, yuzY=820)]], kisiler=["EY"], elde=0.12, **SICAK)
     P.es(t, "efekt/el_dolap_karistir", 0.3)
     t8 = fr(P.ve("D10") + 0.15)
-    P.plan(t8, "s8b", "oda24", B([0.1, 1.42, 1.42], [bas(yW, 1.45)], fov=29, yuzY=820), kisiler=["EY"], esles=[{"tip": "kare", "src": "b21/esles/b1_sabri.jpg", "r": [t8, t8 + 1.0]}], **SICAK)
-    P.son = t8 + 1.0
+    P.plan(t8, "s8b", "oda24", B([0.1, 1.42, 1.42], [bas(yW, 1.45)], fov=29, yuzY=820), kisiler=["EY"], esles=[{"tip": "kare", "src": "b21/esles/b1_sabri.jpg", "r": [t8, t8 + 0.65]}], **SICAK)
+    P.son = t8 + 0.65
     P.KIS += [kisi("D3", "deniz_dr20", DW, dq, boy=1.66), kisi("D3k", "deniz_dr20", DW, dk, boy=1.66), kisi("D3o", "deniz_dr20", (-0.2, 3.25), do, boy=1.66, taban=[[0, -0.2]]),
               kisi("M3", "meric_dr20", MW, mq, boy=1.8, taban=[[0, -0.2]]),
               kisi("B", "berkay", bW, bq, boy=1.76, set="servis", taban=[[0, -0.05]]), kisi("ES", "ece_sivil", eW, eq, boy=1.62, set="servis"),
-              kisi("AN", "anne_elbise20", awV, aq, boy=1.62, set="vezne"), kisi("EC", "ece_cocuk20", cwV, cq, boy=1.24, set="vezne"),
+              kisi("AN", "anne_elbise20", anV, aq, boy=1.62, set="vezne"), kisi("EC", "ece_cocuk20", ecV, cq, boy=1.24, set="vezne"),
               kisi("V", "vezne20", (0.95, 4.85), vq, boy=1.66, set="vezne", taban=[[0, -0.2]]),
               kisi("S", "sabri_yasli20", sW, sq, boy=1.74, set="ziyaret"), kisi("EH", "ece_hasta20", hw, hq, boy=1.62, set="ziyaret"),
               kisi("EY", "ece_hasta20_yelek", yW, yq, boy=1.62, set="oda24")]
@@ -665,29 +645,13 @@ def p4():
                     elR=[[0, 100, -440]], elL=[[0, -100, -440]])
     mq = H.karakter("meric_dr20", duygu=[[0, "dusunceli"]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(MW, DW)]], bak=[[0, 0, 0.05, 0]],
                     elR=[[0, 90, -470]], elPozR=[[0, "tut"]], tutR=[[0, "dosya"]], elL=[[0, -110, -420]])
-    D11 = P.line("D11", 0.2, "deniz_dr20", 0.9, q=do)
-    H.jest(do, "elL", 0.5, (-100, -440), (-200, -560), sure=0.45)                      # monitöre uzanır, çevirir
-    A(do, "bak", 0.5, -0.45, 0.25, -0.35); A(do, "bak", 1.4, 0.1, 0.0, 0.0)
-    P.plan(0.0, "s1", "doktorOda", [[0, *ots_deniz(36, 0, 1.3)], [2.2, *ots_deniz(33, 0.1, 1.3)]], kisiler=["D4", "M4"], elde=0.12, kisiBlur={"M4": [[0, 7]]}, **S)
-    t = fr(P.ve("D11") + 0.1)
-    P.plan(t, "s1b", "doktorOda", B([-1.1, 1.5, 3.0], [bas(MW, 1.2)], fov=34, yuzY=720), kisiler=["D4", "M4"], elde=0.15, **S)
-    M03 = P.line("M03", t + 0.1, "meric_dr20", 0.9, q=mq)
-    A(mq, "bak", M03 - 0.15, -0.3, 0.2, -0.25)                                          # monitöre bakar
-    # CCTV: servis, 03:00, hemşire masasında Ece; geri sarma
-    t = fr(P.ve("M03") + 0.1)
-    T["CC"] = t
-    D12 = P.line("D12", t + 0.75, "deniz_dr20", 0.9)
-    A(do, "duygu", D12, "zorGulumse")
     eW = (1.85, 6.15)
     eq = H.karakter("ece_hasta20_yelek", duygu=[[0, "notr"]], otur=[[0, 99]], govdeYon=[[0, 0]], bak=[[0, 0, 0.42, 0]],
                     elR=[[0, 70, -520]], elPozR=[[0, "tut"]], tutR=[[0, "barkodOkuyucuIsik"]],
                     elL=[[0, -170, -470]], elPozL=[[0, "tut"]], tutL=[[0, "ilacKutu"]])
     P.SET["servis"] = {"flor": [[0, 0.55]]}
-    P.plan(t, "s1c", "servis", H.kam3(-1.2, 2.5, 3.0, 1.85, 1.0, 5.9, 42), kisiler=["E4", "H4"],
-           cctv={"saat": "03:00", "kanal": "KAM 2 · 7. SERVİS", "geri": [[t, 1], [t + 1.0, 1], [t + 1.2, 0]]}, **S)
-    P.es(t, "b20/cctv_geri_sar", 0.35)
     # S2 hemşire masası, müşteri gözü; "kasa"da bölünmüş ekran (üst B2 kasa)
-    t = fr(P.ve("D12") + 0.1)
+    t = 0.0
     T["KASA"] = t
     D13 = P.line("D13", t + 0.1, "deniz_dr20", 0.9)
     gecis = [t + 0.3 + 1.45 * i for i in range(5)]
@@ -718,19 +682,12 @@ def p4():
     P.plan(t3, "s3b", "servis", B([1.75, 1.4, 5.05], [bas(eW, 1.42)], fov=30, yuzY=720), kisiler=["E4"], elde=0.12, **GECE)
     t4 = fr(P.ve("D14") - 0.15)
     P.plan(t4, "s3c", "servis", B([1.75, 1.4, 5.05], [bas(eW, 1.42)], fov=30, yuzY=720), kisiler=["E4"],
-           esles=[{"tip": "kare", "src": "b21/esles/b1_kapi.jpg", "r": [t4, t4 + 0.9]}], **GECE)
-    # S4 kural panosu (okunur, >= 3 sn) -> B1/B2 kural kâğıdı
-    t = fr(t4 + 0.9)
-    T["PANO"] = t
-    D15 = P.line("D15", t + 0.45, "deniz_dr20", 0.9)
-    P.plan(t, "s4", "servis", [[t, *H.kam3(0.75, 1.5, 2.4, 2.8, 1.5, 2.4, 54)], [P.ve("D15") + 0.4, *H.kam3(0.85, 1.5, 2.4, 2.8, 1.5, 2.4, 50)]], kisiler=[], elde=0.08, **GECE)
-    P.es(t + 0.3, "b20/ilac_arabasi", 0.22)
-    t5 = fr(P.ve("D15") + 0.4)
-    P.plan(t5, "s4b", "servis", H.kam3(0.85, 1.5, 2.4, 2.8, 1.5, 2.4, 50), kisiler=[], esles=[{"tip": "kare", "src": "b21/esles/b2_kurallar_76.jpg", "r": [t5, t5 + 0.8]}], **GECE)
+           esles=[{"tip": "kare", "src": "b21/esles/b1_kapi.jpg", "r": [t4, t4 + 0.7]}], **GECE)
+    t5 = fr(t4 + 0.7)
     # S5 gece dizisi: her biri tek pratik ışık; arada dizideki karşılığı yanıp söner
-    t = fr(t5 + 0.8)
+    t = fr(t5)
     T["GECE"] = t
-    D16 = P.line("D16", t + 0.1, "deniz_dr20", 0.9)
+    D16 = P.line("D16", t + 0.0, "deniz_dr20", 0.9)
     GK = {**GECE, "film": "saturate(0.5) contrast(1.1) brightness(0.8)"}
     fq = H.karakter("hemsire20", duygu=[[0, "notr"]], govdeYon=[[0, 0]], bak=[[0, 0, 0.1, 0]], elR=[[0, 150, -560]], elPozR=[[0, "tut"]], tutR=[[0, "fener"]], yuru=[[t - 0.5, t + 1.4]])
     fW = [[0, 1.0, 9.8], [t - 0.5, 1.0, 9.8], [t + 1.4, 1.0, 7.6]]
@@ -749,35 +706,26 @@ def p4():
     P.es(tb, "efekt/b11_cizirti", 0.08, sure=1.4)
     tc = fr(tb + 1.2)
     P.plan(tc, "s5b2", "servis", H.kam3(0.7, 0.55, 12.6, 0.7, 1.15, 18.0, 36), kisiler=["Y4"], esles=[{"tip": "kare", "src": "b21/esles/b17_samara.jpg", "r": [tc, tc + 0.5]}], **GK)
-    td = fr(tc + 0.5)
-    sq = H.karakter("yasli724", duygu=[[0, "notr"]], govdeYon=[[0, H.govde_yon((2.5, 14.9), (2.9, 14.9))]], bak=[[0, 0, 0.2, 0]], kirpmaz=[[0, 99]])
-    P.plan(td, "s5c", "servis", H.kam3(-0.9, 1.6, 10.6, 2.4, 1.2, 14.9, 40), kisiler=["SR4"], elde=0.1, **GK)
-    te = fr(td + 1.0)
-    P.plan(te, "s5c2", "servis", H.kam3(-0.9, 1.6, 10.6, 2.4, 1.2, 14.9, 40), kisiler=["SR4"], esles=[{"tip": "kare", "src": "b21/esles/b14_sirt.jpg", "r": [te, te + 0.5]}], **GK)
+    te = fr(tc)
     # S6 Deniz resim defterini açar -> B8 çizimi; "panjurlar kalkınca": Oda 24 panjuru kalkar, güneş; "hepsi biter" -> B6 toz
-    t = fr(te + 0.5)
+    t = fr(te + 0.3)
     T["DEF"] = t
     rq = H.karakter("deniz_dr20", duygu=[[0, "uzgun"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(DW, MW)]], bak=[[0, 0, 0.5, 0]],
                     elR=[[0, 80, -560]], elL=[[0, -80, -560]], elPozR=[[0, "tut"]], elPozL=[[0, "tut"]], tutR=[[0, "resimDefteriAcik"]])
-    D17 = P.line("D17", t + 0.35, "deniz_dr20", 0.9, q=rq)
-    P.plan(t, "s6", "doktorOda", [[t, *B([0.2, 1.7, 2.45], [(-0.2, 1.22, 3.0)], fov=32, yuzY=900)], [t + 1.4, *B([0.18, 1.68, 2.52], [(-0.2, 1.22, 3.0)], fov=29, yuzY=900)]],
-           kisiler=["D4r"], elde=0.1, **S)
-    P.es(t + 0.1, "efekt/el_kagit", 0.3)
-    t1 = fr(t + 1.4)
-    P.plan(t1, "s6b", "doktorOda", B([0.18, 1.68, 2.52], [(-0.2, 1.22, 3.0)], fov=29, yuzY=900), kisiler=["D4r"],
-           esles=[{"tip": "kare", "src": "b21/esles/b7_cizim.jpg", "r": [t1, t1 + 0.7]}], **S)
-    t2 = fr(t1 + 0.7)
+    D17 = P.line("D17", t + 0.05, "deniz_dr20", 0.9)
+    t2 = t
+    pk = P.ws("D17", 3) - 0.25
     T["PNJ"] = t2
-    P.SET["oda24"] = {"panjur": [[0, 1], [t2 + 0.1, 1], [t2 + 1.7, 0]], "gunes": [[0, 0], [t2 + 0.4, 0], [t2 + 1.8, 1]], "flor": [[0, 0]]}
+    P.SET["oda24"] = {"panjur": [[0, 1], [pk, 1], [pk + 1.6, 0]], "gunes": [[0, 0], [pk + 0.3, 0], [pk + 1.7, 1]], "flor": [[0, 0]]}
     P.plan(t2, "s6c", "oda24", [[t2, *H.kam3(0.2, 1.3, 0.7, 0.0, 1.65, 3.6, 46)], [P.ve("D17"), *H.kam3(0.15, 1.3, 0.9, 0.0, 1.65, 3.6, 42)]], kisiler=[], elde=0.1, **S)
-    P.es(t2 + 0.05, "efekt/el_kepenk_acilma", 0.35)
+    P.es(pk - 0.05, "efekt/el_kepenk_acilma", 0.35)
     t3 = fr(P.ve("D17") + 0.05)
-    P.plan(t3, "s6d", "oda24", H.kam3(0.15, 1.3, 0.9, 0.0, 1.65, 3.6, 42), kisiler=[], esles=[{"tip": "kare", "src": "b21/esles/b6_toz.jpg", "r": [t3, t3 + 0.8]}], **S)
+    P.plan(t3, "s6d", "oda24", H.kam3(0.15, 1.3, 0.9, 0.0, 1.65, 3.6, 42), kisiler=[], esles=[{"tip": "kare", "src": "b21/esles/b6_toz.jpg", "r": [t3, t3 + 0.6]}], **S)
     P.es(t3, "efekt/el_toza_donusme", 0.3)
     # BLOK 4. S7 Deniz: "Çok ürkek bir kız."  S8 ziyaret salonu, çikolata
-    t = fr(t3 + 0.8)
+    t = fr(t3 + 0.6)
     T["URK"] = t
-    D18 = P.line("D18", t + 0.1, "deniz_dr20", 0.9, q=do)
+    D18 = P.line("D18", t + 0.05, "deniz_dr20", 0.9, q=do)
     A(do, "duygu", t, "uzgun"); A(do, "bak", t, 0.1, 0.0, 0.0)
     P.plan(t, "s7", "doktorOda", ots_deniz(33, 0.1, 1.3), kisiler=["D4", "M4"], elde=0.12, kisiBlur={"M4": [[0, 7]]}, **S)
     t = fr(P.ve("D18") + 0.05)
@@ -804,9 +752,9 @@ def p4():
     P.es(uz - 0.3, "efekt/el_ambalaj", 0.3)
     t1 = fr(P.ve("D19") + 0.1)
     P.plan(t1, "s8b", "ziyaret", B([1.35, 1.5, 1.1], [bas((-1.6, 3.45), 1.5), bas((-0.4, 3.3), 1.1)], fov=40, yuzY=820), kisiler=["K4", "EZ4", "AD4"],
-           esles=[{"tip": "kare", "src": "b21/esles/b2_kiz.jpg", "r": [t1, t1 + 0.7]}], **SICAK)
+           esles=[{"tip": "kare", "src": "b21/esles/b2_kiz.jpg", "r": [t1, t1 + 0.6]}], **SICAK)
     # S9 koridor: süpürgelikte parmak boyu hamamböceği (önde net), Ece arkada; dizleri çözülür, duvardan yere kayar
-    t = fr(t1 + 0.7)
+    t = fr(t1 + 0.6)
     T["BOC"] = t
     D20 = P.line("D20", t + 0.1, "deniz_dr20", 0.9)
     yi = P.ws("D20", 4)
@@ -827,35 +775,23 @@ def p4():
     cq = H.karakter("ece_hasta20", duygu=[[0, "agliyor"]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(xW, (0.5, 9.3))]], bak=[[0, 0, 0.4, 0]], egil=[[0, 10]], jest=[[0, "ellerYuzde"]])
     for i in range(10):
         A(cq, "omuzKalk", t1 + 0.22 * i, 0.6 if i % 2 else 0.0)
-    D21 = P.line("D21", fr(P.ve("D20") + 0.6), "deniz_dr20", 0.9)
-    P.es(t1, "b20/v/E09", 0.75)
+    D21 = P.line("D21", fr(P.ve("D20") + 0.45), "deniz_dr20", 0.9)
+    P.es(t1, "b20/v/E09", 0.75, sure=4.3, zarf=[[0, 1], [3.9, 1], [4.3, 0]])
     P.plan(t1, "s9b", "servis", [[t1, *B([0.35, 1.05, 8.9], [(-1.19, 1.15, 9.05)], fov=40, yuzY=760)], [t1 + 0.5, *B([0.35, 1.0, 8.9], [(-1.19, 1.0, 9.05)], fov=40, yuzY=760)], [t1 + 4.0, *B([0.25, 1.0, 8.95], [(-1.19, 1.0, 9.05)], fov=36, yuzY=760)]],
            kisiler=["X4c"], elde=0.12, **GECE)
-    # sarı tulumlu, maskeli ilaçlama ekibi koridora girer [D] -> B15
-    t2 = fr(P.ve("D21") + 0.35)
-    T["TUL"] = t2
-    u1 = H.karakter("tulumlu", duygu=[[0, "notr"]], govdeYon=[[0, 180]], yuru=[[t2 - 0.2, t2 + 2.0]])
-    u2 = H.karakter("tulumlu", duygu=[[0, "notr"]], govdeYon=[[0, 180]], yuru=[[t2 - 0.2, t2 + 2.0]])
-    P.plan(t2, "s9c", "servis", H.kam3(0.9, 1.5, 12.8, -0.4, 1.1, 6.0, 46), kisiler=["X4c", "U1", "U2"], elde=0.15, kisiBlur={"X4c": [[t2, 2]]}, **GECE)
-    P.es(t2 - 0.2, "b20/ilaclama", 0.35)
-    t3 = fr(t2 + 1.4)
-    P.plan(t3, "s9d", "servis", H.kam3(0.9, 1.5, 12.8, -0.4, 1.1, 6.0, 46), kisiler=["X4c", "U1", "U2"], esles=[{"tip": "kare", "src": "b21/esles/b15_tulum.jpg", "r": [t3, t3 + 0.7]}], **GECE)
-    P.son = t3 + 0.7
-    P.KIS += [kisi("D4", "deniz_dr20", (-0.2, 3.25), do, boy=1.66, taban=[[0, -0.2]]), kisi("D4r", "deniz_dr20", (-0.2, 3.25), rq, boy=1.66, taban=[[0, -0.2]]),
+    P.son = P.ve("D21") + 0.5
+    P.KIS += [kisi("D4", "deniz_dr20", (-0.2, 3.25), do, boy=1.66, taban=[[0, -0.2]]),
               kisi("M4", "meric_dr20", MW, mq, boy=1.8, taban=[[0, -0.2]]),
               kisi("E4", "ece_hasta20_yelek", eW, eq, boy=1.62, set="servis", taban=[[0, -0.05]]),
               kisi("H4", "hemsire20", (2.6, 6.35), hq, boy=1.66, set="servis"),
               kisi("F4", "hemsire20", fW, fq, boy=1.66, set="servis"),
               kisi("Y4", "yasli_hasta20", yW, yq, boy=1.58, set="servis"),
-              kisi("SR4", "yasli724", (2.45, 14.9), sq, boy=1.7, set="servis"),
               kisi("K4", "kiz724", kW, kq, boy=1.18, set="ziyaret"), kisi("EZ4", "ece_hasta20", hW, hqz, boy=1.62, set="ziyaret"),
               kisi("AD4", "adam724", aW, aq, boy=1.8, set="ziyaret"),
               kisi("X4", "ece_hasta20", xw, xq, boy=1.62, set="servis", taban=[[0, 0], [yi - 0.05, 0], [yi + 0.8, -0.48]]),
-              kisi("X4c", "ece_hasta20", xW, cq, boy=1.62, set="servis", taban=[[0, -0.3], [t1, -0.3], [t1 + 0.45, -0.5], [t1 + 0.6, -0.48]]),
-              kisi("U1", "tulumlu", [[0, -0.6, 4.0], [t2 - 0.2, -0.6, 4.0], [t2 + 2.0, -0.7, 6.6]], u1, boy=1.78, set="servis"),
-              kisi("U2", "tulumlu", [[0, 0.3, 3.5], [t2 - 0.2, 0.3, 3.5], [t2 + 2.0, 0.1, 6.0]], u2, boy=1.75, set="servis")]
+              kisi("X4c", "ece_hasta20", xW, cq, boy=1.62, set="servis", taban=[[0, -0.3], [t1, -0.3], [t1 + 0.45, -0.5], [t1 + 0.6, -0.48]])]
     P.amb = {"name": "ortam/oda_tonu", "volume": 0.03, "zarf": [[0, 1], [P.son, 1]]}
-    P.es(T["CC"], "ortam/hastane", 0.03, sure=T["DEF"] - T["CC"], zarf=[[0, 0], [0.4, 1], [T["DEF"] - T["CC"] - 0.3, 1], [T["DEF"] - T["CC"], 0]])
+    P.es(T["KASA"], "ortam/hastane", 0.03, sure=T["DEF"] - T["KASA"], zarf=[[0, 0], [0.4, 1], [T["DEF"] - T["KASA"] - 0.3, 1], [T["DEF"] - T["KASA"], 0]])
     P.es(T["KASA"], "ortam/saat_tiklama", 0.03, sure=T["DEF"] - T["KASA"], zarf=[[0, 0], [0.4, 1], [T["DEF"] - T["KASA"] - 0.3, 1], [T["DEF"] - T["KASA"], 0]])
     P.es(T["CIK"], "ortam/hastane", 0.03, sure=P.son - T["CIK"], zarf=[[0, 0], [0.4, 1], [P.son - T["CIK"] - 0.3, 1], [P.son - T["CIK"], 0]])
     return P, T
@@ -879,30 +815,30 @@ def p5():
     gW = (-1.25, 3.0)
     gq = H.karakter("bahcivan20", duygu=[[0, "kararli"]], govdeYon=[[0, H.govde_yon(gW, (0.05, 3.15))]], egil=[[0, 16], [1.2, 16], [1.8, 3]], bak=[[0, 0, 0.6, 0], [1.4, 0, 0.6, 0], [1.9, 0, 0.1, 0]],
                     elR=[[0, 150, -300], [1.2, 150, -300], [1.8, 118, -440]], elL=[[0, -150, -300], [1.2, -150, -300], [1.8, -118, -440]])
-    D22 = P.line("D22", 0.25, "deniz_dr20", 0.9)
+    D22 = P.line("D22", 0.15, "deniz_dr20", 0.9)
     P.es(1.15, "efekt/b13_porselen_tik", 0.35)
-    G01 = P.line("G01", fr(P.ve("D22") + 0.15), "bahcivan20", 0.55, q=gq)
+    G01 = P.line("G01", fr(P.ve("D22") + 0.08), "bahcivan20", 0.55, q=gq)
     A(gq, "elR", G01 + 0.3, 118, -440); H.jest(gq, "elR", G01 + 0.4, (118, -440), (150, -520), sure=0.4)   # ellerini birbirine siler gibi, memnun
     A(gq, "duygu", P.ve("G01") - 0.3, "mutlu")
     k1 = B([1.9, 0.8, 0.1], [bas(eW, 1.15), bas(gW, 1.5)], fov=52, yuzY=760)
     P.plan(0.0, "s1", "bahce", [[0, *k1], [P.ve("G01"), *B([1.8, 0.8, 0.35], [bas(eW, 1.15), bas(gW, 1.5)], fov=42, yuzY=760)]], kisiler=["E5", "G5"], elde=0.2, **S)
     t = fr(P.ve("G01") - 0.1)
     P.plan(t, "s1b", "bahce", B([1.8, 0.8, 0.35], [bas(eW, 1.15), bas(gW, 1.5)], fov=42, yuzY=760), kisiler=["E5", "G5"],
-           esles=[{"tip": "kare", "src": "b21/esles/b14_miting.jpg", "r": [t, t + 0.7]}], **S)
+           esles=[{"tip": "kare", "src": "b21/esles/b14_miting.jpg", "r": [t, t + 0.6]}], **S)
     # S2 bankın ucu: hırka kulesi | Meriç (off): "Kimin hırkası?"
-    t = fr(t + 0.7)
-    M04 = P.line("M04", t + 0.25, "meric_dr20", 0.9)
+    t = fr(t + 0.6)
+    M04 = P.line("M04", t + 0.1, "meric_dr20", 0.9)
     P.plan(t, "s2", "bahce", [[t, *B([1.75, 1.1, 2.55], [(0.72, 1.1, 4.05)], fov=46, yuzY=900)], [P.ve("M04") + 0.3, *B([1.65, 1.1, 2.7], [(0.72, 1.1, 4.05)], fov=42, yuzY=900)]],
            kisiler=["E5"], elde=0.12, **S)
     t1 = fr(P.ve("M04") + 0.3)
     P.plan(t1, "s2b", "bahce", B([1.65, 1.1, 2.7], [(0.72, 1.1, 4.05)], fov=42, yuzY=900), kisiler=["E5"],
-           esles=[{"tip": "kare", "src": "b21/esles/b19_mert.jpg", "r": [t1, t1 + 0.7]}], **S)
+           esles=[{"tip": "kare", "src": "b21/esles/b19_mert.jpg", "r": [t1, t1 + 0.6]}], **S)
     # S3 Deniz: "Mert'in. Bir hastamızdı." -> çamaşırhane: Mert katlı havlularla çıkar, Ece kapı aralığından bakıp gülümser
-    t = fr(t1 + 0.7)
+    t = fr(t1 + 0.6)
     T["MERT"] = t
     do = H.karakter("deniz_dr20", duygu=[[0, "uzgun"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(DW, MW)]], bak=[[0, 0.1, 0.0, 0.0]],
                     elR=[[0, 100, -440]], elL=[[0, -100, -440]])
-    D23 = P.line("D23", t + 0.15, "deniz_dr20", 0.9, q=do)
+    D23 = P.line("D23", t + 0.05, "deniz_dr20", 0.9, q=do)
     A(do, "bak", D23 + 0.6, -0.3, 0.2, -0.25)                                             # pencereye, bahçeye
     P.plan(t, "s3", "doktorOda", ots_deniz(33, 0.1, 1.3), kisiler=["D5", "M5"], elde=0.12, kisiBlur={"M5": [[0, 7]]}, **S)
     tc = fr(P.ws("D23", 3) - 0.1)
@@ -917,26 +853,26 @@ def p5():
     P.plan(tc, "s3b", "camasirhane", [[tc, *B([0.2, 1.5, 0.35], [bas((-1.0, 4.4), 1.5)], fov=44, yuzY=760)], [tc + 1.9, *B([0.15, 1.5, 0.45], [bas((-0.75, 3.0), 1.5)], fov=42, yuzY=760)]],
            kisiler=["MH5", "EC5"], elde=0.15, **CS)
     te = fr(tc + 1.9)
-    P.plan(te, "s3c", "camasirhane", [[te, *B([0.2, 1.48, 3.0], [bas(cW, 1.5)], fov=30, yuzY=720)], [P.ve("D23") + 0.5, *B([0.22, 1.48, 2.9], [bas(cW, 1.5)], fov=27, yuzY=720)]],
+    P.plan(te, "s3c", "camasirhane", [[te, *B([0.2, 1.48, 3.0], [bas(cW, 1.5)], fov=30, yuzY=720)], [P.ve("D23") + 0.35, *B([0.22, 1.48, 2.9], [bas(cW, 1.5)], fov=27, yuzY=720)]],
            kisiler=["MH5", "EC5"], elde=0.12, kisiBlur={"MH5": [[te, 5]]}, **CS)
-    P.es(tc, "b20/camasirhane", 0.05, sure=P.ve("D23") + 0.5 - tc, zarf=[[0, 0], [0.3, 1], [P.ve("D23") + 0.2 - tc, 1], [P.ve("D23") + 0.5 - tc, 0]])
+    P.es(tc, "b20/camasirhane", 0.05, sure=P.ve("D23") + 0.35 - tc, zarf=[[0, 0], [0.3, 1], [P.ve("D23") + 0.1 - tc, 1], [P.ve("D23") + 0.35 - tc, 0]])
     # S4 Deniz'in tek kırılması: "Dün..." (durur) "Ece buldu."
-    t = fr(P.ve("D23") + 0.5)
+    t = fr(P.ve("D23") + 0.35)
     T["DUN"] = t
     dq = H.karakter("deniz_dr20", duygu=[[0, "uzgun"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(DW, MW)]], bak=[[0, 0.1, 0.1, 0.0]],
                     elR=[[0, 100, -440]], elL=[[0, -100, -440]])
-    D24 = P.line("D24", t + 0.2, "deniz_dr20", 0.9, q=dq)
+    D24 = P.line("D24", t + 0.1, "deniz_dr20", 0.9, q=dq)
     A(dq, "bak", D24 + 0.7, 0.05, 0.45, 0.0); A(dq, "yutkun", D24 + 0.8, 1); A(dq, "dudakTitre", D24 + 0.9, 0.5)   # gözü masaya; yutkunur
     A(dq, "bak", P.ws("D24", 1) - 0.1, 0.1, 0.15, 0.0)
     P.plan(t, "s4", "doktorOda", [[t, *B([0.95, 1.3, 1.6], [bas((-0.2, 3.25), 1.32)], fov=26, yuzY=700)], [P.ve("D24") + 0.6, *B([0.9, 1.3, 1.75], [bas((-0.2, 3.25), 1.32)], fov=22, yuzY=700)]],
            kisiler=["D5d", "M5"], elde=0.1, kisiBlur={"M5": [[0, 7]]}, **S)
     # S5 koridor 12:41: Ece elinde çelik ilaç kabı, bir kapının aralığına bakar (yalnız yüzü); kap düşer: Tın; 1 sn TAM sessizlik
-    t = fr(P.ve("D24") + 0.6)
+    t = fr(P.ve("D24") + 0.45)
     T["TIN"] = t
     xW = (-0.85, 9.45)
     xq = H.karakter("ece_hasta20", duygu=[[0, "notr"]], govdeYon=[[0, -80]], bak=[[0, -0.2, 0.1, -0.2]], kirpmaz=[[0, 99]],
                     elR=[[0, 90, -520]], elPozR=[[0, "tut"]], tutR=[[0, "celikKap"]])
-    dus = t + 1.3
+    dus = t + 1.1
     A(xq, "duygu", t + 0.5, "notr"); A(xq, "duygu", t + 0.9, "sok"); A(xq, "solgun", t + 0.9, 0); A(xq, "solgun", t + 1.4, 0.7)
     A(xq, "tutR", dus, None); A(xq, "elPozR", dus, "acik"); A(xq, "elR", dus, 90, -520); A(xq, "elR", dus + 0.5, 110, -470)
     A(xq, "nefesKesik", t + 0.9, 1)
@@ -948,11 +884,11 @@ def p5():
     # S6 pencere çerçevesi: önde cüceler net, arkada örtülü sedye bahçe kapısından flu geçer; uzak alarm
     t = fr(sess[1] - 0.3)
     T["SED"] = t
-    P.SET["bahce"] = {**BAH, "sedye": {"x": [[0, -10.0], [t, -10.0], [t + 2.6, -3.5]], "z": 6.1}}
+    P.SET["bahce"] = {**BAH, "sedye": {"x": [[0, -10.0], [t, -10.0], [t + 2.0, -4.6]], "z": 6.1}}
     P.plan(t, "s6", "bahce", H.kam3(3.4, 0.8, -0.4, -6.5, 0.85, 6.1, 26), kisiler=[], elde=0.1, bgBlur=[[0, 3.5]], **{k: v for k, v in S.items() if k != "bgBlur"})
     P.es(t + 0.2, "efekt/b12p2_teker", 0.15); P.es(t, "efekt/b12p3s_alarm", 0.06, sure=2.6, zarf=[[0, 0], [0.5, 1], [2.1, 1], [2.6, 0]])
     # BLOK 6. S7 Deniz: "Akşam babası geldi. Sarhoştu."
-    t = fr(t + 2.6)
+    t = fr(t + 2.0)
     T["BABA"] = t
     D25 = P.line("D25", t + 0.15, "deniz_dr20", 0.9, q=do)
     A(do, "bak", t, 0.1, 0.05, 0.0); A(do, "duygu", t, "yorgun")
@@ -964,7 +900,7 @@ def p5():
                     elR=[[0, 118, -440]], elPozR=[[0, "tut"]], tutR=[[0, "yuzluk2"]], elL=[[0, -118, -440]])
     for i in range(8):
         A(sq, "tilt", t + 0.35 * i, (-5 if i % 2 else 5))                                    # sendeler
-    S01 = P.line("S01", t + 1.15, "sabri_yasli20", 0.9, q=sq)
+    S01 = P.line("S01", t + 0.7, "sabri_yasli20", 0.9, q=sq)
     ver = P.ws("S01", 2)
     H.jest(sq, "elR", ver - 0.3, (118, -440), (90, -560), sure=0.35)
     A(sq, "tutR", ver + 0.3, None); A(sq, "elPozR", ver + 0.3, "rahat")
@@ -981,12 +917,12 @@ def p5():
            kisiler=["S5", "Z5"], elde=0.2, **SICAK)
     P.es(t + 0.1, "efekt/b13_surunen_adim", 0.3); P.es(ver + 0.1, "efekt/el_para_sayma", 0.3)
     # S9 hemşire masasında tek başına: iki banknotu yan yana düzeltip sayar (B7 el hareketi) -> B7 para
-    t = fr(gid + 1.0)
+    t = fr(gid + 0.7)
     T["SAY"] = t
     nW = (1.85, 6.15)
     nq = H.karakter("ece_hasta20", duygu=[[0, "mutlu"]], otur=[[0, 99]], govdeYon=[[0, 0]], bak=[[0, 0, 0.5, 0]],
                     elR=[[0, 60, -500]], elL=[[0, -60, -500]], elPozR=[[0, "tut"]], elPozL=[[0, "tut"]], tutR=[[0, "yuzluk2"]], tutL=[[0, "yuzluk2"]])
-    E10 = P.line("E10", t + 0.3, "ece_hasta20", 0.75, q=nq)
+    E10 = P.line("E10", t + 0.15, "ece_hasta20", 0.75, q=nq)
     for i, w in enumerate(VOICE["E10"]["words"]):
         ts = E10 + VF + w["start"]
         H.jest(nq, "elR" if i % 2 else "elL", ts - 0.05, (60, -500) if i % 2 else (-60, -500), (40, -520) if i % 2 else (-40, -520), sure=0.25)
@@ -996,15 +932,15 @@ def p5():
            kisiler=["N5"], elde=0.12, **{**S, "film": "saturate(0.65) contrast(1.05) brightness(0.92)"})
     P.es(t + 0.2, "efekt/el_para_sayma", 0.3)
     t1 = fr(P.ve("E10") + 0.1)
-    P.plan(t1, "s9b", "servis", B([1.85, 1.38, 4.75], [bas(nW, 1.3)], fov=29, yuzY=760), kisiler=["N5"], esles=[{"tip": "kare", "src": "b21/esles/b7_para.jpg", "r": [t1, t1 + 0.7]}], **S)
+    P.plan(t1, "s9b", "servis", B([1.85, 1.38, 4.75], [bas(nW, 1.3)], fov=29, yuzY=760), kisiler=["N5"], esles=[{"tip": "kare", "src": "b21/esles/b7_para.jpg", "r": [t1, t1 + 0.6]}], **S)
     # S10 Deniz: "Ece bilmiyor... çok para sanıyor." / dosyayı Meriç'e doğru iter: "Artık senin." (P6'ya taşar)
-    t = fr(t1 + 0.7)
+    t = fr(t1 + 0.6)
     T["SON"] = t
     fq = H.karakter("deniz_dr20", duygu=[[0, "uzgun"]], kirpmaz=[[0, 99]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(DW, MW)]], bak=[[0, 0.1, 0.05, 0.0]],
                     elR=[[0, 100, -440]], elL=[[0, -100, -440]], elPozR=[[0, "tut"]], tutR=[[0, "dosya"]])
-    D26 = P.line("D26", t + 0.15, "deniz_dr20", 0.9, q=fq)
+    D26 = P.line("D26", t + 0.05, "deniz_dr20", 0.9, q=fq)
     A(fq, "bak", P.ws("D26", 2) - 0.1, 0.1, 0.35, 0.0); A(fq, "bak", P.ve("D26"), 0.1, 0.05, 0.0)
-    D27 = P.line("D27", fr(P.ve("D26") + 0.35), "deniz_dr20", 0.9, q=fq)
+    D27 = P.line("D27", fr(P.ve("D26") + 0.25), "deniz_dr20", 0.9, q=fq)
     H.jest(fq, "elR", D27 - 0.3, (100, -440), (170, -500), sure=0.45)                       # dosyayı uzatır
     A(fq, "tutR", P.ve("D27") + 0.2, None); A(fq, "elPozR", P.ve("D27") + 0.2, "rahat")
     A(fq, "duygu", P.ve("D27"), "zorGulumse")
@@ -1026,7 +962,129 @@ def p5():
     return P, T
 
 
-PARCALAR = {"p1": p1, "p2": p2, "p3": p3, "p4": p4, "p5": p5}
+# ====================================================================== P6 · FİNAL
+def p6():
+    P = Parca("p6", "oda24")
+    T = {}
+    ALTIN = {"film": "saturate(0.92) sepia(0.22) contrast(1.05) brightness(1.02)", "ton": [{"renk": "#ffb35c", "k": 0.2, "mod": "soft-light"}], "vinyet": 0.48, "gren": 0.04}
+    GECE6 = {"film": "saturate(0.45) contrast(1.08) brightness(0.62)", "ton": [{"renk": "#3a5a8a", "k": 0.32, "mod": "soft-light"}], "vinyet": 0.62, "gren": 0.06}
+    eW, mW6 = (-0.4, 2.35), (0.2, 1.7)
+    ODA = {"panjur": [[0, 0.0]], "gunes": [[0, 1]], "flor": [[0, 0]], "esyaYok": ["sandalye"],
+           "esyaEk": [{"ad": "sandalyeL", "tur": "sandalye", "x": 0.2, "z": 1.62, "yon": H.govde_yon(mW6, eW) - 180, "oturak": 0.36, "renk": "#6a7a8a"}],
+           "kapiAcik": {"kapi": [[0, 0.85]]}}
+    P.SET["oda24"] = ODA
+    # S1 Ece'nin yatağından kapıya: Deniz kapıda, koli kolunda; küçük parmak vedası; gider; huzmede toz zerreleri savrulur (B19)
+    dW = [[0, 1.0, 0.3], [1.4, 1.0, 0.3], [2.4, 1.15, -0.6]]
+    dq = H.karakter("deniz_dr20", duygu=[[0, "zorGulumse"]], kirpmaz=[[0, 99]], govdeYon=[[0, H.govde_yon((1.0, 0.3), eW)]], bak=[[0, 0, 0.05, 0]],
+                    elR=[[0, 60, -540]], elPozR=[[0, "tut"]], tutR=[[0, "koli"]], elL=[[0, -118, -440]], yuru=[[1.5, 2.6]])
+    H.jest(dq, "elL", 0.2, (-118, -440), (-150, -640), sure=0.35)                       # küçük el, yalnız serçe parmak boyu
+    A(dq, "elPozL", 0.3, "acik"); A(dq, "elL", 0.75, -150, -640); A(dq, "elL", 0.95, -140, -630); A(dq, "elL", 1.15, -150, -640)
+    H.jest(dq, "elL", 1.25, (-150, -640), (-118, -440), sure=0.3); A(dq, "elPozL", 1.4, "rahat")
+    A(dq, "govdeYon", 1.35, H.govde_yon((1.0, 0.3), eW)); A(dq, "govdeYon", 1.7, 175)
+    kD = H.kam3(-0.55, 1.25, 2.55, 0.95, 1.4, 0.2, 40)
+    P.plan(0.0, "s1", "oda24", [[0, *kD], [2.3, *H.kam3(-0.5, 1.25, 2.45, 0.95, 1.4, 0.2, 38)]], kisiler=["D6"], elde=0.15,
+           toz={"kutu": [560, 380, 1000, 1500], "n": 70, "yogun": [[0, 0.5], [1.6, 0.6], [2.2, 1.0], [3.0, 0.8]], "savur": [[0, 0], [1.6, 0], [2.1, 1], [3.0, 0.4]]}, **ALTIN)
+    P.es(1.5, "b20/koli", 0.3); P.es(1.7, "efekt/b12p2_adim_uzak", 0.25); P.es(2.1, "efekt/el_toza_donusme", 0.18)
+    # S2 akşamüstü alçak altın ışık; Meriç alçak sandalyeye oturur (göz hizası Ece'nin altında). "Merhaba Ece. Ben Meriç."
+    t = 2.3
+    T["MER"] = t
+    mq = H.karakter("meric_dr20", duygu=[[0, "notr"]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(mW6, eW)]], bak=[[0, 0, -0.1, 0]],
+                    elR=[[0, 100, -420]], elL=[[0, -100, -420]], elPozR=[[0, "tut"]], tutR=[[0, "kalem"]])
+    M05 = P.line("M05", t + 0.35, "meric_dr20", 0.85, q=mq)
+    A(mq, "duygu", M05, "mutlu")
+    eq = H.karakter("ece_hasta20", duygu=[[0, "notr"]], otur=[[0, 99]], govdeYon=[[0, H.govde_yon(eW, mW6)]], bak=[[0, 0, 0.3, 0]], kirpmaz=[[0, 99]],
+                    elR=[[0, 80, -430]], elL=[[0, -80, -430]])
+    P.plan(t, "s2", "oda24", [[t, *B([-0.05, 1.2, 3.0], [bas(mW6, 1.32)], fov=36, yuzY=720)], [P.ve("M05") + 0.2, *B([-0.03, 1.2, 2.92], [bas(mW6, 1.32)], fov=33, yuzY=720)]],
+           kisiler=["M6", "E6"], elde=0.12, **ALTIN)
+    P.es(t, "efekt/b12e_sandalye", 0.25)
+    # Ece: yüzünde belli belirsiz tanıma (rüyadaki müşteri); duraklama; fısıltı, gülümser: "Hoş geldiniz."
+    t = fr(P.ve("M05") + 0.2)
+    T["ECE"] = t
+    A(eq, "bak", t + 0.3, 0.05, 0.1, 0.05); A(eq, "gozKis", t + 0.5, 0.25); A(eq, "gozKis", t + 1.0, 0)   # tanır gibi
+    E11 = P.line("E11", t + 0.75, "ece_hasta20", 0.75, q=eq)
+    A(eq, "duygu", E11 - 0.1, "mutlu")
+    kE = B([1.15, 1.15, 2.0], [bas(eW, 1.52)], fov=32, yuzY=720)
+    P.plan(t, "s3", "oda24", [[t, *kE], [t + 5.5, *B([1.05, 1.15, 2.03], [bas(eW, 1.52)], fov=28, yuzY=720)]], kisiler=["M6", "E6"], elde=0.12, kisiBlur={"M6": [[t, 6]]}, **ALTIN)
+    # yastığın altından iki yüzlüğü çıkarır, köşelerini düzeltir, çocuk gibi gururla gösterir: "Babam çok para verdi."
+    al = P.ve("E11") + 0.2
+    H.jest(eq, "elL", al, (-80, -430), (-210, -380), sure=0.35)                         # yastığa uzanır
+    A(eq, "bak", al, -0.35, 0.3, -0.3)
+    A(eq, "elPozL", al + 0.45, "tut"); A(eq, "tutL", al + 0.5, "yuzluk2")
+    H.jest(eq, "elL", al + 0.6, (-210, -380), (-60, -540), sure=0.4)
+    H.jest(eq, "elR", al + 0.7, (80, -430), (60, -540), sure=0.35); A(eq, "elPozR", al + 0.9, "tut"); A(eq, "tutR", al + 1.05, "yuzluk2")
+    A(eq, "bak", al + 0.6, 0, 0.45, 0)
+    for i in range(2):
+        A(eq, "elL", al + 1.15 + 0.22 * i, -60, -545 + 6 * (i % 2)); A(eq, "elR", al + 1.15 + 0.22 * i, 60, -545 + 6 * ((i + 1) % 2))
+    E12 = P.line("E12", fr(al + 1.3), "ece_hasta20", 0.85, q=eq)
+    H.jest(eq, "elL", E12 + 0.1, (-60, -540), (-60, -620), sure=0.3); H.jest(eq, "elR", E12 + 0.1, (60, -540), (60, -620), sure=0.3)   # kaldırıp gösterir
+    A(eq, "bak", E12 + 0.2, 0.15, 0.1, 0.1); A(eq, "duygu", E12, "gulen")
+    P.es(al + 0.55, "efekt/el_para_sayma", 0.25)
+    # S4 Meriç: banknotlara, sonra Ece'ye; ağzını açar, vazgeçer; gülümsemeye çalışır, tam beceremez. Tek çekim, yavaş içe itiş. "Çok güzel."
+    t = fr(P.ve("E12") + 0.25)
+    T["COK"] = t
+    A(mq, "bak", t, 0.15, 0.25, 0.1); A(mq, "bak", t + 0.8, 0.05, -0.1, 0.05); A(mq, "duygu", t, "uzgun")
+    A(mq, "cene", t + 1.1, 0.0); A(mq, "cene", t + 1.25, 0.35); A(mq, "cene", t + 1.6, 0.35); A(mq, "cene", t + 1.75, 0.0)   # açar, vazgeçer
+    A(mq, "yutkun", t + 1.85, 1)
+    M06 = P.line("M06", t + 1.95, "meric_dr20", 0.8, q=mq)
+    A(mq, "duygu", M06 - 0.1, "zorGulumse"); A(mq, "dudakTitre", M06, 0.4)
+    A(mq, "elR", P.ve("M06") + 0.1, 100, -420); A(mq, "elR", P.ve("M06") + 0.5, 80, -360)            # kalemi dizine yatırır
+    A(mq, "tutR", P.ve("M06") + 0.55, None); A(mq, "elPozR", P.ve("M06") + 0.55, "rahat")
+    P.plan(t, "s4", "oda24", [[t, *B([-0.05, 1.2, 3.0], [bas(mW6, 1.32)], fov=34, yuzY=720)], [P.ve("M06") + 0.7, *B([0.0, 1.15, 2.72], [bas(mW6, 1.32)], fov=26, yuzY=720)]],
+           kisiler=["M6", "E6"], elde=0.1, kamL=True, **ALTIN)
+    P.es(P.ve("M06") + 0.5, "efekt/el_kalem_tik", 0.15)
+    # S5 23:00: panjur iner (B6 kepenk), güneş çizgileri çekilir; Meriç kapıdaki düğmeyle ışığı kapatır, çıkar
+    t = fr(P.ve("M06") + 0.7)
+    T["PNJ"] = t
+    ODA2 = {**ODA, "panjur": [[0, 0], [t + 0.2, 0], [t + 1.6, 1]], "gunes": [[0, 1], [t + 0.2, 1], [t + 1.7, 0]],
+            "flor": [[0, 0], [t + 0.01, 0], [t + 0.02, 0.9], [t + 2.15, 0.9], [t + 2.2, 0]], "kapiAcik": {"kapi": [[0, 0.85], [t + 2.4, 0.85], [t + 3.0, 0.1]]}}
+    P.SET["oda24"] = ODA2
+    yatW = (-0.71, 2.52)
+    sq = H.karakter("ece_hasta20", duygu=[[0, "notr"]], goz=[[0, 0]], bacakYok=[[0, 99]], bak=[[0, 0, 0, 0]], elR=[[0, 90, -470]], elPozR=[[0, "tut"]], tutR=[[0, "yuzluk2"]],
+                    elL=[[0, -150, -380]])
+    nq = H.karakter("meric_dr20", duygu=[[0, "uzgun"]], govdeYon=[[0, H.govde_yon((1.3, 0.35), yatW)]], bak=[[0, 0, 0, 0]], elR=[[0, 200, -620]], elL=[[0, -118, -440]],
+                    yuru=[[t + 2.4, t + 3.1]])
+    A(nq, "elR", t + 2.1, 200, -620); A(nq, "elR", t + 2.25, 190, -600); A(nq, "elR", t + 2.5, 118, -440)
+    A(nq, "govdeYon", t + 2.3, H.govde_yon((1.3, 0.35), yatW)); A(nq, "govdeYon", t + 2.55, 175)
+    nW = [[0, 1.3, 0.35], [t + 2.4, 1.3, 0.35], [t + 3.1, 1.05, -0.5]]
+    P.plan(t, "s5", "oda24", H.kam3(-1.2, 1.85, 3.3, 0.7, 1.0, 0.4, 56), kisiler=["S6", "N6"], elde=0.08, karart=[[0, 0], [t + 2.18, 0], [t + 2.24, 0.42]], **{**ALTIN, "film": "saturate(0.8) sepia(0.12) contrast(1.06) brightness(0.92)"})
+    P.es(t + 0.2, "efekt/el_kepenk", 0.45); P.es(t + 2.15, "b20/isik_anahtari", 0.35); P.es(t + 2.9, "efekt/kapi_kapanma", 0.25)
+    # S6 gece, tam üstten (P1'deki yatak planının aynası): uyuyor, iki yüzlük avucunda; kaşları çatılır, dudakları kıpırdar: "Anne.."
+    t = fr(t + 2.9)
+    T["UYK"] = t
+    uq = H.karakter("ece_hasta20", duygu=[[0, "notr"]], goz=[[0, 1]], bacakYok=[[0, 99]], kirpmaz=[[0, 99]], bak=[[0, 0, 0, 0]],
+                    elR=[[0, 90, -470]], elPozR=[[0, "tut"]], tutR=[[0, "yuzluk2"]], elL=[[0, -150, -380]], nefes=[[0, 1.2]])
+    A(uq, "duygu", t + 0.9, "uzgun"); A(uq, "duygu", t + 1.6, "korkmus")
+    E13 = P.line("E13", t + 0.85, "ece_hasta20", 0.7, q=uq)
+    P.SET["oda24"] = {**ODA2}
+    k6 = H.kam3(-0.71, 2.5, 2.27, -0.71, 0.0, 2.28, 74)
+    P.plan(t, "s6", "oda24", [[t, *k6], [P.ve("E13") + 0.4, *H.kam3(-0.71, 2.35, 2.32, -0.71, 0.0, 2.33, 70)]], kisiler=["U6"], elde=0.05, **GECE6)
+    P.es(t, "efekt/b12p3s_uyku_nefes", 0.2, sure=P.ve("E13") + 0.4 - t)
+    P.es(t + 0.1, "b20/v/ninni_uzak", 0.15, sure=1.2, zarf=[[0, 0], [0.3, 1], [0.9, 1], [1.2, 0]])
+    # S7 yakın, yüz: gözler kapalı, boyun damarları gerilir: "Anne.. anneeeeeğ!" -> çığlığın ortasında SİYAH
+    t = fr(P.ve("E13") + 0.4)
+    T["CIG"] = t
+    A(uq, "nefesKesik", t, 1); A(uq, "duygu", t + 0.2, "dehset")
+    E14 = P.line("E14", t + 0.35, "ece_hasta20", 0.85, q=uq)
+    A(uq, "duygu", P.ws("E14", 1) - 0.1, "aci")
+    siyah = fr(P.ve("E14") - 0.02)
+    P.plan(t, "s7", "oda24", [[t, *H.kam3(-0.71, 1.35, 3.03, -0.71, 0.0, 3.04, 38)], [siyah, *H.kam3(-0.71, 1.3, 3.03, -0.71, 0.0, 3.04, 29)]], kisiler=["U6"], elde=0.1, kamL=True,
+           sars=[[P.ws("E14", 1), 0], [P.ws("E14", 1) + 0.1, 0.6], [siyah, 0.9]], **GECE6)
+    P.es(siyah - 0.3, "b20/v/A01_alcak", 0.4, sure=0.3)                                   # annenin P1 çığlığı aynı perdeden karışır
+    P.plan(siyah, "s8", "oda24", H.kam3(-0.71, 1.3, 3.03, -0.71, 0.0, 3.04, 29), kisiler=[], karart=[[0, 1]], **GECE6)
+    P.son = siyah + 1.2
+    P.KIS += [kisi("D6", "deniz_dr20", dW, dq, boy=1.66),
+              kisi("M6", "meric_dr20", mW6, mq, boy=1.8, taban=[[0, -0.3]]),
+              kisi("E6", "ece_hasta20", eW, eq, boy=1.62, taban=[[0, 0.08]]),
+              kisi("S6", "ece_hasta20", yatW, sq, boy=1.62, taban=[[0, 0.6]], yatYon=0, golgeYok=True, dEk=0.55),
+              kisi("N6", "meric_dr20", nW, nq, boy=1.8),
+              kisi("U6", "ece_hasta20", yatW, uq, boy=1.62, taban=[[0, 0.6]], yatYon=0, golgeYok=True, dEk=0.55)]
+    a1 = T["CIG"] + 0.35 - 0.5                                                             # çığlıktan 0,5 sn önce oda tonu çekilir
+    P.amb = {"name": "ortam/oda_tonu", "volume": 0.03, "zarf": [[0, 1], [a1, 1], [a1 + 0.1, 0], [P.son, 0]]}
+    P.es(0, "ortam/kus_sesleri", 0.02, sure=T["PNJ"] + 1.0, zarf=[[0, 1], [T["PNJ"], 1], [T["PNJ"] + 1.0, 0]])
+    return P, T
+
+
+PARCALAR = {"p1": p1, "p2": p2, "p3": p3, "p4": p4, "p5": p5, "p6": p6}
 
 
 if __name__ == "__main__":
