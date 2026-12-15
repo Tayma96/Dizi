@@ -395,7 +395,7 @@ SFX = [
 for tb in T["BIP"]:
     SFX.append(Es(tb, "efekt/barkod_bip", 0.34))
 SFX = sorted([x for x in SFX if x["at"] < SON - 0.05], key=lambda s: s["at"])
-AMB = [[0, 0], [0.3, 0.6], [T["SIYAH"], 0.6], [T["SIYAH"] + 0.1, 0], [T["C0"], 0], [T["C0"] + 0.5, 0.8], [T["SIYAH2"], 0.8], [T["SIYAH2"] + 0.1, 0], [SON, 0]]
+AMB = [[0, 0], [0.3, 0.6], [T["SIYAH"], 0.6], [T["SIYAH"] + 0.1, 0], [T["C0"], 0], [T["C0"] + 0.5, 0.8], [T["SIYAH2"], 0.8], [T["SIYAH2"] + 0.1, 0], [R3(T["SIYAH2"] + 0.6), 0]]
 
 ORTAK = {"kurgu": KURGU, "cam": {"yan": [[0, 540, 960, 1.0]]}, "yanKam": [list(k) for k in YK],
          "kar": {"yan": {"mert": mt, "teyze": ty, "ece": e}}, "raflar": B.RAFLAR,
