@@ -1310,6 +1310,34 @@
   "baski": "kedi"
  },
  {
+  "id": "ece_ruya20",
+  "name": "Ece",
+  "role": "7/24 B20 (final) rüya: dizideki Ece (ece724 yüzü), pijama, at kuyruğu, yalın ayak",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#e8a0b8",
+   "topShade": "#c8809a",
+   "bottom": "#b8a0d0",
+   "shoes": "#e8b898",
+   "accent": "#ffffff"
+  },
+  "blush": true,
+  "sivilce": false,
+  "baski": "kedi"
+ },
+ {
   "id": "ece_sivil",
   "name": "Ece",
   "role": "7/24: Ece sivil (iş görüşmesi), sivilceli",

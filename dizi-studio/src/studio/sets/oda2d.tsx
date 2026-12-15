@@ -39,6 +39,8 @@ export type Kapi = {
   ad?: string; duvar: Duvar; a: number; b: number; ust?: number; renk?: string; cam?: boolean; camKafes?: boolean;
   /** 0 kapalı .. 1 açık (90°) */ acik?: number; mentese?: "a" | "b"; ice?: boolean;
   numara?: string; kart?: boolean; kartIsik?: number; arka?: "koridor" | "karanlik" | "isik"; cift?: boolean; levhaUst?: string;
+  /** B20 (genel): kapı altı aralığından sızan ışık çizgisi (renk); gücü s.kapiAlt[ad] [[T,0..1]] ile (nabız, sönme); kapı açılınca söner */
+  altIsik?: string;
 };
 export type OdaAyar = {
   x1: number; x2: number; z1: number; z2: number; H: number;
@@ -332,6 +334,18 @@ export const odaCiz = (c: C, o: OdaAyar, T: number, f: number, s: Prm, id: strin
       const sp = c.p(...kk);
       if (sp[2] > 0.15) parlama.push(<circle key={`kl${i}`} cx={sp[0] + 0.04 * c.olcek(sp[2])} cy={sp[1] + 0.09 * c.olcek(sp[2])} r={0.03 * c.olcek(sp[2])} fill={ki > 0.5 ? "#5aff8a" : "#ff6a4a"} opacity={0.7} />);
     }
+    // kapı altı ışığı: eşikte ince parlak çizgi + zemine yayılan yumuşak ışık (ışık haritasında kaynak)
+    if (kp.altIsik && ac < 0.05) {
+      const ag = kf1(s.kapiAlt?.[kp.ad ?? ""], T, 1);
+      if (ag > 0.01) {
+        const ic = (s2: number, m: number): V3 => { const p = g.P(s2, 0.003); return [p[0] + g.n[0] * m, 0.003, p[2] + g.n[2] * m]; };
+        const cz = Pth(c, [ic(kp.a + 0.02, 0), ic(kp.b - 0.02, 0), ic(kp.b - 0.02, 0.025), ic(kp.a + 0.02, 0.025)], kp.altIsik, 0, 0, { fillOpacity: Math.min(1, 0.9 * ag) });
+        const dk = (s2: number, y: number): V3 => { const p = g.P(s2, y); return [p[0] + g.n[0] * 0.004, y, p[2] + g.n[2] * 0.004]; };
+        const dikey = Pth(c, [dk(kp.a + 0.02, 0), dk(kp.b - 0.02, 0), dk(kp.b - 0.02, 0.018), dk(kp.a + 0.02, 0.018)], "#fff2c0", 0, 0, { fillOpacity: Math.min(1, ag) });
+        el.push(<g key="alt">{Pth(c, [ic(kp.a - 0.1, 0), ic(kp.b + 0.1, 0), ic(kp.b + 0.4, 0.6), ic(kp.a - 0.4, 0.6)], kp.altIsik, 0, 0, { fillOpacity: 0.28 * ag })}{cz}{dikey}</g>);
+        kay.push({ tur: "poli", pts: [ic(kp.a - 0.1, 0), ic(kp.b + 0.1, 0), ic(kp.b + 0.4, 0.7), ic(kp.a - 0.4, 0.7)], guc: 0.55 * ag, renk: kp.altIsik, bulanik: 14 });
+      }
+    }
     arka.push(<g key={`kp${i}`}>{el}</g>);
     if (ac > 0.05 && kp.arka === "isik") kay.push({ tur: "poli", pts: bos, guc: 0.9 * ac, bulanik: 6 });
   });
@@ -475,6 +489,24 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
   },
   /** P1 rüya: ev salonu (dizinin paleti, bozuk ışık): tek çıplak ampul, perdeden sızan turuncu neon, koltuk, kanepe, sehpa, saat 07:24.
    *  Kapı z1 (koridor; Ece buradan girer), pencere z2 (perde aralık, dışarıda neon). */
+  /** B20 (genel): rüyadaki çocukluk odası (aynı yoksul ev): ahşap karyola, solmuş pembe yorgan, kapı altından turuncu neon çizgisi, karanlık. */
+  odaRuya: {
+    x1: -1.4, x2: 1.4, z1: 0, z2: 3.0, H: 2.6,
+    duvar: { ust: "#7a6a62", alt: "#5a4a44", lambri: 0.95, supur: "#3a2a20", desen: "duvarKagidi", desenRenk: "#00000026" },
+    zemin: { renk: "#5e4230", tur: "parke", derz: "#00000030", hali: { x1: -0.2, x2: 0.9, z1: 1.0, z2: 2.4, renk: "#5a3a4a", kenar: "#a07a5a" } },
+    tavan: { renk: "#4a4440", ampul: null },
+    pencereler: [{ ad: "p", duvar: "z2", a: 0.2, b: 1.1, alt: 1.0, ust: 2.0, dis: "neon", gunes: [-0.1, -0.4, -0.9], gunesRenk: "#ff8a3a", gunesGuc: 0.35, perde: { renk: "#6a3a3a", acik: 0.06 }, cizgiYuzey: ["zemin"] }],
+    kapilar: [{ ad: "kapi", duvar: "z1", a: 0.25, b: 1.1, renk: "#8a6a4a", acik: 0, arka: "karanlik", altIsik: "#ff8a3a" }],
+    sus: [{ tur: "foto", duvar: "x2", s: 0.9, y: 1.55, yamuk: 4, foto: "aile" }],
+    esya: [
+      { ad: "yatak", tur: "demirYatak", x: -0.62, z: 1.95, yon: 0, en: 0.9, boy: 1.9, ortu: "#b4848e", yastik: "#e8dcd4", demir: "#7a5a3e", panoYok: true, ortuT: 0.45 },
+      { ad: "komodin", tur: "komodin", x: -0.72, z: 2.78, en: 0.4, der: 0.36, boy2: 0.55, renk: "#6a4a32" },
+      { ad: "dolap", tur: "dolap", x: 1.05, z: 2.35, en: 0.6, der: 0.5, boy2: 1.8, renk: "#7a5a40", acik: 0 },
+    ],
+    isik: { karanlik: 0.8, renk: "#0e0806" },
+    kar: { anahtar: { renk: "#ffb070", guc: 0.45, yumusak: 1.4, genis: 0.9, golge: "#2a1408" }, dolgu: 0.22, kenar: { aci: 100, renk: "#ff8a3a", guc: 0.5 }, sekme: { aci: 90, renk: "#6a3a2a", guc: 0.15 }, hacim: 0.3, ortam: "#a08070" },
+    anahtar: [0.7, 0.2, 0.2], film: "saturate(1.05) contrast(1.1)",
+  },
   salonRuya: {
     x1: -2.4, x2: 2.4, z1: 0, z2: 5.2, H: 2.75,
     duvar: { ust: "#8a7a6a", alt: "#6a5a4c", lambri: 0.95, supur: "#3a2a20", desen: "duvarKagidi", desenRenk: "#00000022" },

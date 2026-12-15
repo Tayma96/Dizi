@@ -83,12 +83,23 @@ export const Karakter3D: React.FC<{
   /** B16: taban yüksekliği (m; seki, basamak, pencere); yat: yatış açısı (derece, ekranda leğen çevresinde; w = leğen noktası);
    *  kesY: bu dünya yüksekliğinin altı çizilmez (pencere denizliği, tezgâh, göbek taşı arkası) */
   taban?: number; yat?: number; kesY?: number;
-}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, ekleUstte, pusId, ortu, karanlik = 0, anahtarDunya, taban = 0, yat = 0, kesY }) => {
+  /** B20 (genel): yatan figür dünyada. yatYon = gövde ekseninin dünya yönü (derece; 0 = baş +z, 90 = baş +x). Verilince boy ve ekran açısı
+   *  leğenden başa uzanan YATAY doğrunun izdüşümünden hesaplanır (tam üstten kamerada da doğru ölçek); w = leğen, taban = yatak yüzeyi */
+  yatYon?: number;
+}> = ({ k, W, H, t, f, fps, t0, id, w, q, boy = 1.62, lambalar, isik, hazir = BR_KARAKTER_ISIK, pratik, pus = { renk: "#bba664", k: 0.052 }, blur = 0, uzakBlur = [4, 0.22], golge = { tip: "zemin", yon: -90, uzun: 0.05, koyu: 0.42, bulanik: 10 }, ekle, ekleUstte, pusId, ortu, karanlik = 0, anahtarDunya, taban = 0, yat: yat0 = 0, kesY, yatYon }) => {
   const idRef = React.useRef(pusId ?? `k3dPus${SAYAC++}`);
   const P = izdus(k, W, H);
   const a0 = P([w[0], taban, w[1]]), b = P([w[0], taban + boy, w[1]]);
   if (a0.d < 0.2) return null;
-  const size = (a0.s[1] - b.s[1]) / (0.8226 * (boy / 1.62));
+  let size = (a0.s[1] - b.s[1]) / (0.8226 * (boy / 1.62));
+  let yat = yat0;
+  if (yatYon !== undefined) {
+    const ry = yatYon * D2R, Lb = 0.4287 * boy;
+    const hp = P([w[0] + Math.sin(ry) * Lb, taban, w[1] + Math.cos(ry) * Lb]);
+    const dx = hp.s[0] - a0.s[0], dy = hp.s[1] - a0.s[1];
+    size = Math.hypot(dx, dy) / 0.3526;
+    yat = Math.atan2(dx, -dy) / D2R + yat0;
+  }
   // yatan: w leğen noktası; ayak leğenin 0,47·size altında çizilir, sonra leğen çevresinde yat° döndürülür
   const a = yat ? { ...a0, s: [a0.s[0], a0.s[1] + 0.47 * size] as V2 } : a0;
   // görünüş: gövde yönü ile kameraya bakış arasındaki açı (s = sin, c = cos); baş 0,2 sn önden gider

@@ -25,7 +25,8 @@ export type DuvarSus = { tur: string; duvar: Duvar; s: number; y: number; w?: nu
 type OdaBilgi = OdaKutu & { H: number; kapilar?: { duvar: Duvar; a: number; b: number }[] };
 
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const DEMIR = "#d4d8d2", DEMIRG = "#9aa09a";
+const DEMIR0 = "#d4d8d2", DEMIRG0 = "#9aa09a";
+const DEMIR = DEMIR0, DEMIRG = DEMIRG0;
 
 /** yerel dikey levha (çerçeve, fotoğraf): önden içerik, arkadan düz arka yüz */
 const levha = (c: C, L: Cerceve, o: [number, number, number], w: number, h: number, icerik: React.ReactNode, arka = "#8a7a62"): Parca => {
@@ -56,6 +57,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       const yM = 0.44, yU = 0.58;
       const ortuT = e.ortuT ?? 0.15;
       const govde: Parca[] = [];
+      const DEMIR = e.demir ?? DEMIR0, DEMIRG = e.demir ?? DEMIRG0;   // B20 (genel): ev yatağı (ahşap/renkli karyola), panoYok: hasta tablosu yok
       // baş ucu demiri (+t)
       for (const sx of [-w2, w2]) govde.push(bacak(sx, l2, 0, 1.02, 0.04));
       govde.push(LKutu(c, L, -w2, w2, 0.96, 1.0, l2 - 0.02, l2 + 0.02, { tum: DEMIR }, 1.4));
@@ -75,7 +77,7 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
       for (let i = 1; i < 6; i++) ayak.push(bacak(-w2 + (W * i) / 6, -l2, 0.5, 0.74, 0.018));
       ayak.push(LKutu(c, L, -w2, w2, 0.48, 0.5, -l2 - 0.015, -l2 + 0.015, { tum: DEMIR }, 1.2));
       // hasta tablosu (ayak ucuna asılı pano)
-      ayak.push(LDz(c, L, [0.12, 0.74, -l2 - 0.03], [-1, 0, 0], [0, -1, 0], <g><rect x={0} y={0} width={24} height={30} fill="#3a6a8a" stroke={O2} strokeWidth={0.8} /><rect x={2} y={4} width={20} height={24} fill="#f4f2ea" />{[8, 12, 16, 20].map((yy) => <rect key={yy} x={4} y={yy} width={yy === 8 ? 10 : 16} height={1.4} fill="#7a7a7a" />)}<text x={12} y={7} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={2.8} fill="#1a1a1a">ECE</text></g>));
+      if (!e.panoYok) ayak.push(LDz(c, L, [0.12, 0.74, -l2 - 0.03], [-1, 0, 0], [0, -1, 0], <g><rect x={0} y={0} width={24} height={30} fill="#3a6a8a" stroke={O2} strokeWidth={0.8} /><rect x={2} y={4} width={20} height={24} fill="#f4f2ea" />{[8, 12, 16, 20].map((yy) => <rect key={yy} x={4} y={yy} width={yy === 8 ? 10 : 16} height={1.4} fill="#7a7a7a" />)}<text x={12} y={7} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={2.8} fill="#1a1a1a">ECE</text></g>));
       out.push({ d: c.d(...L.P(0, 0.6, -l2)) - 0.02, n: parcaSirala(ayak), ad: `${e.ad}_ayak` });
       if (!e.ortuYok) {
         // örtü: yatakta oturanın bacaklarını örter; yanlara sarkar; üst ucunda dönük çarşaf şeridi

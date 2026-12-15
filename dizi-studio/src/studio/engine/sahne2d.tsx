@@ -10,6 +10,7 @@
  *          flas [[r,0..1]] (sıcak patlama ışığı), ekran?: [{ tip, ... }] (ön plan insert çizimleri: "sise" | "anahtarlik"), gren?, vinyet? } },
  *   set: varsayılan set; <set adı>: { set parametreleri (sets/*.tsx) }
  *   kisiler: [{ ad, id, boy, w [[T,x,z]], q (karakter anahtarları), kesY?, gor [[T,0|1]], dEk? (derinlik payı), set?,
+ *              yat? [[T, derece]] (ekranda leğen çevresinde yatış; doğrulma), yatYon? (derece: yatan figürün dünya ekseni, baş yönü; tam üstten kamerada ölçek+açı izdüşümden),
  *              karanlik [[T,0..1]], parlak [[T,çarpan]] (CSS brightness, ışık haritasından önce), isik? (KarakterIsik kısmi), golgeYok?,
  *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
  *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
@@ -42,7 +43,7 @@ const SETLER: Record<string, SetFn> = {
   bakkal80, dis80: disCephe80,
   // B20 (genel oda kurucu, sets/oda2d.tsx): p.<ad> ile ezilir
   oda24: odaSet("oda24"), doktorOda: odaSet("doktorOda"), servis: odaSet("servis"), vezne: odaSet("vezne"),
-  ziyaret: odaSet("ziyaret"), camasirhane: odaSet("camasirhane"), salonRuya: odaSet("salonRuya"), bahce: bahce2d,
+  ziyaret: odaSet("ziyaret"), camasirhane: odaSet("camasirhane"), salonRuya: odaSet("salonRuya"), odaRuya: odaSet("odaRuya"), bahce: bahce2d,
 };
 
 const Tam: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
@@ -188,7 +189,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
         <div key={o.ad} style={{ position: "absolute", inset: 0, clipPath: kirp, opacity: opak, filter: filt }}>
           <Karakter3D k={k} W={W} H={H} t={T} f={f} fps={fps} t0={0} id={o.id} w={w} q={q} boy={boy}
             hazir={KH.hazir} isik={o.isik} pus={ys ? false : KH.pus ?? false} golge={ys || o.golgeYok ? false : KH.golge(w)} anahtarDunya={KH.anahtar(w)} pusId={`s2p_${o.ad}`}
-            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} ekleUstte={!!o.kum} />
+            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} yat={o.yat ? kf1(o.yat, T, 0) : 0} yatYon={o.yatYon as number | undefined} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} ekleUstte={!!o.kum} />
         </div>
       ),
     });
