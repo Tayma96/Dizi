@@ -1,0 +1,35 @@
+{
+ "m1_03": {
+  "file": "voice/724-20/HSb.mp3",
+  "duration": 1.646,
+  "words": [
+   {
+    "w": "Haltet",
+    "start": 0.07,
+    "end": 0.42
+   },
+   {
+    "w": "die",
+    "start": 0.47,
+    "end": 0.62
+   },
+   {
+    "w": "Stellung!",
+    "start": 0.72,
+    "end": 1.15
+   },
+   {
+    "w": "(Mevziyi",
+    "start": 0.72,
+    "end": 1.15
+   },
+   {
+    "w": "koruyun!)",
+    "start": 0.72,
+    "end": 1.15
+   }
+  ],
+  "mouth": [],
+  "text": "Haltet die Stellung! (Mevziyi koruyun!)"
+ }
+}

@@ -142,3 +142,16 @@ Yapılanlar:
 - Meriç "Taa taaa"dan sonra tek çekimde: ağzı açık, Ece'ye döner. Mert "Öğle vardiyası bende!"de eli göğsünde.
 **Ses (ElevenLabs v4, tek üretim):** MK1 23 · EK1 29,5 · MK2 17,5 · MK3 26,5 · MK4 27 · EK2 16 · MS1 43 = **183 kredi**.
 **Araba:** E15 "Yola bak!"ta Ece'nin gözleri açılır (önceden kapalıydı).
+
+## Final kancası 724-20c (15 Aralık 2026, ~15,6 sn; B20 final evde)
+Kullanıcı: "Markette büyük bir kaos olmalı, cüceler depodan fırlamalı ama dışarı çıkmak için değil, depoyu savunuyorlarmış da depodaki bir şey onları dışarı fırlatmış gibi; o şey marketi yok edecek hale gelsin." Ayrıntıların hepsi [D]:
+- 12:41, uzaktan gümleme; Mert kasada donuk gülümseme, ikinci gümlemede ışık titrer, gözü depoya kayar, yutkunur.
+- İçeriden boğuk silah sesleri + lider: "Haltet die Stellung!" (Mevziyi koruyun!) (v4, 40,5 kredi; boğuk sürüm ffmpeg).
+- Kapı insert'i: kapı altından namlu ışıkları; dev kükreme; kapı titrer, ışık kesilir.
+- Kapı patlar: lider ve üç cüce dönerek fırlar, yere çakılıp kayar; depodaki koliler saçılır (ürünler); tabela sallanır.
+- Lider kalkar, tabancayı çeker, karanlık boşluğa dört el ateş eder (namlu ışığı ortamı aydınlatır).
+- Varlığın gözünden (kapı eşiği, alçak): lider namluyu indirir, çenesi düşer, karanlıktan derin nefes; geri geri çekilir.
+- Kapı kasasını içeriden iki dev, kapkara el kavrar (sol pervaz 4, üst kasa 3 parmak); duvar çatlar, tabela kopup düşer, floresanlar patlar; cüceler kaçar.
+- Mert: gülümseme düşer, kule tezgâhın arkasına çöker, külah havaya fırlar.
+- Karanlık; boşluğun derininde iki soluk göz açılır, kırpar. Siyah. Tek, dev ayak sesi (sarsıntı).
+Varlık hiç gösterilmez (yalnız eli, gözü, verdiği hasar). Motor: `b10p3.tsx` DepoCanavar (genel), cüce dönüşü (w 8. değer), uçan ürünler, lider `ates`.

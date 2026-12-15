@@ -30,7 +30,7 @@ import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
-import { cuceDugumler, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
+import { cuceDugumler, DepoCanavar, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
 import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
@@ -637,6 +637,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
           {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => { const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]); return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>; })() : null}
           {p.depoKara ? (() => { const v = kf1(p.depoKara, tg, 0); return v > 0.01 ? <SVG><path d={`M ${yanKapiBosluk().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Z`} fill="#030306" opacity={v} /></SVG> : null; })() : null}
+          {p.canavar ? <SVG><DepoCanavar p={p} tg={tg} /></SVG> : null}
           {p.golgeW ? <SVG><GolgeIsik p={p} tg={tg} /></SVG> : null}
           {p.golgeW ? <SVG><GolgeDuvar p={p} tg={tg} /></SVG> : null}
           {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}

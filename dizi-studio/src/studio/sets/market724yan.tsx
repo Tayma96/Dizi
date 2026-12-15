@@ -98,6 +98,8 @@ const zMatris = (Z: number, X: number, Y: number, olcek: number) => {
 const PAKET = ["#d8402e", "#2f6fd0", "#e8a628", "#2f9e5a", "#e86a9a", "#f2f0e6", "#7a4ad0", "#e85a1a"];
 const WZ = 1.9;
 const DX1 = 1.05, DX2 = 1.9, DH = 2.1, KANAT = DX2 - DX1;
+/** B19 (GENEL): depo kapısı ölçüleri (dünya m): duvar Z, boşluk X1..X2, yükseklik */
+export const YAN_DEPO = { WZ, DX1, DX2, DH };
 
 /** kapı kanadının açısı (radyan): acik 0..1 → 0..95°; aralık için küçük değerler (0.05 ≈ 5°).
  *  B19 (GENEL): eksi değer = kanat markete doğru (dışa) açılır (içeriden tekmeyle açılış); −1 ≈ duvara çarpar */

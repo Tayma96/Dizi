@@ -7,7 +7,8 @@
 import React from "react";
 import { Cuce, type CuceKol } from "./cuce724";
 import { Lider2D, type LiderKol, KulahSVG, MaskeSVG } from "./cuce2d";
-import { yanD, yanKanatEkran, yanKapiBosluk, yanP } from "../sets/market724yan";
+import { YAN_DEPO, yanD, yanKanatEkran, yanKapiBosluk, yanP } from "../sets/market724yan";
+import { URUN_BOY, Urun } from "./urun2d";
 
 type Prm = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const kfS = (k: number[][] | undefined, t: number, d: number[]): number[] => {
@@ -66,7 +67,7 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
             <g mask={Z > 1.92 ? `url(#dm_l${i})` : undefined}>
             <ellipse cx={x} cy={y} rx={s * 16} ry={s * 4} fill="#000" opacity={0.28 * parla} />
             <g transform={`translate(${x} ${y}) scale(${s})`}>
-              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} sapka={bas<number>(q.sapka, 1) > 0.5} palto={q.palto ? kfS(q.palto, tg, [0])[0] : 0} paltoUzun={q.paltoUzun ?? 0} maske={q.maske ? kfS(q.maske, tg, [0])[0] : 0} paltoTur={q.paltoTur ?? "trenc"} />
+              <Lider2D t={tg} govde={govde} adim={adim} egil={egil} cene={cene} agiz={agiz} tekme={tekme} kol={kip} kolR={kolR} kolL={kolL} esya={esya} cek={cek0 ?? 1} sapka={bas<number>(q.sapka, 1) > 0.5} palto={q.palto ? kfS(q.palto, tg, [0])[0] : 0} paltoUzun={q.paltoUzun ?? 0} maske={q.maske ? kfS(q.maske, tg, [0])[0] : 0} paltoTur={q.paltoTur ?? "trenc"} ates={q.ates ? kfS(q.ates, tg, [0])[0] : 0} />
             </g>
             </g>
           </svg>
@@ -74,7 +75,7 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
       });
       return;
     }
-    const [X, Z, kafa, kolF, hiz, egil, hav0] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0, 0]);
+    const [X, Z, kafa, kolF, hiz, egil, hav0, don0] = kfS(c.w, tg, [0, 0, 0, 0, 0, 0, 0, 0]);   // B19: 8. değer dönüş° (fırlatılma)
     const hav = hav0 ?? 0;   // B13 P5: 7. değer = yerden yükseklik (m; kasaya/tezgâha çıkma)
     if (yanD(X, Z, 0.25) < 0.7) return;
     const [x, y] = yanP(X, hav, Z);
@@ -98,7 +99,7 @@ export const cuceDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
           // B13 P4: c.karanlik: karanlık depodan çıkarken önce kırmızı külah, sonra sakal belirir (kapı eşiğinde aydınlanır)
           filter: c.karanlik ? `brightness(${(0.1 + 0.9 * Math.max(0, Math.min(1, (2.3 - Z) / 0.55))).toFixed(3)})` : undefined }}>
           {Z > 1.92 ? <DepoMaske id={`dm_c${i}`} acik={p.depo ? kfS(p.depo as number[][], tg, [0])[0] : 0} /> : null}
-          <g mask={Z > 1.92 ? `url(#dm_c${i})` : undefined}><g transform={`translate(${x} ${y}) scale(${s * (c.yon ? kfS(c.yon, tg, [1])[0] : 1)} ${s})`}>
+          <g mask={Z > 1.92 ? `url(#dm_c${i})` : undefined}><g transform={`translate(${x} ${y}) scale(${s * (c.yon ? kfS(c.yon, tg, [1])[0] : 1)} ${s}) rotate(${(don0 ?? 0).toFixed(1)} 0 -150)`}>
             <Cuce v={c.v} t={tg} adim={adim} hiz={hiz} kafa={kafa} kol={kA} kol2={kB} kolK={kK} egil={egil} />
           </g></g>
         </svg>
@@ -164,7 +165,7 @@ const KiyafetSVG: React.FC = () => (
     <path d="M -11 -13.6 Q -9 -18.6 -3 -17.8 L 0 -13.6 Z M 11 -13.6 Q 9 -18.6 3 -17.8 L 0 -13.6 Z" fill="#ececec" stroke="#18161a" strokeWidth={0.8} strokeLinejoin="round" />
   </g>
 );
-/** B19 (GENEL): uçan/düşen eşya: p.ucan [{tur: "kulah"|"maske"|"kiyafet", yol: [[t, X, Y, Z, dönüş°]], bit?}] (yol başlamadan çizilmez;
+/** B19 (GENEL): uçan/düşen eşya: p.ucan [{tur: "kulah"|"maske"|"kiyafet"|URUN_BOY ürünü (v: çeşit), yol: [[t, X, Y, Z, dönüş°]], bit?}] (yol başlamadan çizilmez;
  *  son anahtardan sonra orada kalır, ör. yerde yatan külah). Ölçek dünyadan (cm). */
 export const ucanDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: number; Z: number; Y: number }[] => {
   const L = (p.ucan ?? []) as { tur: string; yol: number[][]; bit?: number }[];
@@ -177,8 +178,95 @@ export const ucanDugumler = (p: Prm, tg: number): { n: React.ReactNode; X: numbe
     const s = pxm(X, Y, Z) / 100;
     out.push({ X, Z, Y, n: (
       <svg key={`ucan${i}`} viewBox="-600 -400 2280 2720" width={2280} height={2720} style={{ position: "absolute", left: -600, top: -400, overflow: "visible", pointerEvents: "none" }}>
-        <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot.toFixed(1)})`}>{u.tur === "maske" ? <MaskeSVG /> : u.tur === "kiyafet" ? <KiyafetSVG /> : <KulahSVG />}</g>
+        <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot.toFixed(1)})`}>{u.tur in URUN_BOY ? <Urun tur={u.tur} v={(u as Prm).v ?? 0} x={0} y={0} s={1} /> : u.tur === "maske" ? <MaskeSVG /> : u.tur === "kiyafet" ? <KiyafetSVG /> : <KulahSVG />}</g>
       </svg>) });
   });
   return out;
+};
+
+
+/** B19 (GENEL): depodaki görünmeyen dev varlık. p.canavar = {
+ *   catlak: [[t, 0..1]]  depo duvarında kapı kasasından yayılan çatlaklar (büyüme),
+ *   parmak: [[t, 0..1]]  kapı kasasını içeriden kavrayan dev, kapkara parmaklar (sol pervaz 4 + üst kasa 3; 0 = görünmez, 1 = tam kavramış),
+ *   goz:    [[t, 0..1]]  karanlık boşluğun derininde iki soluk göz parıltısı (0 = kapalı) }.
+ *  Varlığın kendisi hiç gösterilmez: yalnız eli, gözü ve duvara verdiği hasar (korku = görünmeyen). */
+const hs = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const DepoCanavar: React.FC<{ p: Prm; tg: number }> = ({ p, tg }) => {
+  const cv = p.canavar as Prm | undefined;
+  if (!cv) return null;
+  const { WZ, DX1, DX2, DH } = YAN_DEPO;
+  const v = (k: string) => (cv[k] ? kfS(cv[k], tg, [0])[0] : 0);
+  const cat = v("catlak"), par = v("parmak"), goz = v("goz");
+  const ZW = WZ - 0.004;
+  const P = (X: number, Y: number, Z = ZW) => yanP(X, Y, Z);
+  const out: React.ReactNode[] = [];
+  // çatlaklar: kasanın köşelerinden dışa, dallanan kırık çizgiler (deterministik)
+  if (cat > 0.005) {
+    const tohum: [number, number, number][] = [[DX1, DH, 2.3], [DX2, DH, 0.8], [DX1, 1.3, 3.0], [DX1, 0.5, 3.4], [(DX1 + DX2) / 2, DH, 1.6], [DX2, 1.5, 0.1]];
+    tohum.forEach(([x0, y0, a0], k) => {
+      const dal = (x: number, y: number, a: number, uz: number, sev: number, id: number) => {
+        const n = 7;
+        const seg = (uz * Math.min(1, cat * 1.15)) / n;
+        let pts = [P(x, y)];
+        let cx = x, cy = y, ca = a;
+        for (let j = 0; j < n; j++) {
+          ca += (hs(id * 13 + j) - 0.5) * 0.9;
+          cx += Math.cos(ca) * seg; cy += Math.sin(ca) * seg;
+          if (cy > 2.95 || cy < 0.02 || cx < -0.4 || cx > 3.6) break;
+          pts.push(P(cx, cy));
+          if (sev < 2 && j === 3 && hs(id * 7 + j) > 0.35) dal(cx, cy, ca + (hs(id + j) > 0.5 ? 0.8 : -0.8), uz * 0.45, sev + 1, id * 3 + j + 1);
+        }
+        const d = pts.map(([px, py], j) => `${j ? "L" : "M"} ${px.toFixed(1)} ${py.toFixed(1)}`).join(" ");
+        const w = (3.2 - sev) * 1.9;
+        out.push(<path key={`ck${id}`} d={d} fill="none" stroke="#f4f2ee" strokeOpacity={0.45} strokeWidth={w * 0.7} transform="translate(1.4 1.6)" strokeLinejoin="round" />);
+        out.push(<path key={`c${id}`} d={d} fill="none" stroke="#141216" strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />);
+        pts = [];
+      };
+      dal(x0, y0, a0 + (k % 2 ? 0.25 : -0.25), 1.25 + 0.5 * hs(k), 0, k + 1);
+    });
+    // kasadan dökülen sıva tozu (çatlak büyürken)
+  }
+  // parmaklar: kasanın kenarından duvar yüzüne kıvrılır (dünya düzleminde, eklemli, sivrilen)
+  if (par > 0.005) {
+    const parmak = (bx: number, by: number, ux: number, uy: number, L: number, w: number, id: number) => {
+      const n = 6, sol: [number, number][] = [], sag: [number, number][] = [];
+      const Lk = L * par;
+      let cx = bx, cy = by, ax = ux, ay = uy;
+      const cen: [number, number][] = [[cx, cy]];
+      for (let j = 1; j <= n; j++) {
+        const bk = (j === 2 || j === 4 ? 0.42 : 0.04) * par;           // boğumlarda kıvrılma (eklem)
+        const ca = Math.atan2(ay, ax) + bk * (id % 2 ? 1 : -1) * 0.6 - 0.12;
+        ax = Math.cos(ca); ay = Math.sin(ca);
+        cx += ax * (Lk / n); cy += ay * (Lk / n);
+        cen.push([cx, cy]);
+      }
+      cen.forEach(([x, y], j) => {
+        const nx = -(j < n ? cen[j + 1][1] - y : y - cen[j - 1][1]), ny = j < n ? cen[j + 1][0] - x : x - cen[j - 1][0];
+        const nl = Math.hypot(nx, ny) || 1;
+        const ww = (w / 2) * (1 - 0.35 * (j / n) ** 2) * (j === 2 || j === 4 ? 1.14 : 1);
+        sol.push(P(x + (nx / nl) * ww, y + (ny / nl) * ww));
+        sag.push(P(x - (nx / nl) * ww, y - (ny / nl) * ww));
+      });
+      const uc = P(cen[n][0] + ax * w * 0.35, cen[n][1] + ay * w * 0.35);
+      const d = `M ${sol.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Q ${uc[0].toFixed(1)} ${uc[1].toFixed(1)} ${sag[n][0].toFixed(1)} ${sag[n][1].toFixed(1)} L ${sag.slice(0, n).reverse().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Z`;
+      out.push(<path key={`pg${id}`} d={d} fill="#000" opacity={0.35} transform="translate(5 7)" />);
+      out.push(<path key={`p${id}`} d={d} fill="#0a090c" stroke="#3d414c" strokeWidth={1.6} strokeOpacity={0.7} strokeLinejoin="round" />);
+      [2, 4].forEach((j) => { const [a, b] = P(cen[j][0], cen[j][1]); out.push(<circle key={`pk${id}${j}`} cx={a} cy={b} r={2.2} fill="#2a2c33" opacity={0.6} />); });
+      const [tx, ty] = P(cen[n][0] - ax * w * 0.1, cen[n][1] - ay * w * 0.1);
+      out.push(<ellipse key={`pt${id}`} cx={tx} cy={ty} rx={4.5} ry={3} fill="#2e2a2a" opacity={0.85} />);
+    };
+    // sol pervaz: 4 parmak sola doğru duvara yayılır; üst kasa: 3 parmak yukarı
+    [1.08, 1.34, 1.58, 1.8].forEach((y, k) => parmak(DX1 + 0.02, y, -1, 0.1 - 0.06 * k, 0.4 + 0.07 * (k === 1 || k === 2 ? 1 : 0), 0.2, k + 1));
+    [1.2, 1.46, 1.72].forEach((x, k) => parmak(x, DH - 0.02, 0.08 * (k - 1), 1, 0.36 + 0.05 * (k === 1 ? 1 : 0), 0.21, k + 11));
+  }
+  // gözler: boşluğun derininde (Z 2.9), iki soluk nokta; kırpma = dikey ölçek
+  if (goz > 0.01) {
+    const [ga, gb] = yanP((DX1 + DX2) / 2 - 0.14, 1.72, 2.9), [gc, gd] = yanP((DX1 + DX2) / 2 + 0.14, 1.72, 2.9);
+    const r = Math.max(3, pxm((DX1 + DX2) / 2, 1.72, 2.9) * 0.05);
+    [[ga, gb], [gc, gd]].forEach(([a, b], k) => {
+      out.push(<ellipse key={`gh${k}`} cx={a} cy={b} rx={r * 3.2} ry={r * 2.2 * goz} fill="#d8d0a0" opacity={0.12 * goz} />);
+      out.push(<ellipse key={`g${k}`} cx={a} cy={b} rx={r} ry={r * 0.62 * goz} fill="#f2ecc8" opacity={0.9} />);
+    });
+  }
+  return <g>{out}</g>;
 };
