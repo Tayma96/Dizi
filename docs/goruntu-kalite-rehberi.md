@@ -452,3 +452,13 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - **Uzun elbiseyle diz çökme:** etek eskiden yere kadar düz inerdi (kısa boylu ayakta biri gibi); artık diz zemininde yayılır, öndeki diz kumaşı kabartır (rig, otomatik).
 - **"Başını tutuyor" = temas görünür olmalı:** yaratığın pençesi rehinenin başının TEPESİNE basar, kancalar saça gömülür, pençe rehinenin ÖNÜNDE çizilir (`yaratik.tutar`). Yaklaşık değen bacak "yanında duruyor" diye okunur.
 - **Dehşet yüzü:** rehine yakın planında `korkmus`/`korkuGercek` kaşları çatık (öfkeli) okunuyor; `dehsetGercek` (iri göz, aralık ağız) kullan. Gözyaşı izi yok (anime gibi).
+
+### B20 üretim dersleri (15 Aralık 2026)
+- **Yakın planda tek hedef**: `bak3` hedeflerin ORTALAMASINI ortalar; iki kişilik hedefle yakın plan yüzü keser. Yakında yalnız baş hedefi (yuzY 700–760).
+- **Oturan figürün baş yüksekliği** sandalyede de yerde de (taban −0,5) ≈1,3 m okunur; kadraj hedefini buna göre ver, önce bir kare dene.
+- **Önden oturan figür ayakta gibi okunur**: 3/4 gövde (govdeYon ±40) + alçak kamera; ön plan (cüce sırası, masa, tezgâh) dizleri kapatsın.
+- **Omuz üstü**: kamera ön plandaki kişinin tam arkasında olmasın; 35–40 cm yana ve 25 cm yukarı al, omuz yalnız kadraj kenarında kalsın (Meriç'in başı kadrajı kapatıyordu).
+- **Kamera mobilyanın içinde olmasın**: yatak/masa kutularının içinden çekim beyaz ekran verir; kamerayı yerleştirmeden önce eşya ölçülerine bak.
+- **Yerde yatan için yakın**: eğik kamera yorgan/yastık katmanının altında kalabilir; tam üstten (pitch −90) dar açı kullan.
+- **Hareket üstünde kesme**: oturma/çökme gibi poz atlamaları geniş planda bulanık başlar, yakına hareketin ortasında kesilir.
+- **Süre tavanı**: konuşma bölümün ~%80'i; kısaltma görsel çekim çıkarmakla değil satır arası boşluklarla olur (çekim çıkarınca süre değişmez, V.O. sürer).

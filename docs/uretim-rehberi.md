@@ -500,3 +500,13 @@ Hepsi `sahne2d` içinde, bölümden bağımsız ve parametreli. Bölüme özel o
 - **Yaratık tutma (B20, genel):** `yaratik.tutar {kisi, y (m), taraf ±1, dx?, dz?, sik?}`: böceğin o taraftaki ön bacağı IK ile kişinin başına uzanır, kancalar saça gömülür; bacak kişinin önünde ayrı katman (`BocekPence`, `DevBocek.onGizle`).
 - **Kanepe/koltuk `sirt`** (m, varsayılan 0,92): yüksek arkalık (+ sırt minderleri).
 - **Kadro** (`cast.json`): ece_hasta20, ece_hasta20_yelek, ece_cocuk20, anne_elbise20, sabri_yasli20, deniz_dr20, meric_dr20, bahcivan20, hemsire20, yasli_hasta20, mert_hasta20, vezne20.
+
+### B20 üretim ekleri (15 Aralık 2026; GENEL)
+- **Çekim üreteci deseni** `tools/b21_uret.py`: `Parca(ad, set)` sınıfı (plan/line/ve/ws/es/sahne) + parça fonksiyonları; `python3 tools/b21_uret.py [p1 …]` seçili parçaları `<id>-dene.json`'a, hepsini `<id>.json`'a yazar. Yeni bölüm bu dosyayı kopyalayıp yalnız parça fonksiyonlarını yazar. `plan()` kamera anahtarları arasında yaw'ı kısa yoldan sarar.
+- **Yatan figür** `kisiler[].yatYon` (dünya ekseni, baş yönü): tam üstten ve eğik kamerada ölçek+açı izdüşümden. Yatak örtüsünün altında `dEk: 0.55`.
+- **Kapı altı ışığı** `kapilar[].altIsik` + `p[oda].kapiAlt {kapi: [[T,0..1]]}` (yer şeridi + aralık + yayılma; kapı açılınca söner). Hazır oda `odaRuya` (çocuk yatak odası). `demirYatak {demir, panoYok}`.
+- **Toz zerreleri** `plan.toz {kutu [x0,y0,x1,y1] px, n, yogun [[r,0..1]], savur [[r,0..1]], renk?}`: ışık huzmesinde süzülen zerreler; `savur` geçen birinin ardından girdap.
+- **El eşyaları**: `havluYigin` (katlı havlu yığını), `koli` (karton koli) (rig `tutR`).
+- **Jest + el hedefi**: `q.jest` verilen kişide `elL/elR` olmamalı (rig özel el hedefini görünce jest kollarını gizler); `kisi()` bunu otomatik siler.
+- **Yaratık yüksekliği**: `yaratik[].taban` anahtar listesi olmalı (`[[0, 1.2]]`); düz sayı 0 okunur (böcek yere düşer).
+- **Altyazı kelime listesinden okunur**: yabancı dilde replikte (bahçıvanın Almancası) manifestteki `words` Türkçe çeviriyle değiştirilir; ağız işaretleri asıl sesten kalır.
