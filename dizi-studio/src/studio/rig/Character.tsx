@@ -307,6 +307,18 @@ const HandProp: React.FC<{ prop: Prop; x: number; y: number; look: Look }> = ({ 
           {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${x - 36} ${y - 96 + i * 22} h 10 M ${x - 22} ${y - 96 + i * 22} H ${x + 36} M ${x - 22} ${y - 88 + i * 22} H ${x + 20}`} stroke="#6a6a6a" strokeWidth={2.5} />)}
         </g>
       );
+    case "havluYigin":
+      // katlı havlu yığını (iki elle göğüs önünde taşınır; sağ elin tuttuğu öğe olarak verilir): 4 havlu, kenar kıvrımları
+      return (
+        <g transform={`rotate(-3 ${x} ${y})`}>
+          {["#f4f2ea", "#c8d8e4", "#f4f2ea", "#e8e0cc"].map((r, i) => (
+            <g key={i}>
+              <rect x={x - 96} y={y - 30 - i * 26} width={150} height={28} rx={9} fill={r} stroke={OUT} strokeWidth={3} />
+              <path d={`M ${x - 86} ${y - 18 - i * 26} h 128`} stroke="#00000018" strokeWidth={3} />
+            </g>
+          ))}
+        </g>
+      );
     case "cikolata":
       return (
         <g transform={`rotate(-12 ${x} ${y})`}>

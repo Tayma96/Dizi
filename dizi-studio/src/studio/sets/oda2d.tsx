@@ -481,7 +481,7 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     duvar: { ust: "#d8dad2", alt: "#c4ccd0", lambri: 1.6, supur: "#7a8288", desen: "fayans" },
     zemin: { renk: "#9a9e98", tur: "beton" },
     tavan: { renk: "#d6d6ce", floresan: [[0, 1.8], [0, 3.8]] },
-    kapilar: [{ ad: "depo", duvar: "z1", a: -1.5, b: -0.6, renk: "#9aa4a8", acik: 0.55, arka: "isik", numara: "ÇAMAŞIRHANE" }],
+    kapilar: [{ ad: "depo", duvar: "z2", a: -1.5, b: -0.6, renk: "#9aa4a8", acik: 0.55, arka: "isik", numara: "DEPO" }],
     esya: [{ ad: "mak1", tur: "camasirMak", x: 1.45, z: 1.6 }, { ad: "mak2", tur: "camasirMak", x: 1.45, z: 2.6 }, { ad: "mak3", tur: "camasirMak", x: 1.45, z: 3.6 },
       { ad: "katla", tur: "masa", x: -0.9, z: 3.0, en: 0.8, der: 1.6, boy2: 0.9, renk: "#d8d8d0", havlu: true }],
     isik: { karanlik: 0.22, renk: "#20241e", floresanGuc: 0.8 },
