@@ -19,7 +19,7 @@ TOP=$(npx remotion compositions $BXA "$D/bundle" --props="$PR" 2>/dev/null | awk
 echo "$EP: $TOP kare, dilim $N, paralel $J, başlangıç $BAS"
 t0=$(date +%s)
 for ((a=BAS; a<TOP; a+=N)); do b=$(( a+N-1 < TOP-1 ? a+N-1 : TOP-1 )); echo "$a $b"; done |
-  xargs -P "$J" -L 1 bash -c 'f=$(printf "%s/v_%05d.mkv" "'"$D"'" $0); npx remotion render '"$BXA"' "'"$D"'/bundle" "'"$COMP"'" "$f.tmp.mkv" --audio-codec=pcm-16 --gl=swangle --concurrency=1 --frames=$0-$1 --props='"'$PR'"' >/dev/null 2>&1 && mv "$f.tmp.mkv" "$f" && echo "  dilim $0-$1 tamam"'
+  xargs -P "$J" -L 1 bash -c 'f=$(printf "%s/v_%05d.mkv" "'"$D"'" $0); [ -f "$f" ] && exit 0; npx remotion render '"$BXA"' "'"$D"'/bundle" "'"$COMP"'" "$f.tmp.mkv" --audio-codec=pcm-16 --gl=swangle --concurrency=1 --frames=$0-$1 --props='"'$PR'"' >/dev/null 2>&1 && mv "$f.tmp.mkv" "$f" && echo "  dilim $0-$1 tamam"'
 echo "  süre: $(( $(date +%s)-t0 )) sn"
 ls "$D"/v_*.mkv | sort | sed "s|^$D/|file '|; s|\$|'|" > "$D/liste.txt"
 ffmpeg -y -v error -f concat -safe 0 -i "$D/liste.txt" -map 0:v -map 0:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "../bolumler/$EP.mp4"
