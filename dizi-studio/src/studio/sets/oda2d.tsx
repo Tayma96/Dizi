@@ -495,7 +495,7 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
     duvar: { ust: "#7a6a62", alt: "#5a4a44", lambri: 0.95, supur: "#3a2a20", desen: "duvarKagidi", desenRenk: "#00000026" },
     zemin: { renk: "#5e4230", tur: "parke", derz: "#00000030", hali: { x1: -0.2, x2: 0.9, z1: 1.0, z2: 2.4, renk: "#5a3a4a", kenar: "#a07a5a" } },
     tavan: { renk: "#4a4440", ampul: null },
-    pencereler: [{ ad: "p", duvar: "z2", a: 0.2, b: 1.1, alt: 1.0, ust: 2.0, dis: "neon", gunes: [-0.1, -0.4, -0.9], gunesRenk: "#ff8a3a", gunesGuc: 0.35, perde: { renk: "#6a3a3a", acik: 0.06 }, cizgiYuzey: ["zemin"] }],
+    pencereler: [{ ad: "p", duvar: "z2", a: 0.2, b: 1.1, alt: 1.0, ust: 2.0, dis: "neon", gunes: [-0.1, -0.4, -0.9], gunesRenk: "#ff8a3a", gunesGuc: 0.6, perde: { renk: "#6a3a3a", acik: 0.22 }, cizgiYuzey: ["zemin"] }],
     kapilar: [{ ad: "kapi", duvar: "z1", a: 0.25, b: 1.1, renk: "#8a6a4a", acik: 0, arka: "karanlik", altIsik: "#ff8a3a" }],
     sus: [{ tur: "foto", duvar: "x2", s: 0.9, y: 1.55, yamuk: 4, foto: "aile" }],
     esya: [
@@ -503,8 +503,8 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
       { ad: "komodin", tur: "komodin", x: -0.72, z: 2.78, en: 0.4, der: 0.36, boy2: 0.55, renk: "#6a4a32" },
       { ad: "dolap", tur: "dolap", x: 1.05, z: 2.35, en: 0.6, der: 0.5, boy2: 1.8, renk: "#7a5a40", acik: 0 },
     ],
-    isik: { karanlik: 0.8, renk: "#0e0806" },
-    kar: { anahtar: { renk: "#ffb070", guc: 0.45, yumusak: 1.4, genis: 0.9, golge: "#2a1408" }, dolgu: 0.22, kenar: { aci: 100, renk: "#ff8a3a", guc: 0.5 }, sekme: { aci: 90, renk: "#6a3a2a", guc: 0.15 }, hacim: 0.3, ortam: "#a08070" },
+    isik: { karanlik: 0.56, renk: "#140c0a" },
+    kar: { anahtar: { renk: "#ffb070", guc: 0.55, yumusak: 1.4, genis: 0.9, golge: "#3a2010" }, dolgu: 0.36, kenar: { aci: 100, renk: "#ff8a3a", guc: 0.5 }, sekme: { aci: 90, renk: "#6a3a2a", guc: 0.15 }, hacim: 0.3, ortam: "#a08070" },
     anahtar: [0.7, 0.2, 0.2], film: "saturate(1.05) contrast(1.1)",
   },
   salonRuya: {
@@ -523,7 +523,7 @@ export const ODA_HAZIR: Record<string, OdaAyar> = {
       { ad: "tvDolap", tur: "tvDolap", x: 2.1, z: 2.2, yon: 270 },
       { ad: "ampul", tur: "ampul", x: 0.1, z: 2.7, y: 2.2 },
     ],
-    isik: { karanlik: 0.62, renk: "#140c08" },
+    isik: { karanlik: 0.5, renk: "#160e0a" },
     kar: { anahtar: { renk: "#ffe4c4", guc: 0.6, yumusak: 1.2, genis: 0.8, golge: "#4a2a1a" }, dolgu: 0.3, kenar: { aci: -80, renk: "#ff9a4a", guc: 0.45 }, sekme: { aci: 90, renk: "#8a4a2a", guc: 0.2 }, hacim: 0.35, ortam: "#c8a888" },
     anahtar: [0.1, 2.2, 2.7], film: "saturate(1.08) contrast(1.08)",
   },

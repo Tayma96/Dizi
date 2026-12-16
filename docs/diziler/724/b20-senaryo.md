@@ -202,3 +202,11 @@ Bağlantıların gerçek karşılıkları; servis kuralları; "7. Servis · Oda 
 ## Üretim (15 Aralık 2026, gece; `tools/b21_uret.py` → `724-21.json`, 3:30)
 Kullanıcı metni ve replikleri aynen. Süre tavanı (3:30) için çıkanlar (hepsi [D] idi): P2 panjurun açılışı (panjur P4'te kalkıyor), P4 CCTV girişi ("Geceleri uyumuyor / Ne yapıyor / Çalışıyor"), kural panosu + "Kurallarını panodan ezberledi", gece dizisinden duvara dönük hasta, resim defteri, sarı tulumlu ilaçlama ekibi, P3 Berkay'ın bakışı ve çıkışa yürüyüş. Ses dosyaları üretildi, kullanılmadı (kredi harcanmadı).
 Üretimde eklenen [D] ayrıntılar: Ece'nin ağzını eliyle kapatması (kapı), kasa sahnesinde hemşirenin kollar kavuşuk gülümsemesi, yaşlı hastanın TV karı önünden geçişi (Samara), çikolatada babanın kızı omzundan çekmesi, böceğin süpürgelikte önde net/Ece arkada flu, çöküşün yakında hareket üstünde kesilmesi, Mert'in katlı havlu yığını, bahçıvanın fenerli cüceyi koyup ellerini silmesi (altyazı: "Şöyle. Düzen şarttır."), babanın sendelemesi, Ece'nin banknotları kaldırıp göstermesi, Meriç'in kalemi dizine yatırması, Deniz'in vedasından sonra huzmede savrulan toz zerreleri, ışık kapanınca odanın kararması, final yakın planının tam üstten çekilmesi.
+
+### Kullanıcı düzeltmeleri, Parça 1 (16 Aralık 2026)
+- 0:04 uyanış: "Anne!" yeniden üretildi (v4, ham panik); iki kez haykırır: yatakta fırlarken ve kapıya koşarken. Doğrulma çığlıkla aynı anda, kamera sarsılır. [D: ikinci "Anne!" koşu sırasında]
+- 0:38 "Hayıııır!": yeniden üretildi (v4, gırtlak yırtan feryat), tam boy çalınır, yankısı koşuyla uzaklaşır.
+- 0:40 hastane uyanışı: Ece yatarken (üstten plan) gözlerini birden açar, nefesi kesilir, "Hayır!" diye korkuyla doğrulur (yeni kayıt). Deniz kapıdan koşarak girer: **[D] "Bir şey yok, Ece! Buradayım... buradayım."**, yanına oturur, elini yanağından indirir.
+- Rüya sahneleri (0–40 sn): oda ve salon aydınlatıldı (karanlık/vinyet azaltıldı), yakın planlar orta plana açıldı.
+- Süre korunarak 3:30'da kaldı: P1 kükreme sonrası, P3 afiş geçişi, P5 sessizlik (1 → 0,7 sn) ve sedye, P6 Meriç'in tereddüdü ve gece planı birkaç onda bir saniye kısaltıldı.
+- Ses: 4 yeni v4 üretimi, ~160 kredi.
