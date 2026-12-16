@@ -73,6 +73,9 @@ ffx(f"{K}/public/{KAY['E09']['file']}", f"{SV}/E09.mp3", "volume=1")
 ffx(f"{K}/public/ses/b20/ninni.mp3", f"{SV}/ninni_uzak.mp3", "lowpass=f=900,aecho=0.8:0.6:120|240:0.4|0.25")   # P6: çok uzaktan, rüyanın kapısı        # P4: sessiz hıçkırık, Deniz'in V.O.'sunun altında
 VOICE["G01"]["subtitle"] = "Şöyle. Düzen şarttır."            # Almanca mırıltı, altyazıda Türkçesi (altyazı kelime listesinden okunur)
 VOICE["G01"]["words"] = [{"w": "Şöyle.", "start": 0.0, "end": 0.2}, {"w": "Düzen", "start": 0.2, "end": 2.38}, {"w": "şarttır.", "start": 2.38, "end": 3.5}]
+# çığlıklarda otomatik ağız şekli ortada kapanıyor (X): uzun ünlüde ağız açık kalır
+VOICE["E01"]["mouth"] = [{"t": 0.0, "v": "A"}, {"t": 0.12, "v": "E"}, {"t": 0.3, "v": "A"}, {"t": 1.85, "v": "E"}, {"t": 1.96, "v": "X"}]
+VOICE["E14"]["mouth"] = [{"t": 0.0, "v": "A"}, {"t": 0.165, "v": "L"}, {"t": 0.496, "v": "E"}, {"t": 0.661, "v": "A"}, {"t": 0.78, "v": "E"}, {"t": 0.95, "v": "A"}, {"t": 2.44, "v": "X"}]
 D = {k_: v_["duration"] for k_, v_ in VOICE.items()}
 
 
@@ -1067,8 +1070,8 @@ def p6():
     E14 = P.line("E14", t + 0.35, "ece_hasta20", 0.85, q=uq)
     A(uq, "duygu", P.ws("E14", 1) - 0.1, "aci")
     siyah = fr(P.ve("E14") - 0.02)
-    P.plan(t, "s7", "oda24", [[t, *H.kam3(-0.71, 1.35, 3.03, -0.71, 0.0, 3.04, 38)], [siyah, *H.kam3(-0.71, 1.3, 3.03, -0.71, 0.0, 3.04, 29)]], kisiler=["U6"], elde=0.1, kamL=True,
-           sars=[[P.ws("E14", 1), 0], [P.ws("E14", 1) + 0.1, 0.6], [siyah, 0.9]], **GECE6)
+    P.plan(t, "s7", "oda24", [[t, *H.kam3(-0.71, 1.35, 3.03, -0.71, 0.0, 3.04, 38)], [siyah, *H.kam3(-0.71, 1.3, 3.03, -0.71, 0.0, 3.04, 31)]], kisiler=["U6"], elde=0.1, kamL=True,
+           sars=[[P.ws("E14", 1), 0], [P.ws("E14", 1) + 0.1, 0.6], [siyah - 0.5, 0.45], [siyah, 0.5]], **GECE6)
     P.es(siyah - 0.3, "b20/v/A01_alcak", 0.4, sure=0.3)                                   # annenin P1 çığlığı aynı perdeden karışır
     P.plan(siyah, "s8", "oda24", H.kam3(-0.71, 1.3, 3.03, -0.71, 0.0, 3.04, 29), kisiler=[], karart=[[0, 1]], **GECE6)
     P.son = siyah + 1.2

@@ -169,7 +169,7 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
     const ys: Prm | undefined = o.yansima;
     let d = c.d(w[0], 1.0, w[1]) + (Array.isArray(o.dEk) ? kf1(o.dEk, T, 0) : ((o.dEk as number) ?? 0));   // dEk: sayı ya da [[T, ek]]
     // kameranın yanında/arkasındaki kişi (derinlik ~0) dev ölçekte çizilir; bulanıklıkla birlikte kareyi karartır -> ele
-    if (c.d(w[0], 1.0, w[1]) < 0.3) continue;
+    if (Math.max(c.d(w[0], 0, w[1]), c.d(w[0], 1.0, w[1]), c.d(w[0], 1.8, w[1])) < 0.3) continue;   // yukarıdan bakan kamerada yatan kişi elenmesin
     let kirp: string | undefined;
     let opak = 1;
     let filt: string | undefined;
