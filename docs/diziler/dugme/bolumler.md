@@ -185,3 +185,7 @@ Göbekli ayağa kalkmamıştır oturarak konuşur:"başım ağrıyo ne vermişle
   - Konuşanlar önden: `tekliOn` (karakterin bakış yönüne göre kamera, ±0.3 sapma) D2, D3, D4, D7, D9, F1×4, F8.
   - Sıkı kurgu: `tools/kd_b1_kesim.py` (eski devam zaman çizelgesinden kesitler) → `public/episodes/kd-b1-kurgu2.json` (ses) + `src/studio/kd2/kesim.json`; kompozisyon `KD2B1Kesim` (96,6 sn). Bölüm = kanca + açılış (24,3) + kesim (96,6) ≈ 2:07.
 - **Sıradaki adımlar (döndüğümüzde):** 1) `KD2B1Kesim`'i düşük çözünürlükte render edip kalkış ve konuşma anlarını saniyede 3 kare şeritle denetle (takla, ağız, kaide kapatması). 2) Açılışı (`KD2P2Uyanis`) yeniden render + `kd_b1p2_ses.sh`. 3) `kd_miks.py <kesim.mp4> public/episodes/kd-b1-kurgu2.json` → `kd_b1_birlestir.sh` (altyazı betiği kurgu2'yi okuyacak şekilde güncellenmeli: `kd_altyazi.py` şu an kd-b1-kurgu.json okuyor). 4) Göbekli pozları/cips, tasarım zenginliği (oda boş) kullanıcı eleştirisi hâlâ açık.
+
+## Durum (16 Aralık 2026)
+- **Kullanıcı: "1. Bölüm bitti, paylaştım ben onu."** B1 yayında; yukarıdaki "yeniden yapılanma" maddeleri kapandı.
+- B2'ye geçildi. **B2 senaryosunu kullanıcı yazacak** (doğaçlama izni verilmedi). Kalıcı kural gereği B2 2D motorla (`src/studio/`, B1–B10 kalitesi) yapılır, kd2/3D değil. Ses tavanı 4.000 kredi/bölüm.
