@@ -210,3 +210,16 @@ Kullanıcı metni ve replikleri aynen. Süre tavanı (3:30) için çıkanlar (he
 - Rüya sahneleri (0–40 sn): oda ve salon aydınlatıldı (karanlık/vinyet azaltıldı), yakın planlar orta plana açıldı.
 - Süre korunarak 3:30'da kaldı: P1 kükreme sonrası, P3 afiş geçişi, P5 sessizlik (1 → 0,7 sn) ve sedye, P6 Meriç'in tereddüdü ve gece planı birkaç onda bir saniye kısaltıldı.
 - Ses: 4 yeni v4 üretimi, ~160 kredi.
+
+## Kullanıcı düzeltmeleri, Deniz'in anlatımı (16 Aralık 2026)
+Kullanıcı metni (aynen; süreler yalnız referans): Meriç not alırken "Kimdir bu Ece Yıldız?" · yatış formu (Ece'nin kendi imzası + "Sanırım deliriyorum") kaldırıldı · D: "Ece dört ay önce geldi. Babası artık baş edemediği için yatışını imzaladı." · "Zor zamanlar geçirdi güzelim." · M: "Annesi neden ölmüş?" · (D05 anne, D06 vezne, D07 Sabri kovuldu korundu) · D: "Kendisini alkole verdi. Hiç huzur bırakmadı evde." · sonrası (Pek gelmez / yelek) silindi · anlatıcı: "Ece de uzun süredir hayal dünyası ve gerçek dünyayı ayırt edemez oldu." · "Sakinleşsin diye hemşire masaya oturtuyor. O orayı kasa sanıyor." · "Hepimiz onun müşterisiyiz." · "Ah canım ya, ürkek de bir kız. Her şeyden korkuyor." · "Geçen ufak tatlı bir kız çikolata uzattı, ondan bile korkup çığlık çığlığa kaldırdı hastaneyi ayağa." · "Ufak bir hamamböceği gördü, hüngür hüngür ağladı korkudan." · "Tek arkadaşı da şu dışarıdaki süs olan bahçe cüceleri. Hava almaya çıkınca onlarla konuşur." · Meriç not alır · "O hırkalı cüceler ise... Mert." · M: "Mert?" · D23 ("Mert'in." kesildi) "Bir hastamızdı. Çamaşırhanede çalışırdı." · "İntihar. Geçen gün... Ece buldu." Bu noktadan sonrası kullanıcı izledikten sonra planlanacak.
+
+Doğaçlamalar [D]:
+- [D] Meriç dizindeki panoya not alır, kalem ucu titrer; soruyu sormadan önce yazmayı bırakıp başını kaldırır (P3, P5'te iki kez).
+- [D] Yatış canlandırması: gece servis; baba (Sabri) masada formu imzalar, eli titrer; Ece bir adım arkasında kendi dirseğini tutar, imza anında babasına bir bakar. Baba doğrulur, kızına bakmadan koridora yürür; "Zor zamanlar geçirdi güzelim." Ece'nin yakın planının üstünde, gözü babasını izler, dolar, yere iner.
+- [D] Alkol canlandırması (ev, gece, soğuk mavi ışık, TV cızırtısı): alçak insert, koltuktan sarkan elde şişe, yerde devrik ve dökülmüş bir başkası; baba şişeyi kafaya diker, "Hiç"te sehpaya çarpar; kapı aralığındaki küçük Ece irkilir, karanlığa geri çekilir; boş kapı aralığında kalınır.
+- [D] Gece dizisi (fener/yaşlı hasta ve dizideki karşılıkları) artık D32'nin altında.
+- [D] "Hepimiz onun müşterisiyiz": hemşire kutuyu masaya bırakır, Ece okutur (bip), başını kaldırıp müşterisine gülümser gibi gülümser.
+- [D] Çikolata: kız yaklaşıp uzatır, Ece elleri göğsünde geriler, nefesi daralır; anlatım biter bitmez çığlık (E15, yeni ses); kızın babası kızı nazikçe geri çeker.
+- [D] Bahçe: "onlarla konuşur"da Ece öne eğilip en öndeki cüceye sessizce bir şey anlatır, güler.
+- Ses: E15 çığlığı v4 ile üretildi (15 yeni sesten biri).

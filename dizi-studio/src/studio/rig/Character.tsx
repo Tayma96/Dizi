@@ -469,6 +469,15 @@ const HandProp: React.FC<{ prop: Prop; x: number; y: number; look: Look }> = ({ 
       );
     case "bardak":
       return <path d={`M ${x - 22} ${y - 6} L ${x - 18} ${y - 74} L ${x + 18} ${y - 74} L ${x + 22} ${y - 6} Z`} fill="#dff0ff" fillOpacity={0.8} stroke={OUT} strokeWidth={3} />;
+    case "sise":
+      // etiketsiz koyu yeşil cam şişe, boynundan tutulur (gövde elin altında sarkar); dipte biraz sıvı
+      return (
+        <g>
+          <path d={`M ${x - 9} ${y - 30} L ${x - 9} ${y + 6} Q ${x - 24} ${y + 16} ${x - 24} ${y + 34} L ${x - 24} ${y + 118} Q ${x} ${y + 126} ${x + 24} ${y + 118} L ${x + 24} ${y + 34} Q ${x + 24} ${y + 16} ${x + 9} ${y + 6} L ${x + 9} ${y - 30} Z`} fill="#2f5a2a" fillOpacity={0.88} stroke={OUT} strokeWidth={3} />
+          <path d={`M ${x - 22} ${y + 92} L ${x - 22} ${y + 117} Q ${x} ${y + 124} ${x + 22} ${y + 117} L ${x + 22} ${y + 92} Z`} fill="#6a4a14" opacity={0.55} />
+          <path d={`M ${x - 14} ${y + 36} L ${x - 14} ${y + 100}`} stroke="#ffffff" strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      );
     case "ahize":
       // telefon ahizesi: el ortadan tutar; üst uç (kulaklık) kulağa, alt uç (mikrofon) ağza doğru; kıvrık kablo aşağı sarkar
       return (

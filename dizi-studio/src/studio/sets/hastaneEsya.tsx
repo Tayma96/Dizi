@@ -6,7 +6,7 @@
  *   komodin · fotoCerceve {foto} · dolap {acik (p[oda].dolapAcik ezer), ic: ["yelek","brosur"]} · sandalye {oturak, ofis?}
  *   masa {havlu?} · koli {kapakAcik?, yazi?} · monitor {ekran:"cctv"|"kapali"} · dosyaYigin · masaLamba {yanik}
  *   dosyaDolabi · saksi · hemsireMasa {lamba} · ilacArabasi · yurutec · vezneCam {bardak?, fatura?} · beklemeSira
- *   sehpa · cayBardak {devrik, kenar [x,y,z] damla noktası, dolu} · tvDolap · ampul {tavan} · koltuk · kanepe · camasirMak · sedye {ortulu}
+ *   sehpa · cayBardak {devrik, kenar [x,y,z] damla noktası, dolu} · sise {devrik, dolu, gol, renk} · tvDolap · ampul {tavan} · koltuk · kanepe · camasirMak · sedye {ortulu}
  * Duvar süsü (DuvarSus): { tur, duvar, s (duvar boyunca dünya), y (merkez yüksekliği), w?, h?, ... }
  *   saatDuvar {saat, ev?, dur?} · afisKagit · pano {kural?, okunan?} · diploma · izDuvar · foto {foto, yamuk} · levhaDuvar {yazi}
  *   afis {hal} (Brosur) · elDezenfektan · korkuluk (duvar boyu tırabzan, kapılarda kesilir)
@@ -405,6 +405,41 @@ export const esyaCiz = (c: C, e: Esya2D, T: number, f: number, s: Prm, kay: Isik
         return out;
       }
       out.push({ d: c.d(...tp), n: cayBardakCiz(c, tp, e.dolu ?? 0.85, false), ad: e.ad });
+      return out;
+    }
+    /* ---------------------------------------------------- cam şişe (etiketsiz; devrik: yerde yatar, yon = boyun yönü). renk: cam rengi, dolu 0..1 */
+    case "sise": {
+      const tp = L.P(0, 0, 0);
+      const H2 = e.boy2 ?? 0.28, r = (e.en ?? 0.075) / 2, dolu = e.dolu ?? 0.3;
+      const cam = e.renk ?? "#2f5a2a";
+      const dev = e.devrik ?? 0;
+      const yonR = ((e.yon ?? 0) * Math.PI) / 180;
+      // şişe ekseni: ayakta +y, devrikte yerde (yon yönünde)
+      const eks: V3 = dev ? [Math.sin(yonR), 0, -Math.cos(yonR)] : [0, 1, 0];
+      const taban: V3 = dev ? [tp[0], tp[1] + r, tp[2]] : tp;
+      const nok = (u: number): V3 => [taban[0] + eks[0] * u * H2, taban[1] + eks[1] * u * H2, taban[2] + eks[2] * u * H2];
+      const a = ekr(c, nok(0)), b = ekr(c, nok(1));
+      const k = (a.k + b.k) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y, L2 = Math.hypot(dx, dy) || 1;
+      const nx = -dy / L2, ny = dx / L2;
+      // profil: gövde (0..0.62) omuz (0.62..0.74) boyun (0.74..1)
+      const prof: [number, number][] = [[0, 1], [0.6, 1], [0.7, 0.62], [0.76, 0.36], [0.97, 0.34], [1, 0.4]];
+      const pt = (u: number, w: number, s: number) => `${a.x + dx * u + nx * w * r * k * s} ${a.y + dy * u + ny * w * r * k * s}`;
+      const d = `M ${prof.map(([u, w]) => pt(u, w, 1)).join(" L ")} L ${prof.slice().reverse().map(([u, w]) => pt(u, w, -1)).join(" L ")} Z`;
+      const sv = dev ? 0.5 : dolu;   // sıvı: ayakta dibe, devrikte alt yarıya
+      const sivi = dev
+        ? `M ${pt(0.02, 1, -1)} L ${pt(0.6, 1, -1)} L ${pt(0.6, 0.1, -1)} L ${pt(0.02, 0.1, -1)} Z`
+        : `M ${pt(0, 1, 1)} L ${pt(sv * 0.6, 1, 1)} L ${pt(sv * 0.6, 1, -1)} L ${pt(0, 1, -1)} Z`;
+      const out: Nesne2D[] = [];
+      if (dev && e.gol) {
+        const g = nok(1.15);
+        out.push({ d: c.d(...g) - 0.02, n: Pth(c, Array.from({ length: 12 }).map((_, i) => { const t2 = (i / 12) * Math.PI * 2; return [g[0] + Math.cos(t2) * 0.12, 0.002, g[2] + Math.sin(t2) * 0.07] as V3; }), "#6a4a18", 0, 0, { fillOpacity: 0.55 }) });
+      }
+      out.push({ d: c.d(...nok(0.5)), ad: e.ad, n: <g>
+        <path d={d} fill={cam} fillOpacity={0.82} stroke={O2} strokeWidth={Math.max(1, 0.006 * k)} />
+        {sv > 0.02 ? <path d={sivi} fill="#5a3a0e" opacity={0.55} /> : null}
+        <path d={`M ${pt(0.08, 0.55, 1)} L ${pt(0.56, 0.55, 1)}`} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={Math.max(1, 0.01 * k)} strokeLinecap="round" />
+      </g> });
       return out;
     }
     case "tvDolap": {
