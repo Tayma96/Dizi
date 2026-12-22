@@ -1310,6 +1310,34 @@
   "baski": "kedi"
  },
  {
+  "id": "ece_ruya20",
+  "name": "Ece",
+  "role": "7/24 B20 (final) rüya: dizideki Ece (ece724 yüzü), pijama, at kuyruğu, yalın ayak",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#e8a0b8",
+   "topShade": "#c8809a",
+   "bottom": "#b8a0d0",
+   "shoes": "#e8b898",
+   "accent": "#ffffff"
+  },
+  "blush": true,
+  "sivilce": false,
+  "baski": "kedi"
+ },
+ {
   "id": "ece_sivil",
   "name": "Ece",
   "role": "7/24: Ece sivil (iş görüşmesi), sivilceli",
@@ -3486,5 +3514,371 @@
   "genisBurun": true,
   "yuzSekli": "dolgun",
   "omuzRakun": true
+ },
+ {
+  "id": "ece_hasta20",
+  "name": "Ece",
+  "role": "7/24 B20 (final): gerçek Ece, 7. Servis Oda 24 hastası; B1 Ece yüzü + sivilce, at kuyruğu, açık mavi hasta pijaması + önlük, bileklik",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#a9c4d6",
+   "topShade": "#8aa8bc",
+   "bottom": "#a9c4d6",
+   "shoes": "#eeeeea"
+  },
+  "blush": false,
+  "sivilce": true,
+  "hastaOnlugu": "#b2cadb",
+  "bileklik": true
+ },
+ {
+  "id": "ece_hasta20_yelek",
+  "name": "Ece",
+  "role": "7/24 B20: Ece gece canlandırmalarında: hasta pijaması üstünde babasının turuncu yeleği (isimlik SABRİ)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#a9c4d6",
+   "topShade": "#8aa8bc",
+   "bottom": "#a9c4d6",
+   "shoes": "#eeeeea"
+  },
+  "isimlik": "SABRİ",
+  "blush": false,
+  "sivilce": true,
+  "hastaOnlugu": "#b2cadb",
+  "bileklik": true,
+  "yelek": "#e8701a",
+  "yelekEski": true
+ },
+ {
+  "id": "ece_cocuk20",
+  "name": "Ece (8)",
+  "role": "7/24 B20: 13 yıl önce küçük Ece (8); hardal hırka (B1 kazağının çocukluk karşılığı), at kuyruğu",
+  "voice": "cocuk_kiz",
+  "gender": "f",
+  "age": "child",
+  "build": "slim",
+  "skin": "#f0c8a8",
+  "skinShade": "#dcac88",
+  "iris": "#5a3a26",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418",
+   "shade": "#5a3a28"
+  },
+  "outfit": {
+   "type": "sweater",
+   "top": "#c8902a",
+   "topShade": "#a8741a",
+   "bottom": "#4a5a7a",
+   "shoes": "#e8e4dc",
+   "accent": "#f4ead0"
+  },
+  "blush": true
+ },
+ {
+  "id": "anne_elbise20",
+  "name": "Anne",
+  "role": "7/24 B20: Ece'nin annesi 13 yıl önce (30'lar), solgun; toz mavisi elbise (başucu fotoğrafı + rüya + vezne aynı elbise)",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#eec4a2",
+  "skinShade": "#d8a884",
+  "iris": "#4a2e1e",
+  "hair": {
+   "style": "bob",
+   "color": "#4a3022",
+   "shade": "#6a4a36"
+  },
+  "outfit": {
+   "type": "dress",
+   "top": "#7f9ab8",
+   "topShade": "#647e9c",
+   "bottom": "#7f9ab8",
+   "shoes": "#5a4a3a",
+   "accent": "#e8dcc8"
+  },
+  "earrings": "#d8b860",
+  "blush": false,
+  "mole": true,
+  "gozAlti": true
+ },
+ {
+  "id": "sabri_yasli20",
+  "name": "Baba (Sabri)",
+  "role": "7/24 B20: Ece'nin babası (gerçek Sabri), ayyaş, yıpranmış palto, uzamış sakal, kızarık yüz",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "heavy",
+  "skin": "#d8a47c",
+  "skinShade": "#c08a64",
+  "iris": "#2a1a10",
+  "hair": {
+   "style": "balding",
+   "color": "#9a948c",
+   "shade": "#7a746c"
+  },
+  "facialHair": "stubble",
+  "outfit": {
+   "type": "coat",
+   "top": "#4a443c",
+   "topShade": "#36312a",
+   "bottom": "#3a3530",
+   "shoes": "#2a1a10",
+   "accent": "#8a8478"
+  },
+  "blush": true,
+  "sakalRenk": "#8a847c",
+  "gozAlti": true
+ },
+ {
+  "id": "deniz_dr20",
+  "name": "Dr. Deniz",
+  "role": "7/24 B20: Deniz gerçekte Ece'nin psikiyatristi; bugün tayini çıktı, son günü. Beyaz önlük, sade mat eşarp, yorgun göz altı",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f8e1d4",
+  "skinShade": "#ecc2b0",
+  "iris": "#7d98a8",
+  "hair": {
+   "style": "hijab",
+   "color": "#9aa8b4",
+   "shade": "#7a8894"
+  },
+  "outfit": {
+   "type": "labcoat",
+   "top": "#f4f4f0",
+   "topShade": "#d8dad4",
+   "bottom": "#6a7a8a",
+   "shoes": "#e8e4dc",
+   "accent": "#8aa0b0"
+  },
+  "basortu": {
+   "stil": "ipek",
+   "kenar": "#b8c4cc"
+  },
+  "blush": true,
+  "cil": "#c88664",
+  "kasRenk": "#b9805e",
+  "dolgunDudak": true,
+  "dudakRenk": [
+   "#c8505e",
+   "#dc6a74"
+  ],
+  "zarif": true,
+  "gozAltiYok": false,
+  "boy": 1.07,
+  "allikK": 0.35,
+  "isimlik": "DR. DENİZ",
+  "gozAlti": true
+ },
+ {
+  "id": "meric_dr20",
+  "name": "Dr. Meriç",
+  "role": "7/24 B20: Meriç gerçekte Deniz'in yerine gelen genç psikiyatrist; beyaz önlük, altında açık mavi gömlek",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "slim",
+  "skin": "#f2cfb2",
+  "skinShade": "#dbb092",
+  "iris": "#2c1c12",
+  "hair": {
+   "style": "islakPercem",
+   "color": "#1e1714",
+   "shade": "#0f0b09"
+  },
+  "outfit": {
+   "type": "labcoat",
+   "top": "#f4f4f0",
+   "topShade": "#d8dad4",
+   "bottom": "#4a5a6e",
+   "shoes": "#2a2420",
+   "accent": "#8ab0d0"
+  },
+  "blush": false,
+  "yuzSekli": "net",
+  "kalinKas": true,
+  "dolgunDudak": true,
+  "yakisikli": true,
+  "boy": 1.04,
+  "agirKapak": true,
+  "gercekci": false,
+  "keskinCene": false,
+  "dudakYay": true,
+  "isimlik": "DR. MERİÇ"
+ },
+ {
+  "id": "bahcivan20",
+  "name": "Bahçıvan",
+  "role": "7/24 B20: hastanenin yaşlı bahçıvanı (Alman göçmeni), kasket, kısa beyaz sakal, yeşil iş ceketi, gözlük; düzen meraklısı",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "old",
+  "build": "normal",
+  "skin": "#e4c0a0",
+  "skinShade": "#c8a080",
+  "iris": "#5a7a9a",
+  "hair": {
+   "style": "shortMale",
+   "color": "#d8d4cc",
+   "shade": "#b8b4ac"
+  },
+  "facialHair": "kisaSakal",
+  "sakalRenk": "#e0dcd4",
+  "outfit": {
+   "type": "coat",
+   "top": "#4a5a3a",
+   "topShade": "#3a4a2c",
+   "bottom": "#5a5040",
+   "shoes": "#3a2a1a",
+   "accent": "#8a7a5a"
+  },
+  "sapka": {
+   "renk": "#5a5a4a",
+   "bant": "#3a3a2e"
+  },
+  "glasses": "#3a3a3a",
+  "blush": false
+ },
+ {
+  "id": "hemsire20",
+  "name": "Nöbetçi hemşire",
+  "role": "7/24 B20: gece nöbetçi hemşire (~45), petrol yeşili forma, topuz, gözlük zinciri; şefkatli ama yorgun",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#eac2a2",
+  "skinShade": "#d2a482",
+  "iris": "#4a3020",
+  "hair": {
+   "style": "bun",
+   "color": "#5a4034",
+   "shade": "#8a7468"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#2e6a6a",
+   "topShade": "#1e5252",
+   "bottom": "#2e6a6a",
+   "shoes": "#f2f2ee"
+  },
+  "gozlukZinciri": "#c8b878",
+  "glasses": "#4a3a2a",
+  "gozAlti": true,
+  "isimlik": "HEMŞİRE",
+  "blush": false
+ },
+ {
+  "id": "yasli_hasta20",
+  "name": "Yaşlı hasta",
+  "role": "7/24 B20: koğuştaki yaşlı kadın hasta; uzun ıslak kır-siyah saç yüzüne düşmüş (B17 Samara eşleşmesi), hasta önlüğü",
+  "voice": "kadin",
+  "gender": "f",
+  "age": "old",
+  "build": "slim",
+  "skin": "#dcc0a8",
+  "skinShade": "#c0a088",
+  "iris": "#3a2a20",
+  "hair": {
+   "style": "longStraight",
+   "color": "#3a3634",
+   "shade": "#8a8680"
+  },
+  "outfit": {
+   "type": "tshirt",
+   "top": "#c8d4dc",
+   "topShade": "#a8b4bc",
+   "bottom": "#c8d4dc",
+   "shoes": "#e8e8e4"
+  },
+  "hastaOnlugu": "#c8d6e0",
+  "blush": false,
+  "gozAlti": true
+ },
+ {
+  "id": "mert_hasta20",
+  "name": "Mert",
+  "role": "7/24 B20: gerçek Mert, aynı serviste hasta; pijama üstünde lacivert hırka (bankta kalan hırka)",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#f0c8a4",
+  "skinShade": "#d8ac84",
+  "iris": "#3f8fd8",
+  "hair": {
+   "style": "daginik",
+   "color": "#7a5434",
+   "shade": "#5a3a22"
+  },
+  "outfit": {
+   "type": "cardigan",
+   "top": "#24304a",
+   "topShade": "#18223a",
+   "bottom": "#a9c4d6",
+   "shoes": "#eeeeea",
+   "accent": "#a9c4d6"
+  },
+  "blush": false,
+  "bileklik": true
+ },
+ {
+  "id": "vezne20",
+  "name": "Vezne görevlisi",
+  "role": "7/24 B20: 13 yıl önce hastane veznesindeki görevli; kısa saç, gözlük, gri yelek",
+  "voice": "erkek",
+  "gender": "m",
+  "age": "adult",
+  "build": "normal",
+  "skin": "#e0b894",
+  "skinShade": "#c89c78",
+  "iris": "#3a2a1a",
+  "hair": {
+   "style": "slick",
+   "color": "#2a2420",
+   "shade": "#4a4036"
+  },
+  "facialHair": "mustache",
+  "outfit": {
+   "type": "shirt",
+   "top": "#e8e8e0",
+   "topShade": "#c8c8c0",
+   "bottom": "#3a3a40",
+   "shoes": "#2a2a2a",
+   "accent": "#6a6a70"
+  },
+  "glasses": "#2a2a2a",
+  "blush": false
  }
 ]

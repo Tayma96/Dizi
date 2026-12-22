@@ -396,3 +396,71 @@ B1–B10'da bir bölümün tamamı ~140 girdiyle (araç çağrısı) çıkıyord
 - Bakış sırası: karşıdakine → kısa kaçış/üçüncü kişiye ("ben hallediyorum", "duydun mu bunu") → geri. Göz önce, baş sonra. Bir bakış 1,5 sn'den uzun donmaz.
 - **Tepki yüzü (kullanıcı: "Ben fizyoterapistim dediğinde Ece boş bakıyor"):** absürt bir lafa tepki boş yüzle verilmez. Sıra: dinler → kilit kelimede bir an donar (göz büyür) → baş geri + çene içe, **tek kaş** (`tekKas` 0..1, Character; kalkan kaşın altındaki göz açık, öbürü `gozKis` ile kısık), ağız aralık → satır boyunca yavaş "yok artık" baş sallaması → üçüncü kişiye/kameraya deadpan bakış. Not: B18 P2'de başörtülü = Deniz, esmer = Ece; kontrol karesinde kimin kim olduğu önce teyit edilir.
 - **Yumruk/işaret eli (sırt görünüşü):** avuca katlanan parmak parçaları sırttan görünmez (motor artık çizmiyor); tam yumrukta kök boğum ~85° bükülür, yalnız boğum sırası kalır. "Parmağımı takip et" = `isaretYukari` (sırt, öbür parmaklar tam kapalı).
+
+- **B19 (motor, genel):** yan dünyasında raflar artık yakın düzlemde ayıklanır (köşesi kameranın 0,15 m önünden yakınsa çizilmez); önceden rafın yanındaki/önündeki kamera ekranı gri dev çokgenle kaplıyordu. Cüce/kısa karakter tezgâhın arkasında kalır: kapı + cüce için kamera tezgâhın sağ ucundan ya da yüksek açıdan kurulur. Depodaki karakter kapı kapalıyken çizilmez. Lider cüce `w` satırına 13. değer `cek` (tabanca çekiş/kılıfa sokma) eklendi.
+- **B19 (motor, genel) kapıdan taşan ışık:** `b8_market` yan görünümünde `huzme [[t,0..1]]` (depo kapısından hacimsel ışık hüzmeleri + havada süzülen toz zerreleri), `kapiGolge [[t, X, Z, boy, en, opaklık]]` (kapıdaki figürün alçak ışık kaynağından gerçek izdüşümle yere uzanan gölgesi; kısa figür bile dev gölge verir), `huzmeK [X,Y,Z]` (kaynak). Kapı kapanınca söner. Kötü adam girişi dili: sessizlik + kapı altındaki ışığın kararması → tekme → hareket üstünde eşleşen kesme (ikinci açı) → arka ışıkta siluet + uzanan gölge → donmuş tepkiler → botlardan yüze yükselen, aynı anda açılan çekim (karanlıktan floresan ışığına) → el/kılıf yakın planı.
+
+### B19 sabah (genel modüller, 14 Aralık 2026)
+- **Cüce kulesi:** genel cüceler `w` 8. değeri `hav` (m) ile birbirinin omzuna çıkar (0,4 m adım); üsttekinin Z'si 0,01 küçük verilir ki en son çizilsin. Ağırlık konunca alttakinin `egil`i 8–12'ye kısa sıçrar (çökme).
+- **Palto kulesi:** `Lider2D palto/paltoUzun` (cm, ayaklardan aşağı) — yerden yükseklik × 100 − 2 verilir ki etek altında iki minik bot görünsün. Kostüm değişimi ekranda gösterilmez: arada tepki planıyla eliptik kesme + ekran dışı kumaş sesi.
+- **Uçan eşya:** `p.ucan [{tur, yol:[[t,X,Y,Z,rot]], bit}]`; yakalanan eşya `bit` anında elin `esya`sına devredilir (aynı kare). Elden yüze geçişte `esya`, `maske` rampası başlarken temizlenir (yoksa iki maske görünür).
+- **Eşleşen kesme (dönüşüm):** iki yüz yakını aynı kamera konumundan, yüz aynı ekran noktasında; büyük kafalı karakterde `f` yüz genişliği eşitlenecek kadar düşürülür (lider 2500 ↔ Mert 1350), ardından 0,2 sn bekleme + yumuşak geri çekilme (ara anahtarlar 0,6 / 0,92).
+
+### Kol/dirsek düzeltmesi (kullanıcı, 14 Aralık 2026: "kolları o kadar düzeltmemize rağmen motorda niye hâlâ çarpık, dirsekten tuhaf")
+Kök neden (motor, `Inserts16.tsx` hedefli kol): (1) `ikDogal` "alçak dirsek" kuralı, neredeyse gergin SARKAN kolda dirseği gövdenin içine (göbeğe) kırıyordu; (2) el yüze/omuz hizasına çıkınca önden-kol çözümü ön kolu uzun bulup genel IK'ya düşüyor, dirsek göğsün önünden karşı tarafa geçiyordu.
+Düzeltme (genel, tüm bölümler): sarkan kolda (el omzun ≥0,9 üst kol altında) dirsek omuz–el çizgisinde, hafif dışta (düz, gevşek kol); el omuz hizası/altındaysa IK dirseği DAİMA gövdeden dışa; yüze giden elde ön kol tam boy, dirsek elin altında hafif dışta (üst kol kameraya kısalır); hiçbir çözüm dirseği hem omuzdan hem elden içeride bırakamaz.
+Denetim: `node tools/kareler.mjs <id> 1 x.json <sn...> --denetim` artık `dirsek_ters(capraz)` da raporlar (S/E/H koordinatlarıyla). Teslim öncesi bölüm 3 sn arayla taranır; "sorun yok" olmadan render alınmaz.
+
+### Render hızı (B19, 14 Aralık 2026)
+Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/kare; aynı kareler yeni işlemle ~0,6–1 sn). 2.000 kareden uzun bölümler `tools/render_parca.sh <Komp> <bolum> [500]` ile render edilir: 500 karelik sessiz dilimler (her biri yeni işlem) + tek seferde ses + birleştirme + −14 LUFS. Render sırasında kontak sayfası/Whisper çalıştırılmaz (işlemciyi paylaşır).
+
+## B19 v2 dersleri (kullanıcı: "kamera açıları çok kötü")
+- **180° kuralı hesapla denetlenir:** iki kişilik sahnede eksen (A→B) çizilir, her kameranın konumu için `çapraz(B−A, kam−A)` işareti aynı olmalı. B19 v1'de Ece tekleri eksenin öbür tarafındaydı (atlama).
+- **Omuz üstünde öndeki kişi kendi sırtıyla çizilir:** `q.sirt` anahtarlarıyla (çekim aralığında 1). Hazır ense katmanı (`sirtEceW`) o bölümün kostümünü/saçını taşımıyorsa KULLANILMAZ (B19'da hardal üst + at kuyruğu çıktı).
+- **Ön plana yanlışlıkla giren kol/ürün:** tekler karşı kişinin bakış çizgisine yakın ama onu kadraj dışında bırakan konumdan; kontak sayfasında kadraj kenarı ayrıca kontrol edilir.
+- **Kayboluş/dönüşüm gibi olaylar tetikleyicisiyle aynı anda:** (Deniz zil çalınca dağılır; araya başka çekim konmaz.)
+- **Motivasyon görünür olmalı:** karakterlerin bir karar verdiği an (lider "kimse yok"u duyar) ekranda gösterilir; yoksa izleyici "neden?" der.
+- **Seçilen ses spektrumla denetlenir:** 5 kHz üstü enerji çok düşükse (< −45 dB) ses telefon kaydı gibi duyulur; değiştir.
+
+## B19 v4 dersleri (kullanıcı, 15 Aralık 2026)
+- **Kapı arkası = görünmez ("wall hack" yok):** depo içindeki karakter kapı boşluğu maskesiyle VE kanat çokgeni çıkarılarak çizilir (`b10p3.tsx` `DepoMaske`, `yanKanatEkran`), kanat aralıkken de. Aralıktan bakış çekimi menteşenin karşı tarafından, aralığı gören açıyla kurulur; karakter aralığın kenarında durur.
+- **Tepki = tek çekim:** kritik tepkide (kapı çarpar, dönüşüm) karakter tek planda verilir; geniş plan karakteri kameraya/kasaya sırtı dönük bırakıyorsa kullanılmaz.
+- **Darbe repliğin sonuna yapışık:** "cümlesi bittiği an" = son hecenin bitişi + ≤0,1 sn; bekletmek komiği öldürür.
+- **Zaman atlaması mantığı:** saat atlıyorsa karakter o aralıkta ne yaptı? (Meriç 4 saat beklemez: gider, döner.) Yabancıya samimi hitap için önce bağ kurulur.
+- **Sırıtış yok:** her replikte varsayılan gülümseme konmaz; duygu replikten çıkar (`mahcup` = sırıtış, kaçın).
+- **Maske/kılık:** dönüşüm kılığı hedef karaktere benzer (yüz, saç, göz rengi, kıyafet); rastgele maske + ceketle anlık dönüşüm yapılmaz.
+- **Motor hatası (düzeltildi):** `Inserts16` el hedefleri (`elLara/elRara` varsayılanı) 99. saniyeden sonra uygulanmıyordu; 99 sn'yi aşan parçalarda kollar düşüyordu. Varsayılan artık sınırsız.
+
+### Ses dersleri (B19 724-20c, kullanıcı: "ses efektleri yok, ağızlar boş hareket ediyor, cızırtı var, korku müziği yok")
+- `efekt/ates.mp3` = ATEŞ ÇITIRTISI (6 sn), silah sesi DEĞİL. Silah: `efekt/silah_tabanca` (oda yankılı tabanca), `efekt/silah_boguk` (kapı ardı, boğuk); Earshot `shot/pistol`, `shot/heavy` ile üretildi.
+- `efekt/b10_sub` çok güçlü (ortalama −7,8 dB): en fazla 0,3. Fazlası kırpar, loudnorm geri kalan her şeyi bastırır, efekt ve replik duyulmaz olur.
+- Render sonrası bant kontrolü zorunlu: `ffmpeg -af "bandpass=f=1000:w=800,volumedetect"` orta bant −35 dB'den kısıksa replik/efekt kaybolmuştur.
+- Filtrelenmiş (boğuk) replik kaynağıyla aynı seviyeye çekilir (volume + alimiter); yoksa ağız hareket eder, ses duyulmaz.
+- Korku parçası müziksiz bırakılmaz: baştan sona alçak korku yatağı (`muzik/b10p2_muzik` zarf ile yükselir), doruklarda `b9_dehset`.
+- `el_floresan_kivilcim` cızırtı yapar; kaosta kullanılmaz.
+
+## B20 final dersleri (görüntü yönetmeni, 15 Aralık 2026)
+- **`bak` değerleri −1..1** (`[[t, lx, ly, yaw]]`). 30, −50 gibi değerler göz bebeğini dışarı iter: iris kaybolur, göz bembeyaz kalır.
+- **Oturma yüksekliği:** rig `otur` gövdeyi alçaltmaz, yalnız bacağı kısaltır (ayak 908). Oturak yüksekliği h için `taban ≈ h − 0,66` (kalça eklemi oturağın ~10 cm üstünde, ayak yerde). Önden oturan kişi ayakta gibi okunabilir: dizleri önde bir şey (tezgâh, cüce sırası, koltuk kolu) kapatsın ya da 3/4'ten çek.
+- **Derinlik sırası:** oturulan eşya (bank, koltuk) oturağı/arkalığı/kolları AYRI nesne olarak ve en uzak köşeden derinlik alır; yoksa bankın ucuna oturan kişi arkalığın arkasına düşer.
+- **Gerçeklik rengi hue-rotate ile değil `ton` katmanıyla** (soft-light/color): hue-rotate teni yeşile, ışığı turuncuya kaydırdı.
+- **Bölünmüş ekranda** alt yarıdaki göz altyazı bandının (1050–1260) ALTINDA dursun (~1350–1400); üstteki arşiv karesiyle göz hizası eşleşsin (eşleşen kare = aynı kadraj, aynı göz yüksekliği).
+- **Eşya ön yüzüne yazı:** ekran sağı = −s; u = `L.yon([-1,0,0])`, köken +s kenarı (yoksa yazı aynalanır).
+- **Plan başına set ayarı (`pl.setP`):** aynı odada saat/ışık değişimi (altın akşamüstü, 23:00 karanlık) yeni set kopyası açmadan yapılır.
+- **Rehin sahnesi (kullanıcı düzeltmesi, 15 Aralık 2026):** "Elif yan niye duruyor? Patronlarıymış edasıyla Ece'ye dönük, 3'lü koltuğun ortasında, koltuk Ece'ye dönük." Lider/patron karakter kadrajın ORTASINDA, kanepe kameraya (karşısındakine) dönük, ortadaki minderde oturur; rehine önde diz çökmüş, tehdit (yaratık) rehinenin arkasında. Üçgen kompozisyon.
+- **Önden oturuş ayakta gibi okunur** (çizgi stilde ayakta bacak kısa). Okunması için: `bacakUst` (bacak bacak üstüne), yüksek arkalıklı kanepe (`sirt` ~1,12: arkalık omuza kadar çıkar), kol arkalığın ÜST çizgisine yatar (el omuz hizasında, `elL ≈ −330, −612`), oturma teması gölgesi (rig, otomatik), kısa etek kucağa yayılır (rig, otomatik). Orta planda bacaklar yerine göğüs-yukarı + arkalık tercih edilir.
+- **Uzun elbiseyle diz çökme:** etek eskiden yere kadar düz inerdi (kısa boylu ayakta biri gibi); artık diz zemininde yayılır, öndeki diz kumaşı kabartır (rig, otomatik).
+- **"Başını tutuyor" = temas görünür olmalı:** yaratığın pençesi rehinenin başının TEPESİNE basar, kancalar saça gömülür, pençe rehinenin ÖNÜNDE çizilir (`yaratik.tutar`). Yaklaşık değen bacak "yanında duruyor" diye okunur.
+- **Dehşet yüzü:** rehine yakın planında `korkmus`/`korkuGercek` kaşları çatık (öfkeli) okunuyor; `dehsetGercek` (iri göz, aralık ağız) kullan. Gözyaşı izi yok (anime gibi).
+
+### B20 üretim dersleri (15 Aralık 2026)
+- **Yakın planda tek hedef**: `bak3` hedeflerin ORTALAMASINI ortalar; iki kişilik hedefle yakın plan yüzü keser. Yakında yalnız baş hedefi (yuzY 700–760).
+- **Oturan figürün baş yüksekliği** sandalyede de yerde de (taban −0,5) ≈1,3 m okunur; kadraj hedefini buna göre ver, önce bir kare dene.
+- **Önden oturan figür ayakta gibi okunur**: 3/4 gövde (govdeYon ±40) + alçak kamera; ön plan (cüce sırası, masa, tezgâh) dizleri kapatsın.
+- **Omuz üstü**: kamera ön plandaki kişinin tam arkasında olmasın; 35–40 cm yana ve 25 cm yukarı al, omuz yalnız kadraj kenarında kalsın (Meriç'in başı kadrajı kapatıyordu).
+- **Kamera mobilyanın içinde olmasın**: yatak/masa kutularının içinden çekim beyaz ekran verir; kamerayı yerleştirmeden önce eşya ölçülerine bak.
+- **Yerde yatan için yakın**: eğik kamera yorgan/yastık katmanının altında kalabilir; tam üstten (pitch −90) dar açı kullan.
+- **Hareket üstünde kesme**: oturma/çökme gibi poz atlamaları geniş planda bulanık başlar, yakına hareketin ortasında kesilir.
+- **Süre tavanı**: konuşma bölümün ~%80'i; kısaltma görsel çekim çıkarmakla değil satır arası boşluklarla olur (çekim çıkarınca süre değişmez, V.O. sürer).
+
+- **Kamera yanındaki kişi kareyi karartır (B20 P2):** plan `kisiler` listesinde kadraj dışında ama kameranın yanında/arkasında duran biri (derinlik ~0) dev ölçekte çizilir; üstüne `kisiBlur` binince tüm kare siyaha döner. Motor artık derinliği 0,3 m'den küçük kişiyi eliyor (`sahne2d.tsx`); yine de görünmeyen kişiyi plan `kisiler` listesine koyma.

@@ -10,10 +10,16 @@
  *          flas [[r,0..1]] (sıcak patlama ışığı), ekran?: [{ tip, ... }] (ön plan insert çizimleri: "sise" | "anahtarlik"), gren?, vinyet? } },
  *   set: varsayılan set; <set adı>: { set parametreleri (sets/*.tsx) }
  *   kisiler: [{ ad, id, boy, w [[T,x,z]], q (karakter anahtarları), kesY?, gor [[T,0|1]], dEk? (derinlik payı), set?,
+ *              yat? [[T, derece]] (ekranda leğen çevresinde yatış; doğrulma), yatYon? (derece: yatan figürün dünya ekseni, baş yönü; tam üstten kamerada ölçek+açı izdüşümden),
  *              karanlik [[T,0..1]], parlak [[T,çarpan]] (CSS brightness, ışık haritasından önce), isik? (KarakterIsik kısmi), golgeYok?,
  *              boyunW? [[T, X,Y,Z, kiv]] (uzayan boyun: başın dünya hedefi; rig boyun anahtarı her karede hesaplanır),
  *              kum? { nokta [x,y] (rig birimi, ayağa göre), akis [[T,0..1]], delik [[T,0..1]], boy? (akış boyu, rig birimi) },
  *              yansima? { cam: [V3 x4] (cam dörtgeni, dünya), opak [[T,0..1]], bulanik?, renk? } (karakter yalnız camın içinde, soluk) }]
+ *   yaratik?: [{ ad, tur: "bocek", w [[T,x,z]], boy (m), taban?, gor?, set?, dEk?, ayna?, tOfs?, tutar? {kisi, y, taraf, dx?, dz?, sik?}, q: { DevBocek alanları; sayı ya da [[T,v]] },
+ *              asili?: [{ x, y, en, boy, renk, aci? }] (yerel birimde gövdeye asılı yırtık kumaş: B5 böceğinde Sabri'nin yelek yırtığı) }]
+ *   B20 plan ekleri: film? (CSS; setin film tonunu ezer), esles? (engine/esles2d: eşleşen kare / bölünmüş ekran), cctv? (güvenlik kamerası),
+ *     toz? { kutu [x0,y0,x1,y1] (ekran px, ışık huzmesinin bölgesi), n, yogun [[r,0..1]], savur [[r,0..1]] (geçen birinin ardından girdap), renk? }:
+ *     huzmede süzülen toz zerreleri (ekran katmanı; tohumlu, kendi kendine yavaş yükselir; savur'da dağılıp hızlanır)
  * }
  * ===================================================================================== */
 import React from "react";
@@ -21,16 +27,26 @@ import { AbsoluteFill, getInputProps, random, useCurrentFrame, useVideoConfig } 
 import { Karakter3D } from "./fps3d/Karakter3D";
 import { prm, kf, kf1, kfL, basamak, nz, type Prm, type V2 } from "./anahtar";
 import { kamera2d, type Kam, type Kamera2D, type V3 } from "./izdusum2d";
-import type { Isik2D, SetFn } from "../sets/set2d";
+import type { Isik2D, SetFn, SetCikti } from "../sets/set2d";
+type SetTon = NonNullable<SetCikti["ton"]>;
 import { bakkal80 } from "../sets/bakkal80";
 import { disCephe80 } from "../sets/dis80";
+import { odaSet } from "../sets/oda2d";
+import { bahce2d } from "../sets/bahce2d";
 import { KumSizinti } from "./kum";
 import { EkranSise, EkranAnahtarlik } from "./esya2d";
+import { EslesKatman, CctvKatman, CCTV_FILTRE, eslesSahneStil, type EslesGirdi } from "./esles2d";
+import { DevBocek, BocekPence } from "./bocek";
 
 export type Insert28Kind = "sahne2d";
 export const INSERT28_KINDS: Insert28Kind[] = ["sahne2d"];
 
-const SETLER: Record<string, SetFn> = { bakkal80, dis80: disCephe80 };
+const SETLER: Record<string, SetFn> = {
+  bakkal80, dis80: disCephe80,
+  // B20 (genel oda kurucu, sets/oda2d.tsx): p.<ad> ile ezilir
+  oda24: odaSet("oda24"), doktorOda: odaSet("doktorOda"), servis: odaSet("servis"), vezne: odaSet("vezne"),
+  ziyaret: odaSet("ziyaret"), camasirhane: odaSet("camasirhane"), salonRuya: odaSet("salonRuya"), odaRuya: odaSet("odaRuya"), bahce: bahce2d,
+};
 
 const Tam: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }}>{children}</svg>
@@ -110,7 +126,9 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
     roll: kv[5] + el * 0.4 * nz(r * 0.5, 3) + sr * 0.6 * nz(r * 27, 9), fov: kv[6],
   };
   const c = kamera2d(k, W, H);
-  const S = (SETLER[set] ?? bakkal80)(c, T, f, p);
+  // B20 (genel): plan.setP ile bu plana özel set parametresi (aynı seti paylaşan planlarda ışık/pencere farkı)
+  const pS: Prm = pl.setP ? { ...p, [set]: { ...(p[set] ?? {}), ...pl.setP } } : p;
+  const S = (SETLER[set] ?? bakkal80)(c, T, f, pS);
   const bgBlur = kf1(pl.bgBlur, r, 0);
   const KH = S.karakter;
 
@@ -150,6 +168,8 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
     } : undefined;
     const ys: Prm | undefined = o.yansima;
     let d = c.d(w[0], 1.0, w[1]) + (Array.isArray(o.dEk) ? kf1(o.dEk, T, 0) : ((o.dEk as number) ?? 0));   // dEk: sayı ya da [[T, ek]]
+    // kameranın yanında/arkasındaki kişi (derinlik ~0) dev ölçekte çizilir; bulanıklıkla birlikte kareyi karartır -> ele
+    if (Math.max(c.d(w[0], 0, w[1]), c.d(w[0], 1.0, w[1]), c.d(w[0], 1.8, w[1])) < 0.3) continue;   // yukarıdan bakan kamerada yatan kişi elenmesin
     let kirp: string | undefined;
     let opak = 1;
     let filt: string | undefined;
@@ -173,8 +193,61 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
         <div key={o.ad} style={{ position: "absolute", inset: 0, clipPath: kirp, opacity: opak, filter: filt }}>
           <Karakter3D k={k} W={W} H={H} t={T} f={f} fps={fps} t0={0} id={o.id} w={w} q={q} boy={boy}
             hazir={KH.hazir} isik={o.isik} pus={ys ? false : KH.pus ?? false} golge={ys || o.golgeYok ? false : KH.golge(w)} anahtarDunya={KH.anahtar(w)} pusId={`s2p_${o.ad}`}
-            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} ekleUstte={!!o.kum} />
+            blur={kf1(pl.kisiBlur?.[o.ad], r, 0)} taban={taban} kesY={o.kesY} yat={o.yat ? kf1(o.yat, T, 0) : 0} yatYon={o.yatYon as number | undefined} uzakBlur={[30, 0]} ekle={ekle} karanlik={kar} ekleUstte={!!o.kum} />
         </div>
+      ),
+    });
+  }
+  // B20 (genel): dünyaya oturan yaratıklar (şimdilik B5'in dev hamamböceği), karakterlerle aynı derinlik sırasında
+  for (const y of ((p.yaratik as Prm[] | undefined) ?? [])) {
+    if (kf1(y.gor, T, 1) < 0.5 || (y.set ?? set) !== set || (pl.kisiler && !(pl.kisiler as string[]).includes(y.ad))) continue;
+    const w = kfL(y.w, T, [0, 0]) as V2;
+    const tb = kf1(y.taban, T, 0);
+    const a = c.p(w[0], tb, w[1]);
+    if (a[2] < 0.15) continue;
+    const sc = (c.olcek(a[2]) * ((y.boy as number) ?? 2.2)) / 1000;
+    const q: Prm = {};
+    for (const [k2, v] of Object.entries((y.q as Prm) ?? {})) q[k2] = Array.isArray(v) ? kf1(v as number[][], T, 0) : v;
+    const asili = ((y.asili as Prm[] | undefined) ?? []).map((u, i) => {
+      const sal = Math.sin(T * 1.7 + i * 2) * 4 + ((u.aci as number) ?? 0);
+      const en = (u.en as number) ?? 60, by = (u.boy as number) ?? 90;
+      const zig = Array.from({ length: 6 }).map((_, j) => `L ${(-en / 2 + (en * (5 - j)) / 5).toFixed(1)} ${(by - (j % 2) * by * 0.22 - random(`as${i}${j}`) * by * 0.12).toFixed(1)}`).join(" ");
+      return <g key={i} transform={`translate(${u.x} ${u.y}) rotate(${sal.toFixed(2)})`}><path d={`M ${-en / 2} 0 L ${en / 2} 0 ${zig} Z`} fill={(u.renk as string) ?? "#e8701a"} stroke="#1a120c" strokeWidth={4} strokeLinejoin="round" opacity={0.95} /><path d={`M ${-en / 2 + 6} ${by * 0.45} L ${en / 2 - 6} ${by * 0.45}`} stroke="#c8ccd0" strokeWidth={by * 0.1} opacity={0.75} /></g>;
+    });
+    // B20 (genel): tutar {kisi, y (m, tutulan yükseklik), taraf ±1 (böceğin sağ/sol ön bacağı), dx?, dz?}: ön bacak kişinin başına uzanır;
+    // bacak ayrı katman olarak kişinin önünde çizilir (böcek kişinin arkasında dursa da pençe başın ÜSTÜNDE görünür).
+    const tutar = y.tutar as Prm | undefined;
+    const ay = y.ayna ? -1 : 1;
+    if (tutar) {
+      const hk = ((p.kisiler as Prm[] | undefined) ?? []).find((k) => k.ad === tutar.kisi);
+      if (hk) {
+        const hw = kfL(hk.w, T, [0, 0]) as V2;
+        const hx = hw[0] + ((tutar.dx as number) ?? 0), hz = hw[1] + ((tutar.dz as number) ?? 0);
+        const hp = c.p(hx, (tutar.y as number) ?? 1.0, hz);
+        const side = ((tutar.taraf as number) ?? 1) > 0 ? 1 : -1;
+        q.onGizle = side;
+        const loc: [number, number] = [(hp[0] - a[0]) / (ay * sc), (hp[1] - a[1]) / sc];
+        ogeler.push({
+          d: c.d(hx, 1.0, hz) - 0.03,
+          n: (
+            <Tam key={`yp${y.ad}`}>
+              <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${(ay * sc).toFixed(4)} ${sc.toFixed(4)})`}>
+                <BocekPence side={side as 1 | -1} hedef={loc} t={T + ((y.tOfs as number) ?? 0)} uid={`y${y.ad}`} parlak={(q.parlak as number) ?? 1} sik={(tutar.sik as number) ?? 1} />
+              </g>
+            </Tam>
+          ),
+        });
+      }
+    }
+    ogeler.push({
+      d: c.d(w[0], 1.0, w[1]) + ((y.dEk as number) ?? 0),
+      n: (
+        <Tam key={`y${y.ad}`}>
+          <g transform={`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${(ay * sc).toFixed(4)} ${sc.toFixed(4)})`}>
+            <DevBocek t={T + ((y.tOfs as number) ?? 0)} {...q} uid={`y${y.ad}`} />
+            {asili}
+          </g>
+        </Tam>
       ),
     });
   }
@@ -184,22 +257,48 @@ const Sahne2DIns: React.FC<{ text?: string[] }> = ({ text }) => {
   const gren = (pl.gren as number) ?? 0.045;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ filter: S.film }}>
+      <AbsoluteFill style={{ filter: [(pl.film as string | undefined) ?? S.film, pl.cctv ? CCTV_FILTRE : ""].filter(Boolean).join(" ") || undefined, ...eslesSahneStil(pl.esles as EslesGirdi[] | undefined, r) }}>
         <AbsoluteFill style={{ filter: bgBlur > 0.05 ? `blur(${bgBlur.toFixed(2)}px)` : undefined }}>
           <Tam>{S.arka}</Tam>
         </AbsoluteFill>
         {ogeler.map((o) => o.n)}
         {S.on ? <Tam>{S.on}</Tam> : null}
         {isk ? <IsikHaritasi c={c} karanlik={isk.karanlik} renk={isk.renk} kaynaklar={isk.kaynaklar} id={`ih${ad.replace(/\W/g, "")}`} /> : null}
+        {(((pl.ton as SetTon | undefined) ?? S.ton) ?? []).map((tn, i) => <AbsoluteFill key={`tn${i}`} style={{ background: tn.renk, opacity: tn.k, mixBlendMode: (tn.mod ?? "soft-light") as React.CSSProperties["mixBlendMode"] }} />)}
         {S.parlama ? <Tam style={{ mixBlendMode: "screen" }}>{S.parlama}</Tam> : null}
         {((pl.ekran as Prm[] | undefined) ?? []).map((e, i) => (
           e.tip === "sise" ? <EkranSise key={`e${i}`} e={e} r={r} T={T} /> : e.tip === "anahtarlik" ? <EkranAnahtarlik key={`e${i}`} e={e} r={r} T={T} /> : null
         ))}
       </AbsoluteFill>
       {flas > 0.01 ? <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,236,190,1), rgba(255,170,90,0.55) 60%, rgba(255,140,60,0.2))", opacity: flas, mixBlendMode: "screen" }} /> : null}
+      {pl.toz ? <TozKatman z={pl.toz as Prm} r={r} /> : null}
       {pl.beyaz ? <AbsoluteFill style={{ background: "#fbf8f2", opacity: kf1(pl.beyaz, r, 0) }} /> : null}
       {pl.karart ? <AbsoluteFill style={{ background: "#000", opacity: kf1(pl.karart, r, 0) }} /> : null}
       <FilmSon f={f} gren={gren} vinyet={(pl.vinyet as number) ?? 0.42} />
+      <CctvKatman c={pl.cctv as Prm | undefined} r={r} f={f} />
+      <EslesKatman liste={pl.esles as EslesGirdi[] | undefined} r={r} fps={fps} />
+    </AbsoluteFill>
+  );
+};
+
+/** huzmede süzülen toz zerreleri (GENEL, plan.toz): ekran uzayında, tohumlu; savur 0..1 geçen birinin ardından girdap/dağılma */
+const TozKatman: React.FC<{ z: Prm; r: number }> = ({ z, r }) => {
+  const [x0, y0, x1, y1] = (z.kutu as number[]) ?? [300, 300, 800, 1400];
+  const yo = kf1(z.yogun, r, 1), sv = kf1(z.savur, r, 0);
+  if (yo < 0.01) return null;
+  const n = (z.n as number) ?? 60;
+  return (
+    <AbsoluteFill style={{ mixBlendMode: "screen", pointerEvents: "none" }}>
+      <svg width={1080} height={1920}>
+        {Array.from({ length: n }).map((_, i) => {
+          const a = random(`tz${i}a`), b = random(`tz${i}b`), c = random(`tz${i}c`);
+          const hiz = 8 + 22 * c + 160 * sv * (0.5 + b);
+          const fx = x0 + (x1 - x0) * a + Math.sin(r * (0.6 + c) + i) * (14 + 90 * sv) + sv * 120 * (b - 0.5) * r;
+          const fy = y1 - (((y1 - y0) * b + r * hiz) % (y1 - y0));
+          const rr = 1.6 + 3.2 * c, op = (0.25 + 0.6 * random(`tz${i}d`)) * yo * (0.6 + 0.4 * Math.sin(r * 2.1 + i * 1.7));
+          return <circle key={i} cx={fx.toFixed(1)} cy={fy.toFixed(1)} r={rr.toFixed(2)} fill={(z.renk as string) ?? "#fff1cc"} opacity={Math.max(0, op).toFixed(3)} />;
+        })}
+      </svg>
     </AbsoluteFill>
   );
 };

@@ -26,5 +26,7 @@ export type SetCikti = {
   karakter: { hazir: KarakterIsikHazir; anahtar: (w: [number, number]) => V3; golge: (w: [number, number]) => DusenGolgeAyar | false; pus?: { renk: string; k: number; ust?: number } | false };
   /** CSS renk filtresi (film tonu) */
   film?: string;
+  /** B20: renk katmanları (ışık haritasından sonra, karışım kipiyle): ten tonunu bozmadan sahneye duygu rengi verir (hue-rotate YERİNE) */
+  ton?: { renk: string; k: number; mod?: string }[];
 };
 export type SetFn = (c: Kamera2D, T: number, f: number, p: Prm) => SetCikti;

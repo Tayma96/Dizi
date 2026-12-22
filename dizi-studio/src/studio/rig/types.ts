@@ -168,7 +168,7 @@ export type Viseme = "X" | "A" | "E" | "I" | "O" | "U" | "M" | "F" | "L";
 
 export type MouthCue = { t: number; v: Viseme };
 
-export type Prop = "none" | "telefon" | "poset" | "fincan" | "mektup" | "canta" | "cicek" | "bicak" | "anahtar" | "kitap" | "kalem" | "tepsi" | "ilac" | "pano" | "bardak" | "sopa" | "telsiz" | "fener" | "ahize" | "kagit" | "sozlesme" | "kagit_top" | "cikolata" | "onluk_top" | "ambalaj" | "para" | "kasik" | "tablet" | "hindistan" | "slime" | "telefon_arka" | "telefon_yatay" | "tesbih" | "kolonya";
+export type Prop = "none" | "telefon" | "poset" | "fincan" | "mektup" | "canta" | "cicek" | "bicak" | "anahtar" | "kitap" | "kalem" | "tepsi" | "ilac" | "pano" | "bardak" | "sise" | "sopa" | "telsiz" | "fener" | "ahize" | "kagit" | "sozlesme" | "kagit_top" | "cikolata" | "havluYigin" | "koli" | "onluk_top" | "ambalaj" | "para" | "kasik" | "tablet" | "hindistan" | "slime" | "telefon_arka" | "telefon_yatay" | "tesbih" | "kolonya";
 
 export type Look = {
   name: string;
@@ -246,6 +246,9 @@ export type Look = {
   cepMendil?: string;
   /** B11 P3: hasta önlüğü (renk): bol, kısa kollu, benekli, boyunda bağcık; altındaki giysiyi örter */
   hastaOnlugu?: string;
+  /** B20: önü açık iş yeleği (renk; turuncu market yeleği), reflektör şeritli; isimlik üstüne gelir. yelekEski: yıpranma izleri */
+  yelek?: string;
+  yelekEski?: boolean;
   /** B11: başın üstüne itilmiş okuma gözlüğü (çerçeve rengi) */
   gozlukBasta?: string;
   /** korkunç yüz: çökük göz çukurları, kanlı gözler, iğne ucu göz bebekleri, dikişli yara, çatlak dudak, sivri dişler */
@@ -441,6 +444,8 @@ export type Pose = {
   basParmak?: number;
   /** önlük giyme ilerlemesi 0..1 (0: elde katlı, 0,45: başın üstünde, 0,7: üstüne iner, 1: giyili, bağlı) */
   onluk?: number;
+  /** B20 (genel): oturuşta bacak bacak üstüne (1: sağ üstte, −1: sol üstte); önden oturuşun ayakta gibi okunmasını önler */
+  bacakUst?: number;
   /** bacakları çizme (yatakta, battaniye altında) */
   hideLegs?: boolean;
   /** bacak açıları (derece, kalçadan): [sol, sağ]; yerde dağınık yatış için */

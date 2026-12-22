@@ -30,7 +30,8 @@ import { Aydinlat, type KarakterIsik } from "./isik";
 import { DusenPara, DuvarSaat, GolgeYakin, OrumcekGolge, ParaYakin, SiseYakin, YanParalar } from "./b9p36";
 import { sstep } from "./bocek";
 import { CantaW, cantaTasinan, DesteW, CesetW, cesetTasinan, GolgeDuvar, GolgeIsik, IsirmaArka, IsirmaBas, IsirmaGovde, IsirmaPence, KalpW, LambaSal, MertElYakin, SacTeli, TavanDalga, yaratikDugum } from "./b10p2";
-import { cuceDugumler, SuruklemeIzi, YerSaat } from "./b10p3";
+import { CanavarGozler, cuceDugumler, DepoCanavar, DevEl, SuruklemeIzi, YerSaat, ucanDugumler } from "./b10p3";
+import { TozBulut, tozFiltre } from "./toz2d";
 import { P5Duvar, P5Tezgah, P5Yakin, p5Dugumler } from "./b13p5";
 import { AyakYakin, EceBacak, EceBacakW, guvKamYaw, GuvercinGolge, PullarW, SerpantinW, TuylerW, GuvercinKapi, GuvercinYan, Pullar, SakizStand, Serpantin, Tuyler, Ucanlar } from "./b10p1";
 import { AnimeFxDunya, AnimeFxEkran, fxKamera, type Fx } from "./canli";
@@ -412,13 +413,13 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
   if (p.eceGizle && aralik(p.eceGizle, tg)) eceQ = undefined;   // B10: tekme yakınında Ece'nin yerine ayrı çizilmiş bacak
   if (view === "kasa" && p.eceKasaAra && !aralik(p.eceKasaAra, tg)) eceQ = undefined;
   // B8 (yeni) P1 (opt-in): kasa görünümünde Ece'nin yerine ensesi/omzu (OTS); tezgah görünümünde Sabri'nin ensesi
-  const eceSirt = view === "kasa" && p.eceSirt && aralik(p.eceSirtAra ?? [[-99, 99]], tg) ? kf(p.eceSirt, tg, [200, 1250, 1]) : null;
+  const eceSirt = view === "kasa" && p.eceSirt && aralik(p.eceSirtAra ?? [[-1e9, 1e9]], tg) ? kf(p.eceSirt, tg, [200, 1250, 1]) : null;
   if (eceSirt) eceQ = undefined;
-  const sabriSirt = view === "tezgah" && p.sabriSirt && aralik(p.sabriSirtAra ?? [[-99, 99]], tg) ? kf(p.sabriSirt, tg, [950, 950, 1]) : null;
+  const sabriSirt = view === "tezgah" && p.sabriSirt && aralik(p.sabriSirtAra ?? [[-1e9, 1e9]], tg) ? kf(p.sabriSirt, tg, [950, 950, 1]) : null;
   const nahIleri = view === "nah" ? p.nahIleriIns ?? p.nahIleri ?? 0.55 : p.nahIleri ?? 0.55;
   if (eceQ && nahVar && view !== "nah") {
     const g = nahGeo(nahA, nahYer[0] + nahTit[0], nahYer[1] + nahTit[1], nahYer[2], nahIleri);
-    eceQ = { ...eceQ, elL: [[0, g.sagBilek[0], g.sagBilek[1]]], elR: [[0, g.solBilek[0], g.solBilek[1]]], elLara: [[-99, 99]], elRara: [[-99, 99]] };
+    eceQ = { ...eceQ, elL: [[0, g.sagBilek[0], g.sagBilek[1]]], elR: [[0, g.solBilek[0], g.solBilek[1]]], elLara: [[-1e9, 1e9]], elRara: [[-1e9, 1e9]] };
   }
   const nahEl = nahVar && view !== "nah" ? <SVG><NahEller a={nahA} x={nahYer[0]} y={nahYer[1]} s={nahYer[2]} ileri={nahIleri} darbe={darbe} titre={nahTit} /></SVG> : null;
   const ece = eceQ ? karakter(eceQ.id ?? "ece_sivil", eceQ, tg, f, fps, t0f) : null;
@@ -545,6 +546,18 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const kw = ((q.kirpW ?? []) as number[][]).find((w) => tg >= w[0] && tg < w[1]);
       const karV = q.karanlik ? kf1(q.karanlik, tg, 0) : 0;
       const karF = karV > 0.01 ? `brightness(${(1 - 0.88 * karV).toFixed(3)}) contrast(${(1 + 0.4 * karV).toFixed(3)}) blur(${(1.2 * karV).toFixed(2)}px)` : "";
+      // B19 (GENEL): q.toz [[t, 0..1]] karakter toza dönüşür (engine/toz2d); q.tozYon [dx, dy] px/sn, q.tozRenk
+      const tozU = q.toz ? kf1(q.toz, tg, 0) : 0;
+      if (q.toz) {
+        const tk0 = (q.toz as number[][]).filter((k0) => k0[1] <= 0.001).map((k0) => k0[0]);
+        const tk1 = (q.toz as number[][]).find((k0) => k0[1] >= 0.999);
+        const yrT = (K[ad] as Prm).yer?.[0] as number[] | undefined;
+        if (yrT && tk1) {
+          const t0z = Math.max(...tk0.filter((v) => v < tk1[0]), tk1[0] - 2), sz = yrT[3];
+          liste.push({ n: <TozBulut key={`tz${ad}`} ad={ad} kutu={[yrT[1] - 0.17 * sz, yrT[2] - 0.93 * sz, yrT[1] + 0.17 * sz, yrT[2]]} t0={t0z} t1={tk1[0]} tg={tg} yon={(q.tozYon as [number, number] | undefined) ?? [160, -60]} renk={q.tozRenk as string | undefined} olcek={sz / 1300} />, d: yanD(X, Z) - 0.003, arka: tezArkasi(X, Z), zW: Z });
+        }
+        if (tozU >= 0.999) return;
+      }
       const kirpW = kw ? `polygon(${[[kw[2], kw[4]], [kw[3], kw[4]], [kw[3], kw[5]], [kw[2], kw[5]]].map(([a1, b1]) => yanP(a1, b1, kw[6])).map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       const disari = X > 5.4 ? `polygon(${yanGirisBosluk().map(([a1, b1]) => `${a1.toFixed(1)}px ${b1.toFixed(1)}px`).join(", ")})` : undefined;
       // B17 (genel): q.isik = KarakterIsik (motive ışık: telefon ekranı alttan, TV arkadan kenar); guc alanları [[t,v]], q.isikRenk [[t,"#rrggbb"]] ana ışık rengi
@@ -563,7 +576,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
       const yatA = q.yat ? kf1(q.yat, tg, 0) : 0;
       const yr0 = (K[ad] as Prm).yer?.[0] as number[] | undefined;
       const yatT = Math.abs(yatA) > 0.05 && yr0 ? { transform: `translate(0px, ${(q.yatDy ? kf1(q.yatDy, tg, 0) : -0.075 * yr0[3] * Math.abs(Math.sin((yatA * Math.PI) / 180))).toFixed(1)}px) rotate(${yatA.toFixed(2)}deg)`, transformOrigin: `${yr0[1].toFixed(1)}px ${yr0[2].toFixed(1)}px` } : {};
-      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: [disari ? `${filt ?? ""} brightness(0.85)` : filt, karF].filter(Boolean).join(" ") || undefined, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
+      liste.push({ n: <div key={ad} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: [disari ? `${filt ?? ""} brightness(0.85)` : filt, karF, tozU > 0.001 ? `url(#toz_${ad})` : ""].filter(Boolean).join(" ") || undefined, clipPath: kirpW ?? (tk !== null ? `polygon(-600px ${tk}px, 1680px ${tk}px, 1680px 2400px, -600px 2400px)` : disari), ...yatT }}>{tozU > 0.001 ? tozFiltre(`toz_${ad}`, tozU, 3, ((q.tozYon as number[] | undefined) ?? [1, -0.4]).map((v) => Math.sign(v) * Math.min(1, Math.abs(v) / 160)) as [number, number]) : null}{kn}</div>, d: yanD(X, Z) - (hv > 1 ? 0.01 : 0) - ((q.dOn as number | undefined) ?? 0), arka: tezArkasi(X, Z), zW: Z });
       // B18 P3 (GENEL, gece/kızılötesi kayıt korkusu): q.karanlik [[t, 0..1]] karakteri karanlığa gömer (yüz seçilmez);
       // q.gozParla [[t, 0..1]] gözlerde kızılötesi yansıması (iki parlak nokta + hale), q.gozParlaYer [dx, dy] rig birimi (göz noktasına göre)
       { const gp = q.gozParla ? kf1(q.gozParla, tg, 0) : 0;
@@ -585,6 +598,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     { const kd = kuyuKizDugum(p, tg); if (kd) liste.push({ n: kd.n, d: yanD(kd.X, kd.Z, 0.3), arka: tezArkasi(kd.X, kd.Z), zW: kd.Z }); }
     for (const pd of p5Dugumler(p, tg)) liste.push({ n: pd.n, d: yanD(pd.X, pd.Z, 0.2), arka: tezArkasi(pd.X, pd.Z) });
     for (const cd of cuceDugumler(p, tg)) liste.push({ n: cd.n, d: yanD(cd.X, cd.Z, 0.25), arka: tezArkasi(cd.X, cd.Z) });
+    for (const ud of ucanDugumler(p, tg)) liste.push({ n: ud.n, d: yanD(ud.X, ud.Z, ud.Y) - 0.05, arka: tezArkasi(ud.X, ud.Z) });
     // B18 P1 (GENEL): bağımsız hayvan oyuncu (rakun) ve dünya rafları (gondol) derinliğe göre sıralanır
     // raf yüzünün önünde/üstünde duran hayvan, o raftan SONRA çizilir (büyük nesnede tek derinlik sıralaması yanılır)
     const rafD = rafDugumler(p, tg);
@@ -617,12 +631,13 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
     sahne = (
       <>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, filter: odak > 0.01 ? `blur(${(odak * 2.4).toFixed(2)}px) brightness(${(1 - 0.38 * odak).toFixed(3)}) saturate(${(1 - 0.3 * odak).toFixed(3)})` : undefined }}>
-          <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} gun={p.gun ? kf1(p.gun, tg, 0) : 0} icKara={p.depoIcKara ? kf1(p.depoIcKara, tg, 0) : 0} flTek={p.florTek ? kf(p.florTek, tg, [1, 1, 1, 1, 1, 1]) : undefined} girisTit={p.girisTit ? kf1(p.girisTit, tg, 0) : 0} girisIz={p.girisIz ? kf(p.girisIz, tg, [0, 1.6, -1.75, 0]) : undefined} tg={tg} /></SVG>
+          <SVG><Market724YanBG frame={f} acik={acik} kol={depoKol} saat={saat} fl={flor} levha={p.levha ? kf1(p.levha, tg, 0) : 0} kapiAlt={p.kapiAlt ? kf(p.kapiAlt, tg, [0, -1, 0.2, -1, 0, 1]) : undefined} tv={tvDurum} levhaDy={p.levhaDy ? kf1(p.levhaDy, tg, 0) : 0} kanatTit={0} girisAcik={p.kapi ? kf1(p.kapi, tg, 0) : 0} gun={p.gun ? kf1(p.gun, tg, 0) : 0} icKara={p.depoIcKara ? kf1(p.depoIcKara, tg, 0) : 0} flTek={p.florTek ? kf(p.florTek, tg, [1, 1, 1, 1, 1, 1]) : undefined} girisTit={p.girisTit ? kf1(p.girisTit, tg, 0) : 0} girisIz={p.girisIz ? kf(p.girisIz, tg, [0, 1.6, -1.75, 0]) : undefined} tg={tg} huzme={p.huzme ? kf1(p.huzme, tg, 0) : 0} golge={p.kapiGolge ? kf(p.kapiGolge, tg, [0, 0, 0, 0, 0]) : undefined} huzmeK={p.huzmeK} /></SVG>
           {p.su724 ? <SVG><SuW p={p} tg={tg} tvMod={tvDurum?.[0]} katman="zemin" /><SuW p={p} tg={tg} tvMod={tvDurum?.[0]} katman="hava" /></SVG> : null}
           {p.p5 ? <SVG><P5Duvar p={p} tg={tg} f={f} /></SVG> : null}
           {p.yanPara ? <SVG><YanParalar notlar={p.yanPara} tg={tg} isik={p.kapiAlt ? kf(p.kapiAlt, tg, [0])[0] : 0.8} /></SVG> : null}
           {p.ayakkabi && tg >= p.ayakkabi[0][0] ? (() => { const [ax, az, ayw, aez] = kf(p.ayakkabi, tg, [0, 0, 0, 0]); return <SVG><YanAyakkabi X={ax} Z={az} yaw={ayw} ezik={aez} iz={p.ayakkabiIz} isik={kf(p.kapiAlt, tg, [0])[0]} /></SVG>; })() : null}
           {p.depoKara ? (() => { const v = kf1(p.depoKara, tg, 0); return v > 0.01 ? <SVG><path d={`M ${yanKapiBosluk().map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")} Z`} fill="#030306" opacity={v} /></SVG> : null; })() : null}
+          {p.canavar ? <SVG><DepoCanavar p={p} tg={tg} /></SVG> : null}
           {p.golgeW ? <SVG><GolgeIsik p={p} tg={tg} /></SVG> : null}
           {p.golgeW ? <SVG><GolgeDuvar p={p} tg={tg} /></SVG> : null}
           {arka.filter((c) => !(odak > 0.01)).map((c) => c.n)}
@@ -639,6 +654,7 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
           <SVG>
             <DesteW p={p} tg={tg} />
             <Ucanlar p={p} tg={tg} />
+            {p.canavar ? <DevEl p={p} tg={tg} /> : null}
             <GuvercinYan p={p} tg={tg} katman="on" />
             <EceBacakW p={p} tg={tg} />
             <TuylerW p={p} tg={tg} />
@@ -961,6 +977,8 @@ const B8Market: React.FC<{ text?: string[] }> = ({ text }) => {
             <rect x={-600} y={-400} width={2280} height={2720} fill="#5a6488" opacity={Math.min(0.85, karart * 1.1 + (view === "kagit" ? 0.18 * lmb : view === "kasa" ? 0.22 * lmb : 0.1 * lmb))} />
           </SVG>
         ) : null}
+        {/* B19 (genel): canavar gözleri karanlıkta parlar (ışık katmanının üstünde) */}
+        {view === "yan" && (p.canavar as Prm | undefined)?.gozler ? <SVG><CanavarGozler p={p} tg={tg} /></SVG> : null}
         {lmb > 0.01 && view === "kasa" ? (
           <SVG blend="multiply">
             <defs>

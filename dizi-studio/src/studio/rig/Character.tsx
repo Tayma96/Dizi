@@ -307,6 +307,28 @@ const HandProp: React.FC<{ prop: Prop; x: number; y: number; look: Look }> = ({ 
           {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${x - 36} ${y - 96 + i * 22} h 10 M ${x - 22} ${y - 96 + i * 22} H ${x + 36} M ${x - 22} ${y - 88 + i * 22} H ${x + 20}`} stroke="#6a6a6a" strokeWidth={2.5} />)}
         </g>
       );
+    case "koli":
+      // karton koli (kol altında/önde taşınır; sağ elin öğesi): kapak katları, bant
+      return (
+        <g transform={`rotate(-4 ${x} ${y})`}>
+          <rect x={x - 110} y={y - 120} width={170} height={130} rx={5} fill="#c89a62" stroke={OUT} strokeWidth={3.5} />
+          <path d={`M ${x - 110} ${y - 120} l 18 -22 h 134 l 18 22`} fill="#b8884e" stroke={OUT} strokeWidth={3} strokeLinejoin="round" />
+          <rect x={x - 36} y={y - 120} width={22} height={130} fill="#d8c8a0" opacity={0.85} />
+          <path d={`M ${x - 96} ${y - 40} h 40`} stroke="#5a4028" strokeWidth={4} />
+        </g>
+      );
+    case "havluYigin":
+      // katlı havlu yığını (iki elle göğüs önünde taşınır; sağ elin tuttuğu öğe olarak verilir): 4 havlu, kenar kıvrımları
+      return (
+        <g transform={`rotate(-3 ${x} ${y})`}>
+          {["#f4f2ea", "#c8d8e4", "#f4f2ea", "#e8e0cc"].map((r, i) => (
+            <g key={i}>
+              <rect x={x - 96} y={y - 30 - i * 26} width={150} height={28} rx={9} fill={r} stroke={OUT} strokeWidth={3} />
+              <path d={`M ${x - 86} ${y - 18 - i * 26} h 128`} stroke="#00000018" strokeWidth={3} />
+            </g>
+          ))}
+        </g>
+      );
     case "cikolata":
       return (
         <g transform={`rotate(-12 ${x} ${y})`}>
@@ -447,6 +469,15 @@ const HandProp: React.FC<{ prop: Prop; x: number; y: number; look: Look }> = ({ 
       );
     case "bardak":
       return <path d={`M ${x - 22} ${y - 6} L ${x - 18} ${y - 74} L ${x + 18} ${y - 74} L ${x + 22} ${y - 6} Z`} fill="#dff0ff" fillOpacity={0.8} stroke={OUT} strokeWidth={3} />;
+    case "sise":
+      // etiketsiz koyu yeşil cam şişe, boynundan tutulur (gövde elin altında sarkar); dipte biraz sıvı
+      return (
+        <g>
+          <path d={`M ${x - 9} ${y - 30} L ${x - 9} ${y + 6} Q ${x - 24} ${y + 16} ${x - 24} ${y + 34} L ${x - 24} ${y + 118} Q ${x} ${y + 126} ${x + 24} ${y + 118} L ${x + 24} ${y + 34} Q ${x + 24} ${y + 16} ${x + 9} ${y + 6} L ${x + 9} ${y - 30} Z`} fill="#2f5a2a" fillOpacity={0.88} stroke={OUT} strokeWidth={3} />
+          <path d={`M ${x - 22} ${y + 92} L ${x - 22} ${y + 117} Q ${x} ${y + 124} ${x + 22} ${y + 117} L ${x + 22} ${y + 92} Z`} fill="#6a4a14" opacity={0.55} />
+          <path d={`M ${x - 14} ${y + 36} L ${x - 14} ${y + 100}`} stroke="#ffffff" strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      );
     case "ahize":
       // telefon ahizesi: el ortadan tutar; üst uç (kulaklık) kulağa, alt uç (mikrofon) ağza doğru; kıvrık kablo aşağı sarkar
       return (
@@ -1043,6 +1074,28 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
     const pants = out.bottom;
     const skirt = out.type === "maksiEtek" || out.type === "badi" || out.type === "elbiseSik" || out.type === "crop" || out.type === "pestamal" || out.type === "dress" || out.type === "hostes" || out.type === "yerli" || (out.type === "school" && !male);
     const legFill = skirt ? skin : pants;
+    if (pose.body === "sit" && pose.bacakUst) {
+      // B20 (genel): önden bacak bacak üstüne oturuş (bacakUst 1: sağ bacak üstte sola atılır, −1: ayna). Önden düz oturuş ayakta
+      // gibi okunuyordu; üstteki uyluk alttaki dizin üstünden çapraz geçer, baldırı çapraz sarkar, ayağı yerden kalkık ve uca basık.
+      const shoe = out.shoes === "skin" ? skin : out.shoes;
+      return (
+        <g transform={pose.bacakUst < 0 ? "translate(400 0) scale(-1 1)" : undefined}>
+          <path d="M 140 600 L 122 690 Q 160 676 196 692 L 200 640 L 204 692 Q 240 676 278 690 L 260 600 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {/* alttaki bacak (sol): dik baldır, ayak yerde */}
+          <path d="M 124 716 Q 122 668 159 664 Q 196 668 194 716 Q 190 770 186 800 Q 184 842 178 878 L 138 878 Q 132 842 132 800 Q 128 770 124 716 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          {look.terlik || look.tavsanTerlik ? null : <path d="M 124 876 Q 120 908 156 908 L 190 908 L 190 876 Z" fill={shoe} stroke={OUT} strokeWidth={SW} />}
+          {/* üstteki baldır: alttaki dizin üstünden sağa-aşağı çapraz sarkar */}
+          <path d="M 138 706 Q 150 690 178 692 Q 214 744 252 806 Q 258 822 244 830 Q 230 834 222 822 Q 176 770 138 706 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          <path d="M 170 712 Q 200 752 228 796" stroke="#00000022" strokeWidth={5} fill="none" />
+          {/* uca basık ayak (yerden kalkık) */}
+          {look.terlik || look.tavsanTerlik ? null : <path d="M 226 816 Q 236 846 262 862 Q 276 866 274 852 Q 266 826 250 806 Z" fill={shoe} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
+          {/* üstteki uyluk: sağ kalçadan alttaki dizin üstüne çapraz; diz kapağı solda */}
+          <path d="M 262 606 Q 272 652 240 680 Q 200 708 150 714 Q 118 714 116 690 Q 116 666 146 660 Q 190 650 214 612 Z" fill={legFill} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+          <path d="M 134 672 Q 148 664 162 670" stroke="#ffffff" strokeWidth={5} opacity={0.35} fill="none" strokeLinecap="round" />
+          <path d="M 150 706 Q 196 700 236 676" stroke="#00000024" strokeWidth={5} fill="none" />
+        </g>
+      );
+    }
     if (pose.body === "sit") {
       return (
         <g>
@@ -1183,7 +1236,26 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
           </g>
         ) : null}
         {t === "hoodie" ? <path d="M 140 330 Q 200 390 260 330 Q 250 300 200 296 Q 150 300 140 330 Z" fill={out.topShade} stroke={OUT} strokeWidth={SW} /> : null}
-        {skirtGirl ? (
+        {skirtGirl && t === "dress" && !look.mini && GH.dizK > 0 ? (() => {
+          // B20 (genel): uzun elbiseyle diz çökme: etek düz yere inmez (ayakta gibi okunurdu); diz çökülen zemine iner, yere yayılır,
+          // öndeki kalkık diz kumaşı kabartır, yanlarda yere dökülen kıvrımlar. Zemin: bacak çiziminin diz zemini (985 − 185k − 28).
+          const k = GH.dizK, zK = 830 + (985 - 185 * k - 18 - 830) * k, yay = 46 * k, dz = 600 + 175 * (1 - 0.8 * k);
+          return (
+            <g>
+              <path d={`M 136 590 Q ${118 - yay * 0.3} ${zK - 120} ${96 - yay} ${zK - 4} Q ${150} ${zK + 14} 200 ${zK + 8} Q ${252} ${zK + 14} ${304 + yay} ${zK - 4} Q ${300 + yay * 0.2} ${dz + 40} ${266 + 8 * k} ${dz - 10} L 264 590 Z`}
+                fill={out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+              <path d={`M ${236} ${dz + 14} Q ${240} ${dz + 60} ${236} ${zK + 6} M ${166} 612 Q ${150} ${zK - 90} ${132 - yay * 0.6} ${zK} M ${284 + 6 * k} ${dz + 24} Q ${298 + yay * 0.4} ${zK - 40} ${290 + yay} ${zK - 2}`} stroke={out.topShade} strokeWidth={4} fill="none" />
+              <ellipse cx={238 + 4 * k} cy={dz - 4} rx={36} ry={20} fill="#ffffff" opacity={0.12 * k} />
+            </g>
+          );
+        })() : skirtGirl && pose.body === "sit" && (look.mini || t !== "dress") ? (
+          // B20 (genel): oturunca kısa etek kucağa yayılır: etek ucu yatay ve geniş (uyluklar kameraya doğru), altında uyluklara düşen gölge
+          <g>
+            <path d="M 136 590 L 98 634 Q 200 656 302 634 L 264 590 Z" fill={t === "dress" ? out.top : out.bottom} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            <path d="M 156 604 Q 140 624 130 640 M 244 604 Q 260 624 270 640" stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} fill="none" />
+            <path d="M 104 640 Q 200 662 296 640 Q 200 680 104 640 Z" fill="#000" opacity={0.3} />
+          </g>
+        ) : skirtGirl ? (
           <path
             d={`M 136 590 L ${t === "dress" ? 96 : 110} ${t === "dress" ? (look.mini ? 690 : 830) : 760} Q 200 ${t === "dress" ? (look.mini ? 706 : 850) : 776} ${t === "dress" ? 304 : 290} ${t === "dress" ? (look.mini ? 690 : 830) : 760} L 264 590 Z`}
             fill={t === "dress" ? out.top : out.bottom}
@@ -1192,16 +1264,31 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
             strokeLinejoin="round"
           />
         ) : null}
-        {skirtGirl ? <path d={`M 170 610 L 150 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 230 610 L 250 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 200 612 L 200 ${t === "dress" ? (look.mini ? 698 : 840) : 768}`} stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} /> : null}
+        {skirtGirl && !(t === "dress" && !look.mini && GH.dizK > 0) && !(pose.body === "sit" && (look.mini || t !== "dress")) ? <path d={`M 170 610 L 150 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 230 610 L 250 ${t === "dress" ? (look.mini ? 690 : 830) : 760} M 200 612 L 200 ${t === "dress" ? (look.mini ? 698 : 840) : 768}`} stroke={t === "dress" ? out.topShade : "#00000033"} strokeWidth={4} /> : null}
         {t === "badi" ? <Badi look={look} /> : t === "elbiseSik" ? <ElbiseSik look={look} /> : t === "crop" ? <Crop look={look} /> : <path d={t === "maksiEtek" ? "M 130 340 Q 200 324 270 340 Q 288 362 280 420 Q 272 468 262 508 L 138 508 Q 128 468 120 420 Q 112 362 130 340 Z" : body} fill={t === "atlet" || t === "pestamal" ? skin : out.top} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
         {look.hastaOnlugu ? (
           <g>
             {/* hasta önlüğü: bol kesim, V yaka, benek deseni, boyunda bağcık */}
-            <path d="M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 296 760 Q 200 780 104 760 L 114 470 Q 108 360 132 336 Z" fill={look.hastaOnlugu} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-            {new Array(30).fill(0).map((_, i) => <circle key={i} cx={128 + (i % 6) * 30 + (Math.floor(i / 6) % 2) * 15} cy={380 + Math.floor(i / 6) * 76} r={3.2} fill="#4a6a8a" opacity={0.55} />)}
+            {/* (B20 düzeltme) otururken etek kucağa düşer: etek ucu dizlerin üstünde biter (ayakta boyu oturan kişiyi ayakta gösteriyordu) */}
+            <path d={pose.body === "sit" ? "M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 300 668 Q 200 690 100 668 L 114 470 Q 108 360 132 336 Z" : "M 132 336 Q 200 318 268 336 Q 292 360 286 470 L 296 760 Q 200 780 104 760 L 114 470 Q 108 360 132 336 Z"} fill={look.hastaOnlugu} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+            {new Array(pose.body === "sit" ? 24 : 30).fill(0).map((_, i) => <circle key={i} cx={128 + (i % 6) * 30 + (Math.floor(i / 6) % 2) * 15} cy={380 + Math.floor(i / 6) * 76} r={3.2} fill="#4a6a8a" opacity={0.55} />)}
             <path d="M 168 334 L 200 392 L 232 334" fill="#dfe8f0" stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
-            <path d="M 150 520 Q 200 540 250 520 M 142 640 Q 200 664 258 640" stroke="#000" strokeWidth={4} opacity={0.12} fill="none" />
+            <path d={pose.body === "sit" ? "M 150 520 Q 200 540 250 520 M 130 612 Q 200 640 270 612" : "M 150 520 Q 200 540 250 520 M 142 640 Q 200 664 258 640"} stroke="#000" strokeWidth={4} opacity={0.12} fill="none" />
             <path d="M 214 346 q 18 -4 26 8 M 214 346 q 14 10 20 22" stroke="#e8eef2" strokeWidth={4} fill="none" strokeLinecap="round" />
+          </g>
+        ) : null}
+        {look.yelek ? (
+          <g>
+            {/* B20 (genel): önü açık iş yeleği (turuncu market yeleği): iki ön panel, iki reflektör şerit, kenar biye; isimlik üstüne çizilir */}
+            {[1, -1].map((k) => (
+              <g key={k} transform={k === -1 ? "translate(400 0) scale(-1 1)" : undefined}>
+                <path d="M 134 336 Q 152 328 172 331 Q 180 380 194 424 L 192 634 L 114 630 Q 110 540 112 460 Q 112 372 134 336 Z" fill={look.yelek} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+                <path d="M 114 540 L 192 543 L 192 560 L 113 557 Z M 114 586 L 192 589 L 192 606 L 114 603 Z" fill="#d2d6da" stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+                <path d="M 172 331 Q 180 380 194 424 L 192 634" fill="none" stroke="#00000030" strokeWidth={6} />
+                <path d="M 128 470 Q 150 476 170 470" fill="none" stroke="#00000026" strokeWidth={3} />
+              </g>
+            ))}
+            {look.yelekEski ? <path d="M 120 610 l 8 14 l 6 -10 l 7 12 M 270 600 q 6 10 12 4" stroke={OUT} strokeWidth={2.5} fill="none" opacity={0.6} /> : null}
           </g>
         ) : null}
         {t === "badi" || t === "elbiseSik" || t === "crop" ? null : <path d={`M 250 360 Q 268 470 ${longCoat ? 266 : 252} ${torsoEnd - 8} L ${longCoat ? 284 : 268} ${torsoEnd - 8} Q 286 470 268 350 Z`} fill={out.topShade} opacity={0.7}  />}
@@ -2076,6 +2163,15 @@ export const Character: React.FC<CharacterProps> = ({ look, pose = {}, size = 10
         {pose.sirt ? kollar() : null}
         <g transform={bodyT}>
           <SirtCanta look={look} />
+          {pose.body === "sit" && !pose.hideLegs && !pose.golgesiz ? (
+            // B20 (genel): oturma teması: kalçanın minderde bıraktığı yumuşak gölge + yanlarda minder çöküntüsü. Önden oturan
+            // karakter bu ipucu olmadan koltuğun ÖNÜNDE ayakta gibi okunuyordu.
+            <g>
+              <ellipse cx={200} cy={612} rx={160} ry={24} fill="#000" opacity={0.14} />
+              <ellipse cx={200} cy={606} rx={128} ry={20} fill="#000" opacity={0.26} />
+              <path d="M 52 600 Q 120 590 150 612 M 348 600 Q 280 590 250 612" stroke="#000" strokeOpacity={0.22} strokeWidth={6} fill="none" strokeLinecap="round" />
+            </g>
+          ) : null}
           {pose.hideLegs || yerK > 0.001 ? null : <Legs />}
           <g transform={torsoScale}>
             <g transform={omzY ? `translate(0 ${-omzY * 0.6})` : undefined}>

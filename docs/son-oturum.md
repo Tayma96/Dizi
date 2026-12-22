@@ -1,4 +1,12 @@
-# Son oturum notu (6 Aralık 2026) — /clear sonrası ÖNCE BUNU OKU
+# Son oturum notu (15 Aralık 2026) — /clear sonrası ÖNCE BUNU OKU
+
+## 15 Aralık 2026: B19 bitti, B20 FİNAL başlıyor
+- **B19 teslim:** `bolumler/724-20.mp4` (111 sn), `724-20b.mp4` (61 sn), `724-20c.mp4` (kaos, 25,8 sn), `724-20d.mp4` (istila, 22,7 sn). Kullanıcı kurguda uç uca ekliyor. `724-20.mp4` içindeki "yükselen montaj" kodda var, render EDİLMEDİ (kullanıcı istemedi).
+- **Ses dersi:** `efekt/ates.mp3` = ateş çıtırtısı; silah için `efekt/silah_tabanca` / `silah_boguk`. `b10_sub` en fazla 0,3. Ayrıntı `docs/goruntu-kalite-rehberi.md` sonu.
+- **Yeni genel modüller (b10p3.tsx):** DepoCanavar `yik/damar`, `DevEl`, `CanavarGozler`, uçan `moloz/tavan/cam`.
+- **ElevenLabs:** bu oturum B19'da 40,5 + 34 kredi (MCP, flow `P8pXXW8ckRyF9bqh6bCY`, lider sesi `j9K9HnBcmgA6xNWqjlX0`).
+- **SIRADAKİ İŞ: B20 FİNAL.** Kullanıcı metni `docs/diziler/724/b20-senaryo.md` (aynen). Kullanıcı senarist + metin editörü ALT AJANI istedi; /clear sonrası kullanıcı "başlat" deyince çalıştırılır (tahmini maliyet ~100–150 bin token; dosya listeli dar görev ver: b20-senaryo.md, bolumler.md, karakterler.md, ipuclari.md, bible.md).
+
 
 ## 0. 6 Aralık 2026: altyapı yükseltmesi (B15 öncesi)
 - **ElevenLabs:** ortamın ağ sırrındaki hesap bitti (tools/elevenlabs.py o hesabı kullanır). Kullanıcı MCP bağlayıcısını eski hesaba (10.000 kredi, payg, ses yuvası dolu 4/3) bağladı → üretim skill'in **MCP yolu (bölüm 5)** ile; kuru tahmin + onay + kredi kontrolü şart.
