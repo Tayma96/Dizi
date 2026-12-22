@@ -464,3 +464,10 @@ Uzun tek render'da tarayıcı işlemi zamanla yavaşlar (B19: ~0,6 → 4,7 sn/ka
 - **Süre tavanı**: konuşma bölümün ~%80'i; kısaltma görsel çekim çıkarmakla değil satır arası boşluklarla olur (çekim çıkarınca süre değişmez, V.O. sürer).
 
 - **Kamera yanındaki kişi kareyi karartır (B20 P2):** plan `kisiler` listesinde kadraj dışında ama kameranın yanında/arkasında duran biri (derinlik ~0) dev ölçekte çizilir; üstüne `kisiBlur` binince tüm kare siyaha döner. Motor artık derinliği 0,3 m'den küçük kişiyi eliyor (`sahne2d.tsx`); yine de görünmeyen kişiyi plan `kisiler` listesine koyma.
+
+## B21 (22 Aralık 2026): yeni motorda eski oyuncular
+- **Karakter çizimi değişmez.** Yeni motorda karakter = `b21/kopru` (eski rig'in SVG'si) + `b21/oyuncu.mjs`. Yeni kalite ışıktan, çevreden, kameradan ve hareketten gelir.
+- **`lit(ciz,{ortam,L,kenar})`** (`b21/isik.mjs`): karakter kendi katmanında, şekline göre anahtar + kenar ışığı alır. Kenar ışığı `color-dodge`'dur: siyah konturu beyazlatmaz (ilk denemede çıkartma gibi durdu).
+- Gece sahnesi tek renk maviye boğulmaz: soğuk ay + küçük sıcak lamba. Sıcak ışığın yarıçapı kısa tutulur, yoksa mavi oda pembeye kaçar.
+- **Baş tek başına havada durmaz** (kullanıcı düzeltti): yakın planda omuz/gövde/kol kadraja girer (`ustGovde`).
+- Tam çözünürlükte bak: 270 px kontak sayfası köşeli kumaşı, sosis parmağı, gri yüzü gizler.

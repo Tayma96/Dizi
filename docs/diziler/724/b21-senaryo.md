@@ -1,42 +1,54 @@
-# 7/24 Bölüm 21 "ZİYARET SAATİ" (dosyalar `724-22-*`, motor `kd-yeni/`)
-**Kullanıcı (22 Aralık 2026, aynen):** "7/24 ü bu kaliteye çıkaralım final yaptık ama şöyle güzel bi son degşet güzel komik korkutucu aşırı eğlenceli bir bölüm yapmak istiyorum, limit yok herşeyi uzun uzun detaylıca yapabilirsin, ajanlar daha kaliteli yaparsa ajanlara görev dağılımları verebilirsin, mükemmel bir şey bekliyorum, bu sefer gerçekten sınırlarını çok fazla zorlaman gerekiyor" · "7/24 çığır açmış lan dedirtecek bir bölüm istiyorum" · "Biz 21. Bölümü yapıcaz".
-**Hikâye ve replikler [D] (tamamı Claude'un doğaçlaması, kullanıcıya bildirilir).** B20'nin sonundan başlar (Oda 24, gece). Hedef ~4:30.
+# 7/24 Bölüm 21 "ZİYARET SAATİ" v2 (dosyalar `724-22-*`, motor `kd-yeni/b21/`)
+**Kullanıcı (22 Aralık 2026, aynen):** "7/24 ü bu kaliteye çıkaralım … degşet güzel komik korkutucu aşırı eğlenceli bir bölüm … limit yok herşeyi uzun uzun detaylıca yapabilirsin … sınırlarını çok fazla zorlaman gerekiyor" · "7/24 çığır açmış lan dedirtecek" · "19-20 yi incele, 21 aşırı eğlenceli aşırı komik aşırı korkutucu çığır açacak ters köşelerle dolu bir bölüm olsun".
+**Hikâye ve replikler [D] (tamamı Claude'un; kullanıcıya bildirilir).** Hedef 4:30–5:00.
 
-## Omurga
-Doktorlar "hepsi hayaldi" dedi. Bu gece hayaller **hasta ziyaretine** gelir. Dükkânı yürütememişlerdir (komedi). Dükkân kapalı kalınca depodaki daha eski şey serbest kalır: annesinin sesini taklit eden (korku). Onu yenen silah tuz ya da bıçak değil, Ece'nin 20 bölümdür söyleyemediği cümledir: **"Annem öldü."**
-Üç "hoş geldiniz": alışkanlıkla (canavara) → özlemle (anneye) → gerçekten (babaya). Dördüncüsü tuzak: Meriç.
-İki okuma da tutar: hepsi bir iyileşme rüyası **ya da** hepsi gerçek. Karar izleyicide.
+## Bağlar
+B19 sonu: depodaki varlık marketi ele geçirdi, lideri içeri çekti → yaratıklar **kaçak**, Ece'ye sığınıyor. B20: Oda 24, "bip"li kart kapısı, 200 lira, annenin ölümü, Meriç/Deniz.
 
-## Geri dönüşler (önce ekilmişti)
-B20 kart sesi "bip" (kapı kart sesi OLMADAN açılır) · B20 200 lira · B13 inmeyen kepenk "Kapatıyorum!" + madde 7 · kural 2 (depodan çağıran ses) · B20 ninni · B15 Sabri · sivilce.
+## Bölümün tek kuralı: **BİP**
+İlk repliklerde ekilir: "Hemşire gelince kapı bip der." Gerçek olan bip der. Bölüm boyunca döner, her dönüşünde anlamı büyür (korku → tuzak → silah → gözyaşı → rahatlama → son korku).
 
-## Sahneler
-**S1 Kanca (0:00–0:16).** Kapı kilidinin kırmızı ışığı. Kendi kendine "tık". Kapı yavaşça açılır, koridor karanlık. Ece yorganın altında.
-- Ece (fısıltı): "Bip demedi... Hemşire olsa bip derdi."
-- Ece (kendine): "Kimse yok Ece. Kimse yok."
-- Ece (alışkanlık, incecik): "...Hoş geldiniz?"
-- Koridor ışığı söner. Karanlıktan, çok kibar: **"Hoş bulduk."** → BAŞLIK
-**S2 Geliş (0:16–0:40).** Uzun parmaklar kapı pervazına tek tek dolanır. Canavar kapıdan eğilerek sığar, içeride doğrulunca başı tavana değer, kafası yana kırılır. Ece yorganı gözüne kadar çeker. Yüz yüze gelirler; dikey dikişli ağız açılır, diş dişe... sessizlik.
-- Canavar: "Geçmiş olsun." (arkasından bir koli meyve suyu ve muz çıkarır) "Eli boş gelinmez."
-- Ece (yorganın üstünden): "...Şeftalili mi?" · Canavar: "Karışık."
-**S3 Ziyaret (0:40–1:05).** Cüceler sıraya girer (kolonya, plastik tabure), güvercin yatak demirine konar, muzu yer. O meşhur ziyaret sessizliği.
-- Canavar: "Odan da güzelmiş." … "Bizim bir arkadaş vardı. Aynı odada yattı." (uzun sessizlik) "Öldü." · Ece: "Sağ ol abi, moral oldu."
-- Ece: "Siz gerçek değilsiniz. Doktor söyledi." (cüceler başını eğer) · Canavar (kırgın): "İnsanın yüzüne söylenir mi bu?"
-**S4 Dükkânın hâli (1:05–1:42).** Canavar yatağa oturur, yatak çöker, mendil çıkarır: "Kızım... biz dükkânı yürütemiyoruz." Montaj: ekmek yerine müşteriyi kaldırıp okutur (BİP) · güvercin terazide, 0,450 · cüceler rafı askerî düzende dizer, biri etiketli ürün gibi rafta kalmıştır · Canavar telefonda, titreyen sesle: "KDV mi? O da mı bize ait?" · kapıda çantalı bir gölge, bütün canavarlar tezgâhın altında titrer: "Maliye."
-- Ece: "Yeseydin." · Canavar: "Onu yemek olmaz kızım... Faizi var." Ece ilk kez güler.
-**S5 Kapı (1:42–2:02).** Ece: "Kapatın gitsin." Kimse gülmez. Canavar: "Kapatamayız. Depoda bizden eskisi var. Biz o kapıyı içeriden tutuyorduk." · Ece: "Şimdi kim tutuyor?" Birbirlerine bakarlar, sayarlar. Hepsi buradadır. Güvercin ağzında muzla donar.
-- Koridordan ninni. Annesinin sesi: "Ece? Kızım?" · Canavar (ilk kez korkmuş, fısıltı): "Sakın cevap verme."
-**S6 Koridor (2:02–2:22).** Canavarlar yatağın altına saklanır (ayakları dışarıda). Ece yalınayak yürür. İlaç odasının kapısının altından turuncu neon sızar. Kapı markete açılır.
-**S7 Kasa (2:22–2:58).** Tertemiz, sıcak market. Kasada annesi, 13 yıl önceki elbisesiyle. "Canım kızım. Gel." "Bak, ölmedim." "Burada sabah olmuyor." Ece yaklaşır. Annenin gölgesi duvarda insan değildir; göz kırpmaz. Ece elini tutar: buz gibi.
-- Ece: "Annem öldü." · Anne (gülümsemesi hiç bozulmadan): "Ne dedin yavrum?" · Ece: "Sekiz yaşındaydım. Annem öldü."
-- Işıklar ölür. Gülümseme yüzünden taşar. Hırkası çene gibi açılır, düğmeler diştir. Raflar arasında kovalamaca.
-**S8 Terlik (2:58–3:25).** Ece kepenge sıkışır. Ağız üstüne kapanırken — ŞLAK. Bir terlik. Koridorun ucunda dizideki anne, tek ayağı çıplak: "Çek o pis ağzını kızımın üstünden!" · Ece: "...Hoş geldin anne." · Anne: "Hoş bulduk kızım. Bu mu üzdü seni?" Öteki terliği çıkarır. Cüceler hücum, güvercin dalış, Canavar kollarını sıvar: "Affedersiniz." (kibarca yumruk). Şey depoya itilir, kapı zorlanır.
-**S9 200 lira (3:25–3:50).** Ece düğmeye basar: "Kapatıyorum!" Kepenk yarıda durur. Canavar: "Ancak sahibi kapatabilir." Ece hasta kıyafetinin cebinden buruşuk iki yüzlüğü çıkarır: "Param bu kadar." Canavar dev parmaklarıyla banknotları düzeltir, Ece'ye bakar: **"Bu... çok para."** Fiş çıkar, üstüne bir çikolata verir. Ece tekrar basar. Kepenk iner. KAPALI.
-**S10 Veda (3:50–4:10).** Ece: "Sen gerçek misin?" · Anne: "Ne fark eder kızım? Geldim işte." · Ece: "Gitme." · Anne: "Ölmek başka, gitmek başka. Hadi, üstünü ört." 
-**S11 Sabah (4:10–4:28).** Bip. Meriç girer. Ece: "Meriç Bey... benim annem öldü." Kalemi durur. Ece ilk kez ağlar. Meriç'in gözü Ece'nin ayağına iner: tek ayağında, ona büyük gelen bir ev terliği. Kapıda Sabri: ayık, tıraşlı, elinde poğaça. "Geldim kızım." · Ece: "Hoş geldin baba."
-**S12 Son vuruş (4:28–4:45).** 03:00, Meriç nöbette yalnız. Dosyanın arasından fiş çıkar: "CAN MARKET 7/24 · DEVİR 1 AD. · 200,00 · YİNE BEKLERİZ". Kapı "bip" demeden açılır. Meriç başını kaldırmadan: "Hoş geldiniz." Donar. Işık söner. "Hoş bulduk doktor bey. Yeni şube açıyoruz da." Karanlıktan uzun parmaklar turuncu önlüğü uzatır; yakada MERİÇ. Siyah.
+## Ters köşeler
+1. Karanlıktaki korkunç şey hasta ziyaretine gelmiş (muz + meyve suyu).
+2. Canavarlar Ece'yi almaya değil, ondan **sığınma istemeye** gelmiş: "Bize de bi yatak yazdırsan?"
+3. Doktor gelir, yaratıkların **dizine oturur**, cüceleri görür: yani varlar mı?
+4. Yaratıklar doktordan değil, **o şeyden** saklanıyordu: Doktor Meriç girerken kapı bip dememişti.
+5. Kaçtıkları kapı marketin kapısıdır ve orada her şey **dizinin eski çizimine döner** (konturlu, düz). Eski görüntü = Ece'nin zihni.
+6. Ece annesini barkod okuyucuya tutar: bip demez. Çizgiler soyulur, altından gerçek yüzü çıkar.
+7. Terlik. Gerçek anne. Okuyucu kazara ona döner: **BİP.**
+8. Dükkânı satın alan 200 lira: "Bu... çok para."
+9. Sabah kapı iki kez bip der: Meriç, sonra Sabri.
+10. Gece kaydında Meriç **kendini** odaya girerken görür. O saatte evdeydi.
+11. Son: Meriç kasada, eski çizimde.
+
+## Sahneler ve replikler
+**S1 Kanca (≈15 sn).** Karanlık oda. Kapı kolu kendi kendine iner. Kart okuyucunun kırmızı ışığı hiç değişmez. Kapı açılır, dışarısı kapkara.
+- Ece (yorgan burnunda, fısıltı): "Bip demedi." · "Hemşire gelince kapı bip der." · "Kimse yok Ece. Uyu."
+- Ece (ağzından kaçar): "...Hoş geldiniz?" · (dehşetle kendine) "Dilini eşek arısı soksun Ece!"
+- Koridor ışıkları uzaktan yakına söner. Karanlıktan, çok kibar: "Hoş bulduk." → BAŞLIK
+**S2 Geliş (≈28 sn).** Uzun parmaklar pervaza tek tek dolanır. Canavar eğilerek sığar, doğrulunca başı tavana değer, boynu yana kırılır. Yatağın üstüne eğilir; dikey dikişli ağız açılır, dişler… sessizlik.
+- Canavar: "Geçmiş olsun." · "Eli boş gelinmez." (muz poşeti, meyve suyu)
+- Ece: "...Şeftalili mi?" · Canavar: "Karışık." · Ece: "Karışık sevmem ki ben." · Canavar (karanlığa döner): "Dedim ben size!" (üç külah pervazdan süklüm püklüm çıkar)
+**S3 Ziyaret (≈25 sn).** Plastik tabureler, kolonya, güvercin yatak demirinde muz soyar. Meşhur sessizlik; çay kaşığı.
+- Canavar (kafası tavanda): "Odan da ferahmış." … "Bizim bi arkadaş vardı. O da böyle iyiydi." · Ece: "Ee?" · Canavar: "Öldü." · Ece: "Moral vermeye mi geldiniz lan siz?"
+- Ece: "Siz yoksunuz ki. Doktor söyledi." (cüceler iç çeker, güvercin muzu düşürür) · Canavar (eli kalbinde): "İnsanın yüzüne söylenir mi bu?"
+**S4 Niye geldiler (≈35 sn).** Canavar yatağa çöker, mendil. "Sen gidince dükkâna biz baktık kızım." Montaj: müşteriyi ürün gibi kaldırıp okutur (BİP) · güvercin terazide 0,450 · cüce rafta etiketli · telefonda ağlamaklı: "KDV mi? O da mı bizden?" · kapıda çantalı gölge, bütün canavarlar tezgâh altında: "Maliye!"
+- Ece: "Yeseydin." · Canavar: "Onu yemek olmaz. Faizi var." (Ece ilk kez güler.)
+- Canavar: "Sonra depodaki uyandı." (B19 gözleri) · "Kızım... bize de bi yatak yazdırsan?" · Ece: "Otel mi burası abi?" · Canavar: "Psikolojimiz bozuldu."
+**S5 Doktor (≈50 sn).** Koridorda ayak sesi. Herkes donar; cüceler heykel, canavar katlanıp yorgan örtülü koltuk olur, güvercin abajur. Kapı açılır **(sessizce)**. Dr. Meriç, güler yüzlü.
+- Meriç: "Uyumadın mı Ece?" Koltuğa (canavarın dizine) oturur. "Koltuk sıcakmış." · Ece: "Demin kalktılar." · Meriç (cücelere): "Bahçedekiler niye burada?" · Ece: "Üşümüşler."
+- Meriç: "İyi haberim var. Taburcu oldun." · Ece: "Harbi mi?!" · Meriç: "Annen seni almaya geldi."
+- Ece'nin gülümsemesi yüzünde kalır. "Meriç Bey... siz gelirken kapı bip demedi." · Meriç gülümser. Çok uzun. Kırpmaz. · "Annen bekliyor Ece." (ses ikileşir; gülümseme yüzünden taşar) · Koltuk ayağa kalkar. Canavar: "Kaç kızım!"
+**S6 Kaçış (≈20 sn).** Canavar Ece'yi koltuk altına almış koşar; cüceler, güvercin; arkada beyaz önlüklü şey tavandan dört ayak. Işıklar arkadan söner. İlaç odasının altından turuncu neon; dalarlar. Kapı kapanır. Ece yalnızdır.
+**S7 Market (≈45 sn).** Eski çizim: kontur, düz renk, hardal kazak. Ece ellerine bakar: "Burası hep böyle miydi?" Kasada annesi. "Hoş geldin kızım." · "Çay koydum. Otur." · "Burada sabah olmuyor. Kimse de ölmüyor."
+- Ece yaklaşır, elini tutar: "Elin buz gibi." · Anne: "Isıtırsın." · Ece'nin eli kasiyer alışkanlığıyla okuyucuya gider, annesine tutar. Tık. Hiçbir şey. Bir daha. Hiçbir şey. · Ece: "...Bip demedi." · Anne (gülümsemesi bozulmadan): "Ne dedin yavrum?" · Ece: "Benim annem öldü." 
+- Konturlar yüzünden tel tel soyulur; altından yeni ışıklı, gerçek hâli: hırka çene gibi açılır, düğmeler diş. Raflar arası kovalamaca.
+**S8 Terlik (≈35 sn).** Ece köşede; ağız kapanırken ŞLAK. Kapıda tek ayağı çıplak anne: "Çek o pis ağzını kızımın üstünden, hıyar herif!" · Ece'nin elindeki okuyucu ona döner: **BİP.** · Ece: "...Hoş geldin anne." · Anne: "Hoş bulduk kızım. Kim bu dallama?" Öteki terlik. Cüceler hücum, güvercin dalış, Canavar kol sıvar: "Affedersiniz." (yumruk). Şey depoya tıkılır, kapı zorlanır.
+**S9 200 lira (≈25 sn).** Canavar: "Bu kapıyı ancak dükkânın sahibi kapatır." · Ece: "Kaça?" (cüceler fısıldaşır) · Ece buruşuk iki yüzlüğü çıkarır: "Param bu kadar." · Canavar banknotları düzeltir, Ece'ye bakar: "Bu... çok para." Fiş. Kepenk iner. KAPALI.
+**S10 Veda (≈22 sn).** Ece: "Sen gerçek misin?" · Anne: "Okuttun ya kızım. Bip dedi." · Ece: "Gitme." · Anne: "Sabah oldu. Terliğimin tekini bul da üşütme ayağını."
+**S11 Sabah (≈30 sn).** BİP: gerçek Meriç. "Günaydın Ece." · Ece: "Meriç Bey... benim annem öldü." Kalem durur; Ece ilk kez ağlar. Meriç'in gözü aşağı iner: Ece'nin tek ayağında, büyük gelen bir ev terliği. BİP: Sabri, tıraşlı, poğaça. "Geldim kızım." · "Hoş geldin baba."
+**S12 Kayıt (≈40 sn).** 03:00, Meriç nöbette, dünün kaydı. Ece boş odaya konuşuyor (Meriç üzülerek not alır). 03:07: ekrandaki kapı açılır, içeri **Meriç** girer. Gerçek Meriç: "Ben... evdeydim." Ekrandaki Meriç başını kaldırıp kameraya gülümser. Arkasındaki kapı açılır; bip demez. Meriç (dönmeden, ağzından kaçar): "...Hoş geldiniz?" · "Hoş bulduk doktor bey." · uzun parmaklar turuncu önlük uzatır, yakada MERİÇ · "Eleman arıyoruz da." Siyah. Ding-dong: eski çizim market, kasada önlüklü Meriç; canavar tezgâha meyve suyu koyar. Meriç okutur: bip. Kameraya bakar. SON.
 
 ## İlkeler
-- Hastalık, hastalar ve Mert'in ölümü şaka değildir; Mert yalnız, S3'te bir cücenin üstündeki lacivert hırkayla sessizce anılır. Şaka yaratıklardan, ziyaret ve esnaf kültüründen gelir. Korku anında şaka yok; şaka korkunun hemen ardından tek vuruş.
-- İlk kez izleyen de anlar: her sahne kendi bilgisini verir. Kan yok, marka yok, anime efekti yok, 3D yok.
-- Sesler: Ece Nazlı · Canavar Cavit (B8/B10 sunucu sesi) · Anne aynı ses · Meriç Emre · Sabri Nihat. Hepsi `eleven_v4`, tek çekim.
+Hastalık, hastalar, Mert'in ölümü şaka değil. Şaka ziyaret/esnaf/anne kültüründen gelir. Korku anında şaka yok; şaka korkudan sonra tek vuruş. İlk kez izleyen de anlar. Kan, marka, 3D, anime efekti yok. Lider cüce (B19'da içeri çekildi) yok; üç sıradan bahçe cücesi, Almanca yok.
+Sesler `eleven_v4`, tek çekim: Ece Nazlı · Canavar Cavit · Anne aynı ses · Meriç Emre · Sabri Nihat.

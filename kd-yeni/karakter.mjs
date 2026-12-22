@@ -2,8 +2,8 @@
 import {R,part,cizgi,boya,blob,simet,elips,kutu,serit,egri,egri3,uzuv,grup,isin,Path2D,PathOp,lerp,clamp,noise,hash,yay,katman,ile,derin} from './motor.mjs';
 import {bas,NOTR,kirp,izd} from './yuz.mjs';
 import {el} from './el.mjs';
-const kol=(o,h,a,b,yon,r,renk,e={})=>{const u=uzuv(o,h,a,b,yon);part(serit(u.pts,typeof r=='function'?r:v=>lerp(r[0],r[1],v)),renk,{r:r[0]*.8||40,dus:14,...e});return u};
-const elCiz=(u,h,uz,renk,yan,o={})=>{const a=(h?.a??0)+(h?.mutlak?0:u.aci);el(u.el[0],u.el[1],a,uz,h?.p||'rahat',renk,{ayna:(h?.ters?-1:1)*yan>0,...o})};
+export const kol=(o,h,a,b,yon,r,renk,e={})=>{const u=uzuv(o,h,a,b,yon);part(serit(u.pts,typeof r=='function'?r:v=>lerp(r[0],r[1],v)),renk,{r:r[0]*.8||40,dus:14,...e});return u};
+export const elCiz=(u,h,uz,renk,yan,o={})=>{const a=(h?.a??0)+(h?.mutlak?0:u.aci);el(u.el[0],u.el[1],a,uz,h?.p||'rahat',renk,{ayna:(h?.ters?-1:1)*yan>0,...o})};
 export const KAR={};
 // ───────────────────────────────── GÖBEKLİ
 const G=KAR.gobek={boy:850,omuz:-640,rx:128,ry:122,ten:'#f0b592',basY:-690,
@@ -134,10 +134,10 @@ const ORGU=(q,t)=>{const v=Math.sin(t*9)*(q.orguHiz??1),a=q.elL,b=q.elR,mx=(a[0]
  for(const d of[-1,1]){const h=d<0?a:b;const uc=[mx-d*62,my-58+v*d*5];part(serit([[h[0]+d*34,h[1]+34-v*d*3],uc],[4.6,3]),'#f3dba6',{r:4,dus:6});part(elips(h[0]+d*34,h[1]+34-v*d*3,8),'#d3182c',{r:6})}
 };
 // ───────── varsayılan pozlar + yaşam (nefes, kırpma, göz sıçraması, ikincil hareket)
-const VAR={gobek:{ayL:[-122,0],ayR:[122,0],elL:[-262,-240],elR:[262,-240]},kurye:{ayL:[-84,0],ayR:[84,0],elL:[-246,-400],elR:[246,-400]},kiz:{ayL:[-56,0],ayR:[56,0],elL:[-150,-365],elR:[150,-365]},teyze:{elL:[-52,-300],elR:[52,-300]}};
+export const VAR={gobek:{ayL:[-122,0],ayR:[122,0],elL:[-262,-240],elR:[262,-240]},kurye:{ayL:[-84,0],ayR:[84,0],elL:[-246,-400],elR:[246,-400]},kiz:{ayL:[-56,0],ayR:[56,0],elL:[-150,-365],elR:[150,-365]},teyze:{elL:[-52,-300],elR:[52,-300]}};
 export const duruş=(k,p={})=>derin({x:0,y:0,s:1,lean:0,sq:0,roll:0,yaw:0,pitch:0,basX:0,basDy:0,govYaw:0,...NOTR,...VAR[k]},p);
 // f(t) → poz. Göz önce, baş sonra, gövde ve kollar en son (gecikmeler otomatik)
-export const ciz=(k,f,t,o={})=>{const T=o.tohum??({gobek:1,kurye:2,kiz:3,teyze:4}[k]),D=duruş(k),al=u=>derin(D,f(u));
+export const ciz=(k,f,t,o={})=>{const T=o.tohum??({gobek:1,kurye:2,kiz:3,teyze:4}[k]??o.no??7),D=duruş(k),al=u=>derin(D,f(u));
  const a=al(t),g=al(t+.07),kk=al(t-.06),q={...a};q.goz={...g.goz};
  for(const f2 of['elL','elR'])q[f2]=[kk[f2][0],kk[f2][1]];q.lean=al(t-.03).lean;
  const can=o.can??1,n=Math.sin(t*2.1+T*2);q.nefes=n*can;q.roll+=noise(t*.45,T)*.022*can;q.yaw+=noise(t*.35,T+5)*.05*can;q.basDy+=n*2.5*can;

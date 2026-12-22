@@ -65,6 +65,7 @@ export const part=(p,renk,o={})=>{const c=R.ctx,L=R.isik;
  if(R.mod=='eskiz'){c.save();c.strokeStyle=R.kalem||'#3a3550';c.lineWidth=o.ince?2:3.2;c.lineJoin='round';const j=Math.floor(R.t*9);
   c.fillStyle=R.kagit||'rgba(240,234,224,.0)';if(R.kagit)c.fill(p);
   for(let i=0;i<2;i++){c.globalAlpha=(R.eskizA??1)*(i?.4:.9);c.save();c.translate((hash(j+i*9)-.5)*4,(hash(j+3+i*7)-.5)*4);c.stroke(p);c.restore()}c.restore();return}
+ if(R.mod=='eski'){c.fillStyle=renk;c.fill(p);if(o.ust&&!o.isikUst){c.save();c.clip(p);o.ust(c);c.restore()}c.strokeStyle=R.kontur||'#1c1a22';c.lineJoin='round';c.lineWidth=(o.ince?3:6.5)/olcek(c);c.stroke(p);return}
  const z=olcek(c),b=p.getBounds(),r=o.r||Math.min(b[2]-b[0],b[3]-b[1])*.5;
  if(o.dus){c.save();c.globalCompositeOperation='source-atop';c.shadowColor=`rgba(${o.dusR||L.golge},${o.dusA??.5})`;c.shadowOffsetX=-L.yon[0]*o.dus*z;c.shadowOffsetY=(-L.yon[1]*o.dus)*z;c.shadowBlur=o.dus*1.6*z;c.fillStyle=renk;c.fill(p);c.restore()}
  c.fillStyle=renk;c.fill(p);
@@ -83,4 +84,4 @@ export const boya=(p,renk,a=1,op)=>{const c=R.ctx;if(R.mod=='eskiz')return;c.sav
 export const grup=(x,y,rot,sx,sy,f)=>{const c=R.ctx;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.scale(sx,sy??sx);f(c);c.restore()};
 export const katman=(w=W,h=H)=>{const k=createCanvas(w,h);return [k,k.getContext('2d')]};
 export const ile=(ctx,f)=>{const e=R.ctx;R.ctx=ctx;f(ctx);R.ctx=e};
-export const isin=(x,y,r,renk,a=1,op='screen',ry)=>{const c=R.ctx;c.save();c.globalCompositeOperation=op;c.globalAlpha=a;c.translate(x,y);if(ry)c.scale(1,ry/r);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${renk},1)`);g.addColorStop(.35,`rgba(${renk},.45)`);g.addColorStop(1,`rgba(${renk},0)`);c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};
+export const isin=(x,y,r,renk,a=1,op='screen',ry)=>{const c=R.ctx;if(R.mod=='eski')return;c.save();c.globalCompositeOperation=op;c.globalAlpha=a;c.translate(x,y);if(ry)c.scale(1,ry/r);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${renk},1)`);g.addColorStop(.35,`rgba(${renk},.45)`);g.addColorStop(1,`rgba(${renk},0)`);c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};

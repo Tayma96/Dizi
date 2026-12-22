@@ -1,0 +1,1 @@
+export const loadFont=()=>({fontFamily:'Barlow'});export default {};export const noise2D=()=>0,noise3D=()=>0;

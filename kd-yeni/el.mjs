@@ -17,11 +17,11 @@ export const el=(x,y,aci,uz,poz,renk,o={})=>{const c=R.ctx,P=typeof poz=='string
  const arka=P[0]>.7&&P[3]>.7;
  // tek silüet: gölge parça parça değil bütüne düşer
  const tum=new Path2D();tum.addPath(avuc);G.forEach(g=>tum.op(g.yol,PathOp.Union));tum.op(bas,PathOp.Union);
- part(tum,renk,opt);
+ part(tum,renk,opt);const knt=y=>{if(o.kontur){c.save();c.strokeStyle=o.kontur;c.lineWidth=(o.konturW||4)/s;c.lineJoin='round';c.stroke(y);c.restore()}};knt(tum);
  // parmak araları, eklem kıvrımları, başparmak önde
  const cz=o.cizgi||'rgba(120,50,50,.55)';
  for(let i=1;i<4;i++){const a=G[i-1].ps,b=G[i].ps;const m=a.map((q,j)=>[(q[0]+b[Math.min(j,b.length-1)][0])/2,(q[1]+b[Math.min(j,b.length-1)][1])/2]).slice(0,P[i]>.6?11:9-Math.round(P[5]*7));if(m.length>2)cizgi(m,cz,2)}
  cizgi(egri3([10,-1],[24,-1],[30,-12],[26,-21],10),cz,1.8,{a:.6});
- if(P[4]<.7){part(bas,renk,{r:9*kal,g:.7,dus:3,dusA:.35})}
+ if(P[4]<.7){part(bas,renk,{r:9*kal,g:.7,dus:3,dusA:.35});knt(bas)}
  if(o.tirnak){const uc=(ps,w)=>{const a=ps[ps.length-1],b=ps[ps.length-3],an=Math.atan2(a[1]-b[1],a[0]-b[0]);c.save();c.translate(a[0],a[1]);c.rotate(an);c.fillStyle=o.tirnak;c.beginPath();c.ellipse(1,0,w*1.15,w*.72,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(1,-w*.25,w*.7,w*.18,0,0,7);c.fill();c.restore()};if(R.mod!='eskiz')G.forEach((g,i)=>{if(P[i]<.6)uc(g.ps,5.4*kal)})}
  c.restore()};

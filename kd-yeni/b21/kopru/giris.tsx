@@ -1,0 +1,14 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Character } from "../../../dizi-studio/src/studio/rig/Character";
+import { castById } from "../../../dizi-studio/src/studio/cast";
+import { Yaratik } from "../../../dizi-studio/src/studio/engine/Inserts19";
+import { Cuce } from "../../../dizi-studio/src/studio/engine/cuce724";
+import { Guvercin } from "../../../dizi-studio/src/studio/engine/guvercin724";
+const kare = (k: number) => { (globalThis as any).__KARE = k; };
+export const oyuncu = castById;
+export const karakterSvg = (id: string, pose: any, k: number, flip = false, ek: any = {}) => { kare(k); return renderToStaticMarkup(<Character look={{ ...castById(id), ...ek }} pose={pose} size={1000} flip={flip} />); };
+export const yaratikSvg = (p: any, k: number, kutu = [-2.6, -4.2, 5.2, 4.6]) => { kare(k); return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" viewBox={kutu.join(" ")}><Yaratik {...p} /></svg>); };
+export const parcaSvg = (C: any, p: any, k: number, kutu: number[]) => { kare(k); return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" viewBox={kutu.join(" ")}><C {...p} /></svg>); };
+export const cuceSvg = (p: any, k: number) => parcaSvg(Cuce, p, k, [-200, -400, 400, 420]);
+export const guvercinSvg = (p: any, k: number) => parcaSvg(Guvercin, p, k, [-300, -400, 600, 500]);
