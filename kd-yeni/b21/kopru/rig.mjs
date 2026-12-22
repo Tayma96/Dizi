@@ -4535,7 +4535,7 @@ var Character = ({ look, pose = {}, size = 1e3, style, flip }) => {
     vis = opts[Math.floor(random2(`t-${seed}-${Math.floor(frame / 3)}`) * opts.length)];
   }
   const yk = pose.yutkun !== void 0 && pose.yutkun > 0 && pose.yutkun < 1 ? Math.sin(Math.PI * pose.yutkun) : 0;
-  const amp = emo === "dehset" ? 1.45 : emo === "dehsetGercek" ? 1.3 : emo === "ofkeli" || emo === "korkmus" || emo === "sok" ? 1.25 : emo === "uzgun" || emo === "yorgun" ? 0.8 : 1;
+  const amp = (pose.agizAmp ?? 1) * (emo === "dehset" ? 1.45 : emo === "dehsetGercek" ? 1.3 : emo === "ofkeli" || emo === "korkmus" || emo === "sok" ? 1.25 : emo === "uzgun" || emo === "yorgun" ? 0.8 : 1);
   const browColor = look.kasRenk ? look.kasRenk : look.yakisikli ? look.hair.shade : look.age === "old" && !["hijab"].includes(look.hair.style) ? "#7d746c" : look.hair.style === "hijab" ? "#4a3428" : look.hair.color;
   const g = GESTURES[pose.gesture ?? "rest"] ?? GESTURES.rest;
   const armL = { ...g.L, ...pose.armL ?? {} };

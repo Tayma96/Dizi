@@ -455,6 +455,8 @@ export type Pose = {
   /** Lip sync: viseme cues (seconds) starting at frame `from` of the current sequence */
   /** t: konuşmanın başından beri geçen süre (sn). Verilirse `from` yerine kullanılır (bölünmüş/zaman eğrili sahnelerde kare sayacı hikâye zamanıyla eşleşmez). */
   speech?: { cues: MouthCue[]; from: number; t?: number };
+  /** B21 (GENEL, isteğe bağlı): ses zarfına göre ağız açıklığı çarpanı (1 = eskisi gibi) */
+  agizAmp?: number;
   /** Random mouth flaps when no cues are available */
   talk?: [number, number][];
   tears?: number;
