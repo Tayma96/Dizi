@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Kırmızı Düğme · yeni film sesi: müzik ve efektlerin çoğu burada sentezlenir (ücretsiz, bize ait).
-import numpy as np,subprocess,sys,os
+import numpy as np,subprocess,sys,os,json
 from scipy.signal import fftconvolve,butter,sosfilt
-SR=48000;D=61.45;N=int(D*SR);rg=np.random.default_rng(7)
-K=os.path.dirname(os.path.abspath(__file__));P=K+'/../dizi-studio/public/'
+K=os.path.dirname(os.path.abspath(__file__))
+ZM=json.loads(subprocess.run(['node','-e',"import('./bolum.mjs').then(m=>console.log(JSON.stringify(m.ZAMAN)))"],cwd=K,capture_output=True,text=True,check=True).stdout) # süreler tek yerden: bolum.mjs
+SR=48000;D=ZM['D'];N=int(D*SR);rg=np.random.default_rng(7);P=K+'/../dizi-studio/public/'
 def yukle(f):
     r=subprocess.run(['ffmpeg','-v','error','-i',P+f,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).astype(float)
 def bp(x,lo=None,hi=None,o=2):
@@ -85,68 +86,66 @@ def hopp(t0,d,v=1): # höpürdetme
 def aah(d,f=128,v=1,h=700):
     t=T(d);p=f*(1.12-.26*t/d);ph=np.cumsum(p)/SR;x=2*(ph%1)-1+gur(d)*.18;return zar((bp(x,h*.8,h*1.2,2)+.7*bp(x,1050,1400,2)+.25*bp(x,None,300))*v,.08,.3)
 # ═ zaman çizelgesi (bölüm.mjs ile birebir)
-S=dict(A1=0,A2=2.5,A3=5.1,A4=8.7,A5=10.6,A6=12.7,BAS=14.45,B1=15.95,B2=18.95,B3=21.75,B4=22.5,B5=23.45,B6=27.65,B7=28.5,C1=30.25,C2=32.15,C3=34.85,C4=36.95,C5=37.95,C6=42.35,C7=43.35,D1=47.95,D2=50.45,D3=52.85,D4=55.45,SON=59.75)
+S=dict(ZM['S']);S['BAS']=S['BASLIK']
+def Z(c,u): # çekim içi an (esnetilmiş) → film zamanı
+    W=ZM['esnet'].get({'BAS':'BASLIK'}.get(c,c));return S[c]+(float(np.interp(u,[a for a,_ in W],[b for _,b in W])) if W else u)
 E=lambda f:yukle('ses/efekt/'+f+'.mp3')
+el=lambda f,g:(lambda x:zar(x/(np.abs(x).max()+1e-9)*g,.005,.05))(yukle('../../kd-yeni/ses/'+f+'.mp3'))
 # oda tonu
-rt=bp(gur(D),40,240)*.022+bp(gur(D),2000,5000)*.0016;rt[int(59.68*SR):]=0;am.ekle(0,rt)
+rt=bp(gur(D),40,240)*.022+bp(gur(D),2000,5000)*.0016;rt[int((S['SON']-.07)*SR):]=0;am.ekle(0,rt)
 # A1
 fx.ekle(0,flap(1,.6),.5);cevir(fx,0,4,.32)
-for i in range(4):fx.ekle(.35+i*.48,kalp(.5+.14*i))
-fx.ekle(.7,yukselis(1.42,.55));fx.ekle(2.12,klank(1.25))
+for i in range(4):fx.ekle(.3+i*.56,kalp(.5+.14*i))
+fx.ekle(1.2,yukselis(1.35,.5));fx.ekle(Z('A1',2.12),klank(1.25))
 # A2
-fx.ekle(2.5,klank(.7));fx.ekle(2.8,tis(.6,.35));fx.ekle(2.86,surgu(.6,.8),1,-.4);fx.ekle(3.3,surgu(.55,.5),1,-.4);fx.ekle(3.98,cin(1976,1.8,.4),1,-.4)
+A2=S['A2'];fx.ekle(A2,klank(.7));fx.ekle(A2+.3,tis(.6,.35));fx.ekle(A2+.36,surgu(.6,.8),1,-.4);fx.ekle(A2+.8,surgu(.55,.5),1,-.4);fx.ekle(A2+1.3,cin(1976,1.8,.4),1,-.4)
 # A3
-fx.ekle(S['A3']+1.42,hopp(0,.85,.55));fx.ekle(S['A3']+2.5,aah(.95,120,.3));fx.ekle(S['A3']+1.5,whoosh(1.7,.3,1800,260))
-for i in range(26):fx.ekle(S['A3']+1.55+i*.06,kutu(96-i*.9,.35,.10),.5,rg.random()-.5)
+fx.ekle(Z('A3',1.42),el('fx_hop',.6));fx.ekle(Z('A3',1.5),whoosh(1.7,.3,1800,260))
+for i in range(26):fx.ekle(Z('A3',1.55)+i*.06,kutu(96-i*.9,.35,.10),.5,rg.random()-.5)
 # A4-A6
-g=E('b5_irkilme');fx.ekle(S['A4']+.45,g,.55,.3)
-fx.ekle(S['A5']+1.36,klank(.55));fx.ekle(S['A5']+1.36,sub(60,30,1.4,.9,2.4));fx.ekle(S['A5']+1.6,aah(.5,250,.3,820))
+g=E('b5_irkilme');fx.ekle(Z('A4',.45),g,.55,.3)
+fx.ekle(Z('A5',1.36),klank(.55));fx.ekle(Z('A5',1.36),sub(60,30,1.4,.9,2.4))
 def pano(t,v,a,b=.72):
     cevir(fx,t,len(v),.42)
     if a:fx.ekle(t+b,sub(110,42,.9,.75,5));cevir(fx,t+b,len(a),.5)
 pano(S['A6'],'CAY','RENK')
-cevir(fx,S['BAS'],7,.5);fx.ekle(S['BAS']+1.32,klank(.8))
+cevir(fx,S['BAS'],7,.5);fx.ekle(Z('BAS',1.32),klank(.8))
 # B
-fx.ekle(S['B2']+2.36,whoosh(.45,.6));fx.ekle(S['B3']+.13,klank(1.35));y=E('b13p3_yumruk');fx.ekle(S['B3']+.11,y,.7)
-cevir(fx,S['B4'],7,.42);fx.ekle(S['B4']+.2,tis(.5,.3));fx.ekle(S['B4']+.62,cin(1568,1.2,.3))
-fx.ekle(S['B5']+.38,whoosh(.42,.5,500,2400)) # derin nefes
-fx.ekle(S['B5']+2.55,flap(1,.5),.5);t=T(1.5);fx.ekle(S['B5']+.95,zar(np.sin(6.283*6200*t)*.012+np.sin(6.283*50*t)*.02,.2,.4)) # sessizlik: yalnız kulak çınlaması
-fx.ekle(S['B5']+3.4,sub(70,28,1.8,1.2,2));mm=aah(.75,165,.8,320);fx.ekle(S['B5']+3.5,bp(mm,None,420),.8)
-fx.ekle(S['B6']+.0,sub(110,42,.9,.75,5));cevir(fx,S['B6']+.05,6,.5)
-fx.ekle(S['B7']+.2,g,.35,.5);fx.ekle(S['B7']+.64,tis(.5,.95,900,7000),1,-.2);fx.ekle(S['B7']+.64,bp(gur(.12),200,1400)*np.exp(-T(.12)*30)*.9,1,-.2)
-for i in range(16):fx.ekle(S['B7']+.95+rg.random()*.7,cin(900+rg.random()*900,.08,.10),1,rg.random())
+fx.ekle(Z('B2',2.36),whoosh(.45,.6));fx.ekle(Z('B3',.13),klank(1.35));y=E('b13p3_yumruk');fx.ekle(Z('B3',.11),y,.7)
+cevir(fx,S['B4'],7,.42);fx.ekle(Z('B4',.2),tis(.5,.3));fx.ekle(Z('B4',.62),cin(1568,1.2,.3))
+fx.ekle(Z('B5',.38),whoosh(.42,.2,500,2400)) # derin nefes
+fx.ekle(Z('B5',2.55),flap(1,.5),.5);t=T(1.5);fx.ekle(Z('B5',.95),zar(np.sin(6.283*6200*t)*.012+np.sin(6.283*50*t)*.02,.2,.4)) # sessizlik: yalnız kulak çınlaması
+fx.ekle(Z('B5',3.4),sub(70,28,1.8,1.2,2));
+fx.ekle(Z('B6',.0),sub(110,42,.9,.75,5));cevir(fx,Z('B6',.05),6,.5)
+fx.ekle(Z('B7',.2),g,.35,.5);fx.ekle(Z('B7',.6),el('fx_puskur',.8),1,-.2);fx.ekle(Z('B7',.64),tis(.4,.5,900,7000),1,-.2);fx.ekle(Z('B7',.64),bp(gur(.12),200,1400)*np.exp(-T(.12)*30)*.9,1,-.2)
+for i in range(16):fx.ekle(Z('B7',.95)+rg.random()*.7,cin(900+rg.random()*900,.08,.10),1,rg.random())
 # C: telefon titreşimi + zil (zilin ezgisi filmin teması)
 TEMA=[69,74,77,76,74,69,70,74,79,77,76,73]
 def zil(t0,n,g):
     for k in range(n):
         d=.62;t=T(d);v=zar((np.sign(np.sin(6.283*150*t))*.25+np.sin(6.283*75*t)*.5)*.5,.01,.03);fx.ekle(t0+k,bp(v,90,900),g*.5)
         for j in range(6):fx.ekle(t0+k+j*.105,bp(kutu(TEMA[(j+k*3)%12]+12,.4,.8),500,6500),g*.6)
-zil(S['C1'],2,.75);zil(S['C2'],3,.55);zil(S['C3'],2,.95)
-for i in range(7):fx.ekle(S['C2']+.2+i*.62,kalp(.35+.05*i))
-fx.ekle(S['C3']+.75,yukselis(.87,.4));fx.ekle(S['C3']+1.62,klank(1))
+zil(S['C1'],1,.75);zil(S['C1']+1,1,.6);zil(S['C2']+.6,2,.3);zil(S['C3']+.05,1,.95);zil(S['C3']+1.05,1,.5)
+for i in range(7):fx.ekle(Z('C2',.2)+i*.62,kalp(.35+.05*i))
+fx.ekle(Z('C3',.75),yukselis(.87,.4));fx.ekle(Z('C3',1.62),klank(1))
 cevir(fx,S['C4'],5,.42)
-# anne: telefondan boğuk, sözsüz mırıltı
-def anne(t0,hece,f=215,g=.5):
-    tt=t0
-    for d,p,h in hece:fx.ekle(tt,bp(aah(d,f*p,.9,h),500,2600),g,.05);tt+=d*.86
-fx.ekle(S['C5']+.05,cin(1318,.5,.25));fx.ekle(S['C5']+.18,cin(1760,.6,.25))
-anne(S['C5']+.45,[(.2,1.25,650),(.26,1.45,820)]);anne(S['C5']+1.05,[(.17,1.1,600),(.2,1.2,760),(.24,1.0,520)])
-anne(S['C5']+2.62,[(.24,1.05,640),(.34,1.5,800)],g=.6);anne(S['C5']+3.3,[(.3,1.35,560)],g=.55)
-fx.ekle(S['C5']+1.8,whoosh(.35,.3));
-for i in range(3):fx.ekle(S['C5']+3.76+i*.2,zar(np.sin(6.283*480*T(.13)),.005,.01)*.13)
-fx.ekle(S['C6'],sub(110,34,1.6,1,3));cevir(fx,S['C6']+.05,3,.55)
+fx.ekle(Z('C5',.05),cin(1318,.5,.25));fx.ekle(Z('C5',.18),cin(1760,.6,.25))
+fx.ekle(Z('C5',1.8),whoosh(.35,.3));
+for i in range(3):fx.ekle(Z('C5',3.76)+i*.17,zar(np.sin(6.283*480*T(.13)),.005,.01)*.13)
+fx.ekle(S['C6'],sub(110,34,1.6,1,3));cevir(fx,Z('C6',.05),3,.55)
 # boya dökülmesi
-for i in range(70):u=i/70;fx.ekle(S['C7']+.4+u*1.55+rg.random()*.04,kutu(92-u*26+rg.integers(-4,5),.3,.12),.55,rg.random()*1.2-.6)
-fx.ekle(S['C7']+.35,whoosh(1.7,.35,3000,400))
+for i in range(70):u=i/70;fx.ekle(Z('C7',.4)+u*1.55+rg.random()*.04,kutu(92-u*26+rg.integers(-4,5),.3,.12),.55,rg.random()*1.2-.6)
+fx.ekle(Z('C7',.35),whoosh(1.7,.35,3000,400));fx.ekle(Z('C7',.4),el('fx_boya',.7)[:int(2.1*SR)],.8)
 # silgi: 15 gidiş-geliş, ekrandaki hızla
 for k in range(15):
-    d=1.25/15;t=T(d);x=bp(gur(d),900+500*(k%2),5200)*np.sin(np.pi*t/d)**.7;fx.ekle(S['C7']+2.75+k*d,x,.55,.35 if k%2 else -.35)
+    d=1.25/15;t=T(d);x=bp(gur(d),900+500*(k%2),5200)*np.sin(np.pi*t/d)**.7;fx.ekle(Z('C7',2.75)+k*d,x,.55,.35 if k%2 else -.35)
+fx.ekle(Z('C7',2.7),el('fx_silgi',.6)[:int(1.35*SR)],.7)
 for t0,v in((3.31,1),(3.55,.45),(3.72,.2)):fx.ekle(S['C7']+t0,(bp(gur(.16),500,5200)*np.exp(-T(.16)*46)+.5*sub(190,120,.16,1,20))*v,.95,.2)
 # D: örgü şişleri; tek ses
-for i in range(7):fx.ekle(S['D1']+.15+i*.349,(np.sin(6.283*(2350 if i%2 else 2050)*T(.07))*np.exp(-T(.07)*85)+bp(gur(.07),2500)*np.exp(-T(.07)*160)*.3),.24,.45)
-fx.ekle(S['D2']+.45,whoosh(.3,.25));fx.ekle(S['D2']+.72,cin(1200,.12,.3))
+for i in range(7):fx.ekle(Z('D1',.15)+i*.349,(np.sin(6.283*(2350 if i%2 else 2050)*T(.07))*np.exp(-T(.07)*85)+bp(gur(.07),2500)*np.exp(-T(.07)*160)*.3),.24,.45)
+fx.ekle(Z('D2',.45),whoosh(.3,.25));fx.ekle(Z('D2',.72),cin(1200,.12,.3))
 for a in(1.15,1.62,2.22):fx.ekle(S['D3']+a,zar(np.sin(6.283*880*T(.12))+.4*np.sin(6.283*1760*T(.12)),.004,.03)*.16)
-fx.ekle(S['D3']+.3,yukselis(2.3,.8))
+fx.ekle(Z('D3',.3),yukselis(2.3,.8))
 for i,a in enumerate((0,.32,.62)):fx.ekle(S['D4']+a,patlak(.95+.2*i),1,(-.5,.5,0)[i])
 q=S['D4']+.95
 fx.ekle(q-.02,klank(.4));cevir(fx,q+.35,4,.5);cevir(fx,q+.6,5,.55)
@@ -166,19 +165,19 @@ def vals(t0,ol,bpm=138,mel=1,bas_=1,tr=0,g=1,cal=kutu):
         if mel:
             for k,m in enumerate(M[o%8]):
                 if m:mu.ekle(tt+k*v+rg.random()*.01,cal(m+tr+(0 if mel==1 else 12),1.6,.8),g*.5,.15)
-vals(2.55,5);  # A2-A3: neşeli, renk çekilirken bant yavaşlar (aşağıda)
+vals(S['A2']+.05,6);  # A2-A3: neşeli, renk çekilirken bant yavaşlar (aşağıda)
 mu.ekle(S['A4'],yayli((62,63,69),3.3,.35,.5,.3,1900,9))
 for m in(38,50,57,62):mu.ekle(S['BAS'],yayli((m,),1.35,.55,.01,.25,2200))
 for k,m in enumerate((74,77,81,86)):mu.ekle(S['BAS']+k*.14,kutu(m,1.6,.8),.7)
 vals(S['B1'],3,132,1,1,0,.62);vals(S['B1']+3*3*60/132,2,146,2,1,0,.8)
-mu.ekle(S['B2']+1.2,yayli((50,57,62,65),1.65,.5,.8,.02,2600,12))
-mu.ekle(S['B4'],pizz(50,.9),.6);mu.ekle(S['B4']+.45,pizz(57,.9),.5)
+mu.ekle(Z('B2',1.2),yayli((50,57,62,65),1.65,.5,.8,.02,2600,12))
+mu.ekle(S['B4'],pizz(50,.9),.6);mu.ekle(Z('B4',.45),pizz(57,.9),.5)
 mu.ekle(S['B5'],yayli((57,61,64,69),.93,.4,.3,.01,2600,14)) # nefes → kesilir: sessizlik
-mu.ekle(S['B5']+3.4,yayli((38,39,50,56,57),1.7,.75,.01,.7,1700,11))
-for i,m in enumerate((62,61,58,57,50)):mu.ekle(S['B7']+.95+i*.13,pizz(m,.6,.9),.6)
+mu.ekle(Z('B5',3.4),yayli((38,39,50,56,57),1.7,.75,.01,.7,1700,11))
+for i,m in enumerate((62,61,58,57,50)):mu.ekle(Z('B7',.95)+i*.13,pizz(m,.6,.9),.6)
 # C: duygu
-for i,(a,d) in enumerate((((50,57,62,65),2.2),((46,58,62,65),2.3),((41,57,60,65),2.2))):mu.ekle(S['C1']+.2+i*2.1,yayli(a,d+.5,.42,.9,.9,1100))
-mu.ekle(S['C5']+.2,yayli((46,53,58,62,65),2.0,.45,.6,.6,1300));mu.ekle(S['C5']+1.75,yayli((45,52,57,58,64),2.5,.45,.6,.5,1300,7))
+for i,(a,d) in enumerate((((50,57,62,65),2.2),((46,58,62,65),2.3),((41,57,60,65),2.2))):mu.ekle(Z('C1',.2)+i*2.1,yayli(a,d+.5,.42,.9,.9,1100))
+mu.ekle(Z('C5',.2),yayli((46,53,58,62,65),2.7,.45,.6,.6,1300));mu.ekle(Z('C5',1.75),yayli((45,52,57,58,64),2.6,.45,.6,.05,1300,7))
 for t0,m in((0,69),(.42,74),(.84,77),(1.3,76),(1.75,74),(2.2,69),(2.75,70),(3.3,74),(3.95,79)):mu.ekle(S['C7']+t0,kutu(m,2.6,.95),.75*(1-t0*.08),-.1)
 mu.ekle(S['C7'],yayli((38,45,53),3.9,.4,.8,1.2,700))
 vals(S['D3'],2,120,2,0,-2,.8);mu.ekle(S['D3'],yayli((36,43,48,51),2.6,.6,1.6,.01,1100,6))
@@ -188,20 +187,26 @@ def bant(m,t0,t1,son=.42): # bant yavaşlaması: hız 1 → son, sonra sus
 A3=S['A3'];bant(m,A3+1.45,A3+3.4);m[int((A3+3.4)*SR):int(S['A4']*SR)]*=0
 def kes(m,t0,t1,f=.012):
     i,j,k=int(t0*SR),int(t1*SR),int(f*SR);e=np.ones(len(m));e[i:j]=0;e[i-k:i]=np.linspace(1,0,k);m*=e[:,None]
-kes(m,S['B3']+.11,S['B4']);kes(m,S['B5']+.95,S['B5']+3.39);kes(m,S['D1']-.02,S['D3']);kes(m,S['D4'],D+5)
-mus=yanki(m,IRb,.34)
-kes(mus,S['B5']+1.1,S['B5']+3.39,.15);kes(mus,S['D1']+.6,S['D3'],.6);kes(mus,S['D4']+.02,D+5)
+kes(m,S['B2T'],S['B2C']);kes(m,Z('B3',.11),S['B4']);kes(m,Z('B5',.95),Z('B5',3.39));kes(m,S['D1']-.02,S['D3']);kes(m,S['D4'],D+5)
+kes(m,Z('C5',3.3)-.1,S['C6']) # "kızım yok ki": yalnız oda
+for i,n in enumerate((74,77,76,73)):Iz.ekle(mu,S['B2T']+.25+i*.62,kutu(n,2,.7),.42,-.3) # teyzeye tek müzik kutusu
+m=mu.b;mus=yanki(m,IRb,.34)
+kes(mus,Z('B5',1.1),Z('B5',3.39),.15);kes(mus,Z('D1',.6),S['D3'],.6);kes(mus,Z('D4',.02),D+5)
 # ═ SESLER
-V=lambda f:yukle('voice/'+f+'.mp3')
-def ses(x,g):x=bp(x,85);x=x/(np.abs(x).max()+1e-9);return np.tanh(x*1.5)/np.tanh(1.5)*g
-k=V('kd-gobek-sive/sive_02');vo.ekle(0,zar(k[int(.75*SR):],.03),0);vo.ekle(0,ses(zar(k[int(.75*SR):],.03),.8))
-vo.ekle(S['B1'],ses(V('kd-b1-yeni/oda_03'),.8))
-b=ses(V('kd-b1-yeni/oda_01'),.95);vo.ekle(S['B2'],b)
-for i,(d,g) in enumerate(((.31,.3),(.62,.18),(.95,.1))):vo.ekle(S['B2']+d,bp(b,250,2600-500*i),g,(-.6,.6,-.3)[i])
-vo.ekle(S['D2']+.75,ses(V('kd-b1-yeni/teyze_02'),.85))
-v=yanki(vo.b,IRk,.12);v=yanki(v,IRb,.05)
+uz=Iz()
+for id_,a,b,c,at,kim,yazi,o in ZM['replik']:
+    x=yukle('../../kd-yeni/ses/'+id_+'.mp3')[int(a*SR):int(b*SR)];x=zar(bp(x,85),.008,.06);e=np.sqrt(fftconvolve(x*x,np.ones(2400)/2400)[:len(x)].clip(0));akt=np.percentile(e,88)+1e-9
+    x=np.tanh(x/akt*.34)*o['g'] # konuşma seviyesi eşitlenir, tepe yumuşar
+    if o.get('tel'):x=np.tanh(bp(x,380,3300,3)*2.0)*.62
+    if o.get('bogk'):x=bp(x,None,650,3)*1.7
+    t0=S[c]+at;pan=o.get('pan',0)
+    if o.get('uzak'):uz.ekle(t0,x,.45,pan);x=x*.95
+    if o.get('eko'):
+        for d,g in((.31,.26),(.62,.15),(.95,.08)):vo.ekle(t0+d,bp(x,250,2400),g,.6 if d<.5 else -.6)
+    vo.ekle(t0,x,1,pan)
+v=yanki(vo.b,IRk,.10);v=yanki(v,IRb,.045);v+=yanki(uz.b,IRb,.5)-uz.b
 env=np.abs(v).max(1);w=int(.12*SR);env=fftconvolve(env,np.ones(w)/w)[:len(env)];duck=1/(1+7*np.clip(env,0,.4))
-f=yanki(fx.b,IRb,.16);kes(f,60.95,D+5,.6)
+f=yanki(fx.b,IRb,.16);kes(f,D-.5,D+5,.6)
 mix=(mus*.62*duck[:,None]+f*.62*(duck[:,None]**.5)+v*.95+am.b)[:N]
 for n,x in(('muzik',mus),('efekt',f),('ses',v)):print(n,round(20*np.log10(np.sqrt((x[:N]**2).mean())+1e-9),1),'dB rms')
 mix=np.tanh(mix*.9)*.9

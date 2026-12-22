@@ -190,9 +190,10 @@ Göbekli ayağa kalkmamıştır oturarak konuşur:"başım ağrıyo ne vermişle
 - **Kullanıcı: "1. Bölüm bitti, paylaştım ben onu."** B1 yayında; yukarıdaki "yeniden yapılanma" maddeleri kapandı.
 - B2'ye geçildi. **B2 senaryosunu kullanıcı yazacak** (doğaçlama izni verilmedi). Kalıcı kural gereği B2 2D motorla (`src/studio/`, B1–B10 kalitesi) yapılır, kd2/3D değil. Ses tavanı 4.000 kredi/bölüm.
 
-## "Verir. Alır." — yeni motorla 1 dakikalık bölüm (22 Aralık 2026)
-- **Kullanıcı:** "Tüm yaptığımız motoru unut. Karakter ve mekân tasarımının mevcut hallerini unut. Yepyeni sıfırdan yeni bir bölüm video üret. 1 dakikalık… Sınırlarını zorla." + "Alt ajan çalıştırmak serbest."
-- Motor: `kd-yeni/` (README orada). Video: `bolumler/kd-verir-alir.mp4` (61,4 sn). Alt ajan kullanılmadı, ElevenLabs kredisi harcanmadı (4 replik B1 kayıtlarından).
-- **Hikâyenin tamamı Claude'un doğaçlaması** (kullanıcı onayı bekliyor; bölüm numarası ve kanon kararı kullanıcıda): her düğme bir şey verir, bir şey alır. Çay→renk (göbekli grileşir), megafon→ağız (kurye), annen→sen (kızın telefonunda kendi görüntüsü yok; boyası dökülür, çizgi kalır, silinir). Teyzenin örgüsüne her kurbanın rengi eklenir (ipucu); gözlüğünde düğmeler, hırkasında bir düğme yanar. Son: "SIRA SENDE" / "Sen basar mıydın?"
-- Kullanılan eski replikler: "Şu ne bre?", "Telefonum yok. Niye telefonum yok?", "Heeey! Kimse yok mu?!", "Kolonya isteyen?"
+## "Verir. Alır." — yeni motorla ~1 dakikalık bölüm (22 Aralık 2026)
+- **Kullanıcı:** "Tüm yaptığımız motoru unut. Karakter ve mekân tasarımının mevcut hallerini unut. Yepyeni sıfırdan yeni bir bölüm video üret. 1 dakikalık… Sınırlarını zorla." · "Alt ajan çalıştırmak serbest." · "Sesler içinde doğaçlama serbest, ses seçimlerinde duygularda tepkilerde özgürsün istediğini yap zorla sınırlarını."
+- Motor: `kd-yeni/` (README orada). Video: `bolumler/kd-verir-alir.mp4` (70,4 sn). Alt ajan kullanılmadı.
+- **Hikâyenin ve repliklerin tamamı Claude'un doğaçlaması** (bölüm numarası ve kanon kararı kullanıcıda): her düğme bir şey verir, bir şey alır. Çay→renk, megafon→ağız, annen→sen. Teyzenin örgüsüne her kurbanın rengi eklenir (ipucu). Son: "SIRA SENDE" / "Sen basar mıydın?"
+- Replikler sonrasının ipucu: "Bağırma evladım. Sesin gider." → ağız gider; "Telefonum yoksa... ben YOKUM!" → kız silinir; anne "Benim... kızım yok ki."; göbekli "Burada... bir kız yok muydu?"; teyze "Yok yavrum. Kolonya?"
+- Sesler (ElevenLabs v4, tek çekim): göbekli Argun, kurye Orhan, kız Ezgi, teyze Ayla, anne Deniz. 17 replik + 4 efekt ≈ **682 kredi** (tavan 4.000). Müzik ve diğer efektler kendi sentezimiz.
 - Yeni tasarım: göbekli (armut, pos bıyık, hardal atlet), kurye (ters üçgen, tek kaş, turkuaz şişme mont), kız (çan, pembe kapüşonlu, yıldız toka), teyze (küre, lila perma, çantasının üstünde oturur); mekân: tek büyük düğme duvarı, çevirmeli tabelalar.

@@ -20,4 +20,4 @@ ADIM=6 node render.mjs onizleme.mp4 .3 4    # hızlı hareket kontrolü
 node render.mjs son.mp4 1 4                 # tam render (~7 dk)
 /opt/tts/venv/bin/python ses.py ses.wav
 ```
-Dikkat: `ses.py` içindeki `S` süreleri `bolum.mjs` ile aynı olmalı. napi-canvas'ta `destination-out/in` dönüşümle birlikte bozuk; birim dönüşümle kullan.
+**`replik.json`**: replikler (ses, kesit, çekim, an, konuşan, altyazı, miks) + çekim süreleri + `esnet` (eski çekim zamanı → yeni zaman). Ağız, altyazı ve miks aynı dosyadan beslenir; süreleri `ses.py` `bolum.mjs`'den okur. Yeni ses: `ses/<ad>.mp3` + `ses/kelimeler.json` (kelime zamanı), sonra `zarf.py` (dudak açıklığı ses zarfından). napi-canvas'ta `destination-out/in` dönüşümle birlikte bozuk; birim dönüşümle kullan.
