@@ -7,62 +7,26 @@ Hazır açıklar (önceki bölümlerden): sivilce B11 P2'de patlatıldı ama B20
 Süreklilik: varlık marketi 12:41'de alırken Ece EVDE uyuyordu (Meriç sabah bırakmıştı); B20 o uykuyla başlar. Anne hayatta (B11-B14). Uyanış markette değil, evde.
 
 ---
-# Senaryo v3 (23 Aralık 2026, kullanıcı ONAYI BEKLİYOR; bütün replik ve eylemler [D])
-**Tek cümle:** Ece hastanede ölü annesinin sesini duyuyor; doktor "hastalık" diyor, oysa ses, onu evde uyandırmaya çalışan gerçek annesi.
-**Çizgi:** ses -> çekilen yorgan -> terlik. Hastanede hayalet gibi görünen her şey annenin uyandırma çabası. Mekân: Oda 24 + Ece'nin evdeki odası. ~2:30.
-**Ses yalnız Ece'ye gelir sanılır; Meriç'in kalemi her seferinde yarım saniye durur (o da duyuyor).**
+# Senaryo v4 "TABURCU" (23 Aralık 2026, kullanıcı ONAYI BEKLİYOR; bütün replik ve eylemler [D])
+v3 (annenin sesi) reddedildi: "Aşırı sıkıcı ... hatalar çok, izleyici neden kaçıyor diye sorgulamaya gerek bırakmıcak bi senaryo". v3 git geçmişinde.
+**Teşhis:** yatak-doktor-ayna, Ece 90 sn edilgen; sır ilk sahnede çözülüyor; B16'da kaçıran "psikolojik durağanlık"ın aynısı.
+**Motor:** Ece deli olmadığını kanıtlamaya çalıştıkça daha deli görünür; her kanıtı da gerçekten korkunç çıkar. Baştan sona hareket, tek hedef, ~90 sn.
+**Mantık:** market Ece'nin üstüne (B13). Varlık marketi aldı (B19), sahibi uyanmasın diye onu hastane rüyasında tutuyor. Ece evde uyuyor. B20'yi bilmeyen de anlar.
 
-## 1. Yorgan (gece, ~0:20)
-B20'nin çığlığı biter, Ece yatakta doğrulur, nefes nefese. Sessizlik. Yatar. Yorgan ayak ucundan ağır ağır kaymaya başlar; ayak ucunda kimse yok. Ece tutar, karşı taraf da çeker. Yorgan bir hamlede karanlığa uçar. Tam kulağının dibinde bir nefes.
-- ANNE (gümbür gümbür): "Kalk kız, öğlen oldu!"
-- ECE (donuk): "...Anne?" -> başlık
+| Sn | Olay | Replik |
+|---|---|---|
+| 0-6 | İlk kare: Ece hastane kıyafetiyle son sürat koşuyor, önünde serum hortumuyla tekerlekli sandalyeye bağladığı Dr. Meriç | E: "Ben deli değilim!" M: "Ece, beni kaçırıyorsun!" E: "Kaçırmıyorum, kanıtlıyorum!" |
+| 6-14 | Kapılar akar: 24, 24, 24, 24 | E: "Oku! Kaç yazıyo?" M: "Yirmi dört." E: "Bu?" M: "...Yirmi dört." E: "Hah!" |
+| 14-22 | Frenler, perdeyi açar. Camı dolduran dev göz kırpar. 1,5 sn. Perdeyi nazikçe kapatır | E: "Hava kapalı." |
+| 22-32 | Arkada hemşireler: aynı adım, aynı yüz; sonra duvardan, tavandan (gerçek korku) | M: "Niye tavandan geliyolar?!" E: "Atanamadılar abi, ondan!" |
+| 32-48 | Asansöre dalar; kapı parmakların üstüne kapanır. Asansör müziği. Aynadaki Ece ona bakar. Aynada sandalye BOŞ | Ayna: "Delisin." E: "Sen karışma." M: "Kimle konuşuyosun?" E: "Kendimle." M: "Ne diyo?" E: "Deli diyo." ... E: "...Lan?" |
+| 48-60 | Ece çöker, sandalyeyi geri çevirir. Sonra durur | E: "Harbiden deliymişim ben." M (şefkatle): "Geçecek. Sivilceni de elleme, yine patlatırsın." E: "...Yine mi? Ben onu evde patlattım. Sen nerden biliyosun?" |
+| 60-72 | Meriç gülümser, hortumlar kendi kendine çözülür; kesmesiz dönüşte artık bağlı olan Ece. Önlük açılır, içi karanlık ve göz dolu | V: "Dükkânın sahibi uyurken, dükkân bizim. Uyu Ece." |
+| 72-84 | Ece titrer, sonra titreme gülmeye döner; hortumu dişiyle koparır, varlığı sandalyeye yapıştırır, ilk karenin aynısı ama bu kez varlık gerçekten korkuyor | E: "Deli miyim ben? Tamam lan. Deliyim." V: "Ece... bi sakin ol." ... V: "Beni kaçırıyorsun!" E: "Kaçırmıyorum lan, taburcu ediyorum!" -> son kapı 24'e fırlatır, beyaz |
+| 84-90 | Ev, 12:41, güneş. Ece yatağında fırlar. Mutfaktan anne sesi (yaşıyor). Ece güler, ayağını yere basar, durur: yatağın yanında boş tekerlekli sandalye, tekeri hâlâ dönüyor. Siyah | Anne: "Kalktın mı kız?" |
 
-## 2. Doktor (gündüz, ~0:35)
-- MERİÇ: "Ne dedi peki annen?" / ECE: "Öğlen oldu dedi."
-- MERİÇ: "Bunu konuştuk Ece. Annen on üç yıl önce öldü." / ECE (başı önünde): "Biliyorum."
-- ANNE (tavandan): "Şu odanın haline bak, ahır mı burası!" Ece'nin gözü tavana kayar, gülümsemesi kasılır. Meriç'in kalemi durur, devam eder.
-- MERİÇ: "Şu an duyuyor musun?" / ECE: "Yoo." / ANNE: "Kime yo diyosun sen!" Ece yerinden sıçrar.
-- MERİÇ: "Ne diyor?" / ECE (omuzları düşer): "Odama laf ediyo."
-- MERİÇ, bardakta tek hap bırakır: "Bunu iç, ses kesilsin."
-
-## 3. Ayna (~0:25)
-Lavabo. Ece yanağındaki sivilceyi görür, donar.
-- ECE: "Ben seni patlatmıştım lan."
-Sıkar. Acımaz. Yansıma bir an geç kalır, sonra elini hiç kaldırmaz.
-- YANSIMA (sakin): "Elleme. Hastayız biz." / ECE: "Biz kim lan?" / YANSIMA: "Annen öldü. İç şunu, uyuyalım."
-Ece tırnağını sivilcenin kenarına geçirir; çıkartma gibi kalkar. Altında küçücük bir göz açılır, ona bakar.
-
-## 4. Kendiyle savaş (~0:35)
-Yansıma bardağı kaldırır; Ece'nin sağ eli kendi kendine aynı hareketi yapar. Sol eliyle bileğini yakalar. Yatağa, oradan yere yuvarlanırlar. Sağ elini ısırır.
-- ECE: "Aah! Kendi elim lan bu!"
-Hap avucunda göz kırpar. Meriç kapıda, ne zamandır oradaysa, kıpırdamadan izliyor.
-- MERİÇ: "Yoruldun Ece." / ECE: "Ben deli değilim." (sessizlik; sesi küçülür) "...Değilim, dimi?"
-Tavana bakar. Ses yok. İlk kez ses yok. Ece'nin eli kendi isteğiyle hapı dudağına götürür.
-- ANNE (bağırmıyor, sesi titriyor): "Ece... aç gözünü kızım. Korkuyorum bak."
-Ece'nin gözleri dolar. Hap dudağında durur. Kaşları çatılır.
-- ECE: "Ölü kadın bana niye oda toplatıyo lan?"
-Hapı Meriç'in suratına fırlatır.
-
-## 5. Doruk (~0:25)
-Bütün sesler kesilir. Meriç'in gülümsemesi olduğu yerde kalır; arkasındaki duvarda, tavanda, yastıkta gözler açılır (B19). Kapı duvara karışır.
-- MERİÇ (onlarca ses üst üste): "Dışarıda kimse yok Ece."
-Damarlar bileklerinden beline, boynuna çıkar; yansıma aynadan uzanıp ağzını kapatır. Karanlıkta yalnız gözleri kalır. Eli ısırır, ağzı kurtulur.
-- ECE: "Anne! Vur!" / ANNE (uzaktan): "Vurucam bak!" / ECE: "VUR!"
-Karanlığın tepesi yırtılır, ışığın içinden apartman gibi bir terlik iner. ŞLAK.
-
-## 6. Ev (öğlen, ~0:25)
-Ece kendi yatağında fırlar. Yanağında terlik izi. Güneş, dağınık oda, saat 12:41. Anne terlik havada, eli titriyor. Ece boynuna atılır.
-- ANNE: "Noluyo kız?" / ECE: "Ölmüşsün anne." / ANNE: "Kim demiş onu?" / ECE: "Doktor."
-- ANNE (bir an düşünür): "Getir o doktoru, bi de ben muayene edeyim."
-Ece ağlarken güler. Yanağını yoklar: sivilce yok. Anne kızının başının üstünden, görünmeden, gözünü siler.
-- ANNE: "Hadi, yemek soğudu."
-
-## 7. Son (~0:12)
-Ece çıkarken aynaya bakar, gülümser, gider. Aynadaki Ece gitmez. Üstünde hastane kıyafeti, yanağında sivilce. Yavaşça arkasındaki karanlığa döner, fısıldar:
-- YANSIMA: "Doktor bey... yine uyandı."
-Arkasında onlarca göz açılır. Siyah.
-
-**Dikkat:** hap ilaç değil, varlığın parçası (göz kırpar); "ilacı bırak" mesajı çıkmaz. Hasta, hastalık, Mert şaka konusu değil.
+**Tutundurma:** ilk karede eylem+ses+soru; her 6-10 sn yeni ve daha büyük olay; 32-48'de izleyici de "deli mi?" diye şüphelenir; son sahne ilk sahnenin tersi; son kare yeni soru.
+**Dikkat:** gerçek hasta görünmez, hastalık ve Mert şaka konusu değil. Hemşire şakası hemşireyle değil atamayla.
 
 ---
 # ESKİ v2 (GEÇERSİZ)
