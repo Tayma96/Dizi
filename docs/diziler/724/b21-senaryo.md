@@ -1,3 +1,10 @@
+# 7/24 Bölüm 21: GEÇERLİ YÖN (kullanıcı fikri, 23 Aralık 2026, AYNEN)
+> 21. Bölümü aslında şu şekil düşündüm, 19. Bölümde marketi ele geçiren bir varlık vardı, 20. Bölümde başta ecenin annesi falan öldü ya, 19. Bölümdeki o varlık ecenin zihnini bozmuş olsun, ece aslında akıl hastası değil o varlığın ilizyonu gibi bir ortam orası, ece kendini deli sanacak ama kendiyle de savaşacak hayır deli değilim der gibi
+
+Aşağıdaki v2 GEÇERSİZ (ziyaret/market/sahte anne; kullanıcı: "Çorba mı yapıcan böyle her şeyi?"). Tek hikâye, tek çizgi.
+Hazır açıklar (önceki bölümlerden): sivilce B11 P2'de patlatıldı ama B20'de yine var · B20 panjuru B6 kepenk sesiyle iner, 7/24 levhasında market ding-dong'u var · B19 12:41'de varlık marketi ele geçirir, B20 oradan başlar.
+
+---
 # 7/24 Bölüm 21 "ZİYARET SAATİ" v2 (dosyalar `724-22-*`, motor `kd-yeni/b21/`)
 **Kullanıcı (22 Aralık 2026, aynen):** "7/24 ü bu kaliteye çıkaralım … degşet güzel komik korkutucu aşırı eğlenceli bir bölüm … limit yok herşeyi uzun uzun detaylıca yapabilirsin … sınırlarını çok fazla zorlaman gerekiyor" · "7/24 çığır açmış lan dedirtecek" · "19-20 yi incele, 21 aşırı eğlenceli aşırı komik aşırı korkutucu çığır açacak ters köşelerle dolu bir bölüm olsun".
 **Hikâye ve replikler [D] (tamamı Claude'un; kullanıcıya bildirilir).** Hedef 4:30–5:00.
